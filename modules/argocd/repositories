@@ -1,0 +1,8 @@
+- url: git@github.com:Cloud-Technology-Solutions/vidaxl-b2b-k8s.git
+  sshPrivateKeySecret:
+    name: argocd-config
+    key: sshPrivateKey
+- url: git@gitlab.com:cloudsolutions/internal/kubernetes/argo-cd.git
+  sshPrivateKeySecret:
+    name: argocd-config
+    key: sshPrivateKey
