@@ -1,0 +1,15 @@
+- op: replace
+  path: /spec/ports
+  value:
+  - name: argocd
+    port: 8080
+    protocol: TCP
+    targetPort: 8080
+- op: add
+  path: /metadata/annotations
+  value:
+    cloud.google.com/app-protocols: '{"argocd":"HTTPS"}'
+    beta.cloud.google.com/backend-config: '{"ports": {"8080":"argocd-backend-secure"}}'
+- op: add
+  path: /spec/type
+  value: NodePort

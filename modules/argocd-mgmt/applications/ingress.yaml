@@ -1,0 +1,16 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: ingress
+  namespace: argocd
+spec:
+  project: default
+  destination:
+    server: "https://kubernetes.default.svc"
+    namespace: default
+  source:
+    repoURL: "git@github.com:Cloud-Technology-Solutions/vidaxl-b2b-k8s.git"
+    targetRevision: master
+    path: k8s/live/mgmt/ingress
+  syncPolicy:
+    automated: {}

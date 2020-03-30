@@ -1,0 +1,19 @@
+apiVersion: skaffold/v1
+kind: Config
+# build:
+#   tagPolicy:
+#     gitCommit:
+#       variant: AbbrevCommitSha
+#   artifacts:
+#   - image: gcr.io/tx-cts-svc-mgmt-03/cis
+#     context: ../../../src/cis
+#     docker: 
+#       dockerfile: Dockerfile
+#   googleCloudBuild:
+
+deploy:
+  kubeContext: "#####REPLACE_VIDA#####"
+  kustomize: 
+    flags:
+      apply:
+        - "--validate=false"

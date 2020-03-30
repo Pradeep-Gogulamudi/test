@@ -1,0 +1,17 @@
+apiVersion: extensions/v1beta1
+kind: Ingress
+metadata:
+  name: argocd-ingress
+  namespace: argocd
+  annotations:
+    kubernetes.io/ingress.global-static-ip-name: argocd
+    #networking.gke.io/managed-certificates: cicd-k8-ingress
+    kubernetes.io/ingress.allow-http: "false"
+spec:
+  rules: 
+  - host: argocd.vdxl.cts-gcp.com
+    http:
+      paths:
+      - backend:
+          serviceName: argocd-server
+          servicePort: argocd

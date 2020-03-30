@@ -1,0 +1,17 @@
+apiVersion: extensions/v1beta1
+kind: Ingress
+metadata:
+  name: atlantis-ingress
+  namespace: atlantis
+  annotations:
+    kubernetes.io/ingress.global-static-ip-name: mgmt-gke-atlantis-ingress
+    networking.gke.io/managed-certificates: atlantis-k8-ingress
+    kubernetes.io/ingress.allow-http: "false"
+spec:
+  rules: 
+  - host: atlantis.europe-west1.mgmt.tvx-svc.cts-gcp.com
+    http:
+      paths:
+      - backend:
+          serviceName: atlantis
+          servicePort: atlantis

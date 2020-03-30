@@ -1,0 +1,17 @@
+apiVersion: extensions/v1beta1
+kind: Ingress
+metadata:
+  name: grafana-ingress
+  namespace: grafana
+  annotations:
+    kubernetes.io/ingress.global-static-ip-name: mgmt-gke-grafana-ingress
+    networking.gke.io/managed-certificates: grafana-k8-ingress
+    kubernetes.io/ingress.allow-http: "false"
+spec:
+  rules: 
+  - host: grafana.europe-west1.mgmt.tvx-svc.cts-gcp.com
+    http:
+      paths:
+      - backend:
+          serviceName: grafana
+          servicePort: grafana
