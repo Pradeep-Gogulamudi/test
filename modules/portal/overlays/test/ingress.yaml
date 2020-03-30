@@ -1,0 +1,23 @@
+---
+apiVersion: extensions/v1beta1
+kind: Ingress
+metadata:
+  name: b2b-portal-ingress
+  annotations:
+    certmanager.k8s.io/cluster-issuer: "letsencrypt-test"
+  tls:
+  - hosts:
+    - portal.test.gcp.vidaxl.com
+    secretName: portal-test-tls
+  rules:
+  - host: portal.test.gcp.vidaxl.com
+    http:
+      paths:
+      - path: /v1/*
+        backend:
+          serviceName: portalservice-service
+          servicePort: 80
+      - backend:
+          serviceName: portal-service
+          servicePort: 443
+

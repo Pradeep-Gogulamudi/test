@@ -1,0 +1,16 @@
+apiVersion: certmanager.k8s.io/v1alpha1
+kind: Certificate
+metadata:
+  name: portal-tls
+spec:
+  secretName: portal-test-tls
+  issuerRef:
+    name: letsencrypt-test
+  commonName: portal.test.gcp.vidaxl.com
+  dnsNames:
+  - portal.test.gcp.vidaxl.com
+  acme:
+    config:
+    - http01:
+      domains:
+      - portal.test.gcp.vidaxl.com

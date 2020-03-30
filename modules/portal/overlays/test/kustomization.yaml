@@ -1,0 +1,10 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+bases:
+- ../../base
+images:
+- name: gcr.io/b2b-partner-platform-dev/b2b-portal
+  newTag: testing-stage-cg23fvedwdw455
+patchesStrategicMerge:
+- certificate.yaml
+- ingress.yaml

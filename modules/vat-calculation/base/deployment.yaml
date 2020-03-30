@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vat-calculator
+  namespace: b2b-portal
+  labels:
+    app: vat-calculator
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: vat-calculator
+  template:
+    metadata:
+      labels:
+        app: vat-calculator
+    spec:
+      containers:
+      - name: vat-calculator
+        env:
+        - name: NODE_ENV
+          value: sprint
+        image: gcr.io/b2b-partner-platform-dev/vat-calculation-service
+        ports:
+        - containerPort: 3000
+        volumeMounts:
+        - name:  configmap
+          mountPath:  app/src/config
+      volumes:
+      - name: configmap
+        configMap:
+          name: vat-calculator-cm

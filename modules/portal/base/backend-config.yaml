@@ -1,0 +1,9 @@
+---
+apiVersion: cloud.google.com/v1beta1
+kind: BackendConfig
+metadata:
+  namespace: b2b-portal
+  name: portal-service
+spec:
+  securityPolicy:
+    name: "ingress-security-policy"

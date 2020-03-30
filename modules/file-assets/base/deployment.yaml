@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: file-assets
+  namespace: b2b-portal
+  labels:
+    app: file-assets
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: file-assets
+  template:
+    metadata:
+      labels:
+        app: file-assets
+    spec:
+      containers:
+      - name: file-assets
+        env:
+        - name: NODE_ENV
+          value: sprint
+        image: gcr.io/b2b-partner-platform-dev/b2b-file-assets-service
+        ports:
+        - containerPort: 3000
+        volumeMounts:
+        - mountPath: /mnt/assets
+          name: assets
+        - name:  configmap
+          mountPath:  app/src/config
+      volumes:
+        - name: assets
+          persistentVolumeClaim:
+            claimName: file-assets-pvc
+        - name: configmap
+          configMap:
+            name: file-assets-cm

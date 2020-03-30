@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: file-assets-service
+  namespace: b2b-portal
+spec:
+  selector:
+    app: file-assets
+  ports:
+  - protocol: TCP
+    port: 28361
+    targetPort: 3000
