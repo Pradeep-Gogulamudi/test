@@ -2,26 +2,8 @@
 apiVersion: networking.gke.io/v1beta1
 kind: ManagedCertificate
 metadata:
-  name: cicd-k8-ingress
+  name: argocd-ingress
   namespace: argocd
 spec:
   domains:
-    - cicd.europe-west1.vdxl.cts-gcp.com
----
-apiVersion: networking.gke.io/v1beta1
-kind: ManagedCertificate
-metadata:
-  name: grafana-k8-ingress
-  namespace: grafana
-spec:
-  domains:
-    - grafana.europe-west1.vdxl.cts-gcp.com
----
-apiVersion: networking.gke.io/v1beta1
-kind: ManagedCertificate
-metadata:
-  name: atlantis-k8-ingress
-  namespace: atlantis
-spec:
-  domains:
-    - atlantis.europe-west1.vdxl.cts-gcp.com
+    - argocd.vdxl.cts-gcp.com

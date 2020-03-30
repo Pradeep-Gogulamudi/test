@@ -5,9 +5,10 @@ metadata:
   namespace: argocd
   annotations:
     kubernetes.io/ingress.global-static-ip-name: argocd
+    networking.gke.io/managed-certificates: argocd-ingress
     kubernetes.io/ingress.allow-http: "false"
 spec:
-  rules: 
+  rules:
   - host: argocd.vdxl.cts-gcp.com
     http:
       paths:
