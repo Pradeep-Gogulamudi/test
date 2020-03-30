@@ -6,7 +6,7 @@ metadata:
   namespace: argocd
 spec:
   domains:
-    - cicd.europe-west1.mgmt.tvx-svc.cts-gcp.com
+    - cicd.europe-west1.vdxl.cts-gcp.com
 ---
 apiVersion: networking.gke.io/v1beta1
 kind: ManagedCertificate
@@ -15,7 +15,7 @@ metadata:
   namespace: grafana
 spec:
   domains:
-    - grafana.europe-west1.mgmt.tvx-svc.cts-gcp.com
+    - grafana.europe-west1.vdxl.cts-gcp.com
 ---
 apiVersion: networking.gke.io/v1beta1
 kind: ManagedCertificate
@@ -24,4 +24,4 @@ metadata:
   namespace: atlantis
 spec:
   domains:
-    - atlantis.europe-west1.mgmt.tvx-svc.cts-gcp.com
+    - atlantis.europe-west1.vdxl.cts-gcp.com

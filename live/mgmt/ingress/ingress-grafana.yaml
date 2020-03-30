@@ -9,7 +9,7 @@ metadata:
     kubernetes.io/ingress.allow-http: "false"
 spec:
   rules: 
-  - host: grafana.europe-west1.mgmt.tvx-svc.cts-gcp.com
+  - host: grafana.europe-west1.vdxl.cts-gcp.com
     http:
       paths:
       - backend:
