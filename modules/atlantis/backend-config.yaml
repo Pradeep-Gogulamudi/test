@@ -1,0 +1,10 @@
+apiVersion: cloud.google.com/v1beta1
+kind: BackendConfig
+metadata:
+  namespace: atlantis
+  name: atlantis-backend-secure
+spec:
+  securityPolicy:
+     name: "ingress-security-policy"
+  cdn:
+    enabled: false

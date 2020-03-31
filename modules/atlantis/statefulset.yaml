@@ -1,0 +1,99 @@
+apiVersion: apps/v1beta2
+kind: StatefulSet
+metadata:
+  name: atlantis
+  namespace: atlantis
+  labels:
+    app: atlantis
+spec:
+  serviceName: atlantis
+  replicas: 1
+  selector:
+    matchLabels:
+      app: atlantis
+  template:
+    metadata:
+      labels:
+        app: atlantis
+    spec:
+      securityContext:
+        fsGroup: 1000
+      containers:
+      - name: atlantis
+        image: atlantis
+        imagePullPolicy: Always
+        command: 
+        ports:
+        - name: atlantis
+          containerPort: 4141
+        livenessProbe:
+          periodSeconds: 60
+          httpGet:
+            path: /healthz
+            port: 4141
+            scheme: HTTP
+        readinessProbe:
+          periodSeconds: 60
+          httpGet:
+            path: /healthz
+            port: 4141
+            scheme: HTTP
+        resources:
+          requests:
+            cpu: 250m
+            memory: 500Mi
+          limits:
+            cpu: 1000m
+            memory: 1Gi
+        env:
+          - name: ATLANTIS_DEFAULT_TF_VERSION
+            value: v0.12.9
+          - name: GIT_SSH_COMMAND
+            value: "ssh -i /home/atlantis/ssh/id_rsa -o 'StrictHostKeyChecking no'"
+          - name: TERRAGRUNT_TFPATH
+            value: "/home/atlantis/.atlantis/bin/terraform0.12.9"
+          - name: ATLANTIS_REPO_CONFIG_JSON
+            valueFrom:
+              configMapKeyRef:
+                name: atlantis-repos-cm
+                key: repos.json
+          - name: ATLANTIS_GITLAB_WEBHOOK_SECRET
+            valueFrom:
+              secretKeyRef:
+                name: atlantis-secret
+                key: ATLANTIS_GITLAB_WEBHOOK_SECRET
+          - name: ATLANTIS_GITLAB_TOKEN
+            valueFrom:
+              secretKeyRef:
+                name: atlantis-secret
+                key: ATLANTIS_GITLAB_TOKEN     
+          - name: GOOGLE_APPLICATION_CREDENTIALS
+            value: /var/secrets/google/credentials.json
+        envFrom:
+        - configMapRef:
+            name: atlantis-cm  
+        volumeMounts:
+          - name: google-cloud-key
+            mountPath: /var/secrets/google
+          - name: atlantis-data
+            mountPath: /atlantis
+          - name: sshkeys
+            mountPath: /home/atlantis/ssh/
+      volumes:
+      - name: google-cloud-key
+        secret:
+          secretName: atlantis-sa-key
+      - name: sshkeys
+        secret:
+          defaultMode: 0600
+          secretName: atlantis-ssh-key
+  volumeClaimTemplates:
+  - metadata:
+      name: atlantis-data
+    spec:
+      storageClassName: standard
+      accessModes:
+        - ReadWriteOnce
+      resources:
+        requests:
+          storage: "2.5Gi"
