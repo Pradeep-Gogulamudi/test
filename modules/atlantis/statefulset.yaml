@@ -22,7 +22,7 @@ spec:
       - name: atlantis
         image: atlantis
         imagePullPolicy: Always
-        command: 
+        command:
         ports:
         - name: atlantis
           containerPort: 4141
@@ -47,42 +47,35 @@ spec:
             memory: 1Gi
         env:
           - name: ATLANTIS_DEFAULT_TF_VERSION
-            value: v0.12.9
+            value: v0.12.24
           - name: GIT_SSH_COMMAND
             value: "ssh -i /home/atlantis/ssh/id_rsa -o 'StrictHostKeyChecking no'"
           - name: TERRAGRUNT_TFPATH
-            value: "/home/atlantis/.atlantis/bin/terraform0.12.9"
+            value: "/home/atlantis/.atlantis/bin/terraform0.12.24"
           - name: ATLANTIS_REPO_CONFIG_JSON
             valueFrom:
               configMapKeyRef:
                 name: atlantis-repos-cm
                 key: repos.json
-          - name: ATLANTIS_GITLAB_WEBHOOK_SECRET
+          - name: ATLANTIS_GITHUB_WEBHOOK_SECRET
             valueFrom:
               secretKeyRef:
                 name: atlantis-secret
-                key: ATLANTIS_GITLAB_WEBHOOK_SECRET
-          - name: ATLANTIS_GITLAB_TOKEN
+                key: ATLANTIS_GITHUB_WEBHOOK_SECRET
+          - name: ATLANTIS_GITHUB_TOKEN
             valueFrom:
               secretKeyRef:
                 name: atlantis-secret
-                key: ATLANTIS_GITLAB_TOKEN     
-          - name: GOOGLE_APPLICATION_CREDENTIALS
-            value: /var/secrets/google/credentials.json
+                key: ATLANTIS_GITHUB_TOKEN
         envFrom:
         - configMapRef:
-            name: atlantis-cm  
+            name: atlantis-cm
         volumeMounts:
-          - name: google-cloud-key
-            mountPath: /var/secrets/google
           - name: atlantis-data
             mountPath: /atlantis
           - name: sshkeys
             mountPath: /home/atlantis/ssh/
       volumes:
-      - name: google-cloud-key
-        secret:
-          secretName: atlantis-sa-key
       - name: sshkeys
         secret:
           defaultMode: 0600
