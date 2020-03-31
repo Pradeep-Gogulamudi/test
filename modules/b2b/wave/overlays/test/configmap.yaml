@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: wave-cm
+  namespace: b2b
+  labels:
+    app: wave
+data:
+  sprint.json: |
+    {
+      "B2B_WAVE": {
+        "URL": "https://sandbox.b2b.vidaxl.com/api/",
+        "APP_CODE": "habatradingbvtest",
+        "API_TOKEN": "24568b2b-1a7d-4cd7-a31c-e034c77442a8"
+      },
+      "apmServerUrl":"http://apm-service:8200/"
+    }

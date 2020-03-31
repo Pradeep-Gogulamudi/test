@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: admin-portal
+  namespace: b2b
+  labels:
+    app: admin-portal
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: admin-portal
+  template:
+    metadata:
+      labels:
+        app: admin-portal
+    spec:
+      containers:
+      - name: admin-portal
+        image: b2b-admin-portal
+        ports:
+        - containerPort: 3000
+        env:
+        - name: b2bPortalService
+          valueFrom:
+            configMapKeyRef:
+              name: admin-portal-cm
+              key: b2bPortalService

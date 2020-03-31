@@ -2,7 +2,7 @@ apiVersion: v1
 kind: ConfigMap
 metadata:
   name: admin-portalservice-cm
-  namespace: b2b-portal
+  namespace: b2b
   labels:
     app: admin-portalservice
 data:

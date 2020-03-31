@@ -1,0 +1,16 @@
+---
+apiVersion: v1
+kind: Service
+metadata:
+  annotations:
+    beta.cloud.google.com/backend-config: '{"ports": {"443":"b2b-backendconfig"}}'
+  name: admin-portal-service
+  namespace: portal
+spec:
+  selector:
+    app: admin-portal
+  ports:
+  - protocol: TCP
+    port: 443
+    targetPort: 3000
+  type: NodePort
