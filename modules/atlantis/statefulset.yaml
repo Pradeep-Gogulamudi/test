@@ -79,7 +79,7 @@ spec:
       - name: sshkeys
         secret:
           defaultMode: 0600
-          secretName: atlantis-ssh-key
+          secretName: atlantis-ssh-secret
   volumeClaimTemplates:
   - metadata:
       name: atlantis-data
