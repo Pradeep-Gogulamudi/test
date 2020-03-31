@@ -4,7 +4,7 @@ kind: Kustomization
 resources:
   - ../../../modules/argocd-mgmt
   #- secret-ss.yaml
-  #- argocd-ss.yaml
+  - argocd-ss.yaml
   #- applications/test
 
 namespace: argocd
