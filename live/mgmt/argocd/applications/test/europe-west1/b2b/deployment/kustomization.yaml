@@ -19,6 +19,11 @@ images:
   newName: busybox
   newTag: "1.28"
 
+patches:
+- path: deployment-patch.yaml
+  target:
+    kind: Deployment
+
 # patchesStrategicMerge:
 # - deployment-patch.yaml
 # - service.yaml
