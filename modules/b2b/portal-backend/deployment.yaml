@@ -1,26 +1,26 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: portalservice
+  name: portal-backend
   namespace: b2b
   labels:
-    app: portalservice
+    app: portal-backend
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: portalservice
+      app: portal-backend
   template:
     metadata:
       labels:
-        app: portalservice
+        app: portal-backend
     spec:
       containers:
-      - name: portalservice
+      - name: portal-backend
         env:
         - name: NODE_ENV
           value: sprint
-        image: b2b-portalservice
+        image: b2b-portal-backend
         ports:
         - containerPort: 3000
         volumeMounts:
@@ -41,4 +41,4 @@ spec:
       volumes:
       - name: configmap
         configMap:
-          name: portalservice-cm
+          name: portal-backend-cm

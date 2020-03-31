@@ -4,6 +4,6 @@ kind: Kustomization
 resources:
   - ns.yaml
   - admin-portal
-  - admin-portal-service
+  - admin-portal-backend
   - portal
-  - portal-service
+  - portal-backend

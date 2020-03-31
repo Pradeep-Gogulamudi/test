@@ -1,22 +1,22 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: admin-portalservice
+  name: admin-portal-backend
   namespace: b2b
   labels:
-    app: admin-portalservice
+    app: admin-portal-backend
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: admin-portalservice
+      app: admin-portal-backend
   template:
     metadata:
       labels:
-        app: admin-portalservice
+        app: admin-portal-backend
     spec:
       containers:
-      - name: admin-portalservice
+      - name: admin-portal-backend
         env:
         - name: NODE_ENV
           value: sprint
@@ -41,4 +41,4 @@ spec:
       volumes:
       - name: configmap
         configMap:
-          name: admin-portalservice-cm
+          name: admin-portal-backend-cm
