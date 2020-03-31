@@ -8,16 +8,16 @@ resources:
 images:
 - name: b2b-admin-portal
   newName: busybox
-  newTag: 1.28
+  newTag: "1.28"
 - name: b2b-admin-portal-backend
   newName: busybox
-  newTag: 1.28
+  newTag: "1.28"
 - name: b2b-portal
   newName: busybox
-  newTag: 1.28
+  newTag: "1.28"
 - name: b2b-portal-backend
   newName: busybox
-  newTag: 1.28
+  newTag: "1.28"
 
 # patchesStrategicMerge:
 # - deployment-patch.yaml
