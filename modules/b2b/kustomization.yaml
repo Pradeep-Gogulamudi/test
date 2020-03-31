@@ -3,7 +3,8 @@ kind: Kustomization
 
 resources:
   - ns.yaml
+  - backend-config.yaml
   - admin-portal
-  - admin-portal-backend
+  #- admin-portal-backend
   - portal
-  - portal-backend
+  #- portal-backend
