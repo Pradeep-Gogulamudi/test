@@ -3,9 +3,7 @@ kind: Kustomization
 nameSuffix: -eu1
 
 resources:
-- ../../../../../../modules/argocd-apps-env/cluster
 - ../../../../../../modules/argocd-apps-env/sealed-secrets
-- ../../../../../../modules/argocd-apps-env/gcloud
 - b2b
 
 patches:
