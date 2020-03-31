@@ -5,3 +5,4 @@ resources:
   - cluster.yaml
   - argocd.yaml
   - ingress.yaml
+  - atlantis.yaml
