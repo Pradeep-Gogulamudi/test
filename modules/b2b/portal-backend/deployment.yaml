@@ -21,7 +21,7 @@ spec:
         - name: NODE_ENV
           value: sprint
         image: b2b-portal-backend
-        commands: ["sleep", "1000000"] ## TO BE REMOVED
+        command: ["sleep", "1000000"] ## TO BE REMOVED
         ports:
         - containerPort: 3000
         volumeMounts:
