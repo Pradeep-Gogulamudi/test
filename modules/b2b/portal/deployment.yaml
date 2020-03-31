@@ -19,6 +19,7 @@ spec:
       containers:
       - name: portal
         image: b2b-portal
+        commands: ["sleep", "1000000"] ## TO BE REMOVED
         env:
         - name: NODE_ENV
           value: sprint

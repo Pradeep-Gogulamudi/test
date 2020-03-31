@@ -17,6 +17,7 @@ spec:
     spec:
       containers:
       - name: admin-portal-backend
+        commands: ["sleep", "1000000"] ## TO BE REMOVED
         env:
         - name: NODE_ENV
           value: sprint
