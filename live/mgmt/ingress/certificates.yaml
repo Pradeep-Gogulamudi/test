@@ -7,3 +7,12 @@ metadata:
 spec:
   domains:
     - argocd.vdxl.cts-gcp.com
+---
+apiVersion: networking.gke.io/v1beta1
+kind: ManagedCertificate
+metadata:
+  name: atlantis-ingress
+  namespace: atlantis
+spec:
+  domains:
+    - atlantis.vdxl.cts-gcp.com

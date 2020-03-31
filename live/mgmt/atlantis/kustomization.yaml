@@ -1,0 +1,27 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+- ../../modules/atlantis
+- atlantis-ssh-ss.yaml
+
+configMapGenerator:
+- name: atlantis-cm
+  namespace: atlantis
+  literals:
+  - ATLANTIS_GITHUB_USER=cts-atlantis
+  - ATLANTIS_REPO_WHITELIST="github.com/Cloud-Technology-Solutions/vidaxl-b2b-infra-live,github.com/Cloud-Technology-Solutions/vidaxl-b2b-infra-modules"
+  - ATLANTIS_LOG_LEVEL=info
+  - ATLANTIS_PORT="4141"
+- name: atlantis-repos-cm
+  files:
+  - repos.json
+- name: atlantis-cm
+  namespace: atlantis
+  behavior: merge
+  literals:
+  - ATLANTIS_ATLANTIS_URL="https://atlantis.vdxl.cts-gcp.com/"
+
+images:
+- name: atlantis
+  newName: gcr.io/vdxl-mgmt-01/atlantis-tg
+  newTag: v0.11.1-0.23.2

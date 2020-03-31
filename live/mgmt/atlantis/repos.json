@@ -1,0 +1,35 @@
+{
+    "repos": [
+        {
+            "id": "/.*/",
+            "apply_requirements": [
+                "approved",
+                "mergeable"
+            ],
+            "workflow": "default",
+            "allowed_overrides": [
+                "apply_requirements",
+                "workflow"
+            ],
+            "allow_custom_workflows": true
+        }
+    ],
+    "workflows": {
+        "default": {
+            "plan": {
+                "steps": [
+                    {
+                        "run": "terragrunt plan-all --terragrunt-non-interactive -no-color -out $PLANFILE"
+                    }
+                ]
+            },
+            "apply": {
+                "steps": [
+                    {
+                        "run": "terragrunt apply-all --terragrunt-non-interactive -no-color"
+                    }
+                ]
+            }
+        }
+    }
+}
