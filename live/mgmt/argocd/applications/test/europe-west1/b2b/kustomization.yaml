@@ -3,6 +3,7 @@ kind: Kustomization
 nameSuffix: -b2b
 resources:
 - deployment
+- ../../../../../../../modules/argocd-apps-env/b2b
 
 patchesStrategicMerge:
 - app.yaml
