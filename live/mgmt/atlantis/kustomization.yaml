@@ -14,6 +14,7 @@ configMapGenerator:
   - ATLANTIS_LOG_LEVEL=info
   - ATLANTIS_PORT="4141"
 - name: atlantis-repos-cm
+  namespace: atlantis
   files:
   - repos.json
 - name: atlantis-cm
