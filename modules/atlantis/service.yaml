@@ -6,7 +6,7 @@ metadata:
   name: atlantis
   namespace: atlantis
   annotations:
-    cloud.google.com/app-protocols: '{"atlantis":"HTTP"}'
+    cloud.google.com/app-protocols: '{"atlantis":"HTTPS"}'
    # beta.cloud.google.com/backend-config: '{"ports": {"4141":"atlantis-backend-secure"}}'
    # currently commented out to stop atlantis using the backend config. Until a solution for only /events/ path being insecure or a way to whitelist the random/various gitlab
    ## IP's, atlantis will have to be insecure for now to ensure it works as intended.
