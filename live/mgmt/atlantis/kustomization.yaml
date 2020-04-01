@@ -3,6 +3,7 @@ kind: Kustomization
 resources:
 - ../../../modules/atlantis
 - atlantis-ssh-ss.yaml
+- atlantis-secrets-ss.yaml
 
 configMapGenerator:
 - name: atlantis-cm
