@@ -22,6 +22,9 @@ configMapGenerator:
   literals:
   - ATLANTIS_ATLANTIS_URL="https://atlantis.vdxl.cts-gcp.com/"
 
+generatorOptions:
+  disableNameSuffixHash: true
+
 images:
 - name: atlantis
   newName: gcr.io/vdxl-mgmt-01/atlantis-tg
