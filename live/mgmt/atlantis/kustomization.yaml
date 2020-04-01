@@ -9,7 +9,7 @@ configMapGenerator:
 - name: atlantis-cm
   namespace: atlantis
   literals:
-  - ATLANTIS_GITHUB_USER=cts-atlantis
+  - ATLANTIS_GH_USER=cts-atlantis
   - ATLANTIS_REPO_WHITELIST="github.com/Cloud-Technology-Solutions/vidaxl-b2b-infra-live,github.com/Cloud-Technology-Solutions/vidaxl-b2b-infra-modules"
   - ATLANTIS_LOG_LEVEL=info
   - ATLANTIS_PORT="4141"
