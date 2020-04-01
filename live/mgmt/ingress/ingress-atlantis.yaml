@@ -6,7 +6,7 @@ metadata:
   annotations:
     kubernetes.io/ingress.global-static-ip-name: atlantis
     networking.gke.io/managed-certificates: atlantis-ingress
-    #kubernetes.io/ingress.allow-http: "false"
+    kubernetes.io/ingress.allow-http: "false"
 spec:
   rules:
   - host: atlantis.vdxl.cts-gcp.com
