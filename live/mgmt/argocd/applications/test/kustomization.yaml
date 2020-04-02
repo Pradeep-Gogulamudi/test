@@ -3,4 +3,4 @@ kind: Kustomization
 nameSuffix: -test
 
 resources:
-- europe-west1
+#- europe-west1
