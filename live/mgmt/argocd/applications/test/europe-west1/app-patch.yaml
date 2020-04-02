@@ -8,6 +8,5 @@ spec:
     repoURL: 'git@github.com:Cloud-Technology-Solutions/vidaxl-b2b-k8s.git'
     targetRevision: master
   destination:
-    server: https://35.195.28.78
-  syncPolicy:
+    server: https://35.205.210.210
     automated: {}
