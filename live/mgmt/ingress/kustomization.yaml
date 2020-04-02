@@ -3,8 +3,7 @@ kind: Kustomization
 resources:
 - ../../../modules/ingress/
 - certificates.yaml
-#- ingress-grafana.yaml
-#- ingress-atlantis.yaml
+- ingress-atlantis.yaml
 
 patchesStrategicMerge:
 - ingress-argocd.yaml
