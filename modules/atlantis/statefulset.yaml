@@ -18,7 +18,6 @@ spec:
     spec:
       securityContext:
         fsGroup: 1000
-      serviceAccountName: atlantis
       containers:
       - name: atlantis
         image: atlantis
