@@ -30,3 +30,9 @@ images:
 - name: atlantis
   newName: gcr.io/vdxl-mgmt-01/atlantis-tg
   newTag: v0.11.1-0.23.2
+
+patches:
+- path: serviceaccount-patch.yaml
+  target:
+    kind: ServiceAccount
+    name: atlantis
