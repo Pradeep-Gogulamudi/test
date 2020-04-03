@@ -11,7 +11,7 @@ commonLabels:
 images:
 - name: b2b-admin-portal
   newName: gcr.io/vdxl-mgmt-01/b2b-admin-portal
-  newTag: asdas
+  newTag: 391a822
 - name: b2b-admin-portal-backend
   newName: busybox
   newTag: "1.28"
