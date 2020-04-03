@@ -15,16 +15,16 @@ images:
 - name: b2b-admin-portal-backend
   newName: busybox
   newTag: "1.28"
-- name: b2b-portal
-  newName: busybox
-  newTag: "1.28"
-- name: b2b-portal-backend
-  newName: busybox
-  newTag: "1.28"
 - name: b2b-couchbase-db-service
   newName: busybox
   newTag: "1.28"
 - name: b2b-file-assets-service
+  newName: gcr.io/vdxl-mgmt-01/b2b-file-assets-service
+  newTag: 1ecc3b8
+- name: b2b-portal
+  newName: busybox
+  newTag: "1.28"
+- name: b2b-portal-backend
   newName: busybox
   newTag: "1.28"
 - name: b2b-vat-calculation-service
