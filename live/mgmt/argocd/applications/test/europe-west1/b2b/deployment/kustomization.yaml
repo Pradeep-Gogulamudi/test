@@ -16,8 +16,8 @@ images:
   newName: gcr.io/vdxl-mgmt-01/b2b-admin-portal-backend
   newTag: a41bb90
 - name: b2b-couchbase-db-service
-  newName: busybox
-  newTag: "1.28"
+  newName: gcr.io/vdxl-mgmt-01/b2b-couchbase-db-service
+  newTag: 44fbf55
 - name: b2b-file-assets-service
   newName: gcr.io/vdxl-mgmt-01/b2b-file-assets-service
   newTag: 1ecc3b8
