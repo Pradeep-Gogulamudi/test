@@ -41,3 +41,6 @@ images:
 - name: b2b-wave-service
   newName: busybox
   newTag: "1.28"
+- name: wordpress
+  newName: wordpress
+  newTag: "5.4.0"

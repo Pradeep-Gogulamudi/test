@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: wordpress
+  name: wordpress
+  namespace: b2b
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: wordpress
+  template:
+    metadata:
+      labels:
+        app: wordpress
+    spec:
+      serviceAccountName: b2b
+      containers:
+      - name: cloudsql-proxy
+        image: gce-proxy
+        imagePullPolicy: IfNotPresent
+        command: ["/cloud_sql_proxy",
+                  "-instances=$(CLOUDSQL_PROXY_CONN_STR)",
+                  "-ip_address_types=PRIVATE"]
+        envFrom:
+        - configMapRef:
+            name: csql-cm
+      - image: wordpress
+        name: wordpress
+        env:
+        - name: WORDPRESS_DB_HOST
+          value: "localhost:3306"
+        ports:
+        - containerPort: 80
+          name: wordpress
+        volumeMounts:
+        - name: pers-storage
+          mountPath: /var/www/html
+      volumes:
+      - name: pers-storage
+        persistentVolumeClaim:
+          claimName: wp-pvc
