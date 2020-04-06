@@ -14,7 +14,7 @@ patches:
 - path: serviceaccount-patch.yaml
   target:
     kind: ServiceAccount
-    name: b2b 
+    name: b2b
 
 images:
 - name: b2b-admin-portal
@@ -39,11 +39,11 @@ images:
   newName: gcr.io/vdxl-mgmt-01/b2b-vat-calculation-service
   newTag: f910518
 - name: b2b-wave-service
-  newName: busybox
-  newTag: "1.28"
-- name: wordpress
-  newName: wordpress
-  newTag: "5.4.0"
+  newName: gcr.io/vdxl-mgmt-01/b2b-wave-service
+  newTag: be6f893
 - name: gce-proxy
   newName: gcr.io/cloudsql-docker/gce-proxy
   newTag: "1.16"
+- name: wordpress
+  newName: wordpress
+  newTag: 5.4.0
