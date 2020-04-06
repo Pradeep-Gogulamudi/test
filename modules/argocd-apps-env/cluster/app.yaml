@@ -7,4 +7,4 @@ spec:
   destination:
     namespace: default
   source:
-    path: modules/cluster-env
+    path: modules/cluster
