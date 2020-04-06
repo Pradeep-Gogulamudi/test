@@ -30,8 +30,8 @@ images:
   newName: gcr.io/vdxl-mgmt-01/b2b-portal-backend
   newTag: e9d6780
 - name: b2b-vat-calculation-service
-  newName: busybox
-  newTag: "1.28"
+  newName: gcr.io/vdxl-mgmt-01/b2b-vat-calculation-service
+  newTag: f910518
 - name: b2b-wave-service
   newName: busybox
   newTag: "1.28"
