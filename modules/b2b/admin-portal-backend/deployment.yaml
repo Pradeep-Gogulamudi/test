@@ -22,7 +22,7 @@ spec:
         env:
         - name: NODE_ENV
           value: sprint
-        image: b2b-admin-portal-service
+        image: b2b-admin-portal-backend
         ports:
         - containerPort: 3000
         volumeMounts:

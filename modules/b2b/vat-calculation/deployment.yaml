@@ -21,7 +21,7 @@ spec:
         env:
         - name: NODE_ENV
           value: sprint
-        image: gcr.io/b2b-partner-platform-dev/vat-calculation-service
+        image: b2b-vat-calculation-service
         ports:
         - containerPort: 3000
         volumeMounts:

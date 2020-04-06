@@ -21,7 +21,7 @@ spec:
         env:
         - name: NODE_ENV
           value: sprint
-        image: gcr.io/b2b-partner-platform-dev/b2b-wave-service
+        image: b2b-wave-service
         ports:
         - containerPort: 3000
         volumeMounts:

@@ -18,8 +18,7 @@ spec:
       serviceAccountName: b2b
       containers:
       - name: admin-portal
-        image: busybox
-        command: ["sleep", "1000000"] ## TO BE REMOVED
+        image: b2b-admin-portal
         ports:
         - containerPort: 3000
         env:
