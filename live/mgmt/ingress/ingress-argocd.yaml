@@ -6,7 +6,7 @@ metadata:
   annotations:
     kubernetes.io/ingress.global-static-ip-name: argocd
     networking.gke.io/managed-certificates: argocd-ingress
-    kubernetes.io/ingress.allow-http: "false"
+    #kubernetes.io/ingress.allow-http: "false"
 spec:
   rules:
   - host: argocd.vidaxl.beer
