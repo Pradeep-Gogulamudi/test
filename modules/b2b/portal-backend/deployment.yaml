@@ -41,5 +41,5 @@ spec:
           timeoutSeconds: 10
       volumes:
       - name: configmap
-        configMap:
-          name: portal-backend-cm
+        secret:
+          secretName: portal-cm-secret

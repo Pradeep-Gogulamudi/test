@@ -4,6 +4,8 @@ kind: Kustomization
 resources:
 - ../../../../../../../../modules/b2b
 - configmap.yaml
+- portal-cm-ss.yaml
+- wave-cm-ss.yaml
 
 commonLabels:
   env: test

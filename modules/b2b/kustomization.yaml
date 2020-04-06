@@ -5,6 +5,9 @@ resources:
   - ns.yaml
   - backend-config.yaml
   - admin-portal
-  #- admin-portal-backend
+  - admin-portal-backend
+  - file-assets
   - portal
-  #- portal-backend
+  - portal-backend
+  - vat-calculation
+  - wave

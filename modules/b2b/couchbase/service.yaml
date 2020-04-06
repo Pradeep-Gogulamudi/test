@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: couchbase-service
+  namespace: b2b-portal
+spec:
+  selector:
+    app: couchbase
+  ports:
+  - name: "28362"
+    port: 28362
+    targetPort: 3000
+  type: NodePort

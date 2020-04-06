@@ -1,10 +1,19 @@
+---
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: admin-portalservice-cm
+  namespace: b2b
+  name: admin-portal-cm
+data:
+    b2bPortalService: "http://portal-backend:28363"
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: admin-portal-backend-cm
   namespace: b2b
   labels:
-    app: admin-portalservice
+    app: admin-portal-backend
 data:
   sprint.json: |
     {
@@ -16,4 +25,49 @@ data:
         "URL": "https://sandbox.b2b.vidaxl.com/"
       },
       "apmServerUrl":"http://apm-service:8200"
+    }
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: file-assets-cm
+  namespace: b2b
+  labels:
+    app: file-assets
+data:
+  sprint.json: |
+    {
+      "GLUSTER_ASSET_PATH": "/mnt/b2b-assets/",
+      "apmServerUrl":"http://apm-service:8200/"
+    }
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: vat-calculator-cm
+  namespace: b2b
+  labels:
+    app: vat-calculator
+data:
+  sprint.json: |
+    {
+      "apmServerUrl":"http://apm-service:8200/"
+    }
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: wave-cm
+  namespace: b2b
+  labels:
+    app: wave
+data:
+  sprint.json: |
+    {
+      "B2B_WAVE": {
+        "URL": "https://sandbox.b2b.vidaxl.com/api/",
+        "APP_CODE": "habatradingbvtest",
+        "API_TOKEN": "24568b2b-1a7d-4cd7-a31c-e034c77442a8"
+      },
+      "apmServerUrl":"http://apm-service:8200/"
     }

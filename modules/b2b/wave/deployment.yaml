@@ -28,5 +28,5 @@ spec:
           mountPath:  app/src/config
       volumes:
       - name: configmap
-        configMap:
-          name: wave-cm
+        secret:
+          secretName: wave-cm-secret
