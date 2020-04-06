@@ -4,6 +4,7 @@ kind: Kustomization
 resources:
   - ns.yaml
   - backend-config.yaml
+  - serviceaccount.yaml
   - admin-portal
   - admin-portal-backend
   - file-assets

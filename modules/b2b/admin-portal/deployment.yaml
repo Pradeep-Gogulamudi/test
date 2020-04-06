@@ -15,6 +15,7 @@ spec:
       labels:
         app: admin-portal
     spec:
+      serviceAccountName: b2b
       containers:
       - name: admin-portal
         image: busybox

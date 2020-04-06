@@ -15,6 +15,7 @@ spec:
       labels:
         app: couchbase
     spec:
+      serviceAccountName: b2b
       containers:
       - name: couchbase
         env:

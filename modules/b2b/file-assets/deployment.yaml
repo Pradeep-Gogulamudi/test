@@ -15,6 +15,7 @@ spec:
       labels:
         app: file-assets
     spec:
+      serviceAccountName: b2b
       containers:
       - name: file-assets
         env:

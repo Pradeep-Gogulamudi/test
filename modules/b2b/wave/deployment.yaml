@@ -15,6 +15,7 @@ spec:
       labels:
         app: wave
     spec:
+      serviceAccountName: b2b
       containers:
       - name: wave
         env:
