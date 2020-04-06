@@ -8,9 +8,8 @@ metadata:
   namespace: couchbase
   labels:
     app: couchbase-db
-  annotations:
-    service.alpha.kubernetes.io/tolerate-unready-endpoints: "true"
 spec:
+  publishNotReadyAddresses: true
   clusterIP: None
   ports:
   - name: http

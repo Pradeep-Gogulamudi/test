@@ -13,14 +13,11 @@ spec:
   updateStrategy:
     type: RollingUpdate
   serviceName: "couchbase-db"
-  replicas: ${REPLICAS}
+  replicas: 3
   template:
     metadata:
       labels:
         app: couchbase-db
-      annotations:
-        prometheus.io/scrape: "true"
-        prometheus.io/port: "9119"
     spec:
       affinity:
         podAntiAffinity:
@@ -41,15 +38,15 @@ spec:
           privileged: true
       containers:
       - name: couchbase-db
-        image: travix/k8s-couchbase-6.0-community:latest
+        image:gcr.io/vdxl-mgmt-01/b2b-couchbase-db-service
         imagePullPolicy: Always
         resources:
           limits:
-            cpu: ${CPU_LIMIT}
-            memory: ${MEMORY_LIMIT}
+            cpu: 2
+            memory: 2048Mi
           requests:
-            cpu: ${CPU_REQUEST}
-            memory: ${MEMORY_REQUEST}
+            cpu: 1
+            memory: 2048Mi
         ports:
         - name: http
           containerPort: 8091
@@ -100,11 +97,15 @@ spec:
         - name: "APP_NAME"
           value: "couchbase-db"
         - name: "RAM_SIZE_MB"
-          value: "${RAM_SIZE_MB}"
+          value: 2048
         - name: "REBALANCE_ON_NODE_ADDITION"
           value: "1"
         - name: "SERVICES"
-          value: "${SERVICES}"
+          value:
+          - data
+          - index
+          - query
+          - fts
         livenessProbe:
           exec:
             command: ['sh', '-c', '/liveness.sh']
@@ -123,45 +124,13 @@ spec:
         volumeMounts:
         - name: couchbase-db-data
           mountPath: /opt/couchbase/var
-      - name: couchbase-db-exporter
-        image: travix/prometheus_couchbase_exporter:latest
-        imagePullPolicy: Always
-        env:
-        - name: "COUCHBASE_URL"
-          value: "http://127.0.0.1"
-        - name: "COUCHBASE_PORT"
-          value: "8091"
-        - name: "COUCHBASE_USERNAME"
-          value: "Administrator"
-        - name: "COUCHBASE_PASSWORD"
-          valueFrom:
-            secretKeyRef:
-              name: couchbase-db-secrets
-              key: couchbase-password
-        readinessProbe:
-          tcpSocket:
-            port: 9119
-          initialDelaySeconds: 10
-          timeoutSeconds: 15
-          failureThreshold: 10
-        resources:
-          requests:
-            cpu: 200m
-            memory: 100Mi
-          limits:
-            cpu: 500m
-            memory: 200Mi
-        ports:
-        - name: metrics
-          containerPort: 9119
   volumeClaimTemplates:
   - metadata:
       name: couchbase-db-data
       namespace: couchbase
-      annotations:
-        volume.beta.kubernetes.io/storage-class: "${STORAGE_CLASS}"
     spec:
       accessModes: [ "ReadWriteOnce" ]
+      storageClassName: slow
       resources:
         requests:
-          storage: ${STORAGE_SIZE}
+          storage: 5Gi
