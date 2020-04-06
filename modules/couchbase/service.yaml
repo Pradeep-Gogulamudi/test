@@ -2,7 +2,7 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: couchbase-db
+  name: couchbase-db-service
   namespace: couchbase
   labels:
     app: couchbase
@@ -21,4 +21,4 @@ spec:
     targetPort: https
     protocol: TCP
   selector:
-    app: couchbase
+    app: couchbase-db

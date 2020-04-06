@@ -4,7 +4,7 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: couchbase-db
+  name: couchbase-db-sdk
   namespace: couchbase
   labels:
     app: couchbase-db
