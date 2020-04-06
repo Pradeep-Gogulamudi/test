@@ -6,7 +6,7 @@ metadata:
   namespace: argocd
 spec:
   domains:
-    - argocd.vdxl.cts-gcp.com
+    - argocd.vidaxl.beer
 ---
 apiVersion: networking.gke.io/v1beta1
 kind: ManagedCertificate
@@ -15,4 +15,4 @@ metadata:
   namespace: atlantis
 spec:
   domains:
-    - atlantis.vdxl.cts-gcp.com
+    - atlantis.vidaxl.beer

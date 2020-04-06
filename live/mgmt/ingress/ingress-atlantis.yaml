@@ -9,7 +9,7 @@ metadata:
     kubernetes.io/ingress.allow-http: "false"
 spec:
   rules:
-  - host: atlantis.vdxl.cts-gcp.com
+  - host: atlantis.vidaxl.beer
     http:
       paths:
       - backend:

@@ -9,7 +9,7 @@ metadata:
     kubernetes.io/ingress.allow-http: "false"
 spec:
   rules:
-  - host: argocd.vdxl.cts-gcp.com
+  - host: argocd.vidaxl.beer
     http:
       paths:
       - backend:
