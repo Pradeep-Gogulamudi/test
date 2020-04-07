@@ -5,6 +5,7 @@ resources:
 - ../../../../../../../../modules/b2b
 - configmap.yaml
 - portal-cm-ss.yaml
+- portal-backend-cm-ss.yaml
 - wave-cm-ss.yaml
 
 commonLabels:
