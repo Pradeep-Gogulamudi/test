@@ -22,7 +22,7 @@ spec:
       tolerations:
       - key: "private-databases"
         operator: "Exists"
-        effect: "PREFER_NO_SCHEDULE"
+        effect: "PreferNoSchedule"
       affinity: 
         podAntiAffinity:
           requiredDuringSchedulingIgnoredDuringExecution:
