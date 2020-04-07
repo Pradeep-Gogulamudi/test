@@ -42,4 +42,4 @@ spec:
       volumes:
       - name: configmap
         secret:
-          secretName: portal-cm-secret
+          secretName: portal-backend-cm-secret
