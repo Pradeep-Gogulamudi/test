@@ -21,7 +21,7 @@ spec:
     spec:
       tolerations:
       - key: "private-databases"
-        operator: "Exists"
+        operator: "Equal"
         effect: "PreferNoSchedule"
       affinity: 
         podAntiAffinity:
@@ -47,10 +47,10 @@ spec:
         resources:
           limits:
             cpu: 2
-            memory: 2048Mi
+            memory: 4096Mi
           requests:
             cpu: 1
-            memory: 2048Mi
+            memory: 4096Mi
         ports:
         - name: http
           containerPort: 8091
@@ -103,7 +103,7 @@ spec:
         - name: "RAM_SIZE_MB"
           value: "2048"
         - name: "REBALANCE_ON_NODE_ADDITION"
-          value: "1"
+          value: "0"
         - name: "SERVICES"
           value: "data, index, query, fts"
         livenessProbe:
