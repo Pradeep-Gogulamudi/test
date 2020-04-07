@@ -19,7 +19,11 @@ spec:
       labels:
         app: couchbase-db
     spec:
-      affinity:
+      tolerations:
+      - key: "private-databases"
+        operator: "Exists"
+        effect: "PreferNoSchedule"
+      affinity: 
         podAntiAffinity:
           requiredDuringSchedulingIgnoredDuringExecution:
           - labelSelector:
@@ -38,7 +42,7 @@ spec:
           privileged: true
       containers:
       - name: couchbase-db
-        image: gcr.io/vdxl-mgmt-01/b2b-couchbase-db-service
+        image: gcr.io/vdxl-mgmt-01/couchbase:6.5.0
         imagePullPolicy: Always
         resources:
           limits:
@@ -97,11 +101,11 @@ spec:
         - name: "APP_NAME"
           value: "couchbase-db"
         - name: "RAM_SIZE_MB"
-          value: 2048
+          value: "2048"
         - name: "REBALANCE_ON_NODE_ADDITION"
           value: "1"
         - name: "SERVICES"
-          value: ['data', 'index', 'query', 'fts']
+          value: "data, index, query, fts"
         livenessProbe:
           exec:
             command: ['sh', '-c', '/liveness.sh']
@@ -126,7 +130,7 @@ spec:
       namespace: couchbase
     spec:
       accessModes: [ "ReadWriteOnce" ]
-      storageClassName: slow
+      storageClassName: standard
       resources:
         requests:
           storage: 5Gi
