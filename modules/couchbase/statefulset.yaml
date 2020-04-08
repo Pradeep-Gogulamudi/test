@@ -86,7 +86,7 @@ spec:
         - name: "AUTOFAILOVER_TIMEOUT"
           value: "60"
         - name: "DISCOVERY_SERVICE"
-          value: "couchbase-db-0.couchbase-db.couchbase.svc.cluster.local"
+          value: "127.0.0.1"
         - name: "FTS_RAM_SIZE_MB"
           value: "256"
         - name: "INDEX_RAM_SIZE_MB"
