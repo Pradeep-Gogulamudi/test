@@ -3,6 +3,8 @@ kind: Application
 metadata:
   name: b2b
   namespace: argocd
+  labels:
+    app: b2b
 spec:
   destination:
     namespace: b2b

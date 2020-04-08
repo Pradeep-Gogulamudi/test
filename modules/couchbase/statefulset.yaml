@@ -93,6 +93,11 @@ spec:
           value: "256"
         - name: "USER"
           value: "Administrator"
+        - name: "CB_REST_PASSWORD"
+          valueFrom:
+            secretKeyRef:
+              name: couchbase-db-secrets
+              key: couchbase-password
         - name: "PASSWORD"
           valueFrom:
             secretKeyRef:
@@ -105,7 +110,7 @@ spec:
         - name: "REBALANCE_ON_NODE_ADDITION"
           value: "0"
         - name: "SERVICES"
-          value: "data, index, query, fts"
+          value: "data,index,query"
         livenessProbe:
           exec:
             command: ['sh', '-c', '/liveness.sh']
