@@ -9,25 +9,6 @@ data:
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: admin-portal-backend-cm
-  namespace: b2b
-  labels:
-    app: admin-portal-backend
-data:
-  sprint.json: |
-    {
-      "COUCHBASE_SERVICE_URL": "http://couchbase-service:28362/v1/b2b/",
-      "B2B_WAVE_SERVICE_URL": "http://wave-service:28364/28337/v1/vat",
-      "GLUSTER_ASSET_URL": "http://file-assets-service:28361/v1/assets",
-      "IPN_POST_URL": "https://ipnpb.sandbox.paypal.com/cgi-bin/webscr",
-      "B2B_WAVE": {
-        "URL": "https://sandbox.b2b.vidaxl.com/"
-      }
-    }
----
-apiVersion: v1
-kind: ConfigMap
-metadata:
   name: file-assets-cm
   namespace: b2b
   labels:

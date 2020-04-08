@@ -29,5 +29,5 @@ spec:
           mountPath:  app/src/config
       volumes:
       - name: configmap
-        configMap:
-          name: couchbase-cm
+        secret:
+          secretName: couchbase-db-cm-secret
