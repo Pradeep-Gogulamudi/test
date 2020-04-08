@@ -29,6 +29,11 @@ spec:
         env:
         - name: WORDPRESS_DB_HOST
           value: "127.0.0.1:3306"
+        - name: WORDPRESS_DB_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: wp-db-secret
+              value: WORDPRESS_DB_PASSWORD
         envFrom:
         - configMapRef:
             name: wordpress-cm
