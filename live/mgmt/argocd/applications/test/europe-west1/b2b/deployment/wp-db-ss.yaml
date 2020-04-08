@@ -1,0 +1,16 @@
+apiVersion: bitnami.com/v1alpha1
+kind: SealedSecret
+metadata:
+  creationTimestamp: null
+  name: wp-db-secret
+  namespace: b2b
+spec:
+  encryptedData:
+    WORDPRESS_DB_PASSWORD: AgCyy9xmTqpk1CKto5nxhi0r+WHR5X0NZvPv6RabWG098Ma83v3+zQi/0xGwQaZSoCXNPVKQ2c9NMD+t7m4icqbWcvXc7bCqn85TZfjerBipGRh3NQixLrIo4BcKMJWtx8fO+xfLTZEYbNM+XOI8CRIkBqOL3wXgeA1ZiuV+k9+2sh7na2kOvXc5VCPVrpCCp+9ygb1XsdlJCVTHlCVB4WtRZ4aX1S+Ze1j8edA8PBz96YQ+Xz17aBri5WgiPO0nToV5s1IuF/xYqXSh966dkN6KahikmGXdP6VyA1XaKh/XY2XNgEBT6Ed39zicv1olwWtKOamBCBUXVInBM9Ya74yAW1VsZapjkLwIo7+gneFjDwtiQ3cqT/ZvVmB/usLUgcttRpze76ZQKEDXW1/p4iFb72hG+AITOYbuM9en7wPdCSl+qrdIz6JqmN+cjgFVU/+ihZ/vaKdy3zZOvMYaJeZCWw9FL/jTKezPrT0x4+fTLsRTjR/m+y+uM1lLDTx0NGqDKUwyU+e6o+++eaKbqZcIIqPgf95n54CrqzF74Ft4a3QAE+5wicdxgaWQixjTxzg2Y7bh3kIxDz6pX3HxWyH8dBKc+S+eyj2sJS+hlGaJmghbceycCb8oOrN4rPp/iPhlSlc1fyCxcxPbKRx0KwCjf7biqIySvS1Go/Zs6S830t9x947OtfpTp6A9JECuocTL5pFsCmIOrZaWEyYHqL4EenUi+Q==
+  template:
+    metadata:
+      creationTimestamp: null
+      name: wp-db-secret
+      namespace: b2b
+status: {}
+

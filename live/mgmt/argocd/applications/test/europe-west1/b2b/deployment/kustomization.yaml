@@ -7,6 +7,7 @@ resources:
 - portal-cm-ss.yaml
 - portal-backend-cm-ss.yaml
 - wave-cm-ss.yaml
+- wp-db-ss.yaml
 
 commonLabels:
   env: test

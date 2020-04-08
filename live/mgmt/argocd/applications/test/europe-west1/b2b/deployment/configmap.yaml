@@ -59,6 +59,15 @@ apiVersion: v1
 kind: ConfigMap
 metadata:
   namespace: b2b
+  name: wordpress-cm
+data:
+  WORDPRESS_DB_USER: b2b
+  WORDPRESS_DB_NAME: wordpress
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  namespace: b2b
   name: csql-cm
 data:
   CLOUDSQL_PROXY_CONN_STR: "vdxl-test-b2b-01:europe-west1:b2b-2ofu"

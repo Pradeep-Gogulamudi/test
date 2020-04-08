@@ -1,19 +1,17 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  labels:
+  labels: &Labels
     app: wordpress
   name: wordpress
   namespace: b2b
 spec:
   replicas: 1
   selector:
-    matchLabels:
-      app: wordpress
+    matchLabels: *Labels
   template:
     metadata:
-      labels:
-        app: wordpress
+      labels: *Labels
     spec:
       serviceAccountName: b2b
       containers:
@@ -31,6 +29,9 @@ spec:
         env:
         - name: WORDPRESS_DB_HOST
           value: "127.0.0.1:3306"
+        envFrom:
+        - configMapRef:
+            name: wordpress-cm
         ports:
         - containerPort: 80
           name: wordpress
