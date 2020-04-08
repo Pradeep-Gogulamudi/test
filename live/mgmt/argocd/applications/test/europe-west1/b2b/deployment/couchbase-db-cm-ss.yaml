@@ -1,0 +1,16 @@
+apiVersion: bitnami.com/v1alpha1
+kind: SealedSecret
+metadata:
+  creationTimestamp: null
+  name: couchbase-db-cm-secret
+  namespace: b2b
+spec:
+  encryptedData:
+    sprint.json: AgDJpxQBu41VxYBerZA3/o0db8JIGdelZ5TsZu7AJLtv0PFpO8oLHhsltsghKcW4dul/O4Ge45c9UJa5K9tH05c5ZSrxjy03zIF1JJFXlh48RntMC6YT5RY8sByE3zPCKqtURiHxbSxkZ17nhm/pu5sPpX7w7Zt2+9+T6KkCKZfLFs+tM5dAtzz20uIp0DjuxmiFmPmHMu2sqwHTENj60kDA9p2FWoGsZNxXTxwYC34iWlXuii2wVFbUqooQdIx/CIi58ZW7nWVzKxW3/BxCDNY7DEEVv4KaPoFdkojMpi2Mw/2A1Y/EQ36ur3OrnlfNL0kqvNKV44kXdZu2wiSFBNT/qavvLIEF3R+0OkNPQbs61qTulmZTp4zTq+dbQTNuB8J+xzrpy4N13PTPKaI5r4Qd5YxHpwTV1qnSpuW9ieP37WDOyicXVr+svZCEI8WOVALhFigM16RNHh8ku8X6BGQjNp1IrfGd61LBxOnl4PpkANEnpjZZPnCUTwLeYx313daEg9dpiRwJlKKaMwj4piKvLubI6XHx1JhzfOFeabcSAJbO17cdYvO15CGbTvWBfVBgT13/CjNVyI7KFPwuYrU1gaZUXquk2xLLw2AHNk7rLcP4nTFAcgsL7o+9+jzlzXFCXo8SwQut8BctN23WY/PAB1eWdot/SSnukIhs4RyQrfIUo7lc0yBS2iYMS3OP+SzfDPwnEIbzZ/r5vd2aLPwZAWNhO3GG7ligCTXZRG90bvE03Yw+ygm7IY0pdSUc0WjsBkex4pW/OHgu7XGQnZGxlJMi2XJNh8s+BpNWdhUNkx9mkUyb5QWbXPQWSKdj1Wj4zRZ8PSrQVj++LsA9QI0+R3BPMVxmb0Y4fz1/XQ+2VoLQH0No4daWdPEjdi7DriAG00lq/GYutfmofvT/Ze/ZBAsvEyWXp2t8TZJyZRE=
+  template:
+    metadata:
+      creationTimestamp: null
+      name: couchbase-db-cm-secret
+      namespace: b2b
+status: {}
+
