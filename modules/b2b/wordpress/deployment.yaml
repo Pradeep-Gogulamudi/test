@@ -33,7 +33,7 @@ spec:
           valueFrom:
             secretKeyRef:
               name: wp-db-secret
-              value: WORDPRESS_DB_PASSWORD
+              key: WORDPRESS_DB_PASSWORD
         envFrom:
         - configMapRef:
             name: wordpress-cm
