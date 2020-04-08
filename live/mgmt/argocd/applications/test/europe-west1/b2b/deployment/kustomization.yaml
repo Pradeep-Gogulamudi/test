@@ -5,6 +5,7 @@ resources:
 - ../../../../../../../../modules/b2b
 - configmap.yaml
 - portal-cm-ss.yaml
+- admin-portal-backend-cm-ss.yaml
 - portal-backend-cm-ss.yaml
 - wave-cm-ss.yaml
 - wp-db-ss.yaml
