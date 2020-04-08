@@ -12,7 +12,7 @@ spec:
       app: couchbase-db
   updateStrategy:
     type: RollingUpdate
-  serviceName: "couchbase-db"
+  serviceName: "couchbase-db-discovery"
   replicas: 3
   template:
     metadata:
