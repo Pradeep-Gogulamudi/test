@@ -21,7 +21,7 @@ spec:
         image: gce-proxy
         imagePullPolicy: IfNotPresent
         command: ["/cloud_sql_proxy",
-                  "-instances=$(CLOUDSQL_PROXY_CONN_STR)",
+                  "-instances=$(CLOUDSQL_PROXY_CONN_STR)=tcp:3306",
                   "-ip_address_types=PRIVATE"]
         envFrom:
         - configMapRef:
