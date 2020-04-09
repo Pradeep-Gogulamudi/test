@@ -28,7 +28,7 @@ metadata:
   name: couchbase-ui
   namespace: b2b-couchbase
   annotations:
-    cloud.google.com/app-protocols: '{"http":"HTTP"}'
+    cloud.google.com/app-protocols: '{"nginx-http":"HTTP"}'
     beta.cloud.google.com/backend-config: '{"nginx-http": {"80":"b2b-couchbase-backend-secure"}}'
 spec:
   type: NodePort
