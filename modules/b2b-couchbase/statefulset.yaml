@@ -60,28 +60,51 @@ spec:
           containerPort: 8092
         - name: query_port
           containerPort: 8093
+        - name: fts_port
         - containerPort: 8094
+        - name: indexer_admin_port
         - containerPort: 9100
+        - name: index_scan_port
         - containerPort: 9101
+        - name: indexer_http_port
         - containerPort: 9102
+        - name: indexer_stinit_port
         - containerPort: 9103
+        - name: indexer_stcatchup_port
         - containerPort: 9104
+        - name: indexer_stmaint_port
         - containerPort: 9105
+        - name: xdcr_rest_port
         - containerPort: 9998
+        - name: projector_port
         - containerPort: 9999
+        - name: memcached_ssl_port
         - containerPort: 11207
+        - name: memcached_dedicated_port 
         - containerPort: 11209
+        - name: memcached_port
         - containerPort: 11210
+        - name: client-to-node-port
         - containerPort: 11211
+        - name: client-to-node-port
         - containerPort: 11214
+        - name: 
         - containerPort: 11215
         - name: https
-          containerPort: 18091
+        - containerPort: 18091
+        - name: ssl_capi_port
         - containerPort: 18092
+        - name: ssl_query_port
         - containerPort: 18093
+        - name: Cluster Management Exchange
         - containerPort: 21100
+        - name: ssl_query_port
         - containerPort: 21101
+        - name: Cluster Management Exchange
         - containerPort: 21299
+        envFrom:
+          - configMapRef:
+              name: configmap-name
         env:
         - name: "AUTOFAILOVER_TIMEOUT"
           value: "60"
