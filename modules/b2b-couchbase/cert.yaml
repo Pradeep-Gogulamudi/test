@@ -1,0 +1,8 @@
+apiVersion: networking.gke.io/v1beta1
+kind: ManagedCertificate
+metadata:
+  name: b2b-couch-ingress
+  namespace: b2b-couchbase
+spec:
+  domains:
+    - b2b-couchbase.vdxl.cts-gcp.com
