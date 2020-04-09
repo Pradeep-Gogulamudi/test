@@ -129,8 +129,13 @@
         - name: nginx-proxy
           image: nginx
           ports:
-            - name: nginx-http
-              containerPort: 80
+          - name: nginx-http
+            containerPort: 80
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 80
+              scheme: HTTP
           volumeMounts:
             - mountPath: /etc/nginx/nginx.conf
               name: nginx-conf-volume

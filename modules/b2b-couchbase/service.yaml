@@ -27,16 +27,14 @@ kind: Service
 metadata:
   name: couchbase-ui
   namespace: b2b-couchbase
-  labels:
-    app: couchbase-db
   annotations:
     cloud.google.com/app-protocols: '{"http":"HTTP"}'
-    beta.cloud.google.com/backend-config: '{"ports": {"80":"b2b-couchbase-backend-secure"}}'
+    beta.cloud.google.com/backend-config: '{"nginx-http": {"80":"b2b-couchbase-backend-secure"}}'
 spec:
   type: NodePort
   sessionAffinity: ClientIP
   ports:
-  - name: http
+  - name: nginx-http
     port: 80
     protocol: TCP
   selector:
