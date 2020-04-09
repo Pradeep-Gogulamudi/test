@@ -1,10 +1,10 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: b2b_couchbase
+  name: b2b-couchbase
   namespace: argocd
   labels:
     app: b2b
 spec:
   destination:
-    namespace: b2b_couchbase
+    namespace: b2b-couchbase

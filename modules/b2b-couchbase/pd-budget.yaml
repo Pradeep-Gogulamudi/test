@@ -3,7 +3,7 @@ apiVersion: policy/v1beta1
 kind: PodDisruptionBudget
 metadata:
   name: couchbase-db
-  namespace: b2b_couchbase
+  namespace: b2b-couchbase
   labels:
     app: couchbase-db
 spec:
