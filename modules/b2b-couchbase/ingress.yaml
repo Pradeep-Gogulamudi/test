@@ -13,5 +13,5 @@ spec:
     http:
       paths:
       - backend:
-          serviceName: http
+          serviceName: couchbase-ui
           servicePort: 8091

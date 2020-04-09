@@ -6,8 +6,6 @@ metadata:
   namespace: b2b-couchbase
   labels:
     app: couchbase-db
-  # annotations:
-  #   cloud.google.com/load-balancer-type: "Internal"
 spec:
   publishNotReadyAddresses: true
   clusterIP: None
@@ -24,25 +22,27 @@ spec:
   selector:
     app: couchbase-db
 ---
-# apiVersion: v1
-# kind: Service
-# metadata:
-#   name: couchbase-ui
-#   namespace: b2b-couchbase
-#   labels:
-#     app: couchbase-db
-# spec:
-#   publishNotReadyAddresses: true
-#   type: LoadBalancer
-#   sessionAffinity: ClientIP
-#   ports:
-#   - name: http
-#     port: 8091
-#     targetPort: http
-#     protocol: TCP
-#   - name: https
-#     port: 18091
-#     targetPort: https
-#     protocol: TCP
-#   selector:
-#     app: couchbase-db
+apiVersion: v1
+kind: Service
+metadata:
+  name: couchbase-ui
+  namespace: b2b-couchbase
+  annotations:
+    cloud.google.com/app-protocols: '{"http":"HTTP"}'
+    beta.cloud.google.com/backend-config: '{"ports": {"80":"b2b-couchbase-backend-secure"}}'
+spec:
+  #publishNotReadyAddresses: true
+  type: NodePort
+  #sessionAffinity: ClientIP
+  ports:
+  - name: http
+    port: 8091
+    targetPort: http
+    protocol: TCP
+  - name: https
+    port: 18091
+    targetPort: https
+    protocol: TCP
+  selector:
+    app: couchbase-db
+...

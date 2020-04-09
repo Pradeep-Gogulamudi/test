@@ -1,8 +1,8 @@
 apiVersion: cloud.google.com/v1beta1
 kind: BackendConfig
 metadata:
-  namespace: argocd
-  name: argocd-backend-secure
+  namespace: b2b-couchbase
+  name: b2b-couchbase-backend-secure
 spec:
   securityPolicy:
      name: "ingress-security-policy"
