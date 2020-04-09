@@ -38,11 +38,11 @@ spec:
   - name: http
     port: 8091
     targetPort: 8091
-    protocol: TCP
+    protocol: HTTP
   - name: https
     port: 18091
     targetPort: 18091
-    protocol: TCP
+    protocol: HTTPS
   selector:
     app: couchbase-db
 ...
