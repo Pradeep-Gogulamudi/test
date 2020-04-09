@@ -126,6 +126,8 @@
           volumeMounts:
           - name: couchbase-db-data
             mountPath: /opt/couchbase/var
+        - name: nginx-proxy
+          image: nginx
     volumeClaimTemplates:
     - metadata:
         name: couchbase-db-data
