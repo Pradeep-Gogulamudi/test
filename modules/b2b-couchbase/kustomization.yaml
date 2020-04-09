@@ -13,7 +13,8 @@ resources:
 - ingress.yaml
 
 configMapGenerator:
-    - files:
-      - nginx.conf
-      name: nginx-conf
+- name: nginx-conf
+  namespace: b2b-couchbase
+  files:
+    - nginx.conf
     
