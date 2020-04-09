@@ -130,9 +130,9 @@
           image: nginx
           volumeMounts:
             - mountPath: /etc/nginx/nginx.conf
-              name: nginx-conf
+              name: nginx-conf-volume
         volumes:
-          - name: nginx-conf
+          - name: nginx-conf-volume
             configMap:
               name: nginx-conf 
     volumeClaimTemplates:
