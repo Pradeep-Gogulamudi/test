@@ -38,7 +38,7 @@ spec:
   - name: http
     port: 8091
     targetPort: 8091
-    protocol: HTTP
+    protocol: TCP
   - name: https
     port: 18091
     targetPort: 18091
