@@ -42,7 +42,7 @@ spec:
   - name: https
     port: 18091
     targetPort: 18091
-    protocol: HTTPS
+    protocol: TCP
   selector:
     app: couchbase-db
 ...
