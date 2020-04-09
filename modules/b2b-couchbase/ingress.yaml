@@ -9,7 +9,7 @@ metadata:
   namespace: b2b-couchbase
 spec:
   rules:
-  - host: b2b.couch.cts-gcp.com
+  - host: b2b-couchbase.vdxl.cts-gcp.com
     http:
       paths:
       - backend:
