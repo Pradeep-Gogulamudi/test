@@ -131,6 +131,7 @@
           volumeMounts:
             - mountPath: /etc/nginx/nginx.conf
               name: nginx-conf-volume
+              subPath: nginx.conf
         volumes:
           - name: nginx-conf-volume
             configMap:
