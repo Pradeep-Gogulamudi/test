@@ -3,15 +3,15 @@ kind: Ingress
 metadata:
   annotations:
     kubernetes.io/ingress.allow-http: "true"
-    kubernetes.io/ingress.global-static-ip-name: couchbase
-    networking.gke.io/managed-certificates: argocd-ingress
-  name: argocd-ingress
-  namespace: argocd
+    kubernetes.io/ingress.global-static-ip-name: b2b-couchbase
+    networking.gke.io/managed-certificates: b2b-couch-ingress
+  name: b2b-couch-ingress
+  namespace: b2b
 spec:
   rules:
-  - host: argocd.vidaxl.beer
+  - host: b2b.couch.cts-gcp.com
     http:
       paths:
       - backend:
-          serviceName: argocd-server
-          servicePort: argocd
+          serviceName: http
+          servicePort: 8091

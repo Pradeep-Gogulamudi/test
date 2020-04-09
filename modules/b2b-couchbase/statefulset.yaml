@@ -56,9 +56,9 @@ spec:
           containerPort: 4369
         - name: http
           containerPort: 8091
-        - name: capi_port
+        - name: capi-port
           containerPort: 8092
-        - name: query_port
+        - name: query-port
           containerPort: 8093
         - containerPort: 8094
         - containerPort: 9100
