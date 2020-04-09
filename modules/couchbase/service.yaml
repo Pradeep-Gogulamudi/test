@@ -23,3 +23,26 @@ spec:
     protocol: TCP
   selector:
     app: couchbase-db
+---
+# apiVersion: v1
+# kind: Service
+# metadata:
+#   name: couchbase-ui
+#   namespace: couchbase
+#   labels:
+#     app: couchbase-db
+# spec:
+#   publishNotReadyAddresses: true
+#   type: LoadBalancer
+#   sessionAffinity: ClientIP
+#   ports:
+#   - name: http
+#     port: 8091
+#     targetPort: http
+#     protocol: TCP
+#   - name: https
+#     port: 18091
+#     targetPort: https
+#     protocol: TCP
+#   selector:
+#     app: couchbase-db

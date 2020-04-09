@@ -1,0 +1,17 @@
+apiVersion: extensions/v1beta1
+kind: Ingress
+metadata:
+  annotations:
+    kubernetes.io/ingress.allow-http: "true"
+    kubernetes.io/ingress.global-static-ip-name: couchbase
+    networking.gke.io/managed-certificates: argocd-ingress
+  name: argocd-ingress
+  namespace: argocd
+spec:
+  rules:
+  - host: argocd.vidaxl.beer
+    http:
+      paths:
+      - backend:
+          serviceName: argocd-server
+          servicePort: argocd
