@@ -31,9 +31,9 @@ metadata:
     cloud.google.com/app-protocols: '{"http":"HTTP"}'
     beta.cloud.google.com/backend-config: '{"ports": {"80":"b2b-couchbase-backend-secure"}}'
 spec:
-  #publishNotReadyAddresses: true
+  publishNotReadyAddresses: true
   type: NodePort
-  #sessionAffinity: ClientIP
+  sessionAffinity: ClientIP
   ports:
   - name: http
     port: 8091
