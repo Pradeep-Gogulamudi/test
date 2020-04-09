@@ -11,3 +11,9 @@ resources:
 - secrets.yaml
 - statefulset.yaml
 - ingress.yaml
+
+configMapGenerator:
+    - files:
+      - nginx.conf
+      name: nginx-conf
+    

@@ -128,6 +128,14 @@
             mountPath: /opt/couchbase/var
         - name: nginx-proxy
           image: nginx
+          volumeMounts:
+            - mountPath: /etc/nginx/nginx.conf
+              name: nginx-conf
+              subPath: nginx.conf
+        volumes:
+          - name: nginx-server
+            configMap:
+              name: nginx-server 
     volumeClaimTemplates:
     - metadata:
         name: couchbase-db-data
