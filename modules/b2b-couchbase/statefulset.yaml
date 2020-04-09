@@ -133,9 +133,9 @@
               name: nginx-conf
               subPath: nginx.conf
         volumes:
-          - name: nginx-server
+          - name: nginx-conf
             configMap:
-              name: nginx-server 
+              name: nginx-conf 
     volumeClaimTemplates:
     - metadata:
         name: couchbase-db-data
