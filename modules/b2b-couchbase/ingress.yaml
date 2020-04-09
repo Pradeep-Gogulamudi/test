@@ -6,7 +6,7 @@ metadata:
     kubernetes.io/ingress.global-static-ip-name: b2b-couchbase
     networking.gke.io/managed-certificates: b2b-couch-ingress
   name: b2b-couch-ingress
-  namespace: b2b
+  namespace: b2b-couchbase
 spec:
   rules:
   - host: b2b.couch.cts-gcp.com

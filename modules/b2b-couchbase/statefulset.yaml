@@ -60,28 +60,48 @@ spec:
           containerPort: 8092
         - name: query-port
           containerPort: 8093
-        - containerPort: 8094
-        - containerPort: 9100
-        - containerPort: 9101
-        - containerPort: 9102
-        - containerPort: 9103
-        - containerPort: 9104
-        - containerPort: 9105
-        - containerPort: 9998
-        - containerPort: 9999
-        - containerPort: 11207
-        - containerPort: 11209
-        - containerPort: 11210
-        - containerPort: 11211
-        - containerPort: 11214
-        - containerPort: 11215
+        - name: fts-http-port
+          containerPort: 8094
+        - name: indexer-admin-port
+          containerPort: 9100
+        - name: indexer-scan-port
+          containerPort: 9101
+        - name: indexer-http-port
+          containerPort: 9102
+        - name: indexer-stinit-port
+          containerPort: 9103
+        - name: indexer-stcatchup-port
+          containerPort: 9104
+        - name: indexer-stmaint-port
+          containerPort: 9105
+        - name: xdcr-rest-port
+          containerPort: 9998
+        - name: projector-port
+          containerPort: 9999
+        - name: memcached-ssl-port
+          containerPort: 11207
+        - name: memcached-dedicated-port
+          containerPort: 11209
+        - name: memcached_port
+          containerPort: 11210
+        - name: old_memcached_port
+          containerPort: 11211
+        - name: ssl-xdcr0
+          containerPort: 11214
+        - name: ssl-xdcr1
+          containerPort: 11215
         - name: https
           containerPort: 18091
-        - containerPort: 18092
-        - containerPort: 18093
-        - containerPort: 21100
-        - containerPort: 21101
-        - containerPort: 21299
+        - name: ssl-capi-port
+          containerPort: 18092
+        - name: ssl-query-port 
+          containerPort: 18093
+        - name: node-data-exchange0
+          containerPort: 21100
+        - name: node-data-exchange1
+          containerPort: 21101
+        - name: node-data-exchange2
+          containerPort: 21299
         env:
         - name: "AUTOFAILOVER_TIMEOUT"
           value: "60"
