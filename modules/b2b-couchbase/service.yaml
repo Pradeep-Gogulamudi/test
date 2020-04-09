@@ -27,6 +27,8 @@ kind: Service
 metadata:
   name: couchbase-ui
   namespace: b2b-couchbase
+  labels:
+    app: couchbase-db
   annotations:
     cloud.google.com/app-protocols: '{"http":"HTTP"}'
     beta.cloud.google.com/backend-config: '{"ports": {"8091":"b2b-couchbase-backend-secure"}}'
