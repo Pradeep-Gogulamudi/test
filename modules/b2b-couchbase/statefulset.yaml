@@ -52,15 +52,19 @@ spec:
             cpu: 1
             memory: 4096Mi
         ports:
-        - name: epmd
-          containerPort: 4369
+        - containerPort: 4369
         - name: http
           containerPort: 8091
+<<<<<<< HEAD
         - name: capi_port
           containerPort: 8092
         - name: query_port
           containerPort: 8093
         - name: fts_port
+=======
+        - containerPort: 8092
+        - containerPort: 8093
+>>>>>>> 442122d74d0ce63333aaf54d9b4188660814f162
         - containerPort: 8094
         - name: indexer_admin_port
         - containerPort: 9100
