@@ -35,7 +35,7 @@ metadata:
 spec:
   type: NodePort
   externalTrafficPolicy: Cluster
-  sessionAffinity: None
+  sessionAffinity: Client
   ports:
   - name: nginx-http
     port: 80
