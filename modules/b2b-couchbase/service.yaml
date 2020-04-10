@@ -34,8 +34,8 @@ metadata:
     beta.cloud.google.com/backend-config: '{"ports": {"80":"b2b-couchbase-backend-secure"}}'
 spec:
   type: NodePort
-  externalTrafficPolicy: Cluster
-  sessionAffinity: Local
+  externalTrafficPolicy: Local
+  sessionAffinity: ClientIP
   ports:
   - name: nginx-http
     port: 80
