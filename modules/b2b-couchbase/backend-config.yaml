@@ -4,6 +4,11 @@ metadata:
   namespace: b2b-couchbase
   name: b2b-couchbase-backend-secure
 spec:
+  timeoutSec: 40
+  connectionDraining:
+    drainingTimeoutSec: 60
+  sessionAffinity:
+    affinityType: "CLIENT_IP"
   securityPolicy:
      name: "ingress-security-policy"
   cdn:
