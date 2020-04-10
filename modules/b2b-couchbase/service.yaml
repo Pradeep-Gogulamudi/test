@@ -31,9 +31,10 @@ metadata:
     app: couchbase-db
   annotations:
     cloud.google.com/app-protocols: '{"nginx-http":"HTTP"}'
-    beta.cloud.google.com/backend-config: '{"ports": {"nginx-http":"b2b-couchbase-backend-secure"}}'
+    beta.cloud.google.com/backend-config: '{"ports": {"80":"b2b-couchbase-backend-secure"}}'
 spec:
   type: NodePort
+  externalTrafficPolicy: Local
   sessionAffinity: ClientIP
   ports:
   - name: nginx-http
