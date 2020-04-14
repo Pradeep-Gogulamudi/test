@@ -1,0 +1,9 @@
+---
+    apiVersion: networking.gke.io/v1beta1
+    kind: ManagedCertificate
+    metadata:
+      name: b2b-portal-ingress
+      namespace: b2b
+    spec:
+      domains:
+        - b2b-portal.vdxl.cts-gcp.com
