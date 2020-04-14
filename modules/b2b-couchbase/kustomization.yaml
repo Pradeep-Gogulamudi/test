@@ -8,7 +8,6 @@ resources:
 #- pod-service.yaml
 - pd-budget.yaml
 - backend-config.yaml
-- secrets.yaml
 - statefulset.yaml
 - ingress.yaml
 
