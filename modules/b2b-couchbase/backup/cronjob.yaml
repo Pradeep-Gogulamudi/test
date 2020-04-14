@@ -2,6 +2,7 @@ kind: CronJob
 apiVersion: batch/v1beta1
 metadata:
   name: couchbase-cluster-backup-create
+  namespace: b2b-couchbase
 spec:
   schedule: "*/5 * * * *"
   jobTemplate:
@@ -11,7 +12,7 @@ spec:
           containers:
             #Delete backup-with-periodic-merge script so that new one can be pulled with each run
             - name: delete-script
-              image: couchbase/server:enterprise-6.5.0
+              image: couchbase/server:community-6.5.0
               command: ["rm", "/backups/backup-with-periodic-merge.sh"]
               volumeMounts:
                 - name: "couchbase-cluster-backup-volume"
@@ -19,21 +20,21 @@ spec:
           initContainers:
             #Download the backup script from the git repo
             - name: wget-backup-script
-              image: couchbase/server:enterprise-6.5.0
+              image: couchbase/server:community-6.5.0
               command: ["wget", "https://raw.githubusercontent.com/couchbaselabs/cboperator-hol/master/eks/cb-operator-guide/files/sh/backup-with-periodic-merge.sh", "-P", "/backups/."]
               volumeMounts:
                 - name: "couchbase-cluster-backup-volume"
                   mountPath: "/backups"
             #Change the mod of the backup script to execution
             - name: chmod-script
-              image: couchbase/server:enterprise-6.5.0
+              image: couchbase/server:community-6.5.0
               command: ["chmod", "700", "/backups/backup-with-periodic-merge.sh"]
               volumeMounts:
                 - name: "couchbase-cluster-backup-volume"
                   mountPath: "/backups"
             #Run the script so it can do a) Backup b) Compaction c) Merge with each snapshot
             - name: periodic-merge
-              image: couchbase/server:enterprise-6.5.0
+              image: couchbase/server:community-6.5.0
               command: ["sh", "-c" ,"/backups/backup-with-periodic-merge.sh --cluster cbdemo-srv.emart.svc"]
               volumeMounts:
                 - name: "couchbase-cluster-backup-volume"

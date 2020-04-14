@@ -8,7 +8,7 @@ spec:
     spec:
       containers:
         - name: backup-config
-          image: couchbase/server:enterprise-6.5.0
+          image: couchbase/server:community-6.5.0
           command: ["cbbackupmgr", "config", "--archive", "/backups", "--repo", "couchbase"]
           volumeMounts:
             - name: "couchbase-cluster-backup-volume"
