@@ -6,5 +6,5 @@ metadata:
   name: b2b-backendconfig
 spec:
   securityPolicy:
-    name: "b2b-ingress-security-policy"
+    name: "ingress-security-policy"
 
