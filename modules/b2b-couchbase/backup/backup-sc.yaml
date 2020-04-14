@@ -1,0 +1,13 @@
+# Create storage class for backup/restore operations
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: cb-backup-storage
+  namesoace: b2b-couchbase
+provisioner: kubernetes.io/gce-pd
+parameters:
+  type: pd-standard
+  fsType: xfs
+reclaimPolicy: Retain
+volumeBindingMode: WaitForFirstConsumer
+replication-type: none

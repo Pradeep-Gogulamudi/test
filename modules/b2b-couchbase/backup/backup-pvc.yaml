@@ -1,0 +1,12 @@
+kind: PersistentVolumeClaim
+apiVersion: v1
+metadata:
+  name: cb-backup-pvc
+  namespace: b2b-couchbase
+spec:
+  storageClassName: cb-backup-storage
+  resources:
+    requests:
+      storage: 50Gi
+  accessModes:
+    - ReadWriteOnce
