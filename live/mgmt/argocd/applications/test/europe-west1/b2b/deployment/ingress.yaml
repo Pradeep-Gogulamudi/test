@@ -16,21 +16,7 @@ spec:
       - backend:
           serviceName: portal
           servicePort: 443
----
-apiVersion: extensions/v1beta1
-kind: Ingress
-metadata:
-  annotations:
-    kubernetes.io/ingress.allow-http: "true"
-    kubernetes.io/ingress.global-static-ip-name: b2b-admin-portal
-    networking.gke.io/managed-certificates: b2b-admin-portal-ingress
-  name: b2b-admin-portal-ingress
-  namespace: b2b
-spec:
-  rules:
-  - host: b2b-admin-portal.vdxl.cts-gcp.com
-    http:
-      paths:
-      - backend:
+      - path: /admin/*
+        backend:
           serviceName: admin-portal
           servicePort: 443

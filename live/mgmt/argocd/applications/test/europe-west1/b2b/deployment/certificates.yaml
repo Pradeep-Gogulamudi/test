@@ -7,12 +7,3 @@ metadata:
 spec:
     domains:
     - b2b-portal.vdxl.cts-gcp.com
----
-apiVersion: networking.gke.io/v1beta1
-kind: ManagedCertificate
-metadata:
-    name: b2b-admin-portal-ingress
-    namespace: b2b
-spec:
-    domains:
-    - b2b-admin-portal.vdxl.cts-gcp.com
