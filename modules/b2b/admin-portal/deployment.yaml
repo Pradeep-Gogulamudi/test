@@ -19,6 +19,18 @@ spec:
       containers:
       - name: admin-portal
         image: b2b-admin-portal
+        livenessProbe:
+          httpGet:
+            port: 3000
+            path: /admin/
+          initialDelaySeconds: 30
+          periodSeconds: 30
+        readinessProbe:
+          httpGet:
+            port: 3000
+            path: /admin/
+          initialDelaySeconds: 60
+          timeoutSeconds: 10
         ports:
         - containerPort: 3000
         env:
