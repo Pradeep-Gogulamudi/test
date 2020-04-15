@@ -5,6 +5,8 @@ metadata:
   namespace: argocd
   labels:
     app: b2b
+    billing: b2b
+
 spec:
   destination:
     namespace: b2b
