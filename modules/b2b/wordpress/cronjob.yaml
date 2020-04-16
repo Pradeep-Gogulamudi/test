@@ -8,6 +8,7 @@ spec:
     spec:
       template:
         spec:
+          serviceAccountName: b2b
           containers:
           - name: gcloud
             image: gcr.io/google.com/cloudsdktool/cloud-sdk:latest
