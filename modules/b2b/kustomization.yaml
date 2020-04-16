@@ -5,6 +5,7 @@ resources:
   - ns.yaml
   - backend-config.yaml
   - serviceaccount.yaml
+  - limit-range.yaml
   - admin-portal
   - admin-portal-backend
   - couchbase
