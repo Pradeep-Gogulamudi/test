@@ -3,7 +3,7 @@ apiVersion: extensions/v1beta1
 kind: Ingress
 metadata:
   annotations:
-    kubernetes.io/ingress.allow-http: "true"
+    kubernetes.io/ingress.allow-http: "false"
     kubernetes.io/ingress.global-static-ip-name: b2b-portal
     networking.gke.io/managed-certificates: b2b-portal-ingress
   name: b2b-portal-ingress
@@ -20,3 +20,21 @@ spec:
         backend:
           serviceName: admin-portal
           servicePort: 443
+---
+apiVersion: extensions/v1beta1
+kind: Ingress
+metadata:
+  annotations:
+    kubernetes.io/ingress.allow-http: "true"
+    kubernetes.io/ingress.global-static-ip-name: b2b-wordpress
+    networking.gke.io/managed-certificates: b2b-wordpress-ingress
+  name: b2b-wp-ingress
+  namespace: b2b
+spec:
+  rules:
+  - host: b2b-wp.vdxl.cts-gcp.com
+    http:
+      paths:
+      - backend:
+          serviceName: wordpress
+          servicePort: 80

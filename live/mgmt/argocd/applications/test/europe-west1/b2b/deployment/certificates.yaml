@@ -7,3 +7,12 @@ metadata:
 spec:
     domains:
     - b2b-portal.vdxl.cts-gcp.com
+---
+apiVersion: networking.gke.io/v1beta1
+kind: ManagedCertificate
+metadata:
+    name: b2b-wordpress-ingress
+    namespace: b2b
+spec:
+    domains:
+    - b2b-wp.vdxl.cts-gcp.com
