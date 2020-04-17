@@ -16,5 +16,5 @@ spec:
             - configMapRef:
                 name: cloudsql-backup-cm
             command: [ 'gcloud' ]
-            args: [ 'sql', 'export', 'sql', ,'${INSTANCE_NAME}', 'gs://${BUCKET_NAME}/sqldump_$(date).gz', '--database=${DB_NAME}' ]
+            args: [ 'sql', 'export', 'sql', '${INSTANCE_NAME}', 'gs://${BUCKET_NAME}/sqldump_$(date).gz', '--database=${DB_NAME}' ]
           restartPolicy: OnFailure
