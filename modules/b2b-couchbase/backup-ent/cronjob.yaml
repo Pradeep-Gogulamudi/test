@@ -1,0 +1,46 @@
+kind: CronJob
+apiVersion: batch/v1beta1
+metadata:
+  name: couchbase-cluster-backup-create
+  namespace: b2b-couchbase
+spec:
+  schedule: "0 */4 * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+            #Delete backup-with-periodic-merge script so that new one can be pulled with each run
+            - name: delete-script
+              image: couchbase/server:community-6.5.0
+              command: ["rm", "/backups/backup-with-periodic-merge.sh"]
+              volumeMounts:
+                - name: "couchbase-cluster-backup-volume"
+                  mountPath: "/backups"
+          initContainers:
+            #Download the backup script from the git repo
+            - name: copy-backup-script
+              image: couchbase/server:community-6.5.0
+              command: ["cp", "/backups/backup-with-periodic-merge.sh", "/backups/."]
+              volumeMounts:
+                - name: "couchbase-cluster-backup-volume"
+                  mountPath: "/backups"
+            #Change the mod of the backup script to execution
+            - name: chmod-script
+              image: couchbase/server:community-6.5.0
+              command: ["chmod", "700", "/backups/backup-with-periodic-merge.sh"]
+              volumeMounts:
+                - name: "couchbase-cluster-backup-volume"
+                  mountPath: "/backups"
+            #Run the script so it can do a) Backup b) Compaction c) Merge with each snapshot
+            - name: periodic-merge
+              image: couchbase/server:community-6.5.0
+              command: ["sh", "-c" ,"/backups/backup-with-periodic-merge.sh --cluster -srv.b2b-couchbase.svc"]
+              volumeMounts:
+                - name: "couchbase-cluster-backup-volume"
+                  mountPath: "/backups"
+          volumes:
+            - name: couchbase-cluster-backup-volume
+              persistentVolumeClaim:
+                claimName: backup-pvc
+          restartPolicy: Never
