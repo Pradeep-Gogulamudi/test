@@ -11,3 +11,9 @@ generatorOptions:
 # - name: dashboards
 #   files:
 #   - dashboard-nodes.json
+
+patches:
+- path: serviceaccount-patch.yaml
+  target:
+    kind: ServiceAccount
+    name: grafana
