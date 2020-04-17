@@ -5,7 +5,7 @@ metadata:
   name: grafana
   namespace: grafana
   labels:
-  app: grafana
+    app: grafana
 data:
   grafana.ini: |
     [analytics]
@@ -29,7 +29,7 @@ metadata:
   name: dashboardyaml
   namespace: grafana
   labels:
-  app: grafana
+    app: grafana
 data:
   dashboards.yaml: |
     apiVersion: 1
