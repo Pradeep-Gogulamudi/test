@@ -5,6 +5,8 @@ metadata:
     app: wordpress
   name: wordpress
   namespace: b2b
+  annotations:
+    cluster-autoscaler.kubernetes.io/safe-to-evict: "true"
 spec:
   replicas: 1
   selector:
