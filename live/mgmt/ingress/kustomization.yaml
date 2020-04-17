@@ -4,6 +4,7 @@ resources:
 - ../../../modules/ingress/
 - certificates.yaml
 - ingress-atlantis.yaml
+- ingress-grafana.yaml
 
 patchesStrategicMerge:
 - ingress-argocd.yaml
