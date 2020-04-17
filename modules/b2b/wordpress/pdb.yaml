@@ -8,4 +8,4 @@ spec:
   selector:
     matchLabels:
       app: wordpress
-  maxUnavailable: 1
+  minAvailable: 1

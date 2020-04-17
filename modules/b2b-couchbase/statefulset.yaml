@@ -20,7 +20,7 @@
           app: couchbase-db
       spec:
         tolerations:
-        - key: "private-databases"
+        - key: "databases"
           operator: "Equal"
           effect: "PreferNoSchedule"
         affinity: 
