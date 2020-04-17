@@ -15,5 +15,6 @@ spec:
             envFrom:
             - configMapRef:
                 name: cloudsql-backup-cm
-            args: [ 'gcloud', 'sql', 'export', 'sql', "$(INSTANCE_NAME)", "gs://$(BUCKET_NAME)/sqldump_$(date).gz", "--database=$(DB_NAME)", "--project=$(GCP_SQL_PROJECT)", "--async" ]
+            command: [ '/bin/sh' ]
+            args: [ '-c', 'gcloud', 'sql', 'export', 'sql', "$(INSTANCE_NAME)", "gs://$(BUCKET_NAME)/sqldump_$(date).gz", "--database=$(DB_NAME)", "--project=$(GCP_SQL_PROJECT)", "--async" ]
           restartPolicy: OnFailure
