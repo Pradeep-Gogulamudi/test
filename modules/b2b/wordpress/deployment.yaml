@@ -39,6 +39,18 @@ spec:
         envFrom:
         - configMapRef:
             name: wordpress-cm
+        livenessProbe:
+          httpGet:
+            port: 80
+            path: /wp-admin/images/wordpress-logo.svg
+          initialDelaySeconds: 30
+          periodSeconds: 30
+        readinessProbe:
+          httpGet:
+            port: 80
+            path: /wp-admin/images/wordpress-logo.svg
+          initialDelaySeconds: 60
+          timeoutSeconds: 10
         ports:
         - containerPort: 80
           name: wordpress
