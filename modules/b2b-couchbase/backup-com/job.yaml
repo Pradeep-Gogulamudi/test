@@ -1,0 +1,32 @@
+apiVersion: batch/v1beta1
+kind: CronJob
+metadata:
+  name: couchbase-bkup
+  namespace: b2b-couchbase
+spec:
+  schedule: "* */4 * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          serviceAccountName: couchbase
+          containers:
+          - name: Couchbase-bkup
+            image: gcr.io/vdxl-mgmt-01/couchbasebkup:6.5.0
+          ports:
+          - name: http
+            containerport: 8091
+          env:
+          - name: "USER"
+            value: "Administrator"
+          - name: "CB_REST_PASSWORD"
+            valueFrom:
+              secretKeyRef:
+                name: couchbase-db-secrets
+                key: couchbase-password
+          - name:               
+            command: ["/bin/sh"]
+            args: ["-c","/opt/cbbackup  cbbackup couchbase-db-discovery.b2b-couchbase.svc.cluster.local:8091 ~/backups -u ${USER} -p ${CB_REST_PASSWORD}",]
+          restartPolicy: OnFailure
+
+         
