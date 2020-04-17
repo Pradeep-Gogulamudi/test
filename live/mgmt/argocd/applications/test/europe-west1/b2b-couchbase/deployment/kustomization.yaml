@@ -3,3 +3,9 @@ kind: Kustomization
 resources:
 - ../../../../../../../../modules/b2b-couchbase
 - couchbase-db-ss.yaml
+
+patches:
+- path: serviceaccount-patch.yaml
+  target:
+    kind: ServiceAccount
+    name: couchbase
