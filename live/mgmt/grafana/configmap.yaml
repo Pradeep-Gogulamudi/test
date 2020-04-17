@@ -1,0 +1,46 @@
+---
+    apiVersion: v1
+    kind: ConfigMap
+    metadata:
+      name: grafana
+      namespace: grafana
+      labels:
+        app: grafana
+    data:
+      grafana.ini: |
+        [analytics]
+        check_for_updates = true
+        [grafana_net]
+        url = https://grafana.net
+        [server]
+        url = http://grafana.vdxl.cts-gcp.com
+        root_url = http://grafana.vdxl.cts-gcp.com
+        [log]
+        mode = console
+        [paths]
+        data = /var/lib/grafana/data
+        logs = /var/log/grafana
+        plugins = /var/lib/grafana/plugins
+        provisioning = /etc/grafana/provisioning
+    ---
+    apiVersion: v1
+    kind: ConfigMap
+    metadata:
+      name: dashboardyaml
+      namespace: grafana
+      labels:
+        app: grafana
+    data:
+      dashboards.yaml: |
+        apiVersion: 1
+        providers:
+        - name: 'Dashboards'
+          allowUiUpdates: true
+          folder: 'Default'
+          disableDeletion: true
+          editable: true
+          updateIntervalSeconds: 60
+          type: file
+          options:
+            path: /var/lib/grafana/dashboards
+    
