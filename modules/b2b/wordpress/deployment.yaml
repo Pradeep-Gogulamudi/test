@@ -31,6 +31,8 @@ spec:
         env:
         - name: WORDPRESS_DB_HOST
           value: "127.0.0.1:3306"
+        - name: WORDPRESS_DB_NAME
+          value: b2b
         - name: WORDPRESS_DB_PASSWORD
           valueFrom:
             secretKeyRef:
