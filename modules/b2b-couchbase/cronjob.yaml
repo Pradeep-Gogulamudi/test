@@ -24,13 +24,13 @@ spec:
                     secretKeyRef:
                       name: couchbase-db-secrets
                       key: couchbase-password
-              command: ["/bin/sh"]
+              command: ["/bin/bash"]
               args:
                 [
                   "-c",
                   "/opt/couchbase/bin/cbbackup couchbase-db-discovery.b2b-couchbase.svc.cluster.local:8091 ~/backups -u ${USER} -p ${CB_REST_PASSWORD}",
                   "&&",
-                  "gcutil cp -r ~/backups gs://b2b-couchbase-bkups/",
+                  "gsutil cp -r ~/backups gs://b2b-couchbase-bkups/",
                 ]
           restartPolicy: OnFailure
           volumes:
