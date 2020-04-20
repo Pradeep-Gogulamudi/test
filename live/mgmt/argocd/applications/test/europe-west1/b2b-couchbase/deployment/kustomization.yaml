@@ -8,4 +8,4 @@ patches:
 - path: serviceaccount-patch.yaml
   target:
     kind: ServiceAccount
-    name: couchbase
+    name: b2b-couchbase
