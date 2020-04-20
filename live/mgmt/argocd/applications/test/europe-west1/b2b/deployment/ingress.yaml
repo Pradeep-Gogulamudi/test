@@ -10,7 +10,7 @@ metadata:
   namespace: b2b
 spec:
   rules:
-  - host: b2b-portal.vdxl.cts-gcp.com
+  - host: partners.test.vidaxl.com
     http:
       paths:
       - backend:
@@ -40,7 +40,7 @@ metadata:
   namespace: b2b
 spec:
   rules:
-  - host: b2b-wp.vdxl.cts-gcp.com
+  - host: dropshipping.test.vidaxl.com
     http:
       paths:
       - backend:

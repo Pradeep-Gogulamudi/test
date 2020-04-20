@@ -6,7 +6,7 @@ metadata:
     namespace: b2b
 spec:
     domains:
-    - b2b-portal.vdxl.cts-gcp.com
+    - partners.test.vidaxl.com
 ---
 apiVersion: networking.gke.io/v1beta1
 kind: ManagedCertificate
@@ -15,4 +15,4 @@ metadata:
     namespace: b2b
 spec:
     domains:
-    - b2b-wp.vdxl.cts-gcp.com
+    - dropshipping.test.vidaxl.com
