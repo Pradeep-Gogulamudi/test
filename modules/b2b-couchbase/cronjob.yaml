@@ -12,6 +12,7 @@ spec:
           serviceAccountName: couchbase
           containers:
             - name: couchbase-bkup
+              imagePullPolicy: Always
               image: gcr.io/vdxl-mgmt-01/couchbasebkup:6.5.0
               volumeMounts: 
               - name: couchbase-data
