@@ -9,7 +9,7 @@ spec:
     spec:
       template:
         spec:
-          serviceAccountName: couchbase
+          serviceAccountName: b2b-couchbase
           containers:
             - name: couchbase-bkup
               image: gcr.io/vdxl-mgmt-01/couchbasebkup:6.5.0
