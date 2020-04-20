@@ -16,10 +16,18 @@ spec:
       - backend:
           serviceName: portal
           servicePort: 443
+      - path: /api/*
+        backend:
+          serviceName: portal-backend
+          servicePort: 80
       - path: /admin/*
         backend:
           serviceName: admin-portal
           servicePort: 443
+      - path: /admin/api/*
+        backend:
+          serviceName: admin-portal
+          servicePort: 80
 ---
 apiVersion: extensions/v1beta1
 kind: Ingress
