@@ -1,11 +1,11 @@
 apiVersion: argoproj.io/v1alpha1
 kind: AppProject
 metadata:
-  name: my-project
+  name: b2b
   namespace: argocd
 spec:
   # Project description
-  description: Example Project
+  description: B2B project domain
 
   # Allow manifests to deploy from any Git repos
   sourceRepos:
@@ -13,7 +13,7 @@ spec:
 
   # Only permit applications to deploy to the guestbook namespace in the same cluster
   destinations:
-  - namespace: guestbook
+  - namespace: b2b
     server: https://kubernetes.default.svc
 
   # Deny all cluster-scoped resources from being created, except for Namespace
