@@ -3,6 +3,7 @@ apiVersion: extensions/v1beta1
 kind: Ingress
 metadata:
   annotations:
+    kubernetes.io/ingress.allow-http: true
     kubernetes.io/ingress.global-static-ip-name: b2b-portal
     networking.gke.io/managed-certificates: b2b-portal-ingress
   name: b2b-portal-ingress
