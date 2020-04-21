@@ -22,7 +22,7 @@ metadata:
   labels:
     app: file-assets
 data:
-  sprint.json: |
+  test.json: |
     {
       "GLUSTER_ASSET_PATH": "/mnt/b2b-assets/"
     }
@@ -35,7 +35,7 @@ metadata:
   labels:
     app: wave
 data:
-  sprint.json: |
+  test.json: |
     {
       "B2B_WAVE": {
         "URL": "https://sandbox.b2b.vidaxl.com/api/",
