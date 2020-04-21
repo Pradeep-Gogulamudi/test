@@ -22,7 +22,10 @@ spec:
         image: b2b-portal
         env:
         - name: NODE_ENV
-          value: sprint
+          valueFrom:
+            configMapKeyRef:
+              name: node-env-cm
+              key: NODE_ENV
         ports:
         - containerPort: 3000
       restartPolicy: Always

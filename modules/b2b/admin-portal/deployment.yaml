@@ -39,3 +39,8 @@ spec:
             configMapKeyRef:
               name: admin-portal-cm
               key: b2bPortalService
+        - name: NODE_ENV
+          valueFrom:
+            configMapKeyRef:
+              name: node-env-cm
+              key: NODE_ENV

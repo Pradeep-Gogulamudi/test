@@ -20,7 +20,10 @@ spec:
       - name: file-assets
         env:
         - name: NODE_ENV
-          value: sprint
+          valueFrom:
+            configMapKeyRef:
+              name: node-env-cm
+              key: NODE_ENV
         image: b2b-file-assets-service
         ports:
         - containerPort: 3000
