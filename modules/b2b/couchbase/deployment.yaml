@@ -20,7 +20,10 @@ spec:
       - name: couchbase
         env:
         - name: NODE_ENV
-          value: sprint
+          valueFrom:
+            configMapKeyRef:
+              name: node-env-cm
+              key: NODE_ENV
         image: b2b-couchbase-db-service
         ports:
         - containerPort: 3000

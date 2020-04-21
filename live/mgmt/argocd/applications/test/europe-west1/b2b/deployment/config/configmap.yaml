@@ -2,6 +2,14 @@ apiVersion: v1
 kind: ConfigMap
 metadata:
   namespace: b2b
+  name: node-env-cm
+data:
+    NODE_ENV: test
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  namespace: b2b
   name: admin-portal-cm
 data:
     b2bPortalService: "http://portal-backend:80"
