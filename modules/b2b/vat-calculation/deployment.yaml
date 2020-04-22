@@ -27,3 +27,11 @@ spec:
         image: b2b-vat-calculation-service
         ports:
         - containerPort: 3000
+        volumeMounts:
+        - name:  configmap
+          mountPath:  app/src/config
+      volumes:
+      - name: configmap
+        secret:
+          secretName: vat-calc-cm
+

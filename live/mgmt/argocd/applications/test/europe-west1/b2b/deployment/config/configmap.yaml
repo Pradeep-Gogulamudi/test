@@ -24,24 +24,21 @@ metadata:
 data:
   test.json: |
     {
-      "GLUSTER_ASSET_PATH": "/mnt/b2b-assets/"
+      "GLUSTER_ASSET_PATH": "/mnt/b2b-assets/",
+      "apmServerUrl":"https://apmlogs.vidaxl.com/"
     }
 ---
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: wave-cm
+  name: vat-calc-cm
   namespace: b2b
   labels:
-    app: wave
+    app: vat-calculator
 data:
   test.json: |
     {
-      "B2B_WAVE": {
-        "URL": "https://sandbox.b2b.vidaxl.com/api/",
-        "APP_CODE": "habatradingbvtest",
-        "API_TOKEN": "24568b2b-1a7d-4cd7-a31c-e034c77442a8"
-      }
+      "apmServerUrl":"https://apmlogs.vidaxl.com/"
     }
 ---
 apiVersion: v1
