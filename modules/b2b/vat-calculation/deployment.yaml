@@ -32,6 +32,6 @@ spec:
           mountPath:  app/src/config
       volumes:
       - name: configmap
-        secret:
-          secretName: vat-calc-cm
+        configMap:
+          name: vat-calc-cm
 
