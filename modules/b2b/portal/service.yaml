@@ -3,7 +3,7 @@ apiVersion: v1
 kind: Service
 metadata:
   annotations:
-    beta.cloud.google.com/backend-config: '{"ports": {"443":"b2b-backendconfig"}}'
+    beta.cloud.google.com/backend-config: '{"ports": {"80":"b2b-backendconfig"}}'
   name: portal
   namespace: b2b
 spec:
@@ -11,6 +11,6 @@ spec:
     app: portal
   ports:
   - protocol: TCP
-    port: 443
+    port: 80
     targetPort: 3000
   type: NodePort
