@@ -28,7 +28,7 @@ spec:
   - web
   routes:
   - kind: Rule
-    match: Host('traefik.vdxl.cts-gcp.com')
+    match: Host(`traefik.vdxl.cts-gcp.com`)
     services:
     - kind: Service
       name: traefik-web-ui
