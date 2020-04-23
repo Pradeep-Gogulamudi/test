@@ -6,5 +6,6 @@ resources:
   - secret-ss.yaml
   - argocd-ss.yaml
   - applications/test
+  - applications/acc
 
 namespace: argocd
