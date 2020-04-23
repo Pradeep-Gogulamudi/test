@@ -1,19 +1,36 @@
+# ---
+# apiVersion: extensions/v1beta1
+# kind: Ingress
+# metadata:
+#   name: traefik-web-ui
+#   namespace: kube-system
+#   annotations:
+#     kubernetes.io/ingress.class: "traefik"
+#     traefik.ingress.kubernetes.io/auth-type: "basic"
+#     traefik.ingress.kubernetes.io/auth-secret: "password"
+# spec:
+#   rules:
+#   - host: traefik.vdxl.cts-gcp.com
+#     http:
+#       paths:
+#       - path: /
+#         backend:
+#           serviceName: traefik-web-ui
+#           servicePort: web
 ---
-apiVersion: extensions/v1beta1
-kind: Ingress
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
 metadata:
-  name: traefik-web-ui
+  name: traefik-dashboard
   namespace: kube-system
-  annotations:
-    kubernetes.io/ingress.class: "traefik"
-    traefik.ingress.kubernetes.io/auth-type: "basic"
-    traefik.ingress.kubernetes.io/auth-secret: "password"
 spec:
-  rules:
-  - host: traefik.vdxl.cts-gcp.com
-    http:
-      paths:
-      - path: /
-        backend:
-          serviceName: traefik-web-ui
-          servicePort: web
+  entryPoints:
+  - web
+  routes:
+  - kind: Rule
+    match: Host('traefik.vdxl.cts-gcp.com')
+    services:
+    - kind: Service
+      name: traefik-web-ui
+      namespace: kube-system
+      port: 80
