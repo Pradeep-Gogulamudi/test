@@ -1,7 +1,7 @@
 kind: Service
 apiVersion: v1
 metadata:
-  name: traefik-web-ui
+  name: traefik-ingress-service
   namespace: kube-system
 spec:
   type: LoadBalancer
