@@ -5,4 +5,4 @@ metadata:
   namespace: argocd
 spec:
   source:
-    path: live/mgmt/argocd/applications/test/europe-west1/b2b-couchbase/deployment
+    path: live/mgmt/argocd/applications/acc/europe-west1/b2b-couchbase/deployment
