@@ -40,8 +40,7 @@ spec:
             - NET_BIND_SERVICE
         args:
         - --api
-        - --kubernetes
-        - --logLevel=INFO
+        - --accesslog
         - --providers.kubernetescrd
         - --entrypoints.web.Address=:80
         - --entrypoints.websecure.Address=:443
