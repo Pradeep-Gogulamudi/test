@@ -20,7 +20,7 @@ metadata:
   name: traefik-web-ui
   namespace: kube-system
 spec:
-    type: ClusterIP
+  type: ClusterIP
   selector:
     k8s-app: traefik-ingress-lb
   ports:
