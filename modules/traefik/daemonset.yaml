@@ -26,6 +26,9 @@ spec:
         - name: http
           containerPort: 80
           hostPort: 80
+        - name: https
+          containerPort: 443
+          hostPort: 443
         - name: admin
           containerPort: 8080
           hostPort: 8080
@@ -39,3 +42,10 @@ spec:
         - --api
         - --kubernetes
         - --logLevel=INFO
+        - --providers.kubernetescrd
+        - --entrypoints.web.Address=:80
+        - --entrypoints.websecure.Address=:443
+        - --certificatesresolvers.myresolver.acme.tlschallenge
+        - --certificatesresolvers.myresolver.acme.email=mark.lightfoot@cloudsolutions.co.uk
+        - --certificatesresolvers.myresolver.acme.storage=acme.json
+        - --certificatesresolvers.myresolver.acme.caserver=https://acme-staging-v02.api.letsencrypt.org/directory ## temp to test on staging LE
