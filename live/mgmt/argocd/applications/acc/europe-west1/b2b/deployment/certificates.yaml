@@ -6,7 +6,7 @@ metadata:
     namespace: b2b
 spec:
     domains:
-    - partners.test.vidaxl.com
+    - partners.acc.vidaxl.com
 ---
 apiVersion: networking.gke.io/v1beta1
 kind: ManagedCertificate
@@ -15,4 +15,4 @@ metadata:
     namespace: b2b
 spec:
     domains:
-    - dropshipping.test.vidaxl.com
+    - dropshipping.acc.vidaxl.com

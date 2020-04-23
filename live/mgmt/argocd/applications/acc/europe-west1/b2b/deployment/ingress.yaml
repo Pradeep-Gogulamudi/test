@@ -10,7 +10,7 @@ metadata:
   namespace: b2b
 spec:
   rules:
-  - host: partners.test.vidaxl.com
+  - host: partners.acc.vidaxl.com
     http:
       paths:
       - backend:
@@ -40,7 +40,7 @@ metadata:
   namespace: b2b
 spec:
   rules:
-  - host: dropshipping.test.vidaxl.com
+  - host: dropshipping.acc.vidaxl.com
     http:
       paths:
       - backend:
