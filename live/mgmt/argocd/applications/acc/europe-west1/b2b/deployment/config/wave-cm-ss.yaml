@@ -1,0 +1,16 @@
+apiVersion: bitnami.com/v1alpha1
+kind: SealedSecret
+metadata:
+  creationTimestamp: null
+  name: wave-cm-secret
+  namespace: b2b
+spec:
+  encryptedData:
+    test.json: AgDFUZ5nRhev9hSP94QmwTDSx7T6O3xi/Q0LsalX8P4edBzLiGcJJ2Hid4TPDHxKX68wqeN5dQtSIf/CeXIdloz5k/rS+UvYWagxnbDAbqZNObVpfOSCHzuaiL9sYXMznzT6hMZPBGJs+5Dz28kDKmCqTvrL+Rf5RfniYVrIxniWGSIAIsACwLEqzwhEivcdOPD0wtZZWKA+0C8gbQbkvj9xKMm4vbqpLOHQmJMBkKxOmdidIEQo4eHx2LJGGjIB2i8Vs2B6NS+tLpAiX40SnB/HQahqsimYXuUW8Y1SS+9paq7WJIkVD/hpUSu6lDDvAiBVnp3t+dligT9S7GlgPo/ACI1mT/QoYTAsUPCLTvvcQB9o7AmtVummhws+cZNFeRFs9hNGZMDvsC7032MIrkGvcVjjOBjbEosYAap4kAYyUvXVbxtUg4xa5p/ObnLDgEvf/d0uqG6OyKFPq3OGjK8HHtT1HwfYqtRv9W1uq1iSP9cTBooSrO1I1yGreYv/MC2UM/5k89H8+tQnI98ZRkSJzC9MCZViBS9wuqwvYInglyJma3VOOig5Y+QKaiybp9fZB8+b19exSSMMRwQ1p5/wk9klLIr4rvL4TCuUd/JdXUCJ7HRXW/+Jlmd5YMD91cQL0iQvlagjDFnIT4zBT5l1phT4iZg93CiXKmzZAqFoM850l0OUMU2cZbieD4iGFJXLMOI1CbhYl9dttbrlfA/Tb9uBq9Xg5YQmNCgzxdwyLfs9l7bG3m6B5C6F1Gyd9tRmkTLbOBuvk4IK8yzYaQENcoouny5Lj428lA1NxaJwYvO1Jragz4q0RqVxEa5EaiqPT8IBL+N1OtF0TXAD0Fhc6vpzdSA7qggRPPoL/PP2J7CFpmwv1+5HFR2SkuX6Cio9d80UrBQDOfr/3VGvyYdzGcU1kSL9nfRq3ukLP7gTaekGpPOiRA==
+  template:
+    metadata:
+      creationTimestamp: null
+      name: wave-cm-secret
+      namespace: b2b
+status: {}
+

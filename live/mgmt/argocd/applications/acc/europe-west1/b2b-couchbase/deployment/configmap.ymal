@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: couchbase-db-cm
+  namespace: b2b-couchbase
+  labels:
+    app: couchbase-db
+data:
+  image: gcr.io/vdxl-mgmt-01/couchbase:6.5.0
+  
+
+
