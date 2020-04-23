@@ -6,6 +6,8 @@ metadata:
   namespace: kube-system
   annotations:
     kubernetes.io/ingress.class: "traefik"
+    traefik.ingress.kubernetes.io/auth-type: "basic"
+    traefik.ingress.kubernetes.io/auth-secret: "password"
 spec:
   rules:
   - host: traefik.vdxl.cts-gcp.com
