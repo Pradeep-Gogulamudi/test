@@ -5,4 +5,10 @@ resources:
 - ../../../modules/traefik
 - ingress.yaml
 - secret.yaml
+
+patches:
+    - path: svc-patch.yaml
+      target:
+        kind: Service
+        name: traefik-web-ui
     
