@@ -2,11 +2,20 @@
 apiVersion: networking.gke.io/v1beta1
 kind: ManagedCertificate
 metadata:
-    name: b2b-portal-ingress
+    name: b2b-portal-ingress-old
     namespace: b2b
 spec:
     domains:
     - partners.test.vidaxl.com
+---
+apiVersion: networking.gke.io/v1beta1
+kind: ManagedCertificate
+metadata:
+    name: b2b-portal-ingress
+    namespace: b2b
+spec:
+    domains:
+    - partners.test.vidaxl.beer
 ---
 apiVersion: networking.gke.io/v1beta1
 kind: ManagedCertificate

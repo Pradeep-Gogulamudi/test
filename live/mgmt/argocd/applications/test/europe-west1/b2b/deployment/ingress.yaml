@@ -10,7 +10,7 @@ metadata:
   namespace: b2b
 spec:
   rules:
-  - host: partners.test.vidaxl.com
+  - host: partners.test.vidaxl.beer
     http:
       paths:
       - backend:
