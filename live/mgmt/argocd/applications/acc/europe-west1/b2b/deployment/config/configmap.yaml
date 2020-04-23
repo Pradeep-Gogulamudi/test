@@ -4,7 +4,7 @@ metadata:
   namespace: b2b
   name: node-env-cm
 data:
-    NODE_ENV: test
+    NODE_ENV: acc
 ---
 apiVersion: v1
 kind: ConfigMap
@@ -56,4 +56,4 @@ metadata:
   namespace: b2b
   name: csql-cm
 data:
-  CLOUDSQL_PROXY_CONN_STR: "vdxl-test-b2b-01:europe-west1:b2b-2ofu"
+  CLOUDSQL_PROXY_CONN_STR: "vdxl-acc-b2b-01:europe-west1:b2b-73x4"
