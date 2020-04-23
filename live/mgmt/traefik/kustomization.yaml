@@ -4,4 +4,5 @@ kind: Kustomization
 resources:
 - ../../../modules/traefik
 - ingress.yaml
+- secret.yaml
     
