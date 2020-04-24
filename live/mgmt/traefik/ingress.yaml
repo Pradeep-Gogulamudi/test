@@ -33,8 +33,7 @@ spec:
     - name: traefik-dash-auth
       namespace: kube-system
     services:
-    - kind: Service
-      name: traefik-web-ui
+    - name: traefik-web-ui
       namespace: kube-system
       scheme: http
       port: 80
