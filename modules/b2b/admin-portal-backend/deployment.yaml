@@ -33,13 +33,13 @@ spec:
         livenessProbe:
           httpGet:
             port: 3000
-            path: /v1/status
+            path: /v1/api-docs
           initialDelaySeconds: 30
           periodSeconds: 30
         readinessProbe:
           httpGet:
             port: 3000
-            path: /v1/status
+            path: /v1/api-docs # temp, should be /v1/status
           initialDelaySeconds: 60
           timeoutSeconds: 10
       volumes:
