@@ -2,7 +2,7 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: couchbase-db
+  name: b2b-nginx
   namespace: b2b
   labels:
     app: nginx
