@@ -3,7 +3,7 @@ kind: Service
 metadata:
   annotations:
     beta.cloud.google.com/backend-config: '{"ports": {"80":"b2b-backendconfig"}}'
-  name: admin-portal-backend
+  name: b2b-admin-portal-service
   namespace: b2b
 spec:
   selector:
