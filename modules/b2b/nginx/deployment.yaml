@@ -1,0 +1,38 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: couchbase-db
+  namespace: b2b
+  labels:
+    app: nginx
+spec:
+  selector:
+    matchLabels:
+      app: nginx
+  replicas: 3
+  template:
+    metadata:
+      labels:
+        app: nginx
+    spec:
+      serviceAccountName: b2b
+      containers:
+      - name: nginx-proxy
+        image: nginx
+        ports:
+        - name: nginx-http
+          containerPort: 80
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: 80
+            scheme: HTTP
+        volumeMounts:
+        - mountPath: /etc/nginx/nginx.conf
+          name: nginx-conf-volume
+          subPath: nginx.conf
+      volumes:
+      - name: nginx-conf-volume
+        configMap:
+          name: nginx-conf
