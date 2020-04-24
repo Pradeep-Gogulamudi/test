@@ -14,19 +14,7 @@ spec:
     http:
       paths:
       - backend:
-          serviceName: portal
-          servicePort: 80
-      - path: /api/*
-        backend:
-          serviceName: portal-backend
-          servicePort: 80
-      - path: /admin/*
-        backend:
-          serviceName: admin-portal
-          servicePort: 80
-      - path: /admin/api/*
-        backend:
-          serviceName: admin-portal-backend
+          serviceName: b2b-nginx
           servicePort: 80
 ---
 apiVersion: extensions/v1beta1
