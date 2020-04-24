@@ -33,4 +33,4 @@ spec:
     - kind: Service
       name: traefik-web-ui
       namespace: kube-system
-      port: 8080
+      port: 80
