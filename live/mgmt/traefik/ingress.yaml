@@ -36,7 +36,7 @@ spec:
     - name: traefik-web-ui
       namespace: kube-system
       scheme: http
-      port: 80
+      port: 8080
 ---
 apiVersion: traefik.containo.us/v1alpha1
 kind: Middleware
