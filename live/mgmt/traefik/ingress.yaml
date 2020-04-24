@@ -29,8 +29,20 @@ spec:
   routes:
   - kind: Rule
     match: Host(`traefik.vdxl.cts-gcp.com`)
+    middlewares:
+    - name: traefik-dash-auth
+      namespace: kube-system
     services:
     - kind: Service
       name: traefik-web-ui
       namespace: kube-system
       port: 80
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: traefik-dash-auth
+  namespace: kube-system
+spec:
+  basicAuth:
+    secret: password 
