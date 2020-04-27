@@ -4,6 +4,10 @@ kind: ClusterRole
 metadata:
   creationTimestamp: null
   name: istio-operator
+  labels:
+    operator.istio.io/component: Operator	
+    operator.istio.io/managed: Reconcile	
+    operator.istio.io/version: 1.5.2
 rules:
 # istio groups
 - apiGroups:
@@ -116,6 +120,10 @@ kind: ClusterRoleBinding
 apiVersion: rbac.authorization.k8s.io/v1
 metadata:
   name: istio-operator
+  labels:
+    operator.istio.io/component: Operator	
+    operator.istio.io/managed: Reconcile	
+    operator.istio.io/version: 1.5.2
 subjects:
 - kind: ServiceAccount
   name: istio-operator

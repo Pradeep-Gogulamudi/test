@@ -4,6 +4,10 @@ kind: Deployment
 metadata:
   namespace: istio-operator
   name: istio-operator
+  labels:
+    operator.istio.io/component: Operator	
+    operator.istio.io/managed: Reconcile	
+    operator.istio.io/version: 1.5.2
 spec:
   replicas: 1
   selector:
@@ -17,7 +21,7 @@ spec:
       serviceAccountName: istio-operator
       containers:
         - name: istio-operator
-          image: gcr.io/istio-testing/operator:1.5-dev
+          image: gcr.io/istio-testing/operator:1.5.2
           command:
           - operator
           - server
