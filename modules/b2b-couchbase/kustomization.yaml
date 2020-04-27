@@ -9,7 +9,6 @@ resources:
 - pd-budget.yaml
 - backend-config.yaml
 - statefulset.yaml
-- ingress.yaml
 - cronjob.yaml
 
 configMapGenerator:
