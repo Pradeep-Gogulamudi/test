@@ -11,6 +11,6 @@ spec:
   source:
     repoURL: "git@github.com:Cloud-Technology-Solutions/vidaxl-b2b-k8s.git"
     targetRevision: master
-    path: live/mgmt/traefik
+    path: live/mgmt/istio
   syncPolicy:
     automated: {}
