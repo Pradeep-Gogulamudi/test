@@ -22,7 +22,7 @@ metadata:
   labels:
     app: file-assets
 data:
-  test.json: |
+  acc.json: |
     {
       "GLUSTER_ASSET_PATH": "/mnt/b2b-assets/",
       "apmServerUrl":"https://apmlogs.vidaxl.com/"
@@ -36,7 +36,7 @@ metadata:
   labels:
     app: vat-calculator
 data:
-  test.json: |
+  acc.json: |
     {
       "apmServerUrl":"https://apmlogs.vidaxl.com/"
     }
