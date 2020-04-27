@@ -3,6 +3,7 @@ kind: Kustomization
 resources:
 - ../../../../../../../../modules/b2b-couchbase
 - couchbase-db-ss.yaml
+- ingress.yaml
 
 patches:
 - path: serviceaccount-patch.yaml
