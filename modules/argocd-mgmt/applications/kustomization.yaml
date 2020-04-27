@@ -7,4 +7,4 @@ resources:
   - ingress.yaml
   - atlantis.yaml
   - grafana.yaml
-  #- istio.yaml
+  - istio.yaml
