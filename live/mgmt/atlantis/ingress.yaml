@@ -1,0 +1,49 @@
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: atlantis-http
+  namespace: atlantis
+spec:
+  entryPoints:
+  - web
+  routes:
+  - kind: Rule
+    match: Host(`atlantis.vidaxl.beer`) && PathPrefix(`/`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    services:
+    - name: atlantis
+      port: 4141
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: atlantis
+  namespace: atlantis
+spec:
+  entryPoints:
+  - websecure
+  routes:
+  - kind: Rule
+    match: Host(`atlantis.vidaxl.beer`) && PathPrefix(`/`)
+    services:
+    - name: atlantis
+      port: 4141
+  tls:
+    secretName: atlantis-cert
+---
+apiVersion: cert-manager.io/v1alpha2
+kind: Certificate
+metadata: 
+  name: atlantis-cert
+  namespace: atlantis
+spec:
+  secretName: atlantis-cert
+  issuerRef: 
+    name: letsencrypt-prod
+    kind: ClusterIssuer
+  commonName: atlantis.vidaxl.beer
+  dnsNames:
+  - atlantis.vidaxl.beer
+    

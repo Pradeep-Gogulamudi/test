@@ -7,12 +7,3 @@ metadata:
 spec:
   domains:
     - argocd.vidaxl.beer
----
-apiVersion: networking.gke.io/v1beta1
-kind: ManagedCertificate
-metadata:
-  name: atlantis-ingress
-  namespace: atlantis
-spec:
-  domains:
-    - atlantis.vidaxl.beer
