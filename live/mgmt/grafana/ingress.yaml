@@ -41,7 +41,7 @@ metadata:
 spec:
   secretName: grafana-cert
   issuerRef: 
-    name: letsencrypt-staging
+    name: letsencrypt-prod
     kind: ClusterIssuer
   commonName: grafana.vdxl.cts-gcp.com
   dnsNames:
