@@ -7,5 +7,4 @@ resources:
   - ingress.yaml
   - atlantis.yaml
   - grafana.yaml
-  - istio.yaml
-  - cert-manager.yaml
+  - traefik.yaml
