@@ -3,7 +3,7 @@ kind: Kustomization
 resources:
 - ../../../modules/grafana/
 - grafana-ss.yaml
-#- grafana-datasource-ss.yaml
+- ingress.yaml
 - configmap.yaml
 generatorOptions:
   disableNameSuffixHash: true
