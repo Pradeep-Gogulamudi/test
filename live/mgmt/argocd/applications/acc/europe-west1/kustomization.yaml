@@ -6,7 +6,6 @@ resources:
 - ../../../../../../modules/argocd-apps-env/sealed-secrets
 - ../../../../../../modules/argocd-apps-env/cluster
 - b2b
-- b2b-couchbase
 
 patches:
 - target:
