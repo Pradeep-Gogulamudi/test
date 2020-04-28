@@ -16,12 +16,3 @@ metadata:
 spec:
   domains:
     - atlantis.vidaxl.beer
----
-apiVersion: networking.gke.io/v1beta1
-kind: ManagedCertificate
-metadata:
-  name: grafana-ingress
-  namespace: grafana
-spec:
-  domains:
-    - grafana.vdxl.cts-gcp.com
