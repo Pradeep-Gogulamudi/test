@@ -5,6 +5,7 @@ resources:
 - ../../../modules/traefik
 - ingress.yaml
 - secret.yaml
+- middleware.yaml
 
 patches:
     - path: svc-patch.yaml
