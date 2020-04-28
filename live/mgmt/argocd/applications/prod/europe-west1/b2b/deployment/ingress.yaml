@@ -1,0 +1,36 @@
+---
+apiVersion: extensions/v1beta1
+kind: Ingress
+metadata:
+  annotations:
+    kubernetes.io/ingress.allow-http: "true"
+    kubernetes.io/ingress.global-static-ip-name: b2b-portal
+    networking.gke.io/managed-certificates: b2b-portal-ingress
+  name: b2b-portal-ingress
+  namespace: b2b
+spec:
+  rules:
+  - host: partners.prod.vidaxl.beer
+    http:
+      paths:
+      - backend:
+          serviceName: b2b-nginx
+          servicePort: 80
+---
+apiVersion: extensions/v1beta1
+kind: Ingress
+metadata:
+  annotations:
+    kubernetes.io/ingress.allow-http: "true"
+    kubernetes.io/ingress.global-static-ip-name: b2b-wordpress
+    networking.gke.io/managed-certificates: b2b-wordpress-ingress
+  name: b2b-wp-ingress
+  namespace: b2b
+spec:
+  rules:
+  - host: dropshipping.prod.vidaxl.com
+    http:
+      paths:
+      - backend:
+          serviceName: wordpress
+          servicePort: 80

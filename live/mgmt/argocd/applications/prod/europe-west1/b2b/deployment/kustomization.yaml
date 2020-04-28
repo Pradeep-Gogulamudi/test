@@ -1,0 +1,49 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+- ../../../../../../../../modules/b2b
+- config
+- ingress.yaml
+- certificates.yaml
+
+commonLabels:
+  env: test
+
+patches:
+- path: serviceaccount-patch.yaml
+  target:
+    kind: ServiceAccount
+    name: b2b
+
+images:
+- name: b2b-admin-portal
+  newName: gcr.io/vdxl-mgmt-01/b2b-admin-portal
+  newTag: 21fa1e5
+- name: b2b-admin-portal-backend
+  newName: gcr.io/vdxl-mgmt-01/b2b-admin-portal-backend
+  newTag: ade3428
+- name: b2b-couchbase-db-service
+  newName: gcr.io/vdxl-mgmt-01/b2b-couchbase-db-service
+  newTag: 060036a
+- name: b2b-file-assets-service
+  newName: gcr.io/vdxl-mgmt-01/b2b-file-assets-service
+  newTag: a1a4d53
+- name: b2b-portal
+  newName: gcr.io/vdxl-mgmt-01/b2b-portal
+  newTag: a6a7e53
+- name: b2b-portal-backend
+  newName: gcr.io/vdxl-mgmt-01/b2b-portal-backend
+  newTag: d1f18ac
+- name: b2b-vat-calculation-service
+  newName: gcr.io/vdxl-mgmt-01/b2b-vat-calculation-service
+  newTag: e068ee0
+- name: b2b-wave-service
+  newName: gcr.io/vdxl-mgmt-01/b2b-wave-service
+  newTag: be6f893
+- name: gce-proxy
+  newName: gcr.io/cloudsql-docker/gce-proxy
+  newTag: "1.16"
+- name: wordpress
+  newName: wordpress
+  newTag: 5.4.0

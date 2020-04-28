@@ -1,0 +1,27 @@
+---
+apiVersion: networking.gke.io/v1beta1
+kind: ManagedCertificate
+metadata:
+    name: b2b-portal-ingress-old
+    namespace: b2b
+spec:
+    domains:
+    - partners.prod.vidaxl.com
+---
+apiVersion: networking.gke.io/v1beta1
+kind: ManagedCertificate
+metadata:
+    name: b2b-portal-ingress
+    namespace: b2b
+spec:
+    domains:
+    - partners.prod.vidaxl.beer
+---
+apiVersion: networking.gke.io/v1beta1
+kind: ManagedCertificate
+metadata:
+    name: b2b-wordpress-ingress
+    namespace: b2b
+spec:
+    domains:
+    - dropshipping.prod.vidaxl.com
