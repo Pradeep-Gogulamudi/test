@@ -7,5 +7,6 @@ resources:
   - argocd-ss.yaml
   - applications/test
   - applications/acc
+  - applications/prod
 
 namespace: argocd
