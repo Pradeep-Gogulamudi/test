@@ -44,3 +44,5 @@ spec:
         - --providers.kubernetescrd
         - --entrypoints.web.address=:80
         - --entrypoints.websecure.address=:443
+        - --entrypoints.websecure.http.tls=true
+        - --providers.kubernetesIngress=true
