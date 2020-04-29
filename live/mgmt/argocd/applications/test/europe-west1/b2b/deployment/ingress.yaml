@@ -10,25 +10,25 @@ spec:
   - web
   routes:
   - kind: Rule
-    match: Host(`b2b-portal.vdxl.cts-gcp.com`) && PathPrefix(`/`)
+    match: Host(`partners.test.vidaxl.beer`) && PathPrefix(`/`)
     services:
     - name: b2b-portal
       passHostHeader: true
       port: 80
   - kind: Rule
-    match: Host(`b2b-portal.vdxl.cts-gcp.com`) && PathPrefix(`/api`)
+    match: Host(`partners.test.vidaxl.beer`) && PathPrefix(`/api`)
     services:
     - name: b2b-portal-service
       passHostHeader: true
       port: 80
   - kind: Rule
-    match: Host(`b2b-portal.vdxl.cts-gcp.com`) && PathPrefix(`/admin`)
+    match: Host(`partners.test.vidaxl.beer`) && PathPrefix(`/admin`)
     services:
     - name: b2b-admin-portal
       passHostHeader: true
       port: 80
   - kind: Rule
-    match: Host(`b2b-portal.vdxl.cts-gcp.com`) && PathPrefix(`/admin/api`)
+    match: Host(`partners.test.vidaxl.beer`) && PathPrefix(`/admin/api`)
     services:
     - name: b2b-admin-portal-service
       passHostHeader: true
@@ -44,25 +44,25 @@ spec:
   - websecure
   routes:
   - kind: Rule
-    match: Host(`b2b-portal.vdxl.cts-gcp.com`) && PathPrefix(`/`)
+    match: Host(`partners.test.vidaxl.beer`) && PathPrefix(`/`)
     services:
     - name: b2b-portal
       passHostHeader: true
       port: 80
   - kind: Rule
-    match: Host(`b2b-portal.vdxl.cts-gcp.com`) && PathPrefix(`/api`)
+    match: Host(`partners.test.vidaxl.beer`) && PathPrefix(`/api`)
     services:
     - name: b2b-portal-service
       passHostHeader: true
       port: 80
   - kind: Rule
-    match: Host(`b2b-portal.vdxl.cts-gcp.com`) && PathPrefix(`/admin`)
+    match: Host(`partners.test.vidaxl.beer`) && PathPrefix(`/admin`)
     services:
     - name: b2b-admin-portal
       passHostHeader: true
       port: 80
   - kind: Rule
-    match: Host(`b2b-portal.vdxl.cts-gcp.com`) && PathPrefix(`/admin/api`)
+    match: Host(`partners.test.vidaxl.beer`) && PathPrefix(`/admin/api`)
     services:
     - name: b2b-admin-portal-service
       passHostHeader: true
@@ -82,9 +82,9 @@ spec:
   issuerRef: 
     name: letsencrypt-prod
     kind: ClusterIssuer
-  commonName: b2b-portal.vdxl.cts-gcp.com
+  commonName: partners.test.vidaxl.beer
   dnsNames:
-  - b2b-portal.vdxl.cts-gcp.com
+  - partners.test.vidaxl.beer
 
 # Wordpress - dropshipping.test.vidaxl.com
 ---
