@@ -8,6 +8,7 @@ resources:
 - b2b
 - b2b-couchbase
 - traefik
+- cert-manager
 
 patches:
 - target:
