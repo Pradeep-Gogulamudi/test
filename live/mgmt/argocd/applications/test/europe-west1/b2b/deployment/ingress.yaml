@@ -9,7 +9,7 @@ spec:
   entryPoints:
   - web
   routes:
-    - kind: Rule
+  - kind: Rule
     match: Host(`b2b-portal.vdxl.cts-gcp.com) && PathPrefix(`/`)
     services:
     - name: b2b-portal
