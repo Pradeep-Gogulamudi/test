@@ -7,6 +7,7 @@ resources:
 - ../../../../../../modules/argocd-apps-env/cluster
 - b2b
 - b2b-couchbase
+- traefik
 
 patches:
 - target:
