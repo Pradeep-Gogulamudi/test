@@ -11,24 +11,36 @@ spec:
   routes:
   - kind: Rule
     match: Host(`partners.test.vidaxl.beer`) && PathPrefix(`/`)
+    middlewares:
+    - name: https-only
+      namespace: default
     services:
     - name: b2b-portal
       passHostHeader: true
       port: 80
   - kind: Rule
     match: Host(`partners.test.vidaxl.beer`) && PathPrefix(`/api`)
+    middlewares:
+    - name: https-only
+      namespace: default
     services:
     - name: b2b-portal-service
       passHostHeader: true
       port: 80
   - kind: Rule
     match: Host(`partners.test.vidaxl.beer`) && PathPrefix(`/admin`)
+    middlewares:
+    - name: https-only
+      namespace: default
     services:
     - name: b2b-admin-portal
       passHostHeader: true
       port: 80
   - kind: Rule
     match: Host(`partners.test.vidaxl.beer`) && PathPrefix(`/admin/api`)
+    middlewares:
+    - name: https-only
+      namespace: default
     services:
     - name: b2b-admin-portal-service
       passHostHeader: true
