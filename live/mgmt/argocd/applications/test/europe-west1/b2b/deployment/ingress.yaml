@@ -34,6 +34,8 @@ spec:
       port: 80
   tls:
     secretName: b2b-portal-cert
+    options:
+      name: tls13
 ---
 apiVersion: cert-manager.io/v1alpha2
 kind: Certificate
@@ -85,6 +87,8 @@ spec:
       port: 80
   tls:
     secretName: b2b-wordpress-cert
+    options:
+      name: tls13
 ---
 apiVersion: cert-manager.io/v1alpha2
 kind: Certificate
@@ -99,3 +103,12 @@ spec:
   commonName: dropshipping.test.vidaxl.com
   dnsNames:
   - dropshipping.test.vidaxl.com
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: TLSOption
+metadata:
+  name: tls13
+  namespace: b2b
+
+spec:
+  minVersion: VersionTLS13
