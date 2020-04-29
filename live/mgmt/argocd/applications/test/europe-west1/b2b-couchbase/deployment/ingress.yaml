@@ -32,7 +32,7 @@ spec:
     - name: couchbase-ui
       port: 80
   tls:
-    secretName: traefik-cert
+    secretName: b2b-couchbase-cert
 ---
 apiVersion: cert-manager.io/v1alpha2
 kind: Certificate
