@@ -10,25 +10,25 @@ spec:
   - web
   routes:
   - kind: Rule
-    match: Host(`b2b-portal.vdxl.cts-gcp.com) && PathPrefix(`/`)
+    match: Host(`b2b-portal.vdxl.cts-gcp.com`) && PathPrefix(`/`)
     services:
     - name: b2b-portal
       passHostHeader: true
       port: 80
   - kind: Rule
-    match: Host(`b2b-portal.vdxl.cts-gcp.com) && PathPrefix(`/api`)
+    match: Host(`b2b-portal.vdxl.cts-gcp.com`) && PathPrefix(`/api`)
     services:
     - name: b2b-portal-service
       passHostHeader: true
       port: 80
   - kind: Rule
-    match: Host(`b2b-portal.vdxl.cts-gcp.com) && PathPrefix(`/admin`)
+    match: Host(`b2b-portal.vdxl.cts-gcp.com`) && PathPrefix(`/admin`)
     services:
     - name: b2b-admin-portal
       passHostHeader: true
       port: 80
   - kind: Rule
-    match: Host(`b2b-portal.vdxl.cts-gcp.com) && PathPrefix(`/admin/api`)
+    match: Host(`b2b-portal.vdxl.cts-gcp.com`) && PathPrefix(`/admin/api`)
     services:
     - name: b2b-admin-portal-service
       passHostHeader: true
@@ -44,25 +44,25 @@ spec:
   - websecure
   routes:
   - kind: Rule
-    match: Host(`b2b-portal.vdxl.cts-gcp.com) && PathPrefix(`/`)
+    match: Host(`b2b-portal.vdxl.cts-gcp.com`) && PathPrefix(`/`)
     services:
     - name: b2b-portal
       passHostHeader: true
       port: 80
   - kind: Rule
-    match: Host(`b2b-portal.vdxl.cts-gcp.com) && PathPrefix(`/api`)
+    match: Host(`b2b-portal.vdxl.cts-gcp.com`) && PathPrefix(`/api`)
     services:
     - name: b2b-portal-service
       passHostHeader: true
       port: 80
   - kind: Rule
-    match: Host(`b2b-portal.vdxl.cts-gcp.com) && PathPrefix(`/admin`)
+    match: Host(`b2b-portal.vdxl.cts-gcp.com`) && PathPrefix(`/admin`)
     services:
     - name: b2b-admin-portal
       passHostHeader: true
       port: 80
   - kind: Rule
-    match: Host(`b2b-portal.vdxl.cts-gcp.com) && PathPrefix(`/admin/api`)
+    match: Host(`b2b-portal.vdxl.cts-gcp.com`) && PathPrefix(`/admin/api`)
     services:
     - name: b2b-admin-portal-service
       passHostHeader: true
