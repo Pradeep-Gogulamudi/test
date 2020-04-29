@@ -1,17 +1,49 @@
-apiVersion: extensions/v1beta1
-kind: Ingress
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
 metadata:
-  annotations:
-    kubernetes.io/ingress.allow-http: "true"
-    kubernetes.io/ingress.global-static-ip-name: b2b-couchbase
-    networking.gke.io/managed-certificates: b2b-couch-ingress
-  name: b2b-couch-ingress
+  name: b2b-couchbase-http
   namespace: b2b-couchbase
 spec:
-  rules:
-  - host: b2b-couchbase.vdxl.cts-gcp.com
-    http:
-      paths:
-      - backend:
-          serviceName: couchbase-ui
-          servicePort: 80
+  entryPoints:
+  - web
+  routes:
+  - kind: Rule
+    match: Host(`b2b-couchbase.vdxl.cts-gcp.com`) && PathPrefix(`/`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    services:
+    - name: couchbase-ui
+      port: 80
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: b2b-couchbase
+  namespace: b2b-couchbase
+spec:
+  entryPoints:
+  - websecure
+  routes:
+  - kind: Rule
+    match: Host(`b2b-couchbase.vdxl.cts-gcp.com`) && PathPrefix(`/`)
+    services:
+    - name: couchbase-ui
+      port: 80
+  tls:
+    secretName: traefik-cert
+---
+apiVersion: cert-manager.io/v1alpha2
+kind: Certificate
+metadata: 
+  name: b2b-couchbase-cert
+  namespace: b2b-couchbase
+spec:
+  secretName: b2b-couchbase-cert
+  issuerRef: 
+    name: letsencrypt-prod
+    kind: ClusterIssuer
+  commonName: b2b-couchbase.vdxl.cts-gcp.com
+  dnsNames:
+  - b2b-couchbase.vdxl.cts-gcp.com
