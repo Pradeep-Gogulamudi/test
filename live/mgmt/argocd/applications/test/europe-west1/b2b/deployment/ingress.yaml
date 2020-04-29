@@ -10,7 +10,7 @@ spec:
   - web
   routes:
   - kind: Rule
-    match: Host(`partners.test.vidaxl.beer`) && PathPrefix(`/`)
+    match: Host(`b2b-portal.vdxl.cts-gcp.com`) && PathPrefix(`/`)
     middlewares:
     - name: https-only
       namespace: default
@@ -28,9 +28,10 @@ spec:
   - websecure
   routes:
   - kind: Rule
-    match: Host(`partners.test.vidaxl.beer`) && PathPrefix(`/`)
+    match: Host(`b2b-portal.vdxl.cts-gcp.com) && PathPrefix(`/`)
     services:
     - name: b2b-nginx
+      passHostHeader: true
       port: 80
   tls:
     secretName: b2b-portal-cert
@@ -47,9 +48,9 @@ spec:
   issuerRef: 
     name: letsencrypt-prod
     kind: ClusterIssuer
-  commonName: partners.test.vidaxl.beer
+  commonName: b2b-portal.vdxl.cts-gcp.com
   dnsNames:
-  - partners.test.vidaxl.beer
+  - b2b-portal.vdxl.cts-gcp.com
 
 # Wordpress - dropshipping.test.vidaxl.com
 ---
