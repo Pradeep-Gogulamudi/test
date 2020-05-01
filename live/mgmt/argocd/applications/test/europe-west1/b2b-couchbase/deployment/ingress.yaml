@@ -10,9 +10,9 @@ spec:
   routes:
   - kind: Rule
     match: Host(`b2b-couchbase.vidaxl.beer`) && PathPrefix(`/`)
-    middlewares:
-    - name: https-only
-      namespace: default
+    # middlewares:
+    # - name: https-only
+    #   namespace: default
     services:
     - name: couchbase-ui
       port: 80
