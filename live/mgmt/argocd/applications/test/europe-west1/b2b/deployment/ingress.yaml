@@ -98,7 +98,7 @@ spec:
   dnsNames:
   - partners.vidaxl.beer
 
-# Wordpress - dropshipping.test.vidaxl.com
+# Wordpress - dropshipping-test.test.vidaxl.com
 ---
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
@@ -110,7 +110,7 @@ spec:
   - web
   routes:
   - kind: Rule
-    match: Host(`dropshipping.test.vidaxl.com`) && PathPrefix(`/`)
+    match: Host(`dropshipping-test.test.vidaxl.com`) && PathPrefix(`/`)
     middlewares:
     - name: https-only
       namespace: default
@@ -128,7 +128,7 @@ spec:
   - websecure
   routes:
   - kind: Rule
-    match: Host(`dropshipping.test.vidaxl.com`) && PathPrefix(`/`)
+    match: Host(`dropshipping-test.test.vidaxl.com`) && PathPrefix(`/`)
     services:
     - name: wordpress
       port: 80
@@ -147,9 +147,9 @@ spec:
   issuerRef: 
     name: letsencrypt-prod
     kind: ClusterIssuer
-  commonName: dropshipping.test.vidaxl.com
+  commonName: dropshipping-test.test.vidaxl.com
   dnsNames:
-  - dropshipping.test.vidaxl.com
+  - dropshipping-test.test.vidaxl.com
 ---
 apiVersion: traefik.containo.us/v1alpha1
 kind: TLSOption
