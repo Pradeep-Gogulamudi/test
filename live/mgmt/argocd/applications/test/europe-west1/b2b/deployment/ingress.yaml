@@ -63,6 +63,9 @@ spec:
       port: 80
   - kind: Rule
     match: Host(`partners.vidaxl.beer`) && PathPrefix(`/api`)
+    middlewares:
+    - name: portal-rewrite
+    namespace: b2b
     services:
     - name: b2b-portal-service
       passHostHeader: true
@@ -75,6 +78,9 @@ spec:
       port: 80
   - kind: Rule
     match: Host(`partners.vidaxl.beer`) && PathPrefix(`/admin/api`)
+    middlewares:
+    - name: admin-portal-rewrite
+    namespace: b2b
     services:
     - name: b2b-admin-portal-service
       passHostHeader: true
@@ -159,3 +165,23 @@ metadata:
 
 spec:
   minVersion: VersionTLS13
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: portal-rewrite
+  namespace: b2b
+spec:
+  replacePathRegex:
+    regex: ^/api/(.*)
+    replacement: /$1
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: admin-portal-rewrite
+  namespace: b2b
+spec:
+  replacePathRegex:
+    regex: ^/admin/api/(.*)
+    replacement: /$1
