@@ -7,7 +7,5 @@ spec:
   selector:
     app: couchbase
   ports:
-  - name: "28362"
-    port: 28362
+  - port: 80
     targetPort: 3000
-  type: NodePort
