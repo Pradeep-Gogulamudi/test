@@ -1,4 +1,4 @@
-# Wordpress - partners.test.vidaxl.beer
+# portal - partners.test.vidaxl.beer
 ---
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
@@ -10,7 +10,7 @@ spec:
   - web
   routes:
   - kind: Rule
-    match: Host(`partners.test.vidaxl.beer`) && PathPrefix(`/`)
+    match: Host(`partners.vidaxl.beer`) && PathPrefix(`/`)
     middlewares:
     - name: https-only
       namespace: default
@@ -19,7 +19,7 @@ spec:
       passHostHeader: true
       port: 80
   - kind: Rule
-    match: Host(`partners.test.vidaxl.beer`) && PathPrefix(`/api`)
+    match: Host(`partners.vidaxl.beer`) && PathPrefix(`/api`)
     middlewares:
     - name: https-only
       namespace: default
@@ -28,7 +28,7 @@ spec:
       passHostHeader: true
       port: 80
   - kind: Rule
-    match: Host(`partners.test.vidaxl.beer`) && PathPrefix(`/admin`)
+    match: Host(`partners.vidaxl.beer`) && PathPrefix(`/admin`)
     middlewares:
     - name: https-only
       namespace: default
@@ -37,7 +37,7 @@ spec:
       passHostHeader: true
       port: 80
   - kind: Rule
-    match: Host(`partners.test.vidaxl.beer`) && PathPrefix(`/admin/api`)
+    match: Host(`partners.vidaxl.beer`) && PathPrefix(`/admin/api`)
     middlewares:
     - name: https-only
       namespace: default
@@ -56,25 +56,25 @@ spec:
   - websecure
   routes:
   - kind: Rule
-    match: Host(`partners.test.vidaxl.beer`) && PathPrefix(`/`)
+    match: Host(`partners.vidaxl.beer`) && PathPrefix(`/`)
     services:
     - name: b2b-portal
       passHostHeader: true
       port: 80
   - kind: Rule
-    match: Host(`partners.test.vidaxl.beer`) && PathPrefix(`/api`)
+    match: Host(`partners.vidaxl.beer`) && PathPrefix(`/api`)
     services:
     - name: b2b-portal-service
       passHostHeader: true
       port: 80
   - kind: Rule
-    match: Host(`partners.test.vidaxl.beer`) && PathPrefix(`/admin`)
+    match: Host(`partners.vidaxl.beer`) && PathPrefix(`/admin`)
     services:
     - name: b2b-admin-portal
       passHostHeader: true
       port: 80
   - kind: Rule
-    match: Host(`partners.test.vidaxl.beer`) && PathPrefix(`/admin/api`)
+    match: Host(`partners.vidaxl.beer`) && PathPrefix(`/admin/api`)
     services:
     - name: b2b-admin-portal-service
       passHostHeader: true
@@ -94,9 +94,9 @@ spec:
   issuerRef: 
     name: letsencrypt-prod
     kind: ClusterIssuer
-  commonName: partners.test.vidaxl.beer
+  commonName: partners.vidaxl.beer
   dnsNames:
-  - partners.test.vidaxl.beer
+  - partners.vidaxl.beer
 
 # Wordpress - dropshipping.test.vidaxl.com
 ---
