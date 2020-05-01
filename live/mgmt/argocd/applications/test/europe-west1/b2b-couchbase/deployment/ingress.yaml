@@ -9,7 +9,7 @@ spec:
   - web
   routes:
   - kind: Rule
-    match: Host(`b2b-couchbase.vdxl.cts-gcp.com`) && PathPrefix(`/`)
+    match: Host(`b2b-couchbase.vidaxl.beer`) && PathPrefix(`/`)
     middlewares:
     - name: https-only
       namespace: default
@@ -27,7 +27,7 @@ spec:
   - websecure
   routes:
   - kind: Rule
-    match: Host(`b2b-couchbase.vdxl.cts-gcp.com`) && PathPrefix(`/`)
+    match: Host(`b2b-couchbase.vidaxl.beer`) && PathPrefix(`/`)
     services:
     - name: couchbase-ui
       port: 80
@@ -44,6 +44,6 @@ spec:
   issuerRef: 
     name: letsencrypt-prod
     kind: ClusterIssuer
-  commonName: b2b-couchbase.vdxl.cts-gcp.com
+  commonName: b2b-couchbase.vidaxl.beer
   dnsNames:
-  - b2b-couchbase.vdxl.cts-gcp.com
+  - b2b-couchbase.vidaxl.beer
