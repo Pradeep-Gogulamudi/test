@@ -9,7 +9,6 @@ metadata:
 spec:
   publishNotReadyAddresses: false
   clusterIP: None
-  sessionAffinity: ClientIP
   ports:
   - name: http
     port: 8091
