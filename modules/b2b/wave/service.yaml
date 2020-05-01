@@ -7,6 +7,5 @@ spec:
   selector:
     app: wave
   ports:
-  - protocol: TCP
-    port: 28364
+  - port: 80
     targetPort: 3000

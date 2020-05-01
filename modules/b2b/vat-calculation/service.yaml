@@ -7,6 +7,5 @@ spec:
   selector:
     app: vat-calculator
   ports:
-  - protocol: TCP
-    port: 28337
+  - port: 80
     targetPort: 3000
