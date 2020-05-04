@@ -44,7 +44,6 @@
         - name: couchbase-db
           image: gcr.io/vdxl-mgmt-01/couchbase:6.5.0
           imagePullPolicy: Always
-          command: ["sh", "-c", "sleep 5h"]
           resources:
             limits:
               cpu: 2
