@@ -19,6 +19,7 @@
         labels:
           app: couchbase-db
       spec:
+        serviceAccountName: b2b-couchbase
         tolerations:
         - key: "databases"
           operator: "Equal"
