@@ -10,3 +10,6 @@ patches:
   target:
     kind: ServiceAccount
     name: b2b-couchbase
+
+commonLabels:
+  env: test

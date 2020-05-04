@@ -19,6 +19,10 @@ spec:
               env:
                 - name: "USER"
                   value: "Administrator"
+                - name: ENV
+                  valueFrom:
+                    fieldRef:
+                      fieldPath: metadata.labels['env']
                 - name: "CB_REST_PASSWORD"
                   valueFrom:
                     secretKeyRef:
@@ -28,7 +32,7 @@ spec:
               args:
                 [
                   "-c",
-                  "/opt/couchbase/bin/cbbackup http://couchbase-db-discovery.b2b-couchbase.svc.cluster.local:8091 ~/backups -u ${USER} -p ${CB_REST_PASSWORD} && gsutil cp -r ~/backups gs://b2b-couchbase-bkups/"
+                  "/opt/couchbase/bin/cbbackup http://couchbase-db-discovery.b2b-couchbase.svc.cluster.local:8091 ~/backups -u ${USER} -p ${CB_REST_PASSWORD} && gsutil cp -r ~/backups gs://${ENV}-b2b-couchbase-bkups/"
                 ]
           restartPolicy: OnFailure
           volumes:
