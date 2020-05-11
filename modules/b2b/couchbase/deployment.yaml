@@ -25,6 +25,13 @@ spec:
               name: node-env-cm
               key: NODE_ENV
         image: b2b-couchbase-db-service
+        resources:
+          limits:
+            cpu: 2
+            memory: 1024Mi
+          requests:
+            cpu: 500m
+            memory: 512Mi
         ports:
         - containerPort: 3000
         volumeMounts:
