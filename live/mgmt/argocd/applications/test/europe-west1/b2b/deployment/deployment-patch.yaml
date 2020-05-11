@@ -3,5 +3,8 @@ kind: Deployment
 metadata:
   name: b2b
   namespace: b2b
-  annotations:
-    cluster-autoscaler.kubernetes.io/safe-to-evict: true
+spec:
+  template:
+    metadata:
+      annotations:
+        cluster-autoscaler.kubernetes.io/safe-to-evict: true
