@@ -23,8 +23,16 @@
         tolerations:
         - key: "databases"
           operator: "Equal"
-          effect: "PreferNoSchedule"
-        affinity: 
+          effect: "NoSchedule"
+        affinity:
+          nodeAffinity:
+            requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: node_pool
+                operator: In
+                values:
+                - databases
           podAntiAffinity:
             requiredDuringSchedulingIgnoredDuringExecution:
             - labelSelector:
