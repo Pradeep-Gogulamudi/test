@@ -30,6 +30,11 @@ spec:
         volumeMounts:
         - name:  configmap
           mountPath:  app/src/config
+        livenessProbe:
+          httpGet:
+            port: 3000
+            path: /v1/status
+          timeoutSeconds: 6
       volumes:
       - name: configmap
         secret:
