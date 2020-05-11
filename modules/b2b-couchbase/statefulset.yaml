@@ -27,12 +27,12 @@
         affinity:
           nodeAffinity:
             requiredDuringSchedulingIgnoredDuringExecution:
-            nodeSelectorTerms:
-            - matchExpressions:
-              - key: node_pool
-                operator: In
-                values:
-                - databases
+              nodeSelectorTerms:
+              - matchExpressions:
+                - key: node_pool
+                  operator: In
+                  values:
+                  - databases
           podAntiAffinity:
             requiredDuringSchedulingIgnoredDuringExecution:
             - labelSelector:
