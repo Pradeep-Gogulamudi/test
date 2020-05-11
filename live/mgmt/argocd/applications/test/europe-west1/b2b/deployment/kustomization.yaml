@@ -15,9 +15,9 @@ patches:
   target:
     kind: ServiceAccount
     name: b2b
-- path: deployment-patch.yaml
-  target:
-    kind: Deployment
+# - path: deployment-patch.yaml
+#   target:
+#     kind: Deployment
 
 images:
 - name: b2b-admin-portal
