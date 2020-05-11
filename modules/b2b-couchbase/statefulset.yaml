@@ -22,7 +22,7 @@
         serviceAccountName: b2b-couchbase
         tolerations:
         - key: "databases"
-          operator: "Equal"
+          operator: "Exists"          
           effect: "NoSchedule"
         affinity:
           nodeAffinity:
