@@ -8,44 +8,44 @@ spec:
   description: B2B project domain
 
   # Allow manifests to deploy from any Git repos
-  sourceRepos:
-  - '*'
+  # sourceRepos:
+  # - '*'
 
   # Only permit applications to deploy to the guestbook namespace in the same cluster
-  destinations:
-  - namespace: b2b
-    server: https://kubernetes.default.svc
+  # destinations:
+  # - namespace: b2b
+  #   server: https://kubernetes.default.svc
 
   # Deny all cluster-scoped resources from being created, except for Namespace
-  clusterResourceWhitelist:
-  - group: ''
-    kind: Namespace
+  # clusterResourceWhitelist:
+  # - group: ''
+  #   kind: Namespace
 
   # Allow all namespaced-scoped resources to be created, except for ResourceQuota, LimitRange, NetworkPolicy
-  namespaceResourceBlacklist:
-  - group: ''
-    kind: ResourceQuota
-  - group: ''
-    kind: LimitRange
-  - group: ''
-    kind: NetworkPolicy
+  # namespaceResourceBlacklist:
+  # - group: ''
+  #   kind: ResourceQuota
+  # - group: ''
+  #   kind: LimitRange
+  # - group: ''
+  #   kind: NetworkPolicy
 
-  # Deny all namespaced-scoped resources from being created, except for Deployment and StatefulSet
-  namespaceResourceWhilelist:
-  - group: 'apps'
-    kind: Deployment
-  - group: 'apps'
-    kind: StatefulSet
+  # # Deny all namespaced-scoped resources from being created, except for Deployment and StatefulSet
+  # namespaceResourceWhilelist:
+  # - group: 'apps'
+  #   kind: Deployment
+  # - group: 'apps'
+  #   kind: StatefulSet
 
-  # Enables namespace orphaned resource monitoring.
-  orphanedResources:
-    warn: false
+  # # Enables namespace orphaned resource monitoring.
+  # orphanedResources:
+  #   warn: false
 
-  roles:
-  # A role which provides read-only access to all applications in the project
-  - name: read-only
-    description: Read-only privileges to my-project
-    policies:
-    - p, proj:my-project:read-only, applications, get, my-project/*, allow
-    groups:
-    - my-oidc-group
+  # roles:
+  # # A role which provides read-only access to all applications in the project
+  # - name: read-only
+  #   description: Read-only privileges to my-project
+  #   policies:
+  #   - p, proj:my-project:read-only, applications, get, my-project/*, allow
+  #   groups:
+  #   - my-oidc-group
