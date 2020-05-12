@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: file-assets-nfs-pvc
+  namespace: b2b
+spec:
+  accessModes:
+  - ReadWriteMany
+  storageClassName: ""
+  volumeName: file-assets
+  resources:
+    requests:
+      storage: 50G

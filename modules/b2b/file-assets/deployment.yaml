@@ -35,7 +35,7 @@ spec:
       volumes:
         - name: assets
           persistentVolumeClaim:
-            claimName: file-assets-pvc
+            claimName: file-assets-nfs-pvc
         - name: configmap
           configMap:
             name: file-assets-cm
