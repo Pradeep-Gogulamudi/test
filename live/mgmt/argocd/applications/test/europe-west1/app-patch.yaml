@@ -3,6 +3,7 @@ kind: Application
 metadata:
   name: not-important
 spec:
+  projet: default
   source:
     repoURL: 'git@github.com:Cloud-Technology-Solutions/vidaxl-b2b-k8s.git'
     targetRevision: master
