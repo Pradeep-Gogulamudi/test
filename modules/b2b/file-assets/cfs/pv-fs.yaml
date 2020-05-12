@@ -5,7 +5,7 @@ metadata:
   namespace: b2b
 spec:
   capacity:
-    storage: 50G
+    storage: 1T
   accessModes:
   - ReadWriteMany
   nfs:

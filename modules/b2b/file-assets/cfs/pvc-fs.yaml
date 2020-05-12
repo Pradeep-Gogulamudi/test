@@ -10,4 +10,4 @@ spec:
   volumeName: file-assets-cfs-pv
   resources:
     requests:
-      storage: 1T
+      storage: 50G
