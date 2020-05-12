@@ -4,6 +4,5 @@ metadata:
   name: b2b
   namespace: argocd
 spec:
-  project: b2b
   source:
     path: live/mgmt/argocd/applications/test/europe-west1/b2b/deployment
