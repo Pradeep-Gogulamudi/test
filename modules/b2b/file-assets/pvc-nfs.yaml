@@ -7,7 +7,7 @@ spec:
   accessModes:
   - ReadWriteMany
   storageClassName: ""
-  volumeName: file-assets
+  volumeName: file-assets-nfs
   resources:
     requests:
       storage: 50G
