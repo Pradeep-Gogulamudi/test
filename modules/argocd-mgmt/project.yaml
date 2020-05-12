@@ -7,11 +7,11 @@ spec:
   # Project description
   description: B2B project domain
 
-  Allow manifests to deploy from any Git repos
+  # Allow manifests to deploy from any Git repos
   sourceRepos:
   - '*'
 
-  Only permit applications to deploy to the guestbook namespace in the same cluster
+  # Only permit applications to deploy to the guestbook namespace in the same cluster
   destinations:
   - namespace: b2b
     server: https://34.77.168.187
