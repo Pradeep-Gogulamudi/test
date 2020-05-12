@@ -159,7 +159,7 @@
         namespace: couchbase
       spec:
         accessModes: [ "ReadWriteOnce" ]
-        storageClassName: standard
+        storageClassName: test-pd-ssd
         resources:
           requests:
             storage: 5Gi
