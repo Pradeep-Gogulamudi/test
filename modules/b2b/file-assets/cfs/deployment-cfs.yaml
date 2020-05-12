@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: file-assets-cfs
+  namespace: b2b
+  labels:
+    app: file-assets-cfs
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: file-assets-cfs
+  template:
+    metadata:
+      labels:
+        app: file-assets-cfs
+    spec:
+      serviceAccountName: b2b
+      containers:
+      - name: file-assets-cfs
+        env:
+        - name: NODE_ENV
+          valueFrom:
+            configMapKeyRef:
+              name: node-env-cm
+              key: NODE_ENV
+        image: b2b-file-assets-service
+        ports:
+        - containerPort: 3000
+        volumeMounts:
+        - mountPath: /mnt/assets
+          name: assets
+        - name:  configmap
+          mountPath:  app/src/config
+      volumes:
+        - name: assets
+          persistentVolumeClaim:
+            claimName: file-assets-cfs-pvc
+        - name: configmap
+          configMap:
+            name: file-assets-cm
