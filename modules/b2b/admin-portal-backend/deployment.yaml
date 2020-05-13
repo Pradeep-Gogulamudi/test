@@ -25,6 +25,9 @@ spec:
               name: node-env-cm
               key: NODE_ENV
         image: b2b-admin-portal-backend
+        resources:
+          limits:
+            cpu: 1
         ports:
         - containerPort: 3000
         volumeMounts:
