@@ -27,8 +27,8 @@ spec:
         image: b2b-couchbase-db-service
         resources:
           limits:
-            cpu: 2
-            memory: 1024Mi
+            cpu: 1.5
+            memory: 2048Mi
           requests:
             cpu: 500m
             memory: 512Mi
