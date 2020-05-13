@@ -27,6 +27,13 @@ spec:
         image: b2b-wave-service
         ports:
         - containerPort: 3000
+        livenessProbe:
+          httpGet:
+            port: 3000
+            path: /v1/status
+          initialDelaySeconds: 30
+          periodSeconds: 30
+          timeoutSeconds: 2
         volumeMounts:
         - name:  configmap
           mountPath:  app/src/config

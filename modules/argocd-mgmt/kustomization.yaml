@@ -5,7 +5,6 @@ resources:
   - git@github.com:argoproj/argo-cd.git//manifests/cluster-install?ref=v1.5.2
   - backend-config.yaml
   - applications
-  - project.yaml
 
 configMapGenerator:
   - files:

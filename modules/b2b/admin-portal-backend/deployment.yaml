@@ -36,7 +36,7 @@ spec:
             path: /v1/status
           initialDelaySeconds: 30
           periodSeconds: 30
-          timeoutSeconds: 6
+          timeoutSeconds: 2
         readinessProbe:
           httpGet:
             port: 3000
