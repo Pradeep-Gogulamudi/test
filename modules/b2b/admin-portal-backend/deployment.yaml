@@ -28,7 +28,7 @@ spec:
         resources:
           limits:
             cpu: 1
-           requests:
+          requests:
             cpu: 500m
         ports:
         - containerPort: 3000
