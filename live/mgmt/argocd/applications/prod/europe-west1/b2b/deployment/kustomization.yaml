@@ -8,7 +8,7 @@ resources:
 - certificates.yaml
 
 commonLabels:
-  env: test
+  env: prod
 
 patches:
 - path: serviceaccount-patch.yaml
