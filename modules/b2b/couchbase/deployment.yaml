@@ -41,6 +41,7 @@ spec:
             port: 3000
             path: /v1/status
           timeoutSeconds: 2
+
       volumes:
       - name: configmap
         secret:
