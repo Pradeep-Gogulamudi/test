@@ -8,6 +8,8 @@ spec:
     spec:
       template:
         spec:
+          concurrencyPolicy: Forbid
+          successfulJobsHistoryLimit: 3
           serviceAccountName: b2b
           containers:
           - name: gcloud
