@@ -39,13 +39,18 @@ spec:
           httpGet:
             port: 3000
             path: /v1/status
-          initialDelaySeconds: 30
-          periodSeconds: 10
+          initialDelaySeconds: 60
+          periodSeconds: 30
           timeoutSeconds: 2
         readinessProbe:
           httpGet:
             port: 3000
             path: /v1/status
+          initialDelaySeconds: 60
+          periodSeconds: 15
+          failureThreshold: 5
+          successThreshold: 3
+          timeoutSeconds: 3
       volumes:
       - name: configmap
         secret:

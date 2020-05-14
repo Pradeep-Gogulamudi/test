@@ -41,10 +41,6 @@ spec:
             port: 3000
             path: /v1/status
           timeoutSeconds: 2
-        readinessProbe:
-          httpGet:
-            port: 3000
-            path: /v1/status
       volumes:
       - name: configmap
         secret:
