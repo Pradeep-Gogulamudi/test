@@ -4,12 +4,12 @@ metadata:
   name: backup-csql
 spec:
   schedule: "0 */4 * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 2
   jobTemplate:
     spec:
       template:
         spec:
-          concurrencyPolicy: Forbid
-          successfulJobsHistoryLimit: 3
           serviceAccountName: b2b
           containers:
           - name: gcloud
