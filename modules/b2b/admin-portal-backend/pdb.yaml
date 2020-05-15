@@ -8,4 +8,4 @@
     selector:
       matchLabels:
         app: admin-portal-backend
-    minAvailable: 2
+    minAvailable: 1
