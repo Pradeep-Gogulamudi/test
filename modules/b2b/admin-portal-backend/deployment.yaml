@@ -50,7 +50,7 @@ spec:
           periodSeconds: 60
           failureThreshold: 5
           successThreshold: 3
-          timeoutSeconds: 3
+          timeoutSeconds: 2
       volumes:
       - name: configmap
         secret:
