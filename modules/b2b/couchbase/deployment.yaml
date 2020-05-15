@@ -27,10 +27,10 @@ spec:
         image: b2b-couchbase-db-service
         resources:
           limits:
-            cpu: 1.5
+            cpu: 2
           requests:
-            cpu: 500m
-            memory: 512Mi
+            cpu: 1
+            memory: 2Gi
         ports:
         - containerPort: 3000
         volumeMounts:
@@ -40,7 +40,11 @@ spec:
           httpGet:
             port: 3000
             path: /v1/api-docs
+          initialDelaySeconds: 60
           timeoutSeconds: 2
+          periodSeconds: 60
+          failureThreshold: 5
+          successThreshold: 3
 
       volumes:
       - name: configmap
