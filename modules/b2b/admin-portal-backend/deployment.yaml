@@ -39,14 +39,14 @@ spec:
           httpGet:
             port: 3000
             path: /v1/api-docs
-          initialDelaySeconds: 60
+          initialDelaySeconds: 90
           periodSeconds: 30
           timeoutSeconds: 2
         readinessProbe:
           httpGet:
             port: 3000
             path: /v1/status
-          initialDelaySeconds: 60
+          initialDelaySeconds: 90
           periodSeconds: 60
           failureThreshold: 5
           successThreshold: 3
