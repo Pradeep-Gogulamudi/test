@@ -43,8 +43,6 @@ spec:
           initialDelaySeconds: 60
           timeoutSeconds: 2
           periodSeconds: 60
-          failureThreshold: 5
-          successThreshold: 3
 
       volumes:
       - name: configmap
