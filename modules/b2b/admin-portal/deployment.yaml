@@ -23,6 +23,7 @@ spec:
           httpGet:
             port: 3000
             path: /admin
+          initialDelaySeconds: 90
         readinessProbe:
           httpGet:
             port: 3000
