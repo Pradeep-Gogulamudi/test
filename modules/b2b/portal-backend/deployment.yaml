@@ -43,8 +43,6 @@ spec:
             path: /v1/status
           initialDelaySeconds: 90
           periodSeconds: 60
-          failureThreshold: 5
-          successThreshold: 3
           timeoutSeconds: 10
       volumes:
       - name: configmap
