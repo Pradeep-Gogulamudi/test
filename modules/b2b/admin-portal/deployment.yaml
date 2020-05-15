@@ -22,7 +22,7 @@ spec:
         livenessProbe:
           httpGet:
             port: 3000
-            path: /admin/
+            path: /v1/api-docs
         readinessProbe:
           httpGet:
             port: 3000
