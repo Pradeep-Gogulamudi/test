@@ -47,7 +47,7 @@ spec:
             port: 3000
             path: /v1/status
           initialDelaySeconds: 60
-          periodSeconds: 15
+          periodSeconds: 60
           failureThreshold: 5
           successThreshold: 3
           timeoutSeconds: 3
