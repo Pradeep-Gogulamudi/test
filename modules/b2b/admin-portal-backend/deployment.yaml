@@ -16,6 +16,14 @@ spec:
         app: admin-portal-backend
     spec:
       serviceAccountName: b2b
+      podAntiAffinity:
+        preferredDuringSchedulingIgnoredDuringExecution:
+        - labelSelector:
+            matchExpressions:
+            - key: app
+              operator: In
+              values:
+              - admin-portal-backend
       containers:
       - name: admin-portal-backend
         env:
