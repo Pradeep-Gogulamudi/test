@@ -8,7 +8,6 @@ metadata:
     app: couchbase-db
 spec:
   publishNotReadyAddresses: false
-  clusterIP: None
   ports:
   - name: http
     port: 8091
