@@ -32,7 +32,6 @@ spec:
           - name: admin
             containerPort: 8080
             hostPort: 8080
-        Port: 8080
         args:
         - --api
         - --ping
