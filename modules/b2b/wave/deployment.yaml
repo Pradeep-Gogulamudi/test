@@ -16,18 +16,18 @@ spec:
         app: wave
     spec:
       serviceAccountName: b2b
-        affinity:
-          podAntiAffinity:
-            preferredDuringSchedulingIgnoredDuringExecution:
-            - weight: 50
-              podAffinityTerm:
-                labelSelector:
-                  matchExpressions:
-                  - key: app
-                    operator: In
-                    values:
-                    - wave
-                topologyKey: failure-domain.beta.kubernetes.io/zone
+      affinity:
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 50
+            podAffinityTerm:
+              labelSelector:
+                matchExpressions:
+                - key: app
+                  operator: In
+                  values:
+                  - wave
+              topologyKey: failure-domain.beta.kubernetes.io/zone
       containers:
       - name: wave
         env:
