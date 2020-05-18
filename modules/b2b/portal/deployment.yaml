@@ -28,6 +28,7 @@ spec:
                   operator: In
                   values:
                   - portal
+                topologyKey: failure-domain.beta.kubernetes.io/zone
       containers:
       - name: portal
         image: b2b-portal

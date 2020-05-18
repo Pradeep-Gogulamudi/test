@@ -27,6 +27,7 @@ spec:
                   operator: In
                   values:
                   - couchbase
+                topologyKey: failure-domain.beta.kubernetes.io/zone
       containers:
       - name: couchbase
         env:

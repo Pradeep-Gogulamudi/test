@@ -27,6 +27,7 @@ spec:
                   operator: In
                   values:
                   - vat-calculator
+                topologyKey: failure-domain.beta.kubernetes.io/zone
       containers:
       - name: vat-calculator
         env:

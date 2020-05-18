@@ -28,6 +28,7 @@ spec:
                     operator: In
                     values:
                     - wave
+                  topologyKey: failure-domain.beta.kubernetes.io/zone
       containers:
       - name: wave
         env:

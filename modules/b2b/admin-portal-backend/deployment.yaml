@@ -27,6 +27,7 @@ spec:
                   operator: In
                   values:
                   - admin-portal-backend
+                topologyKey: failure-domain.beta.kubernetes.io/zone
       containers:
       - name: admin-portal-backend
         env:
