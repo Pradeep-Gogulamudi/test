@@ -16,7 +16,6 @@ spec:
         app: wave
     spec:
       serviceAccountName: b2b
-      podAntiAffinity:
         affinity:
           podAntiAffinity:
             preferredDuringSchedulingIgnoredDuringExecution:
