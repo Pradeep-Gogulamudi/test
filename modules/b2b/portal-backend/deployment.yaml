@@ -29,7 +29,7 @@ spec:
           limits:
             cpu: 1.5
           requests:
-            cpu: 500
+            cpu: 0.5
         ports:
         - containerPort: 3000
         volumeMounts:
