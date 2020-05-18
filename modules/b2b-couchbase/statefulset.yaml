@@ -13,7 +13,7 @@
     updateStrategy:
       type: RollingUpdate
     serviceName: "couchbase-db-discovery"
-    replicas: 2
+    replicas: 1
     template:
       metadata:
         labels:
