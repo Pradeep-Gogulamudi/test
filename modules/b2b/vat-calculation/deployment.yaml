@@ -16,14 +16,15 @@ spec:
         app: vat-calculator
     spec:
       serviceAccountName: b2b
-      podAntiAffinity:
-        preferredDuringSchedulingIgnoredDuringExecution:
-        - labelSelector:
-            matchExpressions:
-            - key: app
-              operator: In
-              values:
-              - vat-calculator
+      affinity:
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchExpressions:
+              - key: app
+                operator: In
+                values:
+                - vat-calculator
       containers:
       - name: vat-calculator
         env:

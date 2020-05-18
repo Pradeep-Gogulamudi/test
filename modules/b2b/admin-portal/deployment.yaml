@@ -16,14 +16,15 @@ spec:
         app: admin-portal
     spec:
       serviceAccountName: b2b
-      podAntiAffinity:
-        preferredDuringSchedulingIgnoredDuringExecution:
-        - labelSelector:
-            matchExpressions:
-            - key: app
-              operator: In
-              values:
-              - admin-portal
+      affinity:
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchExpressions:
+              - key: app
+                operator: In
+                values:
+                - admin-portal
       containers:
       - name: admin-portal
         image: b2b-admin-portal

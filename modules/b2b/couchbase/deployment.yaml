@@ -16,14 +16,15 @@ spec:
         app: couchbase
     spec:
       serviceAccountName: b2b
-      podAntiAffinity:
-        preferredDuringSchedulingIgnoredDuringExecution:
-        - labelSelector:
-            matchExpressions:
-            - key: app
-              operator: In
-              values:
-              - couchbase
+      affinity:
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchExpressions:
+              - key: app
+                operator: In
+                values:
+                - couchbase
       containers:
       - name: couchbase
         env:
