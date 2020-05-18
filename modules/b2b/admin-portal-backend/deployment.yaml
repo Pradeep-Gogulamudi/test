@@ -27,9 +27,9 @@ spec:
         image: b2b-admin-portal-backend
         resources:
           limits:
-            cpu: 1
+            cpu: 1.5
           requests:
-            cpu: 500m
+            cpu: 500
         ports:
         - containerPort: 3000
         volumeMounts:

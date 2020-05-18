@@ -4,7 +4,7 @@ metadata:
   creationTimestamp: null
   name: admin-portal-backend
 spec:
-  maxReplicas: 6
+  maxReplicas: 4
   minReplicas: 2
   scaleTargetRef:
     apiVersion: apps/v1
@@ -14,4 +14,4 @@ spec:
   - type: Resource
     resource:
       name: cpu
-      targetAverageUtilization: 50
+      targetAverageUtilization: 60
