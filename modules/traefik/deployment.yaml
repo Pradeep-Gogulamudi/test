@@ -28,6 +28,7 @@ spec:
                   operator: In
                   values:
                   - traefik-ingress-lb
+              topologyKey: failure-domain.beta.kubernetes.io/zone
       serviceAccountName: traefik-ingress-controller
       terminationGracePeriodSeconds: 60
       containers:
