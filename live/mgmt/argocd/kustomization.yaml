@@ -5,6 +5,7 @@ resources:
   - ../../../modules/argocd-mgmt
   - secret-ss.yaml
   - argocd-ss.yaml
+  - ingress.yaml
   - applications/test
   - applications/acc
   - applications/prod
