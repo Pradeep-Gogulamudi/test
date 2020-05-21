@@ -10,4 +10,4 @@ spec:
   - ReadWriteMany
   nfs:
     path: /test_b2b_fs
-    server: 10.249.164.2
+    server: 10.249.2.130
