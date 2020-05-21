@@ -4,7 +4,7 @@ metadata:
   namespace: b2b
   name: cloudsql-backup-cm
 data:
-    INSTANCE_NAME: "b2b-2ofu"
-    BUCKET_NAME: "b2b-wp-backups"
+    INSTANCE_NAME: "b2b-skr4"
+    BUCKET_NAME: "test-b2b-wp-backups"
     DB_NAME: b2b
-    GCP_SQL_PROJECT: vdxl-test-b2b-01
+    GCP_SQL_PROJECT: vdxl-test-bm-b2b-01
