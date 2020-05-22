@@ -17,9 +17,16 @@ generatorOptions:
   disableNameSuffixHash: true
   labels:
     app.kubernetes.io/part-of: argocd
+
 patchesJson6902:
   - target:
       version: v1
       kind: Service
       name: argocd-server
     path: server-svc-patch.yaml
+  - target:
+      version: v1
+      group: apps
+      kind: Deployment
+      name: argocd-server
+    path: server-deployment-patch.yaml
