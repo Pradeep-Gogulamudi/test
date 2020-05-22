@@ -29,7 +29,7 @@ spec:
     match: Host(`argocd.vidaxl.beer`) && PathPrefix(`/`)
     services:
     - name: argocd-server
-      port: 443
+      port: 80
   tls:
     secretName: argocd-cert
 ---
