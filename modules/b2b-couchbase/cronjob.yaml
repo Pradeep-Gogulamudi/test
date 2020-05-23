@@ -13,6 +13,7 @@ spec:
           containers:
             - name: couchbase-bkup
               image: gcr.io/vdxl-mgmt-01/couchbasebkup:6.5.0
+              imagePullPolicy: Always
               volumeMounts: 
               - name: couchbase-data
                 mountPath: "/backups"
