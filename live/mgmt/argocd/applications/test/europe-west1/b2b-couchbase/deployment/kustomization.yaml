@@ -6,10 +6,10 @@ resources:
 - ingress.yaml
 
 patches:
-  - path: serviceaccount-patch.yaml
+  - path: sa-patch.yaml
     target:
       kind: ServiceAccount
-      name: cb-backup
+      name: cb-backups
 
 commonLabels:
   env: test
