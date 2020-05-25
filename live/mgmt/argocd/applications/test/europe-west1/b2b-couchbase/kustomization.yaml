@@ -5,9 +5,3 @@ resources:
 
 patchesStrategicMerge:
 - app.yaml
-
-patches:
-  - path: serviceaccount-patch.yaml
-    target:
-      kind: ServiceAccount
-      name: cb-backup
