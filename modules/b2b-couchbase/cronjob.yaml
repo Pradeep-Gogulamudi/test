@@ -7,10 +7,10 @@ spec:
   schedule: "5 */4 * * *"
   jobTemplate:
     spec:
+      ttlSecondsAfterFinished: 0
       template:
         spec:
           serviceAccountName: cb-backups
-          ttlSecondsAfterFinished: 0
           tolerations:
           - key: "databases"
             operator: "Exists"          
