@@ -9,7 +9,21 @@ spec:
     spec:
       template:
         spec:
-          serviceAccountName: b2b-couchbase
+          serviceAccountName: cb-backups
+          ttlSecondsAfterFinished: 0
+          tolerations:
+          - key: "databases"
+            operator: "Exists"          
+            effect: "NoSchedule"
+          affinity:
+            nodeAffinity:
+              requiredDuringSchedulingIgnoredDuringExecution:
+                nodeSelectorTerms:
+                - matchExpressions:
+                  - key: node_pool
+                    operator: In
+                    values:
+                    - databases
           containers:
             - name: couchbase-bkup
               image: gcr.io/vdxl-mgmt-01/couchbasebkup:6.5.0
