@@ -1,0 +1,15 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+- ../../../../../../../../modules/traefik
+- middleware.yaml
+
+patches:
+    - path: svc-patch.yaml
+      target:
+        kind: Service
+        name: traefik-ingress-service
+      
+commonLabels:
+  env: acc
+  region: europe-west1
