@@ -5,7 +5,7 @@ resources:
 - ../../../../../../../../modules/b2b
 - config
 - ingress.yaml
-- certificates.yaml
+#- certificates.yaml
 
 commonLabels:
   env: test
