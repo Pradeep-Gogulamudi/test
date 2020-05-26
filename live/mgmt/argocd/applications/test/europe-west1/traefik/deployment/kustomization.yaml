@@ -12,3 +12,6 @@ patches:
         kind: Service
         name: traefik-ingress-service
       
+commonLabels:
+  env: test
+  region: europe-west1

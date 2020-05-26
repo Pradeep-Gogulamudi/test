@@ -4,4 +4,6 @@ resources:
 - ../../../../../../../../modules/cert-manager
 - clusterIssuer.yaml
 
-      
+commonLabels:
+  env: test
+  region: europe-west1

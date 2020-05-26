@@ -4,3 +4,6 @@ nameSuffix: -test
 
 resources:
 - europe-west1
+
+commonLabels:
+  env: test

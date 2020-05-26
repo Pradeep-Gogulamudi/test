@@ -9,6 +9,8 @@ resources:
 
 commonLabels:
   env: test
+  region: europe-west1
+  domain: b2b
 
 patches:
 - path: serviceaccount-patch.yaml

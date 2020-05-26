@@ -3,3 +3,7 @@ kind: Kustomization
 resources:
 - ../../../../../../../../modules/cluster
 - storage-class.yaml
+
+commonLabels:
+  env: test
+  region: europe-west1
