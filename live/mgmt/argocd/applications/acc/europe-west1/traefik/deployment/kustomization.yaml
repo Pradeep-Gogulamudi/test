@@ -3,6 +3,7 @@ kind: Kustomization
 resources:
 - ../../../../../../../../modules/traefik
 - middleware.yaml
+- ingress.yaml
 
 patches:
     - path: svc-patch.yaml
