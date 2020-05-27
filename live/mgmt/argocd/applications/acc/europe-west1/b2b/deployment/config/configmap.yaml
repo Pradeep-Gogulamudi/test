@@ -56,4 +56,4 @@ metadata:
   namespace: b2b
   name: csql-cm
 data:
-  CLOUDSQL_PROXY_CONN_STR: "vdxl-test-bm-b2b-01:europe-west1:b2b-v1wi"
+  CLOUDSQL_PROXY_CONN_STR: "vdxl-acc-bm-b2b-01:europe-west1:b2b-v1wi"

@@ -7,9 +7,9 @@ resources:
 - ingress.yaml
 
 commonLabels:
+  domain: b2b
   env: test
   region: europe-west1
-  domain: b2b
 
 patches:
 - path: serviceaccount-patch.yaml
@@ -26,7 +26,7 @@ images:
   newTag: b8d991f
 - name: b2b-couchbase-db-service
   newName: gcr.io/vdxl-mgmt-01/b2b-couchbase-db-service
-  newTag: "6861149"
+  newTag: "1723255"
 - name: b2b-file-assets-service
   newName: gcr.io/vdxl-mgmt-01/b2b-file-assets-service
   newTag: dde52b6
