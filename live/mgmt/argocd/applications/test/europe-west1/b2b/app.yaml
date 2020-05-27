@@ -6,3 +6,9 @@ metadata:
 spec:
   source:
     path: live/mgmt/argocd/applications/test/europe-west1/b2b/deployment
+
+  # Sync policy automatic for test environment
+  syncPolicy:
+    automated:
+      prune: true
+
