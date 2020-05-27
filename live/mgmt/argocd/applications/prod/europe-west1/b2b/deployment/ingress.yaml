@@ -1,36 +1,187 @@
+# portal - partners.test.vidaxl.beer
 ---
-apiVersion: extensions/v1beta1
-kind: Ingress
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
 metadata:
-  annotations:
-    kubernetes.io/ingress.allow-http: "true"
-    kubernetes.io/ingress.global-static-ip-name: b2b-portal
-    networking.gke.io/managed-certificates: b2b-portal-ingress
-  name: b2b-portal-ingress
+  name: b2b-portal-http
   namespace: b2b
 spec:
-  rules:
-  - host: partners.prod.vidaxl.beer
-    http:
-      paths:
-      - backend:
-          serviceName: b2b-nginx
-          servicePort: 80
+  entryPoints:
+  - web
+  routes:
+  - kind: Rule
+    match: Host(`partners-prod.vidaxl.com`) && PathPrefix(`/`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    services:
+    - name: b2b-portal
+      passHostHeader: true
+      port: 80
+  - kind: Rule
+    match: Host(`partners-prod.vidaxl.com`) && PathPrefix(`/api`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    services:
+    - name: b2b-portal-service
+      passHostHeader: true
+      port: 80
+  - kind: Rule
+    match: Host(`partners-prod.vidaxl.com`) && PathPrefix(`/admin`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    services:
+    - name: b2b-admin-portal
+      passHostHeader: true
+      port: 80
+  - kind: Rule
+    match: Host(`partners-prod.vidaxl.com`) && PathPrefix(`/admin/api`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    services:
+    - name: b2b-admin-portal-service
+      passHostHeader: true
+      port: 80
 ---
-apiVersion: extensions/v1beta1
-kind: Ingress
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
 metadata:
-  annotations:
-    kubernetes.io/ingress.allow-http: "true"
-    kubernetes.io/ingress.global-static-ip-name: b2b-wordpress
-    networking.gke.io/managed-certificates: b2b-wordpress-ingress
-  name: b2b-wp-ingress
+  name: b2b-portal
   namespace: b2b
 spec:
-  rules:
-  - host: dropshipping.prod.vidaxl.com
-    http:
-      paths:
-      - backend:
-          serviceName: wordpress
-          servicePort: 80
+  entryPoints:
+  - websecure
+  routes:
+  - kind: Rule
+    match: Host(`partners-prod.vidaxl.com`) && PathPrefix(`/`)
+    services:
+    - name: b2b-portal
+      passHostHeader: true
+      port: 80
+  - kind: Rule
+    match: Host(`partners-prod.vidaxl.com`) && PathPrefix(`/api`)
+    middlewares:
+    - name: portal-rewrite
+    namespace: b2b
+    services:
+    - name: b2b-portal-service
+      passHostHeader: true
+      port: 80
+  - kind: Rule
+    match: Host(`partners-prod.vidaxl.com`) && PathPrefix(`/admin`)
+    services:
+    - name: b2b-admin-portal
+      passHostHeader: true
+      port: 80
+  - kind: Rule
+    match: Host(`partners-prod.vidaxl.com`) && PathPrefix(`/admin/api`)
+    middlewares:
+    - name: admin-portal-rewrite
+    namespace: b2b
+    services:
+    - name: b2b-admin-portal-service
+      passHostHeader: true
+      port: 80
+  tls:
+    secretName: b2b-portal-cert
+    options:
+      name: tls13
+---
+apiVersion: cert-manager.io/v1alpha2
+kind: Certificate
+metadata: 
+  name: b2b-portal-cert
+  namespace: b2b
+spec:
+  secretName: b2b-portal-cert
+  issuerRef: 
+    name: letsencrypt-prod
+    kind: ClusterIssuer
+  commonName: partners-prod.vidaxl.com
+  dnsNames:
+  - partners-prod.vidaxl.com
+
+# Wordpress - dropshipping-test.vidaxl.com
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: b2b-wordpress-http
+  namespace: b2b
+spec:
+  entryPoints:
+  - web
+  routes:
+  - kind: Rule
+    match: Host(`dropshipping-prod.vidaxl.com`) && PathPrefix(`/`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    services:
+    - name: wordpress
+      port: 80
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: b2b-wordpress
+  namespace: b2b
+spec:
+  entryPoints:
+  - websecure
+  routes:
+  - kind: Rule
+    match: Host(`dropshipping-prod.vidaxl.com`) && PathPrefix(`/`)
+    services:
+    - name: wordpress
+      port: 80
+  tls:
+    secretName: b2b-wordpress-cert
+    options:
+      name: tls13
+---
+apiVersion: cert-manager.io/v1alpha2
+kind: Certificate
+metadata: 
+  name: b2b-wordpress-cert
+  namespace: b2b
+spec:
+  secretName: b2b-wordpress-cert
+  issuerRef: 
+    name: letsencrypt-prod
+    kind: ClusterIssuer
+  commonName: dropshipping-prod.vidaxl.com
+  dnsNames:
+  - dropshipping-prod.vidaxl.com
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: TLSOption
+metadata:
+  name: tls13
+  namespace: b2b
+
+spec:
+  minVersion: VersionTLS13
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: portal-rewrite
+  namespace: b2b
+spec:
+  replacePathRegex:
+    regex: ^/api/(.*)
+    replacement: /$1
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: admin-portal-rewrite
+  namespace: b2b
+spec:
+  replacePathRegex:
+    regex: ^/admin/api/(.*)
+    replacement: /$1
