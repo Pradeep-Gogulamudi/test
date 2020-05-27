@@ -4,6 +4,8 @@ kind: Kustomization
 resources:
 - ../../../../../../../../modules/b2b
 - config
+- ingress.yaml
+
 
 commonLabels:
   domain: b2b
