@@ -4,7 +4,7 @@ kind: Kustomization
 resources:
 - configmap.yaml
 - portal-cm-ss.yaml
-- couchbase-db-cm-ss.yaml
+#- couchbase-db-cm-ss.yaml
 - admin-portal-backend-cm-ss.yaml
 - portal-backend-cm-ss.yaml
 - wave-cm-ss.yaml

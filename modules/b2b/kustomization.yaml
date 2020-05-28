@@ -8,7 +8,7 @@ resources:
   - limit-range.yaml
   - admin-portal
   - admin-portal-backend
-  - couchbase
+  #- couchbase
   - file-assets
   - portal
   - portal-backend
