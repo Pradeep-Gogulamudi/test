@@ -4,7 +4,6 @@ kind: Kustomization
 resources:
   - cluster.yaml
   - argocd.yaml
-  #- ingress.yaml
   - atlantis.yaml
   - grafana.yaml
   - traefik.yaml
