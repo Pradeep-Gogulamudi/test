@@ -47,5 +47,5 @@ images:
   newName: gcr.io/cloudsql-docker/gce-proxy
   newTag: "1.16"
 - name: wordpress
-  newName: wordpress
-  newTag: 5.4.0
+  newName: gcr.io/vdxl-mgmt-01/wordpress
+  newTag: "5.3.3"
