@@ -4,3 +4,6 @@ nameSuffix: -acc
 
 resources:
 - europe-west1
+
+commonLabels:
+  env: acc

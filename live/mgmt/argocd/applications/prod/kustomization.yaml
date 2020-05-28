@@ -4,3 +4,6 @@ nameSuffix: -prod
 
 resources:
 - europe-west1
+
+commonLabels:
+  env: prod
