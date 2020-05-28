@@ -10,4 +10,4 @@ spec:
   selector:
     matchLabels:
       app: couchbase-db
-  maxUnavailable: 1
+  minAvailable: 1
