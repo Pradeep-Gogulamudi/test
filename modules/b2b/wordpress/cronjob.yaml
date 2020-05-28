@@ -5,9 +5,10 @@ metadata:
 spec:
   schedule: "0 */4 * * *"
   concurrencyPolicy: Forbid
-  successfulJobsHistoryLimit: 2
+  successfulJobsHistoryLimit: 1
   jobTemplate:
     spec:
+      ttlSecondsAfterFinished: 0
       template:
         spec:
           serviceAccountName: b2b
