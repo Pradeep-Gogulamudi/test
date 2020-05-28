@@ -6,3 +6,8 @@ metadata:
 spec:
   source:
     path: live/mgmt/argocd/applications/prod/europe-west1/b2b/deployment
+  ignoreDifferences:
+  - group: apps
+    kind: Deployment
+    jsonPointers:
+    - /spec/replicas
