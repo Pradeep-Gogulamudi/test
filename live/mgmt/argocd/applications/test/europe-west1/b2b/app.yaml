@@ -12,3 +12,10 @@ spec:
     automated:
       prune: true
 
+  spec:
+    ignoreDifferences:
+    - group: apps
+      kind: Deployment
+      jsonPointers:
+      - /spec/replicas
+
