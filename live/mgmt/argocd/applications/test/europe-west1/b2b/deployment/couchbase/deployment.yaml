@@ -39,9 +39,8 @@ spec:
         image: b2b-couchbase-db-service
         resources:
           limits:
-            cpu: 2
-          requests:
             cpu: 1
+          requests:
             memory: 2Gi
         ports:
         - containerPort: 3000
