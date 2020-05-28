@@ -5,25 +5,14 @@ metadata:
   namespace: b2b-couchbase
 spec:
   schedule: "5 */4 * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
   jobTemplate:
     spec:
       ttlSecondsAfterFinished: 0
       template:
         spec:
           serviceAccountName: cb-backups
-          tolerations:
-          - key: "databases"
-            operator: "Exists"          
-            effect: "NoSchedule"
-          affinity:
-            nodeAffinity:
-              requiredDuringSchedulingIgnoredDuringExecution:
-                nodeSelectorTerms:
-                - matchExpressions:
-                  - key: node_pool
-                    operator: In
-                    values:
-                    - databases
           containers:
             - name: couchbase-bkup
               image: gcr.io/vdxl-mgmt-01/couchbasebkup:6.5.0
