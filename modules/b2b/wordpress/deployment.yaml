@@ -27,7 +27,7 @@ spec:
         - configMapRef:
             name: csql-cm
       - name: wordpress
-        #image: wordpress
+        image: wordpress
         env:
         - name: WORDPRESS_DB_HOST
           value: "127.0.0.1:3306"
