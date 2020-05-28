@@ -20,19 +20,7 @@
           app: couchbase-db
       spec:
         serviceAccountName: b2b-couchbase
-        tolerations:
-        - key: "databases"
-          operator: "Exists"          
-          effect: "NoSchedule"
         affinity:
-          nodeAffinity:
-            requiredDuringSchedulingIgnoredDuringExecution:
-              nodeSelectorTerms:
-              - matchExpressions:
-                - key: node_pool
-                  operator: In
-                  values:
-                  - databases
           podAntiAffinity:
             requiredDuringSchedulingIgnoredDuringExecution:
             - labelSelector:
