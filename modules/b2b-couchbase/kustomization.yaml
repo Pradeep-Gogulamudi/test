@@ -4,7 +4,7 @@ resources:
 - namespace.yaml
 - service.yaml
 - serviceaccount.yaml
-- pd-budget.yaml
+- pdb.yaml
 - backend-config.yaml
 - statefulset.yaml
 - cronjob.yaml
