@@ -12,7 +12,7 @@ metadata:
   namespace: b2b
   name: admin-portal-cm
 data:
-    b2bPortalService: "http://b2b-admin-portal-service"
+    b2bPortalService: "http://b2b-portal-service"
 ---
 apiVersion: v1
 kind: ConfigMap
