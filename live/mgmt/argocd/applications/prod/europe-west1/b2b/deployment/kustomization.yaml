@@ -18,7 +18,7 @@ patches:
 images:
 - name: b2b-admin-portal
   newName: gcr.io/vdxl-mgmt-01/b2b-admin-portal
-  newTag: 561f0f7
+  newTag: "1167948"
 - name: b2b-admin-portal-backend
   newName: gcr.io/vdxl-mgmt-01/b2b-admin-portal-backend
   newTag: 12351a1
@@ -45,4 +45,4 @@ images:
   newTag: "1.16"
 - name: wordpress
   newName: gcr.io/vdxl-mgmt-01/wordpress
-  newTag: "5.3.3"
+  newTag: 5.3.3
