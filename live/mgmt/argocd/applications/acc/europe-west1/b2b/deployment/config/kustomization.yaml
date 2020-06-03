@@ -8,6 +8,6 @@ resources:
 - portal-backend-cm-ss.yaml
 - wave-cm-ss.yaml
 - wp-db-ss.yaml
-#- cloudsql-backup-cm.yaml
+- cloudsql-backup-cm.yaml
 - fileshare-pv-nfs.yaml
 - fileshare-pvc-nfs.yaml
