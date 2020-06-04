@@ -27,7 +27,7 @@ spec:
             - name: file-assets-nfs
               mountPath: /mnt/assets
             command: [ '/bin/sh' ]
-            args: [ '-c', 'gsutil rsync -r /mount/assets gs://${ENV}-${BUCKET_NAME}/assets' ]
+            args: [ '-c', 'gsutil rsync -r /mount/assets gs://${ENV}-${BUCKET_NAME}' ]
           volumes:
           - name: file-assets-nfs
             persistentVolumeClaim:
