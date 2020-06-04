@@ -15,8 +15,6 @@ spec:
           containers:
           - name: gcloud
             image: gcr.io/google.com/cloudsdktool/cloud-sdk:latest
-            command: [ '/bin/sh' ]
-            args: [ '-c', 'gcloud rsync -r /mount/assets gs://${ENV}-${BUCKET_NAME}/assets' ]
             env:
             - name: ENV
               valueFrom:
@@ -28,8 +26,10 @@ spec:
             volumeMounts:
             - name: file-assets-nfs
               mountPath: /mnt/assets
-        volumes:
-        - name: assets
-          persistentVolumeClaim:
-            claimName: file-assets-nfs-pvc
+            command: [ '/bin/sh' ]
+            args: [ '-c', 'gcloud rsync -r /mount/assets gs://${ENV}-${BUCKET_NAME}/assets' ]
+          volumes:
+          - name: assets
+            persistentVolumeClaim:
+              claimName: file-assets-nfs-pvc
           restartPolicy: OnFailure
