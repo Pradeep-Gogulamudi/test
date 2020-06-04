@@ -25,8 +25,8 @@ spec:
             volumeMounts:
             - name: file-assets-nfs
               mountPath: /mnt/assets
-            volumes:
-            - name: assets
-              persistentVolumeClaim:
-                claimName: file-assets-nfs-pvc 
+        volumes:
+        - name: assets
+          persistentVolumeClaim:
+            claimName: file-assets-nfs-pvc 
           restartPolicy: OnFailure
