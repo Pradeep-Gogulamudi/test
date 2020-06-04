@@ -22,11 +22,14 @@ spec:
               valueFrom:
                 fieldRef:
                   fieldPath: metadata.labels['env']
+            envFrom:
+              - configMapRef:
+                  name: fileassets-backup-cm
             volumeMounts:
             - name: file-assets-nfs
               mountPath: /mnt/assets
         volumes:
         - name: assets
           persistentVolumeClaim:
-            claimName: file-assets-nfs-pvc 
+            claimName: file-assets-nfs-pvc
           restartPolicy: OnFailure
