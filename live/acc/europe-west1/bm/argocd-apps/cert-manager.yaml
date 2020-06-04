@@ -4,5 +4,7 @@ metadata:
   name: cert-manager
   namespace: argocd
 spec:
+  destination:
+    namespace: cert-manager
   source:
     path: live/acc/europe-west1/bm/cert-manager

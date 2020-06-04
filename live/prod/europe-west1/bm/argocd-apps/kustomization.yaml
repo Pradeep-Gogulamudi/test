@@ -3,7 +3,7 @@ kind: Kustomization
 nameSuffix: -eu1
 
 resources:
-- ../../../../../modules/argocd-apps-env/sealed-secrets
+- sealed-secrets.yaml
 - cluster.yaml
 - b2b.yaml
 - b2b-couchbase.yaml

@@ -4,5 +4,7 @@ metadata:
   name: b2b-couchbase
   namespace: argocd
 spec:
+  destination:
+    namespace: b2b-couchbase
   source:
     path: live/test/europe-west1/bm/b2b-couchbase

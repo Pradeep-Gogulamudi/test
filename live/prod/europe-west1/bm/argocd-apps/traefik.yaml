@@ -4,5 +4,7 @@ metadata:
   name: traefik
   namespace: argocd
 spec:
+  destination:
+    namespace: kube-system
   source:
     path: live/prod/europe-west1/bm/traefik
