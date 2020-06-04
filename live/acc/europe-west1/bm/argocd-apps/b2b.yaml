@@ -5,10 +5,15 @@ metadata:
   namespace: argocd
 spec:
   source:
-    path: live/mgmt/argocd/applications/acc/europe-west1/b2b/deployment
-ignoreDifferences:
+    path: live/acc/europe-west1/bm/b2b
+
+  # Sync policy automatic for acc environment
+  syncPolicy:
+    automated:
+      prune: true
+  ignoreDifferences:
   - group: apps
     kind: Deployment
     jsonPointers:
     - /spec/replicas
-    
+

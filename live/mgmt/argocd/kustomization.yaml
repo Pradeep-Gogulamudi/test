@@ -2,12 +2,12 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
 resources:
-  # - ../../../modules/argocd-mgmt
-  # - secret-ss.yaml
-  # - argocd-ss.yaml
-  # - ingress.yaml
+  - ../../../modules/argocd-mgmt
+  - secret-ss.yaml
+  - argocd-ss.yaml
+  - ingress.yaml
   - ../../test/europe-west1/bm/argocd-apps
-  # - applications/acc
-  # - applications/prod
+  - ../../acc/europe-west1/bm/argocd-apps
+  - applications/prod
 
 namespace: argocd
