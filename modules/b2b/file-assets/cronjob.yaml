@@ -29,7 +29,7 @@ spec:
             command: [ '/bin/sh' ]
             args: [ '-c', 'gcloud rsync -r /mount/assets gs://${ENV}-${BUCKET_NAME}/assets' ]
           volumes:
-          - name: assets
+          - name: file-assets-nfs
             persistentVolumeClaim:
               claimName: file-assets-nfs-pvc
           restartPolicy: OnFailure
