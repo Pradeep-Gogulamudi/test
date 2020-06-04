@@ -5,7 +5,7 @@ metadata:
   namespace: argocd
 spec:
   source:
-    path: live/mgmt/argocd/applications/test/europe-west1/b2b/deployment
+    path: live/test/europe-west1/bm/b2b
 
   # Sync policy automatic for test environment
   syncPolicy:

@@ -3,12 +3,12 @@ kind: Kustomization
 nameSuffix: -eu1
 
 resources:
-- ../../../../../../modules/argocd-apps-env/sealed-secrets
-- cluster
-- b2b
-- b2b-couchbase
-- traefik
-- cert-manager
+- ../../../../../modules/argocd-apps-env/sealed-secrets
+- cluster.yaml
+- b2b.yaml
+- b2b-couchbase.yaml
+- traefik.yaml
+- cert-manager.yaml
 
 patches:
 - target:
@@ -16,4 +16,4 @@ patches:
   path: app-patch.yaml
 
 commonLabels:
-  region: europe-west1
+  cluster: bm

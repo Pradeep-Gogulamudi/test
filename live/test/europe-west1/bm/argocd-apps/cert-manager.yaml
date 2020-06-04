@@ -5,4 +5,4 @@ metadata:
   namespace: argocd
 spec:
   source:
-    path: live/mgmt/argocd/applications/test/europe-west1/cert-manager/deployment
+    path: live/test/europe-west1/bm/cert-manager
