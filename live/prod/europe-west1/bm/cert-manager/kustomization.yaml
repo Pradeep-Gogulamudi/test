@@ -1,7 +1,7 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
-- ../../../../../../../../modules/cert-manager
+- ../../../../../modules/cert-manager
 - clusterIssuer.yaml
 
 commonLabels:

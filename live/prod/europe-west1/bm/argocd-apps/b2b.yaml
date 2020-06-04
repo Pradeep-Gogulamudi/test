@@ -5,9 +5,15 @@ metadata:
   namespace: argocd
 spec:
   source:
-    path: live/mgmt/argocd/applications/prod/europe-west1/b2b/deployment
+    path: live/prod/europe-west1/bm/b2b
+
+  # Sync policy automatic for prod environment
+  syncPolicy:
+    automated:
+      prune: true
   ignoreDifferences:
   - group: apps
     kind: Deployment
     jsonPointers:
     - /spec/replicas
+
