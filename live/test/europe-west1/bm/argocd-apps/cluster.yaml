@@ -4,5 +4,7 @@ metadata:
   name: cluster
   namespace: argocd
 spec:
+  destination:
+    namespace: default
   source:
     path: live/test/europe-west1/bm/cluster
