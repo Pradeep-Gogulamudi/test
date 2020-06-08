@@ -11,3 +11,4 @@ resources:
 - cloudsql-backup-cm.yaml
 - fileshare-pv-nfs.yaml
 - fileshare-pvc-nfs.yaml
+- file-assets-backup-cm.yaml
