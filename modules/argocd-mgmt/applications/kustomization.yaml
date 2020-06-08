@@ -5,6 +5,5 @@ resources:
   - cluster.yaml
   - argocd.yaml
   - atlantis.yaml
-  - grafana.yaml
   - traefik.yaml
   - cert-manager.yaml
