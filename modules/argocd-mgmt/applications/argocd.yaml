@@ -9,7 +9,7 @@ spec:
     namespace: argocd
     server: "https://kubernetes.default.svc"
   source:
-    repoURL: "http://code.vidaxl.beer/scm/gcp/cts-k8s.git"
+    repoURL: "https://code.vidaxl.beer/scm/gcp/cts-k8s.git"
     targetRevision: master
     path: live/mgmt/argocd
   syncPolicy:
