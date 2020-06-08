@@ -6,8 +6,8 @@ resources:
   - secret-ss.yaml
   - argocd-ss.yaml
   - ingress.yaml
-  - applications/test
-  - applications/acc
-  - applications/prod
+  - ../../test/europe-west1/bm/argocd-apps
+  - ../../acc/europe-west1/bm/argocd-apps
+  - ../../prod/europe-west1/bm/argocd-apps
 
 namespace: argocd

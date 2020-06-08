@@ -1,0 +1,17 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+- ../../../../../modules/b2b-couchbase
+- couchbase-db-ss.yaml
+- ingress.yaml
+
+patches:
+  - path: sa-patch.yaml
+    target:
+      kind: ServiceAccount
+      name: cb-backups
+
+commonLabels:
+  env: test
+  region: europe-west1
+  domain: b2b
