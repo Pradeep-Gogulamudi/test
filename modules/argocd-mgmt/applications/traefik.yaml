@@ -9,7 +9,7 @@ spec:
     namespace: argocd
     server: "https://kubernetes.default.svc"
   source:
-    repoURL: "git@github.com:Cloud-Technology-Solutions/vidaxl-b2b-k8s.git"
+    repoURL: "http://code.vidaxl.beer/scm/gcp/cts-k8s.git"
     targetRevision: master
     path: live/mgmt/traefik
   syncPolicy:
