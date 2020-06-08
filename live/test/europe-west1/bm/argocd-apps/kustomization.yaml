@@ -1,6 +1,6 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
-nameSuffix: -bm-eu1
+nameSuffix: -test-bm-eu1
 
 resources:
 - sealed-secrets.yaml
