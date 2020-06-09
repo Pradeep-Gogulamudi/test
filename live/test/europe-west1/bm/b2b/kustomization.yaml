@@ -40,6 +40,9 @@ images:
 - name: b2b-portal-backend
   newName: gcr.io/vdxl-mgmt-01/b2b-portal-backend
   newTag: f103873
+- name: b2b-portal-service
+  newName: gcr.io/vdxl-mgmt-01/b2b-portal-service
+  newTag: fc9d4a158bdcd1ce5eda36fb2752db68cfaf8221
 - name: b2b-vat-calculation-service
   newName: gcr.io/vdxl-mgmt-01/b2b-vat-calculation-service
   newTag: 927fa0aa1ee996b6883a395ba0166b6a4c65d413
