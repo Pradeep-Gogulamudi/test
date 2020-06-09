@@ -14,7 +14,7 @@ configMapGenerator:
   - ATLANTIS_REPO_WHITELIST="code.vidaxl.beer/scm/gcp/cts-infra-live,code.vidaxl.beer/scm/gcp/cts-infra-modules"
   - ATLANTIS_LOG_LEVEL=info
   - ATLANTIS_PORT="4141"
-  - ATLANTIS_BIT_BUCKET_BASE_URL="https://code.vidaxl.beer"
+  - ATLANTIS_BITBUCKET_BASE_URL="https://code.vidaxl.beer"
 - name: atlantis-repos-cm
   namespace: atlantis
   files:
