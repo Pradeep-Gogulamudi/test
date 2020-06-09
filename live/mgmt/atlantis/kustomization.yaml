@@ -10,8 +10,8 @@ configMapGenerator:
 - name: atlantis-cm
   namespace: atlantis
   literals:
-  - ATLANTIS_GH_USER=cts-atlantis
-  - ATLANTIS_REPO_WHITELIST="github.com/Cloud-Technology-Solutions/vidaxl-b2b-infra-live,github.com/Cloud-Technology-Solutions/vidaxl-b2b-infra-modules"
+  - ATLANTIS_BITBUCKET_USER=atlantis
+  - ATLANTIS_REPO_WHITELIST="code.vidaxl.beer/scm/gcp/cts-infra-live,code.vidaxl.beer/scm/gcp/cts-infra-modules"
   - ATLANTIS_LOG_LEVEL=info
   - ATLANTIS_PORT="4141"
 - name: atlantis-repos-cm
@@ -22,7 +22,7 @@ configMapGenerator:
   namespace: atlantis
   behavior: merge
   literals:
-  - ATLANTIS_ATLANTIS_URL="https://atlantis.vdxl.cts-gcp.com/"
+  - ATLANTIS_ATLANTIS_URL="https://atlantis.vidaxl.beer/"
 
 generatorOptions:
   disableNameSuffixHash: true

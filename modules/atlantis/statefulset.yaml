@@ -58,16 +58,16 @@ spec:
               configMapKeyRef:
                 name: atlantis-repos-cm
                 key: repos.json
-          - name: ATLANTIS_GH_WEBHOOK_SECRET
+          - name: ATLANTIS_BITBUCKET_WEBHOOK_SECRET
             valueFrom:
               secretKeyRef:
                 name: atlantis-secret
-                key: ATLANTIS_GITHUB_WEBHOOK_SECRET
-          - name: ATLANTIS_GH_TOKEN
+                key: ATLANTIS_BITBUCKET_WEBHOOK_SECRET
+          - name: ATLANTIS_BITBUCKET_TOKEN
             valueFrom:
               secretKeyRef:
                 name: atlantis-secret
-                key: ATLANTIS_GITHUB_TOKEN
+                key: ATLANTIS_BITBUCKET_TOKEN
         envFrom:
         - configMapRef:
             name: atlantis-cm
