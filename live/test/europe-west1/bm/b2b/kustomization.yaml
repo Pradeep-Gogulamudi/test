@@ -27,7 +27,7 @@ images:
   newTag: b8d991f
 - name: b2b-admin-portal-service
   newName: gcr.io/vdxl-mgmt-01/b2b-admin-portal-service
-  newTag: 8878a3c4a8184369c5348a4e0d5016672b5a36fd
+  newTag: 6916c4ea2c25c345e7fdaa15809df2ad58661d58
 - name: b2b-couchbase-db-service
   newName: gcr.io/vdxl-mgmt-01/b2b-couchbase-db-service
   newTag: 1bd7f11d74188f13d31a356482a99b94efe0714d
