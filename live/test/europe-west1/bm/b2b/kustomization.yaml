@@ -30,7 +30,7 @@ images:
   newTag: 8878a3c4a8184369c5348a4e0d5016672b5a36fd
 - name: b2b-couchbase-db-service
   newName: gcr.io/vdxl-mgmt-01/b2b-couchbase-db-service
-  newTag: 5bd2819716937a3290f1f56ab95e79dcf144a760
+  newTag: 4e70507952e1f3222c8f0faff89ba494630711cd
 - name: b2b-file-assets-service
   newName: gcr.io/vdxl-mgmt-01/b2b-file-assets-service
   newTag: 4ab7de4baab2b6f44b1b1d6082556091b925a578
