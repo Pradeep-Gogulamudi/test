@@ -1,0 +1,26 @@
+---
+  # Service
+  apiVersion: v1
+  kind: Service
+  metadata:
+    name: solr-zookeeper
+    namespace: search
+    labels:
+      name: zookeeper
+  spec:
+    type: ClusterIP
+    ports:
+      - name: tcp-client
+        port: 2181
+        targetPort: client
+      - name: tcp-follower
+        port: 2888
+        targetPort: follower
+      - name: tcp-election
+        port: 3888
+        targetPort: election
+      - name: admin-ui
+        port: 8080
+        targetPort: admin-ui
+    selector:
+      name: zookeeper

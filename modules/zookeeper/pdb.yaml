@@ -1,0 +1,17 @@
+# PDB
+apiVersion: policy/v1beta1
+kind: PodDisruptionBudget
+metadata:
+  name: solr-zookeeper
+  namespace: search
+  labels:
+    name: search
+    instance: zookeeper
+    component: zookeeper
+spec:
+  selector:
+    matchLabels:
+      name: search
+      instance: zookeeper
+      component: zookeeper
+  maxUnavailable: 1

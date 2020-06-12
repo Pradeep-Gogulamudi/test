@@ -1,0 +1,106 @@
+---
+  # Stateful Set
+  apiVersion: apps/v1
+  kind: StatefulSet
+  metadata:
+    name: solr-zookeeper
+    namespace: search
+    labels:
+      name: zookeeper
+  spec:
+    serviceName: solr-zookeeper-headless
+    replicas: 3
+    podManagementPolicy: Parallel
+    updateStrategy:
+      type: RollingUpdate
+    selector:
+      matchLabels:
+        name: zookeeper
+    template:
+      metadata:
+        name: solr-zookeeper
+        labels:
+          name: zookeeper
+      spec:
+        terminationGracePeriodSeconds: 1800   
+        securityContext:
+          fsGroup: 1000
+        containers:
+          - name: zookeeper
+            image: zookeeper:3.6.1
+            imagePullPolicy: "IfNotPresent"
+            securityContext:
+              runAsUser: 1000
+            resources:
+              requests:
+                cpu: 250m
+                memory: 256Mi
+            env:
+              - name: POD_NAME
+                valueFrom:
+                  fieldRef:
+                    fieldPath: metadata.name
+              - name: ZK_REPLICAS
+                value: "3"
+              - name: ZOO_ADMINSERVER_ENABLED
+                value: "true"
+              - name: ZOO_STANDALONE_ENABLED
+                value: "false"
+              - name: JMXAUTH
+                value: "false"
+              - name: JMXDISABLE
+                value: "false"
+              - name: JMXPORT
+                value: "1099"
+              - name: JMXSSL
+                value: "false"
+              - name: ZOO_TICK_TIME
+                value: "2000"
+              - name: ZOO_INIT_LIMIT
+                value: "10"
+              - name: ZOO_SYNC_LIMIT
+                value: "5"
+              - name: ZOO_MAX_CLIENT_CNXNS
+                value: "60"
+              - name: ZOO_AUTOPURGE_PURGEINTERVAL
+                value: "0"
+              - name: ZOO_AUTOPURGE_SNAPRETAINCOUNT
+                value: "3"
+              - name: ZOO_4LW_COMMANDS_WHITELIST
+                value: "srvr,mntr"
+            ports:
+              - name: client
+                containerPort: 2181
+              - name: follower
+                containerPort: 2888
+              - name: election
+                containerPort: 3888
+              - name: admin-ui
+                containerPort: 8080
+            livenessProbe:
+              tcpSocket:
+                port: client
+              initialDelaySeconds: 30
+              periodSeconds: 10
+              timeoutSeconds: 5
+              successThreshold: 1
+              failureThreshold: 6
+            readinessProbe:
+              tcpSocket:
+                port: client
+              initialDelaySeconds: 5
+              periodSeconds: 10
+              timeoutSeconds: 5
+              successThreshold: 1
+              failureThreshold: 6
+            volumeMounts:
+              - name: data
+                mountPath: /data     
+    volumeClaimTemplates:
+    - metadata:
+        name: data
+      spec:
+        accessModes: [ "ReadWriteOnce" ]
+        resources:
+          requests:
+            storage: 8Gi
