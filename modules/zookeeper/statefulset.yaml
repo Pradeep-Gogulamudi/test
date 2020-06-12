@@ -27,7 +27,7 @@
           fsGroup: 1000
         containers:
           - name: zookeeper
-            image: zookeeper:3.6.1
+            image: zookeeper:3.5.8
             imagePullPolicy: "IfNotPresent"
             securityContext:
               runAsUser: 1000
