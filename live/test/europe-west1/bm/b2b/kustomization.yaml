@@ -21,7 +21,7 @@ patches:
 images:
 - name: b2b-admin-portal
   newName: gcr.io/vdxl-mgmt-01/b2b-admin-portal
-  newTag: ed051b11b44858975e0e9d8c4b8e8cadbcb20a54
+  newTag: 39eb494ab07690ddd9a790a5eef4dd821db5651d
 - name: b2b-admin-portal-backend
   newName: gcr.io/vdxl-mgmt-01/b2b-admin-portal-backend
   newTag: b8d991f
