@@ -19,6 +19,9 @@ patches:
     name: b2b
 
 images:
+- name: ${bamboo.projectName}
+  newName: gcr.io/vdxl-mgmt-01/${bamboo.projectName}
+  newTag: 8c3716e23f7138116482d55eb9c86b342c632045
 - name: b2b-admin-portal
   newName: gcr.io/vdxl-mgmt-01/b2b-admin-portal
   newTag: 3cd6a36a927d27a159171bf6ad6c2e5d94b1efc8
