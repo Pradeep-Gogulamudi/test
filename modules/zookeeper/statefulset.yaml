@@ -31,7 +31,7 @@ spec:
         runAsUser: 1000
       containers:
         - name: zookeeper
-          image: "zookeeper:3.5.8"
+          image: "zookeeper"
           imagePullPolicy: IfNotPresent
           command:
              - "/bin/bash"

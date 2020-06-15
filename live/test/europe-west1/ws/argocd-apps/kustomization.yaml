@@ -7,6 +7,8 @@ resources:
 - cluster.yaml
 - traefik.yaml
 - cert-manager.yaml
+- search.yaml
+- zookeeper.yaml
 
 patches:
 - target:
