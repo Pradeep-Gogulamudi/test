@@ -14,7 +14,7 @@ spec:
       namespace: default
     services:
     - name: argocd-server
-      port: 80
+      port: 8080
 ---
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
@@ -29,7 +29,7 @@ spec:
     match: Host(`argocd.vidaxl.beer`) && PathPrefix(`/`)
     services:
     - name: argocd-server
-      port: 80
+      port: 8080
   tls:
     secretName: argocd-cert
 ---

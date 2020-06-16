@@ -31,7 +31,7 @@ spec:
     services:
     - name: vault-internal
       namespace: vault
-      port: 443
+      port: 8201
   tls:
     secretName: vault-cert
 ---
