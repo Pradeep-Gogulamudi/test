@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: search-cm
+  namespace: search
+  labels:
+    app: search
+data:
+    test.json: |
+        {
+        "noflabs": {
+            "url": "https://api.904labs.com/sls",
+            "customer_id": "vidaxl",
+            "domain": "default"
+        },
+        "zookeeperConnectionString": "10.249.4.30:2181",
+        "categoryBoostingCacheTTLinMinutes": 60
+        }
+
+    NODE_ENV: test
