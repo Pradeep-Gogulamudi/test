@@ -13,9 +13,9 @@ spec:
     - name: https-only
       namespace: default
     services:
-    - name: vault-internal
+    - name: vault
       namespace: vault
-      port: 443
+      port: vault-port
 ---
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
@@ -29,9 +29,9 @@ spec:
   - kind: Rule
     match: Host(`vault.vdxl.cts-gcp.com`) && PathPrefix(`/`)
     services:
-    - name: vault-internal
+    - name: vault
       namespace: vault
-      port: 8201
+      port: vault-port
   tls:
     secretName: vault-cert
 ---
