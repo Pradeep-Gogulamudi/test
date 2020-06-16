@@ -1,0 +1,13 @@
+apiVersion: "policy/v1beta1"
+kind: PodDisruptionBudget
+metadata:
+  name: solr
+  namespace: search
+  labels:
+    app: solr
+
+spec:
+  selector:
+    matchLabels:
+      app: solr
+  maxUnavailable: 1
