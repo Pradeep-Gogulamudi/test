@@ -9,8 +9,8 @@ spec:
     namespace: argocd
     server: "https://kubernetes.default.svc"
   source:
-    repoURL: "https://github.com/argoproj-labs/argocd-notifications.git"
+    repoURL: "https://code.vidaxl.beer/scm/gcp/cts-k8s.git"
     targetRevision: master
-    path: manifests/install.yaml
+    path: modules/argocd-notifications
   syncPolicy:
     automated: {}
