@@ -131,7 +131,7 @@ spec:
           pv.beta.kubernetes.io/gid: "8983"
       spec:
         accessModes:
-          ReadWriteOnce
+          - ReadWriteOnce
         resources:
           requests:
             storage: 10Gi        
