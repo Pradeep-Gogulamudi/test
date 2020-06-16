@@ -101,10 +101,13 @@ spec:
               path: /solr/admin/info/system
               port: 8983
           volumeMounts:
-            - name: data-solr
+            - name: solr-install
               mountPath: /opt/solr/server/home
+            - name: solr-data
+              mountPath: /var/solr/data
       volumes:
-        - name: data-solr
+        - name: solr-install
+        - name: solr-data
         - name: solr-xml
           configMap:
             name: solr-config-map
@@ -113,7 +116,7 @@ spec:
                 path: solr.xml
   volumeClaimTemplates:
     - metadata:
-        name: data-solr
+        name: solr-install
         annotations:
           pv.beta.kubernetes.io/gid: "8983"
       spec:
@@ -121,4 +124,14 @@ spec:
           - ReadWriteOnce
         resources:
           requests:
-            storage: 20Gi
+            storage: 5Gi
+    - metadata:
+        name: solr-data
+        annotations:
+          pv.beta.kubernetes.io/gid: "8983"
+      spec:
+        accessModes:
+          ReadWriteOnce
+        resources:
+          requests:
+            storage: 10Gi        
