@@ -15,7 +15,7 @@ spec:
     services:
     - name: vault
       namespace: vault
-      port: vault-port
+      port: 443
 ---
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
@@ -31,7 +31,7 @@ spec:
     services:
     - name: vault
       namespace: vault
-      port: vault-port
+      port: 443
   tls:
     secretName: vault-cert
 ---
