@@ -59,7 +59,7 @@ spec:
           volumeMounts:
             - name: "solr-xml"
               mountPath: "/tmp"
-            - name: "data-solr"
+            - name: "solr-install"
               mountPath: "/tmp-config"
       containers:
         - name: solr
@@ -134,4 +134,4 @@ spec:
           - ReadWriteOnce
         resources:
           requests:
-            storage: 10Gi        
+            storage: 10Gi       
