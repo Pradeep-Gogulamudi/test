@@ -1,7 +1,7 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: search
+  name: solr
   namespace: argocd
 spec:
   destination:
