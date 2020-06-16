@@ -3,16 +3,19 @@ kind: Kustomization
 nameSuffix: -test-ws-eu1
 
 resources:
-- sealed-secrets.yaml
-- cluster.yaml
-- traefik.yaml
-- cert-manager.yaml
-- search-service.yaml
+  - sealed-secrets.yaml
+  - cluster.yaml
+  - traefik.yaml
+  - cert-manager.yaml
+  - search-service.yaml
+  - search.yaml
+  - zookeeper.yaml
+  - solr.yaml
 
 patches:
-- target:
-    kind: Application
-  path: app-patch.yaml
+  - target:
+      kind: Application
+    path: app-patch.yaml
 
 commonLabels:
   cluster: ws

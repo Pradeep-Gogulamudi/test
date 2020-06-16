@@ -24,7 +24,7 @@ spec:
               - key: app
                 operator: In
                 values:
-                - admin-portal-backend
+                - admin-portal-service
             topologyKey: failure-domain.beta.kubernetes.io/zone
         podAntiAffinity:
           preferredDuringSchedulingIgnoredDuringExecution:

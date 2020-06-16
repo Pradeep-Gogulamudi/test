@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: zookeeper
+  namespace: argocd
+spec:
+  destination:
+    namespace: search
+  source:
+    path: live/test/europe-west1/ws/zookeeper
+
+  # Sync policy automatic for test environment
+  syncPolicy:
+    automated:
+      prune: true
+  ignoreDifferences:
+  - group: apps
+    kind: Deployment
+    jsonPointers:
+    - /spec/replicas

@@ -22,9 +22,9 @@ images:
 - name: b2b-admin-portal
   newName: gcr.io/vdxl-mgmt-01/b2b-admin-portal
   newTag: daac76c
-- name: b2b-admin-portal-backend
-  newName: gcr.io/vdxl-mgmt-01/b2b-admin-portal-backend
-  newTag: b8d991f
+- name: b2b-admin-portal-service
+  newName: gcr.io/vdxl-mgmt-01/b2b-admin-portal-service
+  newTag: b9c3e24d69d1a1c8c038d73a0cc032c71dad839f
 - name: b2b-couchbase-db-service
   newName: gcr.io/vdxl-mgmt-01/b2b-couchbase-db-service
   newTag: 1795c04
@@ -34,15 +34,12 @@ images:
 - name: b2b-portal
   newName: gcr.io/vdxl-mgmt-01/b2b-portal
   newTag: a6a7e53
-- name: b2b-portal-backend
-  newName: gcr.io/vdxl-mgmt-01/b2b-portal-backend
-  newTag: d1f18ac
 - name: b2b-vat-calculation-service
   newName: gcr.io/vdxl-mgmt-01/b2b-vat-calculation-service
   newTag: 20d0738
 - name: b2b-wave-service
   newName: gcr.io/vdxl-mgmt-01/b2b-wave-service
-  newTag: 4e69756
+  newTag: a5bce5d703aef994751d1aa0e94968aec24d167b
 - name: gce-proxy
   newName: gcr.io/cloudsql-docker/gce-proxy
   newTag: "1.16"

@@ -7,10 +7,10 @@ resources:
   - serviceaccount.yaml
   - limit-range.yaml
   - admin-portal
-  - admin-portal-backend
+  - admin-portal-service
   - file-assets
   - portal
-  - portal-backend
+  - portal-service
   - vat-calculation
   - wave
   - wordpress
