@@ -9,6 +9,7 @@ resources:
 - cert-manager.yaml
 - search.yaml
 - zookeeper.yaml
+- solr.yaml
 
 patches:
 - target:
