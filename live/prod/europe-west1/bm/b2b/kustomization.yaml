@@ -19,8 +19,8 @@ images:
 - name: b2b-admin-portal
   newName: gcr.io/vdxl-mgmt-01/b2b-admin-portal
   newTag: "1167948"
-- name: b2b-admin-portal-backend
-  newName: gcr.io/vdxl-mgmt-01/b2b-admin-portal-backend
+- name: b2b-admin-portal-service
+  newName: gcr.io/vdxl-mgmt-01/b2b-admin-portal-service
   newTag: 12351a1
 - name: b2b-couchbase-db-service
   newName: gcr.io/vdxl-mgmt-01/b2b-couchbase-db-service
@@ -31,8 +31,8 @@ images:
 - name: b2b-portal
   newName: gcr.io/vdxl-mgmt-01/b2b-portal
   newTag: a6a7e53
-- name: b2b-portal-backend
-  newName: gcr.io/vdxl-mgmt-01/b2b-portal-backend
+- name: b2b-portal-service
+  newName: gcr.io/vdxl-mgmt-01/b2b-portal-service
   newTag: d1f18ac
 - name: b2b-vat-calculation-service
   newName: gcr.io/vdxl-mgmt-01/b2b-vat-calculation-service

@@ -7,7 +7,7 @@ metadata:
   namespace: b2b
 spec:
   selector:
-    app: admin-portal-backend
+    app: admin-portal-service
   ports:
   - protocol: TCP
     port: 80
