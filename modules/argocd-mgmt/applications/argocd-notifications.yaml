@@ -1,0 +1,16 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: argocd-notifications
+  namespace: argocd
+spec:
+  project: default
+  destination:
+    namespace: argocd
+    server: "https://kubernetes.default.svc"
+  source:
+    repoURL: "https://github.com/argoproj-labs/argocd-notifications.git"
+    targetRevision: master
+    path: manifests/install.yaml
+  syncPolicy:
+    automated: {}
