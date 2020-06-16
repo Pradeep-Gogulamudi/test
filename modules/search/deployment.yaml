@@ -23,7 +23,7 @@ spec:
           env:
             - name: NODE_ENV
               valueFrom:
-                configMapRef:
+                configMapKeyRef:
                   name: search-cm
                   key: NODE_ENV
           image: search
@@ -37,7 +37,7 @@ spec:
           volumeMounts:
             - name: search-config
               mountPath: /apt/config
-    volumes:
+      volumes:
       - name: search-config
         secret:
           secretName: search-config-secret
