@@ -34,10 +34,10 @@ spec:
               cpu: 0.5
           ports:
             - containerPort: 3000
-          volumeMounts:
-            - name: search-config
-              mountPath: /apt/config
-      volumes:
-      - name: search-config
-        secret:
-          secretName: search-config-secret
+      #     volumeMounts:
+      #       - name: search-config
+      #         mountPath: /apt/config
+      # volumes:
+      # - name: search-config
+      #   secret:
+      #     secretName: search-config-secret
