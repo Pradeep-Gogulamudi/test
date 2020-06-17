@@ -18,7 +18,7 @@ spec:
         k8s-app: search-service
         name: search-service
     spec:
-      serviceAccountName: search
+      serviceAccountName: search-service
       containers:
         - name: search-service
           env:
