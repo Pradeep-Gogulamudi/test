@@ -10,12 +10,12 @@ spec:
   replicas: 3
   selector:
     matchLabels:
-      k8s-app: search-service
+      app: search-service
   template:
     metadata:
       name: search-service
       labels:
-        k8s-app: search-service
+        app: search-service
         name: search-service
     spec:
       serviceAccountName: search-service
