@@ -2,10 +2,13 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: not-important
-  annotations:
-    vault.hashicorp.com/auth-path: "auth/test/ws"
-    vault.hashicorp.com/tls-skip-verify: "true"
-    vault.hashicorp.com/agent-inject: "true"
-    vault.hashicorp.com/role: "test-ws-search"
-    vault.hashicorp.com/agent-inject-secret-foo.txt: "secret/search/test/test"
+spec:
+  template:
+    metadata:
+      annotations:
+        vault.hashicorp.com/auth-path: "auth/test/ws"
+        vault.hashicorp.com/tls-skip-verify: "true"
+        vault.hashicorp.com/agent-inject: "true"
+        vault.hashicorp.com/role: "test-ws-search"
+        vault.hashicorp.com/agent-inject-secret-foo.txt: "secret/search/test/test"
 
