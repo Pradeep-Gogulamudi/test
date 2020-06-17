@@ -13,3 +13,9 @@ commonLabels:
   domain: search
   env: test
   region: europe-west1
+
+patches:
+- path: deployment-patch.yaml
+  target:
+    kind: Deployment
+    name: search-service
