@@ -5,9 +5,15 @@ resources:
   - configmap.yaml
 
 images:
-  - name: search
-    newName: gcr.io/vdxl-mgmt-01/search-service
-    newTag: test
+- name: search
+  newName: gcr.io/vdxl-mgmt-01/search-service
+  newTag: test
+- name: solr
+  newName: gcr.io/vdxl-mgmt-01/solr
+  newTag: "8.4.1"
+- name: zookeeper
+  newName: gcr.io/vdxl-mgmt-01/zookeeper
+  newTag: "3.5.8"
 
 commonLabels:
   domain: search
