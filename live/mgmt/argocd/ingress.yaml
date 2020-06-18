@@ -46,4 +46,39 @@ spec:
   commonName: argocd.vidaxl.beer
   dnsNames:
   - argocd.vidaxl.beer
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: argocd-http
+  namespace: argocd
+spec:
+  entryPoints:
+  - web
+  routes:
+  - kind: Rule
+    match: Host(`argocd.vidaxl.beer`) && PathPrefix(`/slack`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    services:
+    - name: server
+      port: 8080
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: argocd
+  namespace: argocd
+spec:
+  entryPoints:
+  - websecure
+  routes:
+  - kind: Rule
+    match: Host(`argocd.vidaxl.beer`) && PathPrefix(`/slack`)
+    services:
+    - name: server
+      port: 8080
+  tls:
+    secretName: argocd-cert
     

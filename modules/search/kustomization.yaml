@@ -3,5 +3,7 @@ kind: Kustomization
 resources:
   - ns.yaml
   - search-service
+  - search-admin-frontend
+  - search-admin-backend
   - solr
   - zookeeper

@@ -14,6 +14,12 @@ images:
 - name: zookeeper
   newName: gcr.io/vdxl-mgmt-01/zookeeper
   newTag: "3.5.8"
+- name: search-service-admin-backend
+  newName: gcr.io/vdxl-mgmt-01/search-admin-tool-backend
+  newTag: test
+- name: search-service-admin-frontend
+  newName: gcr.io/vdxl-mgmt-01/search-admin-tool-frontend
+  newTag: test
 
 commonLabels:
   domain: search
