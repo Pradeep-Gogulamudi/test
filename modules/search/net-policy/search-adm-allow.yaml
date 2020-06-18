@@ -10,11 +10,11 @@ metadata:
 spec:
   podSelector:
     matchLabels:
-      app: search-service-admin-frontend
+      app: search-frontend
   policyTypes:
   - Egress
   egress:
   - to:
     - podSelector:
         matchLabels:
-          app: search-service-admin-backend
+          app: search-backend

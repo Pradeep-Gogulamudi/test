@@ -24,7 +24,7 @@ spec:
           app: search-service
     - podSelector:
         matchLabels:
-          app: search-service-admin-backend
+          app: search-backend
   egress:  
   - to:
     - podSelector:
