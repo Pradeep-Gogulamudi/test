@@ -47,13 +47,55 @@ spec:
             configMapKeyRef:
               name: node-env-cm
               key: NODE_ENV
+        - name: BASE_URL
+          valueFrom:
+            configMapKeyRef:
+              name: portal-cm
+              key: BASE_URL
+        - name: PaypalHostedButtonPath
+          valueFrom:
+            configMapKeyRef:
+              name: portal-cm
+              key: PaypalHostedButtonPath
+        - name: VidaxlHostedButtonId
+          valueFrom:
+            configMapKeyRef:
+              name: portal-cm
+              key: VidaxlHostedButtonId
+        - name: EUHostedButtonId
+          valueFrom:
+            configMapKeyRef:
+              name: portal-cm
+              key: EUHostedButtonId
+        - name: INTHostedButtonId
+          valueFrom:
+            configMapKeyRef:
+              name: portal-cm
+              key: INTHostedButtonId
+        - name: SWHostedButtonId
+          valueFrom:
+            configMapKeyRef:
+              name: portal-cm
+              key: SWHostedButtonId
+        - name: AUHostedButtonId
+          valueFrom:
+            configMapKeyRef:
+              name: portal-cm
+              key: AUHostedButtonId
+        - name: USHostedButtonId
+          valueFrom:
+            configMapKeyRef:
+              name: portal-cm
+              key: USHostedButtonId
         ports:
         - containerPort: 3000
         livenessProbe:
           httpGet:
             port: 3000
-            path: /v1/api-docs
+            path: /
           initialDelaySeconds: 30
           periodSeconds: 30
           timeoutSeconds: 2
+        env:
+        
       restartPolicy: Always

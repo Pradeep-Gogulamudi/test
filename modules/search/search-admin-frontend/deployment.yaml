@@ -1,0 +1,47 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: search-service-admin-frontend
+  namespace: search
+  labels:
+    env: test
+    region: europe-west1
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: search-service-admin-frontend
+  template:
+    metadata:
+      name: search-service-admin-frontend
+      labels:
+        app: search-service-admin-frontend
+        name: search-service-admin-frontend
+    spec:
+      serviceAccountName: search-service-admin-frontend
+      containers:
+        - name: search-service-admin-frontend
+          env:
+            - name: NODE_ENV
+              valueFrom:
+                configMapKeyRef:
+                  name: search-cm
+                  key: NODE_ENV
+          image: search-admin-service-frontend
+          resources:
+            limits:
+              cpu: 1.5
+            requests:
+              cpu: 0.5
+          ports:
+            - containerPort: 3000
+          volumeMounts:
+            - name: search-config
+              mountPath: /app/config
+      volumes:
+      - name: search-config
+        # configMap:
+        #   name: search-cm
+        #   items:
+        #   - key: test-admin-backend.json
+        #     path: test-admin-backend.json

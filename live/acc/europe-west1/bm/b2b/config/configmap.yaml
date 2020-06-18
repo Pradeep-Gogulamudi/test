@@ -17,6 +17,21 @@ data:
 apiVersion: v1
 kind: ConfigMap
 metadata:
+  namespace: b2b
+  name: portal-cm
+data:
+  BASE_URL: https://partners-acc.vidaxl.com/api/v1/
+  PaypalHostedButtonPath: https://www.sandbox.paypal.com
+  VidaxlHostedButtonId: TSTB8BYZESM4C
+  EUHostedButtonId: GVM6WKDPTCZZG
+  INTHostedButtonId: WH592UWT3WULL
+  SWHostedButtonId: VGEFZ4Y8RND3S
+  AUHostedButtonId: DFKD6V646UCQG
+  USHostedButtonId: HGXT7BWYJFHR2
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
   name: file-assets-cm
   namespace: b2b
   labels:
