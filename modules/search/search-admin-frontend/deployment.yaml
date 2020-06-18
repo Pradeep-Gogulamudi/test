@@ -41,8 +41,5 @@ spec:
               mountPath: /app/config
       volumes:
       - name: search-config
-        # configMap:
-        #   name: search-cm
-        #   items:
-        #   - key: test-admin-backend.json
-        #     path: test-admin-backend.json
+        configMap:
+          name: search-cm-frontend
