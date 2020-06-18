@@ -41,7 +41,7 @@ metadata:
 data:
   acc.json: |
     {
-      "GLUSTER_ASSET_PATH": "/mnt/b2b-assets/",
+      "GLUSTER_ASSET_PATH": "/mnt/assets/",
       "apmServerUrl":"https://apmlogs.vidaxl.com/"
     }
 ---
