@@ -28,7 +28,7 @@ data:
   SWHostedButtonId: Q49GCCVKPW9MG
   AUHostedButtonId: MFNHPW7U4ZCNJ
   USHostedButtonId: EVLH5Z53W9K44
-  DEBUG: false
+  DEBUG: "false"
 ---
 apiVersion: v1
 kind: ConfigMap
