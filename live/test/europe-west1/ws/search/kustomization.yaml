@@ -5,6 +5,7 @@ resources:
   - configmap.yaml
   - backend-configmap.yaml
   - frontend-configmap.yaml
+  - di-configmap.yaml
 
 images:
 - name: search
@@ -21,6 +22,9 @@ images:
   newTag: test
 - name: search-service-admin-frontend
   newName: gcr.io/vdxl-mgmt-01/search-admin-tool-frontend
+  newTag: test
+- name: search-di
+  newName: gcr.io/vdxl-mgmt-01/search-di
   newTag: test
 
 commonLabels:
