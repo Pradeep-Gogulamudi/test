@@ -15,7 +15,6 @@ spec:
       labels:
         app: admin-portal
     spec:
-      revisionHistoryLimit: 3
       serviceAccountName: b2b
       affinity:
         podAffinity:
