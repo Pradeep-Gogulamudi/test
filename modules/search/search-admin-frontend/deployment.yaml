@@ -6,16 +6,17 @@ metadata:
   labels:
     env: test
     region: europe-west1
+    app: search-frontend
 spec:
   replicas: 3
   selector:
     matchLabels:
-      app: search-service-admin-frontend
+      app: search-frontend
   template:
     metadata:
       name: search-service-admin-frontend
       labels:
-        app: search-service-admin-frontend
+        app: search-frontend
         name: search-service-admin-frontend
     spec:
       serviceAccountName: search-service-admin-frontend

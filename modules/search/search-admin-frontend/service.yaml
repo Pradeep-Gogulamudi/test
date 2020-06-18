@@ -9,4 +9,4 @@ spec:
      - targetPort: 3000
        port: 80
     selector:
-        app: search-service-admin-frontend
+        app: search-frontend
