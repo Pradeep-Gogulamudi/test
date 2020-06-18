@@ -1,0 +1,26 @@
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: solr-allow
+  namespace: search
+  labels:
+    env: test
+    region: europe-west1
+spec:
+  podSelector:
+    matchLabels:
+      app: solr
+  policyTypes:
+  - Ingress
+  - Egress
+  ingress:
+  - from: 
+    - podSelector:
+        matchLabels:
+          app: zookeeper
+  egress:
+  - to:
+    - podSelector:
+        matchLabels:
+          app: zookeeper  

@@ -1,0 +1,20 @@
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: search-adm-allow
+  namespace: search
+  labels:
+    env: test
+    region: europe-west1
+spec:
+  podSelector:
+    matchLabels:
+      app: search-adm-frontend
+  policyTypes:
+  - Egress
+  egress:
+  - to:
+    - podSelector:
+        matchLabels:
+          app: search-adm-bkend
