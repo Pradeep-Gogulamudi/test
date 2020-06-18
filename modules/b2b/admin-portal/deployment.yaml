@@ -61,14 +61,14 @@ spec:
         livenessProbe:
           httpGet:
             port: 3000
-            path: /
+            path: /admin
           initialDelaySeconds: 300
           periodSeconds: 30
           timeoutSeconds: 2
         readinessProbe:
           httpGet:
             port: 3000
-            path: /
+            path: /admin
           initialDelaySeconds: 300
           periodSeconds: 30
           timeoutSeconds: 2
