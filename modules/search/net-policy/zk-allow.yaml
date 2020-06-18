@@ -1,0 +1,32 @@
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: zk-allow
+  namespace: search
+  labels:
+    env: test
+    region: europe-west1
+spec:
+  podSelector:
+    matchLabels:
+      app: zookeeper
+  policyTypes:
+  - Ingress
+  - Egress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          app: solr
+    - podSelector:
+        matchLabels:
+          app: search-service
+    - podSelector:
+        matchLabels:
+          app: search-adm-bkend
+  egress:  
+  - to:
+    - podSelector:
+        matchLabels: 
+          app: solr

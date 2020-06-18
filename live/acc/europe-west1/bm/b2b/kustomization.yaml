@@ -21,25 +21,25 @@ patches:
 images:
 - name: b2b-admin-portal
   newName: gcr.io/vdxl-mgmt-01/b2b-admin-portal
-  newTag: daac76c
+  newTag: a666f6673b6526bc224431aa6307e578afd9e6f0
 - name: b2b-admin-portal-service
   newName: gcr.io/vdxl-mgmt-01/b2b-admin-portal-service
-  newTag: 580cdadd1f5744c7b9eca35f9f687e764438e8c1
+  newTag: cdea29485ccd4195d6db6becfbcb3af2233d2f43
 - name: b2b-couchbase-db-service
   newName: gcr.io/vdxl-mgmt-01/b2b-couchbase-db-service
-  newTag: 466a3f401dd1c05f9a39d3c86c41f4e17f0cf64b
+  newTag: e5477a4cd81cfead6489a4456bbabb901f5a8998
 - name: b2b-file-assets-service
   newName: gcr.io/vdxl-mgmt-01/b2b-file-assets-service
-  newTag: fc4eb89a9c3f5ad9ff909c258a00b7be3ebf39b8
+  newTag: 759f60c5bb8075c2b34bdb70bf1f5e50f1329ef1
 - name: b2b-portal
   newName: gcr.io/vdxl-mgmt-01/b2b-portal
-  newTag: a6a7e53
+  newTag: cb77de37510f0be67e42b4a32a9bda7d22765e1e
 - name: b2b-portal-service
   newName: gcr.io/vdxl-mgmt-01/b2b-portal-service
-  newTag: bdba414f9089c544b29da8eec4a88cd624dcc47f
+  newTag: 8ecbf137a588cde37092def21a6811b573b67f80
 - name: b2b-vat-calculation-service
   newName: gcr.io/vdxl-mgmt-01/b2b-vat-calculation-service
-  newTag: 193f716ee4de4bcabd79eeb9a7fb83e04d106dca
+  newTag: c05df4c6e4f86b83630d867aa4a2728e8e70c4fc
 - name: b2b-wave-service
   newName: gcr.io/vdxl-mgmt-01/b2b-wave-service
   newTag: 03e789d9c96bc2d315aa1a4d5c81739847ddf393
