@@ -13,8 +13,17 @@ data:
             "customer_id": "vidaxl",
             "domain": "default"
         },
-        "zookeeperConnectionString": "10.249.4.30:2181",
+        "zookeeperConnectionString": "http://zookeeper.search.svc.cluster.local:2181",
         "categoryBoostingCacheTTLinMinutes": 60
+        }
+
+    test-admin-backend.json: |
+        {
+        "apiUrl": "http://localhost:3000",
+        "frontendUrl": "http://localhost:3001",
+        "nofLabsApiKey": "20148c15626544f9a4516e3e4bf8de5c",
+        "zookeeperConnectionString": "http://zookeeper.search.svc.cluster.local:2181",
+        "gcp-region": "europe-west1"
         }
 
     NODE_ENV: test
