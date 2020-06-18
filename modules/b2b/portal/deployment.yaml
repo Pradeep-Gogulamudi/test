@@ -96,13 +96,4 @@ spec:
           initialDelaySeconds: 30
           periodSeconds: 30
           timeoutSeconds: 2
-        readinessProbe:
-          httpGet:
-            port: 3000
-            path: /
-          initialDelaySeconds: 300
-          periodSeconds: 30
-          timeoutSeconds: 2
-        env:
-        
       restartPolicy: Always
