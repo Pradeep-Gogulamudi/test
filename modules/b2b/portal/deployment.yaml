@@ -52,8 +52,27 @@ spec:
         livenessProbe:
           httpGet:
             port: 3000
-            path: /v1/api-docs
+            path: /
           initialDelaySeconds: 30
           periodSeconds: 30
           timeoutSeconds: 2
+        env:
+        - name: NODE_ENV
+          value: acc
+        - name: BASE_URL
+          value: https://partners-acc.vidaxl.com/api/v1/
+        - name: PaypalHostedButtonPath
+          value: https://www.sandbox.paypal.com
+        - name: VidaxlHostedButtonId
+          value: TSTB8BYZESM4C
+        - name: EUHostedButtonId
+          value: GVM6WKDPTCZZG
+        - name: INTHostedButtonId
+          value: WH592UWT3WULL
+        - name: SWHostedButtonId
+          value: VGEFZ4Y8RND3S
+        - name: AUHostedButtonId
+          value: DFKD6V646UCQG
+        - name: USHostedButtonId
+          value: HGXT7BWYJFHR2
       restartPolicy: Always
