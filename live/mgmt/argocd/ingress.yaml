@@ -50,7 +50,7 @@ spec:
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
-  name: argocd-http
+  name: argocd-notifications-http
   namespace: argocd
 spec:
   entryPoints:
@@ -68,7 +68,7 @@ spec:
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
-  name: argocd
+  name: argocd-notifications
   namespace: argocd
 spec:
   entryPoints:
