@@ -32,8 +32,8 @@ spec:
     matchLabels:
       app: search-frontend
     policyTypes:
-    - Egress
     - Ingress
+    - Egress
     ingress:
     - from:
       - podSelector:
