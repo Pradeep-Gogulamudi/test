@@ -29,7 +29,7 @@ data:
   SWHostedButtonId: VGEFZ4Y8RND3S
   AUHostedButtonId: DFKD6V646UCQG
   USHostedButtonId: HGXT7BWYJFHR2
-  DEBUG: true
+  DEBUG: "true"
 ---
 apiVersion: v1
 kind: ConfigMap
