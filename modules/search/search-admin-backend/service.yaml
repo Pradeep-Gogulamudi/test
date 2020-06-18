@@ -3,6 +3,8 @@ kind: Service
 metadata:
     name: search-service-admin-backend
     namespace: search
+    labels: 
+        app: search-backend
 spec:
     type: NodePort
     ports:
