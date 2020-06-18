@@ -87,6 +87,11 @@ spec:
             configMapKeyRef:
               name: portal-cm
               key: USHostedButtonId
+        - name: DEBUG
+          valueFrom:
+            configMapKeyRef:
+              name: portal-cm
+              key: DEBUG
         ports:
         - containerPort: 3000
         livenessProbe:
