@@ -50,7 +50,7 @@ spec:
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
-  name: argocd-http
+  name: argocd-notifications-http
   namespace: argocd
 spec:
   entryPoints:
@@ -62,13 +62,13 @@ spec:
     - name: https-only
       namespace: default
     services:
-    - name: server
+    - name: argocd-notifications
       port: 8080
 ---
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
-  name: argocd
+  name: argocd-notifications
   namespace: argocd
 spec:
   entryPoints:
@@ -77,7 +77,7 @@ spec:
   - kind: Rule
     match: Host(`argocd.vidaxl.beer`) && PathPrefix(`/slack`)
     services:
-    - name: server
+    - name: argocd-notifications
       port: 8080
   tls:
     secretName: argocd-cert
