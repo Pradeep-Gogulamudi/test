@@ -23,26 +23,3 @@ spec:
         name: argocd-notifications-controller
         workingDir: /app
       serviceAccountName: argocd-notifications-controller
----
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: argocd-notifications-bot
-spec:
-  selector:
-    matchLabels:
-      app.kubernetes.io/name: argocd-notifications-bot
-  template:
-    metadata:
-      labels:
-        app.kubernetes.io/name: argocd-notifications-bot
-    spec:
-      containers:
-      - command:
-        - /app/argocd-notifications
-        - bot
-        image: argoprojlabs/argocd-notifications:v0.6.1
-        imagePullPolicy: Always
-        name: argocd-notifications-bot
-        workingDir: /app
-      serviceAccountName: argocd-notifications-bot

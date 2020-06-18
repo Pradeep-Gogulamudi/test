@@ -13,16 +13,3 @@ spec:
     targetPort: 9001
   selector:
     app.kubernetes.io/name: argocd-notifications-controller
----
-apiVersion: v1
-kind: Service
-metadata:
-  name: argocd-notifications-bot
-spec:
-  ports:
-  - name: argocd-notifications
-    port: 8080
-    protocol: TCP
-    targetPort: 8080
-  selector:
-    app.kubernetes.io/name: argocd-notifications-bot
