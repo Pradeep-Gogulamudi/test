@@ -12,7 +12,8 @@ metadata:
   namespace: b2b
   name: admin-portal-cm
 data:
-    b2bPortalService: "http://b2b-portal-service"
+  b2bPortalService: "http://b2b-portal-service"
+  BASE_URL: https://partners-acc.vidaxl.com/admin/api/v1/
 ---
 apiVersion: v1
 kind: ConfigMap

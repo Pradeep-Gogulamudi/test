@@ -40,6 +40,24 @@ spec:
       containers:
       - name: admin-portal
         image: b2b-admin-portal
+        env:
+        - name: NODE_ENV
+          valueFrom:
+            configMapKeyRef:
+              name: node-env-cm
+              key: NODE_ENV
+        - name: BASE_URL
+          valueFrom:
+            configMapKeyRef:
+              name: admin-portal-cm
+              key: BASE_URL
+        - name: b2bPortalService
+          valueFrom:
+            configMapKeyRef:
+              name: admin-portal-cm
+              key: b2bPortalService
+        ports:
+        - containerPort: 3000
         livenessProbe:
           httpGet:
             port: 3000
@@ -50,16 +68,3 @@ spec:
             port: 3000
             path: /admin/
           initialDelaySeconds: 90
-        ports:
-        - containerPort: 3000
-        env:
-        - name: b2bPortalService
-          valueFrom:
-            configMapKeyRef:
-              name: admin-portal-cm
-              key: b2bPortalService
-        - name: NODE_ENV
-          valueFrom:
-            configMapKeyRef:
-              name: node-env-cm
-              key: NODE_ENV
