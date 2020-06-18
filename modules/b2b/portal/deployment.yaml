@@ -47,6 +47,46 @@ spec:
             configMapKeyRef:
               name: node-env-cm
               key: NODE_ENV
+        - name: BASE_URL
+          valueFrom:
+            configMapKeyRef:
+              name: portal-cm
+              key: BASE_URL
+        - name: PaypalHostedButtonPath
+          valueFrom:
+            configMapKeyRef:
+              name: portal-cm
+              key: PaypalHostedButtonPath
+        - name: VidaxlHostedButtonId
+          valueFrom:
+            configMapKeyRef:
+              name: portal-cm
+              key: VidaxlHostedButtonId
+        - name: EUHostedButtonId
+          valueFrom:
+            configMapKeyRef:
+              name: portal-cm
+              key: EUHostedButtonId
+        - name: INTHostedButtonId
+          valueFrom:
+            configMapKeyRef:
+              name: portal-cm
+              key: INTHostedButtonId
+        - name: SWHostedButtonId
+          valueFrom:
+            configMapKeyRef:
+              name: portal-cm
+              key: SWHostedButtonId
+        - name: AUHostedButtonId
+          valueFrom:
+            configMapKeyRef:
+              name: portal-cm
+              key: AUHostedButtonId
+        - name: USHostedButtonId
+          valueFrom:
+            configMapKeyRef:
+              name: portal-cm
+              key: USHostedButtonId
         ports:
         - containerPort: 3000
         livenessProbe:
@@ -57,22 +97,5 @@ spec:
           periodSeconds: 30
           timeoutSeconds: 2
         env:
-        - name: NODE_ENV
-          value: acc
-        - name: BASE_URL
-          value: https://partners-acc.vidaxl.com/api/v1/
-        - name: PaypalHostedButtonPath
-          value: https://www.sandbox.paypal.com
-        - name: VidaxlHostedButtonId
-          value: TSTB8BYZESM4C
-        - name: EUHostedButtonId
-          value: GVM6WKDPTCZZG
-        - name: INTHostedButtonId
-          value: WH592UWT3WULL
-        - name: SWHostedButtonId
-          value: VGEFZ4Y8RND3S
-        - name: AUHostedButtonId
-          value: DFKD6V646UCQG
-        - name: USHostedButtonId
-          value: HGXT7BWYJFHR2
+        
       restartPolicy: Always
