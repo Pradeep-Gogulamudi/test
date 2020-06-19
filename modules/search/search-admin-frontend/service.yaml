@@ -8,7 +8,7 @@ metadata:
 spec:
     type: NodePort
     ports:
-     - targetPort: 3000
+     - targetPort: 80
        port: 80
     selector:
         app: search-frontend
