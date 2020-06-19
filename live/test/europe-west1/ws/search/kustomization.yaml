@@ -19,7 +19,7 @@ images:
   newTag: test
 - name: search-service-admin-frontend
   newName: gcr.io/vdxl-mgmt-01/search-admin-tool-frontend
-  newTag: test
+  newTag: test-nginx
 - name: search-di
   newName: gcr.io/vdxl-mgmt-01/search-data-ingest
   newTag: test
