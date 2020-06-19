@@ -1,9 +1,0 @@
-apiVersion: v1
-kind: ConfigMap
-metadata:
-  name: search-cm-di
-  namespace: search
-  labels:
-    app: search-di
-data:
-    NODE_ENV: test

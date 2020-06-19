@@ -1,9 +1,0 @@
-apiVersion: v1
-kind: ConfigMap
-metadata:
-  name: search-cm-frontend
-  namespace: search
-  labels:
-    app: search-frontend
-data:
-    NODE_ENV: test

@@ -3,9 +3,6 @@ kind: Kustomization
 resources:
   - ../../../../../modules/search
   - configmap.yaml
-  - backend-configmap.yaml
-  - frontend-configmap.yaml
-  - di-configmap.yaml
 
 images:
 - name: search
@@ -24,7 +21,7 @@ images:
   newName: gcr.io/vdxl-mgmt-01/search-admin-tool-frontend
   newTag: test
 - name: search-di
-  newName: gcr.io/vdxl-mgmt-01/search-di
+  newName: gcr.io/vdxl-mgmt-01/search-data-ingest
   newTag: test
 
 commonLabels:

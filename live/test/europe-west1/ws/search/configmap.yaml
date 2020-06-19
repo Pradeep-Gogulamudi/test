@@ -13,8 +13,47 @@ data:
             "customer_id": "vidaxl",
             "domain": "default"
         },
-        "zookeeperConnectionString": "http://zookeeper.search.svc.cluster.local:2181",
+        "zookeeperConnectionString": "zookeeper.search.svc.cluster.local:2181",
         "categoryBoostingCacheTTLinMinutes": 60
         }
         
+    NODE_ENV: test
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: search-cm-backend
+  namespace: search
+  labels:
+    app: search-backend
+data:
+    test.json: |
+        {
+        "apiUrl": "http://search-service-admin-backend",
+        "frontendUrl": "http://search-service-admin-frontend",
+        "nofLabsApiKey": "20148c15626544f9a4516e3e4bf8de5c",
+        "zookeeperConnectionString": "zookeeper.search.svc.cluster.local:2181",
+        "gcp-region": "europe-west1"
+        }
+
+    NODE_ENV: test
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: search-cm-frontend
+  namespace: search
+  labels:
+    app: search-frontend
+data:
+    NODE_ENV: test
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: search-cm-di
+  namespace: search
+  labels:
+    app: search-di
+data:
     NODE_ENV: test
