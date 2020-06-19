@@ -5,5 +5,6 @@ resources:
   - search-service
   - search-admin-frontend
   - search-admin-backend
+  - search-data-ingestion
   - solr
   - zookeeper
