@@ -44,5 +44,5 @@ spec:
         configMap:
           name: search-cm-backend
           items:
-          - key: test-admin-backend.json
-            path: test-admin-backend.json
+          - key: testjson
+            path: test.json
