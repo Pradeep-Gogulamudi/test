@@ -29,7 +29,7 @@ metadata:
 data:
     test.json: |
         {
-        "apiUrl": "http://search-service-admin-backend",
+        "apiUrl": "http://search-service",
         "frontendUrl": "http://search-service-admin-frontend",
         "nofLabsApiKey": "20148c15626544f9a4516e3e4bf8de5c",
         "zookeeperConnectionString": "zookeeper.search.svc.cluster.local:2181",
