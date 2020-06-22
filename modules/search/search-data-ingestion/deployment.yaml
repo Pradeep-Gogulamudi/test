@@ -8,7 +8,7 @@ metadata:
     region: europe-west1
     app: search-di
 spec:
-  replicas: 3
+  replicas: 1
   selector:
     matchLabels:
       app: search-di
@@ -38,7 +38,8 @@ spec:
             - containerPort: 3000
           volumeMounts:
             - name: search-config
-              mountPath: /app/config
+              mountPath: /search-data-ingest-cts.ini
+              subPath: search-data-ingest-cts.ini
       volumes:
       - name: search-config
         configMap:
