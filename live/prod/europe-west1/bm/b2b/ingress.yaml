@@ -102,7 +102,7 @@ spec:
     kind: ClusterIssuer
   commonName: partners.vidaxl.com
   dnsNames:
-  - partners-prod.vidaxl.com
+  - partners.vidaxl.com
 
 # Wordpress - dropshipping-test.vidaxl.com
 ---
