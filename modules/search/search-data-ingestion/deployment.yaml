@@ -38,8 +38,8 @@ spec:
             - containerPort: 3000
           volumeMounts:
             - name: search-config
-              mountPath: /search-data-ingest-cts.ini
-              subPath: search-data-ingest-cts.ini
+              mountPath: /search-data-ingest-cloud.ini
+              subPath: search-data-ingest-cloud.ini
       volumes:
       - name: search-config
         configMap:
