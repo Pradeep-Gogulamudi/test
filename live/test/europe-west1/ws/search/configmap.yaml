@@ -56,97 +56,97 @@ metadata:
   labels:
     app: search-di
 data:
-    search-data-ingest-cts.ini: |
-    [gcp]
-    project=vdxl-test-ws-01
-    temp-location=gs://full-content-tmp/
-    staging-location=gs://full-content-stg/
-    region=europe-west1
-    #network=default
-    sub-network=https://www.googleapis.com/compute/v1/projects/vdxl-test-ws-01/regions/europe-west1/subnetworks/ws-gke-nodes
+    search-data-ingest-cts.ini: |-
+        [gcp]
+        project=vdxl-test-ws-01
+        temp-location=gs://full-content-tmp/
+        staging-location=gs://full-content-stg/
+        region=europe-west1
+        #network=default
+        sub-network=https://www.googleapis.com/compute/v1/projects/vdxl-test-ws-01/regions/europe-west1/subnetworks/ws-gke-nodes
 
-    [solr]
-    zookeeper-hosts=zookeeper.search.svc:2181/solr
-    batch-size=5000
-    num-shards=1
-    max-shards-per-node=1
-    replication-factor=3
-    config-set-version=202006030838
-    num-collections-to-keep=5
+        [solr]
+        zookeeper-hosts=zookeeper.search.svc:2181/solr
+        batch-size=5000
+        num-shards=1
+        max-shards-per-node=1
+        replication-factor=3
+        config-set-version=202006030838
+        num-collections-to-keep=5
 
-    [content]
-    job-name=search-content-ingest
-    input-files-pattern=gs://vidaxl-selling-products/selling-products-$date.json.gz
+        [content]
+        job-name=search-content-ingest
+        input-files-pattern=gs://vidaxl-selling-products/selling-products-$date.json.gz
 
-    [metrics]
-    job-name=search-metrics-ingest
-    firestore-db=search-service-metrics
-    ga-credentials=Google-Analytics-Luminis-e6c00392fafe.json
+        [metrics]
+        job-name=search-metrics-ingest
+        firestore-db=search-service-metrics
+        ga-credentials=Google-Analytics-Luminis-e6c00392fafe.json
 
-    [locales]
-    # Austria
-    de_at=85760518,25
-    # Germany
-    de_de=22111132,1
-    # Switzerland
-    de_ch=86006307,31
+        [locales]
+        # Austria
+        de_at=85760518,25
+        # Germany
+        de_de=22111132,1
+        # Switzerland
+        de_ch=86006307,31
 
-    # Australia
-    en_au=85741488,24
-    # Ireland
-    en_ie=98910280,35
-    # United Kingdom
-    en_gb=44074289,6
-    # USA
-    en_us=118564354,49
+        # Australia
+        en_au=85741488,24
+        # Ireland
+        en_ie=98910280,35
+        # United Kingdom
+        en_gb=44074289,6
+        # USA
+        en_us=118564354,49
 
-    # Netherlands
-    nl_nl=12973320,3
-    # Belgium
-    nl_be=86003330,26
+        # Netherlands
+        nl_nl=12973320,3
+        # Belgium
+        nl_be=86003330,26
 
-    # Belgium
-    fr_be=85982597,27
-    # France
-    fr_fr=41205646,2
-    # Switzerland
-    fr_ch=86007210,30
+        # Belgium
+        fr_be=85982597,27
+        # France
+        fr_fr=41205646,2
+        # Switzerland
+        fr_ch=86007210,30
 
-    # Greece
-    el_gr=98911368,33
-    # Romania
-    ro_ro=98903782,40
-    # Poland
-    pl_pl=85742280,28
-    # Spain
-    es_es=85746885,29
-    # Croatia
-    hr_hr=98909194,43
-    # Slovenia
-    sl_si=98906383,44
-    # Bulgaria
-    bg_bg=102527777,41
-    # Portugal
-    pt_pt=99680294,32
-    # Slovakia
-    sk_sk=98904387,42
-    # Hungary
-    hu_hu=98908176,37
-    # Italy
-    it_it=44075039,5
-    # Denmark
-    da_dk=98871927,34
-    # Latvia
-    lv_lv=98902891,47
-    # Lithuania
-    lt_lt=98912175,45
-    # Norway
-    nb_no=98917765,38
-    # Serbia and Montenegro
-    cs_cz=98902787,39
-    # Estonia
-    et_ee=98908793,46
-    # Sweden
-    sv_se=44074102,7
-    # Finland
-    fi_fi=98902883,36
+        # Greece
+        el_gr=98911368,33
+        # Romania
+        ro_ro=98903782,40
+        # Poland
+        pl_pl=85742280,28
+        # Spain
+        es_es=85746885,29
+        # Croatia
+        hr_hr=98909194,43
+        # Slovenia
+        sl_si=98906383,44
+        # Bulgaria
+        bg_bg=102527777,41
+        # Portugal
+        pt_pt=99680294,32
+        # Slovakia
+        sk_sk=98904387,42
+        # Hungary
+        hu_hu=98908176,37
+        # Italy
+        it_it=44075039,5
+        # Denmark
+        da_dk=98871927,34
+        # Latvia
+        lv_lv=98902891,47
+        # Lithuania
+        lt_lt=98912175,45
+        # Norway
+        nb_no=98917765,38
+        # Serbia and Montenegro
+        cs_cz=98902787,39
+        # Estonia
+        et_ee=98908793,46
+        # Sweden
+        sv_se=44074102,7
+        # Finland
+        fi_fi=98902883,36
