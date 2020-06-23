@@ -57,7 +57,7 @@ metadata:
     app: search-di
 data:
     NODE_ENV: test
-    search-data-ingest-cts.ini: |-
+    search-data-ingest-cloud.ini: |-
         [gcp]
         project=vdxl-test-ws-01
         temp-location=gs://full-content-tmp/
