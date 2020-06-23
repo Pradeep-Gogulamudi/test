@@ -1,0 +1,62 @@
+apiVersion: batch/v1beta1
+kind: CronJob
+metadata:
+  name: git-mirror-infra-live
+spec:
+  schedule: "0 */1 * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  jobTemplate:
+    spec:
+      ttlSecondsAfterFinished: 0
+      template:
+        spec:
+          containers:
+          - name: gcloud
+            image: gcr.io/vdxl-mgmt-01/git-mirror:0.1
+            envFrom:
+            - secretRef:
+                name: git-mirror-secret-infra-live
+          restartPolicy: OnFailure
+---
+apiVersion: batch/v1beta1
+kind: CronJob
+metadata:
+  name: git-mirror-infra-modules
+spec:
+  schedule: "0 */1 * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  jobTemplate:
+    spec:
+      ttlSecondsAfterFinished: 0
+      template:
+        spec:
+          containers:
+          - name: gcloud
+            image: gcr.io/vdxl-mgmt-01/git-mirror:0.1
+            envFrom:
+            - secretRef:
+                name: git-mirror-secret-infra-modules
+          restartPolicy: OnFailure
+---
+apiVersion: batch/v1beta1
+kind: CronJob
+metadata:
+  name: git-mirror-k8s
+spec:
+  schedule: "0 */1 * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  jobTemplate:
+    spec:
+      ttlSecondsAfterFinished: 0
+      template:
+        spec:
+          containers:
+          - name: gcloud
+            image: gcr.io/vdxl-mgmt-01/git-mirror:0.1
+            envFrom:
+            - secretRef:
+                name: git-mirror-secret-k8s
+          restartPolicy: OnFailure
