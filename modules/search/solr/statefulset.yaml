@@ -65,7 +65,7 @@ spec:
       containers:
         - name: solr
           image: "solr"
-          imagePullPolicy: IfNotPresent
+          imagePullPolicy: Always
           resources: {}
           ports:
             - containerPort: 8983
