@@ -56,7 +56,7 @@ metadata:
   labels:
     app: solr
 data:
-    SOLR_DIR: /var/solr/
+    SOLR_DIR: /var/solr
     BUCKET: gs://test-search-solr-bkups/
 ---
 apiVersion: v1
