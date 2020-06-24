@@ -10,7 +10,7 @@ spec:
   - web
   routes:
   - kind: Rule
-    match: Host(`partners.vidaxl.com`) && PathPrefix(`/`)
+    match: Host(`partners-prod.vidaxl.com`) && PathPrefix(`/`)
     middlewares:
     - name: https-only
       namespace: default
@@ -19,7 +19,7 @@ spec:
       passHostHeader: true
       port: 80
   - kind: Rule
-    match: Host(`partners.vidaxl.com`) && PathPrefix(`/api`)
+    match: Host(`partners-prod.vidaxl.com`) && PathPrefix(`/api`)
     middlewares:
     - name: https-only
       namespace: default
@@ -28,7 +28,7 @@ spec:
       passHostHeader: true
       port: 80
   - kind: Rule
-    match: Host(`partners.vidaxl.com`) && PathPrefix(`/admin`)
+    match: Host(`partners-prod.vidaxl.com`) && PathPrefix(`/admin`)
     middlewares:
     - name: https-only
       namespace: default
@@ -37,7 +37,7 @@ spec:
       passHostHeader: true
       port: 80
   - kind: Rule
-    match: Host(`partners.vidaxl.com`) && PathPrefix(`/admin/api`)
+    match: Host(`partners-prod.vidaxl.com`) && PathPrefix(`/admin/api`)
     middlewares:
     - name: https-only
       namespace: default
@@ -56,13 +56,13 @@ spec:
   - websecure
   routes:
   - kind: Rule
-    match: Host(`partners.vidaxl.com`) && PathPrefix(`/`)
+    match: Host(`partners-prod.vidaxl.com`) && PathPrefix(`/`)
     services:
     - name: b2b-portal
       passHostHeader: true
       port: 80
   - kind: Rule
-    match: Host(`partners.vidaxl.com`) && PathPrefix(`/api`)
+    match: Host(`partners-prod.vidaxl.com`) && PathPrefix(`/api`)
     middlewares:
     - name: portal-rewrite
     namespace: b2b
@@ -71,13 +71,13 @@ spec:
       passHostHeader: true
       port: 80
   - kind: Rule
-    match: Host(`partners.vidaxl.com`) && PathPrefix(`/admin`)
+    match: Host(`partners-prod.vidaxl.com`) && PathPrefix(`/admin`)
     services:
     - name: b2b-admin-portal
       passHostHeader: true
       port: 80
   - kind: Rule
-    match: Host(`partners.vidaxl.com`) && PathPrefix(`/admin/api`)
+    match: Host(`partners-prod.vidaxl.com`) && PathPrefix(`/admin/api`)
     middlewares:
     - name: admin-portal-rewrite
     namespace: b2b
@@ -100,9 +100,9 @@ spec:
   issuerRef: 
     name: letsencrypt-prod
     kind: ClusterIssuer
-  commonName: partners.vidaxl.com
+  commonName: partners-prod.vidaxl.com
   dnsNames:
-  - partners.vidaxl.com
+  - partners-prod.vidaxl.com
 
 # Wordpress - dropshipping-test.vidaxl.com
 ---
@@ -116,7 +116,7 @@ spec:
   - web
   routes:
   - kind: Rule
-    match: Host(`dropshipping.vidaxl.com`) && PathPrefix(`/`)
+    match: Host(`dropshipping-prod.vidaxl.com`) && PathPrefix(`/`)
     middlewares:
     - name: https-only
       namespace: default
@@ -134,7 +134,7 @@ spec:
   - websecure
   routes:
   - kind: Rule
-    match: Host(`dropshipping.vidaxl.com`) && PathPrefix(`/`)
+    match: Host(`dropshipping-prod.vidaxl.com`) && PathPrefix(`/`)
     services:
     - name: wordpress
       port: 80
@@ -153,9 +153,9 @@ spec:
   issuerRef: 
     name: letsencrypt-prod
     kind: ClusterIssuer
-  commonName: dropshipping.vidaxl.com
+  commonName: dropshipping-prod.vidaxl.com
   dnsNames:
-  - dropshipping.vidaxl.com
+  - dropshipping-prod.vidaxl.com
 ---
 apiVersion: traefik.containo.us/v1alpha1
 kind: TLSOption
