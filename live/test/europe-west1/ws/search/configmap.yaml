@@ -13,7 +13,7 @@ data:
             "customer_id": "vidaxl",
             "domain": "default"
         },
-        "zookeeperConnectionString": "zookeeper.search.svc.cluster.local:2181",
+        "zookeeperConnectionString": "zookeeper:2181",
         "categoryBoostingCacheTTLinMinutes": 60
         }
         
@@ -32,7 +32,7 @@ data:
         "apiUrl": "http://search-service",
         "frontendUrl": "http://search-service-admin-frontend",
         "nofLabsApiKey": "20148c15626544f9a4516e3e4bf8de5c",
-        "zookeeperConnectionString": "zookeeper.search.svc.cluster.local:2181",
+        "zookeeperConnectionString": "zookeeper:2181",
         "gcp-region": "europe-west1"
         }
 
@@ -67,7 +67,7 @@ data:
         sub-network=https://www.googleapis.com/compute/v1/projects/vdxl-test-ws-01/regions/europe-west1/subnetworks/ws-gke-nodes
 
         [solr]
-        zookeeper-hosts=zookeeper.search.svc:2181/solr
+        zookeeper-hosts=zookeeper:2181
         batch-size=5000
         num-shards=1
         max-shards-per-node=1
