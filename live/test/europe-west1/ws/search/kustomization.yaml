@@ -34,3 +34,7 @@ patches:
   target:
     kind: Deployment
     name: search-service
+- path: sa-patch.yaml
+  target:
+    kind: ServiceAccount
+    name: search

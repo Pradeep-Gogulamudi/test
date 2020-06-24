@@ -19,7 +19,7 @@ spec:
         app: search-backend
         name: search-service-admin-backend
     spec:
-      serviceAccountName: search-service-admin-backend
+      serviceAccountName: search
       containers:
         - name: search-service-admin-backend
           env:

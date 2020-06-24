@@ -18,7 +18,7 @@ spec:
         app: search-service
         name: search-service
     spec:
-      serviceAccountName: search-service
+      serviceAccountName: search
       containers:
         - name: search-service
           env:

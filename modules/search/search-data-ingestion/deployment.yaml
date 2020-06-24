@@ -19,7 +19,7 @@ spec:
         app: search-di
         name: search-di
     spec:
-      serviceAccountName: search-di
+      serviceAccountName: search
       containers:
         - name: search-di
           env:

@@ -19,7 +19,7 @@ spec:
         app: search-frontend
         name: search-service-admin-frontend
     spec:
-      serviceAccountName: search-service-admin-frontend
+      serviceAccountName: search
       containers:
         - name: search-service-admin-frontend
           imagePullPolicy: Always
