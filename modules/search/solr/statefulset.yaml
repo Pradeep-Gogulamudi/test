@@ -87,6 +87,9 @@ spec:
               value: "zookeeper-0.zookeeper-headless,zookeeper-1.zookeeper-headless,zookeeper-2.zookeeper-headless" # port not needed as 2181 is the auto default
             - name: SOLR_LOG_LEVEL
               value: "INFO"
+          envFrom:
+            - configMapRef:
+                name: solr-backups-cm
           livenessProbe:
             initialDelaySeconds: 45
             periodSeconds: 10
