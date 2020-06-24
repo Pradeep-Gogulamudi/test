@@ -24,6 +24,7 @@ spec:
       securityContext:
         fsGroup: 8983
         runAsUser: 8983
+      serviceAccountName: search
       terminationGracePeriodSeconds: 180
       initContainers:
         - name: check-zk

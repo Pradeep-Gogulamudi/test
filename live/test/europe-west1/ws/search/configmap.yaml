@@ -51,6 +51,17 @@ data:
 apiVersion: v1
 kind: ConfigMap
 metadata:
+  name: solr-backups-cm
+  namespace: search
+  labels:
+    app: solr
+data:
+    SOLR_DIR: /var/solr/
+    BUCKET: gs://test-search-solr-bkups/
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
   name: search-cm-di
   namespace: search
   labels:
