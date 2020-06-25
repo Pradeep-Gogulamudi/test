@@ -71,8 +71,8 @@ spec:
       port: 80
   tls:
     secretName: search-admin-cert
-    options:
-      name: tls13
+    # options:
+    #   name: tls13
 ---
 apiVersion: cert-manager.io/v1alpha2
 kind: Certificate
