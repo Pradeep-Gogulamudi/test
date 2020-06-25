@@ -4,7 +4,7 @@ metadata:
   name: wp-pvc
   namespace: b2b
   labels:
-    app: wordpress
+    app: b2b-commercial-site
 spec:
   accessModes:
     - ReadWriteOnce

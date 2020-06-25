@@ -7,5 +7,5 @@ metadata:
 spec:
   selector:
     matchLabels:
-      app: wordpress
+      app: b2b-commercial-site
   minAvailable: 1

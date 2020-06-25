@@ -6,10 +6,10 @@ metadata:
   name: b2b-commercial-site
   namespace: b2b
   labels:
-    app: wordpress
+    app: b2b-commercial-site
 spec:
   ports:
     - port: 80
   selector:
-    app: wordpress
+    app: b2b-commercial-site
   type: NodePort

@@ -49,6 +49,6 @@ images:
 - name: gce-proxy
   newName: gcr.io/cloudsql-docker/gce-proxy
   newTag: "1.16"
-- name: wordpress
-  newName: gcr.io/vdxl-mgmt-01/wordpress
+- name: b2b-commercial-site
+  newName: gcr.io/vdxl-mgmt-01/b2b-commercial-site
   newTag: 4cdb6f89eeaf67fabb4a4fca9ea4be52ef847a85

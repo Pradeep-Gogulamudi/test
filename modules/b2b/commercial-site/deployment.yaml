@@ -2,7 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   labels: &Labels
-    app: wordpress
+    app: b2b-commercial-site
   name: b2b-commercial-site
   namespace: b2b
   annotations:
@@ -26,8 +26,8 @@ spec:
         envFrom:
         - configMapRef:
             name: csql-cm
-      - name: wordpress
-        image: wordpress
+      - name: b2b-commercial-site
+        image: b2b-commercial-site
         env:
         - name: WORDPRESS_DB_HOST
           value: "127.0.0.1:3306"
