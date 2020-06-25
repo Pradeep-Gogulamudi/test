@@ -62,4 +62,4 @@ spec:
       volumes:
       - name: pers-storage
         persistentVolumeClaim:
-          claimName: wp-pvc
+          claimName: b2b-commercial-site-pvc
