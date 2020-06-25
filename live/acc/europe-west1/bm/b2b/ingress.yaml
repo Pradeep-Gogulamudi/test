@@ -109,7 +109,7 @@ spec:
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
-  name: b2b-wordpress-http
+  name: b2b-commercial-site-http
   namespace: b2b
 spec:
   entryPoints:
@@ -121,13 +121,13 @@ spec:
     - name: https-only
       namespace: default
     services:
-    - name: wordpress
+    - name: b2b-commercial-site
       port: 80
 ---
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
-  name: b2b-wordpress
+  name: b2b-commercial-site
   namespace: b2b
 spec:
   entryPoints:
