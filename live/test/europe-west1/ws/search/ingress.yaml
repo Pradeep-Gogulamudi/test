@@ -26,6 +26,15 @@ spec:
     - name: search-service-admin-backend
       passHostHeader: true
       port: 80
+  - kind: Rule
+    match: Host(`search.vdxl.cts-gcp.com`) && PathPrefix(`/api-test`)
+    middlewares:
+    - name: search-rewrite-test
+    namespace: search
+    services:
+    - name: search-service-admin-backend
+      passHostHeader: true
+      port: 80
 ---
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
@@ -46,6 +55,15 @@ spec:
     match: Host(`search.vdxl.cts-gcp.com`) && PathPrefix(`/api`)
     middlewares:
     - name: search-rewrite
+    namespace: search
+    services:
+    - name: search-service-admin-backend
+      passHostHeader: true
+      port: 80
+  - kind: Rule
+    match: Host(`search.vdxl.cts-gcp.com`) && PathPrefix(`/api-test`)
+    middlewares:
+    - name: search-rewrite-test
     namespace: search
     services:
     - name: search-service-admin-backend
@@ -86,4 +104,14 @@ metadata:
 spec:
   replacePathRegex:
     regex: ^/api/(.*)
+    replacement: /$
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: search-rewrite-test
+  namespace: search
+spec:
+  replacePathRegex:
+    regex: ^/api-test/(.*)
     replacement: /$1
