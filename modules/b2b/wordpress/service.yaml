@@ -3,7 +3,7 @@ kind: Service
 metadata:
   annotations:
     beta.cloud.google.com/backend-config: '{"ports": {"80":"b2b-backendconfig"}}'
-  name: wordpress
+  name: b2b-commercial-site
   namespace: b2b
   labels:
     app: wordpress

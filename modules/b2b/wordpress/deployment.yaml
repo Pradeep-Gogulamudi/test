@@ -3,7 +3,7 @@ kind: Deployment
 metadata:
   labels: &Labels
     app: wordpress
-  name: wordpress
+  name: b2b-commercial-site
   namespace: b2b
   annotations:
     cluster-autoscaler.kubernetes.io/safe-to-evict: "true"
