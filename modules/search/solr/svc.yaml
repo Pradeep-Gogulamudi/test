@@ -11,5 +11,7 @@ spec:
   ports:
     - port: 8983
       name: solr-client
+    - port: 8981
+      name: solr-test
   selector:
     app: solr
