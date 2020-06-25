@@ -1,0 +1,15 @@
+{
+  "hosts": [
+      "solr-svc.search.svc.cluster.local",
+      "solr-0.solr-headless.search.svc.cluster.local",
+      "solr-0.solr-headless",
+      "solr-1.solr-headless.search.svc.cluster.local",
+      "solr-1.solr-headless",
+      "solr-2.solr-headless.search.svc.cluster.local",
+      "Solr-2.solr-headless"
+  ],
+  "key": {
+      "algo": "rsa",
+      "size": 2048
+  }
+}
