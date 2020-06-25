@@ -29,8 +29,8 @@ metadata:
 data:
     test.json: |
         {
-        "apiUrl": "http://search-service",
-        "frontendUrl": "http://search-service-admin-frontend",
+        "apiUrl": "https://search.vdxl.cts-gcp.com/api/",
+        "frontendUrl": "https://search.vdxl.cts-gcp.com",
         "nofLabsApiKey": "20148c15626544f9a4516e3e4bf8de5c",
         "zookeeperConnectionString": "zookeeper-0.zookeeper-headless:2181,zookeeper-1.zookeeper-headless:2181,zookeeper-2.zookeeper-headless:2181",
         "gcp-region": "europe-west1"
