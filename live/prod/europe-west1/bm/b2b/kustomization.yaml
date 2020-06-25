@@ -22,6 +22,9 @@ images:
 - name: b2b-admin-portal-service
   newName: gcr.io/vdxl-mgmt-01/b2b-admin-portal-service
   newTag: 8647064c4ecaa9329f073fddf4954f78b1b14732
+- name: b2b-commercial-site
+  newName: gcr.io/vdxl-mgmt-01/b2b-commercial-site
+  newTag: cbd74a874dedb4985d3882d03d45b068dc828d12
 - name: b2b-couchbase-db-service
   newName: gcr.io/vdxl-mgmt-01/b2b-couchbase-db-service
   newTag: cfb9c4370dafdd7fc1ae9258600909634e714ce3
@@ -43,6 +46,3 @@ images:
 - name: gce-proxy
   newName: gcr.io/cloudsql-docker/gce-proxy
   newTag: "1.16"
-- name: b2b-commercial-site
-  newName: gcr.io/vdxl-mgmt-01/b2b-commercial-site
-  newTag: 5.3.3
