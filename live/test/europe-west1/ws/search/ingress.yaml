@@ -1,0 +1,89 @@
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: search-admin-http
+  namespace: search
+spec:
+  entryPoints:
+  - web
+  routes:
+  - kind: Rule
+    match: Host(`search.vdxl.cts-gcp.com`) && PathPrefix(`/`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    services:
+    - name: search-service-admin-frontend
+      passHostHeader: true
+      port: 80
+  - kind: Rule
+    match: Host(`search.vdxl.cts-gcp.com`) && PathPrefix(`/api`)
+    middlewares:
+    - name: search-rewrite
+    namespace: search
+    services:
+    - name: search-service-admin-backend
+      passHostHeader: true
+      port: 80
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: search-admin
+  namespace: search
+spec:
+  entryPoints:
+  - websecure
+  routes:
+  - kind: Rule
+    match: Host(`search.vdxl.cts-gcp.com`) && PathPrefix(`/`)
+    services:
+    - name: search-service-admin-frontend
+      passHostHeader: true
+      port: 80
+  - kind: Rule
+    match: Host(`search.vdxl.cts-gcp.com`) && PathPrefix(`/api`)
+    middlewares:
+    - name: search-rewrite
+    namespace: search
+    services:
+    - name: search-service-admin-backend
+      passHostHeader: true
+      port: 80
+  tls:
+    secretName: search-admin-cert
+    options:
+      name: tls13
+---
+apiVersion: cert-manager.io/v1alpha2
+kind: Certificate
+metadata: 
+  name: search-admin-cert
+  namespace: search
+spec:
+  secretName: search-admin-cert
+  issuerRef: 
+    name: letsencrypt-prod
+    kind: ClusterIssuer
+  commonName: search.vdxl.cts-gcp.com
+  dnsNames:
+  - search.vdxl.cts-gcp.com
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: TLSOption
+metadata:
+  name: tls13
+  namespace: search
+spec:
+  minVersion: VersionTLS13
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: search-rewrite
+  namespace: search
+spec:
+  replacePathRegex:
+    regex: ^/api/(.*)
+    replacement: /$1
