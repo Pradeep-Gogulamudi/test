@@ -136,7 +136,7 @@ spec:
   - kind: Rule
     match: Host(`dropshipping-test.vidaxl.com`) && PathPrefix(`/`)
     services:
-    - name: wordpress
+    - name: b2b-commercial-site
       port: 80
   tls:
     secretName: b2b-wordpress-cert
