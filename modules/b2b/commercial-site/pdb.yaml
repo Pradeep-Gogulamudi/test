@@ -2,7 +2,7 @@
 apiVersion: policy/v1beta1
 kind: PodDisruptionBudget
 metadata:
-  name: wordpress
+  name: b2b-commercial-site
   namespace: b2b
 spec:
   selector:

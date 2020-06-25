@@ -40,22 +40,22 @@ spec:
               key: WORDPRESS_DB_PASSWORD
         envFrom:
         - configMapRef:
-            name: wordpress-cm
+            name: b2b-commercial-site-cm
         livenessProbe:
           httpGet:
             port: 80
-            path: /wp-admin/images/wordpress-logo.svg
+            path: /wp-admin/images/b2b-commercial-site-logo.svg
           initialDelaySeconds: 30
           periodSeconds: 30
         readinessProbe:
           httpGet:
             port: 80
-            path: /wp-admin/images/wordpress-logo.svg
+            path: /wp-admin/images/b2b-commercial-site-logo.svg
           initialDelaySeconds: 60
           timeoutSeconds: 10
         ports:
         - containerPort: 80
-          name: wordpress
+          name: b2b-commercial-site
         volumeMounts:
         - name: pers-storage
           mountPath: /var/www/html
