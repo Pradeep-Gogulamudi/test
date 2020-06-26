@@ -42,6 +42,3 @@ spec:
       - name: search-config
         configMap:
           name: search-cm
-          items:
-          - key: test.json
-            path: test.json
