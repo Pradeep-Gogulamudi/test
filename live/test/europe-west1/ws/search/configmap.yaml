@@ -6,7 +6,7 @@ metadata:
   labels:
     app: search
 data:
-    test.json: |
+    production.json: |
         {
         "noflabs": {
             "url": "https://api.904labs.com/sls",
@@ -17,7 +17,7 @@ data:
         "categoryBoostingCacheTTLinMinutes": 60
         }
         
-    NODE_ENV: test
+    NODE_ENV: production
 ---
 apiVersion: v1
 kind: ConfigMap
