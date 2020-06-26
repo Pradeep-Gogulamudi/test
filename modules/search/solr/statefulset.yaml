@@ -66,13 +66,19 @@ spec:
         - name: solr
           image: "solr"
           imagePullPolicy: Always
-          resources: {}
+          resources:
+            limits:
+              cpu: 2
+              memory: 16384Mi
+            requests:
+              cpu: 1
+              memory: 16384Mi
           ports:
             - containerPort: 8983
               name: solr-client
           env:
             - name: SOLR_JAVA_MEM
-              value: "-Xms2g -Xmx3g"
+              value: "-Xms8g -Xmx8g"
             - name: SOLR_HOME
               value: "/var/solr/data"
             - name: SOLR_PORT
