@@ -88,9 +88,9 @@ spec:
                 fieldRef:
                   fieldPath: metadata.name
             - name: SOLR_HOST
-              value: "$(POD_HOSTNAME).solr-headless.search"
+              value: "$(POD_HOSTNAME).solr-headless.search.search.svc.cluster.local"
             - name: ZK_HOST
-              value: "zookeeper-0.zookeeper-headless:2181,zookeeper-1.zookeeper-headless:2181,zookeeper-2.zookeeper-headless:2181"
+              value: "zookeeper-0.zookeeper-headless.search.svc.cluster.local:2181,zookeeper-1.zookeeper-headless.search.svc.cluster.local:2181,zookeeper-2.zookeeper-headless.search.svc.cluster.local:2181"
             - name: SOLR_LOG_LEVEL
               value: "ERROR"
           envFrom:
