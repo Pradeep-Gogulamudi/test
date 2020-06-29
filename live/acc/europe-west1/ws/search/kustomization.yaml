@@ -1,0 +1,41 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../../../../modules/search
+  - configmap.yaml
+  - ingress.yaml
+
+images:
+- name: search
+  newName: gcr.io/vdxl-mgmt-01/search-service
+  newTag: acc
+- name: solr
+  newName: gcr.io/vdxl-mgmt-01/solr
+  newTag: "8.4.1"
+- name: zookeeper
+  newName: gcr.io/vdxl-mgmt-01/zookeeper
+  newTag: "3.5.8"
+- name: search-admin-backend
+  newName: gcr.io/vdxl-mgmt-01/search-admin-tool-backend
+  newTag: acc
+- name: search-admin-frontend
+  newName: gcr.io/vdxl-mgmt-01/search-admin-tool-frontend
+  newTag: acc-nginx-cts
+- name: search-di
+  newName: gcr.io/vdxl-mgmt-01/search-data-ingest
+  newTag: acc
+
+commonLabels:
+  domain: search
+  env: acc
+  region: europe-west1
+
+patches:
+- path: deployment-patch.yaml
+  target:
+    kind: Deployment
+    name: search-service
+- path: sa-patch.yaml
+  target:
+    kind: ServiceAccount
+    name: search
