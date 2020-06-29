@@ -90,7 +90,7 @@ spec:
             - name: SOLR_HOST
               value: "$(POD_HOSTNAME).solr-headless.search"
             - name: ZK_HOST
-              value: "zookeeper-0.zookeeper-headless,zookeeper-1.zookeeper-headless,zookeeper-2.zookeeper-headless" # port not needed as 2181 is the auto default
+              value: "zookeeper-0.zookeeper-headless:2181,zookeeper-1.zookeeper-headless:2181,zookeeper-2.zookeeper-headless:2181"
             - name: SOLR_LOG_LEVEL
               value: "ERROR"
           envFrom:
