@@ -4,8 +4,8 @@ resources:
   - ns.yaml
   - sa.yaml
   - search-service
-  - search-admin-frontend
-  - search-admin-backend
+  - admin-frontend
+  - admin-backend
   - search-data-ingestion
   - solr
   - zookeeper

@@ -1,7 +1,7 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: search-service-admin-frontend
+  name: search-admin-frontend
   namespace: search
   labels:
     env: test
@@ -14,14 +14,14 @@ spec:
       app: search-frontend
   template:
     metadata:
-      name: search-service-admin-frontend
+      name: search-admin-frontend
       labels:
         app: search-frontend
-        name: search-service-admin-frontend
+        name: search-admin-frontend
     spec:
       serviceAccountName: search
       containers:
-        - name: search-service-admin-frontend
+        - name: search-admin-frontend
           imagePullPolicy: Always
           env:
             - name: NODE_ENV
@@ -29,7 +29,7 @@ spec:
                 configMapKeyRef:
                   name: search-cm-frontend
                   key: NODE_ENV
-          image: search-service-admin-frontend
+          image: search-admin-frontend
           resources:
             limits:
               cpu: 1.5
