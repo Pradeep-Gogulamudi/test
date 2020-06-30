@@ -37,6 +37,13 @@ spec:
              - "/bin/bash"
              - "-xec"
              - "/config-scripts/run"
+          resources:
+            limits:
+              cpu: 2
+              memory: 2048Mi
+            requests:
+              cpu: 2
+              memory: 2048Mi
           ports:
             - name: client
               containerPort: 2181
