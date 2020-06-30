@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: varnish
+  namespace: varnish
+  labels:
+    env: test
+    region: europe-west1
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: varnish
+  template:
+    metadata:
+      name: varnish
+      labels:
+        app: varnish
+        name: varnish
+    spec:
+      serviceAccountName: varnish
+      containers:
+        - name: varnish
+          env:
+            - name: ENV
+              valueFrom:
+                configMapKeyRef:
+                  name: varnish-cm
+                  key: ENV
+          image: varnish
+          resources:
+            limits:
+              cpu: 1.5
+            requests:
+              cpu: 0.5
+          ports:
+            - containerPort: 80
+          volumeMounts:
+            - name: varnish-config
+              mountPath: /etc/varnish
+      volumes:
+      - name: varnish-config
+        configMap:
+          name: varnish-cm
