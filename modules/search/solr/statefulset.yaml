@@ -66,7 +66,7 @@ spec:
         - name: solr
           image: "solr"
           imagePullPolicy: Always
-          args: ["-Dconfigset.upload.enable=true"]
+          args: ["-Dconfigset.upload.enable=true", "-Djute.maxbuffer=20000000"]
           resources:
             limits:
               cpu: 2
