@@ -71,8 +71,8 @@ data:
     search-data-ingest-cloud.ini: |-
         [gcp]
         project=vdxl-test-ws-01
-        temp-location=gs://full-content-tmp/
-        staging-location=gs://full-content-stg/
+        temp-location=gs://test-full-content-tmp/
+        staging-location=gs://test-full-content-stg/
         region=europe-west1
         #network=default
         sub-network=https://www.googleapis.com/compute/v1/projects/vdxl-test-ws-01/regions/europe-west1/subnetworks/ws-gke-nodes
@@ -82,7 +82,7 @@ data:
         batch-size=5000
         num-shards=1
         max-shards-per-node=1
-        replication-factor=3
+        replication-factor=2
         config-set-version=202006030838
         num-collections-to-keep=5
 
