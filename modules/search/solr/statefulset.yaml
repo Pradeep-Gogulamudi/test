@@ -7,7 +7,7 @@ metadata:
     app: solr
 spec:
   serviceName: solr-headless
-  replicas: 3
+  replicas: 2
   podManagementPolicy: Parallel
   selector:
     matchLabels:
@@ -79,7 +79,7 @@ spec:
               name: solr-client
           env:
             - name: SOLR_JAVA_MEM
-              value: "-Xms4g -Xmx4g"
+              value: "-Xms8g -Xmx8g"
             - name: SOLR_HOME
               value: "/var/solr/data"
             - name: SOLR_PORT
