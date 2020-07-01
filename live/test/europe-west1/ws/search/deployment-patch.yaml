@@ -6,11 +6,11 @@ spec:
   template:
     metadata:
       annotations:
-        # vault.hashicorp.com/auth-path: "auth/test/ws"
+        # vault.hashicorp.com/auth-path: "auth/acc/ws"
         # vault.hashicorp.com/tls-skip-verify: "true"
         # vault.hashicorp.com/agent-inject: "true"
-        # vault.hashicorp.com/role: "test-ws-search"
+        # vault.hashicorp.com/role: "acc-ws-search"
         # vault.hashicorp.com/agent-pre-populate-only: "true"
-        # vault.hashicorp.com/agent-inject-secret-foo.txt: "secret/search/test/test"
-        # vault.hashicorp.com/secret-volume-path-foo.txt: "/tmp/test"
+        # vault.hashicorp.com/agent-inject-secret-foo.txt: "secret/search/acc/test"
+        # vault.hashicorp.com/secret-volume-path-foo.txt: "/tmp/acc"
 
