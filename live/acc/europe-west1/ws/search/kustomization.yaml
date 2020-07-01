@@ -30,7 +30,7 @@ images:
 
 commonLabels:
   domain: search
-  env: test
+  env: acc
   region: europe-west1
 
 patches:
