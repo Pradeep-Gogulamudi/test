@@ -21,13 +21,13 @@ spec:
       annotations:
         {}
     spec:
-      securityContext:
-        fsGroup: 8983
-        runAsUser: 8983
       serviceAccountName: search
       terminationGracePeriodSeconds: 180
       initContainers:
         - name: check-zk
+          securityContext:
+            fsGroup: 8983
+            runAsUser: 8983
           image: busybox:latest
           command:
             - 'sh'
@@ -55,6 +55,9 @@ spec:
               echo "Did NOT see a ZK leader after 240 secs!";
               exit 1;
         - name: cp-solr-xml
+          securityContext:
+            fsGroup: 8983
+            runAsUser: 8983
           image: busybox:latest
           command: ['sh', '-c', 'cp /tmp/solr.xml /tmp-config/solr.xml']
           volumeMounts:
@@ -64,6 +67,9 @@ spec:
               mountPath: "/tmp-config"
       containers:
         - name: solr
+          securityContext:
+            fsGroup: 8983
+            runAsUser: 8983
           image: "solr"
           imagePullPolicy: Always
           args: ["-Dconfigset.upload.enable=true", "-Djute.maxbuffer=20000000", "-DzkClientTimeout=60000", "-DwaitForZk=30"]
