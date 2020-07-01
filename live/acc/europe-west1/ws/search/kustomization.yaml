@@ -3,7 +3,7 @@ kind: Kustomization
 resources:
   - ../../../../../modules/search
   - configmap.yaml
-  - ingress.yaml
+ # - ingress.yaml
 
 images:
 - name: search
