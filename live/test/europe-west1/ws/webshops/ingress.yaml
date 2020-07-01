@@ -2,7 +2,7 @@
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
-  name: webshops-admin-http
+  name: webshops-http
   namespace: webshops
 spec:
   entryPoints:
@@ -17,6 +17,26 @@ spec:
     - name: varnish
       passHostHeader: true
       port: 80
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: webshops
+  namespace: webshops
+spec:
+  entryPoints:
+  - websecure
+  routes:
+  - kind: Rule
+    match: Host(`webshops.vdxl.cts-gcp.com`) && PathPrefix(`/`)
+    services:
+    - name: varnish
+      passHostHeader: true
+      port: 80
+  tls:
+    secretName: webshops-ingress
+    options:
+      name: tls13
 ---
 apiVersion: cert-manager.io/v1alpha2
 kind: Certificate

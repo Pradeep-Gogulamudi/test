@@ -28,8 +28,10 @@ spec:
           resources:
             limits:
               cpu: 1.5
+              memory: "500Mi"
             requests:
               cpu: 0.5
+              memory: "500Mi"
           ports:
             - containerPort: 80
           volumeMounts:
