@@ -1,8 +1,17 @@
-#apiVersion: kustomize.config.k8s.io/v1beta1
-#kind: Kustomization
-#nameSuffix: -test-ws-eu1
+# apiVersion: kustomize.config.k8s.io/v1beta1
+# kind: Kustomization
 
-#resources:
+# resources:
+#   - ../../../../../modules/webshops/varnish
+#   - configmap.yaml
+#   - ingress.yaml
 
-#commonLabels:
-#  cluster: ws
+# images:
+# - name: varnish
+#   newName: gcr.io/vdxl-mgmt-01/varnish
+#   newTag: test
+
+# commonLabels:
+#   domain: webshops
+#   env: test
+#   region: europe-west1

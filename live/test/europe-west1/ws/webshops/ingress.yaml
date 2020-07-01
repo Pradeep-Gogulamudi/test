@@ -1,0 +1,41 @@
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: webshops-admin-http
+  namespace: webshops
+spec:
+  entryPoints:
+  - web
+  routes:
+  - kind: Rule
+    match: Host(`webshops.vdxl.cts-gcp.com`) && PathPrefix(`/`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    services:
+    - name: varnish
+      passHostHeader: true
+      port: 80
+---
+apiVersion: cert-manager.io/v1alpha2
+kind: Certificate
+metadata: 
+  name: webshops-ingress
+  namespace: webshops
+spec:
+  secretName: webshops-ingress
+  issuerRef: 
+    name: letsencrypt-prod
+    kind: ClusterIssuer
+  commonName: webshops.vdxl.cts-gcp.com
+  dnsNames:
+  - webshops.vdxl.cts-gcp.com
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: TLSOption
+metadata:
+  name: tls13
+  namespace: webshops
+spec:
+  minVersion: VersionTLS13

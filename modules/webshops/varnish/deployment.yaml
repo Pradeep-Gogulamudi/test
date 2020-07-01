@@ -3,9 +3,6 @@ kind: Deployment
 metadata:
   name: varnish
   namespace: varnish
-  labels:
-    env: test
-    region: europe-west1
 spec:
   replicas: 3
   selector:
