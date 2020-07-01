@@ -13,7 +13,7 @@ data:
             "customer_id": "vidaxl",
             "domain": "default"
         },
-        "zookeeperConnectionString": "zookeeper-0.zookeeper-headless.search.svc.cluster.local:2181,zookeeper-1.zookeeper-headless.search.svc.cluster.local:2181,zookeeper-2.zookeeper-headless.search.svc.cluster.local:2181",
+        "zookeeperConnectionString": "zookeeper-0.zookeeper-headless.search:2181,zookeeper-1.zookeeper-headless.search:2181,zookeeper-2.zookeeper-headless.search:2181",
         "categoryBoostingCacheTTLinMinutes": 60
         }
         
@@ -32,7 +32,7 @@ data:
         "apiUrl": "https://search.vdxl.cts-gcp.com/api/",
         "frontendUrl": "https://search.vdxl.cts-gcp.com",
         "nofLabsApiKey": "20148c15626544f9a4516e3e4bf8de5c",
-        "zookeeperConnectionString": "zookeeper-0.zookeeper-headless.search.svc.cluster.local:2181,zookeeper-1.zookeeper-headless.search.svc.cluster.local:2181,zookeeper-2.zookeeper-headless.search.svc.cluster.local:2181",
+        "zookeeperConnectionString": "zookeeper-0.zookeeper-headless.search:2181,zookeeper-1.zookeeper-headless.search:2181,zookeeper-2.zookeeper-headless.search:2181",
         "gcp-region": "europe-west1"
         }
 
@@ -70,19 +70,19 @@ data:
     NODE_ENV: acc
     search-data-ingest-cloud.ini: |-
         [gcp]
-        project=vdxl-acc-ws-01
-        temp-location=gs://full-content-tmp/
-        staging-location=gs://full-content-stg/
+        project=vdxl-acc-shared-ws-01
+        temp-location=gs://acc-full-content-tmp/
+        staging-location=gs://acc-full-content-stg/
         region=europe-west1
         #network=default
         sub-network=https://www.googleapis.com/compute/v1/projects/vdxl-acc-ws-01/regions/europe-west1/subnetworks/ws-gke-nodes
 
         [solr]
-        zookeeper-hosts=zookeeper-0.zookeeper-headless.search.svc.cluster.local:2181,zookeeper-1.zookeeper-headless.search.svc.cluster.local:2181,zookeeper-2.zookeeper-headless.search.svc.cluster.local:2181
+        zookeeper-hosts=zookeeper-0.zookeeper-headless.search:2181,zookeeper-1.zookeeper-headless.search:2181,zookeeper-2.zookeeper-headless.search:2181
         batch-size=5000
         num-shards=1
         max-shards-per-node=1
-        replication-factor=3
+        replication-factor=2
         config-set-version=202006030838
         num-collections-to-keep=5
 

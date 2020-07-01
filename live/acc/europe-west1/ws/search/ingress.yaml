@@ -115,3 +115,114 @@ spec:
   replacePathRegex:
     regex: ^/api-acc/(.*)
     replacement: /$1
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: search-http
+  namespace: search
+spec:
+  entryPoints:
+  - web
+  routes:
+  - kind: Rule
+    match: Host(`search-service.vdxl.cts-gcp.com`) && PathPrefix(`/`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    services:
+    - name: search-service
+      passHostHeader: true
+      port: 80
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: search
+  namespace: search
+spec:
+  entryPoints:
+  - websecure
+  routes:
+  - kind: Rule
+    match: Host(`search-service.vdxl.cts-gcp.com`) && PathPrefix(`/`)
+    services:
+    - name: search-service
+      passHostHeader: true
+      port: 80
+  tls:
+    secretName: search-service-cert
+---
+apiVersion: cert-manager.io/v1alpha2
+kind: Certificate
+metadata: 
+  name: search-service-cert
+  namespace: search
+spec:
+  secretName: search-service-cert
+  issuerRef: 
+    name: letsencrypt-prod
+    kind: ClusterIssuer
+  commonName: search-service.vdxl.cts-gcp.com
+  dnsNames:
+  - search-service.vdxl.cts-gcp.com
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: solr-http
+  namespace: search
+spec:
+  entryPoints:
+  - web
+  routes:
+  - kind: Rule
+    match: Host(`solr.vdxl.cts-gcp.com`) && PathPrefix(`/`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    services:
+    - name: solr-svc
+      passHostHeader: true
+      port: 8983
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: solr
+  namespace: search
+spec:
+  entryPoints:
+  - websecure
+  routes:
+  - kind: Rule
+    match: Host(`solr.vdxl.cts-gcp.com`) && PathPrefix(`/`)
+    services:
+    - name: solr-svc
+      passHostHeader: true
+      port: 8983
+  tls:
+    secretName: solr-cert
+---
+apiVersion: cert-manager.io/v1alpha2
+kind: Certificate
+metadata: 
+  name: solr-cert
+  namespace: search
+spec:
+  secretName: solr-cert
+  issuerRef: 
+    name: letsencrypt-prod
+    kind: ClusterIssuer
+  commonName: solr.vdxl.cts-gcp.com
+  dnsNames:
+  - solr.vdxl.cts-gcp.com
+---
+apiVersion: v1
+data:
+  auth: YWRtaW46JGFwcjEkeGJwdERVaUYkc2poL294MHlxcnpKWmZRS2lIaHM4Lwo=
+kind: Secret
+metadata:
+  creationTimestamp: null
+  name: password
+  namespace: search
