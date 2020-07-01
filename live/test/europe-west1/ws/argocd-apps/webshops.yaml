@@ -1,0 +1,10 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: webshops
+  namespace: argocd
+spec:
+  destination:
+    namespace: webshops
+  source:
+    path: live/test/europe-west1/ws/webshops
