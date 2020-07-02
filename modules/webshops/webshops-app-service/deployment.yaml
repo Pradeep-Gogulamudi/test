@@ -25,5 +25,5 @@ spec:
       tolerations:
         - key: "webshops"
           operator: "Equal"
-          value: true
+          value: "true"
           effect: "NoSchedule"
