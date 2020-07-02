@@ -40,7 +40,7 @@ patches:
     name: search-service
 - path: solr-patch.yaml
   target:
-    kind: StatefulSet
+    kind: Statefulset
     name: solr
 - path: sa-patch.yaml
   target:
