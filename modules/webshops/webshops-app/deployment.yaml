@@ -10,7 +10,7 @@ spec:
   replicas: 1 
   template:
     metadata:
-        name: webshops-app
+      name: webshops-app
       labels:
         app: webshops-app
         name: webshops-app
@@ -25,5 +25,5 @@ spec:
       tolerations:
         - key: "webshops"
           operator: "Equal"
-          value: true
+          value: "true"
           effect: "NoSchedule"
