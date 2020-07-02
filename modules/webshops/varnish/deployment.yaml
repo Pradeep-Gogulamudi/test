@@ -52,6 +52,7 @@ spec:
         domain: webshops
       tolerations:
       - key: "webshops"
+        value: "true"
         effect: "NoSchedule"
       volumes:
       - name: varnish-config
