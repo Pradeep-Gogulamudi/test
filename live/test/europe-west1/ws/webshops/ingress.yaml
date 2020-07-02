@@ -14,7 +14,7 @@ spec:
     - name: https-only
       namespace: default
     services:
-    - name: varnish
+    - name: webshops-varnish
       passHostHeader: true
       port: 80
 ---
@@ -30,7 +30,7 @@ spec:
   - kind: Rule
     match: Host(`webshops.vdxl.cts-gcp.com`) && PathPrefix(`/`)
     services:
-    - name: varnish
+    - name: webshops-varnish
       passHostHeader: true
       port: 80
   tls:
