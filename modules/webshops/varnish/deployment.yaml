@@ -32,17 +32,6 @@ spec:
             requests:
               cpu: 0.5
               memory: "500Mi"
-          livenessProbe:
-            exec:
-              command:
-              - /usr/bin/pgrep
-              - -P
-              - "0"
-              - varnishd
-          readinessProbe:
-            httpGet:
-              path: /healthcheck
-              port: 80
           ports:
             - containerPort: 80
           volumeMounts:
