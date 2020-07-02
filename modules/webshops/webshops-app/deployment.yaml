@@ -19,11 +19,11 @@ spec:
       - name: webshops-app
         image: gcr.io/vdxl-mgmt-01/webshops-app
         ports:
-        - containerPort: 5000
+        - containerPort: 3000
       nodeSelector:
         domain: webshops
-        tolerations:
-          - key: "webshops"
-            operator: "Equal"
-            value: true
-            effect: "NoSchedule"
+      tolerations:
+        - key: "webshops"
+          operator: "Equal"
+          value: true
+          effect: "NoSchedule"

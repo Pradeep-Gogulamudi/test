@@ -4,14 +4,16 @@ metadata:
   name: nginx-conf
 data:
   nginx.conf: |
-  server {
-    listen 3000;
-    listen [::]:3000;
-    index index.html;
-    root /usr/share/nginx/html;
-    server_name _;
+    server {
+      listen 3000;
+      listen [::]:3000;
+      index index.html;
+      root /usr/share/nginx/html;
+      server_name _;
 
-    location / {
-        try_files $uri $uri/ /index.html;
+      location / {
+        return 200 'Success!';
+        add_header Content-Type text/plain;
     }
-}
+    }
+
