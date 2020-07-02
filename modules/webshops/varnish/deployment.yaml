@@ -15,7 +15,7 @@ spec:
         app: varnish
         name: varnish
     spec:
-      serviceAccountName: varnish
+      serviceAccountName: webshops
       containers:
         - name: varnish
           env:
