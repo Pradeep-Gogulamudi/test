@@ -1,0 +1,22 @@
+apiVersion: apps/v1 
+kind: Deployment
+metadata:
+  name: webshops-app-service
+  namespace: webshops
+spec:
+  selector:
+    matchLabels:
+      app: webshops-app-service
+  replicas: 1 
+  template:
+    metadata:
+        name: webshops-app-service
+      labels:
+        app: webshops-app-service
+        name: webshops-app-service
+    spec:
+      containers:
+      - name: nginx
+        image: nginx:1.19.0
+        ports:
+        - containerPort: 3000

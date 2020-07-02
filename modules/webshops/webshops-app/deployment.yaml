@@ -1,0 +1,29 @@
+apiVersion: apps/v1 
+kind: Deployment
+metadata:
+  name: webshops-app
+  namespace: webshops
+spec:
+  selector:
+    matchLabels:
+      app: webshops-app
+  replicas: 1 
+  template:
+    metadata:
+        name: webshops-app
+      labels:
+        app: webshops-app
+        name: webshops-app
+    spec:
+      containers:
+      - name: webshops-app
+        image: gcr.io/vdxl-mgmt-01/webshops-app
+        ports:
+        - containerPort: 5000
+      nodeSelector:
+        domain: webshops
+        tolerations:
+          - key: "webshops"
+            operator: "Equal"
+            value: true
+            effect: "NoSchedule"
