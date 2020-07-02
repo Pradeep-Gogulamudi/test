@@ -25,6 +25,13 @@ spec:
                   name: varnish-cm
                   key: ENV
           image: varnish
+          nodeSelector:
+            domain: webshops
+          tolerations:
+            - key: "webshops"
+              operator: "Equal"
+              value: "true"
+              effect: "NoSchedule"
           resources:
             limits:
               cpu: 1.5
