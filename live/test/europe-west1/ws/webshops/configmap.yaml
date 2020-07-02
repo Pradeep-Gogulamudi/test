@@ -28,6 +28,15 @@ data:
 
         sub vcl_recv {
             ######################################################
+            # This is synthetic healthcheck response path for k8s#
+            ######################################################
+                if(req.url == "/healthcheck") {
+                return(synth(200,"OK"));
+            }
+        }
+
+        sub vcl_recv {
+            ######################################################
             # Set api as backend for all requests to webshop API #
             ######################################################
             if (req.url ~ "^/api/v1/") {
