@@ -8,3 +8,13 @@ spec:
     namespace: webshops
   source:
     path: live/test/europe-west1/ws/webshops
+
+  # Sync policy automatic for test environment
+  syncPolicy:
+    automated:
+      prune: true
+  ignoreDifferences:
+    - group: apps
+      kind: Deployment
+      jsonPointers:
+        - /spec/replicas
