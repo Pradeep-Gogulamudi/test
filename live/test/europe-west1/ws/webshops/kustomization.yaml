@@ -9,7 +9,7 @@ resources:
 images:
 - name: varnish
   newName: gcr.io/vdxl-mgmt-01/varnish
-  newTag: test
+  newTag: "6.4.0"
 
 commonLabels:
   domain: webshops
