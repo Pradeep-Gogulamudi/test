@@ -13,7 +13,7 @@ data:
         # new 4.0 format.
         vcl 4.0;
         import std;
-        import goto
+        import goto;
 
         # Define backend server pool
 
