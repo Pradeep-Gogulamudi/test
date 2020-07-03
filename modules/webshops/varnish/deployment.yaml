@@ -32,6 +32,15 @@ spec:
             requests:
               cpu: 0.5
               memory: "500Mi"
+          livenessProbe:
+            exec:
+              command:
+              - /usr/bin/varnishadm
+              - "ping"
+          readinessProbe:
+            httpGet:
+              path: /healthcheck
+              port: 80
           ports:
             - containerPort: 80
           volumeMounts:
