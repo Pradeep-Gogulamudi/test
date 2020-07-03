@@ -38,6 +38,10 @@ patches:
   target:
     kind: Deployment
     name: search-service
+- path: solr-patch.yaml
+  target:
+    kind: Statefulset
+    name: solr
 - path: sa-patch.yaml
   target:
     kind: ServiceAccount
