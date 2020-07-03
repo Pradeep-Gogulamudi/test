@@ -22,7 +22,7 @@ data:
         }
 
         backend api {
-            .host = "webshops-app-service.webshops.svc.cluster.local";
+            .host = "https://pwa-api.vidaxl.beer";
             .port = "3000";
         }
 
