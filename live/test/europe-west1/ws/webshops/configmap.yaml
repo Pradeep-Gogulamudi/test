@@ -19,8 +19,15 @@ data:
             .port = "3000";
         }
         backend api {
-            .host = "92.242.132.24";
+            .host = "pwa-api.vidaxl.beer";
             .port = "443";
+            .probe = {
+                .url = "/api/v1/status";
+                .timeout = 1s;
+                .interval = 5s;
+                .window = 5;
+                .threshold = 3;
+            }
         }
         sub vcl_recv {
             ######################################################
