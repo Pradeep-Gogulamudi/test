@@ -9,23 +9,19 @@ data:
     default.vcl: |
         # See the VCL chapters in the Users Guide at https://www.varnish-cache.org/docs/
         # and https://www.varnish-cache.org/trac/wiki/VCLExamples for more examples.
-
         # Marker to tell the VCL compiler that this VCL has been adapted to the
         # new 4.0 format.
         vcl 4.0;
         import std;
-
         # Default backend definition. Set this to point to your content server.
         backend default {
             .host = "webshops-app.webshops.svc.cluster.local";
             .port = "3000";
         }
-
         backend api {
             .host = "https://pwa-api.vidaxl.beer";
             .port = "443";
         }
-
         sub vcl_recv {
             ######################################################
             # This is synthetic healthcheck response path for k8s#
@@ -34,7 +30,6 @@ data:
                 return(synth(200,"OK"));
             }
         }
-
         sub vcl_recv {
             ######################################################
             # Set api as backend for all requests to webshop API #
@@ -43,25 +38,23 @@ data:
             set req.backend_hint = api;
             } else {
             set req.backend_hint = default;
+            set req.http.host = "pwa-qas.vidaxl.nl";
+            set req.http.url = "pwa-qas.vidaxl.nl";
             }
-
             #####################################
             # Only GET requests could be cached #
             #####################################
             if (req.method != "GET") {
             return (pass);
             }
-
             ###################################
             # do not cache checkout and adyen #
             ###################################
             if (req.url ~ "/checkout" || req.url ~ "/adyen") {
             return (pass);
             }
-
             return (hash);
         }
-
         sub vcl_hash {
             ##########################################
             # check cache filtered by CF-Device-Type #
@@ -70,8 +63,6 @@ data:
                 hash_data(req.http.CF-Device-Type);
             }
         }
-
-
         sub vcl_backend_response {
             # Copied from https://github.com/varnishcache/varnish-cache/blob/master/bin/varnishd/builtin.vcl
             # What is changed: if there is no Cache-Control-header from the backend,
@@ -87,12 +78,10 @@ data:
             }
             return (deliver);
         }
-
         sub vcl_deliver {
             # Happens when we have all the pieces we need, and are about to send the
             # response to the client.
             #
-
             # You can do accounting or modifying the final object here.
             set resp.http.X-Powered-By = "vidaXL B.V.";
             set resp.http.Strict-Transport-Security = "max-age=31536000";
