@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    domain: webshops
+  name: customer-service
+  namespace: webshops
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      domain: webshops
+  template:
+    metadata:
+      labels:
+        domain: webshops
+    spec:
+      containers:
+      - image: nginx
+        name: customer-service
+        resources:
+          requests:
+            cpu: 150m
+            memory: 256Mi
+      serviceAccountName: webshops
+    nodeSelector:
+      domain: webshops
+    tolerations:
+      - key: "webshops"
+        operator: "Equal"
+        value: "true"
+        effect: "NoSchedule"

@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    domain: webshops
+  name: adyen-service
+  namespace: webshops
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      domain: webshops
+  template:
+    metadata:
+      labels:
+        domain: webshops
+    spec:
+      containers:
+      - image: nginx
+        name: adyen-service
+        ports:
+        - containerPort: 3000
+        resources: {}
+      serviceAccountName: webshops
+    nodeSelector:
+      domain: webshops
+    tolerations:
+      - key: "webshops"
+        operator: "Equal"
+        value: "true"
+        effect: "NoSchedule"

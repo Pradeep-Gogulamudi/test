@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    domain: webshops
+  name: onsite-search-service
+  namespace: webshops
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      domain: webshops
+  strategy: {}
+  template:
+    metadata:
+      labels:
+        domain: webshops
+    spec:
+      containers:
+      - image: nginx
+        name: onsite-search-service
+        resources:
+          requests:
+            cpu: 150m
+            memory: 256Mi
+      serviceAccountName: webshops
+    nodeSelector:
+      domain: webshops
+    tolerations:
+      - key: "webshops"
+        operator: "Equal"
+        value: "true"
+        effect: "NoSchedule"
