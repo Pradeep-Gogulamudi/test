@@ -6,3 +6,15 @@ resources:
   - varnish
   - webshops-app
   - webshops-app-service
+  - adyen-service
+  - auction-service
+  - bestsellers-service
+  - customer-service
+  - delivery-service
+  - kiyoh-reviews-service
+  - onsite-search-service
+  - product-offer-service
+  - webshops-checkout-service
+  - webshops-cms-service
+  - webshops-verification-service
+  - webstore-setting-service
