@@ -7,39 +7,43 @@ metadata:
     app: varnish
 data:
     default.vcl: |
-        # and https://www.varnish-cache.org/trac/wiki/VCLExamples for more examples.
-        # Marker to tell the VCL compiler that this VCL has been adapted to the
-        # new 4.0 format.
         vcl 4.0;
-        # Default backend definition. Set this to point to your content server.
+        import dynamic;
+
+        # dynamic dns handler
+        sub vcl_init {
+            new ddir = dynamic.director(
+                port = "80",
+                # The DNS resolution is done in the background,
+                # see https://github.com/nigoroll/libvmod-dynamic/blob/master/src/vmod_dynamic.vcc#L48
+                ttl = 10s,
+            );
+        }
+
         backend default {
             .host = "webshops-app.webshops.svc.cluster.local";
             .port = "3000";
         }
+
+        # synthetic healthcheck
         sub vcl_recv {
-            ######################################################
-            # This is synthetic healthcheck response path for k8s#
-            ######################################################
                 if(req.url == "/healthcheck") {
                 return(synth(200,"OK"));
             }
         }
+
+        # rewrite http headers so backend gets locale and pass requests to api to director pool
         sub vcl_recv {
-            # Happens before we check if we have this in cache already.
-            #
-            # Typically you clean up the request here, removing cookies you don't need,
-            # rewriting the request, etc.
+            if (req.url ~ "^/api/v1/") {
+            set req.backend_hint = ddir.backend("pwa-api.vidaxl.beer");
+            } else {
             set req.http.host = "pwa-qas.vidaxl.nl";
             set req.http.url = "pwa-qas.vidaxl.nl";
             # Do not cache anything
             return(pass);
         }
-        sub vcl_backend_response {
-            # Happens after we have read the response headers from the backend.
-            #
-            # Here you clean the response headers, removing silly Set-Cookie headers
-            # and other mistakes your backend does.
-        }
+
+
         sub vcl_deliver {
             # Happens when we have all the pieces we need, and are about to send the
             # response to the client.
