@@ -4,6 +4,7 @@ metadata:
   name: webshops
   namespace: argocd
 spec:
+  project: webshops
   destination:
     namespace: webshops
   source:
