@@ -12,22 +12,17 @@ data:
         import dynamic;
 
         # main webshops backend
-        backend default {
+        backend webshops {
             .host = "webshops-app.webshops.svc.cluster.local";
             .port = "3000";
-        }
-
-        # backend that will be populated dynamically for api
-        backend api {
-            .host = "";
-            .port = "80";
         }
 
         # dynamic dns handler, check every 2m
         sub vcl_init {
             new dynamic_api = dynamic.director(
-            port = "80",
-            ttl = 2m,
+                host = "pwa-api.vidaxl.beer"
+                port = "80",
+                ttl = 2m,
             );
         }
 
@@ -41,7 +36,7 @@ data:
         # rewrite http headers so backend gets locale and pass requests to api to director pool
         sub vcl_recv {
             if (req.url ~ "^/api/v1/") {
-            set req.backend_hint = dynamic_api.backend("api");
+            set req.backend_hint = dynamic_api.backend();
             } else {
             set req.http.host = "pwa-qas.vidaxl.nl";
             set req.http.url = "pwa-qas.vidaxl.nl";
