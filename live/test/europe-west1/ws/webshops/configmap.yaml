@@ -13,30 +13,30 @@ data:
         # new 4.0 format.
         vcl 4.0;
         import std;
-        import dynamic;
+        #import dynamic;
 
         # Define backend server pool
 
-        sub vcl_init {
-            new apipool = dynamic.director("pwa-api.vidaxl.beer");
-        }
+        # sub vcl_init {
+        #     new apipool = dynamic.director("pwa-api.vidaxl.beer");
+        # }
 
         # Default backend definition. Set this to point to your content server.
         backend default {
             .host = "webshops-app.webshops.svc.cluster.local";
             .port = "3000";
         }
-        # backend api {
-        #     .host = "pwa-api.vidaxl.beer";
-        #     .port = "443";
-        #     .probe = {
-        #         .url = "/api/v1/status";
-        #         .timeout = 1s;
-        #         .interval = 5s;
-        #         .window = 5;
-        #         .threshold = 3;
-        #     }
-        # }
+        backend api {
+            .host = "104.17.41.65";
+            .port = "443";
+            .probe = {
+                .url = "/api/v1/status";
+                .timeout = 1s;
+                .interval = 5s;
+                .window = 5;
+                .threshold = 3;
+            }
+        }
         sub vcl_recv {
             ######################################################
             # This is synthetic healthcheck response path for k8s#
@@ -50,7 +50,8 @@ data:
             # Set api as backend for all requests to webshop API #
             ######################################################
             if (req.url ~ "^/api/v1/") {
-            set req.backend_hint = apipool.backend();
+            set req.backend_hint = api; 
+            #apipool.backend();
             } else {
             set req.backend_hint = default;
             set req.http.host = "pwa-qas.vidaxl.nl";
