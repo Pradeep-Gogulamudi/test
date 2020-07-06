@@ -8,11 +8,12 @@ metadata:
 data:
     default.vcl: |
         vcl 4.0;
+        import std;
         import dynamic;
 
         # dynamic dns handler
         sub vcl_init {
-            new ddir = dynamic.director(
+            new www_ddir = dynamic.director(
                 port = "80",
                 # The DNS resolution is done in the background,
                 # see https://github.com/nigoroll/libvmod-dynamic/blob/master/src/vmod_dynamic.vcc#L48
@@ -25,6 +26,11 @@ data:
             .port = "3000";
         }
 
+        backend api {
+            .host = "pwa-api.vidaxl.beer";
+            .port = "80";
+        }
+
         # synthetic healthcheck
         sub vcl_recv {
                 if(req.url == "/healthcheck") {
@@ -35,7 +41,7 @@ data:
         # rewrite http headers so backend gets locale and pass requests to api to director pool
         sub vcl_recv {
             if (req.url ~ "^/api/v1/") {
-            set req.backend_hint = ddir.backend("pwa-api.vidaxl.beer");
+            set req.backend_hint = www_ddir.backend("pwa-api.vidaxl.beer:80");
             } else {
             set req.http.host = "pwa-qas.vidaxl.nl";
             set req.http.url = "pwa-qas.vidaxl.nl";
