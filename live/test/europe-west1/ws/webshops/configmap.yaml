@@ -7,48 +7,46 @@ metadata:
     app: varnish
 data:
     default.vcl: |
-        vcl 4.0;
-        import std;
-        import dynamic;
+            vcl 4.0;
+            import dynamic;
 
-        # main webshops backend
-        backend webshops {
-            .host = "webshops-app.webshops.svc.cluster.local";
-            .port = "3000";
-        }
-
-        # dynamic dns handler, check every 2m
-        sub vcl_init {
-            new dynamic_api = dynamic.director(
-                host = "pwa-api.vidaxl.beer",
-                port = "80",
-                ttl = 2m,
-            );
-        }
-
-        # synthetic healthcheck for kubernetes
-        sub vcl_recv {
-                if(req.url == "/healthcheck") {
-                return(synth(200,"OK"));
+            # main webshops backend
+            backend default {
+                .host = "webshops-app.webshops.svc.cluster.local";
+                .port = "3000";
             }
-        }
 
-        # rewrite http headers so backend gets locale and pass requests to api to director pool
-        sub vcl_recv {
-            if (req.url ~ "^/api/v1/") {
-            set req.backend_hint = dynamic_api.backend();
-            } else {
-            set req.http.host = "pwa-qas.vidaxl.nl";
-            set req.http.url = "pwa-qas.vidaxl.nl";
-            # Do not cache anything
-            return(pass);
-        }
+            # dynamic dns handler, check every 10 seconds
+            sub vcl_init {
+                new dynamic_api = dynamic.director(
+                    port = "80",
+                    ttl = 10s);
+            }
 
-        # add some headers
-        sub vcl_deliver {
-            set resp.http.X-Powered-By = "vidaXL B.V.";
-            set resp.http.Strict-Transport-Security = "max-age=31536000";
-            return (deliver);
-        }
+            # synthetic healthcheck for kubernetes
+            sub vcl_recv {
+                    if(req.url == "/healthcheck") {
+                    return(synth(200,"OK"));
+                }
+            }
+
+            # rewrite http headers so backend gets locale and pass requests to api to director pool
+            sub vcl_recv {
+                if (req.url ~ "^/api/v1/") {
+                set req.backend_hint = dynamic_api.backend("pwa-api.vidaxl.beer");
+                } else {
+                set req.backend_hint = default;
+                set req.http.host = "pwa-qas.vidaxl.nl";
+                set req.http.url = "pwa-qas.vidaxl.nl";
+                }
+                if (req.method != "GET") {
+                return (pass);
+                }
+            }
+            sub vcl_deliver {
+                set resp.http.X-Powered-By = "vidaXL B.V.";
+                set resp.http.Strict-Transport-Security = "max-age=31536000";
+                return (deliver);
+            }
         
     ENV: test
