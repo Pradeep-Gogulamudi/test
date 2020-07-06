@@ -45,7 +45,7 @@ spec:
             - containerPort: 80
           volumeMounts:
             - name: varnish-config
-              mountPath: /etc/varnish
+              mountPath: /usr/local/etc/varnish
       nodeSelector:
         domain: webshops
       tolerations:
