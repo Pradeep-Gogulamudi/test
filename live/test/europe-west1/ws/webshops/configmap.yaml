@@ -7,92 +7,30 @@ metadata:
     app: varnish
 data:
     default.vcl: |
-        # See the VCL chapters in the Users Guide at https://www.varnish-cache.org/docs/
         # and https://www.varnish-cache.org/trac/wiki/VCLExamples for more examples.
         # Marker to tell the VCL compiler that this VCL has been adapted to the
         # new 4.0 format.
         vcl 4.0;
-        import std;
-        #import dynamic;
-
-        # Define backend server pool
-
-        # sub vcl_init {
-        #     new apipool = dynamic.director("pwa-api.vidaxl.beer");
-        # }
-
         # Default backend definition. Set this to point to your content server.
         backend default {
             .host = "webshops-app.webshops.svc.cluster.local";
             .port = "3000";
         }
-        backend api {
-            .host = "104.17.41.65";
-            .port = "443";
-            .probe = {
-                .url = "/api/v1/status";
-                .timeout = 1s;
-                .interval = 5s;
-                .window = 5;
-                .threshold = 3;
-            }
-        }
         sub vcl_recv {
-            ######################################################
-            # This is synthetic healthcheck response path for k8s#
-            ######################################################
-                if(req.url == "/healthcheck") {
-                return(synth(200,"OK"));
-            }
-        }
-        sub vcl_recv {
-            ######################################################
-            # Set api as backend for all requests to webshop API #
-            ######################################################
-            if (req.url ~ "^/api/v1/") {
-            set req.backend_hint = api; 
-            #apipool.backend();
-            } else {
-            set req.backend_hint = default;
+            # Happens before we check if we have this in cache already.
+            #
+            # Typically you clean up the request here, removing cookies you don't need,
+            # rewriting the request, etc.
             set req.http.host = "pwa-qas.vidaxl.nl";
             set req.http.url = "pwa-qas.vidaxl.nl";
-            }
-            #####################################
-            # Only GET requests could be cached #
-            #####################################
-            if (req.method != "GET") {
-            return (pass);
-            }
-            ###################################
-            # do not cache checkout and adyen #
-            ###################################
-            if (req.url ~ "/checkout" || req.url ~ "/adyen") {
-            return (pass);
-            }
-            return (hash);
-        }
-        sub vcl_hash {
-            ##########################################
-            # check cache filtered by CF-Device-Type #
-            ##########################################
-            if (req.backend_hint==default) {
-                hash_data(req.http.CF-Device-Type);
-            }
+            # Do not cache anything
+            return(pass);
         }
         sub vcl_backend_response {
-            # Copied from https://github.com/varnishcache/varnish-cache/blob/master/bin/varnishd/builtin.vcl
-            # What is changed: if there is no Cache-Control-header from the backend,
-            # the response is not cached (uncacheable with a ttl of 120 seconds).
-            if (bereq.uncacheable) {
-                return (deliver);
-            } else if (beresp.ttl <= 0s ||
-            beresp.http.Set-Cookie || 
-            !beresp.http.Cache-Control ) {
-                # Mark as "Hit-For-Miss" for the next 2 minutes
-                set beresp.ttl = 120s;
-                set beresp.uncacheable = true;
-            }
-            return (deliver);
+            # Happens after we have read the response headers from the backend.
+            #
+            # Here you clean the response headers, removing silly Set-Cookie headers
+            # and other mistakes your backend does.
         }
         sub vcl_deliver {
             # Happens when we have all the pieces we need, and are about to send the
