@@ -75,10 +75,10 @@ spec:
           resources:
             limits:
               cpu: 4
-              memory: 8192Mi
+              memory: 12288Mi
             requests:
               cpu: 4
-              memory: 8192Mi
+              memory: 12288Mi
           ports:
             - containerPort: 8983
               name: solr-client
