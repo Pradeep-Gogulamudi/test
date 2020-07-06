@@ -34,14 +34,10 @@ data:
             sub vcl_recv {
                 if (req.url ~ "^/api/v1/") {
                 set req.backend_hint = dynamic_api.backend("pwa-api.vidaxl.beer");
-                set req.http.host = "pwa-qas.vidaxl.nl";
-                set req.http.url = "pwa-qas.vidaxl.nl";
                 } else {
                 set req.backend_hint = default;
                 set req.http.host = "pwa-qas.vidaxl.nl";
                 set req.http.url = "pwa-qas.vidaxl.nl";
-                }
-                if (req.method != "GET") {
                 return (pass);
                 }
             }
