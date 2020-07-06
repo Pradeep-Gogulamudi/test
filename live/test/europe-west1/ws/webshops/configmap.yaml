@@ -11,6 +11,14 @@ data:
         import std;
         import dynamic;
 
+        probe api_probe {
+            .interval = 5s;
+            .timeout = 1s;
+            .window = 5;
+            .threshold = 3;
+            .initial = 3;
+        }
+
         # dynamic dns handler
         sub vcl_init {
             new api = dynamic.director(
@@ -24,14 +32,6 @@ data:
         backend default {
             .host = "webshops-app.webshops.svc.cluster.local";
             .port = "3000";
-        }
-
-        probe api_probe {
-            .interval = 5s;
-            .timeout = 1s;
-            .window = 5;
-            .threshold = 3;
-            .initial = 3;
         }
 
         # Define IPv4 only ACL for the module
