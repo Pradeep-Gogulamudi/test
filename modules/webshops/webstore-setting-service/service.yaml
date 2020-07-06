@@ -7,6 +7,7 @@ metadata:
     env: test
     region: europe-west1
   name: webstore-setting-service
+  namespace: webshops
 spec:
   ports:
   - port: 80
