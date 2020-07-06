@@ -20,7 +20,7 @@ data:
         # dynamic dns handler, check every 2m
         sub vcl_init {
             new dynamic_api = dynamic.director(
-                host = "pwa-api.vidaxl.beer"
+                host = "pwa-api.vidaxl.beer",
                 port = "80",
                 ttl = 2m,
             );
