@@ -22,10 +22,10 @@ spec:
         - containerPort: 3000
         resources: {}
       serviceAccountName: webshops
-    nodeSelector:
-      domain: webshops
-    tolerations:
-      - key: "webshops"
-        operator: "Equal"
-        value: "true"
-        effect: "NoSchedule"
+      nodeSelector:
+        domain: webshops
+      tolerations:
+        - key: "webshops"
+          operator: "Equal"
+          value: "true"
+          effect: "NoSchedule"
