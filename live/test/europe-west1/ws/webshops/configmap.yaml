@@ -11,34 +11,27 @@ data:
         import std;
         import dynamic;
 
-        probe api_probe {
-            .interval = 5s;
-            .timeout = 1s;
-            .window = 5;
-            .threshold = 3;
-            .initial = 3;
-        }
-
-        # dynamic dns handler
-        sub vcl_init {
-            new api = dynamic.director(
-            port = "80",
-            probe = api_probe,
-            ttl = 2m,
-            whitelist = ipv4_only
-            );
-        }
-
+        # main webshops backend
         backend default {
             .host = "webshops-app.webshops.svc.cluster.local";
             .port = "3000";
         }
 
-        # Define IPv4 only ACL for the module
-        acl ipv4_only { "0.0.0.0"/0; }
+        # backend that will be populated dynamically for api
+        backend api {
+            .host = "";
+            .port = "80";
+        }
 
+        # dynamic dns handler, check every 2m
+        sub vcl_init {
+            new dynamic_api = dynamic.director(
+            port = "80",
+            ttl = 2m,
+            );
+        }
 
-        # synthetic healthcheck
+        # synthetic healthcheck for kubernetes
         sub vcl_recv {
                 if(req.url == "/healthcheck") {
                 return(synth(200,"OK"));
@@ -48,7 +41,7 @@ data:
         # rewrite http headers so backend gets locale and pass requests to api to director pool
         sub vcl_recv {
             if (req.url ~ "^/api/v1/") {
-            set req.backend_hint = api.backend("pwa-api.vidaxl.beer:80");
+            set req.backend_hint = dynamic_api.backend("api");
             } else {
             set req.http.host = "pwa-qas.vidaxl.nl";
             set req.http.url = "pwa-qas.vidaxl.nl";
@@ -56,12 +49,8 @@ data:
             return(pass);
         }
 
-
+        # add some headers
         sub vcl_deliver {
-            # Happens when we have all the pieces we need, and are about to send the
-            # response to the client.
-            #
-            # You can do accounting or modifying the final object here.
             set resp.http.X-Powered-By = "vidaXL B.V.";
             set resp.http.Strict-Transport-Security = "max-age=31536000";
             return (deliver);
