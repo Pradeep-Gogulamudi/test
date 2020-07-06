@@ -13,11 +13,11 @@ data:
 
         # dynamic dns handler
         sub vcl_init {
-            new www_ddir = dynamic.director(
-                port = "80",
-                # The DNS resolution is done in the background,
-                # see https://github.com/nigoroll/libvmod-dynamic/blob/master/src/vmod_dynamic.vcc#L48
-                ttl = 10s,
+            new api = dynamic.director(
+            port = "80",
+            probe = api_probe,
+            ttl = 2m,
+            whitelist = ipv4_only
             );
         }
 
@@ -26,10 +26,17 @@ data:
             .port = "3000";
         }
 
-        backend api {
-            .host = "pwa-api.vidaxl.beer";
-            .port = "80";
+        probe api_probe {
+            .interval = 5s;
+            .timeout = 1s;
+            .window = 5;
+            .threshold = 3;
+            .initial = 3;
         }
+
+        # Define IPv4 only ACL for the module
+        acl ipv4_only { "0.0.0.0"/0; }
+
 
         # synthetic healthcheck
         sub vcl_recv {
@@ -41,7 +48,7 @@ data:
         # rewrite http headers so backend gets locale and pass requests to api to director pool
         sub vcl_recv {
             if (req.url ~ "^/api/v1/") {
-            set req.backend_hint = www_ddir.backend("pwa-api.vidaxl.beer:80");
+            set req.backend_hint = api.backend("pwa-api.vidaxl.beer:80");
             } else {
             set req.http.host = "pwa-qas.vidaxl.nl";
             set req.http.url = "pwa-qas.vidaxl.nl";
