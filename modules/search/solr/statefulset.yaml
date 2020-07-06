@@ -156,4 +156,14 @@ spec:
           - ReadWriteOnce
         resources:
           requests:
-            storage: 5Gi      
+            storage: 5Gi
+    - metadata:
+        name: solr-data
+        annotations:
+          pv.beta.kubernetes.io/gid: "8983"
+      spec:
+        accessModes:
+          - ReadWriteOnce
+        resources:
+          requests:
+            storage: 50Gi   
