@@ -10,6 +10,9 @@ images:
 - name: varnish
   newName: gcr.io/vdxl-mgmt-01/varnish
   newTag: "6.2.0-dynamic"
+- name: webshops-app
+  newName: gcr.io/vdxl-mgmt-01/webshops-app
+  newTag: varnish
 
 commonLabels:
   domain: webshops
