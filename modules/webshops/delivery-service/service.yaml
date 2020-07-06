@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app.kubernetes.io/instance: webshops-test-ws-eu1
+    domain: webshops
+    env: test
+    region: europe-west1
+  name: delivery-service
+spec:
+  ports:
+  - port: 80
+    protocol: TCP
+    targetPort: 3000
+  selector:
+    domain: webshops
+    env: test
+    region: europe-west1
+
