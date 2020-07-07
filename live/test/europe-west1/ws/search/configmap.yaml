@@ -88,7 +88,8 @@ data:
     NODE_ENV: test
     search-data-ingest-cloud.ini: |-
         [gcp]
-        project=vdxl-test-ws-search-01
+        #project=vdxl-test-ws-search-01
+        project=vdxl-test-shared-ws-01
         temp-location=gs://test-full-content-tmp/
         staging-location=gs://test-full-content-stg/
         region=europe-west1
