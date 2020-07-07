@@ -112,7 +112,6 @@ data:
         [metrics]
         job-name=search-metrics-ingest
         firestore-db=search-service-metrics
-        ga-credentials=Google-Analytics-Luminis-e6c00392fafe.json
 
         [locales]
         # Austria
