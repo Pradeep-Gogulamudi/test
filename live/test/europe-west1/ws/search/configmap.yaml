@@ -70,7 +70,7 @@ data:
     NODE_ENV: test
     search-data-ingest-cloud.ini: |-
         [gcp]
-        project=vdxl-test-shared-ws-01
+        project=vdxl-test-ws-search-01
         temp-location=gs://test-full-content-tmp/
         staging-location=gs://test-full-content-stg/
         region=europe-west1
@@ -84,7 +84,7 @@ data:
         num-shards=1
         max-shards-per-node=1
         replication-factor=2
-        config-set-version=202006030838
+        config-set-version=202007061512
         num-collections-to-keep=5
 
         [content]
