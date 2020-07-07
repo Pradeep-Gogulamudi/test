@@ -27,7 +27,7 @@ metadata:
   labels:
     app: search-backend
 data:
-    test.json: |
+    production.json: |
         {
         "apiUrl": "http://search-service/",
         "frontendUrl": "https://search.vdxl.cts-gcp.com",
@@ -36,7 +36,7 @@ data:
         "gcp-region": "europe-west1"
         }
 
-    NODE_ENV: test
+    NODE_ENV: production
 ---
 apiVersion: v1
 kind: ConfigMap
