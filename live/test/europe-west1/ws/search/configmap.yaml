@@ -47,6 +47,24 @@ metadata:
     app: search-frontend
 data:
     NODE_ENV: test
+    default.conf: |
+        server {
+            listen 80 default_server;
+            
+            location / {
+                root /usr/share/nginx/html;
+                index  index.html;
+                try_files $uri $uri/ /index.html;
+            }
+            location /api-test/ {
+                rewrite /api-test/(.+) /$1 break;
+                proxy_pass https://search.vdxl.cts-gcp.com/api/;
+            }
+            location /api-prod/ {
+                rewrite /api-prod/(.+) /$1 break;
+                proxy_pass https://search.vdxl.cts-gcp.com/api/;
+            }
+        }
 ---
 apiVersion: v1
 kind: ConfigMap
