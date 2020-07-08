@@ -100,7 +100,18 @@ data:
                 "permissions":[{"name":"security-edit",
                   "role":"admin"}], 
                 "user-role":{"solr":"admin"} 
-            }}
+       }}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: zk-backups-cm
+  namespace: search
+  labels:
+    app: zookeeper
+data:
+    ZK_DIR: /data
+    BUCKET: gs://prod-search-zookeeper-bkups/
 ---
 apiVersion: v1
 kind: ConfigMap
