@@ -19,7 +19,7 @@ data:
             # dynamic dns handler, check every 10 seconds
             sub vcl_init {
                 new dynamic_api = dynamic.director(
-                    port = "80",
+                    port = "3000",
                     ttl = 10s);
             }
 
@@ -38,9 +38,26 @@ data:
                 set req.backend_hint = default;
                 set req.http.host = "pwa-qas.vidaxl.nl";
                 set req.http.url = "pwa-qas.vidaxl.nl";
-                return (pass);
+                }
+
+                if (req.method != "GET") {
+                    return (pass);
+                }
+
+                if (req.url ~ "/checkout" || req.url ~ "/adyen") {
+                    return (pass);
+                }
+
+                return (hash);
+            }
+
+            # check cache filter
+            sub vcl_hash {
+                if (req.backend_hint==default) {
+                    hash_data(req.http.CF-Device-Type);
                 }
             }
+
             sub vcl_deliver {
                 set resp.http.X-Powered-By = "vidaXL B.V.";
                 set resp.http.Strict-Transport-Security = "max-age=31536000";
