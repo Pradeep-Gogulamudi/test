@@ -14,13 +14,13 @@ images:
   newTag: "8.2.0"
 - name: solr-backup
   newName: gcr.io/vdxl-mgmt-01/solr-backup
-  newTag: "0.1"
+  newTag: "0.2"
 - name: zookeeper
   newName: gcr.io/vdxl-mgmt-01/zookeeper
   newTag: "3.5.6"
 - name: zk-backup
   newName: gcr.io/vdxl-mgmt-01/zookeeper-backups
-  newTag: "0.1"
+  newTag: "0.2"
 - name: search-admin-backend
   newName: gcr.io/vdxl-mgmt-01/search-admin-tool-backend
   newTag: test
