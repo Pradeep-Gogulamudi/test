@@ -9,7 +9,7 @@ resources:
 images:
 - name: varnish
   newName: gcr.io/vdxl-mgmt-01/varnish
-  newTag: "6.2.0-dynamic"
+  newTag: "6.4.0-dynamic-alpine"
 - name: gcr.io/vdxl-mgmt-01/webshops-app
   newName: gcr.io/vdxl-mgmt-01/webshops-app
   newTag: "novarnish"
