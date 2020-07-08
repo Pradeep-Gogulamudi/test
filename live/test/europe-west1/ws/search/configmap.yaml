@@ -113,6 +113,7 @@ data:
         [metrics]
         job-name=search-metrics-ingest
         firestore-db=search-service-metrics
+        ga-credentials=/var/secrets/google/key.json
 
         [locales]
         # Austria
