@@ -16,12 +16,14 @@ spec:
         domain: webshops
     spec:
       containers:
-      - image: nginx
+      - image: customer-service
         name: customer-service
         resources:
           requests:
             cpu: 150m
             memory: 256Mi
+        ports:
+          - containerPort: 8080
       serviceAccountName: webshops
       nodeSelector:
         domain: webshops
