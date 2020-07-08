@@ -105,6 +105,17 @@ data:
 apiVersion: v1
 kind: ConfigMap
 metadata:
+  name: zk-backups-cm
+  namespace: search
+  labels:
+    app: zookeeper
+data:
+    SOLR_DIR: /data
+    BUCKET: gs://test-search-zookeeper-bkups/
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
   name: search-cm-di
   namespace: search
   labels:
