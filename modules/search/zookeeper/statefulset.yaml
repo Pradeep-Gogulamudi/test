@@ -116,6 +116,22 @@ spec:
             - name: basic-auth
               mountPath: /conf/security.json
               subPath: security.json
+        - name: zk-backup
+          image: zk-backup
+          imagePullPolicy: "Always"
+          resources:
+            limits:
+              cpu: 0.5
+              memory: 256Mi
+            requests:
+              cpu: 0.5
+              memory: 256Mi
+          envFrom:
+            - configMapRef:
+                name: zk-backups-cm
+          volumeMounts:
+            - name: data
+              mountPath: /data
       volumes:
         - name: config
           configMap:
