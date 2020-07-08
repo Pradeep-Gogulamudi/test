@@ -27,16 +27,16 @@ metadata:
   labels:
     app: search-backend
 data:
-    test.json: |
+    production.json: |
         {
-        "apiUrl": "http://search-service/",
+        "apiUrl": "https://search-service.vdxl.cts-gcp.com",
         "frontendUrl": "https://search.vdxl.cts-gcp.com",
         "nofLabsApiKey": "20148c15626544f9a4516e3e4bf8de5c",
         "zookeeperConnectionString": "zookeeper-0.zookeeper-headless.search:2181,zookeeper-1.zookeeper-headless.search:2181,zookeeper-2.zookeeper-headless.search:2181",
         "gcp-region": "europe-west1"
         }
 
-    NODE_ENV: test
+    NODE_ENV: production
 ---
 apiVersion: v1
 kind: ConfigMap
@@ -47,6 +47,24 @@ metadata:
     app: search-frontend
 data:
     NODE_ENV: test
+    default.conf: |
+        server {
+            listen 80 default_server;
+            
+            location / {
+                root /usr/share/nginx/html;
+                index  index.html;
+                try_files $uri $uri/ /index.html;
+            }
+            location /api-test/ {
+                rewrite /api-test/(.+) /$1 break;
+                proxy_pass https://search.vdxl.cts-gcp.com/api/;
+            }
+            location /api-prod/ {
+                rewrite /api-prod/(.+) /$1 break;
+                proxy_pass https://search.vdxl.cts-gcp.com/api/;
+            }
+        }
 ---
 apiVersion: v1
 kind: ConfigMap
@@ -70,7 +88,8 @@ data:
     NODE_ENV: test
     search-data-ingest-cloud.ini: |-
         [gcp]
-        project=vdxl-test-ws-search-01
+        #project=vdxl-test-ws-search-01
+        project=vdxl-test-shared-ws-01
         temp-location=gs://test-full-content-tmp/
         staging-location=gs://test-full-content-stg/
         region=europe-west1
@@ -94,7 +113,6 @@ data:
         [metrics]
         job-name=search-metrics-ingest
         firestore-db=search-service-metrics
-        ga-credentials=Google-Analytics-Luminis-e6c00392fafe.json
 
         [locales]
         # Austria
