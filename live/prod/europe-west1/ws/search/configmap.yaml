@@ -29,7 +29,7 @@ metadata:
 data:
     production.json: |
         {
-        "apiUrl": "http://search-service/",
+        "apiUrl": "https://search-service.vdxl.cts-gcp.com",
         "frontendUrl": "https://search.vdxl.cts-gcp.com",
         "nofLabsApiKey": "20148c15626544f9a4516e3e4bf8de5c",
         "zookeeperConnectionString": "zookeeper-0.zookeeper-headless.search:2181,zookeeper-1.zookeeper-headless.search:2181,zookeeper-2.zookeeper-headless.search:2181",
@@ -85,23 +85,23 @@ metadata:
   labels:
     app: zookeeper
 data:
-    NODE_ENV: prod
-    security.json: |
-    {
-      "authentication":{ 
-        "blockUnknown": true, 
-        "class":"solr.BasicAuthPlugin",
-        "credentials":{"solr":"IV0EHq1OnNrj6gvRCwvFwTrZ1+z1oBbnQdiVC3otuq0= Ndd7LKvVBAaZIF0QAVi1ekCfAJXr1GGfLtRUXhgrF8c="}, 
-        "realm":"My Solr users", 
-        "forwardCredentials": false 
-      },
-      "authorization":{
-        "class":"solr.RuleBasedAuthorizationPlugin",
-        "permissions":[{"name":"security-edit",
-            "role":"admin"}], 
-        "user-role":{"solr":"admin"} 
+  NODE_ENV: prod
+  security.json: |
+      {
+        "authentication":{ 
+          "blockUnknown": true, 
+          "class":"solr.BasicAuthPlugin",
+          "credentials":{"solr":"IV0EHq1OnNrj6gvRCwvFwTrZ1+z1oBbnQdiVC3otuq0= Ndd7LKvVBAaZIF0QAVi1ekCfAJXr1GGfLtRUXhgrF8c="}, 
+          "realm":"My Solr users", 
+          "forwardCredentials": false 
+        },
+        "authorization":{
+          "class":"solr.RuleBasedAuthorizationPlugin",
+          "permissions":[{"name":"security-edit",
+              "role":"admin"}], 
+          "user-role":{"solr":"admin"} 
+        }
       }
-    }
 ---
 apiVersion: v1
 kind: ConfigMap
@@ -125,7 +125,8 @@ data:
     NODE_ENV: prod
     search-data-ingest-cloud.ini: |-
         [gcp]
-        project=vdxl-prod-ws-search-01
+        #project=vdxl-prod-ws-search-01
+        project=vdxl-prod-shared-ws-01
         temp-location=gs://prod-full-content-tmp/
         staging-location=gs://prod-full-content-stg/
         region=europe-west1
@@ -149,6 +150,7 @@ data:
         [metrics]
         job-name=search-metrics-ingest
         firestore-db=search-service-metrics
+        ga-credentials=/var/secrets/google/key.json
 
         [locales]
         # Austria
