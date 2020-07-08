@@ -35,7 +35,7 @@ spec:
           livenessProbe:
             exec:
               command:
-              - /usr/local/bin/varnishadm
+              - /usr/bin/varnishadm
               - "ping"
           readinessProbe:
             httpGet:
