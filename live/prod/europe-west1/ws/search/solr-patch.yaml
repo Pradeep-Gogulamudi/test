@@ -1,0 +1,12 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: not-important
+spec:
+  template:
+    spec:
+      containers:
+        - name: solr
+          env:
+          - name: SOLR_HOST
+            value: "$(POD_HOSTNAME).solr.local"

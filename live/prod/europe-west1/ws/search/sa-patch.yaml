@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: search
+  namespace: search
+  annotations:
+    iam.gke.io/gcp-service-account: search-europe-west1@vdxl-prod-shared-ws-01.iam.gserviceaccount.com 

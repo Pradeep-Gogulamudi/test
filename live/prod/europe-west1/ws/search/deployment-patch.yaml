@@ -1,0 +1,16 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: not-important
+spec:
+  template:
+    metadata:
+      annotations:
+        # vault.hashicorp.com/auth-path: "auth/prod/ws"
+        # vault.hashicorp.com/tls-skip-verify: "true"
+        # vault.hashicorp.com/agent-inject: "true"
+        # vault.hashicorp.com/role: "prod-ws-search"
+        # vault.hashicorp.com/agent-pre-populate-only: "true"
+        # vault.hashicorp.com/agent-inject-secret-foo.txt: "secret/search/prod/test"
+        # vault.hashicorp.com/secret-volume-path-foo.txt: "/tmp/prod"
+
