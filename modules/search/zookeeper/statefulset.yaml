@@ -29,7 +29,7 @@ spec:
       securityContext:
         fsGroup: 1000
       containers:
-        - name: 
+        - name: zookeeper
           securityContext:
             runAsUser: 1000
           image: "zookeeper"
