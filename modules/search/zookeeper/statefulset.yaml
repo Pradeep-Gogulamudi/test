@@ -113,11 +113,17 @@ spec:
               mountPath: /data
             - name: config
               mountPath: /config-scripts
+            - name: basic-auth
+              mountPath: /conf/security.json
+              subPath: security.json
       volumes:
         - name: config
           configMap:
             name: zookeeper
             defaultMode: 0555
+        - name: basic-auth
+          configMap:
+            name: zookeeper-cm
   volumeClaimTemplates:
     - metadata:
         name: data
