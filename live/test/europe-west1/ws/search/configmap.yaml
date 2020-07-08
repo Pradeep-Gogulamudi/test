@@ -83,7 +83,7 @@ metadata:
     name: zookeeper-cm
     namespace: search
     labels:
-    app: zookeeper
+      app: zookeeper
 data:
     NODE_ENV: test
     security.json: |
