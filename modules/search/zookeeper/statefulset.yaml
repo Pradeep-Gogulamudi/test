@@ -28,9 +28,10 @@ spec:
       terminationGracePeriodSeconds: 1800
       securityContext:
         fsGroup: 1000
-        runAsUser: 1000
       containers:
-        - name: zookeeper
+        - name: 
+          securityContext:
+            runAsUser: 1000
           image: "zookeeper"
           imagePullPolicy: IfNotPresent
           command:
