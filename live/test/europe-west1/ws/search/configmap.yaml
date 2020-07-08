@@ -110,7 +110,7 @@ metadata:
   labels:
     app: zookeeper
 data:
-    SOLR_DIR: /data
+    ZK_DIR: /data
     BUCKET: gs://test-search-zookeeper-bkups/
 ---
 apiVersion: v1
