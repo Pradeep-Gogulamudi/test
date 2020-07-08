@@ -77,30 +77,30 @@ data:
     SOLR_DIR: /var/solr
     BUCKET: gs://test-search-solr-bkups/
 ---
-    apiVersion: v1
-    kind: ConfigMap
-    metadata:
-      name: zookeeper-cm
-      namespace: search
-      labels:
-        app: zookeeper
-    data:
-        NODE_ENV: test
-        security.json: |
-            {
-              "authentication":{ 
-                "blockUnknown": true, 
-                "class":"solr.BasicAuthPlugin",
-                "credentials":{"solr":"IV0EHq1OnNrj6gvRCwvFwTrZ1+z1oBbnQdiVC3otuq0= Ndd7LKvVBAaZIF0QAVi1ekCfAJXr1GGfLtRUXhgrF8c="}, 
-                "realm":"My Solr users", 
-                "forwardCredentials": false 
-              },
-              "authorization":{
-                "class":"solr.RuleBasedAuthorizationPlugin",
-                "permissions":[{"name":"security-edit",
-                  "role":"admin"}], 
-                "user-role":{"solr":"admin"} 
-            }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+    name: zookeeper-cm
+    namespace: search
+    labels:
+    app: zookeeper
+data:
+    NODE_ENV: test
+    security.json: |
+        {
+            "authentication":{ 
+            "blockUnknown": true, 
+            "class":"solr.BasicAuthPlugin",
+            "credentials":{"solr":"IV0EHq1OnNrj6gvRCwvFwTrZ1+z1oBbnQdiVC3otuq0= Ndd7LKvVBAaZIF0QAVi1ekCfAJXr1GGfLtRUXhgrF8c="}, 
+            "realm":"My Solr users", 
+            "forwardCredentials": false 
+            },
+            "authorization":{
+            "class":"solr.RuleBasedAuthorizationPlugin",
+            "permissions":[{"name":"security-edit",
+                "role":"admin"}], 
+            "user-role":{"solr":"admin"} 
+        }}
 ---
 apiVersion: v1
 kind: ConfigMap
