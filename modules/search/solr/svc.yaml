@@ -7,7 +7,6 @@ metadata:
     cloud.google.com/load-balancer-type: "Internal"
   labels:
     app: solr
-
 spec:
   type: LoadBalancer
   ports:
