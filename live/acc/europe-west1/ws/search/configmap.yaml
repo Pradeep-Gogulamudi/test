@@ -27,16 +27,16 @@ metadata:
   labels:
     app: search-backend
 data:
-    acc.json: |
+    production.json: |
         {
-        "apiUrl": "https://search.vdxl.cts-gcp.com/api/",
+        "apiUrl": "https://search-service.vdxl.cts-gcp.com",
         "frontendUrl": "https://search.vdxl.cts-gcp.com",
         "nofLabsApiKey": "20148c15626544f9a4516e3e4bf8de5c",
         "zookeeperConnectionString": "zookeeper-0.zookeeper-headless.search:2181,zookeeper-1.zookeeper-headless.search:2181,zookeeper-2.zookeeper-headless.search:2181",
-        "gcp-region": "europe-west1"
+        "gcpRegion": "europe-west1"
         }
 
-    NODE_ENV: acc
+    NODE_ENV: production
 ---
 apiVersion: v1
 kind: ConfigMap
@@ -47,6 +47,24 @@ metadata:
     app: search-frontend
 data:
     NODE_ENV: acc
+    default.conf: |
+        server {
+            listen 80 default_server;
+            
+            location / {
+                root /usr/share/nginx/html;
+                index  index.html;
+                try_files $uri $uri/ /index.html;
+            }
+            location /api-test/ {
+                rewrite /api-test/(.+) /$1 break;
+                proxy_pass https://search.vdxl.cts-gcp.com/api/;
+            }
+            location /api-acc/ {
+                rewrite /api-acc/(.+) /$1 break;
+                proxy_pass https://search.vdxl.cts-gcp.com/api/;
+            }
+        }
 ---
 apiVersion: v1
 kind: ConfigMap
@@ -62,6 +80,43 @@ data:
 apiVersion: v1
 kind: ConfigMap
 metadata:
+  name: zookeeper-cm
+  namespace: search
+  labels:
+    app: zookeeper
+data:
+  NODE_ENV: acc
+  security.json: |
+      {
+        "authentication":{ 
+          "blockUnknown": true, 
+          "class":"solr.BasicAuthPlugin",
+          "credentials":{"solr":"IV0EHq1OnNrj6gvRCwvFwTrZ1+z1oBbnQdiVC3otuq0= Ndd7LKvVBAaZIF0QAVi1ekCfAJXr1GGfLtRUXhgrF8c="}, 
+          "realm":"My Solr users", 
+          "forwardCredentials": false 
+        },
+        "authorization":{
+          "class":"solr.RuleBasedAuthorizationPlugin",
+          "permissions":[{"name":"security-edit",
+              "role":"admin"}], 
+          "user-role":{"solr":"admin"} 
+        }
+      }
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: zk-backups-cm
+  namespace: search
+  labels:
+    app: zookeeper
+data:
+    ZK_DIR: /data
+    BUCKET: gs://acc-search-zookeeper-bkups/
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
   name: search-cm-di
   namespace: search
   labels:
@@ -70,20 +125,22 @@ data:
     NODE_ENV: acc
     search-data-ingest-cloud.ini: |-
         [gcp]
+        #project=vdxl-acc-ws-search-01
         project=vdxl-acc-shared-ws-01
         temp-location=gs://acc-full-content-tmp/
         staging-location=gs://acc-full-content-stg/
         region=europe-west1
         #network=default
-        sub-network=https://www.googleapis.com/compute/v1/projects/vdxl-acc-ws-01/regions/europe-west1/subnetworks/ws-gke-nodes
+        sub-network=https://www.googleapis.com/compute/v1/projects/vdxl-acc-svpc-host-01/regions/europe-west1/subnetworks/ws-gke-nodes
 
         [solr]
-        zookeeper-hosts=zookeeper-0.zookeeper-headless.search:2181,zookeeper-1.zookeeper-headless.search:2181,zookeeper-2.zookeeper-headless.search:2181
+        #zookeeper-hosts=zookeeper-0.zookeeper-headless.search:2181,zookeeper-1.zookeeper-headless.search:2181,zookeeper-2.zookeeper-headless.search:2181
+        zookeeper-hosts=10.249.64.60
         batch-size=5000
         num-shards=1
         max-shards-per-node=1
         replication-factor=2
-        config-set-version=202006030838
+        config-set-version=202007061512
         num-collections-to-keep=5
 
         [content]
@@ -93,7 +150,7 @@ data:
         [metrics]
         job-name=search-metrics-ingest
         firestore-db=search-service-metrics
-        ga-credentials=Google-Analytics-Luminis-e6c00392fafe.json
+        ga-credentials=/var/secrets/google/key.json
 
         [locales]
         # Austria

@@ -9,8 +9,3 @@ spec:
     targetRevision: master
   destination:
     server: https://34.78.124.35
-  
-  syncPolicy:
-    automated:
-      prune: false
-      selfHeal: true
