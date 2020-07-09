@@ -28,6 +28,7 @@ spec:
       terminationGracePeriodSeconds: 1800
       securityContext:
         fsGroup: 1000
+      serviceAccountName: search
       containers:
         - name: zookeeper
           securityContext:
