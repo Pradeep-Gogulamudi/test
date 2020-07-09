@@ -12,7 +12,7 @@ images:
   newTag: "6.4.0-alpine-dynamic"
 - name: gcr.io/vdxl-mgmt-01/webshops-app
   newName: gcr.io/vdxl-mgmt-01/webshops-app
-  newTag: "novarnish"
+  newTag: "latest"
 - name: webshops-app-service
   newName: gcr.io/vdxl-mgmt-01/placeholder-app
   newTag: "latest"
