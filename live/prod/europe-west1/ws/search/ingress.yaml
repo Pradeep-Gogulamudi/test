@@ -27,9 +27,9 @@ spec:
       passHostHeader: true
       port: 80
   - kind: Rule
-    match: Host(`search-prod.vdxl.cts-gcp.com`) && PathPrefix(`/api-acc`)
+    match: Host(`search-prod.vdxl.cts-gcp.com`) && PathPrefix(`/api-prod`)
     middlewares:
-    - name: search-rewrite-acc
+    - name: search-rewrite-prod
     namespace: search
     services:
     - name: search-admin-backend
@@ -61,9 +61,9 @@ spec:
       passHostHeader: true
       port: 80
   - kind: Rule
-    match: Host(`search-prod.vdxl.cts-gcp.com`) && PathPrefix(`/api-acc`)
+    match: Host(`search-prod.vdxl.cts-gcp.com`) && PathPrefix(`/api-prod`)
     middlewares:
-    - name: search-rewrite-acc
+    - name: search-rewrite-prod
     namespace: search
     services:
     - name: search-admin-backend
@@ -109,11 +109,11 @@ spec:
 apiVersion: traefik.containo.us/v1alpha1
 kind: Middleware
 metadata:
-  name: search-rewrite-acc
+  name: search-rewrite-prod
   namespace: search
 spec:
   replacePathRegex:
-    regex: ^/api-acc/(.*)
+    regex: ^/api-prod/(.*)
     replacement: /$1
 ---
 apiVersion: traefik.containo.us/v1alpha1
