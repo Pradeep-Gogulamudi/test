@@ -36,8 +36,6 @@ data:
                 set req.backend_hint = dynamic_api.backend("pwa-api.vidaxl.beer");
                 } else {
                 set req.backend_hint = default;
-                set req.http.host = "pwa-qas.vidaxl.nl";
-                set req.http.url = "pwa-qas.vidaxl.nl";
                 }
 
                 if (req.method != "GET") {
