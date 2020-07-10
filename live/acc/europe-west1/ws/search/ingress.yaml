@@ -9,7 +9,7 @@ spec:
   - web
   routes:
   - kind: Rule
-    match: Host(`search.vdxl.cts-gcp.com`) && PathPrefix(`/`)
+    match: Host(`search-acc.vdxl.cts-gcp.com`) && PathPrefix(`/`)
     middlewares:
     - name: https-only
       namespace: default
@@ -18,7 +18,7 @@ spec:
       passHostHeader: true
       port: 80
   - kind: Rule
-    match: Host(`search.vdxl.cts-gcp.com`) && PathPrefix(`/api`)
+    match: Host(`search-acc.vdxl.cts-gcp.com`) && PathPrefix(`/api`)
     middlewares:
     - name: search-rewrite
     namespace: search
@@ -27,7 +27,7 @@ spec:
       passHostHeader: true
       port: 80
   - kind: Rule
-    match: Host(`search.vdxl.cts-gcp.com`) && PathPrefix(`/api-acc`)
+    match: Host(`search-acc.vdxl.cts-gcp.com`) && PathPrefix(`/api-acc`)
     middlewares:
     - name: search-rewrite-acc
     namespace: search
@@ -46,13 +46,13 @@ spec:
   - websecure
   routes:
   - kind: Rule
-    match: Host(`search.vdxl.cts-gcp.com`) && PathPrefix(`/`)
+    match: Host(`search-acc.vdxl.cts-gcp.com`) && PathPrefix(`/`)
     services:
     - name: search-admin-frontend
       passHostHeader: true
       port: 80
   - kind: Rule
-    match: Host(`search.vdxl.cts-gcp.com`) && PathPrefix(`/api`)
+    match: Host(`search-acc.vdxl.cts-gcp.com`) && PathPrefix(`/api`)
     middlewares:
     - name: search-rewrite
     namespace: search
@@ -61,7 +61,7 @@ spec:
       passHostHeader: true
       port: 80
   - kind: Rule
-    match: Host(`search.vdxl.cts-gcp.com`) && PathPrefix(`/api-acc`)
+    match: Host(`search-acc.vdxl.cts-gcp.com`) && PathPrefix(`/api-acc`)
     middlewares:
     - name: search-rewrite-acc
     namespace: search
@@ -82,11 +82,11 @@ metadata:
 spec:
   secretName: search-admin-cert
   issuerRef: 
-    name: letsencrypt-prod
+    name: letsencrypt-acc
     kind: ClusterIssuer
-  commonName: search.vdxl.cts-gcp.com
+  commonName: search-acc.vdxl.cts-gcp.com
   dnsNames:
-  - search.vdxl.cts-gcp.com
+  - search-acc.vdxl.cts-gcp.com
 ---
 apiVersion: traefik.containo.us/v1alpha1
 kind: TLSOption
@@ -126,7 +126,7 @@ spec:
   - web
   routes:
   - kind: Rule
-    match: Host(`search-service.vdxl.cts-gcp.com`) && PathPrefix(`/`)
+    match: Host(`search-service-acc.vdxl.cts-gcp.com`) && PathPrefix(`/`)
     middlewares:
     - name: https-only
       namespace: default
@@ -145,7 +145,7 @@ spec:
   - websecure
   routes:
   - kind: Rule
-    match: Host(`search-service.vdxl.cts-gcp.com`) && PathPrefix(`/`)
+    match: Host(`search-service-acc.vdxl.cts-gcp.com`) && PathPrefix(`/`)
     services:
     - name: search-service
       passHostHeader: true
@@ -161,11 +161,11 @@ metadata:
 spec:
   secretName: search-service-cert
   issuerRef: 
-    name: letsencrypt-prod
+    name: letsencrypt-acc
     kind: ClusterIssuer
-  commonName: search-service.vdxl.cts-gcp.com
+  commonName: search-service-acc.vdxl.cts-gcp.com
   dnsNames:
-  - search-service.vdxl.cts-gcp.com
+  - search-service-acc.vdxl.cts-gcp.com
 ---
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
@@ -177,7 +177,7 @@ spec:
   - web
   routes:
   - kind: Rule
-    match: Host(`solr.vdxl.cts-gcp.com`) && PathPrefix(`/`)
+    match: Host(`solr-acc.vdxl.cts-gcp.com`) && PathPrefix(`/`)
     middlewares:
     - name: https-only
       namespace: default
@@ -196,7 +196,7 @@ spec:
   - websecure
   routes:
   - kind: Rule
-    match: Host(`solr.vdxl.cts-gcp.com`) && PathPrefix(`/`)
+    match: Host(`solr-acc.vdxl.cts-gcp.com`) && PathPrefix(`/`)
     services:
     - name: solr-svc
       passHostHeader: true
@@ -212,11 +212,11 @@ metadata:
 spec:
   secretName: solr-cert
   issuerRef: 
-    name: letsencrypt-prod
+    name: letsencrypt-acc
     kind: ClusterIssuer
-  commonName: solr.vdxl.cts-gcp.com
+  commonName: solr-acc.vdxl.cts-gcp.com
   dnsNames:
-  - solr.vdxl.cts-gcp.com
+  - solr-acc.vdxl.cts-gcp.com
 ---
 apiVersion: v1
 data:
