@@ -13,8 +13,8 @@ spec:
     middlewares:
     - name: https-only
       namespace: default
-      - name: ipwhitelist
-        namespace: default
+    - name: ipwhitelist
+      namespace: default
     services:
     - name: search-admin-frontend
       passHostHeader: true
@@ -55,7 +55,7 @@ spec:
     match: Host(`search-test.vdxl.cts-gcp.com`) && PathPrefix(`/`)
     middlewares:
     - name: ipwhitelist
-    namespace: default
+      namespace: default
     services:
     - name: search-admin-frontend
       passHostHeader: true
@@ -163,7 +163,7 @@ spec:
     match: Host(`search-service-test.vdxl.cts-gcp.com`) && PathPrefix(`/`)
     middlewares:
     - name: ipwhitelist
-    namespace: default
+      namespace: default
     services:
     - name: search-service
       passHostHeader: true
@@ -219,7 +219,7 @@ spec:
     match: Host(`solr-test.vdxl.cts-gcp.com`) && PathPrefix(`/`)
     middlewares:
     - name: ipwhitelist
-    namespace: default
+      namespace: default
     services:
     - name: solr-svc
       passHostHeader: true
