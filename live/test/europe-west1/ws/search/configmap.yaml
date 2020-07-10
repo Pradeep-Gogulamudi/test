@@ -135,7 +135,7 @@ data:
 
         [solr]
         #zookeeper-hosts=zookeeper-0.zookeeper-headless.search:2181,zookeeper-1.zookeeper-headless.search:2181,zookeeper-2.zookeeper-headless.search:2181
-        zookeeper-hosts=10.249.64.60
+        zookeeper-hosts=zookeeper-0.solr.local:2181,zookeeper-1.solr.local:2181,zookeeper-2.solr.local:2181
         batch-size=5000
         num-shards=1
         max-shards-per-node=1
