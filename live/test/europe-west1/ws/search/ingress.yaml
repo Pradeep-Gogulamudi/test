@@ -13,6 +13,8 @@ spec:
     middlewares:
     - name: https-only
       namespace: default
+      - name: ipwhitelist
+        namespace: default
     services:
     - name: search-admin-frontend
       passHostHeader: true
@@ -21,6 +23,8 @@ spec:
     match: Host(`search-test.vdxl.cts-gcp.com`) && PathPrefix(`/api`)
     middlewares:
     - name: search-rewrite
+    - name: ipwhitelist
+      namespace: default
     namespace: search
     services:
     - name: search-admin-backend
@@ -30,6 +34,8 @@ spec:
     match: Host(`search-test.vdxl.cts-gcp.com`) && PathPrefix(`/api-test`)
     middlewares:
     - name: search-rewrite-test
+    - name: ipwhitelist
+      namespace: default
     namespace: search
     services:
     - name: search-admin-backend
@@ -47,6 +53,9 @@ spec:
   routes:
   - kind: Rule
     match: Host(`search-test.vdxl.cts-gcp.com`) && PathPrefix(`/`)
+    middlewares:
+    - name: ipwhitelist
+    namespace: default
     services:
     - name: search-admin-frontend
       passHostHeader: true
@@ -55,6 +64,8 @@ spec:
     match: Host(`search-test.vdxl.cts-gcp.com`) && PathPrefix(`/api`)
     middlewares:
     - name: search-rewrite
+    - name: ipwhitelist
+      namespace: default
     namespace: search
     services:
     - name: search-admin-backend
@@ -64,6 +75,8 @@ spec:
     match: Host(`search-test.vdxl.cts-gcp.com`) && PathPrefix(`/api-test`)
     middlewares:
     - name: search-rewrite-test
+    - name: ipwhitelist
+      namespace: default
     namespace: search
     services:
     - name: search-admin-backend
@@ -130,6 +143,8 @@ spec:
     middlewares:
     - name: https-only
       namespace: default
+    - name: ipwhitelist
+      namespace: default
     services:
     - name: search-service
       passHostHeader: true
@@ -146,6 +161,9 @@ spec:
   routes:
   - kind: Rule
     match: Host(`search-service-test.vdxl.cts-gcp.com`) && PathPrefix(`/`)
+    middlewares:
+    - name: ipwhitelist
+    namespace: default
     services:
     - name: search-service
       passHostHeader: true
@@ -181,6 +199,8 @@ spec:
     middlewares:
     - name: https-only
       namespace: default
+    - name: ipwhitelist
+      namespace: default
     services:
     - name: solr-svc
       passHostHeader: true
@@ -197,6 +217,9 @@ spec:
   routes:
   - kind: Rule
     match: Host(`solr-test.vdxl.cts-gcp.com`) && PathPrefix(`/`)
+    middlewares:
+    - name: ipwhitelist
+    namespace: default
     services:
     - name: solr-svc
       passHostHeader: true
