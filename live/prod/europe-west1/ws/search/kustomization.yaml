@@ -36,24 +36,24 @@ commonLabels:
   env: prod
   region: europe-west1
 
-  patches:
-    - path: deployment-patch.yaml
-      target:
-        kind: Deployment
-        name: search-di
-    - path: solr-patch.yaml
-      target:
-        kind: StatefulSet
-        name: solr
-    - path: sa-patch.yaml
-      target:
-        kind: ServiceAccount
-        name: search
-    - path: solr-svc-patch.yaml
-      target:
-        kind: Service
-        name: solr-svc
-    - path: zk-svc-patch.yaml
-      target:
-        kind: Service
-        name: zookeeper
+patches:
+  - path: deployment-patch.yaml
+    target:
+      kind: Deployment
+      name: search-di
+  - path: solr-patch.yaml
+    target:
+      kind: StatefulSet
+      name: solr
+  - path: sa-patch.yaml
+    target:
+      kind: ServiceAccount
+      name: search
+  - path: solr-svc-patch.yaml
+    target:
+      kind: Service
+      name: solr-svc
+  - path: zk-svc-patch.yaml
+    target:
+      kind: Service
+      name: zookeeper
