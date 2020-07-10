@@ -19,28 +19,6 @@ spec:
     - name: search-admin-frontend
       passHostHeader: true
       port: 80
-  - kind: Rule
-    match: Host(`search-prod.vdxl.cts-gcp.com`) && PathPrefix(`/api`)
-    middlewares:
-    - name: search-rewrite
-    - name: ipwhitelist
-      namespace: default
-    namespace: search
-    services:
-    - name: search-admin-backend
-      passHostHeader: true
-      port: 80
-  - kind: Rule
-    match: Host(`search-prod.vdxl.cts-gcp.com`) && PathPrefix(`/api-prod`)
-    middlewares:
-    - name: search-rewrite-
-    - name: ipwhitelist
-      namespace: default
-    namespace: search
-    services:
-    - name: search-admin-backend
-      passHostHeader: true
-      port: 80
 ---
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
