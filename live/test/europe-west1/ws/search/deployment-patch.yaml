@@ -11,7 +11,7 @@ spec:
         vault.hashicorp.com/agent-inject: "true"
         vault.hashicorp.com/role: "test-ws-search"
         vault.hashicorp.com/agent-pre-populate-only: "true"
-        vault.hashicorp.com/agent-inject-secret-key.json: "secret/search/test/"
+        vault.hashicorp.com/agent-inject-secret-key.json: "secret/search/test/key.json"
         vault.hashicorp.com/secret-volume-path-key.json: "/var/secrets/google"
     # spec:
     #   containers:
