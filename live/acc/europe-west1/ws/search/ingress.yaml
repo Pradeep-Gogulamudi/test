@@ -82,7 +82,7 @@ metadata:
 spec:
   secretName: search-admin-cert
   issuerRef: 
-    name: letsencrypt-acc
+    name: letsencrypt-prod
     kind: ClusterIssuer
   commonName: search-acc.vdxl.cts-gcp.com
   dnsNames:
@@ -161,7 +161,7 @@ metadata:
 spec:
   secretName: search-service-cert
   issuerRef: 
-    name: letsencrypt-acc
+    name: letsencrypt-prod
     kind: ClusterIssuer
   commonName: search-service-acc.vdxl.cts-gcp.com
   dnsNames:
@@ -212,7 +212,7 @@ metadata:
 spec:
   secretName: solr-cert
   issuerRef: 
-    name: letsencrypt-acc
+    name: letsencrypt-prod
     kind: ClusterIssuer
   commonName: solr-acc.vdxl.cts-gcp.com
   dnsNames:
