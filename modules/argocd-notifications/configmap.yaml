@@ -9,5 +9,5 @@ data:
     - recipients:
       - slack:external-cts
     triggers:
-    - name: on-sync-succeeded
-      enabled: true
+    # - name: on-sync-succeeded
+    #   enabled: true
