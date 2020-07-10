@@ -6,3 +6,4 @@ metadata:
 spec:
   type: LoadBalancer
   loadBalancerIP: "35.241.187.102"
+  externalTrafficPolicy: Local
