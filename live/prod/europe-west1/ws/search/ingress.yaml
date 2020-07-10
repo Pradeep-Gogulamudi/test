@@ -142,7 +142,7 @@ spec:
     match: Host(`search-service-prod.vdxl.cts-gcp.com`) && PathPrefix(`/`)
     middlewares:
     - name: https-only
-      namespace: 
+      namespace: default
     - name: ipwhitelist
       namespace: default
     services:
