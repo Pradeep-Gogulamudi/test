@@ -9,7 +9,7 @@ spec:
   - web
   routes:
   - kind: Rule
-    match: Host(`webshops.vdxl.cts-gcp.com`) && PathPrefix(`/`)
+    match: Host(`webshop.vidaxl.beer`) && PathPrefix(`/`)
     middlewares:
     - name: https-only
       namespace: default
@@ -28,7 +28,7 @@ spec:
   - websecure
   routes:
   - kind: Rule
-    match: Host(`webshops.vdxl.cts-gcp.com`) && PathPrefix(`/`)
+    match: Host(`webshop.vidaxl.beer`) && PathPrefix(`/`)
     services:
     - name: webshops-varnish
       passHostHeader: true
@@ -48,9 +48,9 @@ spec:
   issuerRef: 
     name: letsencrypt-prod
     kind: ClusterIssuer
-  commonName: webshops.vdxl.cts-gcp.com
+  commonName: webshop.vidaxl.beer
   dnsNames:
-  - webshops.vdxl.cts-gcp.com
+  - webshop.vidaxl.beer
 ---
 apiVersion: traefik.containo.us/v1alpha1
 kind: TLSOption
