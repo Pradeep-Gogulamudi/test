@@ -126,6 +126,7 @@ spec:
         - name: basic-auth
           configMap:
             name: zookeeper-cm
+            defaultMode: 0555
   volumeClaimTemplates:
     - metadata:
         name: data
