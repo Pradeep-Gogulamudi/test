@@ -6,7 +6,7 @@ resources:
 images:
 - name: nfs
   newName: k8s.gcr.io/volume-nfs
-  newTag: "0.2"
+  newTag: "0.8"
 
 commonLabels:
   env: test
