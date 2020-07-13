@@ -5,3 +5,4 @@ resources:
   - statefulset.yaml
   - ns.yaml
   - sa.yaml
+  - svc.yaml
