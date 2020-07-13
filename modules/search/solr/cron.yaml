@@ -15,6 +15,7 @@ spec:
             app: solr-backup
             name: solr-backup
         spec:
+          restartPolicy: OnFailure
           serviceAccountName: search
           containers:
             - name: solr-backup
