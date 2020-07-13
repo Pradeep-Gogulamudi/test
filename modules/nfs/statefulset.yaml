@@ -19,6 +19,8 @@ spec:
       labels:
         app: nfs
     spec:
+      securityContext:
+        fsGroup: 8983
       serviceAccountName: nfs
       containers:
         - name: nfs
