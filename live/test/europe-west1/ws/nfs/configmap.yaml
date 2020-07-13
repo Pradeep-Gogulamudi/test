@@ -1,7 +1,7 @@
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: nfs-backups-cm
+  name: nfs-backup-cm
   namespace: nfs
   labels:
     app: nfs
