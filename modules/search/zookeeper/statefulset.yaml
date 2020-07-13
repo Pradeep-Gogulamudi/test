@@ -116,7 +116,7 @@ spec:
             - name: config
               mountPath: /config-scripts
             - name: basic-auth
-              mountPath: /conf/security.json
+              mountPath: /security.json
               subPath: security.json
       volumes:
         - name: config
