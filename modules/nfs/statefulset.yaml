@@ -48,6 +48,15 @@ spec:
           volumeMounts:
             - name: data
               mountPath: /exports
+        - name: nfs-gsutil
+          image: "nfs-backup"
+          imagePullPolicy: Always
+          envFrom:
+          - configMapRef:
+              name: nfs-backup-cm
+          volumeMounts:
+            - name: data
+              mountPath: /exports
   volumeClaimTemplates:
     - metadata:
         name: data
