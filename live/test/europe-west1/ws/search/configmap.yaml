@@ -123,6 +123,7 @@ metadata:
     app: search-di
 data:
     NODE_ENV: test
+    BEAM_EXTRA_ARGS: "--service_account_email search-europe-west1@vdxl-test-shared-ws-01.iam.gserviceaccount.com"
     search-data-ingest-cloud.ini: |-
         [gcp]
         #project=vdxl-test-ws-search-01

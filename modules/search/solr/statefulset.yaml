@@ -99,9 +99,6 @@ spec:
               value: "zookeeper-0.zookeeper-headless.search.svc.cluster.local:2181,zookeeper-1.zookeeper-headless.search.svc.cluster.local:2181,zookeeper-2.zookeeper-headless.search.svc.cluster.local:2181"
             - name: SOLR_LOG_LEVEL
               value: "ERROR"
-          envFrom:
-            - configMapRef:
-                name: solr-backups-cm
           livenessProbe:
             initialDelaySeconds: 45
             periodSeconds: 10
@@ -119,22 +116,6 @@ spec:
           volumeMounts:
             - name: solr-install
               mountPath: /opt/solr/server/home
-            - name: solr-data
-              mountPath: /var/solr/data
-        - name: solr-backup
-          image: solr-backup
-          imagePullPolicy: "Always"
-          resources:
-            limits:
-              cpu: 0.5
-              memory: 256Mi
-            requests:
-              cpu: 0.5
-              memory: 256Mi
-          envFrom:
-            - configMapRef:
-                name: solr-backups-cm
-          volumeMounts:
             - name: solr-data
               mountPath: /var/solr/data
       volumes:
