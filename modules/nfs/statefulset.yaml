@@ -27,8 +27,7 @@ spec:
               add: ["SYS_ADMIN", "SETPCAP"]
           image: "nfs"
           imagePullPolicy: IfNotPresent
-          command:
-             - "/bin/bash"
+          resources:
             limits:
               cpu: 2
               memory: 2048Mi
@@ -45,14 +44,6 @@ spec:
           volumeMounts:
             - name: data
               mountPath: /data
-      volumes:
-        - name: config
-          configMap:
-            name: nfs
-            defaultMode: 0555
-        - name: basic-auth
-          configMap:
-            name: nfs-cm
   volumeClaimTemplates:
     - metadata:
         name: data
