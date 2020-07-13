@@ -1,0 +1,26 @@
+apiVersion: batch/v1beta1
+kind: CronJob
+metadata:
+  name: solr-backup
+  namespace: search
+spec:
+  schedule: "0 9 * * *"
+  startingDeadlineSeconds: 180
+  jobTemplate:
+    spec:
+      template:
+        metadata:
+          name: solr-backup
+          labels:
+            app: solr-backup
+            name: solr-backup
+        spec:
+          restartPolicy: OnFailure
+          serviceAccountName: search
+          containers:
+            - name: solr-backup
+              imagePullPolicy: Always
+              envFrom:
+              - configMapRef:
+                  name: solr-backups-cm
+              image: solr-backup

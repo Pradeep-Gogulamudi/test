@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nfs-backup-cm
+  namespace: nfs
+  labels:
+    app: nfs
+data:
+    BACKUP_DIR: /exports
+    HOST: http://solr-0.solr-headless.search:8983
+    BUCKET: gs://test-search-solr-bkups/
+    CRON_TIME: "0 9 * * *"

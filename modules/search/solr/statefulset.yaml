@@ -69,7 +69,7 @@ spec:
         - name: solr
           securityContext:
             runAsUser: 8983
-          image: "solr"
+          image: "solr-ba"
           imagePullPolicy: Always
           args: ["-Dconfigset.upload.enable=true", "-Djute.maxbuffer=20000000", "-DzkClientTimeout=60000", "-DwaitForZk=30"]
           resources:
