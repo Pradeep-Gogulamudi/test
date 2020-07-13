@@ -42,9 +42,6 @@ spec:
             containerPort: 20048
           - name: rpcbind
             containerPort: 111
-          env:
-            - name: SHARED_DIRECTORY
-              value: "/data"
           volumeMounts:
             - name: data
               mountPath: /exports
