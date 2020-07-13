@@ -10,3 +10,10 @@ spec:
           env:
           - name: SOLR_HOST
             value: "$(POD_HOSTNAME).solr.local"
+          volumeMounts:
+          - name: nfs
+            mountPath: /backups
+      volumes:
+      - name: nfs
+        persistentVolumeClaim:
+          claimName: nfs-pvc
