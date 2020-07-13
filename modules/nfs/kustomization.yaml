@@ -3,6 +3,5 @@ kind: Kustomization
 
 resources:
   - statefulset.yaml
-  - service.yaml
   - ns.yaml
   - sa.yaml
