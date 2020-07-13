@@ -5,6 +5,7 @@ metadata:
   name: nfs-pv
   namespace: search
 spec:
+  storageClassName: "nfs"
   capacity:
     storage: 10Gi
   accessModes:
@@ -21,6 +22,7 @@ metadata:
   name: nfs-pvc
   namespace: search
 spec:
+  storageClassName: "nfs"
   accessModes:
   - ReadWriteMany
   resources:
