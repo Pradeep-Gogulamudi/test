@@ -24,9 +24,11 @@ metadata:
     app: nfs
 spec:
   ports:
-    - name: client
+    - name: nfs
       port: 2049
-      targetPort: client
-      protocol: TCP
+    - name: mountd
+      port: 20048
+    - name: rpcbind
+      port: 111
   selector:
     app: nfs

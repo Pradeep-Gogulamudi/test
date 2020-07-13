@@ -5,8 +5,8 @@ resources:
 
 images:
 - name: nfs
-  newName: docker.io/itsthenetwork/nfs-server-alpine
-  newTag: "12"
+  newName: k8s.gcr.io/volume-nfs
+  newTag: "0.2"
 
 commonLabels:
   env: test

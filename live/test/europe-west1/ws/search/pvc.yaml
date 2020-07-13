@@ -12,7 +12,7 @@ spec:
   - ReadWriteMany
   persistentVolumeReclaimPolicy: Retain
   nfs:
-    path: /backups
+    path: /
     server: 10.249.69.56
     readOnly: false
 ---
