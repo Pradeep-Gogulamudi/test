@@ -74,7 +74,8 @@ metadata:
   labels:
     app: solr
 data:
-    SOLR_DIR: /var/solr
+    BACKUP_DIR: /backups/
+    HOST: http://solr-0.solr-headless.search:8983
     BUCKET: gs://test-search-solr-bkups/
 ---
 apiVersion: v1
@@ -102,17 +103,6 @@ data:
           "user-role":{"solr":"admin"} 
         }
       }
----
-apiVersion: v1
-kind: ConfigMap
-metadata:
-  name: zk-backups-cm
-  namespace: search
-  labels:
-    app: zookeeper
-data:
-    ZK_DIR: /data
-    BUCKET: gs://test-search-zookeeper-bkups/
 ---
 apiVersion: v1
 kind: ConfigMap
