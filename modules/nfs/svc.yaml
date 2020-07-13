@@ -14,3 +14,19 @@ spec:
       protocol: TCP
   selector:
     app: nfs
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: nfs
+  namespace: nfs
+  labels:
+    app: nfs
+spec:
+  ports:
+    - name: client
+      port: 2049
+      targetPort: client
+      protocol: TCP
+  selector:
+    app: nfs
