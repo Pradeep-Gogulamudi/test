@@ -1,0 +1,64 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: nfs
+  namespace: nfs
+  labels:
+    app: nfs
+spec:
+  serviceName: nfs
+  replicas: 3
+  podManagementPolicy: Parallel
+  selector:
+    matchLabels:
+      app: nfs
+  updateStrategy:
+    type: RollingUpdate
+  template:
+    metadata:
+      labels:
+        app: nfs
+    spec:
+      serviceAccountName: nfs
+      containers:
+        - name: nfs
+          securityContext:
+            capabilities:
+              add: ["SYS_ADMIN", "SETPCAP"]
+          image: "nfs"
+          imagePullPolicy: IfNotPresent
+          command:
+             - "/bin/bash"
+            limits:
+              cpu: 2
+              memory: 2048Mi
+            requests:
+              cpu: 2
+              memory: 2048Mi
+          ports:
+            - name: client
+              containerPort: 2049
+              protocol: TCP
+          env:
+            - name: SHARED_DIRECTORY
+              value: "/data"
+          volumeMounts:
+            - name: data
+              mountPath: /data
+      volumes:
+        - name: config
+          configMap:
+            name: nfs
+            defaultMode: 0555
+        - name: basic-auth
+          configMap:
+            name: nfs-cm
+  volumeClaimTemplates:
+    - metadata:
+        name: data
+      spec:
+        accessModes:
+          - "ReadWriteOnce"
+        resources:
+          requests:
+            storage: "20Gi"
