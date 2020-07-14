@@ -27,7 +27,7 @@ spec:
                 configMapKeyRef:
                   name: search-cm
                   key: NODE_ENV
-          image: search
+          image: search-service
           resources:
             limits:
               cpu: 1.5
