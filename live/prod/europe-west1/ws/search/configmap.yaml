@@ -29,8 +29,8 @@ metadata:
 data:
     production.json: |
         {
-        "apiUrl": "https://search-service.vdxl.cts-gcp.com",
-        "frontendUrl": "https://search.vdxl.cts-gcp.com",
+        "apiUrl": "https://search-service-prod.vdxl.cts-gcp.com",
+        "frontendUrl": "https://search-prod.vdxl.cts-gcp.com",
         "nofLabsApiKey": "20148c15626544f9a4516e3e4bf8de5c",
         "zookeeperConnectionString": "zookeeper-0.zookeeper-headless.search:2181,zookeeper-1.zookeeper-headless.search:2181,zookeeper-2.zookeeper-headless.search:2181",
         "gcp-region": "europe-west1"
@@ -58,11 +58,11 @@ data:
             }
             location /api-test/ {
                 rewrite /api-test/(.+) /$1 break;
-                proxy_pass https://search.vdxl.cts-gcp.com/api/;
+                proxy_pass https://search-prod.vdxl.cts-gcp.com/api/;
             }
             location /api-prod/ {
                 rewrite /api-prod/(.+) /$1 break;
-                proxy_pass https://search.vdxl.cts-gcp.com/api/;
+                proxy_pass https://search-prod.vdxl.cts-gcp.com/api/;
             }
         }
 ---
@@ -74,8 +74,9 @@ metadata:
   labels:
     app: solr
 data:
-    SOLR_DIR: /var/solr
-    BUCKET: gs://prod-search-solr-bkups/
+  BACKUP_DIR: /backups/
+  HOST: http://solr-0.solr-headless.search:8983
+  BUCKET: gs://prod-search-solr-bkups/
 ---
 apiVersion: v1
 kind: ConfigMap
@@ -106,23 +107,13 @@ data:
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: zk-backups-cm
-  namespace: search
-  labels:
-    app: zookeeper
-data:
-    ZK_DIR: /data
-    BUCKET: gs://prod-search-zookeeper-bkups/
----
-apiVersion: v1
-kind: ConfigMap
-metadata:
   name: search-cm-di
   namespace: search
   labels:
     app: search-di
 data:
     NODE_ENV: prod
+    BEAM_EXTRA_ARGS: "--environment cloud --service_account_email search-europe-west1@vdxl-prod-shared-ws-01.iam.gserviceaccount.com"
     search-data-ingest-cloud.ini: |-
         [gcp]
         #project=vdxl-prod-ws-search-01
@@ -133,8 +124,7 @@ data:
         #network=default
         sub-network=https://www.googleapis.com/compute/v1/projects/vdxl-prod-svpc-host-01/regions/europe-west1/subnetworks/ws-gke-nodes
 
-        [solr]
-        #zookeeper-hosts=zookeeper-0.zookeeper-headless.search:2181,zookeeper-1.zookeeper-headless.search:2181,zookeeper-2.zookeeper-headless.search:2181
+        [solr]#zookeeper-hosts=zookeeper-0.zookeeper-headless.search:2181,zookeeper-1.zookeeper-headless.search:2181,zookeeper-2.zookeeper-headless.search:2181
         zookeeper-hosts=zookeeper-0.solr.local:2181,zookeeper-1.solr.local:2181,zookeeper-2.solr.local:2181
         batch-size=5000
         num-shards=1
