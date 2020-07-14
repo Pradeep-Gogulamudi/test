@@ -15,3 +15,9 @@ images:
 commonLabels:
   env: test
   region: europe-west1
+
+patches:
+- path: sa-patch.yaml
+  target:
+    kind: ServiceAccount
+    name: search
