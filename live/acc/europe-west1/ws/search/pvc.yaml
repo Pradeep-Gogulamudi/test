@@ -13,7 +13,7 @@ spec:
   persistentVolumeReclaimPolicy: Retain
   nfs:
     path: /
-    server: nfs-0.nfs-headless.nfs
+    server: nfs.nfs.svc.cluster.local
     readOnly: false
 ---
 apiVersion: v1
