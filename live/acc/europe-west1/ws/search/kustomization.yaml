@@ -4,6 +4,7 @@ resources:
   - ../../../../../modules/search
   - configmap.yaml
   - ingress.yaml
+  - pvc.yaml
 
 images:
 - name: search
