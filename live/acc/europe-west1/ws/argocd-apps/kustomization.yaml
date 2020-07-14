@@ -8,6 +8,7 @@ resources:
   - traefik.yaml
   - cert-manager.yaml
   - search.yaml
+  - nfs.yaml
 
 patches:
   - target:
