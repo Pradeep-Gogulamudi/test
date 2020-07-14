@@ -30,7 +30,7 @@ images:
   newTag: test-nginx-cts
 - name: search-di
   newName: gcr.io/vdxl-mgmt-01/search-data-ingest
-  newTag: test2
+  newTag: test3
 
 commonLabels:
   domain: search

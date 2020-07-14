@@ -116,8 +116,8 @@ data:
     BEAM_EXTRA_ARGS: "--environment cloud --service_account_email search-europe-west1@vdxl-test-shared-ws-01.iam.gserviceaccount.com"
     search-data-ingest-cloud.ini: |-
         [gcp]
-        #project=vdxl-test-ws-search-01
         project=vdxl-test-shared-ws-01
+        service-account-email=search-europe-west1@vdxl-test-shared-ws-01.iam.gserviceaccount.com
         temp-location=gs://test-full-content-tmp/
         staging-location=gs://test-full-content-stg/
         region=europe-west1
