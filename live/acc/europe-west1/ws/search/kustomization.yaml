@@ -7,7 +7,7 @@ resources:
   - pvc.yaml
 
 images:
-- name: search
+- name: search-service
   newName: gcr.io/vdxl-mgmt-01/search-service
   newTag: test
 - name: solr
