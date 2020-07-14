@@ -1,27 +1,12 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
-  - ../../../../../modules/search
-  - configmap.yaml
-  - ingress.yaml
-  - pvc.yaml
+- ../../../../../modules/search
+- configmap.yaml
+- ingress.yaml
+- pvc.yaml
 
 images:
-- name: search-service
-  newName: gcr.io/vdxl-mgmt-01/search-service
-  newTag: test
-- name: solr
-  newName: gcr.io/vdxl-mgmt-01/solr
-  newTag: "8.2.0"
-- name: solr-backup
-  newName: gcr.io/vdxl-mgmt-01/solr-backup
-  newTag: "0.2"
-- name: zookeeper
-  newName: gcr.io/vdxl-mgmt-01/zookeeper
-  newTag: "3.5.6"
-- name: zk-backup
-  newName: gcr.io/vdxl-mgmt-01/zookeeper-backups
-  newTag: "0.2"
 - name: search-admin-backend
   newName: gcr.io/vdxl-mgmt-01/search-admin-tool-backend
   newTag: test
@@ -31,6 +16,21 @@ images:
 - name: search-di
   newName: gcr.io/vdxl-mgmt-01/search-data-ingest
   newTag: test
+- name: search-service
+  newName: gcr.io/vdxl-mgmt-01/search-service
+  newTag: cce3039f920bb95d6aa6f7aba2ef8e61b4da5ffc
+- name: solr
+  newName: gcr.io/vdxl-mgmt-01/solr
+  newTag: 8.2.0
+- name: solr-backup
+  newName: gcr.io/vdxl-mgmt-01/solr-backup
+  newTag: "0.2"
+- name: zk-backup
+  newName: gcr.io/vdxl-mgmt-01/zookeeper-backups
+  newTag: "0.2"
+- name: zookeeper
+  newName: gcr.io/vdxl-mgmt-01/zookeeper
+  newTag: 3.5.6
 
 commonLabels:
   domain: search
