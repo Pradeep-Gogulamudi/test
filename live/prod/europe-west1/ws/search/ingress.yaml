@@ -177,8 +177,8 @@ spec:
     middlewares:
     - name: https-only
       namespace: default
-    - name: ipwhitelist
-      namespace: default
+    # - name: ipwhitelist
+    #   namespace: default
     services:
     - name: solr-svc
       passHostHeader: true
@@ -195,9 +195,9 @@ spec:
   routes:
   - kind: Rule
     match: Host(`solr-prod.vdxl.cts-gcp.com`) && PathPrefix(`/`)
-    middlewares:
-    - name: ipwhitelist
-      namespace: default
+    # middlewares:
+    # - name: ipwhitelist
+    #   namespace: default
     services:
     - name: solr-svc
       passHostHeader: true
