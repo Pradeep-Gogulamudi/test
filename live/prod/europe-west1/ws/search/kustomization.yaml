@@ -15,10 +15,7 @@ images:
   newTag: "8.2.0"
 - name: solr-backup
   newName: gcr.io/vdxl-mgmt-01/solr-backup
-  newTag: "0.2"
-- name: zk-backup
-  newName: gcr.io/vdxl-mgmt-01/zookeeper-backups
-  newTag: "0.2"
+  newTag: "0.4"
 - name: zookeeper
   newName: gcr.io/vdxl-mgmt-01/zookeeper
   newTag: "3.5.6"
