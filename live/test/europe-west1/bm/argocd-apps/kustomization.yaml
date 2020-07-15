@@ -14,6 +14,10 @@ patches:
 - target:
     kind: Application
   path: app-patch.yaml
+- target: 
+    kind: Application
+    labelSelector: domain=b2b
+  path: b2b-app-patch.yaml
 
 commonLabels:
   cluster: bm
