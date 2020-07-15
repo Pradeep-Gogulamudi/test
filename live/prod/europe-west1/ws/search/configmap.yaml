@@ -130,7 +130,7 @@ data:
         num-shards=1
         max-shards-per-node=1
         replication-factor=2
-        config-set-version=2020070141648
+        config-set-version=202007141648
         num-collections-to-keep=5
 
         [content]
