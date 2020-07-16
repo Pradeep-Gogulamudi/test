@@ -3,7 +3,7 @@ kind: Application
 metadata:
   name: not-important
 spec:
-  project: b2b-tooling
+  project: bm-tooling
   source:
     repoURL: 'https://code.vidaxl.beer/scm/gcp/cts-k8s.git'
     targetRevision: master
