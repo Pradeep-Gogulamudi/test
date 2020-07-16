@@ -1,4 +1,4 @@
-apiVersion: apps/v1 
+apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: webshops-app
@@ -16,26 +16,26 @@ spec:
         name: webshops-app
     spec:
       containers:
-      - name: webshops-app
-        image: gcr.io/vdxl-mgmt-01/webshops-app
-        resources:
-        # set inline with cluster size 8cpu 32gb allows upto 32 instances per node at max util.
-          limits:
-            cpu: 250m
-            memory: "1000Mi"
-          requests:
-            cpu: 100m
-            memory: "200Mi"
-        # livenessProbe:
-        #   httpGet:
-        #     path: /healthy
-        #     port: 3000
-        # readinessProbe:
-        #   httpGet:
-        #     path: /ready
-        #     port: 3000
-        ports:
-        - containerPort: 3000
+        - name: webshops-app
+          image: gcr.io/vdxl-mgmt-01/webshops-app
+          resources:
+            # set inline with cluster size 8cpu 32gb allows upto 32 instances per node at max util.
+            limits:
+              cpu: 250m
+              memory: "1000Mi"
+            requests:
+              cpu: 100m
+              memory: "200Mi"
+          livenessProbe:
+            httpGet:
+              path: /login
+              port: 3000
+          readinessProbe:
+            httpGet:
+              path: /login
+              port: 3000
+          ports:
+            - containerPort: 3000
       nodeSelector:
         domain: webshops
       tolerations:
