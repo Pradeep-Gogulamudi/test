@@ -30,3 +30,51 @@ spec:
     - name: solr-1-svc
       passHostHeader: true
       port: 8983
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: zookeeper-0-internal
+  namespace: search
+spec:
+  entryPoints:
+  - web
+  routes:
+  - kind: Rule
+    match: Host(`zookeeper-0.solr.local`) && PathPrefix(`/`)
+    services:
+    - name: zookeeper-0-svc
+      passHostHeader: true
+      port: 2181
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: zookeeper-1-internal
+  namespace: search
+spec:
+  entryPoints:
+  - web
+  routes:
+  - kind: Rule
+    match: Host(`zookeeper-1.solr.local`) && PathPrefix(`/`)
+    services:
+    - name: zookeeper-1-svc
+      passHostHeader: true
+      port: 2181
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: zookeeper-2-internal
+  namespace: search
+spec:
+  entryPoints:
+  - web
+  routes:
+  - kind: Rule
+    match: Host(`zookeeper-2.solr.local`) && PathPrefix(`/`)
+    services:
+    - name: zookeeper-2-svc
+      passHostHeader: true
+      port: 2181
