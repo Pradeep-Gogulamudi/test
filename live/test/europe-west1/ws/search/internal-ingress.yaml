@@ -9,7 +9,7 @@ spec:
   - web
   routes:
   - kind: Rule
-    match: Host(`solr-0.cluster.local`) && PathPrefix(`/`)
+    match: Host(`solr-0.solr.local`) && PathPrefix(`/`)
     services:
     - name: solr-0-svc
       passHostHeader: true
@@ -25,7 +25,7 @@ spec:
   - web
   routes:
   - kind: Rule
-    match: Host(`solr-0.cluster.local`) && PathPrefix(`/`)
+    match: Host(`solr-1.solr.local`) && PathPrefix(`/`)
     services:
     - name: solr-1-svc
       passHostHeader: true
