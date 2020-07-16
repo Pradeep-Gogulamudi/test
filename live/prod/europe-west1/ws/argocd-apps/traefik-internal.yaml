@@ -1,0 +1,10 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: traefik-internal
+  namespace: argocd
+spec:
+  destination:
+    namespace: kube-system
+  source:
+    path: live/prod/europe-west1/ws/traefik-internal

@@ -49,6 +49,12 @@ spec:
           - name: admin
             containerPort: 8080
             hostPort: 8080
+          - name: solr
+            containerPort: 8983
+            hostPort: 8983
+          - name: zk
+            containerPort: 2181
+            hostPort: 2181
         args:
         - --api
         - --ping
@@ -59,3 +65,5 @@ spec:
         - --entrypoints.websecure.http.tls=true
         - --providers.kubernetesIngress
         - --serverstransport.insecureskipverify=true
+        - --entrypoints.solr.address=:8983
+        - --entrypoints.zk.address=:2181

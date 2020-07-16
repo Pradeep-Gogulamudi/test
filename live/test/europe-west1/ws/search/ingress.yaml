@@ -202,7 +202,10 @@ spec:
     - name: ipwhitelist
       namespace: default
     services:
-    - name: solr-svc
+    - name: solr-0-svc
+      passHostHeader: true
+      port: 8983
+    - name: solr-1-svc
       passHostHeader: true
       port: 8983
 ---
@@ -221,9 +224,12 @@ spec:
     - name: ipwhitelist
       namespace: default
     services:
-    - name: solr-svc
-      passHostHeader: true
-      port: 8983
+      - name: solr-0-svc
+        passHostHeader: true
+        port: 8983
+      - name: solr-1-svc
+        passHostHeader: true
+        port: 8983
   tls:
     secretName: solr-cert
 ---
