@@ -13,24 +13,13 @@ spec:
 
   # Only permit applications to deploy to the namespace
   destinations:
-  - namespace: search
+  - namespace: '*'
     server: https://35.189.230.111
-  - namespace: webshops
-    server: https://35.189.230.111
-  - namespace: cert-manager
-    server: https://35.189.230.111
-  - namespace: default
-    server: https://35.189.230.111
-  - namespace: nfs
-    server: https://35.189.230.111
-  - namespace: kube-system
-    server: https://35.189.230.111
-
 
   # Deny all cluster-scoped resources from being created, except for Namespace
   clusterResourceWhitelist:
-  - group: ''
-    kind: Namespace
+  - group: '*'
+    kind: '*'
   - group: 'rbac.authorization.k8s.io'
     kind: '*'
 
