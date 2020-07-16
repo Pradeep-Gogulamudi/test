@@ -1,0 +1,45 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: bm-tooling
+  namespace: argocd
+spec:
+  # Project description
+  description: VidaXL bm-tooling
+
+  # Allow manifests to deploy from any Git repos
+  sourceRepos:
+  - 'https://code.vidaxl.beer/scm/gcp/cts-k8s.git'
+
+  # Only permit applications to deploy to the namespace
+  destinations:
+  - namespace: b2b
+    server: https://35.233.75.15
+  - namespace: b2b-couchbase
+    server: https://35.233.75.15
+  - namespace: cert-manager
+    server: https://35.233.75.15
+  - namespace: kube-system
+    server: https://35.233.75.15
+  - namespace: default
+    server: https://35.233.75.15
+
+  # Deny all cluster-scoped resources from being created, except for Namespace
+  clusterResourceWhitelist:
+  - group: ''
+    kind: Namespace
+  - group: 'rbac.authorization.k8s.io'
+    kind: '*'
+
+  # Enables namespace orphaned resource monitoring.
+  orphanedResources:
+    warn: false
+
+  roles:
+  # A role which provides read-only access to all applications in the project
+  - name: bm-tooling-viewer
+    description: Read-only privileges to bm-tooling
+    policies:
+    - p, proj:bm-tooling:read-only, applications, get, bm-tooling/*, allow
+    groups:
+    - bm-tooling-viewer

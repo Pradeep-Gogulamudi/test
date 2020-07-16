@@ -3,13 +3,11 @@ kind: Service
 metadata:
   name: zookeeper
   namespace: search
-  annotations:
-    cloud.google.com/load-balancer-type: "Internal"
   labels:
     app: zookeeper
     release: zookeeper-3.5.8
 spec:
-  type: LoadBalancer
+  type: ClusterIP
   ports:
     - name: client
       port: 2181

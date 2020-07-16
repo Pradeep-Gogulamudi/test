@@ -1,0 +1,11 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: not-important
+spec:
+  project: b2b
+  source:
+    repoURL: 'https://code.vidaxl.beer/scm/gcp/cts-k8s.git'
+    targetRevision: master
+  destination:
+    server: https://35.233.75.15

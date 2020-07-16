@@ -3,12 +3,10 @@ kind: Service
 metadata:
   name: solr-svc
   namespace: search
-  annotations:
-    cloud.google.com/load-balancer-type: "Internal"
   labels:
     app: solr
 spec:
-  type: LoadBalancer
+  type: ClusterIP
   ports:
     - port: 8983
       name: solr-client

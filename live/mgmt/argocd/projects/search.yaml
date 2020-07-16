@@ -15,11 +15,15 @@ spec:
   destinations:
   - namespace: search
     server: https://35.189.230.111
+  - group: 'rbac.authorization.k8s.io'
+    kind: '*'
 
   # Deny all cluster-scoped resources from being created, except for Namespace
   clusterResourceWhitelist:
   - group: ''
     kind: Namespace
+  - group: ''
+    kind: PersistentVolume
 
   # Enables namespace orphaned resource monitoring.
   orphanedResources:
