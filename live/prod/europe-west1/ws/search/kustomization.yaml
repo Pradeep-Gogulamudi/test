@@ -5,6 +5,7 @@ resources:
   - configmap.yaml
   - ingress.yaml
   - pvc.yaml
+  - internal-ingress.yaml
 
 images:
 - name: search-service
@@ -47,11 +48,3 @@ patches:
     target:
       kind: ServiceAccount
       name: search
-  - path: solr-svc-patch.yaml
-    target:
-      kind: Service
-      name: solr-svc
-  - path: zk-svc-patch.yaml
-    target:
-      kind: Service
-      name: zookeeper
