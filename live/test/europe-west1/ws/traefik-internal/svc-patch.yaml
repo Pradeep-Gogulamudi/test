@@ -1,0 +1,11 @@
+kind: Service
+apiVersion: v1
+metadata:
+  name: traefik--internal-ingress-service
+  namespace: kube-system
+  annotations:
+    cloud.google.com/load-balancer-type: "Internal"
+spec:
+  type: LoadBalancer
+  loadBalancerIP: "10.249.64.60"
+  externalTrafficPolicy: Local
