@@ -2,7 +2,6 @@ apiVersion: apps/v1
 kind: StatefulSet
 metadata:
   name: influxdb
-  namespace: monitoring
   labels:
     app.kubernetes.io/name: influxdb
 spec:
