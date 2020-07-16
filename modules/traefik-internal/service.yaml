@@ -16,6 +16,12 @@ spec:
     - protocol: TCP
       port: 8080
       name: admin
+    - protocol: TCP
+      port: 8983
+      name: solr
+    - protocol: TCP
+      port: 2181
+      name: zk
 ---
 apiVersion: v1
 kind: Service
