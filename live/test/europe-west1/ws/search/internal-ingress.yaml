@@ -7,6 +7,7 @@ metadata:
 spec:
   entryPoints:
   - web
+  - solr
   routes:
   - kind: Rule
     match: Host(`solr-0.solr.local`) && PathPrefix(`/`)
@@ -23,6 +24,7 @@ metadata:
 spec:
   entryPoints:
   - web
+  - solr
   routes:
   - kind: Rule
     match: Host(`solr-1.solr.local`) && PathPrefix(`/`)
@@ -39,6 +41,7 @@ metadata:
 spec:
   entryPoints:
   - web
+  - zk
   routes:
   - kind: Rule
     match: Host(`zookeeper-0.solr.local`) && PathPrefix(`/`)
@@ -55,6 +58,7 @@ metadata:
 spec:
   entryPoints:
   - web
+  - zk
   routes:
   - kind: Rule
     match: Host(`zookeeper-1.solr.local`) && PathPrefix(`/`)
@@ -71,6 +75,7 @@ metadata:
 spec:
   entryPoints:
   - web
+  - zk
   routes:
   - kind: Rule
     match: Host(`zookeeper-2.solr.local`) && PathPrefix(`/`)
