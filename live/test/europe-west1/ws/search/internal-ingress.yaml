@@ -1,0 +1,32 @@
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: solr-0-internal
+  namespace: search
+spec:
+  entryPoints:
+  - web
+  routes:
+  - kind: Rule
+    match: Host(`solr-0.cluster.local`) && PathPrefix(`/`)
+    services:
+    - name: solr-0-svc
+      passHostHeader: true
+      port: 8983
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: solr-1-internal
+  namespace: search
+spec:
+  entryPoints:
+  - web
+  routes:
+  - kind: Rule
+    match: Host(`solr-0.cluster.local`) && PathPrefix(`/`)
+    services:
+    - name: solr-1-svc
+      passHostHeader: true
+      port: 8983

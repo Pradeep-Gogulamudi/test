@@ -5,6 +5,7 @@ resources:
   - configmap.yaml
   - ingress.yaml
   - pvc.yaml
+  - internal-ingress.yaml
 
 images:
 - name: search-service
