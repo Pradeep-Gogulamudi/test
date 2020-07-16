@@ -50,8 +50,8 @@ metadata:
 roleRef:
   apiGroup: rbac.authorization.k8s.io
   kind: ClusterRole
-  name: traefik-ingress-controller
+  name: traefik-internal-ingress-controller
 subjects:
 - kind: ServiceAccount
-  name: traefik-ingress-controller
+  name: traefik-internal-ingress-controller
   namespace: kube-system
