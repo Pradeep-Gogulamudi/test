@@ -30,6 +30,11 @@ spec:
                   - traefik-internal-ingress-lb
               topologyKey: failure-domain.beta.kubernetes.io/zone
       serviceAccountName: traefik-internal-ingress-controller
+      tolerations:
+        - key: "webshops"
+          operator: "Equal"
+          value: "true"
+          effect: "NoSchedule"
       terminationGracePeriodSeconds: 60
       containers:
       - image: traefik:v2.2
