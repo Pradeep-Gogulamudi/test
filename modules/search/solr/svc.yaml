@@ -6,7 +6,7 @@ metadata:
   labels:
     app: solr
 spec:
-  type: LoadBalancer
+  type: ClusterIP
   ports:
     - port: 8983
       name: solr-client
