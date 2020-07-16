@@ -8,3 +8,4 @@ resources:
   - traefik.yaml
   - cert-manager.yaml
   - argocd-notifications.yaml
+  - influxdb.yaml
