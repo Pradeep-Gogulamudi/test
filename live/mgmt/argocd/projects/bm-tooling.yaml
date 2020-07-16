@@ -13,21 +13,13 @@ spec:
 
   # Only permit applications to deploy to the namespace
   destinations:
-  - namespace: b2b
-    server: https://35.233.75.15
-  - namespace: b2b-couchbase
-    server: https://35.233.75.15
-  - namespace: cert-manager
-    server: https://35.233.75.15
-  - namespace: kube-system
-    server: https://35.233.75.15
-  - namespace: default
+  - namespace: '*'
     server: https://35.233.75.15
 
   # Deny all cluster-scoped resources from being created, except for Namespace
   clusterResourceWhitelist:
-  - group: ''
-    kind: Namespace
+  - group: '*'
+    kind: '*'
   - group: 'rbac.authorization.k8s.io'
     kind: '*'
 
