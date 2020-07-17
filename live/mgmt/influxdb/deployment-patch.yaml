@@ -6,7 +6,7 @@ spec:
   template:
     metadata:
       annotations:
-        vault.hashicorp.com/auth-path: "auth/mgmt"
+        vault.hashicorp.com/auth-path: "auth/mgmt/vault"
         vault.hashicorp.com/tls-skip-verify: "true"
         vault.hashicorp.com/agent-inject: "true"
         vault.hashicorp.com/role: "influxdb"
