@@ -34,8 +34,9 @@ spec:
           image: telegraf
           imagePullPolicy: Always
           volumeMounts: 
-            - name: telegraf.conf
+            - name: telegraf-config
               mountPath: /etc/telegraf
+              subPath: telegraf.conf
         - name: zookeeper
           securityContext:
             runAsUser: 1000
@@ -114,8 +115,6 @@ spec:
               value: "false"
             - name: ZOO_TICK_TIME
               value: "2000"
-          resources:
-            {}
           volumeMounts:
             - name: data
               mountPath: /data
