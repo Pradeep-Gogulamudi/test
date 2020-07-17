@@ -9,7 +9,7 @@ spec:
         vault.hashicorp.com/auth-path: "auth/mgmt/vault"
         vault.hashicorp.com/tls-skip-verify: "true"
         vault.hashicorp.com/agent-inject: "true"
-        vault.hashicorp.com/role: "influxdb"
+        vault.hashicorp.com/role: "mgmt-vault-influxdb"
         vault.hashicorp.com/agent-pre-populate-only: "true"
         vault.hashicorp.com/agent-inject-secret-init.sh: "secret/influxdb/mgmt/users"
         vault.hashicorp.com/agent-inject-template-init.sh: |
