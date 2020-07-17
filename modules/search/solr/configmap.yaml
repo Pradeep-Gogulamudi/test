@@ -13,8 +13,8 @@ data:
         database = "metrics"
         write_consistency = "any"
         timeout = "5s"
-        #username = "${INFLUX_USERNAME}"
-        #password = "${INFLUX_PASSWORD}"
+        username = "${INFLUX_USERNAME}"
+        password = "${INFLUX_PASSWORD}"
         [[inputs.solr]]
         ## List of Solr Servers
         servers = ["http://solr-0.solr.local:8983","http://solr-1.solr.local:8983"]
