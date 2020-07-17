@@ -12,7 +12,7 @@ spec:
         vault.hashicorp.com/role: "test-ws-search"
         vault.hashicorp.com/agent-pre-populate-only: "true"
         vault.hashicorp.com/agent-inject-secret-influx: "secret/influxdb/mgmt/users"
-        vault.hashicorp.com/agent-inject-template-key.json: |
+        vault.hashicorp.com/agent-inject-template-influx: |
           {{- with secret "secret/influxdb/mgmt/users" }}
             export INFLUX_USERNAME={{ .Data.INFLUXDB_WRITE_USER }}
             export INFLUX_PASSWORD={{ .Data.INFLUXDB_WRITE_USER_PASSWORD }}
