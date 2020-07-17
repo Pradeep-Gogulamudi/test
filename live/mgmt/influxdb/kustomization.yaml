@@ -17,5 +17,5 @@ images:
 patches:
   - path: deployment-patch.yaml
     target:
-      kind: Stateful Set
+      kind: StatefulSet
       name: influxdb
