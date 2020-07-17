@@ -66,4 +66,4 @@ spec:
         - --providers.kubernetesIngress
         - --serverstransport.insecureskipverify=true
         - --entrypoints.solr.address=:8983
-        - --entrypoints.zk.address=:2181/tcp
+        - --entrypoints.zk.address=:2181
