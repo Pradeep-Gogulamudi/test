@@ -67,7 +67,8 @@ spec:
               mountPath: "/tmp-config"
       containers:
         - name: telegraf
-          image: telegraf
+          image: 
+          imagePullPolicy: Always
           volumeMounts: 
             - name: telegraf.config
               mountPath: /etc/telegraf

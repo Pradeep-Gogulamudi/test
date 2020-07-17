@@ -32,6 +32,7 @@ spec:
       containers:
         - name: telegraf
           image: telegraf
+          imagePullPolicy: Always
           volumeMounts: 
             - name: telegraf.config
               mountPath: /etc/telegraf
