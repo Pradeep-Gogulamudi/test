@@ -48,6 +48,7 @@ spec:
     - name: zookeeper-0
       passHostHeader: true
       port: 2181
+  tls: {}
 ---
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRouteTCP
@@ -64,6 +65,7 @@ spec:
     - name: zookeeper-1
       passHostHeader: true
       port: 2181
+  tls: {}
 ---
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRouteTCP
@@ -80,3 +82,4 @@ spec:
     - name: zookeeper-2
       passHostHeader: true
       port: 2181
+  tls: {}
