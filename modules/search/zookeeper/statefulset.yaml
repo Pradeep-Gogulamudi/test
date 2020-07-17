@@ -34,7 +34,7 @@ spec:
           image: telegraf
           imagePullPolicy: Always
           volumeMounts: 
-            - name: telegraf.config
+            - name: telegraf.conf
               mountPath: /etc/telegraf
         - name: zookeeper
           securityContext:

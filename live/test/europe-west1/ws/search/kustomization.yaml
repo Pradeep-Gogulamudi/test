@@ -40,7 +40,7 @@ commonLabels:
   region: europe-west1
 
 patches:
-- path: deployment-patch.yaml
+- path: di-patch.yaml
   target:
     kind: Deployment
     name: search-di
@@ -52,3 +52,11 @@ patches:
   target:
     kind: ServiceAccount
     name: search
+- path: influx-patch.yaml
+  target:
+    kind: StatefulSet
+    name: solr
+- path: influx-patch.yaml
+  target:
+    kind: StatefulSet
+    name: zookeeper

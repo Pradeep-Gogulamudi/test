@@ -1,0 +1,21 @@
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: zk-telegraf-cm
+  namespace: search
+  labels:
+    app: zookeeper
+data:
+    telegraf.config: |-
+        [[outputs.influxdb]]
+        urls = ["http://metrics.influxdb.local:8086"]
+        database = "metrics"
+        write_consistency = "any"
+        timeout = "5s"
+        #username = "${INFLUX_USERNAME}"
+        #password = "${INFLUX_PASSWORD}"
+        [[inputs.zookeeper]]
+        servers = ["zookeeper-0.zookeeper-headless.search:2181","zookeeper-1.zookeeper-headless.search:2181","zookeeper-2.zookeeper-headless.search:2181"]
+        timeout = "5s"
+        enable_tls = false

@@ -67,10 +67,10 @@ spec:
               mountPath: "/tmp-config"
       containers:
         - name: telegraf
-          image: 
+          image: telegraf
           imagePullPolicy: Always
           volumeMounts: 
-            - name: telegraf.config
+            - name: telegraf.conf
               mountPath: /etc/telegraf
         - name: solr
           securityContext:

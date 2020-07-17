@@ -1,0 +1,25 @@
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: solr-telegraf-cm
+  namespace: search
+  labels:
+    app: solr
+data:
+    telegraf.config: |-
+        [[outputs.influxdb]]
+        urls = ["http://metrics.influxdb.local:8086"]
+        database = "metrics"
+        write_consistency = "any"
+        timeout = "5s"
+        #username = "${INFLUX_USERNAME}"
+        #password = "${INFLUX_PASSWORD}"
+        [[inputs.solr]]
+        ## List of Solr Servers
+        servers = ["http://solr-0.solr.local:8983","http://solr-1.solr.local:8983"]
+        cores = ["all"]
+        # Set when using Basic Auth
+        # username = ""
+        # password = ""
+        
