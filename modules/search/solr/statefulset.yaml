@@ -71,7 +71,7 @@ spec:
           imagePullPolicy: Always
           volumeMounts: 
             - name: telegraf-config
-              mountPath: /etc/telegraf
+              mountPath: /etc/telegraf/telegraf.conf
               subPath: telegraf.conf
         - name: solr
           securityContext:
