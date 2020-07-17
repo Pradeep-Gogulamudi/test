@@ -4,7 +4,7 @@ resources:
 - ns.yaml
 - storageclass.yaml
 - sa.yaml
-- deployment.yaml
+- ss.yaml
 - svc.yaml
 
 configMapGenerator:

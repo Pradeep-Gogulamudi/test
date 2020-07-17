@@ -19,6 +19,7 @@ spec:
       containers:
         - name: influxdb
           image: influxdb
+          command: ["sh", "-c", "source /vault/secrets/init.sh && influxdb -config /etc/influxdb/influxdb.conf"]
           imagePullPolicy: "IfNotPresent"
           resources: {}
           ports:
