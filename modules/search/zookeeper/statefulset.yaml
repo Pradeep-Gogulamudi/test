@@ -30,6 +30,11 @@ spec:
         fsGroup: 1000
       serviceAccountName: search
       containers:
+        - name: telegraf
+          image: telegraf
+          volumeMounts: 
+            - name: telegraf.config
+              mountPath: /etc/telegraf
         - name: zookeeper
           securityContext:
             runAsUser: 1000
@@ -127,6 +132,9 @@ spec:
           configMap:
             name: zookeeper-cm
             defaultMode: 0555
+        - name: telegraf-config
+          configMap:
+            name: zk-telegraf-cm
   volumeClaimTemplates:
     - metadata:
         name: data

@@ -221,7 +221,7 @@ data:
     telegraf.config: |+
         [[outputs.influxdb]]
         urls = ["http://metrics.influxdb.local:8086"]
-        database = "_internal"
+        database = "metrics"
         write_consistency = "any"
         timeout = "5s"
         #username = "$MONITOR_USERNAME"
@@ -245,7 +245,7 @@ data:
     telegraf.config: |+
         [[outputs.influxdb]]
         urls = ["http://metrics.influxdb.local:8086"]
-        database = "_internal"
+        database = "metrics"
         write_consistency = "any"
         timeout = "5s"
         #username = "$MONITOR_USERNAME"
