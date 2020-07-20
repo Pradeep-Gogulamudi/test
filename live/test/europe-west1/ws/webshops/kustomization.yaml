@@ -3,7 +3,7 @@ kind: Kustomization
 
 resources:
   - ../../../../../modules/webshops
-  - configmap.yaml
+  - config
   - ingress.yaml
 
 images:

@@ -126,8 +126,6 @@ spec:
             - name: solr-data
               mountPath: /var/solr/data
       volumes:
-        - name: solr-install
-        - name: solr-data
         - name: solr-xml
           configMap:
             name: solr-config-map
