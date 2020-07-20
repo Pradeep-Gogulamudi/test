@@ -182,7 +182,10 @@ spec:
     - name: https-only
       namespace: default
     services:
-    - name: solr-svc
+    - name: solr-0-svc
+      passHostHeader: true
+      port: 8983
+    - name: solr-1-svc
       passHostHeader: true
       port: 8983
 ---
@@ -198,7 +201,10 @@ spec:
   - kind: Rule
     match: Host(`solr-acc.vdxl.cts-gcp.com`) && PathPrefix(`/`)
     services:
-    - name: solr-svc
+    - name: solr-0-svc
+      passHostHeader: true
+      port: 8983
+    - name: solr-1-svc
       passHostHeader: true
       port: 8983
   tls:
