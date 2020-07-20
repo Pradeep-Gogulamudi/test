@@ -14,7 +14,7 @@ spec:
   # Only permit applications to deploy to the namespace
   destinations:
   - namespace: search
-    server: https://35.189.230.111
+    server: https://34.77.64.215
   - group: 'rbac.authorization.k8s.io'
     kind: '*'
 

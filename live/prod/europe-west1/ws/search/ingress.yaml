@@ -177,10 +177,13 @@ spec:
     middlewares:
     - name: https-only
       namespace: default
-    # - name: ipwhitelist
-    #   namespace: default
+    - name: ipwhitelist
+      namespace: default
     services:
-    - name: solr-svc
+    - name: solr-0-svc
+      passHostHeader: true
+      port: 8983
+    - name: solr-1-svc
       passHostHeader: true
       port: 8983
 ---
@@ -195,11 +198,14 @@ spec:
   routes:
   - kind: Rule
     match: Host(`solr-prod.vdxl.cts-gcp.com`) && PathPrefix(`/`)
-    # middlewares:
-    # - name: ipwhitelist
-    #   namespace: default
+    middlewares:
+    - name: ipwhitelist
+      namespace: default
     services:
-    - name: solr-svc
+    - name: solr-0-svc
+      passHostHeader: true
+      port: 8983
+    - name: solr-1-svc
       passHostHeader: true
       port: 8983
   tls:
