@@ -29,6 +29,9 @@ images:
 - name: search-di
   newName: gcr.io/vdxl-mgmt-01/search-data-ingest
   newTag: test
+- name: firestore-backup
+  newName: gcr.io/vdxl-mgmt-01/firestore-backup
+  newTag: "0.1"
 
 commonLabels:
   domain: search

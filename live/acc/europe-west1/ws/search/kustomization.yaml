@@ -28,6 +28,10 @@ images:
 - name: zookeeper
   newName: gcr.io/vdxl-mgmt-01/zookeeper
   newTag: 3.5.6
+- name: firestore-backup
+  newName: gcr.io/vdxl-mgmt-01/firestore-backup
+  newTag: "0.1"
+
 
 commonLabels:
   domain: search

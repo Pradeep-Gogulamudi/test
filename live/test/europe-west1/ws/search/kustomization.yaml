@@ -32,6 +32,10 @@ images:
 - name: telegraf
   newName: docker.io/library/telegraf
   newTag: alpine
+- name: firestore-backup
+  newName: gcr.io/vdxl-mgmt-01/firestore-backup
+  newTag: "0.1"
+
 
 
 commonLabels:

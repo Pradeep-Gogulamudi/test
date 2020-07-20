@@ -81,6 +81,17 @@ data:
 apiVersion: v1
 kind: ConfigMap
 metadata:
+  name: firestore-backups-cm
+  namespace: search
+  labels:
+    app: firestore
+data:
+    COLLECTION_IDS: "search-service-config,search-service-metrics"
+    BUCKET: gs://test-search-firestore-bkups/
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
   name: zookeeper-cm
   namespace: search
   labels:
