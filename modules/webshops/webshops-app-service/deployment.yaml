@@ -15,11 +15,28 @@ spec:
           app: webshops-app-service
           name: webshops-app-service
     spec:
+      serviceAccountName:  webshops
       containers:
       - name: nginx
-        image: nginx:1.19.0
+        image: nginx:1.19.
+        imagePullPolicy: Always
+        resources: {}
         ports:
         - containerPort: 3000
+        env:
+          - name: NODE_ENV
+            valueFrom:
+              configMapKeyRef:
+                name: webshops-app-service-cm
+                key: NODE_ENV
+        volumeMounts:
+          - name: web-app-config
+            mountPath: /app/production.json
+            subPath: production.json
+      volumes:
+        - name: web-app-config
+          configMap:
+            name: webshops-app-service-cm                     
       nodeSelector:
         domain: webshops
       tolerations:
