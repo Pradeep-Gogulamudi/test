@@ -8,3 +8,4 @@ resources:
 - svc-headless.yaml
 - statefulset.yaml
 - cron.yaml
+- configmap.yaml

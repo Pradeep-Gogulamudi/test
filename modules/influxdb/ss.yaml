@@ -19,7 +19,7 @@ spec:
       containers:
         - name: influxdb
           image: influxdb
-          command: ["sh", "-c", "source /vault/secrets/init.sh && influxd"]
+          command: ["sh", "-c", "source /vault/secrets/init.sh && /entrypoint.sh influxd"]
           imagePullPolicy: "IfNotPresent"
           resources: {}
           ports:
@@ -60,37 +60,8 @@ spec:
       spec:
         accessModes:
           - "ReadWriteOnce"
-        storageClassName: standard-resize
+        storageClassName: regional-resize
         resources:
           requests:
             storage: "8Gi"
-#######################
-# ENVS to add to VAULT#
-#######################
 
-# INFLUXDB_HTTP_AUTH_ENABLED
-# Enables authentication. Either this must be set or auth-enabled = true must be set within the configuration file for any authentication related options below to work.
-
-# INFLUXDB_ADMIN_USER
-# The name of the admin user to be created. If this is unset, no admin user is created.
-
-# INFLUXDB_ADMIN_PASSWORD
-# The password for the admin user configured with INFLUXDB_ADMIN_USER. If this is unset, a random password is generated and printed to standard out.
-
-# INFLUXDB_USER
-# The name of a user to be created with no privileges. If INFLUXDB_DB is set, this user will be granted read and write permissions for that database.
-
-# INFLUXDB_USER_PASSWORD
-# The password for the user configured with INFLUXDB_USER. If this is unset, a random password is generated and printed to standard out.
-
-# INFLUXDB_READ_USER
-# The name of a user to be created with read privileges on INFLUXDB_DB. If INFLUXDB_DB is not set, this user will have no granted permissions.
-
-# INFLUXDB_READ_USER_PASSWORD
-# The password for the user configured with INFLUXDB_READ_USER. If this is unset, a random password is generated and printed to standard out.
-
-# INFLUXDB_WRITE_USER
-# The name of a user to be created with write privileges on INFLUXDB_DB. If INFLUXDB_DB is not set, this user will have no granted permissions.
-
-# INFLUXDB_WRITE_USER_PASSWORD
-# The password for the user configured with INFLUXDB_WRITE_USER. If this is unset, a random password is generated and printed to standard out.

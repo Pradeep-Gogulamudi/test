@@ -30,6 +30,13 @@ spec:
         fsGroup: 1000
       serviceAccountName: search
       containers:
+        - name: telegraf
+          image: telegraf
+          imagePullPolicy: Always
+          volumeMounts: 
+            - name: telegraf-config
+              mountPath: /etc/telegraf/telegraf.conf
+              subPath: telegraf.conf
         - name: zookeeper
           securityContext:
             runAsUser: 1000
@@ -108,8 +115,6 @@ spec:
               value: "false"
             - name: ZOO_TICK_TIME
               value: "2000"
-          resources:
-            {}
           volumeMounts:
             - name: data
               mountPath: /data
@@ -127,6 +132,9 @@ spec:
           configMap:
             name: zookeeper-cm
             defaultMode: 0555
+        - name: telegraf-config
+          configMap:
+            name: zk-telegraf-cm
   volumeClaimTemplates:
     - metadata:
         name: data
