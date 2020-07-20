@@ -4,7 +4,8 @@ kind: Job
 metadata:
     name: influxdb-auth
     labels:
-      app.kubernetes.io/name: influxdb-auth
+      app.kubernetes.io/name: influxdb
+      app.kubernetes.io/component: init
   annotations:
     vault.hashicorp.com/auth-path: "auth/mgmt/vault"
     vault.hashicorp.com/tls-skip-verify: "true"
@@ -39,13 +40,16 @@ spec:
           - "/bin/sh"
           - "-c"
           - |
+             source /vault/secrets/init.sh \
              curl -X POST http://metrics.influxdb.local:8086/query \
              --data-urlencode \
-             "q1=CREATE USER \"${INFLUXDB_USER}\" WITH PASSWORD '${INFLUXDB_PASSWORD}' privileges: "ALL" \
+             "q=CREATE DATABASE metrics \
              --data-urlencode \
-             "q2=CREATE USER \"${INFLUXDB_WRITE_USER}\" WITH PASSWORD '${INFLUXDB_WRITE_USER_PASSWORD}' privileges: "WRITE"
+             "q=CREATE USER \"${INFLUXDB_ADMIN_USER}\" WITH PASSWORD '${INFLUXDB_ADMIN_PASSWORD}' WITH ALL PRIVILEGES \
              --data-urlencode \
-             "q3=CREATE USER \"${INFLUXDB_READ_USER}\" WITH PASSWORD '${INFLUXDB_READ_USER_PASSWORD}' privileges: "READ"
+             "q=CREATE USER \"${INFLUXDB_WRITE_USER}\" WITH PASSWORD '${INFLUXDB_WRITE_USER_PASSWORD}' WITH WRITE PRIVILEGES \
+             --data-urlencode \
+             "q=CREATE USER \"${INFLUXDB_READ_USER}\" WITH PASSWORD '${INFLUXDB_READ_USER_PASSWORD}' WITH READ PRIVILEGES
 
       restartPolicy: OnFailure
 
