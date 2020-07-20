@@ -17,7 +17,7 @@ data:
         password = "${INFLUX_PASSWORD}"
         [[inputs.solr]]
         ## List of Solr Servers
-        servers = ["http://solr-0.solr.local:8983","http://solr-1.solr.local:8983"]
+        servers = ["http://${POD_HOSTNAME}.solr-headless.search.svc.cluster.local"]
         cores = ["all"]
         # Set when using Basic Auth
         # username = ""
