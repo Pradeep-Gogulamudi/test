@@ -12,7 +12,7 @@ generatorOptions:
 #   - dashboard-nodes.json
 
 patches:
-- path: serviceaccount-patch.yaml
+- path: sa-patch.yaml
   target:
     kind: ServiceAccount
     name: grafana
