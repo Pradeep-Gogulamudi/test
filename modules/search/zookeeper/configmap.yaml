@@ -16,6 +16,6 @@ data:
         username = "${INFLUX_USERNAME}"
         password = "${INFLUX_PASSWORD}"
         [[inputs.zookeeper]]
-        servers = ["${POD_HOSTNAME}.zookeeper-headless.search:2181"]
+        servers = ["$HOST"]
         timeout = "5s"
         enable_tls = false
