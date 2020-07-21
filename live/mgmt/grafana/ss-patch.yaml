@@ -17,6 +17,12 @@ spec:
             export GF_SECURITY_ADMIN_USER={{ .Data.GF_SECURITY_ADMIN_USER }}
             export GF_SECURITY_ADMIN_PASSWORD={{ .Data.GF_SECURITY_ADMIN_PASSWORD }}
           {{- end }}
+        vault.hashicorp.com/agent-inject-secret-datasources.yaml: "secret/grafana/mgmt/datasources.yaml"
+        vault.hashicorp.com/secret-volume-path-datasources.yaml: "/etc/grafana/provisioning/datasources/"
+        vault.hashicorp.com/agent-inject-template-datasources.yaml: |
+          {{- with secret "secret/grafana/mgmt/datasources.yaml" }}
+            {{ .Data.ds }}
+          {{- end }}
     spec:
       containers:
         - name: grafana
