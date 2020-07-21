@@ -2,10 +2,10 @@
 apiVersion: batch/v1
 kind: Job
 metadata:
-    name: influxdb-auth
-    labels:
-      app.kubernetes.io/name: influxdb
-      app.kubernetes.io/component: init
+  name: influxdb-auth
+  labels:
+    app.kubernetes.io/name: influxdb
+    app.kubernetes.io/component: init
   annotations:
     vault.hashicorp.com/auth-path: "auth/mgmt/vault"
     vault.hashicorp.com/tls-skip-verify: "true"
