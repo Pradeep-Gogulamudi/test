@@ -103,7 +103,7 @@ spec:
             - name: SOLR_HOST
               value: "$(POD_HOSTNAME).solr-headless.search.svc.cluster.local"
             - name: HOST
-              value: "$(POD_HOSTNAME).solr-headless.search.svc.cluster.local:8983"
+              value: "http://$(POD_HOSTNAME).solr-headless.search.svc.cluster.local:8983"
             - name: ZK_HOST
               value: "zookeeper-0.zookeeper-headless.search.svc.cluster.local:2181,zookeeper-1.zookeeper-headless.search.svc.cluster.local:2181,zookeeper-2.zookeeper-headless.search.svc.cluster.local:2181"
             - name: SOLR_LOG_LEVEL
