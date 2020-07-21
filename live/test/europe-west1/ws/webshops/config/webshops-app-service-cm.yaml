@@ -2,13 +2,13 @@
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: web-app-service-cm
+  name: webshops-app-service-cm
   namespace: webshops
   labels:
     app: webshops-app-service
 data:
     NODE_ENV: test
-    production,json: |
+    production.json: |
       {
         "server": {
           "port": 3000

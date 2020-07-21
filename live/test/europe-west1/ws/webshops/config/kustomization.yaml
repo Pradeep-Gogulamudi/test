@@ -2,5 +2,5 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
 resources:
-- configmap.yaml
-- web-app-service-cm.yaml
+- webshops-varnish-cm.yaml
+- webshops-app-service-cm.yaml
