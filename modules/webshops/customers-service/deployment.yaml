@@ -36,7 +36,7 @@ spec:
           - containerPort: 3000
         volumeMounts:
           - name: customers-service-config
-            mountPath: /app/config
+            mountPath: /src/config
       nodeSelector:
         domain: webshops
       tolerations:
