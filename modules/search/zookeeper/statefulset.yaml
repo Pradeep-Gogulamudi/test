@@ -37,6 +37,9 @@ spec:
             - name: telegraf-config
               mountPath: /etc/telegraf/telegraf.conf
               subPath: telegraf.conf
+          env:
+            - name: HOST
+              value: "$(POD_HOSTNAME).zookeeper-headless.search.svc.cluster.local:2181"
         - name: zookeeper
           securityContext:
             runAsUser: 1000
@@ -115,8 +118,6 @@ spec:
               value: "false"
             - name: ZOO_TICK_TIME
               value: "2000"
-            - name: HOST
-              value: "http://$(POD_HOSTNAME).zookeeper-headless.search.svc.cluster.local:2181"
           volumeMounts:
             - name: data
               mountPath: /data

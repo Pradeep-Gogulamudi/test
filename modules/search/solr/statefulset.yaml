@@ -73,6 +73,9 @@ spec:
             - name: telegraf-config
               mountPath: /etc/telegraf/telegraf.conf
               subPath: telegraf.conf
+          env:
+            - name: HOST
+              value: "http://$(POD_HOSTNAME).solr-headless.search.svc.cluster.local:8983"
         - name: solr
           securityContext:
             runAsUser: 8983
@@ -102,8 +105,6 @@ spec:
                   fieldPath: metadata.name
             - name: SOLR_HOST
               value: "$(POD_HOSTNAME).solr-headless.search.svc.cluster.local"
-            - name: HOST
-              value: "http://$(POD_HOSTNAME).solr-headless.search.svc.cluster.local:8983"
             - name: ZK_HOST
               value: "zookeeper-0.zookeeper-headless.search.svc.cluster.local:2181,zookeeper-1.zookeeper-headless.search.svc.cluster.local:2181,zookeeper-2.zookeeper-headless.search.svc.cluster.local:2181"
             - name: SOLR_LOG_LEVEL
