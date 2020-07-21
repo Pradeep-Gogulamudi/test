@@ -56,3 +56,9 @@ commonLabels:
   domain: webshops
   env: test
   region: europe-west1
+
+patches:
+  - path: influx-patch.yaml
+  target:
+    kind: Deployment
+    name: varnish

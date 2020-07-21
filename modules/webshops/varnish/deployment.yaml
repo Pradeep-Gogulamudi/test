@@ -17,6 +17,13 @@ spec:
     spec:
       serviceAccountName: webshops
       containers:
+        - name: telegraf
+          image: telegraf
+          imagePullPolicy: Always
+          volumeMounts: 
+            - name: telegraf-config
+              mountPath: /etc/telegraf/telegraf.conf
+              subPath: telegraf.conf
         - name: varnish
           env:
             - name: ENV
@@ -53,6 +60,9 @@ spec:
         value: "true"
         effect: "NoSchedule"
       volumes:
+      - name: telegraf-config
+        configMap:
+          name: varnish-telegraf-cm
       - name: varnish-config
         configMap:
           name: varnish-cm

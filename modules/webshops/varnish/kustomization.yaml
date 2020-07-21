@@ -5,3 +5,4 @@ resources:
   - deployment.yaml
   - hpa.yaml
   - pdb.yaml
+  - configmap.yaml
