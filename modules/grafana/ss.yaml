@@ -42,17 +42,6 @@ spec:
             - name: grafana
               containerPort: 3000
               protocol: TCP
-          env:
-            - name: GF_SECURITY_ADMIN_USER
-              valueFrom:
-                secretKeyRef:
-                  name: grafana
-                  key: admin-user
-            - name: GF_SECURITY_ADMIN_PASSWORD
-              valueFrom:
-                secretKeyRef:
-                  name: grafana
-                  key: admin-password
           livenessProbe:
             httpGet:
               path: /api/health

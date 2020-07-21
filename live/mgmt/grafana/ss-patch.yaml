@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: not-important
+spec:
+  template:
+    metadata:
+      annotations:
+        vault.hashicorp.com/auth-path: "auth/mgmt/vault"
+        vault.hashicorp.com/tls-skip-verify: "true"
+        vault.hashicorp.com/agent-inject: "true"
+        vault.hashicorp.com/role: "mgmt-vault-grafana"
+        vault.hashicorp.com/agent-pre-populate-only: "true"
+        vault.hashicorp.com/agent-inject-secret-grafana: "secret/grafana/mgmt/users"
+        vault.hashicorp.com/agent-inject-template-grafana: |
+          {{- with secret "secret/grafana/mgmt/users" }}
+            export GF_SECURITY_ADMIN_USER={{ .Data.GF_SECURITY_ADMIN_USER }}
+            export GF_SECURITY_ADMIN_PASSWORD={{ .Data.GF_SECURITY_ADMIN_PASSWORD }}
+          {{- end }}
+    spec:
+      containers:
+        - name: grafana
+          args: ["sh", "-c", "source /vault/secrets/grafana && /run.sh"]

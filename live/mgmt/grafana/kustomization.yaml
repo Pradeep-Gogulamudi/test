@@ -3,6 +3,7 @@ kind: Kustomization
 resources:
 - ../../../modules/grafana/
 - configmap.yaml
+- ingress.yaml
 
 generatorOptions:
   disableNameSuffixHash: true
@@ -16,6 +17,10 @@ patches:
   target:
     kind: ServiceAccount
     name: grafana
+- path: ss-patch.yaml
+  target:
+    kind: StatefulSet
+    name: grafana
 
 commonLabels:
   domain: mgmt
@@ -23,6 +28,6 @@ commonLabels:
   region: europe-west1
 
 images:
-- name: influxdb
+- name: grafana
   newName: docker.io/grafana/grafana
   newTag: 7.1.0
