@@ -25,9 +25,9 @@ images:
 - name: bestsellers-service
   newName: gcr.io/vdxl-mgmt-01/placeholder-app
   newTag: "latest"
-- name: customer-service
-  newName: gcr.io/vdxl-mgmt-01/placeholder-app
-  newTag: "latest"
+- name: customers-service
+  newName: gcr.io/vdxl-mgmt-01/customers-service
+  newTag: test
 - name: delivery-service
   newName: gcr.io/vdxl-mgmt-01/placeholder-app
   newTag: "latest"

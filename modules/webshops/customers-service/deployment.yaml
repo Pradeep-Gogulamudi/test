@@ -1,0 +1,50 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: customers-service
+  namespace: webshops
+  labels:
+    app: customers-service
+    domain: webshops
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: customers-service
+      domain: webshops
+  template:
+    metadata:
+      labels:
+        app: customers-service
+        domain: webshops
+    spec:
+      serviceAccountName: webshops
+      containers:
+      - name: customers-service
+        image: customers-service
+        env:
+          - name: NODE_ENV
+            valueFrom:
+              configMapKeyRef:
+                name: customers-service
+                key: NODE_ENV
+        resources:
+          requests:
+            cpu: 150m
+            memory: 256Mi
+        ports:
+          - containerPort: 3000
+        volumeMounts:
+          - name: customers-service-config
+            mountPath: /app/config
+      nodeSelector:
+        domain: webshops
+      tolerations:
+        - key: "webshops"
+          operator: "Equal"
+          value: "true"
+          effect: "NoSchedule"
+      volumes:
+        - name: customers-service-config
+          configMap:
+            name: customers-service

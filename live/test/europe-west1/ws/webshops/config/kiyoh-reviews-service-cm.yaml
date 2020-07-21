@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+    name: kiyoh-reviews-service
+    namespace: webshops
+    labels:
+        app: kiyoh-reviews-service
+data:
+    development.json: |
+        {
+        "magentoApi":"http://192.168.40.97:3080/v1/magento-api",
+        "dbService": "http://192.168.40.97:3600/v1/magento-db",
+        "kiyohBaseUrlNL": "https://www.kiyoh.nl",
+        "kiyohBaseUrlCOM": "https://www.kiyoh.com"
+        }
+
+    NODE_ENV: test
