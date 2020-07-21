@@ -14,17 +14,17 @@ metadata:
     vault.hashicorp.com/agent-pre-populate-only: "true"
     vault.hashicorp.com/agent-inject-secret-init.sh: "secret/influxdb/mgmt/users"
     vault.hashicorp.com/agent-inject-template-init.sh: |
-      {{- with secret "secret/influxdb/mgmt/users" }}
-        export INFLUXDB_HTTP_AUTH_ENABLED="{{ .Data.INFLUXDB_HTTP_AUTH_ENABLED }}"
-        export INFLUXDB_ADMIN_USER="{{ .Data.INFLUXDB_ADMIN_USER }}"
-        export INFLUXDB_ADMIN_PASSWORD="{{ .Data.INFLUXDB_ADMIN_PASSWORD }}"
-        export INFLUXDB_USER="{{ .Data.INFLUXDB_USER }}"
-        export INFLUXDB_USER_PASSWORD="{{ .Data.INFLUXDB_USER_PASSWORD }}"
-        export INFLUXDB_READ_USER="{{ .Data.INFLUXDB_READ_USER }}"
-        export INFLUXDB_READ_USER_PASSWORD="{{ .Data.INFLUXDB_READ_USER_PASSWORD }}"
-        export INFLUXDB_WRITE_USER="{{ .Data.INFLUXDB_WRITE_USER }}"
-        export INFLUXDB_WRITE_USER_PASSWORD="{{ .Data.INFLUXDB_WRITE_USER_PASSWORD }}"
-      {{- end }}
+      {{- with secret "secret/influxdb/mgmt/users" -}}
+        export INFLUXDB_HTTP_AUTH_ENABLED={{ .Data.INFLUXDB_HTTP_AUTH_ENABLED }}
+        export INFLUXDB_ADMIN_USER={{ .Data.INFLUXDB_ADMIN_USER }}
+        export INFLUXDB_ADMIN_PASSWORD={{ .Data.INFLUXDB_ADMIN_PASSWORD }}
+        export INFLUXDB_USER={{ .Data.INFLUXDB_USER }}
+        export INFLUXDB_USER_PASSWORD={{ .Data.INFLUXDB_USER_PASSWORD }}
+        export INFLUXDB_READ_USER={{ .Data.INFLUXDB_READ_USER }}
+        export INFLUXDB_READ_USER_PASSWORD={{ .Data.INFLUXDB_READ_USER_PASSWORD }}
+        export INFLUXDB_WRITE_USER={{ .Data.INFLUXDB_WRITE_USER }}
+        export INFLUXDB_WRITE_USER_PASSWORD={{ .Data.INFLUXDB_WRITE_USER_PASSWORD }}
+      {{- end -}}
 spec:
   activeDeadlineSeconds: 300
   backoffLimit: 6
