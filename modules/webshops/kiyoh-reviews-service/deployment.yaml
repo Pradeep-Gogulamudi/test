@@ -36,7 +36,7 @@ spec:
           - containerPort: 3000
         volumeMounts:
           - name: kiyoh-reviews-service-config
-            mountPath: /src/config
+            mountPath: /app/src/config
       nodeSelector:
         domain: webshops
       tolerations:
