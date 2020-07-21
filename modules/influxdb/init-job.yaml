@@ -33,6 +33,7 @@ spec:
             export INFLUXDB_WRITE_USER_PASSWORD={{ .Data.INFLUXDB_WRITE_USER_PASSWORD }}
           {{- end -}}
     spec:
+      serviceAccountName: influxdb
       containers:
       - name: influxdb-auth
         image: "appropriate/curl:latest"
@@ -50,6 +51,5 @@ spec:
              "q=CREATE USER \"${INFLUXDB_WRITE_USER}\" WITH PASSWORD '${INFLUXDB_WRITE_USER_PASSWORD}' WITH WRITE PRIVILEGES \
              --data-urlencode \
              "q=CREATE USER \"${INFLUXDB_READ_USER}\" WITH PASSWORD '${INFLUXDB_READ_USER_PASSWORD}' WITH READ PRIVILEGES
-
       restartPolicy: OnFailure
 
