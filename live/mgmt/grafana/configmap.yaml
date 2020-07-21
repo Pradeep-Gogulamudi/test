@@ -43,3 +43,29 @@ data:
         type: file
         options:
         path: /var/lib/grafana/dashboards
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: datasources
+  namespace: grafana
+  labels:
+    app: grafana
+data:
+  datasources.yaml: |
+    apiVersion: 1
+    datasources:
+    - name: Google Cloud Monitoring
+      type: stackdriver
+      access: proxy
+      jsonData:
+        authenticationType: gce
+    - name: InfluxDB
+      type: influxdb
+      access: proxy
+      database: metrics
+      user: $INFLUX_USER
+      password: $INFLUX_PASSWORD
+      url: http://metrics.influxdb.local:8086
+      jsonData:
+        httpMode: GET
