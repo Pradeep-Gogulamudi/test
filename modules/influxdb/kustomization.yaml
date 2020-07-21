@@ -6,6 +6,7 @@ resources:
 - sa.yaml
 - ss.yaml
 - svc.yaml
+- init-job.yaml
 
 configMapGenerator:
 - name: influxdb
