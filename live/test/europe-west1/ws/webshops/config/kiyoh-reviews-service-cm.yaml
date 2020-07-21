@@ -6,7 +6,7 @@ metadata:
     labels:
         app: kiyoh-reviews-service
 data:
-    development.json: |
+    test.json: |
         {
         "magentoApi":"http://192.168.40.97:3080/v1/magento-api",
         "dbService": "http://192.168.40.97:3600/v1/magento-db",
