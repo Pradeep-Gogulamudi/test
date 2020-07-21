@@ -14,7 +14,7 @@ metadata:
     vault.hashicorp.com/agent-pre-populate-only: "true"
     vault.hashicorp.com/agent-inject-secret-init.sh: "secret/influxdb/mgmt/users"
     vault.hashicorp.com/agent-inject-template-init.sh: |
-      {{ with secret "secret/influxdb/mgmt/users" -}}
+      {{- with secret "secret/influxdb/mgmt/users" }}
         export INFLUXDB_HTTP_AUTH_ENABLED="{{ .Data.INFLUXDB_HTTP_AUTH_ENABLED }}"
         export INFLUXDB_ADMIN_USER="{{ .Data.INFLUXDB_ADMIN_USER }}"
         export INFLUXDB_ADMIN_PASSWORD="{{ .Data.INFLUXDB_ADMIN_PASSWORD }}"
