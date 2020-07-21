@@ -8,7 +8,7 @@ metadata:
 data:
     test.json: |
         {
-        "magentoApiService": "http://127.0.0.1:3006/v1/magento-api"
+        "magentoApiService": "http://magento-api-service/v1/magento-api"
         }
 
     NODE_ENV: test

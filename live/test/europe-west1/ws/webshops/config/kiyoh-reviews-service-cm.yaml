@@ -8,8 +8,8 @@ metadata:
 data:
     test.json: |
         {
-        "magentoApi":"http://192.168.40.97:3080/v1/magento-api",
-        "dbService": "http://192.168.40.97:3600/v1/magento-db",
+        "magentoApi":"http://magento-api-service/v1/magento-api",
+        "dbService": "http://db-service/v1/magento-db",
         "kiyohBaseUrlNL": "https://www.kiyoh.nl",
         "kiyohBaseUrlCOM": "https://www.kiyoh.com"
         }
