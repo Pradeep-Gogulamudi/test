@@ -6,7 +6,7 @@ metadata:
     labels:
         app: customers-service
 data:
-    development.json: |
+    test.json: |
         {
         "magentoApiService": "http://127.0.0.1:3006/v1/magento-api"
         }
