@@ -1,5 +1,5 @@
 apiVersion: apps/v1
-kind: StatefulSet
+kind: Deployment
 metadata:
   name: not-important
 spec:
@@ -9,7 +9,7 @@ spec:
         vault.hashicorp.com/auth-path: "auth/test/ws"
         vault.hashicorp.com/tls-skip-verify: "true"
         vault.hashicorp.com/agent-inject: "true"
-        vault.hashicorp.com/role: "test-ws-search"
+        vault.hashicorp.com/role: "test-ws-webshops"
         vault.hashicorp.com/agent-pre-populate-only: "true"
         vault.hashicorp.com/agent-inject-secret-influx: "secret/influxdb/mgmt/users"
         vault.hashicorp.com/agent-inject-template-influx: |
