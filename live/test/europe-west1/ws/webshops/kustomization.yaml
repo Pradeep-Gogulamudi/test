@@ -52,13 +52,17 @@ images:
 - name: webstore-setting-service
   newName: gcr.io/vdxl-mgmt-01/placeholder-app
   newTag: "latest"
+- name: telegraf
+  newName: docker.io/library/telegraf
+  newTag: alpine
+
 commonLabels:
   domain: webshops
   env: test
   region: europe-west1
 
 patches:
-  - path: influx-patch.yaml
+- path: influx-patch.yaml
   target:
     kind: Deployment
     name: varnish
