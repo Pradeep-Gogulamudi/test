@@ -14,8 +14,8 @@ images:
     newName: influxdb
     newTag: 1.8.0-alpine
 
-patches:
-  - path: deployment-patch.yaml
-    target:
-      kind: StatefulSet
-      name: influxdb
+# patches:
+#   - path: deployment-patch.yaml
+#     target:
+#       kind: StatefulSet
+#       name: influxdb

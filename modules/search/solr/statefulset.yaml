@@ -73,6 +73,13 @@ spec:
             - name: telegraf-config
               mountPath: /etc/telegraf/telegraf.conf
               subPath: telegraf.conf
+          env:
+            - name: POD_HOSTNAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+            - name: HOST
+              value: "http://$(POD_HOSTNAME).solr-headless.search.svc.cluster.local:8983"
         - name: solr
           securityContext:
             runAsUser: 8983
