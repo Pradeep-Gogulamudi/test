@@ -25,7 +25,7 @@ images:
   newTag: test
 - name: search-admin-frontend
   newName: gcr.io/vdxl-mgmt-01/search-admin-tool-frontend
-  newTag: test-nginx-cts
+  newTag: prod
 - name: search-di
   newName: gcr.io/vdxl-mgmt-01/search-data-ingest
   newTag: test
