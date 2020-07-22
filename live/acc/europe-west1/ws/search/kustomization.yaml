@@ -12,7 +12,7 @@ images:
   newTag: test
 - name: search-admin-frontend
   newName: gcr.io/vdxl-mgmt-01/search-admin-tool-frontend
-  newTag: test-nginx-cts
+  newTag: acc
 - name: search-di
   newName: gcr.io/vdxl-mgmt-01/search-data-ingest
   newTag: test
@@ -21,16 +21,19 @@ images:
   newTag: 098c1be889f116a0e0d142315ff055a50b2ffb26
 - name: solr
   newName: gcr.io/vdxl-mgmt-01/solr
-  newTag: 8.2.0
+  newTag: "8.2.0"
 - name: solr-backup
   newName: gcr.io/vdxl-mgmt-01/solr-backup
   newTag: "0.4"
 - name: zookeeper
   newName: gcr.io/vdxl-mgmt-01/zookeeper
-  newTag: 3.5.6
+  newTag: "3.5.6"
 - name: firestore-backup
   newName: gcr.io/vdxl-mgmt-01/firestore-backup
   newTag: "0.1"
+- name: telegraf
+  newName: docker.io/library/telegraf
+  newTag: alpine
 
 
 commonLabels:

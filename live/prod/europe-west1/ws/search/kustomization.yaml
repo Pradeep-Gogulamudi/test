@@ -25,13 +25,16 @@ images:
   newTag: test
 - name: search-admin-frontend
   newName: gcr.io/vdxl-mgmt-01/search-admin-tool-frontend
-  newTag: test-nginx-cts
+  newTag: prod
 - name: search-di
   newName: gcr.io/vdxl-mgmt-01/search-data-ingest
   newTag: test
 - name: firestore-backup
   newName: gcr.io/vdxl-mgmt-01/firestore-backup
   newTag: "0.1"
+- name: telegraf
+  newName: docker.io/library/telegraf
+  newTag: alpine
 
 commonLabels:
   domain: search
@@ -39,18 +42,18 @@ commonLabels:
   region: europe-west1
 
 patches:
-  - path: deployment-patch.yaml
-    target:
-      kind: Deployment
-      name: search-di
-  - path: solr-patch.yaml
-    target:
-      kind: StatefulSet
-      name: solr
-  - path: sa-patch.yaml
-    target:
-      kind: ServiceAccount
-      name: search
+- path: deployment-patch.yaml
+  target:
+    kind: Deployment
+    name: search-di
+- path: solr-patch.yaml
+  target:
+    kind: StatefulSet
+    name: solr
+- path: sa-patch.yaml
+  target:
+    kind: ServiceAccount
+    name: search
 - path: influx-patch.yaml
   target:
     kind: StatefulSet
