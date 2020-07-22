@@ -42,18 +42,18 @@ commonLabels:
   region: europe-west1
 
 patches:
-  - path: deployment-patch.yaml
-    target:
-      kind: Deployment
-      name: search-di
-  - path: solr-patch.yaml
-    target:
-      kind: StatefulSet
-      name: solr
-  - path: sa-patch.yaml
-    target:
-      kind: ServiceAccount
-      name: search
+- path: deployment-patch.yaml
+  target:
+    kind: Deployment
+    name: search-di
+- path: solr-patch.yaml
+  target:
+    kind: StatefulSet
+    name: solr
+- path: sa-patch.yaml
+  target:
+    kind: ServiceAccount
+    name: search
 - path: influx-patch.yaml
   target:
     kind: StatefulSet

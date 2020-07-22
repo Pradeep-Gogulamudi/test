@@ -21,13 +21,13 @@ images:
   newTag: 098c1be889f116a0e0d142315ff055a50b2ffb26
 - name: solr
   newName: gcr.io/vdxl-mgmt-01/solr
-  newTag: 8.2.0
+  newTag: "8.2.0"
 - name: solr-backup
   newName: gcr.io/vdxl-mgmt-01/solr-backup
   newTag: "0.4"
 - name: zookeeper
   newName: gcr.io/vdxl-mgmt-01/zookeeper
-  newTag: 3.5.6
+  newTag: "3.5.6"
 - name: firestore-backup
   newName: gcr.io/vdxl-mgmt-01/firestore-backup
   newTag: "0.1"
