@@ -10,6 +10,9 @@ images:
 - name: varnish
   newName: gcr.io/vdxl-mgmt-01/varnish
   newTag: "6.4.0-alpine-dynamic"
+- name: varnish-exporter
+  newName: gcr.io/vdxl-mgmt-01/varnish-exporter
+  newTag: "1.5.2"
 - name: gcr.io/vdxl-mgmt-01/webshops-app
   newName: gcr.io/vdxl-mgmt-01/webshops-app
   newTag: "1007201544"

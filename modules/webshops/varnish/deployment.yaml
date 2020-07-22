@@ -24,6 +24,21 @@ spec:
             - name: telegraf-config
               mountPath: /etc/telegraf/telegraf.conf
               subPath: telegraf.conf
+# This is a slightly hacky way of exposing varnish metrics outside the container.
+# we are using a grafana plugin sidecar to pull the local metrics from a shared volume.
+# we then scrape the endpoint of the grafana plugin with telegraf to push to influx.
+        - name: exporter
+          image: varnish-exporter
+          imagePullPolicy: Always
+          command:
+          - /usr/local/bin/prometheus_varnish_exporter
+          ports:
+          - name: metrics
+            containerPort: 9131
+          volumeMounts:
+          - name: var
+            mountPath: /var/lib/varnish
+
         - name: varnish
           env:
             - name: ENV
@@ -53,6 +68,8 @@ spec:
           volumeMounts:
             - name: varnish-config
               mountPath: /usr/local/etc/varnish
+            - name: var
+              mountPath: /var/lib/varnish
       nodeSelector:
         domain: webshops
       tolerations:
@@ -66,3 +83,5 @@ spec:
       - name: varnish-config
         configMap:
           name: varnish-cm
+      - name: var
+        emptyDir: {}
