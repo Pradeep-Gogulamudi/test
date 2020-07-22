@@ -17,3 +17,4 @@
             password = "${INFLUX_PASSWORD}"
             [[inputs.prometheus]]
             urls = ["http://localhost:9131/metrics"]
+            metric_version = 2
