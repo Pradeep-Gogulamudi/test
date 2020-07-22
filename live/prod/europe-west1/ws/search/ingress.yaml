@@ -50,6 +50,17 @@ spec:
       passHostHeader: true
       port: 80
   - kind: Rule
+    match: Host(`search-prod.vdxl.cts-gcp.com`) && PathPrefix(`/api-test`)
+    middlewares:
+    - name: search-rewrite-prod
+    - name: ipwhitelist
+      namespace: default
+    namespace: search
+    services:
+    - name: search-admin-backend
+      passHostHeader: true
+      port: 80
+  - kind: Rule
     match: Host(`search-prod.vdxl.cts-gcp.com`) && PathPrefix(`/api-prod`)
     middlewares:
     - name: search-rewrite-prod
