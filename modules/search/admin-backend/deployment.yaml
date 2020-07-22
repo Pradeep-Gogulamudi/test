@@ -36,6 +36,20 @@ spec:
               cpu: 0.5
           ports:
             - containerPort: 5000
+          livenessProbe:
+            httpGet:
+              port: 5000
+              path: /v1/status
+            initialDelaySeconds: 60
+            periodSeconds: 30
+            timeoutSeconds: 2
+          readinessProbe:
+            httpGet:
+              port: 5000
+              path: /v1/status
+            initialDelaySeconds: 60
+            periodSeconds: 60
+            timeoutSeconds: 10
           volumeMounts:
             - name: search-config
               mountPath: /app/config
