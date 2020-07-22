@@ -8,6 +8,7 @@ metadata:
 data:
     test.json: |
         {
+        #apmserverurl
         "magentoApiService": "http://magento-api-service/v1/magento-api"
         }
 

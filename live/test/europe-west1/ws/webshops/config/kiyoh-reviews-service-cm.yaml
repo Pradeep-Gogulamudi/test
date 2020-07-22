@@ -8,6 +8,7 @@ metadata:
 data:
     test.json: |
         {
+        #apm server
         "magentoApi":"http://magento-api-service/v1/magento-api",
         "dbService": "http://db-service/v1/magento-db",
         "kiyohBaseUrlNL": "https://www.kiyoh.nl",
