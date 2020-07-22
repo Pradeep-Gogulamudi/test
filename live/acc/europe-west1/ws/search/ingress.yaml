@@ -74,7 +74,7 @@ spec:
   - kind: Rule
     match: Host(`search-acc.vdxl.cts-gcp.com`) && PathPrefix(`/api-test`)
     middlewares:
-    - name: search-rewrite-acc
+    - name: search-rewrite-test
     namespace: search
     services:
     - name: search-admin-backend
@@ -83,7 +83,7 @@ spec:
   - kind: Rule
     match: Host(`search-acc.vdxl.cts-gcp.com`) && PathPrefix(`/api-prod`)
     middlewares:
-    - name: search-rewrite-acc
+    - name: search-rewrite-prod
     namespace: search
     services:
     - name: search-admin-backend
@@ -129,11 +129,21 @@ spec:
 apiVersion: traefik.containo.us/v1alpha1
 kind: Middleware
 metadata:
-  name: search-rewrite-acc
+  name: search-rewrite-test
   namespace: search
 spec:
   replacePathRegex:
-    regex: ^/api-acc/(.*)
+    regex: ^/api-test/(.*)
+    replacement: /$1
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: search-rewrite-prod
+  namespace: search
+spec:
+  replacePathRegex:
+    regex: ^/api-prod/(.*)
     replacement: /$1
 ---
 apiVersion: traefik.containo.us/v1alpha1

@@ -52,7 +52,7 @@ spec:
   - kind: Rule
     match: Host(`search-prod.vdxl.cts-gcp.com`) && PathPrefix(`/api-test`)
     middlewares:
-    - name: search-rewrite-prod
+    - name: search-rewrite-test
     - name: ipwhitelist
       namespace: default
     namespace: search
@@ -107,6 +107,16 @@ spec:
   replacePathRegex:
     regex: ^/api/(.*)
     replacement: /$
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: search-rewrite-prod
+  namespace: search
+spec:
+  replacePathRegex:
+    regex: ^/api-test/(.*)
+    replacement: /$1
 ---
 apiVersion: traefik.containo.us/v1alpha1
 kind: Middleware
