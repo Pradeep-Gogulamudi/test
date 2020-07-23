@@ -10,7 +10,7 @@ images:
   newTag: "0.8"
 - name: nfs-backup
   newName: gcr.io/vdxl-mgmt-01/nfs-backup
-  newTag: "0.1"
+  newTag: "0.2"
 
 commonLabels:
   env: test
