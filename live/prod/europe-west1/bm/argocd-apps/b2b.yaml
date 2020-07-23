@@ -9,13 +9,3 @@ spec:
   source:
     path: live/prod/europe-west1/bm/b2b
 
-  # Sync policy automatic for prod environment
-  syncPolicy:
-    automated:
-      prune: true
-  ignoreDifferences:
-  - group: apps
-    kind: Deployment
-    jsonPointers:
-    - /spec/replicas
-
