@@ -38,8 +38,8 @@ images:
   newName: gcr.io/vdxl-mgmt-01/kiyoh-reviews-service
   newTag: test
 - name: onsite-search-service
-  newName: gcr.io/vdxl-mgmt-01/placeholder-app
-  newTag: "latest"
+  newName: gcr.io/vdxl-mgmt-01/onsite-search-service
+  newTag: test
 - name: product-offer-service
   newName: gcr.io/vdxl-mgmt-01/placeholder-app
   newTag: "latest"
