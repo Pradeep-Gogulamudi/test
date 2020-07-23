@@ -17,6 +17,13 @@ spec:
         spec:
           restartPolicy: OnFailure
           serviceAccountName: search
+          nodeSelector:
+            domain: search
+          tolerations:
+            - key: "search"
+              operator: "Equal"
+              value: "true"
+              effect: "NoSchedule"
           containers:
             - name: firestore-backup
               imagePullPolicy: Always

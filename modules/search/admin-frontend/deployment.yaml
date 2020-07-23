@@ -20,6 +20,13 @@ spec:
         name: search-admin-frontend
     spec:
       serviceAccountName: search
+      nodeSelector:
+        domain: search
+      tolerations:
+        - key: "search"
+          operator: "Equal"
+          value: "true"
+          effect: "NoSchedule"
       containers:
         - name: search-admin-frontend
           imagePullPolicy: Always

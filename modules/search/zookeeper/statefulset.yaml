@@ -29,6 +29,13 @@ spec:
       securityContext:
         fsGroup: 1000
       serviceAccountName: search
+      nodeSelector:
+        domain: search
+      tolerations:
+        - key: "search"
+          operator: "Equal"
+          value: "true"
+          effect: "NoSchedule"
       containers:
         - name: telegraf
           image: telegraf

@@ -14,7 +14,7 @@ spec:
   # Only permit applications to deploy to the namespace
   destinations:
   - namespace: webshops
-    server: https://35.241.209.165
+    server: https://34.76.180.23
   - group: 'rbac.authorization.k8s.io'
     kind: '*'
 

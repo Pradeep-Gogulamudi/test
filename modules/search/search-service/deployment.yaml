@@ -19,6 +19,13 @@ spec:
         name: search-service
     spec:
       serviceAccountName: search
+      nodeSelector:
+        domain: search
+      tolerations:
+        - key: "search"
+          operator: "Equal"
+          value: "true"
+          effect: "NoSchedule"
       containers:
         - name: search-service
           env:

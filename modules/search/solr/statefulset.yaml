@@ -24,6 +24,13 @@ spec:
       securityContext:
         fsGroup: 8983
       serviceAccountName: search
+      nodeSelector:
+        domain: search
+      tolerations:
+        - key: "search"
+          operator: "Equal"
+          value: "true"
+          effect: "NoSchedule"
       terminationGracePeriodSeconds: 180
       initContainers:
         - name: check-zk

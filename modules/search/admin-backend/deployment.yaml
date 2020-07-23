@@ -20,6 +20,13 @@ spec:
         name: search-admin-backend
     spec:
       serviceAccountName: search
+      nodeSelector:
+        domain: search
+      tolerations:
+        - key: "search"
+          operator: "Equal"
+          value: "true"
+          effect: "NoSchedule"
       containers:
         - name: search-admin-backend
           env:
