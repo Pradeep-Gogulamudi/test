@@ -1,4 +1,4 @@
-apiVersion: apps/v1 
+apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: webshops-app-service
@@ -7,7 +7,7 @@ spec:
   selector:
     matchLabels:
       app: webshops-app-service
-  replicas: 1 
+  replicas: 1
   template:
     metadata:
         name: webshops-app-service
@@ -15,6 +15,7 @@ spec:
           app: webshops-app-service
           name: webshops-app-service
     spec:
+<<<<<<< HEAD
       serviceAccountName:  webshops
       containers:
       - name: nginx
@@ -23,20 +24,55 @@ spec:
         resources: {}
         ports:
         - containerPort: 3000
+=======
+      serviceAccountName: webshops
+      containers:
+      - name: webshop-app-service
+        image: webshops-app-service
+        imagePullPolicy: Always
+        resources:
+          limits:
+            cpu: 250m
+            memory: "1000Mi"
+          requests:
+            cpu: 100m
+            memory: "200Mi"
+        ports:
+        - containerPort: 3000
+          name: webshop-app-service
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /v1/status
+            port: 3000
+            scheme: HTTP
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 3
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /v1/status
+            port: 3000
+            scheme: HTTP
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 3
+>>>>>>> dsmillie/was-pwa
         env:
           - name: NODE_ENV
             valueFrom:
               configMapKeyRef:
-                name: webshops-app-service-cm
+                name: webshops-app-service
                 key: NODE_ENV
         volumeMounts:
           - name: web-app-config
-            mountPath: /app/production.json
-            subPath: production.json
+            mountPath: /app/test.json
+            subPath: test.json
       volumes:
         - name: web-app-config
           configMap:
-            name: webshops-app-service-cm                     
+            name: webshops-app-service
       nodeSelector:
         domain: webshops
       tolerations:

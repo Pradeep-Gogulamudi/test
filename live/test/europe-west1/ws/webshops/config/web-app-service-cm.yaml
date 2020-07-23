@@ -1,0 +1,245 @@
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: webshops-app-service-cm
+  namespace: webshops
+  labels:
+    app: webshops-app-service
+data:
+    NODE_ENV: test
+    test.json |
+      {
+        "server": {
+          "port": 3000
+        },
+        "magento": {
+          "stores": {
+            "1": {
+              "host": "pwa.webshops-app.vidaxl.de",
+              "locale": "de_de",
+              "sales_office": "0301",
+              "sales_organization": "3001"
+            },
+            "2": {
+              "host": "pwa.webshops-app.vidaxl.fr",
+              "locale": "fr_fr",
+              "sales_office": "0302",
+              "sales_organization": "3003"
+            },
+            "3": {
+              "host": "pwa.webshops-app.vidaxl.nl",
+              "locale": "nl_nl",
+              "sales_office": "0303",
+              "sales_organization": "3002"
+            },
+            "5": {
+              "host": "pwa.webshops-app.vidaxl.it",
+              "locale": "it_it",
+              "sales_office": "0305",
+              "sales_organization": "3003"
+            },
+            "6": {
+              "host": "pwa.webshops-app.vidaxl.co.uk",
+              "locale": "en_gb",
+              "sales_office": "0306",
+              "sales_organization": "3003"
+            },
+            "7": {
+              "host": "pwa.webshops-app.vidaxl.com",
+              "locale": "sv_se",
+              "sales_office": "0307",
+              "sales_organization": "3003"
+            },
+            "24": {
+              "host": "pwa.webshops-app.vidaxl.com.au",
+              "locale": "en_au",
+              "sales_office": "3016",
+              "sales_organization": "4000"
+            },
+            "25": {
+              "host": "pwa.webshops-app.vidaxl.at",
+              "locale": "de_at",
+              "sales_office": "3009",
+              "sales_organization": "3001"
+            },
+            "26": {
+              "host": "pwa.webshops-app.nl.vidaxl.be",
+              "locale": "nl_be",
+              "sales_office": "0303",
+              "sales_organization": "3002",
+              "sales_group": "521"
+            },
+            "27": {
+              "host": "pwa.webshops-app.fr.vidaxl.be",
+              "locale": "fr_be",
+              "sales_office": "0303",
+              "sales_organization": "3002",
+              "sales_group": "520"
+            },
+            "28": {
+              "host": "pwa.webshops-app.vidaxl.pl",
+              "locale": "pl_pl",
+              "sales_office": "3023",
+              "sales_organization": "3001"
+            },
+            "29": {
+              "host": "pwa.webshops-app.vidaxl.es",
+              "locale": "es_es",
+              "sales_office": "3018",
+              "sales_organization": "3003"
+            },
+            "30": {
+              "host": "pwa.webshops-app.fr.vidaxl.ch",
+              "locale": "fr_ch",
+              "sales_office": "0323",
+              "sales_organization": "3103",
+              "sales_group": "502"
+            },
+            "31": {
+              "host": "pwa.webshops-app.de.vidaxl.ch",
+              "locale": "de_ch",
+              "sales_office": "0323",
+              "sales_organization": "3103",
+              "sales_group": "501"
+            },
+            "32": {
+              "host": "pwa.webshops-app.vidaxl.pt",
+              "locale": "pt_pt",
+              "sales_office": "3024",
+              "sales_organization": "3003"
+            },
+            "33": {
+              "host": "pwa.webshops-app.vidaxl.gr",
+              "locale": "el_gr",
+              "sales_office": "3020",
+              "sales_organization": "3003"
+            },
+            "34": {
+              "host": "pwa.webshops-app.vidaxl.dk",
+              "locale": "da_dk",
+              "sales_office": "3017",
+              "sales_organization": "3001"
+            },
+            "35": {
+              "host": "pwa.webshops-app.vidaxl.ie",
+              "locale": "en_ie",
+              "sales_office": "3027",
+              "sales_organization": "3003"
+            },
+            "36": {
+              "host": "pwa.webshops-app.vidaxl.fi",
+              "locale": "fi_fi",
+              "sales_office": "3019",
+              "sales_organization": "3001"
+            },
+            "37": {
+              "host": "pwa.webshops-app.vidaxl.hu",
+              "locale": "hu_hu",
+              "sales_office": "3021",
+              "sales_organization": "3001"
+            },
+            "38": {
+              "host": "pwa.webshops-app.vidaxl.no",
+              "locale": "nb_no",
+              "sales_office": "3035",
+              "sales_organization": "3003"
+            },
+            "39": {
+              "host": "pwa.webshops-app.vidaxl.cz",
+              "locale": "cs_cz",
+              "sales_office": "3015",
+              "sales_organization": "3001"
+            },
+            "40": {
+              "host": "pwa.webshops-app.vidaxl.ro",
+              "locale": "ro_ro",
+              "sales_office": "3025",
+              "sales_organization": "3001"
+            },
+            "41": {
+              "host": "pwa.webshops-app.vidaxl.bg",
+              "locale": "bg_bg",
+              "sales_office": "3012",
+              "sales_organization": "3001"
+            },
+            "42": {
+              "host": "pwa.webshops-app.vidaxl.sk",
+              "locale": "sk_sk",
+              "sales_office": "3029",
+              "sales_organization": "3001"
+            },
+            "43": {
+              "host": "pwa.webshops-app.vidaxl.hr",
+              "locale": "hr_hr",
+              "sales_office": "3030",
+              "sales_organization": "3001"
+            },
+            "44": {
+              "host": "pwa.webshops-app.vidaxl.si",
+              "locale": "sl_si",
+              "sales_office": "3034",
+              "sales_organization": "3001"
+            },
+            "45": {
+              "host": "pwa.webshops-app.vidaxl.it",
+              "locale": "lt_lt",
+              "sales_office": "3022",
+              "sales_organization": "3001"
+            },
+            "46": {
+              "host": "pwa.webshops-app.vidaxl.ee",
+              "locale": "et_ee",
+              "sales_office": "3032",
+              "sales_organization": "3001"
+            },
+            "47": {
+              "host": "pwa.webshops-app.vidaxl.lv",
+              "locale": "lv_lv",
+              "sales_office": "3033",
+              "sales_organization": "3001"
+            },
+            "48": {
+              "host": "pwa.webshops-app.vidaxl.com",
+              "locale": "en_us",
+              "sales_office": "3036",
+              "sales_organization": "6100"
+            }
+          }
+        },
+        "services": {
+          "webstoreSetting": "http://webstore-setting.webshops.svc.cluster.local/v1",
+          "onsiteSearch": "http://127.0.0.1:3007/v1/search",
+          "productCatalog": "http://product-catalog.webshops.svc.cluster.local/v1/product_catalog",
+          "kiyohReviews": "http://kiyoh-reviews.webshops.svc.cluster.local/v1/kiyoh/",
+          "customerService": "http://customer-service.webshops.svc.cluster.local/v1",
+          "auctionService": "http://auctionService.webshops.svc.cluster.local/v1",
+          "productOfferService": "http://product-offer-service.webshops.svc.cluster.local/v1/product-offers",
+          "shopService": "http://shop-service.webshops.svc.cluster.local/api",
+          "proxyService": "http://webshops-varnish.webshops.svc.cluster.local",
+          "checkoutService": "http://checkout-service.webshops.svc.cluster.local/v1/stores",
+          "openAuthService": {
+            "client_id": "",
+            "client_secret": "",
+            "type": "",
+            "scope": "",
+            "baseUri": "",
+            "useFirebase": false,
+            "firebaseUri": "",
+            "firebaseWhitelist":[],
+            "newCustomerAnchor": ""
+          }
+        },
+        "wss": ""
+      }
+
+
+
+#"wss": "https://wss.vidaxl.com" WSS site addr
+# newCustomerAnchor 2020-04-10
+# FirebaseUri http://localhost:3000/v1/oauth
+# "baseUri": "http://192.168.40.61:3013/api/oauth"
+# "scope": "magento_customer"
+# type": "magento"
+# "client_secret": "4a8e5b4ccbc67a990200a7bc3df3dd44"
+# "client_id": "vidaxl-magento-test"

@@ -17,8 +17,8 @@ images:
   newName: gcr.io/vdxl-mgmt-01/webshops-app
   newTag: "1007201544"
 - name: webshops-app-service
-  newName: gcr.io/vdxl-mgmt-01/placeholder-app
-  newTag: "latest"
+  newName: gcr.io/vdxl-mgmt-01/webshops-app-svc
+  newTag: "test"
 - name: adyen-service
   newName: gcr.io/vdxl-mgmt-01/placeholder-app
   newTag: "latest"

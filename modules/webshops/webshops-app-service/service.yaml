@@ -3,9 +3,10 @@ kind: Service
 metadata:
   name: webshops-app-service
 spec:
-  type: NodePort 
+  type: NodePort
   ports:
     - targetPort: 3000
-      port: 3000
+      port: 8080
+      name: webshop-app-service
   selector:
     app: webshops-app-service
