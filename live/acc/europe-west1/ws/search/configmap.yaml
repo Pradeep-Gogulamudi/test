@@ -124,7 +124,6 @@ metadata:
     app: search-di
 data:
     NODE_ENV: acc
-    BEAM_EXTRA_ARGS: "--environment cloud --service_account_email search-europe-west1@vdxl-acc-shared-ws-01.iam.gserviceaccount.com"
     search-data-ingest-cloud.ini: |-
         [gcp]
         #project=vdxl-acc-ws-search-01

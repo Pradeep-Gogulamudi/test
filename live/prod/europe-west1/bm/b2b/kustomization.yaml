@@ -8,6 +8,8 @@ resources:
 
 commonLabels:
   env: prod
+  domain: b2b
+  region: europe-west1
 
 patches:
 - path: serviceaccount-patch.yaml

@@ -28,11 +28,6 @@ spec:
                 configMapKeyRef:
                   name: search-cm-di
                   key: NODE_ENV
-            - name: BEAM_EXTRA_ARGS
-              valueFrom:
-                configMapKeyRef:
-                  name: search-cm-di
-                  key: BEAM_EXTRA_ARGS
           image: search-di
           imagePullPolicy: Always
           resources:
