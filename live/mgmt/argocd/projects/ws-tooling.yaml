@@ -14,7 +14,7 @@ spec:
   # Only permit applications to deploy to the namespace
   destinations:
   - namespace: '*'
-    server: https://34.77.64.215
+    server: https://35.241.209.165
 
   # Deny all cluster-scoped resources from being created, except for Namespace
   clusterResourceWhitelist:
