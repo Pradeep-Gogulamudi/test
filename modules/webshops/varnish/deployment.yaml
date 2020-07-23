@@ -25,9 +25,12 @@ spec:
               mountPath: /etc/telegraf/telegraf.conf
               subPath: telegraf.conf
 # This is a slightly hacky way of exposing varnish metrics outside the container.
-# we are using a grafana plugin sidecar to pull the local metrics from a shared volume.
+# we are using a prometheus plugin sidecar to pull the local metrics from a shared volume.
 # we then scrape the endpoint of the grafana plugin with telegraf to push to influx.
         - name: exporter
+          env:
+            - name: VSM_NOPID
+              value: 1
           image: varnish-exporter
           imagePullPolicy: Always
           command:
