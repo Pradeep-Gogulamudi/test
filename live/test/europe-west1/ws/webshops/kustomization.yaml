@@ -13,7 +13,7 @@ images:
 - name: varnish-exporter
   newName: gcr.io/vdxl-mgmt-01/varnish-exporter
   newTag: "1.5.2"
-- name: gcr.io/vdxl-mgmt-01/webshops-app
+- name: webshops-app
   newName: gcr.io/vdxl-mgmt-01/webshops-app
   newTag: "1007201544"
 - name: webshops-app-service

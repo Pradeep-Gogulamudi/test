@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: webshops-app
-          image: gcr.io/vdxl-mgmt-01/webshops-app
+          image: webshops-app
           resources:
             # set inline with cluster size 8cpu 32gb allows upto 32 instances per node at max util.
             limits:
