@@ -4,7 +4,7 @@ metadata:
   name: varnish
   namespace: webshops
 spec:
-  replicas: 3
+  replicas: 1
   selector:
     matchLabels:
       app: varnish
@@ -17,35 +17,35 @@ spec:
     spec:
       serviceAccountName: webshops
       containers:
-        - name: telegraf
-          image: telegraf
-          imagePullPolicy: Always
-          volumeMounts: 
-            - name: telegraf-config
-              mountPath: /etc/telegraf/telegraf.conf
-              subPath: telegraf.conf
-        - name: exporter
-          env:
-            - name: VSM_NOPID
-              value: 1
-          image: varnish-exporter
-          imagePullPolicy: Always
-          livenessProbe:
-            tcpSocket:
-              port: 9131
-          readinessProbe:
-            exec:
-              command:
-              - /usr/bin/varnishadm
-              - "ping"
-          command:
-          - /usr/local/bin/prometheus_varnish_exporter
-          ports:
-          - name: metrics
-            containerPort: 9131
-          volumeMounts:
-          - name: var
-            mountPath: /var/lib/varnish
+        # - name: telegraf
+        #   image: telegraf
+        #   imagePullPolicy: Always
+        #   volumeMounts: 
+        #     - name: telegraf-config
+        #       mountPath: /etc/telegraf/telegraf.conf
+        #       subPath: telegraf.conf
+        # - name: exporter
+        #   env:
+        #     - name: VSM_NOPID
+        #       value: 1
+        #   image: varnish-exporter
+        #   imagePullPolicy: Always
+        #   livenessProbe:
+        #     tcpSocket:
+        #       port: 9131
+        #   readinessProbe:
+        #     exec:
+        #       command:
+        #       - /usr/bin/varnishadm
+        #       - "ping"
+        #   command:
+        #   - /usr/local/bin/prometheus_varnish_exporter
+        #   ports:
+        #   - name: metrics
+        #     containerPort: 9131
+        #   volumeMounts:
+        #   - name: var
+        #     mountPath: /var/lib/varnish
         - name: varnish
           env:
             - name: ENV
