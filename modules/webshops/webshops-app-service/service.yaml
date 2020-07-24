@@ -7,6 +7,6 @@ spec:
   ports:
     - targetPort: 3000
       port: 8080
-      name: webshop-app-service
+      name: ws-app-svc
   selector:
     app: webshops-app-service

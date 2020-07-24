@@ -29,7 +29,7 @@ spec:
             memory: "200Mi"
         ports:
         - containerPort: 3000
-          name: webshop-app-service
+          name: ws-app-svc
         livenessProbe:
           failureThreshold: 3
           httpGet:
