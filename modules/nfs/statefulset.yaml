@@ -22,6 +22,11 @@ spec:
       securityContext:
         fsGroup: 8983
       serviceAccountName: nfs
+      tolerations:
+      - key: "search"
+        operator: "Equal"
+        value: "true"
+        effect: "NoSchedule"
       containers:
         - name: nfs
           securityContext:
