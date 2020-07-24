@@ -21,6 +21,8 @@ spec:
       containers:
       - name: varnish
         env:
+          - name: VSM_NOPID
+            value: "1"
           - name: ENV
             valueFrom:
               configMapKeyRef:
@@ -51,13 +53,13 @@ spec:
             mountPath: /usr/local/etc/varnish
           - name: var
             mountPath: /var/lib/varnish
-      - name: telegraf
-        image: telegraf
-        imagePullPolicy: Always
-        volumeMounts: 
-          - name: telegraf-config
-            mountPath: /etc/telegraf/telegraf.conf
-            subPath: telegraf.conf
+      # - name: telegraf
+      #   image: telegraf
+      #   imagePullPolicy: Always
+      #   volumeMounts: 
+      #     - name: telegraf-config
+      #       mountPath: /etc/telegraf/telegraf.conf
+      #       subPath: telegraf.conf
       - name: exporter
         env:
           - name: VSM_NOPID
