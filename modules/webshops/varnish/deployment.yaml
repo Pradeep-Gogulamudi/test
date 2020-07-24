@@ -27,12 +27,21 @@ spec:
 # This is a slightly hacky way of exposing varnish metrics outside the container.
 # we are using a prometheus plugin sidecar to pull the local metrics from a shared volume.
 # we then scrape the endpoint of the grafana plugin with telegraf to push to influx.
+# Varnish has no build it way to expose its metrics via a http endpoint
         - name: exporter
           env:
             - name: VSM_NOPID
               value: 1
           image: varnish-exporter
           imagePullPolicy: Always
+          livenessProbe:
+            tcpSocket:
+              port: 9131
+          readinessProbe:
+            exec:
+              command:
+              - /usr/bin/varnishadm
+              - "ping"
           command:
           - /usr/local/bin/prometheus_varnish_exporter
           ports:
@@ -64,6 +73,7 @@ spec:
               - "ping"
           readinessProbe:
             httpGet:
+              scheme: "HTTP"
               path: /healthcheck
               port: 80
           ports:
