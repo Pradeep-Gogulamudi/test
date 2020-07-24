@@ -16,32 +16,32 @@ spec:
         name: webshops-app
     spec:
       containers:
-        - name: webshops-app
-          image: webshops-app
-          resources:
-            # set inline with cluster size 8cpu 32gb allows upto 32 instances per node at max util.
-            limits:
-              cpu: 250m
-              memory: "1000Mi"
-            requests:
-              cpu: 100m
-              memory: "200Mi"
-          livenessProbe:
-            tcpSocket:
-              port: 3000
-            initialDelaySeconds: 5
-            periodSeconds: 10
-          readinessProbe:
-            failureThreshold: 5
-            httpGet:
-              path: /login
-              port: 3000
-              scheme: HTTP
-            periodSeconds: 30
-            successThreshold: 1
-            timeoutSeconds: 20
-          ports:
-            - containerPort: 3000
+      - name: webshops-app
+        image: webshops-app
+        resources:
+          # set inline with cluster size 8cpu 32gb allows upto 32 instances per node at max util.
+          limits:
+            cpu: 250m
+            memory: "1000Mi"
+          requests:
+            cpu: 100m
+            memory: "200Mi"
+        livenessProbe:
+          tcpSocket:
+            port: 3000
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        readinessProbe:
+          failureThreshold: 5
+          httpGet:
+            path: /login
+            port: 3000
+            scheme: HTTP
+          periodSeconds: 30
+          successThreshold: 1
+          timeoutSeconds: 20
+        ports:
+          - containerPort: 3000
       nodeSelector:
         domain: webshops
       tolerations:
