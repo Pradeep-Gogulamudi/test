@@ -31,7 +31,7 @@ images:
 - name: customers-service
   newName: gcr.io/vdxl-mgmt-01/customers-service
   newTag: test
-- name: delivery-service
+- name: delivery-options-service
   newName: gcr.io/vdxl-mgmt-01/placeholder-app
   newTag: "latest"
 - name: kiyoh-reviews-service
@@ -52,7 +52,7 @@ images:
 - name: webshops-verification-service
   newName: gcr.io/vdxl-mgmt-01/placeholder-app
   newTag: "latest"
-- name: webstore-setting-service
+- name: webstore-settings-service
   newName: gcr.io/vdxl-mgmt-01/placeholder-app
   newTag: "latest"
 - name: telegraf

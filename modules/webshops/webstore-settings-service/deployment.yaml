@@ -3,7 +3,7 @@ kind: Deployment
 metadata:
   labels:
     domain: webshops
-  name: webstore-setting-service
+  name: webstore-settings-service
   namespace: webshops
 spec:
   replicas: 1
@@ -16,8 +16,8 @@ spec:
         domain: webshops
     spec:
       containers:
-      - image: webstore-setting-service
-        name: webstore-setting-service
+      - image: webstore-settings-service
+        name: webstore-settings-service
         resources:
           requests:
             cpu: 150m

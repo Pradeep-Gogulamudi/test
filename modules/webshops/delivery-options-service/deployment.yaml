@@ -3,7 +3,7 @@ kind: Deployment
 metadata:
   labels:
     domain: webshops
-  name: delivery-service
+  name: delivery-options-service
   namespace: webshops
 spec:
   replicas: 1
@@ -16,8 +16,8 @@ spec:
         domain: webshops
     spec:
       containers:
-      - image: delivery-service
-        name: delivery-service
+      - image: delivery-options-service
+        name: delivery-options-service
         resources:
           requests:
             cpu: 150m

@@ -6,7 +6,7 @@ metadata:
     domain: webshops
     env: test
     region: europe-west1
-  name: delivery-service
+  name: webstore-settings-service
   namespace: webshops
 spec:
   ports:
@@ -17,4 +17,3 @@ spec:
     domain: webshops
     env: test
     region: europe-west1
-
