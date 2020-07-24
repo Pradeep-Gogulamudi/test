@@ -22,9 +22,9 @@ images:
 - name: adyen-service
   newName: gcr.io/vdxl-mgmt-01/placeholder-app
   newTag: "latest"
-- name: auction-service
-  newName: gcr.io/vdxl-mgmt-01/placeholder-app
-  newTag: "latest"
+- name: auctions-service
+  newName: gcr.io/vdxl-mgmt-01/auctions-service
+  newTag: test
 - name: bestsellers-service
   newName: gcr.io/vdxl-mgmt-01/placeholder-app
   newTag: "latest"

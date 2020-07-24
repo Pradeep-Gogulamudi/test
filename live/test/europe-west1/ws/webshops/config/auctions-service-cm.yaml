@@ -1,0 +1,144 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+    name: auctions-service
+    namespace: webshops
+    labels:
+        app: auctions-service
+data:
+    test.json: |
+        {
+        "magento":{
+            "services": {
+                "apiService" : "http://192.168.40.112:4012/v1/magento-api",
+                "dbService" : "http://192.168.40.57:3012/v1/magento-db"
+            },
+            "ip": "127.0.0.1"
+            },
+        "stores":{
+            "de_de": {
+                "baseUrl": "http://vidaxl-de.local",
+                "storeId": 1
+            },
+            "fr_fr": {
+                "baseUrl": "http://vidaxl-fr.local",
+                "storeId": 2
+            },
+            "nl_nl": {
+                "baseUrl": "http://vidaxl-nl.local",
+                "storeId": 3
+            },
+            "it_it": {
+                "baseUrl": "http://vidaxl-it.local",
+                "storeId": 5
+            },
+            "en_gb": {
+                "baseUrl": "http://vidaxl-uk.local",
+                "storeId": 6
+            },
+            "sv_se": {
+                "baseUrl": "http://vidaxl-se.local",
+                "storeId": 7
+            },
+            "en_au": {
+                "baseUrl": "http://vidaxl-au.local",
+                "storeId": 24
+            },
+            "de_at": {
+                "baseUrl": "http://vidaxl-at.local",
+                "storeId": 25
+            },
+            "nl_be": {
+                "baseUrl": "http://nl.vidaxl-be.local",
+                "storeId": 26
+            },
+            "fr_be": {
+                "baseUrl": "http://fr.vidaxl-be.local",
+                "storeId": 27
+            },
+            "pl_pl": {
+                "baseUrl": "http://vidaxl-pl.local",
+                "storeId": 28
+            },
+            "es_es": {
+                "baseUrl": "http://vidaxl-es.local",
+                "storeId": 29
+            },
+            "fr_ch": {
+                "baseUrl": "http://fr.vidaxl-ch.local",
+                "storeId": 30
+            },
+            "de_ch": {
+                "baseUrl": "http://de.vidaxl-ch.local",
+                "storeId": 31
+            },
+            "pt_pt": {
+                "baseUrl": "http://vidaxl-pt.local",
+                "storeId": 32
+            },
+            "el_gr": {
+                "baseUrl": "http://vidaxl-gr.local",
+                "storeId": 33
+            },
+            "da_dk": {
+                "baseUrl": "http://vidaxl-dk.local",
+                "storeId": 34
+            },
+            "en_ie": {
+                "baseUrl": "http://vidaxl-ie.local",
+                "storeId": 35
+            },
+            "fi_fi": {
+                "baseUrl": "http://vidaxl-fi.local",
+                "storeId": 36
+            },
+            "hu_hu": {
+                "baseUrl": "http://vidaxl-hu.local",
+                "storeId": 37
+            },
+            "nb_no": {
+                "baseUrl": "http://vidaxl-no.local",
+                "storeId": 38
+            },
+            "cs_cz": {
+                "baseUrl": "http://vidaxl-cz.local",
+                "storeId": 39
+            },
+            "ro_ro": {
+                "baseUrl": "http://vidaxl-ro.local",
+                "storeId": 40
+            },
+            "bg_bg": {
+                "baseUrl": "http://vidaxl-bge.local",
+                "storeId": 41
+            },
+            "sk_sk": {
+                "baseUrl": "http://vidaxl-sk.local",
+                "storeId": 42
+            },
+            "hr_hr": {
+                "baseUrl": "http://vidaxl-hr.local",
+                "storeId": 43
+            },
+            "sl_si": {
+                "baseUrl": "http://vidaxl-si.local",
+                "storeId": 44
+            },
+            "lt_lt": {
+                "baseUrl": "http://vidaxl-lt.local",
+                "storeId": 45
+            },
+            "et_ee": {
+                "baseUrl": "http://vidaxl-ee.local",
+                "storeId": 46
+            },
+            "lv_lv": {
+                "baseUrl": "http://vidaxl-lv.local",
+                "storeId": 47
+            },
+            "en_us": {
+                "baseUrl": "http://vidaxl-us.local",
+                "storeId": 49
+            }
+        }
+    NODE_ENV: test
