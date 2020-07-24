@@ -37,9 +37,9 @@ spec:
               path: /login
               port: 3000
               scheme: HTTP
-            periodSeconds: 10
+            periodSeconds: 30
             successThreshold: 1
-            timeoutSeconds: 5
+            timeoutSeconds: 20
           ports:
             - containerPort: 3000
       nodeSelector:
