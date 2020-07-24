@@ -27,14 +27,10 @@ spec:
               cpu: 100m
               memory: "200Mi"
           livenessProbe:
-            failureThreshold: 5
-            httpGet:
-              path: /login
+            tcpSocket:
               port: 3000
-              scheme: HTTP
+            initialDelaySeconds: 5
             periodSeconds: 10
-            successThreshold: 1
-            timeoutSeconds: 5
           readinessProbe:
             failureThreshold: 5
             httpGet:
