@@ -10,11 +10,11 @@ resources:
   - auction-service
   - bestsellers-service
   - customers-service
-  - delivery-service
+  - delivery-options-service
   - kiyoh-reviews-service
   - onsite-search-service
   - product-offer-service
   - webshops-checkout-service
   - webshops-cms-service
   - webshops-verification-service
-  - webstore-setting-service
+  - webstore-settings-service
