@@ -216,10 +216,10 @@ data:
             "customerService": "http://customer-service.webshops.svc.cluster.local/v1",
             "auctionService": "http://auction-service.webshops.svc.cluster.local/v1",
             "productOfferService": "http://product-offer-service.webshops.svc.cluster.local/v1/product-offers",
-            "shopService": "TBC service name?",
-            "proxyService": "TBC unclear",
+            "shopService": "http://shop-service.webshops.svc.cluster.local",
+            "proxyService": "webshops-varnish.webshops.svc.cluster.local",
             "checkoutService": "http://checkout-service.webshops.svc.cluster.local/v1/stores",
-            "adyenService": "TBC checkouts",
+            "adyenService": "http://adyen-service.webshops.svc.cluster.local",
             "openAuthService": {
               "client_id": "vidaxl-magento-test",
               "client_secret": "4a8e5b4ccbc67a990200a7bc3df3dd44",
