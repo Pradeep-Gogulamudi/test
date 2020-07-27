@@ -14,6 +14,7 @@ spec:
     metadata:
       labels:
         domain: webshops
+        aoo: webshops-cms-service
     spec:
       containers:
       - image: webshops-cms-service
@@ -22,8 +23,41 @@ spec:
           requests:
             cpu: 150m
             memory: 256Mi
-        ports:
+        ports: 
           - containerPort: 8080
+            name: ws-cms-svc
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /v1/status
+            port: 8080
+            scheme: HTTP
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 3
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /v1/status
+            port: 8080
+            scheme: HTTP
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 3
+        env:
+          - name: NODE_ENV
+            valueFrom:
+              configMapKeyRef:
+                name: webshops-cms-service
+                key: NODE_ENV
+        volumeMounts:
+          - name: web-cms-config
+            mountPath: /app/src/config/test.json
+            subPath: test.json
+      volumes:
+        - name: web-cms-config
+          configMap:
+            name: webshops-cms-service
       serviceAccountName: webshops
       nodeSelector:
         domain: webshops
