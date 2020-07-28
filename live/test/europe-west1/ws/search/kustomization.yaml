@@ -1,25 +1,16 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
-  - ../../../../../modules/search
-  - configmap.yaml
-  - ingress.yaml
-  - pvc.yaml
-  - internal-ingress.yaml
+- ../../../../../modules/search
+- configmap.yaml
+- ingress.yaml
+- pvc.yaml
+- internal-ingress.yaml
 
 images:
-- name: search-service
-  newName: gcr.io/vdxl-mgmt-01/search-service
-  newTag: test
-- name: solr
-  newName: gcr.io/vdxl-mgmt-01/solr
-  newTag: "8.2.0"
-- name: solr-backup
-  newName: gcr.io/vdxl-mgmt-01/solr-backup
-  newTag: "0.4"
-- name: zookeeper
-  newName: gcr.io/vdxl-mgmt-01/zookeeper
-  newTag: "3.5.6"
+- name: firestore-backup
+  newName: gcr.io/vdxl-mgmt-01/firestore-backup
+  newTag: "0.1"
 - name: search-admin-backend
   newName: gcr.io/vdxl-mgmt-01/search-admin-tool-backend
   newTag: test
@@ -29,12 +20,21 @@ images:
 - name: search-di
   newName: gcr.io/vdxl-mgmt-01/search-data-ingest
   newTag: test3
+- name: search-service
+  newName: gcr.io/vdxl-mgmt-01/search-service
+  newTag: 59d4c4450b7f0ae3989e310bac42838cc47e3ec5
+- name: solr
+  newName: gcr.io/vdxl-mgmt-01/solr
+  newTag: 8.2.0
+- name: solr-backup
+  newName: gcr.io/vdxl-mgmt-01/solr-backup
+  newTag: "0.4"
 - name: telegraf
   newName: docker.io/library/telegraf
   newTag: alpine
-- name: firestore-backup
-  newName: gcr.io/vdxl-mgmt-01/firestore-backup
-  newTag: "0.1"
+- name: zookeeper
+  newName: gcr.io/vdxl-mgmt-01/zookeeper
+  newTag: 3.5.6
 
 
 
