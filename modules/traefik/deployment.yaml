@@ -54,4 +54,3 @@ spec:
             - --entrypoints.websecure.http.tls=true
             - --providers.kubernetesIngress
             - --serverstransport.insecureskipverify=true
-            - --providers.kubernetescrd.ingressclass=traefik-external
