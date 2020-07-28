@@ -3,11 +3,11 @@ kind: Kustomization
 resources:
   - ../../../../../modules/traefik-internal
 
-# patches:
-#     - path: svc-patch.yaml
-#       target:
-#         kind: Service
-#         name: traefik-internal-ingress-service
+patches:
+  - path: svc-patch.yaml
+    target:
+      kind: Service
+      name: traefik-internal-ingress-service
 
 commonLabels:
   env: acc
