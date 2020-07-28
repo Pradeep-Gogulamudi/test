@@ -40,9 +40,9 @@ images:
 - name: onsite-search-service
   newName: gcr.io/vdxl-mgmt-01/onsite-search-service
   newTag: test
-- name: product-offer-service
-  newName: gcr.io/vdxl-mgmt-01/placeholder-app
-  newTag: "latest"
+- name: product-offers-service
+  newName: gcr.io/vdxl-mgmt-01/product-offers-service
+  newTag: test
 - name: webshops-checkout-service
   newName: gcr.io/vdxl-mgmt-01/placeholder-app
   newTag: "latest"
