@@ -6,14 +6,14 @@ metadata:
     domain: webshops
     env: test
     region: europe-west1
-  name: product-offer-service
+  name: product-offers-service
   namespace: webshops
 spec:
+  type: NodePort
   ports:
   - port: 80
-    protocol: TCP
-    targetPort: 8080
+    targetPort: 3000
   selector:
     domain: webshops
     env: test
-    region: europe-west1
+    app: product-offers-service
