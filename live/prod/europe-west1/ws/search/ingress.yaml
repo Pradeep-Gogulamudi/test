@@ -4,8 +4,6 @@ kind: IngressRoute
 metadata:
   name: search-admin-http
   namespace: search
-  annotations:
-    kubernetes.io/ingress.class: traefik-external
 spec:
   entryPoints:
     - web
@@ -27,8 +25,6 @@ kind: IngressRoute
 metadata:
   name: search-admin
   namespace: search
-  annotations:
-    kubernetes.io/ingress.class: traefik-external
 spec:
   entryPoints:
     - websecure
@@ -137,8 +133,6 @@ kind: IngressRoute
 metadata:
   name: search-http
   namespace: search
-  annotations:
-    kubernetes.io/ingress.class: traefik-external
 spec:
   entryPoints:
     - web
@@ -160,8 +154,6 @@ kind: IngressRoute
 metadata:
   name: search
   namespace: search
-  annotations:
-    kubernetes.io/ingress.class: traefik-external
 spec:
   entryPoints:
     - websecure
@@ -197,8 +189,6 @@ kind: IngressRoute
 metadata:
   name: solr-http
   namespace: search
-  annotations:
-    kubernetes.io/ingress.class: traefik-external
 spec:
   entryPoints:
     - web
@@ -223,8 +213,6 @@ kind: IngressRoute
 metadata:
   name: solr
   namespace: search
-  annotations:
-    kubernetes.io/ingress.class: traefik-external
 spec:
   entryPoints:
     - websecure
@@ -257,12 +245,3 @@ spec:
   commonName: solr-prod.vdxl.cts-gcp.com
   dnsNames:
     - solr-prod.vdxl.cts-gcp.com
----
-apiVersion: v1
-data:
-  auth: YWRtaW46JGFwcjEkeGJwdERVaUYkc2poL294MHlxcnpKWmZRS2lIaHM4Lwo=
-kind: Secret
-metadata:
-  creationTimestamp: null
-  name: password
-  namespace: search

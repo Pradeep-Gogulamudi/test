@@ -4,8 +4,6 @@ kind: IngressRoute
 metadata:
   name: search-admin-http
   namespace: search
-  annotations:
-    kubernetes.io/ingress.class: traefik-external
 spec:
   entryPoints:
     - web
@@ -54,8 +52,6 @@ kind: IngressRoute
 metadata:
   name: search-admin
   namespace: search
-  annotations:
-    kubernetes.io/ingress.class: traefik-external
 spec:
   entryPoints:
     - websecure
@@ -155,8 +151,6 @@ kind: IngressRoute
 metadata:
   name: search-http
   namespace: search
-  annotations:
-    kubernetes.io/ingress.class: traefik-external
 spec:
   entryPoints:
     - web
@@ -176,8 +170,6 @@ kind: IngressRoute
 metadata:
   name: search
   namespace: search
-  annotations:
-    kubernetes.io/ingress.class: traefik-external
 spec:
   entryPoints:
     - websecure
@@ -210,8 +202,6 @@ kind: IngressRoute
 metadata:
   name: solr-http
   namespace: search
-  annotations:
-    kubernetes.io/ingress.class: traefik-external
 spec:
   entryPoints:
     - web
@@ -234,8 +224,6 @@ kind: IngressRoute
 metadata:
   name: solr
   namespace: search
-  annotations:
-    kubernetes.io/ingress.class: traefik-external
 spec:
   entryPoints:
     - websecure
