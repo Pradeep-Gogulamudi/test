@@ -22,6 +22,9 @@ images:
 - name: search-admin-tool-frontend
   newName: gcr.io/vdxl-mgmt-01/search-admin-tool-frontend
   newTag: b1b7a6a69390c25a7b4259616fbe3cbf8300891f
+- name: search-data-ingest
+  newName: gcr.io/vdxl-mgmt-01/search-data-ingest
+  newTag: 94253b1c449897f84fc8ae4f3ce5e52674defeb2
 - name: search-di
   newName: gcr.io/vdxl-mgmt-01/search-data-ingest
   newTag: test3
