@@ -4,6 +4,8 @@ kind: IngressRoute
 metadata:
   name: solr-0-internal
   namespace: search
+  annotations:
+    kubernetes.io/ingress.class: traefik-internal
 spec:
   entryPoints:
     - web
@@ -21,6 +23,8 @@ kind: IngressRoute
 metadata:
   name: solr-1-internal
   namespace: search
+  annotations:
+    kubernetes.io/ingress.class: traefik-internal
 spec:
   entryPoints:
     - web
@@ -38,6 +42,8 @@ kind: IngressRouteTCP
 metadata:
   name: zookeeper-internal
   namespace: search
+  annotations:
+    kubernetes.io/ingress.class: traefik-internal
 spec:
   entryPoints:
     - zk

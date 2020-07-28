@@ -4,47 +4,53 @@ kind: IngressRoute
 metadata:
   name: solr-0-internal
   namespace: search
+  annotations:
+    kubernetes.io/ingress.class: traefik-internal
 spec:
   entryPoints:
-  - web
-  - solr
+    - web
+    - solr
   routes:
-  - kind: Rule
-    match: Host(`solr-0.solr.local`) && PathPrefix(`/`)
-    services:
-    - name: solr-0-svc
-      passHostHeader: true
-      port: 8983
+    - kind: Rule
+      match: Host(`solr-0.solr.local`) && PathPrefix(`/`)
+      services:
+        - name: solr-0-svc
+          passHostHeader: true
+          port: 8983
 ---
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
   name: solr-1-internal
   namespace: search
+  annotations:
+    kubernetes.io/ingress.class: traefik-internal
 spec:
   entryPoints:
-  - web
-  - solr
+    - web
+    - solr
   routes:
-  - kind: Rule
-    match: Host(`solr-1.solr.local`) && PathPrefix(`/`)
-    services:
-    - name: solr-1-svc
-      passHostHeader: true
-      port: 8983
+    - kind: Rule
+      match: Host(`solr-1.solr.local`) && PathPrefix(`/`)
+      services:
+        - name: solr-1-svc
+          passHostHeader: true
+          port: 8983
 ---
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRouteTCP
 metadata:
   name: zookeeper-internal
   namespace: search
+  annotations:
+    kubernetes.io/ingress.class: traefik-internal
 spec:
   entryPoints:
-  - zk
+    - zk
   routes:
-  - kind: Rule
-    match: HostSNI(`*`)
-    services:
-    - name: zookeeper
-      passHostHeader: true
-      port: 2181
+    - kind: Rule
+      match: HostSNI(`*`)
+      services:
+        - name: zookeeper
+          passHostHeader: true
+          port: 2181

@@ -4,84 +4,88 @@ kind: IngressRoute
 metadata:
   name: search-admin-http
   namespace: search
+  annotations:
+    kubernetes.io/ingress.class: traefik-external
 spec:
   entryPoints:
-  - web
+    - web
   routes:
-  - kind: Rule
-    match: Host(`search-test.vdxl.cts-gcp.com`) && PathPrefix(`/`)
-    middlewares:
-    - name: https-only
-      namespace: default
-    - name: ipwhitelist
-      namespace: default
-    services:
-    - name: search-admin-frontend
-      passHostHeader: true
-      port: 80
-  - kind: Rule
-    match: Host(`search-test.vdxl.cts-gcp.com`) && PathPrefix(`/api`)
-    middlewares:
-    - name: search-rewrite
-    - name: ipwhitelist
-      namespace: default
-    namespace: search
-    services:
-    - name: search-admin-backend
-      passHostHeader: true
-      port: 80
-  - kind: Rule
-    match: Host(`search-test.vdxl.cts-gcp.com`) && PathPrefix(`/api-test`)
-    middlewares:
-    - name: search-rewrite-test
-    - name: ipwhitelist
-      namespace: default
-    namespace: search
-    services:
-    - name: search-admin-backend
-      passHostHeader: true
-      port: 80
+    - kind: Rule
+      match: Host(`search-test.vdxl.cts-gcp.com`) && PathPrefix(`/`)
+      middlewares:
+        - name: https-only
+          namespace: default
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: search-admin-frontend
+          passHostHeader: true
+          port: 80
+    - kind: Rule
+      match: Host(`search-test.vdxl.cts-gcp.com`) && PathPrefix(`/api`)
+      middlewares:
+        - name: search-rewrite
+        - name: ipwhitelist
+          namespace: default
+      namespace: search
+      services:
+        - name: search-admin-backend
+          passHostHeader: true
+          port: 80
+    - kind: Rule
+      match: Host(`search-test.vdxl.cts-gcp.com`) && PathPrefix(`/api-test`)
+      middlewares:
+        - name: search-rewrite-test
+        - name: ipwhitelist
+          namespace: default
+      namespace: search
+      services:
+        - name: search-admin-backend
+          passHostHeader: true
+          port: 80
 ---
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
   name: search-admin
   namespace: search
+  annotations:
+    kubernetes.io/ingress.class: traefik-external
 spec:
   entryPoints:
-  - websecure
+    - websecure
   routes:
-  - kind: Rule
-    match: Host(`search-test.vdxl.cts-gcp.com`) && PathPrefix(`/`)
-    middlewares:
-    - name: ipwhitelist
-      namespace: default
-    services:
-    - name: search-admin-frontend
-      passHostHeader: true
-      port: 80
-  - kind: Rule
-    match: Host(`search-test.vdxl.cts-gcp.com`) && PathPrefix(`/api`)
-    middlewares:
-    - name: search-rewrite
-    - name: ipwhitelist
-      namespace: default
-    namespace: search
-    services:
-    - name: search-admin-backend
-      passHostHeader: true
-      port: 80
-  - kind: Rule
-    match: Host(`search-test.vdxl.cts-gcp.com`) && PathPrefix(`/api-test`)
-    middlewares:
-    - name: search-rewrite-test
-    - name: ipwhitelist
-      namespace: default
-    namespace: search
-    services:
-    - name: search-admin-backend
-      passHostHeader: true
-      port: 80
+    - kind: Rule
+      match: Host(`search-test.vdxl.cts-gcp.com`) && PathPrefix(`/`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: search-admin-frontend
+          passHostHeader: true
+          port: 80
+    - kind: Rule
+      match: Host(`search-test.vdxl.cts-gcp.com`) && PathPrefix(`/api`)
+      middlewares:
+        - name: search-rewrite
+        - name: ipwhitelist
+          namespace: default
+      namespace: search
+      services:
+        - name: search-admin-backend
+          passHostHeader: true
+          port: 80
+    - kind: Rule
+      match: Host(`search-test.vdxl.cts-gcp.com`) && PathPrefix(`/api-test`)
+      middlewares:
+        - name: search-rewrite-test
+        - name: ipwhitelist
+          namespace: default
+      namespace: search
+      services:
+        - name: search-admin-backend
+          passHostHeader: true
+          port: 80
   tls:
     secretName: search-admin-cert
     # options:
@@ -89,17 +93,17 @@ spec:
 ---
 apiVersion: cert-manager.io/v1alpha2
 kind: Certificate
-metadata: 
+metadata:
   name: search-admin-cert
   namespace: search
 spec:
   secretName: search-admin-cert
-  issuerRef: 
+  issuerRef:
     name: letsencrypt-prod
     kind: ClusterIssuer
   commonName: search-test.vdxl.cts-gcp.com
   dnsNames:
-  - search-test.vdxl.cts-gcp.com
+    - search-test.vdxl.cts-gcp.com
 ---
 apiVersion: traefik.containo.us/v1alpha1
 kind: TLSOption
@@ -134,118 +138,126 @@ kind: IngressRoute
 metadata:
   name: search-http
   namespace: search
+  annotations:
+    kubernetes.io/ingress.class: traefik-external
 spec:
   entryPoints:
-  - web
+    - web
   routes:
-  - kind: Rule
-    match: Host(`search-service-test.vdxl.cts-gcp.com`) && PathPrefix(`/`)
-    middlewares:
-    - name: https-only
-      namespace: default
-    - name: ipwhitelist
-      namespace: default
-    services:
-    - name: search-service
-      passHostHeader: true
-      port: 80
+    - kind: Rule
+      match: Host(`search-service-test.vdxl.cts-gcp.com`) && PathPrefix(`/`)
+      middlewares:
+        - name: https-only
+          namespace: default
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: search-service
+          passHostHeader: true
+          port: 80
 ---
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
   name: search
   namespace: search
+  annotations:
+    kubernetes.io/ingress.class: traefik-external
 spec:
   entryPoints:
-  - websecure
+    - websecure
   routes:
-  - kind: Rule
-    match: Host(`search-service-test.vdxl.cts-gcp.com`) && PathPrefix(`/`)
-    middlewares:
-    - name: ipwhitelist
-      namespace: default
-    services:
-    - name: search-service
-      passHostHeader: true
-      port: 80
+    - kind: Rule
+      match: Host(`search-service-test.vdxl.cts-gcp.com`) && PathPrefix(`/`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: search-service
+          passHostHeader: true
+          port: 80
   tls:
     secretName: search-service-cert
 ---
 apiVersion: cert-manager.io/v1alpha2
 kind: Certificate
-metadata: 
+metadata:
   name: search-service-cert
   namespace: search
 spec:
   secretName: search-service-cert
-  issuerRef: 
+  issuerRef:
     name: letsencrypt-prod
     kind: ClusterIssuer
   commonName: search-service-test.vdxl.cts-gcp.com
   dnsNames:
-  - search-service-test.vdxl.cts-gcp.com
+    - search-service-test.vdxl.cts-gcp.com
 ---
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
   name: solr-http
   namespace: search
+  annotations:
+    kubernetes.io/ingress.class: traefik-external
 spec:
   entryPoints:
-  - web
+    - web
   routes:
-  - kind: Rule
-    match: Host(`solr-test.vdxl.cts-gcp.com`) && PathPrefix(`/`)
-    middlewares:
-    - name: https-only
-      namespace: default
-    - name: ipwhitelist
-      namespace: default
-    services:
-    - name: solr-0-svc
-      passHostHeader: true
-      port: 8983
-    - name: solr-1-svc
-      passHostHeader: true
-      port: 8983
+    - kind: Rule
+      match: Host(`solr-test.vdxl.cts-gcp.com`) && PathPrefix(`/`)
+      middlewares:
+        - name: https-only
+          namespace: default
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: solr-0-svc
+          passHostHeader: true
+          port: 8983
+        - name: solr-1-svc
+          passHostHeader: true
+          port: 8983
 ---
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
   name: solr
   namespace: search
+  annotations:
+    kubernetes.io/ingress.class: traefik-external
 spec:
   entryPoints:
-  - websecure
+    - websecure
   routes:
-  - kind: Rule
-    match: Host(`solr-test.vdxl.cts-gcp.com`) && PathPrefix(`/`)
-    middlewares:
-    - name: ipwhitelist
-      namespace: default
-    services:
-      - name: solr-0-svc
-        passHostHeader: true
-        port: 8983
-      - name: solr-1-svc
-        passHostHeader: true
-        port: 8983
+    - kind: Rule
+      match: Host(`solr-test.vdxl.cts-gcp.com`) && PathPrefix(`/`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: solr-0-svc
+          passHostHeader: true
+          port: 8983
+        - name: solr-1-svc
+          passHostHeader: true
+          port: 8983
   tls:
     secretName: solr-cert
 ---
 apiVersion: cert-manager.io/v1alpha2
 kind: Certificate
-metadata: 
+metadata:
   name: solr-cert
   namespace: search
 spec:
   secretName: solr-cert
-  issuerRef: 
+  issuerRef:
     name: letsencrypt-prod
     kind: ClusterIssuer
   commonName: solr-test.vdxl.cts-gcp.com
   dnsNames:
-  - solr-test.vdxl.cts-gcp.com
+    - solr-test.vdxl.cts-gcp.com
 ---
 apiVersion: v1
 data:
