@@ -68,7 +68,15 @@ commonLabels:
   region: europe-west1
 
 patches:
-- path: influx-patch.yaml
+- path: patches/sa-patch.yaml
+  target:
+    kind: ServiceAccount
+    name: webshops
+- path: patches/influx-patch.yaml
   target:
     kind: Deployment
     name: varnish
+- path: patches/webshops-app-service-patch.yaml
+  target:
+    kind: Deployment
+    name: webshops-app-service

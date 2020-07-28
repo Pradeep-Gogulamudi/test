@@ -219,10 +219,10 @@ data:
             "shopService": "http://shop-service.webshops.svc.cluster.local",
             "proxyService": "webshops-varnish.webshops.svc.cluster.local",
             "checkoutService": "http://checkout-service.webshops.svc.cluster.local/v1/stores",
-            "adyenService": "http://adyen-service.webshops.svc.cluster.local",
+            "adyenService": "http://adyen-service.webshops.svc.cluster.local/v1",
             "openAuthService": {
-              "client_id": "vidaxl-magento-test",
-              "client_secret": "4a8e5b4ccbc67a990200a7bc3df3dd44",
+              "client_id": "${CLIENT_ID}",
+              "client_secret": "${CLIENT_SECRET}",
               "type": "magento",
               "scope": "magento_customer",
               "baseUri": "http://oauth-service.vidaxl.beer/api/oauth",
