@@ -8,7 +8,7 @@ metadata:
 data:
     test.json: |
         {
-        "apmServerUrl":"http://0.0.0.0:8200",
-        "magentoDbServerUrl": "http://192.168.40.98:3003/v1/magento-db"
+        "apmServerUrl":"http://apm-server-url",
+        "magentoDbServerUrl": "http://magento-service/v1/magento-db"
         }
     NODE_ENV: test
