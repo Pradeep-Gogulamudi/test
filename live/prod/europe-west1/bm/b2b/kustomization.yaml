@@ -7,8 +7,8 @@ resources:
 - ingress.yaml
 
 commonLabels:
-  env: prod
   domain: b2b
+  env: prod
   region: europe-west1
 
 patches:
@@ -29,7 +29,7 @@ images:
   newTag: 9e0216687d2240a1c97bedb2c926697da8bcde94
 - name: b2b-couchbase-db-service
   newName: gcr.io/vdxl-mgmt-01/b2b-couchbase-db-service
-  newTag: 740fcc9a439275c9622ab24cec690f40d24699ba
+  newTag: ebda61356d977040936b084ef6e91fc067a1393f
 - name: b2b-file-assets-service
   newName: gcr.io/vdxl-mgmt-01/b2b-file-assets-service
   newTag: f4b712958e300e42d060e23e8cbafbb6659b43d6
