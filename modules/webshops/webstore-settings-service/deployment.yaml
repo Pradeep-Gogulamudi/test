@@ -1,30 +1,42 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  labels:
-    domain: webshops
   name: webstore-settings-service
   namespace: webshops
+  labels:
+    app: webstore-settings-service
+    domain: webshops
 spec:
   replicas: 1
   selector:
     matchLabels:
+      app: webstore-settings-service
       domain: webshops
   template:
     metadata:
       labels:
+        app: webstore-settings-service
         domain: webshops
     spec:
+      serviceAccountName: webshops
       containers:
-      - image: webstore-settings-service
-        name: webstore-settings-service
+      - name: webstore-settings-service
+        image: webstore-settings-service
+        env:
+          - name: NODE_ENV
+            valueFrom:
+              configMapKeyRef:
+                name: webstore-settings-service
+                key: NODE_ENV
         resources:
           requests:
             cpu: 150m
             memory: 256Mi
         ports:
-          - containerPort: 8080
-      serviceAccountName: webshops
+          - containerPort: 3000
+        volumeMounts:
+          - name: webstore-settings-service-config
+            mountPath: /app/src/config
       nodeSelector:
         domain: webshops
       tolerations:
@@ -32,3 +44,7 @@ spec:
           operator: "Equal"
           value: "true"
           effect: "NoSchedule"
+      volumes:
+        - name: webstore-settings-service-config
+          configMap:
+            name: webstore-settings-service

@@ -53,8 +53,8 @@ images:
   newName: gcr.io/vdxl-mgmt-01/placeholder-app
   newTag: "latest"
 - name: webstore-settings-service
-  newName: gcr.io/vdxl-mgmt-01/placeholder-app
-  newTag: "latest"
+  newName: gcr.io/vdxl-mgmt-01/webstore-settings-service
+  newTag: test
 - name: telegraf
   newName: docker.io/library/telegraf
   newTag: alpine
