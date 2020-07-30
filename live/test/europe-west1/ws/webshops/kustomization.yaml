@@ -83,3 +83,7 @@ patches:
   target:
     kind: Deployment
     name: webshops-app-service
+- path: patches/onsite-search-service-patch.yaml
+  target: 
+    kind: Deployment
+    name: onsite-search-service

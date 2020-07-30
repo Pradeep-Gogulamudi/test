@@ -6,34 +6,4 @@ metadata:
     labels:
         app: onsite-search-service
 data:
-    test.json: |
-        {
-        "apmServerUrl": {
-            "value": "http://0.0.0.0:8200",
-            "type": "apm"
-        },
-        "solrServiceUrl": {
-            "value": "search-service.search.svc.cluster.local",
-            "type": "microservice"
-        },
-        "webShopServiceUrl": {
-            "value": "webshops-app-service.webshops.svc.cluster.local/api/webshop",
-            "type": "microservice"
-        },
-        "imageUrl": {
-            "value": "https://vdxl.im"
-        },
-        "adult_categories": {
-            "value": [772, 773, 774, 775, 777]
-        },
-        "catMapId": {
-            "value": "1dDaynVjR8-nqdon7i9qVKrQRJaQF-fIJe-P-0GHNOxQ"
-        },
-        "catMapFile": {
-            "value": "catMap.csv"
-        },
-        "drive": {
-            "value": "AIzaSyBH2LISuqk8kgfloR706rrG66QPP5cVpS8"
-        }
-        }
     NODE_ENV: test

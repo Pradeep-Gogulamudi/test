@@ -10,8 +10,8 @@ data:
         {
         "magento":{
             "services": {
-                "apiService" : "http://192.168.40.112:4012/v1/magento-api",
-                "dbService" : "http://192.168.40.57:3012/v1/magento-db"
+                "apiService" : "http://magento-api-service/v1/magento-api",
+                "dbService" : "http://magento-db-service/v1/magento-db"
             },
             "ip": "127.0.0.1"
             },

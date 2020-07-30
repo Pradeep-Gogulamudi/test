@@ -34,9 +34,6 @@ spec:
             memory: 256Mi
         ports:
           - containerPort: 3000
-        volumeMounts:
-          - name: onsite-search-service-config
-            mountPath: /app/src/config
       nodeSelector:
         domain: webshops
       tolerations:
@@ -44,7 +41,3 @@ spec:
           operator: "Equal"
           value: "true"
           effect: "NoSchedule"
-      volumes:
-        - name: onsite-search-service-config
-          configMap:
-            name: onsite-search-service
