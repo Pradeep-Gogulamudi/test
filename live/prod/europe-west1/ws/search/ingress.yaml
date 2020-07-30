@@ -196,8 +196,8 @@ spec:
     - kind: Rule
       match: Host(`luminissearch-solr.vidaxl.org`) && PathPrefix(`/`)
       middlewares:
-        - name: https-only
-          namespace: default
+        # - name: https-only
+        #   namespace: default
         - name: ipwhitelist
           namespace: default
       services:
