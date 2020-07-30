@@ -9,10 +9,8 @@ spec:
     - web
   routes:
     - kind: Rule
-      match: Host(`search-test.vdxl.cts-gcp.com`) && PathPrefix(`/`)
+      match: Host(`luminissearch-admin-test.vidaxl.org`) && PathPrefix(`/`)
       middlewares:
-        - name: https-only
-          namespace: default
         - name: ipwhitelist
           namespace: default
       services:
@@ -20,7 +18,7 @@ spec:
           passHostHeader: true
           port: 80
     - kind: Rule
-      match: Host(`search-test.vdxl.cts-gcp.com`) && PathPrefix(`/api`)
+      match: Host(`luminissearch-admin-test.vidaxl.org`) && PathPrefix(`/api`)
       middlewares:
         - name: search-rewrite
         - name: ipwhitelist
@@ -31,7 +29,7 @@ spec:
           passHostHeader: true
           port: 80
     - kind: Rule
-      match: Host(`search-test.vdxl.cts-gcp.com`) && PathPrefix(`/api-test`)
+      match: Host(`luminissearch-admin-test.vidaxl.org`) && PathPrefix(`/api-test`)
       middlewares:
         - name: search-rewrite-test
         - name: ipwhitelist
@@ -52,7 +50,7 @@ spec:
     - websecure
   routes:
     - kind: Rule
-      match: Host(`search-test.vdxl.cts-gcp.com`) && PathPrefix(`/`)
+      match: Host(`luminissearch-admin-test.vidaxl.org`) && PathPrefix(`/`)
       middlewares:
         - name: ipwhitelist
           namespace: default
@@ -61,7 +59,7 @@ spec:
           passHostHeader: true
           port: 80
     - kind: Rule
-      match: Host(`search-test.vdxl.cts-gcp.com`) && PathPrefix(`/api`)
+      match: Host(`luminissearch-admin-test.vidaxl.org`) && PathPrefix(`/api`)
       middlewares:
         - name: search-rewrite
         - name: ipwhitelist
@@ -72,7 +70,7 @@ spec:
           passHostHeader: true
           port: 80
     - kind: Rule
-      match: Host(`search-test.vdxl.cts-gcp.com`) && PathPrefix(`/api-test`)
+      match: Host(`luminissearch-admin-test.vidaxl.org`) && PathPrefix(`/api-test`)
       middlewares:
         - name: search-rewrite-test
         - name: ipwhitelist
@@ -97,9 +95,9 @@ spec:
   issuerRef:
     name: letsencrypt-prod
     kind: ClusterIssuer
-  commonName: search-test.vdxl.cts-gcp.com
+  commonName: luminissearch-admin-test.vidaxl.org
   dnsNames:
-    - search-test.vdxl.cts-gcp.com
+    - luminissearch-admin-test.vidaxl.org
 ---
 apiVersion: traefik.containo.us/v1alpha1
 kind: TLSOption
@@ -139,10 +137,8 @@ spec:
     - web
   routes:
     - kind: Rule
-      match: Host(`search-service-test.vdxl.cts-gcp.com`) && PathPrefix(`/`)
+      match: Host(`luminissearch-test.vidaxl.org`) && PathPrefix(`/`)
       middlewares:
-        - name: https-only
-          namespace: default
         - name: ipwhitelist
           namespace: default
       services:
@@ -160,7 +156,7 @@ spec:
     - websecure
   routes:
     - kind: Rule
-      match: Host(`search-service-test.vdxl.cts-gcp.com`) && PathPrefix(`/`)
+      match: Host(`luminissearch-test.vidaxl.org`) && PathPrefix(`/`)
       middlewares:
         - name: ipwhitelist
           namespace: default
@@ -181,9 +177,9 @@ spec:
   issuerRef:
     name: letsencrypt-prod
     kind: ClusterIssuer
-  commonName: search-service-test.vdxl.cts-gcp.com
+  commonName: luminissearch-test.vidaxl.org
   dnsNames:
-    - search-service-test.vdxl.cts-gcp.com
+    - luminissearch-test.vidaxl.org
 ---
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
@@ -195,10 +191,8 @@ spec:
     - web
   routes:
     - kind: Rule
-      match: Host(`solr-test.vdxl.cts-gcp.com`) && PathPrefix(`/`)
+      match: Host(`luminissearch-solr-test.vidaxl.org`) && PathPrefix(`/`)
       middlewares:
-        - name: https-only
-          namespace: default
         - name: ipwhitelist
           namespace: default
       services:
@@ -219,7 +213,7 @@ spec:
     - websecure
   routes:
     - kind: Rule
-      match: Host(`solr-test.vdxl.cts-gcp.com`) && PathPrefix(`/`)
+      match: Host(`luminissearch-solr-test.vidaxl.org`) && PathPrefix(`/`)
       middlewares:
         - name: ipwhitelist
           namespace: default
@@ -243,9 +237,9 @@ spec:
   issuerRef:
     name: letsencrypt-prod
     kind: ClusterIssuer
-  commonName: solr-test.vdxl.cts-gcp.com
+  commonName: luminissearch-solr-test.vidaxl.org
   dnsNames:
-    - solr-test.vdxl.cts-gcp.com
+    - luminissearch-solr-test.vidaxl.org
 ---
 apiVersion: v1
 data:

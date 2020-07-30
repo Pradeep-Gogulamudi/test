@@ -10,9 +10,6 @@ spec:
   routes:
     - kind: Rule
       match: Host(`luminissearch-admin-acc.vidaxl.org`) && PathPrefix(`/`)
-      middlewares:
-        - name: https-only
-          namespace: default
       services:
         - name: search-admin-frontend
           passHostHeader: true
@@ -157,9 +154,6 @@ spec:
   routes:
     - kind: Rule
       match: Host(`luminissearch-acc.vidaxl.org`) && PathPrefix(`/`)
-      middlewares:
-        - name: https-only
-          namespace: default
       services:
         - name: search-service
           passHostHeader: true
@@ -208,9 +202,6 @@ spec:
   routes:
     - kind: Rule
       match: Host(`luminissearch-solr-acc.vidaxl.org`) && PathPrefix(`/`)
-      middlewares:
-        - name: https-only
-          namespace: default
       services:
         - name: solr-0-svc
           passHostHeader: true
