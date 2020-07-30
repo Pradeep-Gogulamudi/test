@@ -1,0 +1,61 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+    name: delivery-options-service
+    namespace: webshops
+    labels:
+        app: delivery-options-service
+data:
+    test.json: |
+        {
+        "apmServerUrl": "http://0.0.0.0:8200",
+        "elasticSearch": {
+            "server": "",
+            "parcel_shop": {
+            "index": "parcel_shop",
+            "type": "product"
+            },
+            "sap_zipcodes": {
+            "index": "sap_zipcodes",
+            "type": "doc"
+            }
+        },
+        "mondialRelay": {
+            "apiUri": "http://api.mondialrelay.com/Web_Services.asmx?wsdl",
+            "userName": "BDTEST13",
+            "securityKey": "",
+            "name": "MONDIAL_RELAY",
+            "type": "SOAP"
+        },
+        "PostNL": {
+            "apiUri": "https://api-sandbox.postnl.nl/shipment/v2_1/locations/nearest",
+            "apiKey": "",
+            "DeliveryOptions": "PG"
+        },
+        "GLS": {
+            "baseUrl": "https://api.gls-group.eu/public/v1/",
+            "resource": "parcelshops",
+            "Username": "2760237070-api",
+            "Password": ""
+        },
+        "DPD": {
+            "PL": {
+            "baseUrl": "https://mypudo.dpd.com.pl/api/pudo/list/byaddress",
+            "key": ""
+            }
+        },
+        "mysql": {
+            "esb": {
+            "host": "",
+            "port": "3306",
+            "user": "vidaxl",
+            "password": "",
+            "dbs": {
+                "mmc": "mmc"
+            }
+            }
+        },
+        "magentoDbServerUrl": "http://magento-service/v1/magento-db"
+        }
+
+    NODE_ENV: test

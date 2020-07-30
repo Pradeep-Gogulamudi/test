@@ -1,0 +1,28 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+    name: couchbase-service
+    namespace: webshops
+    labels:
+        app: couchbase-service
+data:
+    test.json: |
+        {
+          "couchbase" : {
+            "value": {
+              "host": "",
+              "port": 8091,
+              "username": "admin",
+              "password": "",
+              "catalog_bucket": "catalog",
+              "selling_products_bucket": "selling-products"
+            },
+            "type": "couchdb"
+          },
+          "apmServerUrl": {
+            "value": "http://0.0.0.0:8200",
+            "type": "undefined"
+          }
+        }
+
+    NODE_ENV: test
