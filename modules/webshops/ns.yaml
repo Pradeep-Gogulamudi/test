@@ -3,4 +3,4 @@ kind: Namespace
 metadata:
   name: webshops
   labels:
-    vault-injection-enabled: true
+    vault-injection-enabled: "true"
