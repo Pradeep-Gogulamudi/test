@@ -11,8 +11,8 @@ spec:
     - kind: Rule
       match: Host(`luminissearch-admin.vidaxl.org`) && PathPrefix(`/`)
       middlewares:
-        - name: https-only
-          namespace: default
+        # - name: https-only
+        #   namespace: default
         - name: ipwhitelist
           namespace: default
       services:
@@ -140,8 +140,8 @@ spec:
     - kind: Rule
       match: Host(`luminissearch.vidaxl.org`) && PathPrefix(`/`)
       middlewares:
-        - name: https-only
-          namespace: default
+        # - name: https-only
+        #   namespace: default
         - name: ipwhitelist
           namespace: default
       services:
