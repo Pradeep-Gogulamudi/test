@@ -9,7 +9,7 @@ spec:
     - web
   routes:
     - kind: Rule
-      match: Host(`search-acc.vdxl.cts-gcp.com`) && PathPrefix(`/`)
+      match: Host(`luminissearch-admin-acc.vidaxl.org`) && PathPrefix(`/`)
       middlewares:
         - name: https-only
           namespace: default
@@ -18,7 +18,7 @@ spec:
           passHostHeader: true
           port: 80
     - kind: Rule
-      match: Host(`search-acc.vdxl.cts-gcp.com`) && PathPrefix(`/api`)
+      match: Host(`luminissearch-admin-acc.vidaxl.org`) && PathPrefix(`/api`)
       middlewares:
         - name: search-rewrite
       namespace: search
@@ -27,7 +27,7 @@ spec:
           passHostHeader: true
           port: 80
     - kind: Rule
-      match: Host(`search-prod.vdxl.cts-gcp.com`) && PathPrefix(`/api-test`)
+      match: Host(`luminissearch-admin-acc.vidaxl.org`) && PathPrefix(`/api-test`)
       middlewares:
         - name: search-rewrite-test
         - name: ipwhitelist
@@ -38,7 +38,7 @@ spec:
           passHostHeader: true
           port: 80
     - kind: Rule
-      match: Host(`search-acc.vdxl.cts-gcp.com`) && PathPrefix(`/api-prod`)
+      match: Host(`luminissearch-admin-acc.vidaxl.org`) && PathPrefix(`/api-prod`)
       middlewares:
         - name: search-rewrite-prod
       namespace: search
@@ -57,13 +57,13 @@ spec:
     - websecure
   routes:
     - kind: Rule
-      match: Host(`search-acc.vdxl.cts-gcp.com`) && PathPrefix(`/`)
+      match: Host(`luminissearch-admin-acc.vidaxl.org`) && PathPrefix(`/`)
       services:
         - name: search-admin-frontend
           passHostHeader: true
           port: 80
     - kind: Rule
-      match: Host(`search-acc.vdxl.cts-gcp.com`) && PathPrefix(`/api`)
+      match: Host(`luminissearch-admin-acc.vidaxl.org`) && PathPrefix(`/api`)
       middlewares:
         - name: search-rewrite
       namespace: search
@@ -72,7 +72,7 @@ spec:
           passHostHeader: true
           port: 80
     - kind: Rule
-      match: Host(`search-acc.vdxl.cts-gcp.com`) && PathPrefix(`/api-test`)
+      match: Host(`luminissearch-admin-acc.vidaxl.org`) && PathPrefix(`/api-test`)
       middlewares:
         - name: search-rewrite-test
       namespace: search
@@ -81,7 +81,7 @@ spec:
           passHostHeader: true
           port: 80
     - kind: Rule
-      match: Host(`search-acc.vdxl.cts-gcp.com`) && PathPrefix(`/api-prod`)
+      match: Host(`luminissearch-admin-acc.vidaxl.org`) && PathPrefix(`/api-prod`)
       middlewares:
         - name: search-rewrite-prod
       namespace: search
@@ -104,9 +104,9 @@ spec:
   issuerRef:
     name: letsencrypt-prod
     kind: ClusterIssuer
-  commonName: search-acc.vdxl.cts-gcp.com
+  commonName: luminissearch-admin-acc.vidaxl.org
   dnsNames:
-    - search-acc.vdxl.cts-gcp.com
+    - luminissearch-admin-acc.vidaxl.org
 ---
 apiVersion: traefik.containo.us/v1alpha1
 kind: TLSOption
@@ -156,7 +156,7 @@ spec:
     - web
   routes:
     - kind: Rule
-      match: Host(`search-service-acc.vdxl.cts-gcp.com`) && PathPrefix(`/`)
+      match: Host(`luminissearch-acc.vidaxl.org`) && PathPrefix(`/`)
       middlewares:
         - name: https-only
           namespace: default
@@ -175,7 +175,7 @@ spec:
     - websecure
   routes:
     - kind: Rule
-      match: Host(`search-service-acc.vdxl.cts-gcp.com`) && PathPrefix(`/`)
+      match: Host(`luminissearch-acc.vidaxl.org`) && PathPrefix(`/`)
       services:
         - name: search-service
           passHostHeader: true
@@ -193,9 +193,9 @@ spec:
   issuerRef:
     name: letsencrypt-prod
     kind: ClusterIssuer
-  commonName: search-service-acc.vdxl.cts-gcp.com
+  commonName: luminissearch-acc.vidaxl.org
   dnsNames:
-    - search-service-acc.vdxl.cts-gcp.com
+    - luminissearch-acc.vidaxl.org
 ---
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
@@ -207,7 +207,7 @@ spec:
     - web
   routes:
     - kind: Rule
-      match: Host(`solr-acc.vdxl.cts-gcp.com`) && PathPrefix(`/`)
+      match: Host(`luminissearch-solr-acc.vidaxl.org`) && PathPrefix(`/`)
       middlewares:
         - name: https-only
           namespace: default
@@ -229,7 +229,7 @@ spec:
     - websecure
   routes:
     - kind: Rule
-      match: Host(`solr-acc.vdxl.cts-gcp.com`) && PathPrefix(`/`)
+      match: Host(`luminissearch-solr-acc.vidaxl.org`) && PathPrefix(`/`)
       services:
         - name: solr-0-svc
           passHostHeader: true
@@ -250,6 +250,6 @@ spec:
   issuerRef:
     name: letsencrypt-prod
     kind: ClusterIssuer
-  commonName: solr-acc.vdxl.cts-gcp.com
+  commonName: luminissearch-solr-acc.vidaxl.org
   dnsNames:
-    - solr-acc.vdxl.cts-gcp.com
+    - luminissearch-solr-acc.vidaxl.org
