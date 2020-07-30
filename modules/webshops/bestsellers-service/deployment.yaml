@@ -42,3 +42,7 @@ spec:
           operator: "Equal"
           value: "true"
           effect: "NoSchedule"
+      volumes:
+        - name: bestsellers-service-config
+          configMap:
+            name: bestsellers-service

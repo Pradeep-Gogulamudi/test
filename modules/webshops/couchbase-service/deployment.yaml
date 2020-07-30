@@ -42,3 +42,7 @@ spec:
           operator: "Equal"
           value: "true"
           effect: "NoSchedule"
+      volumes:
+        - name: couchbase-service-config
+          configMap:
+            name: couchbase-service
