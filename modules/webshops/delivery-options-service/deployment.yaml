@@ -31,7 +31,7 @@ spec:
                 name: delivery-options-service
                 key: NODE_ENV
         volumeMounts:
-          - name: delivery-options-config
+          - name: delivery-options-service-config
             mountPath: /app/src/config/test.json
             subPath: test.json
       serviceAccountName: webshops

@@ -31,7 +31,7 @@ spec:
                 name: bestsellers-service
                 key: NODE_ENV
         volumeMounts:
-          - name: bestsellers-config
+          - name: bestsellers-service-config
             mountPath: /app/src/config/test.json
             subPath: test.json
       serviceAccountName: webshops
