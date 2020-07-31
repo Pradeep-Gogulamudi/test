@@ -34,6 +34,20 @@ spec:
           - name: delivery-options-service-config
             mountPath: /app/src/config/test.json
             subPath: test.json
+        livenessProbe:
+          httpGet:
+            port: 3000
+            path: /v1/status
+          initialDelaySeconds: 300
+          periodSeconds: 30
+          timeoutSeconds: 5
+        readinessProbe:
+          httpGet:
+            port: 3000
+            path: /v1/status
+          initialDelaySeconds: 300
+          periodSeconds: 30
+          timeoutSeconds: 5
       serviceAccountName: webshops
       nodeSelector:
         domain: webshops
