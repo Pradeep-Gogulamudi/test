@@ -91,3 +91,7 @@ patches:
   target:
     kind: Deployment
     name: delivery-options-service
+- path: patches/couchbase-service-patch.yaml
+  target:
+    kind: Deployment
+    name: couchbase-service
