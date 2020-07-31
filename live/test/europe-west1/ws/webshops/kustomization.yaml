@@ -87,3 +87,7 @@ patches:
   target: 
     kind: Deployment
     name: onsite-search-service
+- path: patches/delivery-options-service-patch.yaml
+  target:
+    kind: Deployment
+    name: delivery-options-service

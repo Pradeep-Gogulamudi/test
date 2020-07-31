@@ -30,10 +30,6 @@ spec:
              configMapKeyRef:
                 name: delivery-options-service
                 key: NODE_ENV
-        volumeMounts:
-          - name: delivery-options-service-config
-            mountPath: /app/src/config/test.json
-            subPath: test.json
         livenessProbe:
           httpGet:
             port: 3000
@@ -56,7 +52,3 @@ spec:
           operator: "Equal"
           value: "true"
           effect: "NoSchedule"
-      volumes:
-        - name: delivery-options-service-config
-          configMap:
-            name: delivery-options-service
