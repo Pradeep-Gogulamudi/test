@@ -87,7 +87,7 @@ metadata:
     app: firestore
 data:
   COLLECTION_IDS: "search-service-config,search-service-metrics"
-  BUCKET: gs://test-search-firestore-bkups/
+  BUCKET: gs://prod-search-firestore-bkups/
 ---
 apiVersion: v1
 kind: ConfigMap
