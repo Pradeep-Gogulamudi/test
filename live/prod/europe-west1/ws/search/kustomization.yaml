@@ -8,33 +8,33 @@ resources:
   - internal-ingress.yaml
 
 images:
-- name: search-service
-  newName: gcr.io/vdxl-mgmt-01/search-service
-  newTag: test
-- name: solr
-  newName: gcr.io/vdxl-mgmt-01/solr
-  newTag: "8.2.0"
-- name: solr-backup
-  newName: gcr.io/vdxl-mgmt-01/solr-backup
-  newTag: "0.4"
-- name: zookeeper
-  newName: gcr.io/vdxl-mgmt-01/zookeeper
-  newTag: "3.5.6"
-- name: search-admin-backend
-  newName: gcr.io/vdxl-mgmt-01/search-admin-tool-backend
-  newTag: test
-- name: search-admin-frontend
-  newName: gcr.io/vdxl-mgmt-01/search-admin-tool-frontend
-  newTag: prod
-- name: search-di
-  newName: gcr.io/vdxl-mgmt-01/search-data-ingest
-  newTag: test3
-- name: firestore-backup
-  newName: gcr.io/vdxl-mgmt-01/firestore-backup
-  newTag: "0.1"
-- name: telegraf
-  newName: docker.io/library/telegraf
-  newTag: alpine
+  - name: search-service
+    newName: gcr.io/vdxl-mgmt-01/search-service
+    newTag: test
+  - name: solr
+    newName: gcr.io/vdxl-mgmt-01/solr
+    newTag: "8.2.0"
+  - name: solr-backup
+    newName: gcr.io/vdxl-mgmt-01/solr-backup
+    newTag: "test-auto"
+  - name: zookeeper
+    newName: gcr.io/vdxl-mgmt-01/zookeeper
+    newTag: "3.5.6"
+  - name: search-admin-backend
+    newName: gcr.io/vdxl-mgmt-01/search-admin-tool-backend
+    newTag: test
+  - name: search-admin-frontend
+    newName: gcr.io/vdxl-mgmt-01/search-admin-tool-frontend
+    newTag: prod
+  - name: search-di
+    newName: gcr.io/vdxl-mgmt-01/search-data-ingest
+    newTag: test3
+  - name: firestore-backup
+    newName: gcr.io/vdxl-mgmt-01/firestore-backup
+    newTag: "0.1"
+  - name: telegraf
+    newName: docker.io/library/telegraf
+    newTag: alpine
 
 commonLabels:
   domain: search
@@ -42,23 +42,23 @@ commonLabels:
   region: europe-west1
 
 patches:
-- path: deployment-patch.yaml
-  target:
-    kind: Deployment
-    name: search-di
-- path: solr-patch.yaml
-  target:
-    kind: StatefulSet
-    name: solr
-- path: sa-patch.yaml
-  target:
-    kind: ServiceAccount
-    name: search
-- path: influx-patch.yaml
-  target:
-    kind: StatefulSet
-    name: solr
-- path: influx-patch.yaml
-  target:
-    kind: StatefulSet
-    name: zookeeper
+  - path: deployment-patch.yaml
+    target:
+      kind: Deployment
+      name: search-di
+  - path: solr-patch.yaml
+    target:
+      kind: StatefulSet
+      name: solr
+  - path: sa-patch.yaml
+    target:
+      kind: ServiceAccount
+      name: search
+  - path: influx-patch.yaml
+    target:
+      kind: StatefulSet
+      name: solr
+  - path: influx-patch.yaml
+    target:
+      kind: StatefulSet
+      name: zookeeper
