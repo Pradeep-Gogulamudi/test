@@ -29,8 +29,8 @@ metadata:
 data:
   production.json: |
     {
-    "apiUrl": "https://search-service-acc.vdxl.cts-gcp.com",
-    "frontendUrl": "https://search-acc.vdxl.cts-gcp.com",
+    "apiUrl": "https://luminissearch-acc.vidaxl.org",
+    "frontendUrl": "https://luminissearch-acc-admin.vidaxl.org",
     "nofLabsApiKey": "20148c15626544f9a4516e3e4bf8de5c",
     "zookeeperConnectionString": "zookeeper-0.zookeeper-headless.search:2181,zookeeper-1.zookeeper-headless.search:2181,zookeeper-2.zookeeper-headless.search:2181",
     "gcpRegion": "europe-west1"
