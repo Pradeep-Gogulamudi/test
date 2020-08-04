@@ -19,4 +19,4 @@ spec:
     spec:
       containers:
         - name: couchbase-service
-          args: ["sh", "-c", "source /vault/secrets/ && npm start"  ]
+          args: ["sh", "-c", "source /vault/secrets/couchbase-service && npm start"]
