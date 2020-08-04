@@ -10,10 +10,10 @@ data:
         {
           "couchbase" : {
             "value": {
-              "host": "",
+              "host": "0.0.0.0",
               "port": 8091,
               "username": "admin",
-              "password": "",
+              "password": "${CB_PASSWORD}",
               "catalog_bucket": "catalog",
               "selling_products_bucket": "selling-products"
             },
