@@ -5,19 +5,19 @@ resources:
   - configmap.yaml
 
 images:
-- name: nfs
-  newName: k8s.gcr.io/volume-nfs
-  newTag: "0.8"
-- name: nfs-backup
-  newName: gcr.io/vdxl-mgmt-01/nfs-backup
-  newTag: "0.2"
+  - name: nfs
+    newName: k8s.gcr.io/volume-nfs
+    newTag: "0.8"
+  - name: nfs-backup
+    newName: gcr.io/vdxl-mgmt-01/nfs-backup
+    newTag: "0.3"
 
 commonLabels:
   env: prod
   region: europe-west1
 
 patches:
-- path: sa-patch.yaml
-  target:
-    kind: ServiceAccount
-    name: nfs
+  - path: sa-patch.yaml
+    target:
+      kind: ServiceAccount
+      name: nfs

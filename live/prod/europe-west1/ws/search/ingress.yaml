@@ -17,6 +17,35 @@ spec:
         - name: search-admin-frontend
           passHostHeader: true
           port: 80
+    - kind: Rule
+      match: Host(`luminissearch-admin.vidaxl.org`) && PathPrefix(`/api`)
+      middlewares:
+        - name: search-rewrite
+      namespace: search
+      services:
+        - name: search-admin-backend
+          passHostHeader: true
+          port: 80
+    - kind: Rule
+      match: Host(`luminissearch-admin.vidaxl.org`) && PathPrefix(`/api-test`)
+      middlewares:
+        - name: search-rewrite-test
+        - name: ipwhitelist
+          namespace: default
+      namespace: search
+      services:
+        - name: search-admin-backend
+          passHostHeader: true
+          port: 80
+    - kind: Rule
+      match: Host(`luminissearch-admin.vidaxl.org`) && PathPrefix(`/api-prod`)
+      middlewares:
+        - name: search-rewrite-prod
+      namespace: search
+      services:
+        - name: search-admin-backend
+          passHostHeader: true
+          port: 80
 ---
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
