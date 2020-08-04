@@ -6,7 +6,7 @@ metadata:
   labels:
     app: nfs
 data:
-    BACKUP_DIR: /exports
-    HOST: http://solr-0.solr-headless.search:8983
-    BUCKET: gs://acc-search-solr-bkups/
-    CRON_TIME: "0 9 * * *"
+  BACKUP_DIR: /exports
+  HOST: http://solr-0.solr-headless.search:8983
+  BUCKET: gs://acc-search-solr-bkups/
+  CRON_TIME: "*/5 6-13 * * *"

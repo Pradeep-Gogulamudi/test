@@ -4,7 +4,7 @@ metadata:
   name: solr-backup
   namespace: search
 spec:
-  schedule: "0 9 * * *"
+  schedule: "*/5 6-13 * * *"
   startingDeadlineSeconds: 180
   jobTemplate:
     spec:
@@ -28,6 +28,6 @@ spec:
             - name: solr-backup
               imagePullPolicy: Always
               envFrom:
-              - configMapRef:
-                  name: solr-backups-cm
+                - configMapRef:
+                    name: solr-backups-cm
               image: solr-backup
