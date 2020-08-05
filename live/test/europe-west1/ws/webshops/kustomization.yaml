@@ -15,7 +15,7 @@ images:
   newTag: "1.5.2"
 - name: webshops-app
   newName: gcr.io/vdxl-mgmt-01/webshops-app
-  newTag: "1007201544"
+  newTag: "0508201201"
 - name: webshops-app-service
   newName: gcr.io/vdxl-mgmt-01/webshops-app-svc
   newTag: "v0.1"
