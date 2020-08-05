@@ -5,9 +5,9 @@ metadata:
   name: argocd-notifications-cm
 data:
   config.yaml: |
-    subscriptions:
-    - recipients:
-      - slack:external-cts
+    # subscriptions:
+    # - recipients:
+    #   - slack:external-cts
     triggers:
-    # - name: on-sync-succeeded
-    #   enabled: true
+     - name: on-sync-succeeded
+       enabled: true
