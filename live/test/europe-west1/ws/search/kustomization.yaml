@@ -19,7 +19,7 @@ images:
   newTag: test
 - name: search-admin-tool-backend
   newName: gcr.io/vdxl-mgmt-01/search-admin-tool-backend
-  newTag: e2e269d0a3789e7d7c1755ba44295dfcb2a3e90b
+  newTag: 90dd08f16140f19b50117b59a8c25ea725089cee
 - name: search-di
   newName: gcr.io/vdxl-mgmt-01/search-data-ingest
   newTag: test3
