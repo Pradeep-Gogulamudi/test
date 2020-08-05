@@ -18,8 +18,7 @@ spec:
     metadata:
       labels:
         app: solr
-      annotations:
-        {}
+      annotations: {}
     spec:
       securityContext:
         fsGroup: 8983
@@ -38,8 +37,8 @@ spec:
             runAsUser: 8983
           image: busybox:latest
           command:
-            - 'sh'
-            - '-c'
+            - "sh"
+            - "-c"
             - |
               COUNTER=0;
               while [  $COUNTER -lt 120 ]; do
@@ -66,7 +65,7 @@ spec:
           securityContext:
             runAsUser: 8983
           image: busybox:latest
-          command: ['sh', '-c', 'cp /tmp/solr.xml /tmp-config/solr.xml']
+          command: ["sh", "-c", "cp /tmp/solr.xml /tmp-config/solr.xml"]
           volumeMounts:
             - name: "solr-xml"
               mountPath: "/tmp"
@@ -76,7 +75,7 @@ spec:
         - name: telegraf
           image: telegraf
           imagePullPolicy: Always
-          volumeMounts: 
+          volumeMounts:
             - name: telegraf-config
               mountPath: /etc/telegraf/telegraf.conf
               subPath: telegraf.conf
@@ -92,7 +91,13 @@ spec:
             runAsUser: 8983
           image: "solr"
           imagePullPolicy: Always
-          args: ["-Dconfigset.upload.enable=true", "-Djute.maxbuffer=20000000", "-DzkClientTimeout=60000", "-DwaitForZk=30"]
+          args:
+            [
+              "-Dconfigset.upload.enable=true",
+              "-Djute.maxbuffer=20000000",
+              "-DzkClientTimeout=60000",
+              "-DwaitForZk=30",
+            ]
           resources:
             limits:
               cpu: 4
@@ -170,4 +175,4 @@ spec:
           - ReadWriteOnce
         resources:
           requests:
-            storage: 50Gi   
+            storage: 100Gi
