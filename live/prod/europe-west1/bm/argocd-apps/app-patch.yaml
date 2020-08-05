@@ -2,10 +2,12 @@ apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
   name: not-important
+  annotations:
+    recipients.argocd-notifications.argoproj.io: "slack:external-cts"
 spec:
   project: default
   source:
-    repoURL: 'https://code.vidaxl.beer/scm/gcp/cts-k8s.git'
+    repoURL: "https://code.vidaxl.beer/scm/gcp/cts-k8s.git"
     targetRevision: master
   destination:
     server: https://35.187.126.30
