@@ -101,16 +101,16 @@ spec:
           resources:
             limits:
               cpu: 4
-              memory: 12288Mi
+              memory: 16384Mi
             requests:
               cpu: 4
-              memory: 12288Mi
+              memory: 16384Mi
           ports:
             - containerPort: 8983
               name: solr-client
           env:
             - name: SOLR_JAVA_MEM
-              value: "-Xms8g -Xmx8g"
+              value: "-Xms12g -Xmx12g"
             - name: SOLR_HOME
               value: "/var/solr/data"
             - name: SOLR_PORT
