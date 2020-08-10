@@ -31,7 +31,7 @@ images:
   newTag: test3
 - name: search-service
   newName: gcr.io/vdxl-mgmt-01/search-service
-  newTag: 098c1be889f116a0e0d142315ff055a50b2ffb26
+  newTag: ee3516dec959274214b039dcecece6ae95f6bb96
 - name: solr
   newName: gcr.io/vdxl-mgmt-01/solr
   newTag: 8.2.0
