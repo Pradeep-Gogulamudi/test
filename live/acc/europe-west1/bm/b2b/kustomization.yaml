@@ -45,7 +45,7 @@ images:
   newTag: 64bcba7dd30430937794634015b9cce8ce1f30aa
 - name: b2b-wave-service
   newName: gcr.io/vdxl-mgmt-01/b2b-wave-service
-  newTag: 2896e80657dbafa4a2b4fb87eff71c1f68c32341
+  newTag: 7cd1bcd9091fff584d7221ef5434998bc09357f0
 - name: gce-proxy
   newName: gcr.io/cloudsql-docker/gce-proxy
   newTag: "1.16"
