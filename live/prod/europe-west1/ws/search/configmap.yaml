@@ -8,7 +8,6 @@ metadata:
 data:
   production.json: |
     {
-      "apmServerUrl": "https://apmlogs.vidaxl.com/",
       "zookeeperConnectionString": "zookeeper-0.zookeeper-headless.search:2181,zookeeper-1.zookeeper-headless.search:2181,zookeeper-2.zookeeper-headless.search:2181",
       "categoryBoostingCacheTTLinMinutes": 60
     }
