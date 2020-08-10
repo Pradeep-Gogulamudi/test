@@ -15,4 +15,28 @@ metadata:
   namespace: kube-system
 spec:
   basicAuth:
-    secret: password 
+    secret: password
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: ipwhitelist-webshops
+  namespace: default
+spec:
+  ipWhiteList:
+    sourceRange:
+      - 35.195.152.101/32
+      - 35.233.68.105/32
+      - 35.195.5.149/32
+      - 130.211.111.16/32
+      - 34.76.245.151/32
+      - 34.78.142.62/32
+      - 35.240.19.197/32
+      - 35.189.202.58/32
+      - 35.204.103.248/32
+      - 35.204.177.207/32
+      - 34.91.253.230/32
+      - 34.90.41.17/32
+      - 34.91.249.49/32
+      - 34.91.183.96/32
+      - 34.91.230.236/32
