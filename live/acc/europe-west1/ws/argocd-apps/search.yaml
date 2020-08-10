@@ -8,13 +8,12 @@ spec:
     namespace: search
   source:
     path: live/acc/europe-west1/ws/search
-
   # Sync policy automatic for acc environment
-  # syncPolicy:
-  #   automated:
-  #     prune: true
-  # ignoreDifferences:
-  #   - group: apps
-  #     kind: Deployment
-  #     jsonPointers:
-  #       - /spec/replicas
+  syncPolicy:
+    automated:
+      prune: true
+  ignoreDifferences:
+    - group: apps
+      kind: Deployment
+      jsonPointers:
+        - /spec/replicas

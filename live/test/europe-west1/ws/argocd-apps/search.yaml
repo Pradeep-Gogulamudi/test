@@ -10,13 +10,12 @@ spec:
     namespace: search
   source:
     path: live/test/europe-west1/ws/search
-
-  # Sync policy automatic for test environment
-  # syncPolicy:
-  #   automated:
-  #     prune: true
-  # ignoreDifferences:
-  #   - group: apps
-  #     kind: Deployment
-  #     jsonPointers:
-  #       - /spec/replicas
+  #Sync policy automatic for test environment
+  syncPolicy:
+    automated:
+      prune: true
+  ignoreDifferences:
+    - group: apps
+      kind: Deployment
+      jsonPointers:
+        - /spec/replicas
