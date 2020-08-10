@@ -39,7 +39,7 @@ images:
   newTag: 45c2fc3d183f3fbf8a6d8aa0e25658dcf4ed78c5
 - name: b2b-portal-service
   newName: gcr.io/vdxl-mgmt-01/b2b-portal-service
-  newTag: b151c33c0eac4279a6c4b83eb36c60cc12c08b14
+  newTag: 1b5c0b84fab3b18fb37c377bd73da6d9b0c98103
 - name: b2b-vat-calculation-service
   newName: gcr.io/vdxl-mgmt-01/b2b-vat-calculation-service
   newTag: 64bcba7dd30430937794634015b9cce8ce1f30aa
