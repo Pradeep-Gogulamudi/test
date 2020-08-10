@@ -1,46 +1,46 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
-  - ../../../../../modules/search
-  - configmap.yaml
-  - ingress.yaml
-  - pvc.yaml
-  - internal-ingress.yaml
+- ../../../../../modules/search
+- configmap.yaml
+- ingress.yaml
+- pvc.yaml
+- internal-ingress.yaml
 
 images:
-  - name: firestore-backup
-    newName: gcr.io/vdxl-mgmt-01/firestore-backup
-    newTag: "0.1"
-  - name: search-admin-backend
-    newName: gcr.io/vdxl-mgmt-01/search-admin-tool-backend
-    newTag: test
-  - name: search-admin-frontend
-    newName: gcr.io/vdxl-mgmt-01/search-admin-tool-frontend
-    newTag: acc
-  - name: search-admin-tool-backend
-    newName: gcr.io/vdxl-mgmt-01/search-admin-tool-backend
-    newTag: b1b7a6a69390c25a7b4259616fbe3cbf8300891f
-  - name: search-admin-tool-frontend
-    newName: gcr.io/vdxl-mgmt-01/search-admin-tool-frontend
-    newTag: b1b7a6a69390c25a7b4259616fbe3cbf8300891f
-  - name: search-data-ingest
-    newName: gcr.io/vdxl-mgmt-01/search-data-ingest
-    newTag: 328d3470112562c3f4397d8f01b1d4e1623c4838
-  - name: search-service
-    newName: gcr.io/vdxl-mgmt-01/search-service
-    newTag: ee3516dec959274214b039dcecece6ae95f6bb96
-  - name: solr
-    newName: gcr.io/vdxl-mgmt-01/solr
-    newTag: 8.2.0
-  - name: solr-backup
-    newName: gcr.io/vdxl-mgmt-01/solr-backup
-    newTag: "0.4"
-  - name: telegraf
-    newName: docker.io/library/telegraf
-    newTag: alpine
-  - name: zookeeper
-    newName: gcr.io/vdxl-mgmt-01/zookeeper
-    newTag: 3.5.6
+- name: firestore-backup
+  newName: gcr.io/vdxl-mgmt-01/firestore-backup
+  newTag: "0.1"
+- name: search-admin-backend
+  newName: gcr.io/vdxl-mgmt-01/search-admin-tool-backend
+  newTag: test
+- name: search-admin-frontend
+  newName: gcr.io/vdxl-mgmt-01/search-admin-tool-frontend
+  newTag: acc
+- name: search-admin-tool-backend
+  newName: gcr.io/vdxl-mgmt-01/search-admin-tool-backend
+  newTag: b1b7a6a69390c25a7b4259616fbe3cbf8300891f
+- name: search-admin-tool-frontend
+  newName: gcr.io/vdxl-mgmt-01/search-admin-tool-frontend
+  newTag: b1b7a6a69390c25a7b4259616fbe3cbf8300891f
+- name: search-data-ingest
+  newName: gcr.io/vdxl-mgmt-01/search-data-ingest
+  newTag: 328d3470112562c3f4397d8f01b1d4e1623c4838
+- name: search-service
+  newName: gcr.io/vdxl-mgmt-01/search-service
+  newTag: bac6c7baef6223736113a4ef773f593933e46331
+- name: solr
+  newName: gcr.io/vdxl-mgmt-01/solr
+  newTag: 8.2.0
+- name: solr-backup
+  newName: gcr.io/vdxl-mgmt-01/solr-backup
+  newTag: "0.4"
+- name: telegraf
+  newName: docker.io/library/telegraf
+  newTag: alpine
+- name: zookeeper
+  newName: gcr.io/vdxl-mgmt-01/zookeeper
+  newTag: 3.5.6
 
 commonLabels:
   domain: search
@@ -48,23 +48,23 @@ commonLabels:
   region: europe-west1
 
 patches:
-  - path: deployment-patch.yaml
-    target:
-      kind: Deployment
-      name: search-di
-  - path: solr-patch.yaml
-    target:
-      kind: StatefulSet
-      name: solr
-  - path: sa-patch.yaml
-    target:
-      kind: ServiceAccount
-      name: search
-  - path: influx-patch.yaml
-    target:
-      kind: StatefulSet
-      name: solr
-  - path: influx-patch.yaml
-    target:
-      kind: StatefulSet
-      name: zookeeper
+- path: deployment-patch.yaml
+  target:
+    kind: Deployment
+    name: search-di
+- path: solr-patch.yaml
+  target:
+    kind: StatefulSet
+    name: solr
+- path: sa-patch.yaml
+  target:
+    kind: ServiceAccount
+    name: search
+- path: influx-patch.yaml
+  target:
+    kind: StatefulSet
+    name: solr
+- path: influx-patch.yaml
+  target:
+    kind: StatefulSet
+    name: zookeeper
