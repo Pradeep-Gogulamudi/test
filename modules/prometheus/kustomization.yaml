@@ -4,3 +4,7 @@ kind: Kustomization
 resources:
   - ns.yaml
   - sa.yaml
+  - ss.yaml
+  - rbac.yaml
+  - svc.yaml
+  - cm.yaml
