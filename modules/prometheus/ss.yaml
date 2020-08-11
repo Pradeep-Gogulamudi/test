@@ -12,13 +12,14 @@ spec:
   selector:
     matchLabels:
       app: prometheus
+      component: prometheus-server
   replicas: 1
   podManagementPolicy: OrderedReady
   template:
     metadata:
       labels:
         app: prometheus
-    component: prometheus-server
+        component: prometheus-server
     spec:
       serviceAccountName: prometheus
       containers:
