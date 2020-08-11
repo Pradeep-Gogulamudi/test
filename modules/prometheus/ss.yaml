@@ -21,6 +21,11 @@ spec:
         app: prometheus
         component: prometheus-server
     spec:
+      securityContext:
+        runAsUser: 65534
+        runAsNonRoot: true
+        runAsGroup: 65534
+        fsGroup: 65534
       serviceAccountName: prometheus
       containers:
         - name: prometheus-cm-reload
@@ -87,6 +92,8 @@ spec:
   volumeClaimTemplates:
     - metadata:
         name: storage-volume
+        annotations:
+          pv.beta.kubernetes.io/gid: "65534"
       spec:
         storageClassName: "zone"
         accessModes:
