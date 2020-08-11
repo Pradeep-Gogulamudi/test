@@ -46,14 +46,14 @@ spec:
             httpGet:
               port: 3000
               path: /api-docs
-            initialDelaySeconds: 180
+            initialDelaySeconds: 30
             periodSeconds: 30
             timeoutSeconds: 30
           readinessProbe:
             httpGet:
               port: 3000
               path: /api-docs
-            initialDelaySeconds: 180
+            initialDelaySeconds: 30
             periodSeconds: 60
             timeoutSeconds: 15
           volumeMounts:
