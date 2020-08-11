@@ -29,13 +29,7 @@ spec:
           args:
             - --volume-dir=/etc/config
             - --webhook-url=http://127.0.0.1:9090/-/reload
-          resources:
-            limits:
-              cpu: 500m
-              memory: 512Mi
-            requests:
-              cpu: 500m
-              memory: 512Mi
+          resources: {}
           volumeMounts:
             - name: config-volume
               mountPath: /etc/config
@@ -50,7 +44,7 @@ spec:
             - --storage.tsdb.path=/data
             - --web.console.libraries=/etc/prometheus/console_libraries
             - --web.console.templates=/etc/prometheus/consoles
-            - --web.external-url={{ .Values.server.baseURL }} #TBD - patch?
+            # - --web.external-url={{ .Values.server.baseURL }} #TBD - patch?
           ports:
             - containerPort: 9090
           readinessProbe:
@@ -71,7 +65,14 @@ spec:
             timeoutSeconds: 30
             failureThreshold: 3
             successThreshold: 1
-          resources: {}
+          resources:
+            {}
+            # limits:
+            #   cpu: 500m
+            #   memory: 512Mi
+            # requests:
+            #   cpu: 500m
+            #   memory: 512Mi
           volumeMounts:
             - name: config-volume
               mountPath: /etc/config
