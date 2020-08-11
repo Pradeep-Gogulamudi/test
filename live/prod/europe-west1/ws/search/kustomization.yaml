@@ -11,9 +11,9 @@ images:
   - name: firestore-backup
     newName: gcr.io/vdxl-mgmt-01/firestore-backup
     newTag: "0.1"
-  - name: search-admin-backend
+  - name: search-admin-tool-backend
     newName: gcr.io/vdxl-mgmt-01/search-admin-tool-backend
-    newTag: test
+    newTag: b1b7a6a69390c25a7b4259616fbe3cbf8300891f
   - name: search-admin-frontend
     newName: gcr.io/vdxl-mgmt-01/search-admin-tool-frontend
     newTag: prod
