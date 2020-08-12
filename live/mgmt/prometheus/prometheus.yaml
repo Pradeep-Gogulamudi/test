@@ -142,6 +142,12 @@ scrape_configs:
     metrics_path: "/federate"
     params:
       "match[]":
+        - '{job="prometheus"}'
+        - '{job="kubernetes-apiservers"}'
+        - '{job="kubernetes-nodes"}'
+        - '{job="kubernetes-nodes-cadvisor"}'
+        - '{job="kubernetes-pods"}'
+        - '{job="kubernetes-service-endpoints"}'
         - '{__name__=~"^job:.*"}'
     static_configs:
       - targets:
