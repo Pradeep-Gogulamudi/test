@@ -60,12 +60,7 @@ data:
       access: proxy
       jsonData:
         authenticationType: gce
-    - name: InfluxDB
-      type: influxdb
+    - name: Prometheus
+      type: prometheus
       access: proxy
-      database: metrics
-      user: $INFLUX_USER
-      password: $INFLUX_PASSWORD
-      url: http://metrics.influxdb.local:8086
-      jsonData:
-        httpMode: GET
+      url: http://prometheus-server.monitoring.svc.cluster.local:9090
