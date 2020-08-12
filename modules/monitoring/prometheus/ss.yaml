@@ -2,7 +2,7 @@ apiVersion: apps/v1
 kind: StatefulSet
 metadata:
   annotations:
-  labels:
+  labels: &Labels
     app: prometheus
     component: prometheus-server
   name: prometheus
@@ -10,16 +10,12 @@ metadata:
 spec:
   serviceName: prometheus-headless
   selector:
-    matchLabels:
-      app: prometheus
-      component: prometheus-server
+    matchLabels: *Labels
   replicas: 1
   podManagementPolicy: OrderedReady
   template:
     metadata:
-      labels:
-        app: prometheus
-        component: prometheus-server
+      labels: *Labels
     spec:
       securityContext:
         runAsUser: 65534
