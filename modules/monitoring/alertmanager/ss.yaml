@@ -27,7 +27,7 @@ spec:
                   apiVersion: v1
                   fieldPath: status.podIP
           args:
-            - --config.file=/etc/config/alertmanager.yml
+            - --config.file=/etc/config/alertmanager.yaml
             - --storage.path=/data
             - --cluster.listen-address=
             # - --web.external-url= to set
