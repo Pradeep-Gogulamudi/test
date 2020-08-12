@@ -3,6 +3,8 @@ kind: Service
 metadata:
   labels:
     app: prometheus
+  annotations:
+    prometheus.io/scrape: "true"
   name: prometheus-server
   namespace: monitoring
 spec:
