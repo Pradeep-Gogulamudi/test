@@ -24,7 +24,7 @@ configMapGenerator:
     namespace: monitoring
     behavior: create
     files:
-      - config/prometheus.yaml
+      - prometheus.yaml
 
 generatorOptions:
   disableNameSuffixHash: true
