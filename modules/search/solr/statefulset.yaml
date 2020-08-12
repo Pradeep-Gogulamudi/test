@@ -72,20 +72,6 @@ spec:
             - name: "solr-install"
               mountPath: "/tmp-config"
       containers:
-        - name: telegraf
-          image: telegraf
-          imagePullPolicy: Always
-          volumeMounts:
-            - name: telegraf-config
-              mountPath: /etc/telegraf/telegraf.conf
-              subPath: telegraf.conf
-          env:
-            - name: POD_HOSTNAME
-              valueFrom:
-                fieldRef:
-                  fieldPath: metadata.name
-            - name: HOST
-              value: "http://$(POD_HOSTNAME).solr-headless.search.svc.cluster.local:8983"
         - name: solr
           securityContext:
             runAsUser: 8983
@@ -151,9 +137,6 @@ spec:
             items:
               - key: solr.xml
                 path: solr.xml
-        - name: telegraf-config
-          configMap:
-            name: solr-telegraf-cm
   volumeClaimTemplates:
     - metadata:
         name: solr-install

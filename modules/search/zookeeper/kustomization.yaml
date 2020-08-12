@@ -1,11 +1,10 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
-namespace:  search
+namespace: search
 
 resources:
-- config-script.yaml
-- poddisruptionbudget.yaml
-- service.yaml
-- service-headless.yaml
-- statefulset.yaml
-- configmap.yaml
+  - config-script.yaml
+  - poddisruptionbudget.yaml
+  - service.yaml
+  - service-headless.yaml
+  - statefulset.yaml

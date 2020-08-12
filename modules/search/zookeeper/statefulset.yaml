@@ -37,29 +37,15 @@ spec:
           value: "true"
           effect: "NoSchedule"
       containers:
-        - name: telegraf
-          image: telegraf
-          imagePullPolicy: Always
-          volumeMounts: 
-            - name: telegraf-config
-              mountPath: /etc/telegraf/telegraf.conf
-              subPath: telegraf.conf
-          env:
-            - name: POD_HOSTNAME
-              valueFrom:
-                fieldRef:
-                  fieldPath: metadata.name
-            - name: HOST
-              value: "$(POD_HOSTNAME).zookeeper-headless.search.svc.cluster.local:2181"
         - name: zookeeper
           securityContext:
             runAsUser: 1000
           image: "zookeeper"
           imagePullPolicy: IfNotPresent
           command:
-             - "/bin/bash"
-             - "-xec"
-             - "/config-scripts/run"
+            - "/bin/bash"
+            - "-xec"
+            - "/config-scripts/run"
           resources:
             limits:
               cpu: 2
@@ -146,9 +132,6 @@ spec:
           configMap:
             name: zookeeper-cm
             defaultMode: 0555
-        - name: telegraf-config
-          configMap:
-            name: zk-telegraf-cm
   volumeClaimTemplates:
     - metadata:
         name: data
