@@ -7,7 +7,6 @@ resources:
   - ss.yaml
   - rbac.yaml
   - svc.yaml
-  - cm.yaml
 
 configMapGenerator:
   - name: prometheus-rules
