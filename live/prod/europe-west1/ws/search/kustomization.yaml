@@ -13,7 +13,7 @@ images:
     newTag: "0.1"
   - name: search-admin-tool-backend
     newName: gcr.io/vdxl-mgmt-01/search-admin-tool-backend
-    newTag: b1b7a6a69390c25a7b4259616fbe3cbf8300891f
+    newTag: 9bfad2047962bfee3a9bfe9513d6649c7beb59f1
   - name: search-admin-frontend
     newName: gcr.io/vdxl-mgmt-01/search-admin-tool-frontend
     newTag: prod
@@ -22,7 +22,7 @@ images:
     newTag: 6a899e892d9fdb8b105cedc2c5a747b4f358ade0
   - name: search-service
     newName: gcr.io/vdxl-mgmt-01/search-service
-    newTag: 9bfad2047962bfee3a9bfe9513d6649c7beb59f1
+    newTag: 2a26f30d2f90a45f7cf1fe4b382954beb0a3f3b9
   - name: solr
     newName: gcr.io/vdxl-mgmt-01/solr
     newTag: 8.2.0
