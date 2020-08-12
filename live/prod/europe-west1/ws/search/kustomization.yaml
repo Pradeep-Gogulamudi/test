@@ -54,11 +54,3 @@ patches:
     target:
       kind: ServiceAccount
       name: search
-  - path: influx-patch.yaml
-    target:
-      kind: StatefulSet
-      name: solr
-  - path: influx-patch.yaml
-    target:
-      kind: StatefulSet
-      name: zookeeper
