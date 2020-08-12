@@ -8,3 +8,18 @@ resources:
   - rbac.yaml
   - svc.yaml
   - cm.yaml
+
+configMapGenerator:
+  - name: prometheus-rules
+    namespace: monitoring
+    behavior: create
+    files:
+      - config/prometheus.rules
+  - name: prometheus-server
+    namespace: monitoring
+    behavior: create
+    files:
+      - config/prometheus.yaml
+
+generatorOptions:
+  disableNameSuffixHash: true
