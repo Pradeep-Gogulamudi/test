@@ -11,6 +11,6 @@ spec:
   source:
     repoURL: "https://code.vidaxl.beer/scm/gcp/cts-k8s.git"
     targetRevision: master
-    path: live/mgmt/monitoring/prometheus
+    path: live/mgmt/prometheus
   syncPolicy:
     automated: {}
