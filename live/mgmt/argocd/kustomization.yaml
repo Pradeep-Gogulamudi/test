@@ -7,6 +7,7 @@ resources:
   - argocd-ss.yaml
   - ingress.yaml
   - git-mirror-app.yaml
+  - prometheus-app.yaml
   - ../../test/europe-west1/bm/argocd-apps
   - ../../test/europe-west1/ws/argocd-apps
   - ../../acc/europe-west1/bm/argocd-apps
