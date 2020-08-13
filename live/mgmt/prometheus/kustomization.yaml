@@ -19,6 +19,12 @@ images:
     newName: prom/node-exporter
     newTag: "v1.0.1"
 
+patches:
+  - path: ss-patch.yaml
+    target:
+      kind: StatefulSet
+      name: prometheus
+
 configMapGenerator:
   - name: prometheus-server
     namespace: monitoring

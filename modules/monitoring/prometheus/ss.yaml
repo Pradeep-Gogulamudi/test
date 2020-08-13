@@ -78,8 +78,6 @@ spec:
           volumeMounts:
             - name: config-volume
               mountPath: /etc/config
-            - name: rules-volume
-              mountPath: /etc/rules
             - name: storage-volume
               mountPath: /data
               subPath: ""
@@ -88,9 +86,6 @@ spec:
         - name: config-volume
           configMap:
             name: prometheus-server
-        - name: rules-volume
-          configMap:
-            name: prometheus-rules
   volumeClaimTemplates:
     - metadata:
         name: storage-volume
