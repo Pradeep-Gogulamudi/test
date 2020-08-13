@@ -24,7 +24,14 @@ spec:
           volumeMounts:
             - mountPath: /etc/calert/
               name: config-dir
+              subPath: "config.toml"
+            - mountPath: /etc/calert/
+              name: template
+              subPath: "message.tmpl"
       volumes:
         - name: config-dir
           configMap:
-            name: app-config
+            name: am-gchat-config
+        - name: template
+          configMap:
+            name: am-gchat-tmpl
