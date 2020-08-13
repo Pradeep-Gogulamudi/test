@@ -146,4 +146,4 @@ scrape_configs:
     scheme: http
     static_configs:
       - targets:
-          - traefik_proxy:8888
+          - traefik-metrics.kube-system.svc.cluster.local:8888
