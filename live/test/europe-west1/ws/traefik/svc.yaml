@@ -4,6 +4,8 @@ kind: Service
 metadata:
   name: traefik-metrics
   namespace: kube-system
+  annotations:
+    prometheus.io/scrape: "true"
 spec:
   selector:
     k8s-app: traefik-ingress-lb
