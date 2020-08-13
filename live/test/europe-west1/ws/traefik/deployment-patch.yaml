@@ -5,6 +5,10 @@ metadata:
   namespace: kube-system
 spec:
   template:
+    metadata:
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8888"
     spec:
       containers:
         - name: traefik-ingress-lb
@@ -20,3 +24,5 @@ spec:
             - --serverstransport.insecureskipverify=true
             - --metrics=true
             - --metrics.prometheus=true
+            - --entrypoints.metrics.address=:8888
+            - --metrics.prometheus.entrypoint=metrics
