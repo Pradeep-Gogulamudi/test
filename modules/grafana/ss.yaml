@@ -24,7 +24,7 @@ spec:
           imagePullPolicy: IfNotPresent
           env:
             - name: GF_INSTALL_PLUGINS
-              value: "grafana-piechart-panel,devopsprodigy-kubegraf-app"
+              value: "grafana-piechart-panel"
           volumeMounts:
             - name: config
               mountPath: "/etc/grafana/"
