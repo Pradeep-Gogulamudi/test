@@ -1,6 +1,6 @@
 global: null
 receivers:
-  - name: webhook
+  - name: default-receiver
     webhook_configs:
       - url: "alertmanager-gchat-hook.monitoring.svc.cluster.local:6000"
         send_resolved: true
