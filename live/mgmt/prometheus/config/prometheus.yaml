@@ -148,6 +148,8 @@ scrape_configs:
         - '{job="kubernetes-nodes-cadvisor"}'
         - '{job="kubernetes-pods"}'
         - '{job="kubernetes-service-endpoints"}'
+        - '{job="traefik"}'
+        - '{job="varnish"}'
         - '{__name__=~"^job:.*"}'
     static_configs:
       - targets:
