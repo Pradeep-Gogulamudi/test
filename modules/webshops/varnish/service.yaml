@@ -5,6 +5,7 @@ metadata:
 spec:
   ports:
     - port: 80
+      name: http
     - name: metrics
       port: 9131
       targetPort: metrics
