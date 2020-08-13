@@ -24,10 +24,8 @@ spec:
           volumeMounts:
             - mountPath: /etc/calert/
               name: config-dir
-              subPath: "config.toml"
-            - mountPath: /etc/calert/
+            - mountPath: /etc/templates/
               name: template
-              subPath: "message.tmpl"
       volumes:
         - name: config-dir
           configMap:
