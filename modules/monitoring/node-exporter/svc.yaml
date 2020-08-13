@@ -8,11 +8,11 @@ metadata:
   namespace: monitoring
   annotations:
     prometheus.io/scrape: "true"
-    prometheus.io/port: "9100"
 spec:
   clusterIP: None
   ports:
     - name: metrics
       port: 9100
+      protocol: TCP
       targetPort: 9100
   selector: *Labels

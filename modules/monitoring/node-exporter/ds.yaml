@@ -30,7 +30,6 @@ spec:
           args:
             - --path.procfs=/host/proc
             - --path.sysfs=/host/sys
-            - --web.listen.address=127.0.0.1:9100
           ports:
             - name: metrics
               containerPort: 9100
