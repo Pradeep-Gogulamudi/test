@@ -2,6 +2,8 @@ apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
   name: not-important
+  annotations:
+    recipients.argocd-notifications.argoproj.io: "slack:bt-search-deployments"
 spec:
   project: default
   source:
