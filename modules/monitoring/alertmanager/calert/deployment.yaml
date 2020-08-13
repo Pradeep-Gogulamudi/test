@@ -17,7 +17,7 @@ spec:
       serviceAccountName: alertmanager
       containers:
         - name: calert
-          image: dockerhub.io/mrkaran/calert:v1.2.1
+          image: mrkaran/calert:v1.2.1
           resources: {}
           ports:
             - containerPort: 6000
