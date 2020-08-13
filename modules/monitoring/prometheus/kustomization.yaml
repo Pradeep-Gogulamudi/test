@@ -8,6 +8,7 @@ resources:
   - rbac.yaml
   - svc.yaml
   - ../node-exporter
+  - ../kube-state-metrics
 
 configMapGenerator:
   - name: prometheus-rules
