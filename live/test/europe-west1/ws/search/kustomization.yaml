@@ -1,40 +1,40 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
-  - ../../../../../modules/search
-  - configmap.yaml
-  - ingress.yaml
-  - pvc.yaml
-  - internal-ingress.yaml
+- ../../../../../modules/search
+- configmap.yaml
+- ingress.yaml
+- pvc.yaml
+- internal-ingress.yaml
 
 images:
-  - name: firestore-backup
-    newName: gcr.io/vdxl-mgmt-01/firestore-backup
-    newTag: "0.1"
-  - name: search-admin-frontend
-    newName: gcr.io/vdxl-mgmt-01/search-admin-tool-frontend
-    newTag: test
-  - name: search-admin-tool-backend
-    newName: gcr.io/vdxl-mgmt-01/search-admin-tool-backend
-    newTag: 344f09a234f48080050dba1293dc787850b3bca6
-  - name: search-data-ingest
-    newName: gcr.io/vdxl-mgmt-01/search-data-ingest
-    newTag: 328d3470112562c3f4397d8f01b1d4e1623c4838
-  - name: search-service
-    newName: gcr.io/vdxl-mgmt-01/search-service
-    newTag: ec1eb466b3b5ca32d37259ae14ba1d5b2145d8a0
-  - name: solr
-    newName: gcr.io/vdxl-mgmt-01/solr
-    newTag: 8.2.0
-  - name: solr-backup
-    newName: gcr.io/vdxl-mgmt-01/solr-backup
-    newTag: "0.4"
-  - name: telegraf
-    newName: docker.io/library/telegraf
-    newTag: alpine
-  - name: zookeeper
-    newName: gcr.io/vdxl-mgmt-01/zookeeper
-    newTag: 3.5.6
+- name: firestore-backup
+  newName: gcr.io/vdxl-mgmt-01/firestore-backup
+  newTag: "0.1"
+- name: search-admin-frontend
+  newName: gcr.io/vdxl-mgmt-01/search-admin-tool-frontend
+  newTag: test
+- name: search-admin-tool-backend
+  newName: gcr.io/vdxl-mgmt-01/search-admin-tool-backend
+  newTag: 165486cdd0c469101ec31e124605b7cf7cab35d7
+- name: search-data-ingest
+  newName: gcr.io/vdxl-mgmt-01/search-data-ingest
+  newTag: 328d3470112562c3f4397d8f01b1d4e1623c4838
+- name: search-service
+  newName: gcr.io/vdxl-mgmt-01/search-service
+  newTag: ec1eb466b3b5ca32d37259ae14ba1d5b2145d8a0
+- name: solr
+  newName: gcr.io/vdxl-mgmt-01/solr
+  newTag: 8.2.0
+- name: solr-backup
+  newName: gcr.io/vdxl-mgmt-01/solr-backup
+  newTag: "0.4"
+- name: telegraf
+  newName: docker.io/library/telegraf
+  newTag: alpine
+- name: zookeeper
+  newName: gcr.io/vdxl-mgmt-01/zookeeper
+  newTag: 3.5.6
 
 commonLabels:
   domain: search
@@ -42,15 +42,15 @@ commonLabels:
   region: europe-west1
 
 patches:
-  - path: di-patch.yaml
-    target:
-      kind: Deployment
-      name: search-di
-  - path: solr-patch.yaml
-    target:
-      kind: StatefulSet
-      name: solr
-  - path: sa-patch.yaml
-    target:
-      kind: ServiceAccount
-      name: search
+- path: di-patch.yaml
+  target:
+    kind: Deployment
+    name: search-di
+- path: solr-patch.yaml
+  target:
+    kind: StatefulSet
+    name: solr
+- path: sa-patch.yaml
+  target:
+    kind: ServiceAccount
+    name: search
