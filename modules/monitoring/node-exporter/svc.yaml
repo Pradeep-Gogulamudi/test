@@ -6,6 +6,8 @@ metadata:
     component: node-exporter
   name: node-exporter
   namespace: monitoring
+  annotations:
+    prometheus.io/scrape: "true"
 spec:
   clusterIP: None
   ports:
