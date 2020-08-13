@@ -34,4 +34,4 @@ spec:
             - --metrics=true
             - --metrics.prometheus=true
             - --entrypoints.metrics.address=:8888
-          - --metrics.prometheus.entrypoint=metrics
+            - --metrics.prometheus.entrypoint=metrics
