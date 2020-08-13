@@ -24,7 +24,12 @@ configMapGenerator:
     namespace: monitoring
     behavior: create
     files:
-      - prometheus.yaml
+      - config/prometheus.yaml
+  - name: prometheus-rules
+    namespace: monitoring
+    behavior: create
+    files:
+      - config/prometheus.rules
 
 generatorOptions:
   disableNameSuffixHash: true

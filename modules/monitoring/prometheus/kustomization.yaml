@@ -10,12 +10,5 @@ resources:
   - ../node-exporter
   - ../kube-state-metrics
 
-configMapGenerator:
-  - name: prometheus-rules
-    namespace: monitoring
-    behavior: create
-    files:
-      - config/prometheus.rules
-
 generatorOptions:
   disableNameSuffixHash: true

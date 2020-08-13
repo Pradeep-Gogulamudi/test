@@ -140,10 +140,18 @@ scrape_configs:
         regex: (.+)(?::\d+);(\d+)
         replacement: $1:$2
   - job_name: "traefik"
-    scrape_interval: 15s
+    scrape_interval: 5s
     scrape_timeout: 10s
     metrics_path: /metrics
     scheme: http
     static_configs:
       - targets:
           - traefik-metrics.kube-system.svc.cluster.local:8888
+  - job_name: "varnish"
+    scrape_interval: 5s
+    scrape_timeout: 10s
+    metrics_path: /metrics
+    scheme: http
+    static_configs:
+      - targets:
+          - webshops-varnish.webshops.svc.cluster.local:9131
