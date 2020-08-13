@@ -4,13 +4,14 @@ metadata:
   name: prometheus
   namespace: monitoring
 spec:
-  spec:
-    containers:
-      - name: prometheus-server
-        volumeMounts:
-          - name: rules-volume
-            mountPath: /etc/rules
-    volumes:
-      - name: rules-volume
-        configMap:
-          name: prometheus-rules
+  template:
+    spec:
+      containers:
+        - name: prometheus-server
+          volumeMounts:
+            - name: rules-volume
+              mountPath: /etc/rules
+      volumes:
+        - name: rules-volume
+          configMap:
+            name: prometheus-rules
