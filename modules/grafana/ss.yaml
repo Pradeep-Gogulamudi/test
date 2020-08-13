@@ -22,6 +22,9 @@ spec:
         - name: grafana
           image: grafana
           imagePullPolicy: IfNotPresent
+          env:
+            - name: GF_INSTALL_PLUGINS
+              value: "grafana-piechart-panel"
           volumeMounts:
             - name: config
               mountPath: "/etc/grafana/"
@@ -77,12 +80,12 @@ spec:
         #   configMap:
         #     name: dashboards
   volumeClaimTemplates:
-  - metadata:
-      name: grafana-data
-    spec:
-      storageClassName: standard
-      accessModes:
-        - ReadWriteOnce
-      resources:
-        requests:
-          storage: "2Gi"
+    - metadata:
+        name: grafana-data
+      spec:
+        storageClassName: standard
+        accessModes:
+          - ReadWriteOnce
+        resources:
+          requests:
+            storage: "2Gi"
