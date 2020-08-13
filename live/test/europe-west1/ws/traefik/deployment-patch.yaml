@@ -1,0 +1,22 @@
+kind: Deployment
+apiVersion: apps/v1
+metadata:
+  name: traefik-ingress-controller
+  namespace: kube-system
+spec:
+  template:
+    spec:
+      containers:
+        - name: traefik-ingress-lb
+          args:
+            - --api
+            - --ping
+            - --accesslog
+            - --providers.kubernetescrd
+            - --entrypoints.web.address=:80
+            - --entrypoints.websecure.address=:443
+            - --entrypoints.websecure.http.tls=true
+            - --providers.kubernetesIngress
+            - --serverstransport.insecureskipverify=true
+            - --metrics=true
+            - --metrics.prometheus=true
