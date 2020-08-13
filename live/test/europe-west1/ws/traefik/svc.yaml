@@ -6,6 +6,7 @@ metadata:
   namespace: kube-system
   annotations:
     prometheus.io/scrape: "true"
+    prometheus.io/port: "8888"
 spec:
   selector:
     k8s-app: traefik-ingress-lb
