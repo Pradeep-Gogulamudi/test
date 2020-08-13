@@ -12,6 +12,19 @@ spec:
     spec:
       containers:
         - name: traefik-ingress-lb
+          ports:
+            - name: web
+              containerPort: 80
+              hostPort: 80
+            - name: websecure
+              containerPort: 443
+              hostPort: 443
+            - name: admin
+              containerPort: 8080
+              hostPort: 8080
+            - name: metrics
+              containerPort: 8888
+              hostPort: 8888
           args:
             - --api
             - --ping
