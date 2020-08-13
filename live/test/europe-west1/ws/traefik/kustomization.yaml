@@ -5,6 +5,7 @@ resources:
   - secret.yaml
   - middleware.yaml
   - ingress.yaml
+  - svc.yaml
 
 patches:
   - path: svc-patch.yaml
