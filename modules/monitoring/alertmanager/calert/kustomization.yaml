@@ -7,6 +7,8 @@ resources:
 
 configMapGenerator:
   - name: app-config
+    namespace: monitoring
+    behavior: create
     files:
       - config.toml
 
