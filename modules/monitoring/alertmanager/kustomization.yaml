@@ -6,6 +6,7 @@ resources:
   - ss.yaml
   - rbac.yaml
   - svc.yaml
+  - calert
 
 configMapGenerator:
   - name: alertmanager
