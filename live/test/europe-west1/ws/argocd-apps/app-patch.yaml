@@ -2,10 +2,12 @@ apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
   name: not-important
+  annotations:
+    recipients.argocd-notifications.argoproj.io: "slack:bt-search-deployments"
 spec:
   project: ws-tooling
   source:
-    repoURL: 'https://code.vidaxl.beer/scm/gcp/cts-k8s.git'
+    repoURL: "https://code.vidaxl.beer/scm/gcp/cts-k8s.git"
     targetRevision: master
   destination:
     server: https://34.76.180.23
