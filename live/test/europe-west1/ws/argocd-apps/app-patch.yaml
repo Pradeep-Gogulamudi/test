@@ -3,7 +3,7 @@ kind: Application
 metadata:
   name: not-important
   annotations:
-    recipients.argocd-notifications.argoproj.io: "slack:bt-search-deployments"
+    recipients.argocd-notifications.argoproj.io: "slack:bt-domain-search-deployments"
 spec:
   project: ws-tooling
   source:
