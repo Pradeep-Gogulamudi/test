@@ -5,7 +5,7 @@ resources:
   - sa.yaml
   - rbac.yaml
   - query
-  - store.yaml
+  - store
 
 generatorOptions:
   disableNameSuffixHash: true
