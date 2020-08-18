@@ -30,6 +30,8 @@ spec:
           args:
             - --path.procfs=/host/proc
             - --path.sysfs=/host/sys
+            - --collector.systemd
+            - --collector.processes
           ports:
             - name: metrics
               containerPort: 9100
