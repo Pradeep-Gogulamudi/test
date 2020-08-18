@@ -29,3 +29,9 @@ configMapGenerator:
 
 generatorOptions:
   disableNameSuffixHash: true
+
+patches:
+  - path: sa-patch.yaml
+    target:
+      kind: ServiceAccount
+      name: prometheus
