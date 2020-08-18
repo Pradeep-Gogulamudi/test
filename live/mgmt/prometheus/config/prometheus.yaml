@@ -1,6 +1,10 @@
 global:
   scrape_interval: 5s
   evaluation_interval: 5s
+  external_labels:
+    env: mgmt
+    cluster: mgmt
+    region: europe-west1
 
 rule_files:
   - /etc/rules/*.rules
