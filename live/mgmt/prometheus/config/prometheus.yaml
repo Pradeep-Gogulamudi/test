@@ -132,19 +132,19 @@ scrape_configs:
         target_label: __address__
         regex: (.+)(?::\d+);(\d+)
         replacement: $1:$2
-  - job_name: "federate"
-    scrape_interval: 15s
-    honor_labels: true
-    honor_timestamps: true
-    metrics_path: "/federate"
-    params:
-      "match[]":
-        - '{job="kubernetes-apiservers"}'
-        - '{job="kubernetes-nodes"}'
-        - '{job="kubernetes-nodes-cadvisor"}'
-        - '{job="kubernetes-pods"}'
-        - '{job="kubernetes-service-endpoints"}'
-        - '{__name__=~"^job:.*"}'
-    static_configs:
-      - targets:
-          - "prometheus-test-ws.monitoring.local"
+  # - job_name: "federate"
+  #   scrape_interval: 15s
+  #   honor_labels: true
+  #   honor_timestamps: true
+  #   metrics_path: "/federate"
+  #   params:
+  #     "match[]":
+  #       - '{job="kubernetes-apiservers"}'
+  #       - '{job="kubernetes-nodes"}'
+  #       - '{job="kubernetes-nodes-cadvisor"}'
+  #       - '{job="kubernetes-pods"}'
+  #       - '{job="kubernetes-service-endpoints"}'
+  #       - '{__name__=~"^job:.*"}'
+  #   static_configs:
+  #     - targets:
+  #         - "prometheus-test-ws.monitoring.local"
