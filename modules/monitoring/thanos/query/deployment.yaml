@@ -39,7 +39,7 @@ spec:
             - --http-address=0.0.0.0:9090
             - --query.replica-label=prometheus_replica
             - --query.replica-label=rule_replica
-            - --store=thanos-store.monitoring.svc.cluster.local:10901
+            - --store.sd-files=/etc/config/
           image: quay.io/thanos/thanos:v0.14.0
           livenessProbe:
             failureThreshold: 4
@@ -62,4 +62,11 @@ spec:
               scheme: HTTP
             periodSeconds: 5
           terminationMessagePolicy: FallbackToLogsOnError
+          volumeMounts:
+            - name: config
+              mountPath: /etc/config
+      volumes:
+        - name: config
+          configMap:
+            name: thanos-query
       terminationGracePeriodSeconds: 120

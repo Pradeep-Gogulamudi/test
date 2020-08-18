@@ -45,6 +45,11 @@ configMapGenerator:
     behavior: create
     files:
       - config/prometheus.rules
+  - name: thanos-query
+    namespace: monitoring
+    behavior: create
+    files:
+      - config/thanos-query.yaml
 
 generatorOptions:
   disableNameSuffixHash: true
