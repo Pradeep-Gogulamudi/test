@@ -10,9 +10,9 @@ commonLabels:
   region: europe-west1
 
 images:
-  - name: prometheus-cm-reload
-    newName: jimmidyson/configmap-reload
-    newTag: "v0.3.0"
+  - name: thanos
+    newName: thanosio/thanos
+    newTag: "v0.14.0"
   - name: prometheus-server
     newName: prom/prometheus
     newTag: "v2.20.1"
