@@ -11,8 +11,10 @@ spec:
     - web
   routes:
     - kind: Rule
-      match: Host(`prometheus-test-ws.monitoring.local`) && PathPrefix(`/`)
+      match: Host(`test-ws.monitoring.local`) && PathPrefix(`/`)
       services:
         - name: prometheus-server
           passHostHeader: true
           port: 9090
+        - name: thanos-grpc
+          port: 10901
