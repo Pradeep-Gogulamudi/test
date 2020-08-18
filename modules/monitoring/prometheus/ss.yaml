@@ -34,7 +34,6 @@ spec:
             - "--prometheus.url=http://127.0.0.1:9090"
             - "--objstore.config={type: GCS, config: {bucket: vidaxl-thanos-storage }}"
             - "--reloader.config-file=/etc/config/prometheus.yaml"
-            - "--reloader.rule-dir=/etc/prometheus-config/rules"
           resources: {}
           ports:
             - name: sidecar-http
