@@ -3,6 +3,9 @@ kind: Application
 metadata:
   name: search
   namespace: argocd
+  annotations:
+    on-sync-succeeded.recipients.argocd-notifications.argoproj.io: "slack:bt-domain-search-deployments"
+    on-sync-failed.recipients.argocd-notifications.argoproj.io: "slack:bt-domain-search-deployments"
 spec:
   destination:
     namespace: search

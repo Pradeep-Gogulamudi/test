@@ -3,6 +3,9 @@ kind: Application
 metadata:
   name: b2b
   namespace: argocd
+  annotations:
+    on-sync-succeeded.recipients.argocd-notifications.argoproj.io: "slack:bt-domain-b2b-deployments"
+    on-sync-failed.recipients.argocd-notifications.argoproj.io: "slack:bt-domain-b2b-deployments"
 spec:
   destination:
     namespace: b2b
@@ -14,8 +17,7 @@ spec:
     automated:
       prune: true
   ignoreDifferences:
-  - group: apps
-    kind: Deployment
-    jsonPointers:
-    - /spec/replicas
-
+    - group: apps
+      kind: Deployment
+      jsonPointers:
+        - /spec/replicas
