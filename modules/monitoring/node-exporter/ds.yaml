@@ -3,7 +3,7 @@ kind: DaemonSet
 metadata:
   labels: &Labels
     app: prometheus
-    component: node-exporters
+    component: node-exporter
   name: node-exporter
   namespace: monitoring
 spec:
@@ -44,7 +44,9 @@ spec:
               readOnly: true
       hostNetwork: true
       hostPID: true
-      securityContext: {}
+      securityContext:
+        fsGroup: 65534
+        runAsUser: 65534
       volumes:
         - name: proc
           hostPath:
