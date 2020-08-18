@@ -25,10 +25,14 @@ patches:
     target:
       kind: StatefulSet
       name: prometheus
-  - path: sa-patch.yaml
+  - path: sa-patch-prom.yaml
     target:
       kind: ServiceAccount
       name: prometheus
+  - path: sa-patch-thanos.yaml
+    target:
+      kind: ServiceAccount
+      name: thanos
 
 configMapGenerator:
   - name: prometheus-server
