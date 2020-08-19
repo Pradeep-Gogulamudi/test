@@ -1,0 +1,19 @@
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: prometheus-internal
+  namespace: monitoring
+  annotations:
+    kubernetes.io/ingress.class: traefik-internal
+spec:
+  entryPoints:
+    - web
+  routes:
+    - kind: Rule
+      match: Host(`acc-ws.monitoring.local`) && PathPrefix(`/`)
+      services:
+        - name: prometheus-server
+          scheme: h2c
+          passHostHeader: true
+          port: 10901
