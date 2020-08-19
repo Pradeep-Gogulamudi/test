@@ -24,7 +24,7 @@ spec:
           imagePullPolicy: IfNotPresent
           env:
             - name: GF_INSTALL_PLUGINS
-              value: "grafana-piechart-panel"
+              value: "grafana-piechart-panel,btplc-status-dot-panel"
           volumeMounts:
             - name: config
               mountPath: "/etc/grafana/"
