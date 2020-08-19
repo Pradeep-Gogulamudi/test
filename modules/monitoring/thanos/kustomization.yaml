@@ -6,6 +6,7 @@ resources:
   - rbac.yaml
   - query
   - store
+  - compactor
 
 generatorOptions:
   disableNameSuffixHash: true
