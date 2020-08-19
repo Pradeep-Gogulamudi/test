@@ -24,6 +24,7 @@ spec:
         app.kubernetes.io/name: thanos-compact
         app.kubernetes.io/version: master-2020-08-11-2ea2c2b7
     spec:
+      serviceAccountName: thanos
       containers:
         - args:
             - compact
