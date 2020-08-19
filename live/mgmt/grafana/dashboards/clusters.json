@@ -17,7 +17,7 @@
     "gnetId": 11802,
     "graphTooltip": 0,
     "id": 33,
-    "iteration": 1597833904424,
+    "iteration": 1597835550808,
     "links": [],
     "panels": [
         {
@@ -92,10 +92,12 @@
                             "calcs": [
                                 "mean"
                             ],
+                            "fields": "",
                             "values": false
-                        }
+                        },
+                        "textMode": "auto"
                     },
-                    "pluginVersion": "7.0.0",
+                    "pluginVersion": "7.1.0",
                     "targets": [
                         {
                             "expr": "avg(\navg_over_time((sum without ()(kube_pod_container_status_ready{namespace=\"kube-system\",pod=~\".*.dashboard.*|.*.dns.*|kube.*|.*.calico.*|.*.flannel.*|.*.etcd.*\"}) \n/ \ncount without ()(kube_pod_container_status_ready{namespace=\"kube-system\",pod=~\".*.dashboard.*|.*.dns.*|kube.*|.*.calico.*|.*.flannel.*|.*.etcd.*\"}))[$duration:5m])\n)",
@@ -170,10 +172,12 @@
                             "calcs": [
                                 "mean"
                             ],
+                            "fields": "",
                             "values": false
-                        }
+                        },
+                        "textMode": "auto"
                     },
-                    "pluginVersion": "7.0.0",
+                    "pluginVersion": "7.1.0",
                     "targets": [
                         {
                             "expr": "\n\n(( avg(avg_over_time((sum without ()(kube_pod_container_status_ready{namespace=\"kube-system\",pod=~\".*.dashboard.*|.*.dns.*|kube.*|.*.calico.*|.*.flannel.*|.*.etcd.*\"}) \n/ \ncount without ()(kube_pod_container_status_ready{namespace=\"kube-system\",pod=~\".*.dashboard.*|.*.dns.*|kube.*|.*.calico.*|.*.flannel.*|.*.etcd.*\"}))[$duration:5m])\n)) - 0.98999999999999999 ) \n* \navg((time() - timestamp(up{job=\"apiserver\",namespace=\"default\",service=\"kubernetes\"} offset $duration)))\n\n",
@@ -249,10 +253,12 @@
                             "calcs": [
                                 "mean"
                             ],
+                            "fields": "",
                             "values": false
-                        }
+                        },
+                        "textMode": "auto"
                     },
-                    "pluginVersion": "7.0.0",
+                    "pluginVersion": "7.1.0",
                     "targets": [
                         {
                             "expr": "avg(\navg_over_time((sum without ()(kube_pod_status_ready{namespace=\"monitoring\",pod=\"prometheus-prometheus-operator-prometheus-0\",condition=\"true\"}) \n/ \ncount without ()(kube_pod_status_ready{namespace=\"monitoring\",pod=\"prometheus-prometheus-operator-prometheus-0\"}))[$duration:5m])\n)",
@@ -1243,7 +1249,7 @@
                         "properties": [
                             {
                                 "id": "custom.width",
-                                "value": 213
+                                "value": 369
                             }
                         ]
                     },
@@ -1504,7 +1510,8 @@
                     ]
                 },
                 "frameIndex": 0,
-                "showHeader": true
+                "showHeader": true,
+                "sortBy": []
             },
             "pluginVersion": "7.1.0",
             "targets": [
@@ -10069,8 +10076,8 @@
                 "allValue": null,
                 "current": {
                     "selected": true,
-                    "text": "test",
-                    "value": "test"
+                    "text": "mgmt",
+                    "value": "mgmt"
                 },
                 "datasource": "Prometheus",
                 "definition": "label_values(kube_node_created, env)",
@@ -10095,15 +10102,18 @@
                 "allValue": null,
                 "current": {
                     "selected": true,
-                    "text": "ws",
-                    "value": "ws"
+                    "tags": [],
+                    "text": "All",
+                    "value": [
+                        "$__all"
+                    ]
                 },
                 "datasource": "Prometheus",
                 "definition": "label_values(kube_node_created, cluster)",
                 "hide": 0,
-                "includeAll": false,
+                "includeAll": true,
                 "label": null,
-                "multi": false,
+                "multi": true,
                 "name": "cluster",
                 "options": [],
                 "query": "label_values(kube_node_created, cluster)",
@@ -10291,5 +10301,5 @@
     "timezone": "",
     "title": "Cluster Overviews",
     "uid": "N9uZBy8Wz",
-    "version": 1
+    "version": 3
 }
