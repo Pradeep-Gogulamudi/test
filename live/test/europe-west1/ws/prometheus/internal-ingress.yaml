@@ -14,5 +14,6 @@ spec:
       match: Host(`test-ws.monitoring.local`) && PathPrefix(`/`)
       services:
         - name: prometheus-server
+          scheme: h2c
           passHostHeader: true
           port: 10901
