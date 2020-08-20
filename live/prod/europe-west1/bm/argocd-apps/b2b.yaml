@@ -8,4 +8,11 @@ spec:
     namespace: b2b
   source:
     path: live/prod/europe-west1/bm/b2b
-
+  syncPolicy:
+    automated:
+      prune: true
+  ignoreDifferences:
+    - group: apps
+      kind: Deployment
+      jsonPointers:
+        - /spec/replicas
