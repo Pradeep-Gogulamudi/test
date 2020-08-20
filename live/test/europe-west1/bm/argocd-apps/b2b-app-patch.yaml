@@ -3,8 +3,8 @@ kind: Application
 metadata:
   name: not-important
   annotations:
-    on-sync-succeeded.recipients.argocd-notifications.argoproj.io: "slack:bt-domain-b2b-deployments"
-    on-sync-failed.recipients.argocd-notifications.argoproj.io: "slack:bt-domain-b2b-deployments"
+  #  on-sync-succeeded.recipients.argocd-notifications.argoproj.io: "slack:bt-domain-b2b-deployments"
+  #  on-sync-failed.recipients.argocd-notifications.argoproj.io: "slack:bt-domain-b2b-deployments"
 spec:
   project: b2b
   source:
