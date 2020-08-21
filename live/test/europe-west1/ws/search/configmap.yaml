@@ -6,7 +6,7 @@ metadata:
   labels:
     app: search
 data:
-  production.json: |
+  test.json: |
     {
       "apmServerUrl": "https://02074388d69046c0928dd8a550382629.apm.europe-west4.gcp.elastic-cloud.com",
       "apmSecretToken": "9iPTHLwrM5yPZAce6y",
@@ -14,7 +14,7 @@ data:
       "boostingCacheTTLinMinutes": 60
     }
 
-  NODE_ENV: production
+  NODE_ENV: test
 ---
 apiVersion: v1
 kind: ConfigMap
@@ -24,7 +24,7 @@ metadata:
   labels:
     app: search-backend
 data:
-  production.json: |
+  test.json: |
     {
     "apiUrl": "https://luminissearch-test.vidaxl.org",
     "frontendUrl": "https://luminissearch-admin-test.vidaxl.org",
@@ -33,7 +33,7 @@ data:
     "gcpRegion": "europe-west1"
     }
 
-  NODE_ENV: production
+  NODE_ENV: test
 ---
 apiVersion: v1
 kind: ConfigMap
