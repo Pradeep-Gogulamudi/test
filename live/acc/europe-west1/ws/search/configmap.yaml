@@ -6,7 +6,7 @@ metadata:
   labels:
     app: search
 data:
-  prod.json: |
+  acc.json: |
     {
       "apmServerUrl": "https://02074388d69046c0928dd8a550382629.apm.europe-west4.gcp.elastic-cloud.com",
       "apmSecretToken": "9iPTHLwrM5yPZAce6y",
@@ -14,7 +14,7 @@ data:
       "categoryBoostingCacheTTLinMinutes": 60
     }
 
-  NODE_ENV: prod
+  NODE_ENV: acc
 ---
 apiVersion: v1
 kind: ConfigMap
@@ -24,7 +24,7 @@ metadata:
   labels:
     app: search-backend
 data:
-  prod.json: |
+  acc.json: |
     {
     "apiUrl": "https://luminissearch-acc.vidaxl.org",
     "frontendUrl": "https://luminissearch-acc-admin.vidaxl.org",
@@ -33,7 +33,7 @@ data:
     "gcpRegion": "europe-west1"
     }
 
-  NODE_ENV: prod
+  NODE_ENV: acc
 ---
 apiVersion: v1
 kind: ConfigMap
@@ -143,7 +143,7 @@ data:
 
     [content]
     job-name=search-content-ingest
-    input-files-pattern=gs://vidaxl-selling-products/selling-products-$date.json.gz
+    input-files-pattern=gs://vidaxl-selling-accucts/selling-accucts-$date.json.gz
 
     [metrics]
     job-name=search-metrics-ingest
