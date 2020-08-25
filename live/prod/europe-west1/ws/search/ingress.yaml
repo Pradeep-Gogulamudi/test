@@ -13,6 +13,8 @@ spec:
       middlewares:
         - name: ipwhitelist
           namespace: default
+        - name: ipwhitelist-webshops
+          namespace: default
       services:
         - name: search-admin-frontend
           passHostHeader: true
@@ -21,6 +23,8 @@ spec:
       match: Host(`luminissearch-admin.vidaxl.org`) && PathPrefix(`/api`)
       middlewares:
         - name: search-rewrite
+        - name: ipwhitelist-webshops
+          namespace: default
       namespace: search
       services:
         - name: search-admin-backend
@@ -32,6 +36,8 @@ spec:
         - name: search-rewrite-test
         - name: ipwhitelist
           namespace: default
+        - name: ipwhitelist-webshops
+          namespace: default
       namespace: search
       services:
         - name: search-admin-backend
@@ -41,6 +47,8 @@ spec:
       match: Host(`luminissearch-admin.vidaxl.org`) && PathPrefix(`/api-prod`)
       middlewares:
         - name: search-rewrite-prod
+        - name: ipwhitelist-webshops
+          namespace: default
       namespace: search
       services:
         - name: search-admin-backend
@@ -61,6 +69,8 @@ spec:
       middlewares:
         - name: ipwhitelist
           namespace: default
+        - name: ipwhitelist-webshops
+          namespace: default
       services:
         - name: search-admin-frontend
           passHostHeader: true
@@ -70,6 +80,8 @@ spec:
       middlewares:
         - name: search-rewrite
         - name: ipwhitelist
+          namespace: default
+        - name: ipwhitelist-webshops
           namespace: default
       namespace: search
       services:
@@ -82,6 +94,8 @@ spec:
         - name: search-rewrite-test
         - name: ipwhitelist
           namespace: default
+        - name: ipwhitelist-webshops
+          namespace: default
       namespace: search
       services:
         - name: search-admin-backend
@@ -92,6 +106,8 @@ spec:
       middlewares:
         - name: search-rewrite-prod
         - name: ipwhitelist
+          namespace: default
+        - name: ipwhitelist-webshops
           namespace: default
       namespace: search
       services:
@@ -169,6 +185,8 @@ spec:
       middlewares:
         - name: ipwhitelist
           namespace: default
+        - name: ipwhitelist-webshops
+          namespace: default
       services:
         - name: search-service
           passHostHeader: true
@@ -187,6 +205,8 @@ spec:
       match: Host(`luminissearch.vidaxl.org`) && PathPrefix(`/`)
       middlewares:
         - name: ipwhitelist
+          namespace: default
+        - name: ipwhitelist-webshops
           namespace: default
       services:
         - name: search-service
@@ -223,6 +243,8 @@ spec:
       middlewares:
         - name: ipwhitelist
           namespace: default
+        - name: ipwhitelist-webshops
+          namespace: default
       services:
         - name: solr-0-svc
           passHostHeader: true
@@ -244,6 +266,8 @@ spec:
       match: Host(`luminissearch-solr.vidaxl.org`) && PathPrefix(`/`)
       middlewares:
         - name: ipwhitelist
+          namespace: default
+        - name: ipwhitelist-webshops
           namespace: default
       services:
         - name: solr-0-svc

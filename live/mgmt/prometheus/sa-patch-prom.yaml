@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: prometheus
+  namespace: monitoring
+  annotations:
+    iam.gke.io/gcp-service-account: prometheus-europe-west1@vdxl-mgmt-01.iam.gserviceaccount.com

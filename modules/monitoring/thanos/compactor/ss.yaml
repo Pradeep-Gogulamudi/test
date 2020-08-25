@@ -1,0 +1,74 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  labels:
+    app.kubernetes.io/component: database-compactor
+    app.kubernetes.io/instance: thanos-compact
+    app.kubernetes.io/name: thanos-compact
+    app.kubernetes.io/version: master-2020-08-11-2ea2c2b7
+  name: thanos-compact
+  namespace: monitoring
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/component: database-compactor
+      app.kubernetes.io/instance: thanos-compact
+      app.kubernetes.io/name: thanos-compact
+  serviceName: thanos-compact
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/component: database-compactor
+        app.kubernetes.io/instance: thanos-compact
+        app.kubernetes.io/name: thanos-compact
+        app.kubernetes.io/version: master-2020-08-11-2ea2c2b7
+    spec:
+      serviceAccountName: thanos
+      containers:
+        - args:
+            - compact
+            - --wait
+            - --log.level=info
+            - "--objstore.config={type: GCS, config: {bucket: vidaxl-thanos-storage }}"
+            - --data-dir=/var/thanos/compact
+            - --debug.accept-malformed-index
+          image: quay.io/thanos/thanos:master-2020-08-11-2ea2c2b7
+          livenessProbe:
+            failureThreshold: 4
+            httpGet:
+              path: /-/healthy
+              port: 10902
+              scheme: HTTP
+            periodSeconds: 30
+          name: thanos-compact
+          ports:
+            - containerPort: 10902
+              name: http
+          readinessProbe:
+            failureThreshold: 20
+            httpGet:
+              path: /-/ready
+              port: 10902
+              scheme: HTTP
+            periodSeconds: 5
+          terminationMessagePolicy: FallbackToLogsOnError
+          volumeMounts:
+            - mountPath: /var/thanos/compact
+              name: data
+              readOnly: false
+      terminationGracePeriodSeconds: 120
+      volumes: []
+  volumeClaimTemplates:
+    - metadata:
+        labels:
+          app.kubernetes.io/component: database-compactor
+          app.kubernetes.io/instance: thanos-compact
+          app.kubernetes.io/name: thanos-compact
+        name: data
+      spec:
+        accessModes:
+          - ReadWriteOnce
+        resources:
+          requests:
+            storage: 10Gi

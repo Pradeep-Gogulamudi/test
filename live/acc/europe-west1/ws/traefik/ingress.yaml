@@ -6,19 +6,19 @@ metadata:
   namespace: kube-system
 spec:
   entryPoints:
-  - web
+    - web
   routes:
-  - kind: Rule
-    match: Host(`traefik-acc-ws.vdxl.cts-gcp.com`) && PathPrefix(`/`)
-    middlewares:
-    - name: traefik-dash-auth
-      namespace: kube-system
-    - name: https-only
-      namespace: default
-    services:
-    - name: api@internal
-      kind: TraefikService
-      port: 80
+    - kind: Rule
+      match: Host(`traefik-ws-acc.vidaxl.beer`) && PathPrefix(`/`)
+      middlewares:
+        - name: traefik-dash-auth
+          namespace: kube-system
+        - name: https-only
+          namespace: default
+      services:
+        - name: api@internal
+          kind: TraefikService
+          port: 80
 ---
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
@@ -27,30 +27,30 @@ metadata:
   namespace: kube-system
 spec:
   entryPoints:
-  - websecure
+    - websecure
   routes:
-  - kind: Rule
-    match: Host(`traefik-acc-ws.vdxl.cts-gcp.com`) && PathPrefix(`/`)
-    middlewares:
-    - name: traefik-dash-auth
-      namespace: kube-system
-    services:
-    - name: api@internal
-      kind: TraefikService
-      port: 80
+    - kind: Rule
+      match: Host(`traefik-ws-acc.vidaxl.beer`) && PathPrefix(`/`)
+      middlewares:
+        - name: traefik-dash-auth
+          namespace: kube-system
+      services:
+        - name: api@internal
+          kind: TraefikService
+          port: 80
   tls:
     secretName: traefik-cert
 ---
 apiVersion: cert-manager.io/v1alpha2
 kind: Certificate
-metadata: 
+metadata:
   name: traefik-cert
   namespace: kube-system
 spec:
   secretName: traefik-cert
-  issuerRef: 
+  issuerRef:
     name: letsencrypt-prod
     kind: ClusterIssuer
-  commonName: traefik-acc-ws.vdxl.cts-gcp.com
+  commonName: traefik-ws-acc.vidaxl.beer
   dnsNames:
-  - traefik-acc-ws.vdxl.cts-gcp.com
+    - traefik-ws-acc.vidaxl.beer

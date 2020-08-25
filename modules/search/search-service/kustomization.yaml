@@ -3,3 +3,5 @@ kind: Kustomization
 resources:
   - deployment.yaml
   - service.yaml
+  - pdb.yaml
+  # - hpa.yaml -- Temp disable due to scaling/cache issues

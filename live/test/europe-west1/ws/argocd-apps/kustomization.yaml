@@ -11,16 +11,17 @@ resources:
   - webshops.yaml
   - nfs.yaml
   - traefik-internal.yaml
+  - prometheus.yaml
 
 patches:
   - target:
       kind: Application
     path: app-patch.yaml
-  - target: 
+  - target:
       kind: Application
       labelSelector: domain=webshops
     path: ws-app-patch.yaml
-  - target: 
+  - target:
       kind: Application
       labelSelector: domain=search
     path: search-app-patch.yaml

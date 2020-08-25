@@ -7,7 +7,7 @@ metadata:
     env: test
     region: europe-west1
 spec:
-  replicas: 1
+  replicas: 3
   selector:
     matchLabels:
       app: search-service
@@ -46,20 +46,20 @@ spec:
             httpGet:
               port: 3000
               path: /api-docs
-            initialDelaySeconds: 60
+            initialDelaySeconds: 30
             periodSeconds: 30
-            timeoutSeconds: 2
+            timeoutSeconds: 30
           readinessProbe:
             httpGet:
               port: 3000
               path: /api-docs
-            initialDelaySeconds: 60
+            initialDelaySeconds: 30
             periodSeconds: 60
-            timeoutSeconds: 10
+            timeoutSeconds: 15
           volumeMounts:
             - name: search-config
               mountPath: /app/config
       volumes:
-      - name: search-config
-        configMap:
-          name: search-cm
+        - name: search-config
+          configMap:
+            name: search-cm

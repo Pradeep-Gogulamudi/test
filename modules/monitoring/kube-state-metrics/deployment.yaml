@@ -1,0 +1,40 @@
+apiVersion: extensions/v1beta1
+kind: Deployment
+metadata:
+  name: kube-state-metrics
+  namespace: monitoring
+  labels: &Labels
+    app: prometheus
+    component: kube-state-metrics
+spec:
+  replicas: 1
+  template:
+    metadata:
+      labels: *Labels
+    spec:
+      serviceAccountName: kube-state-metrics
+      securityContext:
+        fsGroup: 65534
+        runAsUser: 65534
+      containers:
+        - name: kube-state-metrics
+          imagePullPolicy: Always
+          image: "k8s.gcr.io/kube-state-metrics:v1.8.0"
+          ports:
+            - containerPort: 8080
+              name: http
+            - containerPort: 8081
+              name: telemetry
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            initialDelaySeconds: 5
+            timeoutSeconds: 5
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 8080
+            initialDelaySeconds: 5
+            timeoutSeconds: 5
+          resources: {}

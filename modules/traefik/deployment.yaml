@@ -46,6 +46,7 @@ spec:
               hostPort: 8080
           args:
             - --api
+            - --api.dashboard=true
             - --ping
             - --accesslog
             - --providers.kubernetescrd

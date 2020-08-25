@@ -1,0 +1,17 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: prometheus
+  namespace: monitoring
+spec:
+  template:
+    spec:
+      containers:
+        - name: prometheus-server
+          volumeMounts:
+            - name: rules-volume
+              mountPath: /etc/rules
+      volumes:
+        - name: rules-volume
+          configMap:
+            name: prometheus-rules

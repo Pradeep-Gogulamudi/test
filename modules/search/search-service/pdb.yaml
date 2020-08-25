@@ -1,0 +1,12 @@
+apiVersion: policy/v1beta1
+kind: PodDisruptionBudget
+metadata:
+  name: search-service
+  namespace: search
+  labels:
+    app: search-service
+spec:
+  selector:
+    matchLabels:
+      app: search-service
+  maxUnavailable: 1

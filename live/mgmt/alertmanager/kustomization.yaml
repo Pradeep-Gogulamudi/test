@@ -1,0 +1,18 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../../modules/monitoring/alertmanager
+  - internal-ingress.yaml
+
+commonLabels:
+  env: mgmt
+  domain: monitoring
+  region: europe-west1
+
+images:
+  - name: alertmanager-cm-reload
+    newName: jimmidyson/configmap-reload
+    newTag: "v0.3.0"
+  - name: alertmanager
+    newName: prom/alertmanager
+    newTag: "v0.21.0"

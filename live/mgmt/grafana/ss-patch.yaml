@@ -17,13 +17,7 @@ spec:
             export GF_SECURITY_ADMIN_USER={{ .Data.GF_SECURITY_ADMIN_USER }}
             export GF_SECURITY_ADMIN_PASSWORD={{ .Data.GF_SECURITY_ADMIN_PASSWORD }}
           {{- end }}
-        vault.hashicorp.com/agent-inject-secret-influx: "secret/influxdb/mgmt/users"
-        vault.hashicorp.com/agent-inject-template-influx: |
-          {{- with secret "secret/influxdb/mgmt/users" }}
-            export INFLUX_USER={{ .Data.INFLUXDB_READ_USER }}
-            export INFLUX_PASSWORD={{ .Data.INFLUXDB_READ_USER_PASSWORD }}
-          {{- end }}
     spec:
       containers:
         - name: grafana
-          args: ["sh", "-c", "source /vault/secrets/grafana && source /vault/secrets/influx && /run.sh"]
+          args: ["sh", "-c", "source /vault/secrets/grafana && /run.sh"]

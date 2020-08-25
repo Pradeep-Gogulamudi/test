@@ -6,18 +6,15 @@ metadata:
   labels:
     app: search
 data:
-  production.json: |
+  prod.json: |
     {
-    "noflabs": {
-        "url": "https://api.904labs.com/sls",
-        "customer_id": "vidaxl",
-        "domain": "default"
-    },
-    "zookeeperConnectionString": "zookeeper-0.zookeeper-headless.search:2181,zookeeper-1.zookeeper-headless.search:2181,zookeeper-2.zookeeper-headless.search:2181",
-    "categoryBoostingCacheTTLinMinutes": 60
+      "apmServerUrl": "https://02074388d69046c0928dd8a550382629.apm.europe-west4.gcp.elastic-cloud.com",
+      "apmSecretToken": "9iPTHLwrM5yPZAce6y",
+      "zookeeperConnectionString": "zookeeper-0.zookeeper-headless.search:2181,zookeeper-1.zookeeper-headless.search:2181,zookeeper-2.zookeeper-headless.search:2181",
+      "categoryBoostingCacheTTLinMinutes": 60
     }
 
-  NODE_ENV: production
+  NODE_ENV: prod
 ---
 apiVersion: v1
 kind: ConfigMap
@@ -27,7 +24,7 @@ metadata:
   labels:
     app: search-backend
 data:
-  production.json: |
+  prod.json: |
     {
     "apiUrl": "https://luminissearch.vidaxl.org",
     "frontendUrl": "https://luminissearch-admin.vidaxl.org",
@@ -36,7 +33,7 @@ data:
     "gcpRegion": "europe-west1"
     }
 
-  NODE_ENV: production
+  NODE_ENV: prod
 ---
 apiVersion: v1
 kind: ConfigMap
@@ -50,7 +47,7 @@ data:
   default.conf: |
     server {
         listen 80 default_server;
-        
+
         location / {
             root /usr/share/nginx/html;
             index  index.html;
@@ -135,13 +132,13 @@ data:
     #network=default
     sub-network=https://www.googleapis.com/compute/v1/projects/vdxl-prod-svpc-host-01/regions/europe-west1/subnetworks/ws-gke-nodes
 
-    [solr]#zookeeper-hosts=zookeeper-0.zookeeper-headless.search:2181,zookeeper-1.zookeeper-headless.search:2181,zookeeper-2.zookeeper-headless.search:2181
+    [solr]
     zookeeper-hosts=zookeeper-0.solr.local:2181,zookeeper-1.solr.local:2181,zookeeper-2.solr.local:2181
-    batch-size=5000
+    batch-size=3000
     num-shards=1
     max-shards-per-node=1
     replication-factor=2
-    config-set-version=202007061512
+    config-set-version=202007131042
     num-collections-to-keep=5
 
     [content]

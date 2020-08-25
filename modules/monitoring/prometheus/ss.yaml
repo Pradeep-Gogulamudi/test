@@ -1,0 +1,117 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  annotations:
+  labels: &Labels
+    app: prometheus
+    component: prometheus-server
+  name: prometheus
+  namespace: monitoring
+spec:
+  serviceName: prometheus-headless
+  selector:
+    matchLabels: *Labels
+  replicas: 1
+  podManagementPolicy: OrderedReady
+  template:
+    metadata:
+      labels: *Labels
+    spec:
+      securityContext:
+        runAsUser: 65534
+        runAsNonRoot: true
+        runAsGroup: 65534
+        fsGroup: 65534
+      serviceAccountName: prometheus
+      containers:
+        - name: thanos
+          image: thanos
+          imagePullPolicy: Always
+          args:
+            - "sidecar"
+            - "--log.level=debug"
+            - "--tsdb.path=/data/"
+            - "--prometheus.url=http://127.0.0.1:9090"
+            - "--objstore.config={type: GCS, config: {bucket: vidaxl-thanos-storage }}"
+            - "--reloader.config-file=/etc/config/prometheus.yaml"
+          resources: {}
+          ports:
+            - name: sidecar-http
+              containerPort: 10902
+            - name: grpc
+              containerPort: 10901
+            - name: cluster
+              containerPort: 10900
+          volumeMounts:
+            - name: config-volume
+              mountPath: /etc/config
+              readOnly: true
+            - name: storage-volume
+              mountPath: /data
+              subPath: ""
+        - name: prometheus-server
+          image: prometheus-server
+          imagePullPolicy: Always
+          env: []
+          args:
+            - --storage.tsdb.retention.time=2d
+            - --storage.tsdb.min-block-duration=2h
+            - --storage.tsdb.max-block-duration=2h
+            - --config.file=/etc/config/prometheus.yaml
+            - --storage.tsdb.path=/data
+            - --web.console.libraries=/etc/prometheus/console_libraries
+            - --web.console.templates=/etc/prometheus/consoles
+            - --web.enable-lifecycle
+            - --web.enable-admin-api
+            # - --web.external-url={{ .Values.server.baseURL }} #TBD - patch?
+          ports:
+            - containerPort: 9090
+          readinessProbe:
+            httpGet:
+              path: /-/ready
+              port: 9090
+            initialDelaySeconds: 30
+            periodSeconds: 5
+            timeoutSeconds: 30
+            failureThreshold: 3
+            successThreshold: 1
+          livenessProbe:
+            httpGet:
+              path: /-/healthy
+              port: 9090
+            initialDelaySeconds: 30
+            periodSeconds: 15
+            timeoutSeconds: 30
+            failureThreshold: 3
+            successThreshold: 1
+          resources:
+            {}
+            # limits:
+            #   cpu: 500m
+            #   memory: 512Mi
+            # requests:
+            #   cpu: 500m
+            #   memory: 512Mi
+          volumeMounts:
+            - name: config-volume
+              mountPath: /etc/config
+            - name: storage-volume
+              mountPath: /data
+              subPath: ""
+      terminationGracePeriodSeconds: 300
+      volumes:
+        - name: config-volume
+          configMap:
+            name: prometheus-server
+  volumeClaimTemplates:
+    - metadata:
+        name: storage-volume
+        annotations:
+          pv.beta.kubernetes.io/gid: "65534"
+      spec:
+        storageClassName: "zone"
+        accessModes:
+          - ReadWriteOnce
+        resources:
+          requests:
+            storage: 25Gi

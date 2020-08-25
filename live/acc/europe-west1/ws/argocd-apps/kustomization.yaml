@@ -10,6 +10,7 @@ resources:
   - search.yaml
   - nfs.yaml
   - traefik-internal.yaml
+  - prometheus.yaml
 
 patches:
   - target:

@@ -11,21 +11,21 @@ images:
 - name: firestore-backup
   newName: gcr.io/vdxl-mgmt-01/firestore-backup
   newTag: "0.1"
-- name: search-admin-backend
-  newName: gcr.io/vdxl-mgmt-01/search-admin-tool-backend
-  newTag: test
 - name: search-admin-frontend
   newName: gcr.io/vdxl-mgmt-01/search-admin-tool-frontend
   newTag: test
 - name: search-admin-tool-backend
   newName: gcr.io/vdxl-mgmt-01/search-admin-tool-backend
-  newTag: e2e269d0a3789e7d7c1755ba44295dfcb2a3e90b
-- name: search-di
+  newTag: ccd77f1947a41989ea089fd05843671ee749e937
+- name: search-admin-tool-frontend
+  newName: gcr.io/vdxl-mgmt-01/search-admin-tool-frontend
+  newTag: ccd77f1947a41989ea089fd05843671ee749e937
+- name: search-data-ingest
   newName: gcr.io/vdxl-mgmt-01/search-data-ingest
-  newTag: test3
+  newTag: 42b485e2a8ca40fdaf0960cf2f90a4e9287289e8
 - name: search-service
   newName: gcr.io/vdxl-mgmt-01/search-service
-  newTag: 59d4c4450b7f0ae3989e310bac42838cc47e3ec5
+  newTag: b36d78a8e636aa799ffe037a582a374cc7496eba
 - name: solr
   newName: gcr.io/vdxl-mgmt-01/solr
   newTag: 8.2.0
@@ -38,8 +38,6 @@ images:
 - name: zookeeper
   newName: gcr.io/vdxl-mgmt-01/zookeeper
   newTag: 3.5.6
-
-
 
 commonLabels:
   domain: search
@@ -59,11 +57,3 @@ patches:
   target:
     kind: ServiceAccount
     name: search
-- path: influx-patch.yaml
-  target:
-    kind: StatefulSet
-    name: solr
-- path: influx-patch.yaml
-  target:
-    kind: StatefulSet
-    name: zookeeper

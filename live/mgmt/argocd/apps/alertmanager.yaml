@@ -1,0 +1,16 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: alertmanager
+  namespace: argocd
+spec:
+  project: default
+  destination:
+    namespace: default
+    server: "https://kubernetes.default.svc"
+  source:
+    repoURL: "https://code.vidaxl.beer/scm/gcp/cts-k8s.git"
+    targetRevision: master
+    path: live/mgmt/alertmanager
+  syncPolicy:
+    automated: {}

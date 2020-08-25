@@ -2,6 +2,10 @@ apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
   name: not-important
+  annotations:
+    on-sync-succeeded.recipients.argocd-notifications.argoproj.io: "slack:bt-domain-search-deployments"
+    on-sync-failed.recipients.argocd-notifications.argoproj.io: "slack:bt-domain-search-deployments"
+    on-health-degraded.recipients.argocd-notifications.argoproj.io: "slack:bt-domain-search-alerts"
 spec:
   project: default
   source:

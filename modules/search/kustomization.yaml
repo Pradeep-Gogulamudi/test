@@ -10,3 +10,4 @@ resources:
   - solr
   - zookeeper
   - firestore-backups.yaml
+  - ingest-access.yaml

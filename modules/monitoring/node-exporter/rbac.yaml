@@ -1,0 +1,31 @@
+apiVersion: rbac.authorization.k8s.io/v1beta1
+kind: Role
+metadata:
+  name: node-exporter
+  namespace: monitoring
+  labels:
+    app: prometheus
+    component: node-exporter
+rules:
+  - apiGroups: ["extensions"]
+    resources: ["podsecuritypolicies"]
+    verbs: ["use"]
+    resourceNames:
+      - node-exporter
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: node-exporter
+  namespace: monitoring
+  labels:
+    app: prometheus
+    component: node-exporter
+roleRef:
+  kind: Role
+  name: node-exporter
+  apiGroup: rbac.authorization.k8s.io
+subjects:
+  - kind: ServiceAccount
+    name: node-exporter
+    namespace: monitoring

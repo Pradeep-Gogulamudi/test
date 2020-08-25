@@ -1,0 +1,18 @@
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: prometheus-internal
+  namespace: monitoring
+  annotations:
+    kubernetes.io/ingress.class: traefik-internal
+spec:
+  entryPoints:
+    - web
+  routes:
+    - kind: Rule
+      match: Host(`alert.monitoring.local`) && PathPrefix(`/`)
+      services:
+        - name: alertmanager
+          passHostHeader: true
+          port: 9093

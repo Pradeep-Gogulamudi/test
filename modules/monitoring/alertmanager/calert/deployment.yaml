@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: alertmanager-gchat-hook
+  namespace: monitoring
+  labels: &Labels
+    app: prometheus
+    component: alertmanager-gchat-hook
+spec:
+  replicas: 1
+  selector:
+    matchLabels: *Labels
+  template:
+    metadata:
+      labels: *Labels
+    spec:
+      serviceAccountName: alertmanager
+      containers:
+        - name: calert
+          image: mrkaran/calert:v1.2.1
+          resources: {}
+          ports:
+            - containerPort: 6000
+          volumeMounts:
+            - mountPath: /etc/calert/
+              name: config-dir
+            - mountPath: /etc/templates/
+              name: template
+      volumes:
+        - name: config-dir
+          configMap:
+            name: am-gchat-config
+        - name: template
+          configMap:
+            name: am-gchat-tmpl

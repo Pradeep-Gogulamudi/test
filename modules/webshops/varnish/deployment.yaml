@@ -19,81 +19,71 @@ spec:
     spec:
       serviceAccountName: webshops
       containers:
-      - name: varnish
-        env:
-          - name: VSM_NOPID
-            value: "1"
-          - name: ENV
-            valueFrom:
-              configMapKeyRef:
-                name: varnish-cm
-                key: ENV
-        image: varnish
-        resources:
-          limits:
-            cpu: 500m
-            memory: "600Mi"
-          requests:
-            cpu: 250m
-            memory: "600Mi"
-        livenessProbe:
-          exec:
-            command:
-            - /usr/bin/varnishadm
-            - "ping"
-        readinessProbe:
-          httpGet:
-            scheme: "HTTP"
-            path: /healthcheck
-            port: 80
-        ports:
-          - containerPort: 80
-        volumeMounts:
-          - name: varnish-config
-            mountPath: /usr/local/etc/varnish
-          - name: var
-            mountPath: /var/lib/varnish
-      - name: telegraf
-        image: telegraf
-        imagePullPolicy: Always
-        volumeMounts: 
-          - name: telegraf-config
-            mountPath: /etc/telegraf/telegraf.conf
-            subPath: telegraf.conf
-      - name: exporter
-        env:
-          - name: VSM_NOPID
-            value: "1"
-        image: varnish-exporter
-        imagePullPolicy: Always
-        livenessProbe:
-          tcpSocket:
-            port: 9131
-        readinessProbe:
-          exec:
-            command:
-            - /usr/bin/varnishadm
-            - "ping"
-        command:
-        - /usr/local/bin/prometheus_varnish_exporter
-        ports:
-        - name: metrics
-          containerPort: 9131
-        volumeMounts:
-        - name: var
-          mountPath: /var/lib/varnish
+        - name: varnish
+          env:
+            - name: VSM_NOPID
+              value: "1"
+            - name: ENV
+              valueFrom:
+                configMapKeyRef:
+                  name: varnish-cm
+                  key: ENV
+          image: varnish
+          resources:
+            limits:
+              cpu: 500m
+              memory: "600Mi"
+            requests:
+              cpu: 250m
+              memory: "600Mi"
+          livenessProbe:
+            exec:
+              command:
+                - /usr/bin/varnishadm
+                - "ping"
+          readinessProbe:
+            httpGet:
+              scheme: "HTTP"
+              path: /healthcheck
+              port: 80
+          ports:
+            - containerPort: 80
+          volumeMounts:
+            - name: varnish-config
+              mountPath: /usr/local/etc/varnish
+            - name: var
+              mountPath: /var/lib/varnish
+        - name: exporter
+          env:
+            - name: VSM_NOPID
+              value: "1"
+          image: varnish-exporter
+          imagePullPolicy: Always
+          livenessProbe:
+            tcpSocket:
+              port: 9131
+          readinessProbe:
+            exec:
+              command:
+                - /usr/bin/varnishadm
+                - "ping"
+          command:
+            - /usr/local/bin/prometheus_varnish_exporter
+          ports:
+            - name: metrics
+              containerPort: 9131
+          volumeMounts:
+            - name: var
+              mountPath: /var/lib/varnish
       nodeSelector:
         domain: webshops
       tolerations:
-      - key: "webshops"
-        value: "true"
-        effect: "NoSchedule"
+        - key: "webshops"
+          value: "true"
+          effect: "NoSchedule"
       volumes:
-      - name: telegraf-config
-        configMap:
-          name: varnish-telegraf-cm
-      - name: varnish-config
-        configMap:
-          name: varnish-cm
-      - name: var
-        emptyDir: {}
+        - name: varnish-config
+          configMap:
+            name: varnish-cm
+        - name: var
+          emptyDir: {}

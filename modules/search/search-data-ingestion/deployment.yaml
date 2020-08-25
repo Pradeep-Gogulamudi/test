@@ -35,7 +35,7 @@ spec:
                 configMapKeyRef:
                   name: search-cm-di
                   key: NODE_ENV
-          image: search-di
+          image: search-data-ingest
           imagePullPolicy: Always
           resources:
             limits:
@@ -49,6 +49,6 @@ spec:
               mountPath: /search-data-ingest-cloud.ini
               subPath: search-data-ingest-cloud.ini
       volumes:
-      - name: search-config
-        configMap:
-          name: search-cm-di
+        - name: search-config
+          configMap:
+            name: search-cm-di
