@@ -7,6 +7,13 @@ spec:
     spec:
       containers:
         - name: solr
+          resources:
+            limits:
+              cpu: 6
+              memory: 20480Mi
+            requests:
+              cpu: 6
+              memory: 20480Mi
           env:
           - name: SOLR_HOST
             value: "$(POD_HOSTNAME).solr.local"
