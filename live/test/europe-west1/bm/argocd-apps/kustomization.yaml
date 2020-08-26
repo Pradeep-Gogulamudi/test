@@ -9,6 +9,8 @@ resources:
 - b2b-couchbase.yaml
 - traefik.yaml
 - cert-manager.yaml
+- traefik-internal.yaml
+- prometheus.yaml
 
 patches:
 - target:
