@@ -17,6 +17,10 @@ patches:
   target:
     kind: ServiceAccount
     name: b2b
+- path: toleration-patch.yaml
+  target:
+    kind: deployment
+    name: admin-portal 
 
 images:
 - name: b2b-admin-portal
