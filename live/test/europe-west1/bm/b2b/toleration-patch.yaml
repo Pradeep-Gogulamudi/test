@@ -3,8 +3,10 @@ kind: Deployment
 metadata:
   name: not-important
 spec:
-  tolerations:
-    - key: "b2b"
-      operator: "Equal"
-      value: "true"
-      effect: "NoSchedule"
+  template:
+    spec:
+      tolerations:
+      - key: "domain"
+        operator: "Equal"
+        value: "b2b"
+        effect: "NoSchedule"
