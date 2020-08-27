@@ -86,11 +86,11 @@ spec:
             ]
           resources:
             limits:
-              cpu: 4
-              memory: 16384Mi
+              cpu: 6
+              memory: 20480Mi
             requests:
-              cpu: 4
-              memory: 16384Mi
+              cpu: 6
+              memory: 20480Mi
           ports:
             - containerPort: 8983
               name: solr-client
