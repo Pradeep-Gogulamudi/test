@@ -24,7 +24,7 @@ patches:
 - path: toleration-patch.yaml
   target:
     kind: Deployment
-    name: admin-poral-service
+    name: admin-portal-service
 - path: toleration-patch.yaml
   target:
     kind: Deployment
