@@ -36,7 +36,7 @@ spec:
                 configMapKeyRef:
                   name: search-cm-frontend
                   key: NODE_ENV
-          image: search-admin-frontend
+          image: search-admin-tool-frontend
           resources:
             limits:
               cpu: 1.5
