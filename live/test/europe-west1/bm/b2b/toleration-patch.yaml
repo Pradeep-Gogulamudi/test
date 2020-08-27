@@ -6,7 +6,7 @@ spec:
   template:
     spec:
       tolerations:
-      - key: "domain"
+      - key: "b2b"
         operator: "Equal"
-        value: "b2b"
+        value: "true"
         effect: "NoSchedule"
