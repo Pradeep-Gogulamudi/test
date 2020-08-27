@@ -17,6 +17,42 @@ patches:
   target:
     kind: ServiceAccount
     name: b2b
+- path: toleration-patch.yaml
+  target:
+    kind: Deployment
+    name: admin-portal
+- path: toleration-patch.yaml
+  target:
+    kind: Deployment
+    name: admin-portal-service
+- path: toleration-patch.yaml
+  target:
+    kind: Deployment
+    name: b2b-commercial-site
+- path: toleration-patch.yaml
+  target:
+    kind: Deployment
+    name: couchbase
+- path: toleration-patch.yaml
+  target:
+    kind: Deployment
+    name: file-assets 
+- path: toleration-patch.yaml
+  target:
+    kind: Deployment
+    name: portal
+- path: toleration-patch.yaml
+  target:
+    kind: Deployment
+    name: portal-service
+- path: toleration-patch.yaml
+  target:
+    kind: Deployment
+    name: vat-calculator
+- path: toleration-patch.yaml
+  target:
+    kind: Deployment
+    name: wave
 
 images:
 - name: b2b-admin-portal
