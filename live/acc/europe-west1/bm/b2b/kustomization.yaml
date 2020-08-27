@@ -49,3 +49,6 @@ images:
 - name: gce-proxy
   newName: gcr.io/cloudsql-docker/gce-proxy
   newTag: "1.16"
+- name: kiyoh-reviews-service
+  newName: gcr.io/vdxl-mgmt-01/kiyoh-reviews-service
+  newTag: cc01741433bf303c8207aa579a19d3797bbf5e70
