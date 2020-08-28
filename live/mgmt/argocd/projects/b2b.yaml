@@ -17,6 +17,10 @@ spec:
       server: https://35.233.75.15
     - group: "rbac.authorization.k8s.io"
       kind: "*"
+    - namespace: b2b
+      server: https://34.78.73.110
+    - group: "rbac.authorization.k8s.io"
+      kind: "*"
 
   # Deny all cluster-scoped resources from being created, except for Namespace
   clusterResourceWhitelist:

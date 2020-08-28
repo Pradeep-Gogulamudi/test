@@ -17,6 +17,10 @@ spec:
     server: https://34.76.180.23
   - group: 'rbac.authorization.k8s.io'
     kind: '*'
+  - namespace: search
+    server: https://146.148.10.155
+  - group: 'rbac.authorization.k8s.io'
+    kind: '*'
 
   # Deny all cluster-scoped resources from being created, except for Namespace
   clusterResourceWhitelist:
