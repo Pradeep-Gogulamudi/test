@@ -9,8 +9,7 @@ resources:
 - customers-service-cm.yaml
 - onsite-search-service-cm.yaml
 - auctions-service-cm.yaml
-- product-offers-service-cm.yaml
 - webstore-settings-service-cm.yaml
 - bestsellers-service.yaml
 - delivery-options-service.yaml
-- couchbase-service.yaml
+
