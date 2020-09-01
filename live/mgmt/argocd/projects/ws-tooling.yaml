@@ -9,29 +9,31 @@ spec:
 
   # Allow manifests to deploy from any Git repos
   sourceRepos:
-  - 'https://code.vidaxl.beer/scm/gcp/cts-k8s.git'
+    - "https://code.vidaxl.beer/scm/gcp/cts-k8s.git"
 
   # Only permit applications to deploy to the namespace
   destinations:
-  - namespace: '*'
-    server: https://34.76.180.23
+    - namespace: "*"
+      server: https://34.76.180.23
+    - namespace: "*"
+      server: https://146.148.10.155
 
   # Deny all cluster-scoped resources from being created, except for Namespace
   clusterResourceWhitelist:
-  - group: '*'
-    kind: '*'
-  - group: 'rbac.authorization.k8s.io'
-    kind: '*'
+    - group: "*"
+      kind: "*"
+    - group: "rbac.authorization.k8s.io"
+      kind: "*"
 
   # Enables namespace orphaned resource monitoring.
   orphanedResources:
     warn: false
 
   roles:
-  # A role which provides read-only access to all applications in the project
-  - name: ws-tooling-viewer
-    description: Read-only privileges to ws-tooling
-    policies:
-    - p, proj:ws-tooling:read-only, applications, get, ws-tooling/*, allow
-    groups:
-    - search-viewer
+    # A role which provides read-only access to all applications in the project
+    - name: ws-tooling-viewer
+      description: Read-only privileges to ws-tooling
+      policies:
+        - p, proj:ws-tooling:read-only, applications, get, ws-tooling/*, allow
+      groups:
+        - search-viewer
