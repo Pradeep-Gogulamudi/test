@@ -14,7 +14,7 @@ images:
   - name: search-admin-tool-backend
     newName: gcr.io/vdxl-mgmt-01/search-admin-tool-backend
     newTag: 9bfad2047962bfee3a9bfe9513d6649c7beb59f1
-  - name: search-admin-frontend
+  - name: search-admin-tool-frontend
     newName: gcr.io/vdxl-mgmt-01/search-admin-tool-frontend
     newTag: prod
   - name: search-data-ingest
@@ -29,9 +29,6 @@ images:
   - name: solr-backup
     newName: gcr.io/vdxl-mgmt-01/solr-backup
     newTag: test-auto
-  - name: telegraf
-    newName: docker.io/library/telegraf
-    newTag: alpine
   - name: zookeeper
     newName: gcr.io/vdxl-mgmt-01/zookeeper
     newTag: 3.5.6
