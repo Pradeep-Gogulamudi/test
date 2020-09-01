@@ -19,7 +19,7 @@ data:
         # dynamic dns handler, check every 10 seconds
         sub vcl_init {
             new dynamic_api = dynamic.director(
-                port = "3000",
+                port = "80",
                 ttl = 10s);
         }
 
@@ -33,7 +33,7 @@ data:
         # rewrite http headers so backend gets locale and pass requests to api to director pool
         sub vcl_recv {
             if (req.url ~ "^/api/v1/") {
-            set req.backend_hint = dynamic_api.backend("nginx.webshops.svc.cluster.local");
+            set req.backend_hint = dynamic_api.backend("pwa-api.vidaxl.beer");
             } else {
             set req.backend_hint = default;
             }
