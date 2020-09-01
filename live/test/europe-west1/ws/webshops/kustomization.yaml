@@ -2,116 +2,65 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
 resources:
-- ../../../../../modules/webshops
-- config
-- ingress.yaml
+  - ../../../../../modules/webshops
+  - config
+  - ingress.yaml
 
 images:
-<<<<<<< HEAD
-  - name: varnish
-    newName: gcr.io/vdxl-mgmt-01/varnish
-    newTag: "6.4.0-alpine-dynamic"
-  - name: varnish-exporter
-    newName: gcr.io/vdxl-mgmt-01/varnish-exporter
-    newTag: "1.5.2"
-  - name: webshops-app
-    newName: gcr.io/vdxl-mgmt-01/webshops-app
-    newTag: "test"
-  - name: webshops-app-service
-    newName: gcr.io/vdxl-mgmt-01/webshops-app-svc
-    newTag: "v0.1"
   - name: adyen-service
     newName: gcr.io/vdxl-mgmt-01/placeholder-app
-    newTag: "latest"
+    newTag: latest
   - name: auctions-service
     newName: gcr.io/vdxl-mgmt-01/auctions-service
     newTag: test
   - name: bestsellers-service
     newName: gcr.io/vdxl-mgmt-01/bestsellers-service
-    newTag: "latest"
+    newTag: latest
+  - name: couchbase-service
+    newName: gcr.io/vdxl-mgmt-01/couchbase-service
+    newTag: latest
   - name: customers-service
     newName: gcr.io/vdxl-mgmt-01/customers-service
     newTag: test
   - name: delivery-options-service
     newName: gcr.io/vdxl-mgmt-01/delivery-options-service
-    newTag: "latest"
+    newTag: latest
   - name: kiyoh-reviews-service
     newName: gcr.io/vdxl-mgmt-01/kiyoh-reviews-service
-    newTag: test
+    newTag: 072660c61926b9af407453dcad05630e42b89a1d
   - name: onsite-search-service
     newName: gcr.io/vdxl-mgmt-01/onsite-search-service
     newTag: test
+  - name: product-offers-service
+    newName: gcr.io/vdxl-mgmt-01/product-offers-service
+    newTag: test
+  - name: telegraf
+    newName: docker.io/library/telegraf
+    newTag: alpine
+  - name: varnish
+    newName: gcr.io/vdxl-mgmt-01/varnish
+    newTag: 6.4.0-alpine-dynamic
+  - name: varnish-exporter
+    newName: gcr.io/vdxl-mgmt-01/varnish-exporter
+    newTag: 1.5.2
+  - name: webshops-app
+    newName: gcr.io/vdxl-mgmt-01/webshops-app
+    newTag: test
+  - name: webshops-app-service
+    newName: gcr.io/vdxl-mgmt-01/webshops-app-svc
+    newTag: v0.1
   - name: webshops-checkout-service
     newName: gcr.io/vdxl-mgmt-01/placeholder-app
-    newTag: "latest"
+    newTag: latest
   - name: webshops-cms-service
     newName: gcr.io/vdxl-mgmt-01/placeholder-app
-    newTag: "latest"
+    newTag: latest
   - name: webshops-verification-service
     newName: gcr.io/vdxl-mgmt-01/placeholder-app
-    newTag: "latest"
+    newTag: latest
   - name: webstore-settings-service
     newName: gcr.io/vdxl-mgmt-01/webstore-settings-service
     newTag: test
-  - name: "webshops-cms-service"
-    newName: gcr.io/vdxl-mgmt-01/webshops-cms-service
-    newTag: latest
-=======
-- name: adyen-service
-  newName: gcr.io/vdxl-mgmt-01/placeholder-app
-  newTag: latest
-- name: auctions-service
-  newName: gcr.io/vdxl-mgmt-01/auctions-service
-  newTag: test
-- name: bestsellers-service
-  newName: gcr.io/vdxl-mgmt-01/bestsellers-service
-  newTag: latest
-- name: couchbase-service
-  newName: gcr.io/vdxl-mgmt-01/couchbase-service
-  newTag: latest
-- name: customers-service
-  newName: gcr.io/vdxl-mgmt-01/customers-service
-  newTag: test
-- name: delivery-options-service
-  newName: gcr.io/vdxl-mgmt-01/delivery-options-service
-  newTag: latest
-- name: kiyoh-reviews-service
-  newName: gcr.io/vdxl-mgmt-01/kiyoh-reviews-service
-  newTag: 072660c61926b9af407453dcad05630e42b89a1d
-- name: onsite-search-service
-  newName: gcr.io/vdxl-mgmt-01/onsite-search-service
-  newTag: test
-- name: product-offers-service
-  newName: gcr.io/vdxl-mgmt-01/product-offers-service
-  newTag: test
-- name: telegraf
-  newName: docker.io/library/telegraf
-  newTag: alpine
-- name: varnish
-  newName: gcr.io/vdxl-mgmt-01/varnish
-  newTag: 6.4.0-alpine-dynamic
-- name: varnish-exporter
-  newName: gcr.io/vdxl-mgmt-01/varnish-exporter
-  newTag: 1.5.2
-- name: webshops-app
-  newName: gcr.io/vdxl-mgmt-01/webshops-app
-  newTag: test
-- name: webshops-app-service
-  newName: gcr.io/vdxl-mgmt-01/webshops-app-svc
-  newTag: v0.1
-- name: webshops-checkout-service
-  newName: gcr.io/vdxl-mgmt-01/placeholder-app
-  newTag: latest
-- name: webshops-cms-service
-  newName: gcr.io/vdxl-mgmt-01/placeholder-app
-  newTag: latest
-- name: webshops-verification-service
-  newName: gcr.io/vdxl-mgmt-01/placeholder-app
-  newTag: latest
-- name: webstore-settings-service
-  newName: gcr.io/vdxl-mgmt-01/webstore-settings-service
-  newTag: test
->>>>>>> 77b853503e51257d635873ac9fa284c8807281f8
 
 commonLabels:
   domain: webshops
