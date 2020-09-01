@@ -55,11 +55,11 @@ data:
         }
         location /api-test/ {
             rewrite /api-test/(.+) /$1 break;
-            proxy_pass https://search-test.vdxl.cts-gcp.com/api/;
+            proxy_pass https://luminissearch-admin-test.vidaxl.org/api/;
         }
         location /api-prod/ {
             rewrite /api-prod/(.+) /$1 break;
-            proxy_pass https://search-test.vdxl.cts-gcp.com/api/;
+            proxy_pass https://luminissearch-admin-test.vidaxl.org/api/;
         }
     }
 ---
