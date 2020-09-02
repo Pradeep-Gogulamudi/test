@@ -68,19 +68,23 @@ commonLabels:
   region: europe-west1
 
 patches:
-  - path: patches/sa-patch.yaml
+  - path: patches/serviceaccount.yaml
     target:
       kind: ServiceAccount
       name: webshops
-  - path: patches/webshops-app-service-patch.yaml
+  - path: patches/webshops-app-service.yaml
     target:
       kind: Deployment
       name: webshops-app-service
-  - path: patches/onsite-search-service-patch.yaml
+  - path: patches/onsite-search-service.yaml
     target:
       kind: Deployment
       name: onsite-search-service
-  - path: patches/delivery-options-service-patch.yaml
+  - path: patches/delivery-options-service.yaml
     target:
       kind: Deployment
       name: delivery-options-service
+  - path: patches/webshops-cms-service.yaml
+    target:
+      kind: Deployment
+      name: webshops-cms-service
