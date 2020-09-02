@@ -30,8 +30,9 @@ data:
             }
         }
 
-        # rewrite http headers so backend gets locale and pass requests to api to director pool 
+        # rewrite http headers so backend gets locale and pass requests to api to director pool.
         # REMOVED FOR PHASE 1
+
         sub vcl_recv {
             # if (req.url ~ "^/api/v1/") {
             # set req.backend_hint = dynamic_api.backend("webshops-app-service.webshops.svc.cluster.local");
