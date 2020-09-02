@@ -30,17 +30,14 @@ data:
             }
         }
 
-        # rewrite http headers so backend gets locale and pass requests to api to director pool
+        # rewrite http headers so backend gets locale and pass requests to api to director pool 
+        # REMOVED FOR PHASE 1
         sub vcl_recv {
-            if (req.url ~ "^/api/v1/") {
-<<<<<<< HEAD
-            set req.backend_hint = dynamic_api.backend("https://pwa-api.vidaxl.beer");
-=======
-            set req.backend_hint = dynamic_api.backend("pwa-api.vidaxl.beer");
->>>>>>> eda90bd72310be031aa84b0dde9eb71c1d1efdec
-            } else {
-            set req.backend_hint = default;
-            }
+            # if (req.url ~ "^/api/v1/") {
+            # set req.backend_hint = dynamic_api.backend("webshops-app-service.webshops.svc.cluster.local");
+            # } else {
+            # set req.backend_hint = default;
+            # }
 
             if (req.method != "GET") {
                 return (pass);
