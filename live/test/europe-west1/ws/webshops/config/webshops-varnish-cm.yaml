@@ -19,7 +19,7 @@ data:
         # dynamic dns handler, check every 10 seconds
         sub vcl_init {
             new dynamic_api = dynamic.director(
-                port = "443",
+                port = "3000",
                 ttl = 10s);
         }
 
