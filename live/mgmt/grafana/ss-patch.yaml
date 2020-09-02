@@ -7,7 +7,8 @@ spec:
     metadata:
       annotations:
         vault.hashicorp.com/auth-path: "auth/mgmt/vault"
-        vault.hashicorp.com/tls-skip-verify: "true"
+        vault.hashicorp.com/tls-secret: "vault-tls"
+        vault.hashicorp.com/ca-cert: "/vault/tls/ca.crt"
         vault.hashicorp.com/agent-inject: "true"
         vault.hashicorp.com/role: "mgmt-vault-grafana"
         vault.hashicorp.com/agent-pre-populate-only: "true"
