@@ -33,7 +33,7 @@ data:
         # rewrite http headers so backend gets locale and pass requests to api to director pool
         sub vcl_recv {
             if (req.url ~ "^/api/v1/") {
-            set req.backend_hint = dynamic_api.backend("nginx.webshops.svc.cluster.local");
+            set req.backend_hint = dynamic_api.backend("pwa-api.vidaxl.beer");
             } else {
             set req.backend_hint = default;
             }
