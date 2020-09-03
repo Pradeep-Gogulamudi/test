@@ -7,7 +7,9 @@ spec:
     metadata:
       annotations:
         vault.hashicorp.com/auth-path: "auth/test/ws"
-        vault.hashicorp.com/tls-skip-verify: "true"
+        #vault.hashicorp.com/tls-skip-verify: "true"
+        vault.hashicorp.com/tls-secret: "vault-tls"
+        vault.hashicorp.com/ca-cert: "/vault/tls/ca.crt"
         vault.hashicorp.com/agent-inject: "true"
         vault.hashicorp.com/role: "test-ws-webshops"
         vault.hashicorp.com/agent-pre-populate-only: "true"
@@ -20,4 +22,4 @@ spec:
     spec:
       containers:
         - name: webshop-app-service
-          args: ["sh", "-c", "source /vault/secrets/ && npm start"  ]
+          args: ["sh", "-c", "source /vault/secrets/ && npm start"]
