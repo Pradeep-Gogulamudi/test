@@ -42,6 +42,10 @@ spec:
       match: Host(`webshop.vidaxl.beer`) && PathPrefix(`/api`)
       middlewares:
         - name: api-redirect
+      services:
+        - name: webshops-varnish
+          passHostHeader: true
+          port: 80
   tls:
     secretName: webshops-ingress
     options:
@@ -76,5 +80,5 @@ metadata:
   namespace: webshops
 spec:
   redirectRegex:
-    regex: https://webshop.vidaxl.beer/api/(.*)
+    regex: ^https://webshop.vidaxl.beer/api/(.*)
     replacement: https://pwa-api.vidaxl.beer/api/${1}
