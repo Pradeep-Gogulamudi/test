@@ -6,19 +6,19 @@ metadata:
   namespace: webshops
 spec:
   entryPoints:
-  - web
+    - web
   routes:
-  - kind: Rule
-    match: Host(`webshop.vidaxl.beer`) && PathPrefix(`/`)
-    middlewares:
-    - name: https-only
-      namespace: default
-    - name: ipwhitelist
-      namespace: default
-    services:
-    - name: webshops-varnish
-      passHostHeader: true
-      port: 80
+    - kind: Rule
+      match: Host(`webshop.vidaxl.beer`) && PathPrefix(`/`)
+      middlewares:
+        - name: https-only
+          namespace: default
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: webshops-varnish
+          passHostHeader: true
+          port: 80
 ---
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
@@ -27,17 +27,21 @@ metadata:
   namespace: webshops
 spec:
   entryPoints:
-  - websecure
+    - websecure
   routes:
-  - kind: Rule
-    match: Host(`webshop.vidaxl.beer`) && PathPrefix(`/`)
-    middlewares:
-    - name: ipwhitelist
-      namespace: default
-    services:
-    - name: webshops-varnish
-      passHostHeader: true
-      port: 80
+    - kind: Rule
+      match: Host(`webshop.vidaxl.beer`) && PathPrefix(`/`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: webshops-varnish
+          passHostHeader: true
+          port: 80
+    - kind: Rule
+      match: Host(`webshop.vidaxl.beer`) && PathPrefix(`/api`)
+      middlewares:
+        - name: api-redirect
   tls:
     secretName: webshops-ingress
     options:
@@ -45,17 +49,17 @@ spec:
 ---
 apiVersion: cert-manager.io/v1alpha2
 kind: Certificate
-metadata: 
+metadata:
   name: webshops-ingress
   namespace: webshops
 spec:
   secretName: webshops-ingress
-  issuerRef: 
+  issuerRef:
     name: letsencrypt-prod
     kind: ClusterIssuer
   commonName: webshop.vidaxl.beer
   dnsNames:
-  - webshop.vidaxl.beer
+    - webshop.vidaxl.beer
 ---
 apiVersion: traefik.containo.us/v1alpha1
 kind: TLSOption
@@ -64,3 +68,13 @@ metadata:
   namespace: webshops
 spec:
   minVersion: VersionTLS13
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: api-redirect
+  namespace: webshops
+spec:
+  redirectRegex:
+    regex: https://webshop.vidaxl.beer/api/(.*)
+    replacement: https://pwa-api.vidaxl.beer/api/${1}
