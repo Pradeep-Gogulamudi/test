@@ -7,7 +7,9 @@ spec:
     metadata:
       annotations:
         vault.hashicorp.com/auth-path: "auth/acc/ws"
-        vault.hashicorp.com/tls-skip-verify: "true"
+        #vault.hashicorp.com/tls-skip-verify: "true"
+        vault.hashicorp.com/tls-secret: "vault-tls"
+        vault.hashicorp.com/ca-cert: "/vault/tls/ca.crt"
         vault.hashicorp.com/agent-inject: "true"
         vault.hashicorp.com/role: "acc-ws-search"
         vault.hashicorp.com/agent-pre-populate-only: "true"
@@ -16,4 +18,4 @@ spec:
         vault.hashicorp.com/agent-inject-template-key.json: |
           {{- with secret "secret/search/acc/key.json" }}
             {{ .Data.creds }}
-          {{- end}} 
+          {{- end}}
