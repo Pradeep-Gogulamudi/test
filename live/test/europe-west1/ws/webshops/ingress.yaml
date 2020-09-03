@@ -97,6 +97,8 @@ spec:
       - "PUT"
       - "POST"
       - "PATCH"
+    accessControlAllowHeaders:
+      - "Content-Type"
     accessControlAllowOriginList:
       - "https://pwa-api.vidaxl.beer"
       - "https://webshop.vidaxl.beer"
