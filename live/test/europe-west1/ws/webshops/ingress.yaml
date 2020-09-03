@@ -41,6 +41,7 @@ spec:
     - kind: Rule
       match: Host(`webshop.vidaxl.beer`) && PathPrefix(`/api`)
       middlewares:
+        - name: api-cors
         - name: api-redirect
       services:
         - name: webshops-varnish
@@ -82,3 +83,22 @@ spec:
   redirectRegex:
     regex: ^https://webshop.vidaxl.beer/api/(.*)
     replacement: https://pwa-api.vidaxl.beer/api/${1}
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: api-cors
+  namespace: webshops
+spec:
+  headers:
+    accessControlAllowMethods:
+      - "GET"
+      - "OPTIONS"
+      - "PUT"
+      - "POST"
+      - "PATCH"
+    accessControlAllowOriginList:
+      - "https://pwa-api.vidaxl.beer"
+      - "https://webshop.vidaxl.beer"
+    accessControlMaxAge: 100
+    addVaryHeader: true
