@@ -5,7 +5,11 @@ global:
     env: mgmt
     cluster: mgmt
     region: europe-west1
-
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets:
+            - alert.monitoring.local
 rule_files:
   - /etc/rules/*.rules
 scrape_configs:
