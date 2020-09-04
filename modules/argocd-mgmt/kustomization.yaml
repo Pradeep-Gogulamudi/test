@@ -13,10 +13,6 @@ configMapGenerator:
     name: argocd-cm
     behavior: replace
 
-replicas:
-  - name: argocd-repo-server
-    replicas: 3
-
 generatorOptions:
   disableNameSuffixHash: true
   labels:
@@ -34,6 +30,12 @@ patchesJson6902:
       kind: Deployment
       name: argocd-server
     path: server-deployment-patch.yaml
+  - target:
+      version: v1
+      group: apps
+      kind: Deployment
+      name: argocd-repo-server
+    path: repo-patch.yaml
   - target:
       version: v1
       group: apps
