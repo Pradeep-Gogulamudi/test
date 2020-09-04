@@ -1,0 +1,6 @@
+- op: add
+  path: /spec/template/spec/containers/0/command/4
+  value: --status-processors=50
+- op: add
+  path: /spec/template/spec/containers/0/command/5
+  value: --operation-processors=25

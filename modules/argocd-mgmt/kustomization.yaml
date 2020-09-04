@@ -30,3 +30,9 @@ patchesJson6902:
       kind: Deployment
       name: argocd-server
     path: server-deployment-patch.yaml
+  - target:
+      version: v1
+      group: apps
+      kind: Deployment
+      name: argocd-application-controller
+    path: controller-patch.yaml
