@@ -99,6 +99,8 @@ spec:
       - "PATCH"
     accessControlAllowHeaders:
       - "Content-Type"
+      - "Authorization"
+      - "authorization"
     accessControlAllowOriginList:
       - "*"
     accessControlMaxAge: 100
