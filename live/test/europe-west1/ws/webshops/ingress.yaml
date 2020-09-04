@@ -100,7 +100,6 @@ spec:
     accessControlAllowHeaders:
       - "Content-Type"
     accessControlAllowOriginList:
-      - "https://pwa-api.vidaxl.beer"
-      - "https://webshop.vidaxl.beer"
+      - "*"
     accessControlMaxAge: 100
     addVaryHeader: true
