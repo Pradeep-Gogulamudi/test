@@ -100,7 +100,9 @@ spec:
     accessControlAllowHeaders:
       - "Content-Type"
       - "Authorization"
-      - "authorization"
+      - "Origin"
+      - "Accept"
+      - "X-Request-With"
     accessControlAllowOriginList:
       - "*"
     accessControlMaxAge: 100
