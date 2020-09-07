@@ -97,6 +97,7 @@ spec:
       - "PUT"
       - "POST"
       - "PATCH"
+    accessControlAllowCredentials: true
     accessControlAllowHeaders:
       - "Content-Type"
       - "Authorization"
