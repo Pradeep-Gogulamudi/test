@@ -16,7 +16,7 @@ images:
   newTag: 1d29b6e23c1a92bda2b04e439dba34e75bbd4d53
 - name: search-admin-tool-frontend
   newName: gcr.io/vdxl-mgmt-01/search-admin-tool-frontend
-  newTag: acc
+  newTag: 1d29b6e23c1a92bda2b04e439dba34e75bbd4d53
 - name: search-data-ingest
   newName: gcr.io/vdxl-mgmt-01/search-data-ingest
   newTag: 92ee95e5e1b102b3d6ffc4a8b4b3cf27b6927bb7
