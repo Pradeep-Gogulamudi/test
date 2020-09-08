@@ -15,7 +15,7 @@ images:
   newTag: test
 - name: bestsellers-service
   newName: gcr.io/vdxl-mgmt-01/bestsellers-service
-  newTag: latest
+  newTag: b8a7d0a7fa0fdb7f291be9dfaf7f21b0912c85e9
 - name: couchbase-service
   newName: gcr.io/vdxl-mgmt-01/couchbase-service
   newTag: latest
