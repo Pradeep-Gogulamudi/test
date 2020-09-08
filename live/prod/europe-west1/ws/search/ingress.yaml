@@ -149,7 +149,7 @@ metadata:
 spec:
   replacePathRegex:
     regex: ^/api/(.*)
-    replacement: /$
+    replacement: /$1
 ---
 apiVersion: traefik.containo.us/v1alpha1
 kind: Middleware
