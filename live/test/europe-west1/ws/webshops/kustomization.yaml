@@ -47,8 +47,8 @@ images:
   newName: gcr.io/vdxl-mgmt-01/webshops-app
   newTag: latest
 - name: webshops-app-service
-  newName: gcr.io/vdxl-mgmt-01/webshops-app-svc
-  newTag: v0.1
+  newName: gcr.io/vdxl-mgmt-01/webshops-app-service
+  newTag: 0405a0af558107bb1aced87845a9cd25fd17b233
 - name: webshops-checkout-service
   newName: gcr.io/vdxl-mgmt-01/placeholder-app
   newTag: latest
