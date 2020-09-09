@@ -5,6 +5,7 @@ resources:
 - ../../../../../modules/webshops
 - config
 - ingress.yaml
+- pwa-api-proxy.yaml
 
 images:
 - name: adyen-service
