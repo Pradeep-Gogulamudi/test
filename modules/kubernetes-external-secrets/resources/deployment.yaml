@@ -1,0 +1,43 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  namespace: kb8-ext-secrets
+  name: kb8-ext-secrets
+  labels:
+    app: kb8-ext-secrets    
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: kb8-ext-secrets 
+  template:
+    metadata:
+      namespace: 
+      labels:
+        app: kb8-ext-secrets        
+    spec:
+      serviceAccountName: kb8-ext-secrets
+      containers:
+        - name: kb8-ext-secrets
+          image: "godaddy/kubernetes-external-secrets:5.1.0"
+          ports:
+          - name: prometheus
+            containerPort: 3001
+          imagePullPolicy: Always
+          resources:
+            {}
+          env:
+          - name: "LOG_LEVEL"
+            value: "info"
+          - name: "LOG_MESSAGE_KEY"
+            value: "msg"
+          - name: "METRICS_PORT"
+            value: "3001"
+          - name: "POLLER_INTERVAL_MILLISECONDS"
+            value: "10000"
+          - name: "VAULT_ADDR"
+            value: "http://127.0.0.1:8200"
+          # Params for env vars populated from k8s secrets
+      securityContext:
+        runAsNonRoot: true

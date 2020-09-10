@@ -1,0 +1,9 @@
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: kb8-ext-secrets
+  namespace: kb8-ext-secrets
+  labels:
+    app: kb8-ext-secrets
+

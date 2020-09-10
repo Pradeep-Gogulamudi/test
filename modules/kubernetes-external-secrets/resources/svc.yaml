@@ -1,0 +1,16 @@
+---
+apiVersion: v1
+kind: Service
+metadata:
+  namespace: kb8-ext-secrets
+  name: kb8-ext-secrets
+  labels:
+    app: kb8-ext-secrets    
+spec:
+  selector:
+    app: kb8-ext-secrets
+  ports:
+    - protocol: TCP
+      port: 3001
+      name: prometheus
+      targetPort: prometheus
