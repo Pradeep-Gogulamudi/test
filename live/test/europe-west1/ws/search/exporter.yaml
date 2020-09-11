@@ -3,6 +3,9 @@ kind: Service
 metadata:
   name: solr-exporter
   namespace: search
+  annotations:
+    prometheus.io/scrape: "true"
+    prometheus.io/port: "9983"
   labels:
     app: solr-export
 spec:
