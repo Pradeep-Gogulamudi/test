@@ -30,7 +30,6 @@ spec:
       labels:
         app: solr-export
     spec:
-      affinity:
       containers:
         - name: exporter
           image: solr-export
