@@ -112,15 +112,15 @@ spec:
             - name: SOLR_LOG_LEVEL
               value: "ERROR"
           livenessProbe:
-            initialDelaySeconds: 45
-            periodSeconds: 10
+            initialDelaySeconds: 180
+            periodSeconds: 30
             httpGet:
               scheme: "HTTP"
               path: /solr/admin/info/system
               port: 8983
           readinessProbe:
-            initialDelaySeconds: 15
-            periodSeconds: 5
+            initialDelaySeconds: 600
+            periodSeconds: 30
             httpGet:
               scheme: "HTTP"
               path: /solr/admin/info/system
