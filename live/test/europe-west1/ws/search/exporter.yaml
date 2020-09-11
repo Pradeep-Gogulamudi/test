@@ -40,11 +40,11 @@ spec:
           command:
             - /opt/solr/contrib/prometheus-exporter/bin/solr-exporter
             - -p
-            - 9983
+            - "9983"
             - -z
             - zookeeper:2181
             - -n
-            - 7
+            - "7"
             - -f
             - /opt/solr/contrib/prometheus-exporter/conf/solr-exporter-config.xml
           livenessProbe:
