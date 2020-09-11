@@ -1,0 +1,77 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: solr-exporter
+  namespace: search
+  labels:
+    app: solr-export
+spec:
+  type: NodePort
+  ports:
+    - port: 9983
+      name: solr-client
+  selector:
+    app: solr-export
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: solr-exporter
+  labels:
+    app: solr-export
+  namespace: search
+spec:
+  selector:
+    matchLabels:
+      app: solr-export
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app: solr-export
+    spec:
+      affinity:
+      containers:
+        - name: exporter
+          image: solr-export
+          resources: {}
+          ports:
+            - containerPort: 9983
+              name: solr-client
+          command:
+            - /opt/solr/contrib/prometheus-exporter/bin/solr-exporter
+            - -p
+            - 9983
+            - -z
+            - zookeeper:2181
+            - -n
+            - 7
+            - -f
+            - /opt/solr/contrib/prometheus-exporter/conf/solr-exporter-config.xml
+          livenessProbe:
+            initialDelaySeconds: 60
+            periodSeconds: 15
+            httpGet:
+              path: /metrics
+              port: 9983
+          readinessProbe:
+            initialDelaySeconds: 30
+            periodSeconds: 15
+            httpGet:
+              path: /metrics
+              port: 9983
+      initContainers:
+        - name: solr-init
+          image: solr-export
+          command:
+            - "sh"
+            - "-c"
+            - |
+              PROTOCOL=http://
+              COUNTER=0;
+              while [  $COUNTER -lt 30 ]; do
+                curl -k -s --connect-timeout 10 ${PROTOCOL}solr-headless:8983/solr/admin/info/system && exit 0
+                sleep 2
+              done;
+              echo Did NOT see a Running Solr instance after 60 secs!;
+              exit 1;
