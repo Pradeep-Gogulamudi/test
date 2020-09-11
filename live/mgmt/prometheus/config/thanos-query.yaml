@@ -1,7 +1,8 @@
 - targets:
-        - thanos-store.monitoring.svc.cluster.local:10901
-        - prometheus-server.monitoring.svc.cluster.local:10901
-        - test-bm.monitoring.local:80
-        - test-ws.monitoring.local:80
-        - acc-bm.monitoring.local:80
-        - acc-ws.monitoring.local:80
+          - thanos-store.monitoring.svc.cluster.local:10901
+          - prometheus-server.monitoring.svc.cluster.local:10901
+          - test-bm.monitoring.local:80
+          - test-ws.monitoring.local:80
+          - acc-bm.monitoring.local:80
+          - acc-ws.monitoring.local:80
+          - prod-ws.monitoring.local:80

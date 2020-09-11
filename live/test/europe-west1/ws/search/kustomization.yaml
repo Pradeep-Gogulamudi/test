@@ -6,7 +6,6 @@ resources:
   - ingress.yaml
   - pvc.yaml
   - internal-ingress.yaml
-  - exporter.yaml
 
 images:
   - name: firestore-backup
