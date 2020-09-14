@@ -78,6 +78,16 @@ data:
 apiVersion: v1
 kind: ConfigMap
 metadata:
+  name: solr-collections-deleter-cm
+  namespace: search
+  labels:
+    app: solr
+data:
+  BASE_URL: http://luminissearch-solr-acc.vidaxl.org
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
   name: firestore-backups-cm
   namespace: search
   labels:
