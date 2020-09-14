@@ -122,7 +122,7 @@ spec:
               path: /solr/admin/info/system
               port: 8983
           readinessProbe:
-            initialDelaySeconds: 600
+            initialDelaySeconds: 900
             periodSeconds: 60
             timeoutSeconds: 20
             failureThreshold: 5
