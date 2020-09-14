@@ -5,7 +5,7 @@ resources:
   - internal-ingress.yaml
 
 commonLabels:
-  env: test
+  env: prod
   domain: monitoring
   region: europe-west1
 
