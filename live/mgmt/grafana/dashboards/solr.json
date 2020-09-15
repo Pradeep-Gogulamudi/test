@@ -17,7 +17,7 @@
   "gnetId": null,
   "graphTooltip": 0,
   "id": 36,
-  "iteration": 1599824640900,
+  "iteration": 1600168498464,
   "links": [],
   "panels": [
     {
@@ -5397,8 +5397,8 @@
         "allValue": null,
         "current": {
           "selected": true,
-          "text": "mgmt",
-          "value": "mgmt"
+          "text": "prod",
+          "value": "prod"
         },
         "datasource": "Prometheus",
         "definition": "label_values(kube_node_info, env)",
@@ -5407,25 +5407,9 @@
         "label": null,
         "multi": false,
         "name": "env",
-        "options": [
-          {
-            "selected": true,
-            "text": "mgmt",
-            "value": "mgmt"
-          },
-          {
-            "selected": false,
-            "text": "acc",
-            "value": "acc"
-          },
-          {
-            "selected": false,
-            "text": "test",
-            "value": "test"
-          }
-        ],
+        "options": [],
         "query": "label_values(kube_node_info, env)",
-        "refresh": 0,
+        "refresh": 1,
         "regex": "",
         "skipUrlSync": false,
         "sort": 0,
@@ -5626,5 +5610,5 @@
   "timezone": "browser",
   "title": "Solr",
   "uid": "J2wQVkOMz",
-  "version": 2
+  "version": 3
 }
