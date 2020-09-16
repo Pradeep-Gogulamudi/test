@@ -148,9 +148,9 @@ data:
     max-shards-per-node=1
     replication-factor=2
     products-config-set-version=202008181127
-	searchterms-config-set-version=202009071044
-	attributes-config-set-version=202009071044
-	categories-config-set-version=202009071044
+    searchterms-config-set-version=202009071044
+    attributes-config-set-version=202009071044
+    categories-config-set-version=202009071044
     num-collections-to-keep=5
 
     [content]
