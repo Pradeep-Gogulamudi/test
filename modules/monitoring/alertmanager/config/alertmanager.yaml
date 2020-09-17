@@ -3,7 +3,7 @@ global: null
 receivers:
   - name: googlechat
     webhook_configs:
-      - url: "http://alertmanager-gchat-hook"
+      - url: "http://alertmanager-gchat-hook.monitoring/create?room_name=alerts"
         send_resolved: true
   - name: pagerduty
     pagerduty_configs:
