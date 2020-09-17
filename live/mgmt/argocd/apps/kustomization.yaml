@@ -5,5 +5,6 @@ resources:
   - git-mirror.yaml
   - prometheus.yaml
   - alertmanager.yaml
+  - traefik-internal.yaml
 
 namespace: argocd
