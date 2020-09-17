@@ -6,9 +6,4 @@ metadata:
     labels:
         app: webstore-settings-service
 data:
-    test.json: |
-        {
-        "apmServerUrl":"http://apm-server-url",
-        "magentoDbServerUrl": "http://magento-service/v1/magento-db"
-        }
     NODE_ENV: test
