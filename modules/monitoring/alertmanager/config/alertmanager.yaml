@@ -18,7 +18,7 @@ route:
 routes:
   - match:
       severity: "critical"
-    reciever: googlechat
+    receiver: googlechat
   - match:
       severity: "info"
     receiver: blackhole
