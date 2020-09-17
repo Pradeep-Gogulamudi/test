@@ -14,14 +14,13 @@ route:
   group_wait: 20s
   receiver: googlechat
   repeat_interval: 2h
-
-routes:
-  - match:
-      severity: "critical"
-    receiver: googlechat
-  - match:
-      severity: "info"
-    receiver: blackhole
+  routes:
+    - match:
+        severity: "critical"
+      receiver: googlechat
+    - match:
+        severity: "info"
+      receiver: blackhole
 
 inhibit_rules:
   - source_match:
