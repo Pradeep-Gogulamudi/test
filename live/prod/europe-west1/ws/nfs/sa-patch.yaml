@@ -4,4 +4,4 @@ metadata:
   name: nfs
   namespace: nfs
   annotations:
-    iam.gke.io/gcp-service-account: nfs-europe-west1@vdxl-prod-shared-ws-01.iam.gserviceaccount.com 
+    iam.gke.io/gcp-service-account: nfs-europe-west1@vdxl-prod-shared-ws-01.iam.gserviceaccount.com
