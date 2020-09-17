@@ -25,7 +25,12 @@ configMapGenerator:
     namespace: monitoring
     behavior: create
     files:
-      - prometheus.yaml
+      - config/prometheus.yaml
+  - name: prometheus-rules
+    namespace: monitoring
+    behavior: create
+    files:
+      - config/prometheus.rules
 
 generatorOptions:
   disableNameSuffixHash: true
@@ -34,4 +39,8 @@ patches:
   - path: sa-patch.yaml
     target:
       kind: ServiceAccount
+      name: prometheus
+  - path: ss-patch.yaml
+    target:
+      kind: StatefulSet
       name: prometheus
