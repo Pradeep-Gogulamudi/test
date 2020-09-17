@@ -1,4 +1,13 @@
-*{{ .Labels.alertname | Title }} - {{.Status | Title }} ({{.Labels.severity | toUpper }})*
+*{{.Labels.severity | toUpper }} - {{ .Labels.alertname | Title }}*
+{{.Status | Title }}
+
 {{ range .Annotations.SortedPairs -}}
-{{ .Name }}: {{ .Value}}
+{{ .Name}}: _{{ .Value}}_
+{{ end -}}
+
+Time: {{ .startsAt }}
+
+Tags:
+{{ range .Labels -}}
+_{{ .Value }}_
 {{ end -}}
