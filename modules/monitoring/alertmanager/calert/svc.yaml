@@ -6,7 +6,8 @@ metadata:
 spec:
   ports:
     - protocol: TCP
-      port: 6000
+      port: 80
+      targetPort: 6000
   selector:
     app: prometheus
     component: alertmanager-gchat-hook
