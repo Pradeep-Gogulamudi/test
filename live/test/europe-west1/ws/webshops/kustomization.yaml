@@ -46,7 +46,7 @@ images:
   newTag: 1.5.2
 - name: webshops-app
   newName: gcr.io/vdxl-mgmt-01/webshops-app
-  newTag: 433505c0e82c14856c6cd048b8ebfafc29169a6e
+  newTag: 4ec9d723e8cf88b45d80f1098cb678a4c4b1bd2f
 - name: webshops-app-service
   newName: gcr.io/vdxl-mgmt-01/webshops-app-service
   newTag: 35fd010b8018a8e57551a8460cd91c758b55becd
