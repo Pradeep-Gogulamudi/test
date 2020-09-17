@@ -3,7 +3,7 @@ global: null
 receivers:
   - name: googlechat
     webhook_configs:
-      - url: "http://alertmanager-gchat-hook.monitoring.svc.cluster.local:6000"
+      - url: "http://alertmanager-gchat-hook"
         send_resolved: true
   - name: pagerduty
     pagerduty_configs:
