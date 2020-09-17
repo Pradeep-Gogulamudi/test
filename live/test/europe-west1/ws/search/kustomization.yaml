@@ -1,43 +1,43 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
-  - ../../../../../modules/search
-  - configmap.yaml
-  - ingress.yaml
-  - pvc.yaml
-  - internal-ingress.yaml
+- ../../../../../modules/search
+- configmap.yaml
+- ingress.yaml
+- pvc.yaml
+- internal-ingress.yaml
 
 images:
-  - name: firestore-backup
-    newName: gcr.io/vdxl-mgmt-01/firestore-backup
-    newTag: "0.1"
-  - name: search-admin-tool-backend
-    newName: gcr.io/vdxl-mgmt-01/search-admin-tool-backend
-    newTag: 36538dab6030e01e3d2f85a540a30e64698c596a
-  - name: search-admin-tool-frontend
-    newName: gcr.io/vdxl-mgmt-01/search-admin-tool-frontend
-    newTag: 36538dab6030e01e3d2f85a540a30e64698c596a
-  - name: search-data-ingest
-    newName: gcr.io/vdxl-mgmt-01/search-data-ingest
-    newTag: d65c30144951fa965b1d95b462d78f7929b15e8c
-  - name: search-service
-    newName: gcr.io/vdxl-mgmt-01/search-service
-    newTag: d350db717d25485e64800ab624dbb9cf6cc3a878
-  - name: solr
-    newName: gcr.io/vdxl-mgmt-01/solr
-    newTag: 8.2.0
-  - name: solr-backup
-    newName: gcr.io/vdxl-mgmt-01/solr-backup
-    newTag: "0.4"
-  - name: solr-export
-    newName: gcr.io/vdxl-mgmt-01/solr
-    newTag: 8.2.0
-  - name: zookeeper
-    newName: gcr.io/vdxl-mgmt-01/zookeeper
-    newTag: 3.5.6
-  - name: solr-collections-deleter
-    newName: gcr.io/vdxl-mgmt-01/solr-colls-handler
-    newTag: "0.1"
+- name: firestore-backup
+  newName: gcr.io/vdxl-mgmt-01/firestore-backup
+  newTag: "0.1"
+- name: search-admin-tool-backend
+  newName: gcr.io/vdxl-mgmt-01/search-admin-tool-backend
+  newTag: 36538dab6030e01e3d2f85a540a30e64698c596a
+- name: search-admin-tool-frontend
+  newName: gcr.io/vdxl-mgmt-01/search-admin-tool-frontend
+  newTag: 36538dab6030e01e3d2f85a540a30e64698c596a
+- name: search-data-ingest
+  newName: gcr.io/vdxl-mgmt-01/search-data-ingest
+  newTag: 56824ae7d418d0b3e0351d0bd5bdd4d1cef613ba
+- name: search-service
+  newName: gcr.io/vdxl-mgmt-01/search-service
+  newTag: d350db717d25485e64800ab624dbb9cf6cc3a878
+- name: solr
+  newName: gcr.io/vdxl-mgmt-01/solr
+  newTag: 8.2.0
+- name: solr-backup
+  newName: gcr.io/vdxl-mgmt-01/solr-backup
+  newTag: "0.4"
+- name: solr-collections-deleter
+  newName: gcr.io/vdxl-mgmt-01/solr-colls-handler
+  newTag: "0.1"
+- name: solr-export
+  newName: gcr.io/vdxl-mgmt-01/solr
+  newTag: 8.2.0
+- name: zookeeper
+  newName: gcr.io/vdxl-mgmt-01/zookeeper
+  newTag: 3.5.6
 
 commonLabels:
   domain: search
@@ -45,15 +45,15 @@ commonLabels:
   region: europe-west1
 
 patches:
-  - path: di-patch.yaml
-    target:
-      kind: Deployment
-      name: search-di
-  - path: solr-patch.yaml
-    target:
-      kind: StatefulSet
-      name: solr
-  - path: sa-patch.yaml
-    target:
-      kind: ServiceAccount
-      name: search
+- path: di-patch.yaml
+  target:
+    kind: Deployment
+    name: search-di
+- path: solr-patch.yaml
+  target:
+    kind: StatefulSet
+    name: solr
+- path: sa-patch.yaml
+  target:
+    kind: ServiceAccount
+    name: search
