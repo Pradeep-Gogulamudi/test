@@ -155,7 +155,7 @@ data:
 
     [content]
     job-name=search-content-ingest
-    input-files-pattern=gs://vidaxl-selling-products/selling-products-$date.json.gz
+    products-input-files-pattern=gs://vidaxl-selling-products/selling-products-$date.json.gz
     #attributes-input-files-pattern=gs://search-content-in/attribute.json.gz
     #categories-input-files-pattern=gs://search-content-in/category.json.gz
     #categories-attributes-input-files-pattern=gs://search-content-in/category-attributes.json.gz
