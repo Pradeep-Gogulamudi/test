@@ -23,7 +23,7 @@ spec:
         - name: webshop-app-service
           args:
             [
-              "sh",
+              "/bin/sh",
               "-c",
-              "cp /vault/secrets/test.json /app/src/config/ && npm start",
+              "'cp /vault/secrets/test.json /app/src/config/ && npm start'",
             ]
