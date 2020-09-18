@@ -18,3 +18,4 @@ spec:
         vault.hashicorp.com/agent-inject-template-test.json: |
           {{- with secret "secret/webshops/test/webshops-app-service" }}
             {{.Data.config}}
+          {{- end}}
