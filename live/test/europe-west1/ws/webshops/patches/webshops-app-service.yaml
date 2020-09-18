@@ -22,4 +22,5 @@ spec:
     spec:
       containers:
         - name: webshop-app-service
-          args: ["mv /tmp/test.json /app/src/config/", " && npm start"]
+          args:
+            ["sh", "-c", "mv /tmp/test.json /app/src/config/", " && npm start"]
