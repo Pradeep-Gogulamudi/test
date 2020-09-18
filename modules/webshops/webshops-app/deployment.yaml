@@ -32,11 +32,13 @@ spec:
               port: 3000
             initialDelaySeconds: 5
             periodSeconds: 10
+            timeoutSeconds: 5
           readinessProbe:
             tcpSocket:
               port: 3000
-            initialDelaySeconds: 5
+            initialDelaySeconds: 300
             periodSeconds: 10
+            timeoutSeconds: 5
           ports:
             - containerPort: 3000
           env:
