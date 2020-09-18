@@ -39,6 +39,12 @@ spec:
             periodSeconds: 10
           ports:
             - containerPort: 3000
+          env:
+            - name: CONFIG
+              valueFrom:
+                configMapKeyRef:
+                  name: webshops-app
+                  key: CONFIG
       nodeSelector:
         domain: webshops
       tolerations:

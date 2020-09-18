@@ -3,6 +3,7 @@ kind: Kustomization
 
 resources:
   - webshops-varnish-cm.yaml
+  - webshops-app-cm.yaml
   - webshops-app-service-cm.yaml
   - webshops-cms-service-cm.yaml
   - kiyoh-reviews-service-cm.yaml
