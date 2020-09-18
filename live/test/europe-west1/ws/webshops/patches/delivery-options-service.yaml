@@ -16,6 +16,6 @@ spec:
         vault.hashicorp.com/agent-inject-secret-test.json: "secret/webshops/test/delivery-options"
         vault.hashicorp.com/secret-volume-path-test.json: "/app/src/config"
         vault.hashicorp.com/agent-inject-template-test.json: |
-          {{- with secret "secret/webshops/test/onsite-search" }}
+          {{- with secret "secret/webshops/test/delivery-options" }}
             {{.Data.config}}
           {{- end}}
