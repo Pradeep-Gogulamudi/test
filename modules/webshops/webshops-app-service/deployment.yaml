@@ -33,7 +33,7 @@ spec:
           livenessProbe:
             failureThreshold: 3
             httpGet:
-              path: /v1/status
+              path: /api/v1/status
               port: 3000
               scheme: HTTP
             periodSeconds: 10
@@ -43,7 +43,7 @@ spec:
             initialDelaySeconds: 60
             failureThreshold: 3
             httpGet:
-              path: /v1/status
+              path: /api/v1/status
               port: 3000
               scheme: HTTP
             periodSeconds: 10
