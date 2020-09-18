@@ -14,7 +14,6 @@ spec:
         vault.hashicorp.com/role: "test-ws-webshops"
         vault.hashicorp.com/agent-pre-populate-only: "true"
         vault.hashicorp.com/agent-inject-secret-test.json: "secret/webshops/test/webshops-app-service"
-        vault.hashicorp.com/secret-volume-path-test.json: "/tmp"
         vault.hashicorp.com/agent-inject-template-test.json: |
           {{- with secret "secret/webshops/test/webshops-app-service" }}
             {{.Data.config}}
@@ -23,4 +22,9 @@ spec:
       containers:
         - name: webshop-app-service
           args:
-            ["sh", "-c", "mv /tmp/test.json /app/src/config/", " && npm start"]
+            [
+              "sh",
+              "-c",
+              "cp /vault/secrets/test.json /app/src/config/",
+              " && npm start",
+            ]
