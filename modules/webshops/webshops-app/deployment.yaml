@@ -37,6 +37,11 @@ spec:
               port: 3000
             initialDelaySeconds: 5
             periodSeconds: 10
+          startupProbe:
+            tcpSocket:
+              port: 3000
+            failureTreshold: 36
+            periodSeconds: 5
           ports:
             - containerPort: 3000
           env:
