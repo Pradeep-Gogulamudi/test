@@ -74,7 +74,7 @@ spec:
         - name: ipwhitelist
           namespace: default
       services:
-        - name: webshops-lv-varnish
+        - name: webshops-varnish
           passHostHeader: true
           port: 80
 ---
@@ -93,7 +93,7 @@ spec:
         - name: ipwhitelist
           namespace: default
       services:
-        - name: webshops-lv-varnish
+        - name: webshops-varnish
           passHostHeader: true
           port: 80
   tls:
