@@ -84,10 +84,6 @@ patches:
     target:
       kind: Deployment
       name: onsite-search-service
-  - path: patches/webshops-cms-service.yaml
-    target:
-      kind: Deployment
-      name: webshops-cms-service
   - path: patches/webstore-settings-service.yaml
     target:
       kind: Deployment
