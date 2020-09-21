@@ -8,24 +8,15 @@ resources:
   - pwa-api-proxy.yaml
 
 images:
-  - name: adyen-service
-    newName: gcr.io/vdxl-mgmt-01/placeholder-app
-    newTag: latest
   - name: auctions-service
     newName: gcr.io/vdxl-mgmt-01/auctions-service
     newTag: test
   - name: bestsellers-service
     newName: gcr.io/vdxl-mgmt-01/bestsellers-service
     newTag: b8a7d0a7fa0fdb7f291be9dfaf7f21b0912c85e9
-  - name: couchbase-service
-    newName: gcr.io/vdxl-mgmt-01/couchbase-service
-    newTag: latest
   - name: customers-service
     newName: gcr.io/vdxl-mgmt-01/customers-service
     newTag: test
-  - name: delivery-options-service
-    newName: gcr.io/vdxl-mgmt-01/delivery-options-service
-    newTag: latest
   - name: kiyoh-reviews-service
     newName: gcr.io/vdxl-mgmt-01/kiyoh-reviews-service
     newTag: 8a8d0adc9f76941439dcf677b351b0078bb21fc8
@@ -35,9 +26,9 @@ images:
   - name: product-offers-service
     newName: gcr.io/vdxl-mgmt-01/product-offers-service
     newTag: test
-  - name: telegraf
-    newName: docker.io/library/telegraf
-    newTag: alpine
+  - name: sdo-service
+    newName: gcr.io/vdxl-mgmt-01/sdo-service
+    newTag: test
   - name: varnish
     newName: gcr.io/vdxl-mgmt-01/varnish
     newTag: 6.4.0-alpine-dynamic
@@ -50,12 +41,6 @@ images:
   - name: webshops-app-service
     newName: gcr.io/vdxl-mgmt-01/webshops-app-service
     newTag: 35fd010b8018a8e57551a8460cd91c758b55becd
-  - name: webshops-checkout-service
-    newName: gcr.io/vdxl-mgmt-01/placeholder-app
-    newTag: latest
-  - name: webshops-cms-service
-    newName: gcr.io/vdxl-mgmt-01/webshops-cms-service
-    newTag: latest
   - name: webshops-varnish
     newName: gcr.io/vdxl-mgmt-01/webshops-varnish
     newTag: feaec34c4d56afb26285f18f2cd50972c279f60b
