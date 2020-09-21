@@ -19,14 +19,6 @@ spec:
         - name: webshops-varnish
           passHostHeader: true
           port: 80
-    - kind: Rule
-      match: Host(`webshop.vidaxl.beer`) && PathPrefix(`/api`)
-      middlewares:
-        - name: api-cors
-      services:
-        - name: pwa-api-proxy
-          passHostHeader: true
-          port: 443
 ---
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
@@ -46,14 +38,6 @@ spec:
         - name: webshops-varnish
           passHostHeader: true
           port: 80
-    - kind: Rule
-      match: Host(`webshop.vidaxl.beer`) && PathPrefix(`/api`)
-      middlewares:
-        - name: api-cors
-      services:
-        - name: pwa-api-proxy
-          passHostHeader: true
-          port: 443
   tls:
     secretName: webshops-ingress
     options:

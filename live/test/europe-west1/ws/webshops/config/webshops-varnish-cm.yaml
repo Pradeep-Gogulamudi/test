@@ -34,11 +34,11 @@ data:
         # REMOVED FOR PHASE 1
 
         sub vcl_recv {
-            # if (req.url ~ "^/api/v1/") {
-            # set req.backend_hint = dynamic_api.backend("webshops-app-service.webshops.svc.cluster.local");
-            # } else {
-            # set req.backend_hint = default;
-            # }
+            if (req.url ~ "^/api/") {
+              set req.backend_hint = dynamic_api.backend("webshops-app-service.webshops.svc.cluster.local");
+            } else {
+              set req.backend_hint = default;
+            }
 
             if (req.method != "GET") {
                 return (pass);
