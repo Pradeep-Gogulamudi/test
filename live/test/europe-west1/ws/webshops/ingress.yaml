@@ -61,7 +61,7 @@ apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
   name: webshops-lv-http
-  namespace: webshops-lv
+  namespace: webshops
 spec:
   entryPoints:
     - web
@@ -82,7 +82,7 @@ apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
   name: webshops-lv
-  namespace: webshops-lv
+  namespace: webshops
 spec:
   entryPoints:
     - websecure
@@ -105,7 +105,7 @@ apiVersion: cert-manager.io/v1alpha2
 kind: Certificate
 metadata:
   name: webshops-lv-ingress
-  namespace: webshops-lv
+  namespace: webshops
 spec:
   secretName: webshops-lv-ingress
   issuerRef:
