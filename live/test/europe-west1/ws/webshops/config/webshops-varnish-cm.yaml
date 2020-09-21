@@ -8,7 +8,6 @@ metadata:
 data:
     default.vcl: |
         vcl 4.0;
-        import dynamic;
 
         # main webshops app
         backend default {
