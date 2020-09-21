@@ -30,7 +30,7 @@ spec:
           livenessProbe:
             tcpSocket:
               port: 3000
-            initialDelaySeconds: 5
+            initialDelaySeconds: 900
             periodSeconds: 10
             timeoutSeconds: 5
           readinessProbe:
