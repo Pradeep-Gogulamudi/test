@@ -6,7 +6,7 @@ spec:
   type: NodePort
   ports:
     - targetPort: 3000
-      port: 8080
+      port: 80
       name: ws-app-svc
   selector:
     app: webshops-app-service
