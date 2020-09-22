@@ -156,9 +156,9 @@ data:
     [content]
     job-name=search-content-ingest
     products-input-files-pattern=gs://vidaxl-selling-products/selling-products-$date.json.gz
-    #attributes-input-files-pattern=gs://search-content-in/attribute.json.gz
-    #categories-input-files-pattern=gs://search-content-in/category.json.gz
-    #categories-attributes-input-files-pattern=gs://search-content-in/category-attributes.json.gz
+    #attributes-input-files-pattern=gs://search-content-test-in/attribute.json.gz
+    #categories-input-files-pattern=gs://search-content-test-in/category.json.gz
+    #categories-attributes-input-files-pattern=gs://search-content-test-in/category-attributes.json.gz
 
     [metrics]
     job-name=search-metrics-ingest
