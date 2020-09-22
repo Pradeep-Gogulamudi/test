@@ -8,19 +8,16 @@ metadata:
 data:
     default.vcl: |
         vcl 4.0;
-        import dynamic;
 
-        # main webshops backend
+        # main webshops app
         backend default {
             .host = "webshops-app.webshops.svc.cluster.local";
             .port = "3000";
         }
 
-        # dynamic dns handler, check every 10 seconds
-        sub vcl_init {
-            new dynamic_api = dynamic.director(
-                port = "3000",
-                ttl = 10s);
+        backend api {
+            .host = "webshops-app-service.webshops.svc.cluster.local";
+            .port = "8080";
         }
 
         # synthetic healthcheck for kubernetes
@@ -34,11 +31,11 @@ data:
         # REMOVED FOR PHASE 1
 
         sub vcl_recv {
-            # if (req.url ~ "^/api/v1/") {
-            # set req.backend_hint = dynamic_api.backend("webshops-app-service.webshops.svc.cluster.local");
-            # } else {
-            # set req.backend_hint = default;
-            # }
+            if (req.url ~ "^/api/") {
+              set req.backend_hint = api;
+            } else {
+              set req.backend_hint = default;
+            }
 
             if (req.method != "GET") {
                 return (pass);

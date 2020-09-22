@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+    name: sdo-service
+    namespace: webshops
+    labels:
+        app: sdo-service
+data:
+    NODE_ENV: test

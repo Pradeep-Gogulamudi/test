@@ -3,9 +3,10 @@ kind: Kustomization
 resources:
   - ../../../../../modules/monitoring/prometheus
   - internal-ingress.yaml
+  - config
 
 commonLabels:
-  env: test
+  env: acc
   domain: monitoring
   region: europe-west1
 
@@ -19,13 +20,6 @@ images:
   - name: node-exporter
     newName: prom/node-exporter
     newTag: "v1.0.1"
-
-configMapGenerator:
-  - name: prometheus-server
-    namespace: monitoring
-    behavior: create
-    files:
-      - prometheus.yaml
 
 generatorOptions:
   disableNameSuffixHash: true

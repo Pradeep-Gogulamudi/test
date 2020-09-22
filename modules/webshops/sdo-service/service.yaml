@@ -6,16 +6,14 @@ metadata:
     domain: webshops
     env: test
     region: europe-west1
-  name: webshops-cms-service
+  name: sdo-service
   namespace: webshops
 spec:
+  type: NodePort
   ports:
-  - port: 80
-    protocol: TCP
-    targetPort: 8080
-    name: ws-cms-svc
+    - port: 80
+      targetPort: 3000
   selector:
     domain: webshops
     env: test
-    region: europe-west1
-
+    app: sdo-service

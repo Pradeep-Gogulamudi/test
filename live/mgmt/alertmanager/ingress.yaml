@@ -1,0 +1,48 @@
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: alertmanager-http
+  namespace: monitoring
+spec:
+  entryPoints:
+    - web
+  routes:
+    - kind: Rule
+      match: Host(`alertmanager.vdxl.cts-gcp.com`) && PathPrefix(`/`)
+      middlewares:
+        - name: https-only
+          namespace: default
+      services:
+        - name: alertmanager
+          port: 9093
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: alertmanager
+  namespace: monitoring
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - kind: Rule
+      match: Host(`alertmanager.vdxl.cts-gcp.com`) && PathPrefix(`/`)
+      services:
+        - name: alertmanager
+          port: 9093
+  tls:
+    secretName: alertmanager-cert
+---
+apiVersion: cert-manager.io/v1alpha2
+kind: Certificate
+metadata:
+  name: alertmanager-cert
+  namespace: monitoring
+spec:
+  secretName: alertmanager-cert
+  issuerRef:
+    name: letsencrypt-prod
+    kind: ClusterIssuer
+  commonName: alertmanager.vdxl.cts-gcp.com
+  dnsNames:
+    - alertmanager.vdxl.cts-gcp.com

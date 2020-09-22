@@ -1,0 +1,26 @@
+groups:
+  - name: argocd
+    rules:
+      - alert: AppOutOfSync
+        expr: |
+          argocd_app_sync_status{sync_status!="Synced"} > 0
+          or
+          absent(argocd_app_sync_status)
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "App {{ $labels.name }} isn't synced"
+          description: "ArgoCD has failed to sync app {{ $labels.name }} and it is in the {{ $labels.sync_status }} status"
+  - name: cert-manager
+    rules:
+      - alert: CertTooOld
+        expr: (certmanager_certificate_expiration_timestamp_seconds - time() )/ 86400 < 30 or absent(certmanager_certificate_expiration_timestamp_seconds)
+        for: 24h
+        labels:
+          severity: warning
+        annotations:
+          summary: "Cert manager not renewed cert at the right time."
+          description:
+            "The cert {{ $labels.namespace }}/{{ $labels.name }} is {{ $value }} days away from expiry. \
+            This is below 30 and should have been renewed automatically."

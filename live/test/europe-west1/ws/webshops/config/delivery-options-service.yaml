@@ -1,9 +1,0 @@
-apiVersion: v1
-kind: ConfigMap
-metadata:
-    name: delivery-options-service
-    namespace: webshops
-    labels:
-        app: delivery-options-service
-data:
-    NODE_ENV: test

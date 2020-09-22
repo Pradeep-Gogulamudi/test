@@ -1,0 +1,14 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../../modules/traefik-internal
+
+patches:
+  - path: svc-patch.yaml
+    target:
+      kind: Service
+      name: traefik-internal-ingress-service
+
+commonLabels:
+  env: mgmt
+  region: europe-west1

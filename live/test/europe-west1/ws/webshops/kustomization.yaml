@@ -8,36 +8,27 @@ resources:
 - pwa-api-proxy.yaml
 
 images:
-- name: adyen-service
-  newName: gcr.io/vdxl-mgmt-01/placeholder-app
-  newTag: latest
 - name: auctions-service
   newName: gcr.io/vdxl-mgmt-01/auctions-service
   newTag: test
 - name: bestsellers-service
   newName: gcr.io/vdxl-mgmt-01/bestsellers-service
   newTag: b8a7d0a7fa0fdb7f291be9dfaf7f21b0912c85e9
-- name: couchbase-service
-  newName: gcr.io/vdxl-mgmt-01/couchbase-service
-  newTag: latest
 - name: customers-service
   newName: gcr.io/vdxl-mgmt-01/customers-service
   newTag: test
-- name: delivery-options-service
-  newName: gcr.io/vdxl-mgmt-01/delivery-options-service
-  newTag: latest
 - name: kiyoh-reviews-service
   newName: gcr.io/vdxl-mgmt-01/kiyoh-reviews-service
-  newTag: 89f3042513468288e9e58d718da4201635391393
+  newTag: a4a770e64ae8ca86e2183437160e72fd4b77af09
 - name: onsite-search-service
   newName: gcr.io/vdxl-mgmt-01/onsite-search-service
   newTag: 1b85681ddf982a0d476225436bc93be08b07591e
 - name: product-offers-service
   newName: gcr.io/vdxl-mgmt-01/product-offers-service
   newTag: test
-- name: telegraf
-  newName: docker.io/library/telegraf
-  newTag: alpine
+- name: sdo-service
+  newName: gcr.io/vdxl-mgmt-01/sdo-service
+  newTag: test
 - name: varnish
   newName: gcr.io/vdxl-mgmt-01/varnish
   newTag: 6.4.0-alpine-dynamic
@@ -46,16 +37,10 @@ images:
   newTag: 1.5.2
 - name: webshops-app
   newName: gcr.io/vdxl-mgmt-01/webshops-app
-  newTag: latest
+  newTag: 0929a9751f3c919acd3a94d5ca1bded126b874a7
 - name: webshops-app-service
   newName: gcr.io/vdxl-mgmt-01/webshops-app-service
-  newTag: 35fd010b8018a8e57551a8460cd91c758b55becd
-- name: webshops-checkout-service
-  newName: gcr.io/vdxl-mgmt-01/placeholder-app
-  newTag: latest
-- name: webshops-cms-service
-  newName: gcr.io/vdxl-mgmt-01/webshops-cms-service
-  newTag: latest
+  newTag: 77367c6ac6e64208770e864af8f3efa44a057cee
 - name: webshops-varnish
   newName: gcr.io/vdxl-mgmt-01/webshops-varnish
   newTag: feaec34c4d56afb26285f18f2cd50972c279f60b
@@ -84,11 +69,19 @@ patches:
   target:
     kind: Deployment
     name: onsite-search-service
-- path: patches/delivery-options-service.yaml
+- path: patches/webstore-settings-service.yaml
   target:
     kind: Deployment
-    name: delivery-options-service
-- path: patches/webshops-cms-service.yaml
+    name: webstore-settings-service
+- path: patches/auctions-service.yaml
   target:
     kind: Deployment
-    name: webshops-cms-service
+    name: auctions-service
+- path: patches/bestsellers-service.yaml
+  target:
+    kind: Deployment
+    name: bestsellers-service
+- path: patches/sdo-service.yaml
+  target:
+    kind: Deployment
+    name: sdo-service

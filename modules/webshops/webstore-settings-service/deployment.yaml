@@ -20,37 +20,34 @@ spec:
     spec:
       serviceAccountName: webshops
       containers:
-      - name: webstore-settings-service
-        image: webstore-settings-service
-        env:
-          - name: NODE_ENV
-            valueFrom:
-              configMapKeyRef:
-                name: webstore-settings-service
-                key: NODE_ENV
-        resources:
-          requests:
-            cpu: 150m
-            memory: 256Mi
-        ports:
-          - containerPort: 3000
-        volumeMounts:
-          - name: webstore-settings-service-config
-            mountPath: /app/src/config
-        livenessProbe:
-          httpGet:
-            port: 3000
-            path: /v1/status
-          initialDelaySeconds: 300
-          periodSeconds: 30
-          timeoutSeconds: 5
-        readinessProbe:
-          httpGet:
-            port: 3000
-            path: /v1/status
-          initialDelaySeconds: 300
-          periodSeconds: 30
-          timeoutSeconds: 5
+        - name: webstore-settings-service
+          image: webstore-settings-service
+          env:
+            - name: NODE_ENV
+              valueFrom:
+                configMapKeyRef:
+                  name: webstore-settings-service
+                  key: NODE_ENV
+          resources:
+            requests:
+              cpu: 150m
+              memory: 256Mi
+          ports:
+            - containerPort: 3000
+          livenessProbe:
+            httpGet:
+              port: 3000
+              path: /v1/status
+            initialDelaySeconds: 300
+            periodSeconds: 30
+            timeoutSeconds: 5
+          readinessProbe:
+            httpGet:
+              port: 3000
+              path: /v1/status
+            initialDelaySeconds: 300
+            periodSeconds: 30
+            timeoutSeconds: 5
       nodeSelector:
         domain: webshops
       tolerations:
@@ -58,7 +55,3 @@ spec:
           operator: "Equal"
           value: "true"
           effect: "NoSchedule"
-      volumes:
-        - name: webstore-settings-service-config
-          configMap:
-            name: webstore-settings-service

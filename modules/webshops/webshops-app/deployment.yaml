@@ -21,24 +21,32 @@ spec:
           imagePullPolicy: Always
           resources:
             # set inline with cluster size 8cpu 32gb allows upto 32 instances per node at max util.
-            limits:
-              cpu: 250m
-              memory: "1000Mi"
+            # limits:
+            #   cpu: 250m
+            #   memory: "1000Mi"
             requests:
               cpu: 100m
               memory: "200Mi"
           livenessProbe:
             tcpSocket:
               port: 3000
-            initialDelaySeconds: 5
+            initialDelaySeconds: 180
             periodSeconds: 10
+            timeoutSeconds: 5
           readinessProbe:
             tcpSocket:
               port: 3000
-            initialDelaySeconds: 5
+            initialDelaySeconds: 180
             periodSeconds: 10
+            timeoutSeconds: 5
           ports:
             - containerPort: 3000
+          env:
+            - name: CONFIG
+              valueFrom:
+                configMapKeyRef:
+                  name: webshops-app
+                  key: CONFIG
       nodeSelector:
         domain: webshops
       tolerations:

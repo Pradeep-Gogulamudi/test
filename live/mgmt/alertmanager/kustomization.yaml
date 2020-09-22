@@ -3,6 +3,7 @@ kind: Kustomization
 resources:
   - ../../../modules/monitoring/alertmanager
   - internal-ingress.yaml
+  - ingress.yaml
 
 commonLabels:
   env: mgmt

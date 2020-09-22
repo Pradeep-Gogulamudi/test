@@ -19,4 +19,4 @@ max_idle_conns =  100
 request_timeout = 8000
 
 [app.chat.alerts]
-notification_url = "https://chat.googleapis.com/v1/spaces/AAAAgScv6O0/messages?key=AIzaSyDdI0hCZtE6vySjMm-WEfRq3CPzqKqqsHI&token=Po5ZntCzGaRwjF5phw9j2kSHuYKoCiGdeST1SXmVWOw%3D"
+notification_url = "https://chat.googleapis.com/v1/spaces/AAAAgScv6O0/messages?key=AIzaSyDdI0hCZtE6vySjMm-WEfRq3CPzqKqqsHI&token=EiqGCyfP6gIqJmpPqUn8xNcVzhfUwnaAJwZZn_4n8WE%3D"

@@ -98,11 +98,16 @@ spec:
             - name: storage-volume
               mountPath: /data
               subPath: ""
+            - name: rules-volume
+              mountPath: /etc/rules
       terminationGracePeriodSeconds: 300
       volumes:
         - name: config-volume
           configMap:
             name: prometheus-server
+        - name: rules-volume
+          configMap:
+            name: prometheus-rules
   volumeClaimTemplates:
     - metadata:
         name: storage-volume
