@@ -3,6 +3,7 @@ kind: Kustomization
 resources:
   - ../../../modules/monitoring/prometheus
   - ../../../modules/monitoring/thanos
+  - config
 
 commonLabels:
   env: mgmt
@@ -33,23 +34,6 @@ patches:
     target:
       kind: ServiceAccount
       name: thanos
-
-configMapGenerator:
-  - name: prometheus-server
-    namespace: monitoring
-    behavior: create
-    files:
-      - config/prometheus.yaml
-  - name: prometheus-rules
-    namespace: monitoring
-    behavior: create
-    files:
-      - config/prometheus.rules
-  - name: thanos-query
-    namespace: monitoring
-    behavior: create
-    files:
-      - config/thanos-query.yaml
 
 generatorOptions:
   disableNameSuffixHash: true

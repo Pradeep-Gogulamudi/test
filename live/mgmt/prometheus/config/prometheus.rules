@@ -1,228 +1,122 @@
 groups:
-  - name: kube-state-metrics
+  - name: prometheus.rules
     rules:
-      - alert: KubeStateMetricsListErrors
+      - alert: PrometheusConfigReloadFailed
         annotations:
-          description: kube-state-metrics is experiencing errors at an elevated rate in list operations. This is likely causing it to not be able to expose metrics about Kubernetes objects correctly or at all.
-          summary: kube-state-metrics is experiencing errors in list operations.
+          description: Reloading Prometheus' configuration has failed for {{$labels.namespace}}/{{$labels.pod}}
+          summary: Reloading Prometheus' configuration failed
         expr: |
-          (sum(rate(kube_state_metrics_list_total{job="kube-state-metrics",result="error"}[5m]))
-            /
-          sum(rate(kube_state_metrics_list_total{job="kube-state-metrics"}[5m])))
-          > 0.01
-        for: 15m
-        labels:
-          severity: critical
-      - alert: KubeStateMetricsWatchErrors
-        annotations:
-          description: kube-state-metrics is experiencing errors at an elevated rate in watch operations. This is likely causing it to not be able to expose metrics about Kubernetes objects correctly or at all.
-          summary: kube-state-metrics is experiencing errors in watch operations.
-        expr: |
-          (sum(rate(kube_state_metrics_watch_total{job="kube-state-metrics",result="error"}[5m]))
-            /
-          sum(rate(kube_state_metrics_watch_total{job="kube-state-metrics"}[5m])))
-          > 0.01
-        for: 15m
-        labels:
-          severity: critical
-  - name: nodes.rules
-    rules:
-      - expr: |
-          sum by (namespace, label_name) (
-                    sum(kube_pod_container_resource_requests_cpu_cores * on (endpoint, instance, job, namespace, pod, service) group_left(phase) (kube_pod_status_phase{phase=~"^(Pending|Running)$"} == 1)) by (namespace, pod)
-                  * on (namespace, pod) group_left(label_name)
-                    label_replace(kube_pod_labels, "pod_name", "$1", "pod", "(.*)")
-                  )
-        record: namespace_name:kube_pod_container_resource_requests_cpu_cores:sum
-      - expr: |
-          count by (instance) (sum by (instance, cpu) (
-                    node_cpu_seconds_total
-                  ))
-        record: node:node_num_cpu:sum
-      - expr: |
-          sum by (namespace, label_name) (
-                    sum(kube_pod_container_resource_requests_memory_bytes * on (endpoint, instance, job, namespace, pod, service) group_left(phase) (kube_pod_status_phase{phase=~"^(Pending|Running)$"} == 1)) by (namespace, pod)
-                  * on (namespace, pod) group_left(label_name)
-                    label_replace(kube_pod_labels, "pod_name", "$1", "pod", "(.*)")
-                  )
-        record: namespace_name:kube_pod_container_resource_requests_memory_bytes:sum
-      - expr: |
-          max by (instance, device) (
-                (node_filesystem_size_bytes{fstype=~"ext[234]"} -
-                node_filesystem_avail_bytes{fstype=~"ext[234]"}) /
-                node_filesystem_size_bytes{fstype=~"ext[234]"})
-        record: "node:node_filesystem_usage:"
-      - expr: |
-          max by (instance, device) (node_filesystem_avail_bytes{fstype=~"ext[234]"} / 
-          node_filesystem_size_bytes{fstype=~"ext[234]"})
-        record: "node:node_filesystem_avail:"
-  - name: k8s
-    rules:
-      - alert: ReplicasUnavailable
-        expr: |
-          kube_deployment_status_replicas_unavailable > 0
-          or
-          absent(kube_deployment_status_replicas_unavailable)
-        for: 3m
-        labels:
-          severity: critical
-        annotations:
-          summary: "Deployment {{ $labels.deployment }} has unavailable replicas"
-          description: "{{ $labels.deployment }} has had {{ $value }} replicas unavailable for more than 3 minutes."
-      - alert: KubePodCrashLooping
-        expr: |
-          rate(kube_pod_container_status_restarts_total[15m]) * 60 * 5 > 0
-          or
-          absent(kube_pod_container_status_restarts_total)
-        for: 5m
-        labels:
-          severity: critical
-        annotations:
-          description: "Pod {{ $labels.namespace }}/{{ $labels.pod }} ({{ $labels.container }}) is restarting {{ $value }} times / 5 minutes."
-      - alert: KubePodNotReady
-        expr: |
-          sum by (namespace, pod) (kube_pod_status_phase{phase=~"Pending|Unknown"}) > 0
-          or
-          absent(kube_pod_status_phase)
-        for: 5m
-        labels:
-          severity: critical
-        annotations:
-          description: "Pod {{ $labels.namespace }}/{{ $labels.pod }} has been in a non-ready state for longer than an hour."
-      - alert: KubeDeploymentGenerationMismatch
-        expr: |
-          kube_deployment_status_observed_generation
-          !=
-          kube_deployment_metadata_generation
-          or
-          absent(kube_deployment_status_observed_generation)
-          or
-          absent(kube_deployment_metadata_generation)
-        for: 15m
-        labels:
-          severity: critical
-        annotations:
-          description: "Deployment generation for {{ $labels.namespace }}/{{ $labels.deployment }} does not match, this indicates that the Deployment has failed but has not been rolled back."
-      - alert: KubeDaemonSetRolloutStuck
-        expr: |
-          kube_daemonset_status_number_ready/kube_daemonset_status_desired_number_scheduled * 100 < 100
-          or
-          absent(kube_daemonset_status_number_ready)
-          or
-          absent(kube_daemonset_status_desired_number_scheduled)
-        for: 15m
-        labels:
-          severity: critical
-        annotations:
-          description: "Only {{ $value }}% of the desired Pods of DaemonSet {{ $labels.namespace }}/{{ $labels.daemonset }} are scheduled and ready."
-      - alert: KubeDaemonSetNotScheduled
-        expr: |
-          kube_daemonset_status_desired_number_scheduled-kube_daemonset_status_current_number_scheduled > 0
-          or
-          absent(kube_daemonset_status_desired_number_scheduled)
-          or
-          absent(kube_daemonset_status_current_number_scheduled)
+          prometheus_config_last_reload_successful{job="prometheus-k8s",namespace="monitoring"} == 0
         for: 10m
         labels:
           severity: warning
+      - alert: PrometheusNotificationQueueRunningFull
         annotations:
-          description: "{{ $value }} Pods of DaemonSet {{ $labels.namespace }}/{{ $labels.daemonset }} are not scheduled."
-      - alert: KubeDaemonSetMisScheduled
-        expr: |
-          kube_daemonset_status_number_misscheduled > 0
-          or
-          absent(kube_daemonset_status_number_misscheduled)
-        for: 10m
-        labels:
-          severity: warning
-        annotations:
-          description: "{{ $value }} Pods of DaemonSet {{ $labels.namespace }}/{{ $labels.daemonset }} are running where they are not supposed to run."
-  - name: k8s-resources
-    rules:
-      - alert: KubeCPUOvercommit
-        expr: |
-          sum(namespace_name:kube_pod_container_resource_requests_cpu_cores:sum)
-          /
-          sum(node:node_num_cpu:sum)
-          >
-          (count(node:node_num_cpu:sum)-1) / count(node:node_num_cpu:sum)
-          or
-          absent(node:node_num_cpu:sum)
-          or
-          absent(namespace_name:kube_pod_container_resource_requests_cpu_cores:sum)
-        for: 5m
-        labels:
-          severity: warning
-        annotations:
-          description: "Cluster has overcommitted CPU resource requests for Pods and cannot tolerate node failure."
-      - alert: KubeMemOvercommit
-        expr: |
-          sum(namespace_name:kube_pod_container_resource_requests_memory_bytes:sum)
-          /
-          sum(node_memory_MemTotal_bytes)
-          >
-          (count(node:node_num_cpu:sum)-1)
-          /
-          count(node:node_num_cpu:sum)
-          or
-          absent(node:node_num_cpu:sum)
-          or
-          absent(node_memory_MemTotal_bytes)
-          or
-          absent(namespace_name:kube_pod_container_resource_requests_memory_bytes:sum)
-        for: 5m
-        labels:
-          severity: warning
-        annotations:
-          description: "Cluster has overcommitted memory resource requests for Pods and cannot tolerate node failure."
-  - name: nodes
-    rules:
-      - alert: NodesUnschedulable
-        expr: |
-          kube_node_spec_unschedulable > 0
-          or
-          absent(kube_node_spec_unschedulable)
-        for: 5m
-        labels:
-          severity: critical
-        annotations:
-          summary: "Node {{ $labels.node }} is unschedulable"
-          description: "{{ $labels.node }} has been unschedulable for more than 5 minutes."
-      - alert: DiskWillFillIn4Hours
-        expr: |
-          predict_linear(node_filesystem_free_bytes{mountpoint="/"}[1h], 4 * 3600) 
-          * on(instance) group_left(nodename) (node_uname_info) < 0
-          or
-          absent(node_uname_info)
-          or
-          absent(node_filesystem_free_bytes)
-        for: 5m
-        labels:
-          severity: warning
-        annotations:
-          description: "Instance {{ $labels.nodename }} has been calculated to run out of disk space within 4 hours"
-  - name: argocd
-    rules:
-      - alert: AppOutOfSync
-        expr: |
-          argocd_app_sync_status{sync_status!="Synced"} > 0
-          or
-          absent(argocd_app_sync_status)
-        for: 5m
-        labels:
-          severity: critical
-        annotations:
-          summary: "App {{ $labels.name }} isn't synced"
-          description: "ArgoCD has failed to sync app {{ $labels.name }} and it is in the {{ $labels.sync_status }} status"
-  - name: cert-manager
-    rules:
-      - alert: CertTooOld
-        expr: (certmanager_certificate_expiration_timestamp_seconds - time() )/ 86400 < 30 or absent(certmanager_certificate_expiration_timestamp_seconds)
-        for: 24h
-        labels:
-          severity: warning
-        annotations:
-          summary: "Cert manager not renewed cert at the right time."
           description:
-            "The cert {{ $labels.namespace }}/{{ $labels.name }} is {{ $value }} days away from expiry. \
-            This is below 30 and should have been renewed automatically."
+            Prometheus' alert notification queue is running full for {{$labels.namespace}}/{{
+            $labels.pod}}
+          summary: Prometheus' alert notification queue is running full
+        expr: |
+          predict_linear(prometheus_notifications_queue_length{job="prometheus-k8s",namespace="monitoring"}[5m], 60 * 30) > prometheus_notifications_queue_capacity{job="prometheus-k8s",namespace="monitoring"}
+        for: 10m
+        labels:
+          severity: warning
+      - alert: PrometheusErrorSendingAlerts
+        annotations:
+          description:
+            Errors while sending alerts from Prometheus {{$labels.namespace}}/{{
+            $labels.pod}} to Alertmanager {{$labels.Alertmanager}}
+          summary: Errors while sending alert from Prometheus
+        expr: |
+          rate(prometheus_notifications_errors_total{job="prometheus-k8s",namespace="monitoring"}[5m]) / rate(prometheus_notifications_sent_total{job="prometheus-k8s",namespace="monitoring"}[5m]) > 0.01
+        for: 10m
+        labels:
+          severity: warning
+      - alert: PrometheusErrorSendingAlerts
+        annotations:
+          description:
+            Errors while sending alerts from Prometheus {{$labels.namespace}}/{{
+            $labels.pod}} to Alertmanager {{$labels.Alertmanager}}
+          summary: Errors while sending alerts from Prometheus
+        expr: |
+          rate(prometheus_notifications_errors_total{job="prometheus-k8s",namespace="monitoring"}[5m]) / rate(prometheus_notifications_sent_total{job="prometheus-k8s",namespace="monitoring"}[5m]) > 0.03
+        for: 10m
+        labels:
+          severity: critical
+      - alert: PrometheusNotConnectedToAlertmanagers
+        annotations:
+          description:
+            Prometheus {{ $labels.namespace }}/{{ $labels.pod}} is not connected
+            to any Alertmanagers
+          summary: Prometheus is not connected to any Alertmanagers
+        expr: |
+          prometheus_notifications_alertmanagers_discovered{job="prometheus-k8s",namespace="monitoring"} < 1
+        for: 10m
+        labels:
+          severity: warning
+      - alert: PrometheusTSDBReloadsFailing
+        annotations:
+          description:
+            "{{$labels.job}} at {{$labels.instance}} had {{$value | humanize}}
+            reload failures over the last four hours."
+          summary: Prometheus has issues reloading data blocks from disk
+        expr: |
+          increase(prometheus_tsdb_reloads_failures_total{job="prometheus-k8s",namespace="monitoring"}[2h]) > 0
+        for: 12h
+        labels:
+          severity: warning
+      - alert: PrometheusTSDBCompactionsFailing
+        annotations:
+          description:
+            "{{$labels.job}} at {{$labels.instance}} had {{$value | humanize}}
+            compaction failures over the last four hours."
+          summary: Prometheus has issues compacting sample blocks
+        expr: |
+          increase(prometheus_tsdb_compactions_failed_total{job="prometheus-k8s",namespace="monitoring"}[2h]) > 0
+        for: 12h
+        labels:
+          severity: warning
+      - alert: PrometheusTSDBWALCorruptions
+        annotations:
+          description:
+            "{{$labels.job}} at {{$labels.instance}} has a corrupted write-ahead
+            log (WAL)."
+          summary: Prometheus write-ahead log is corrupted
+        expr: |
+          prometheus_tsdb_wal_corruptions_total{job="prometheus-k8s",namespace="monitoring"} > 0
+        for: 4h
+        labels:
+          severity: warning
+      - alert: PrometheusNotIngestingSamples
+        annotations:
+          description:
+            Prometheus {{ $labels.namespace }}/{{ $labels.pod}} isn't ingesting
+            samples.
+          summary: Prometheus isn't ingesting samples
+        expr: |
+          rate(prometheus_tsdb_head_samples_appended_total{job="prometheus-k8s",namespace="monitoring"}[5m]) <= 0
+        for: 10m
+        labels:
+          severity: warning
+      - alert: PrometheusTargetScrapesDuplicate
+        annotations:
+          description:
+            "{{$labels.namespace}}/{{$labels.pod}} has many samples rejected
+            due to duplicate timestamps but different values"
+          summary: Prometheus has many samples rejected
+        expr: |
+          increase(prometheus_target_scrapes_sample_duplicate_timestamp_total{job="prometheus-k8s",namespace="monitoring"}[5m]) > 0
+        for: 10m
+        labels:
+          severity: warning
+      - alert: Watchdog
+        annotations:
+          message: |
+            This is an alert meant to ensure that the entire alerting pipeline is functional.
+            This alert is always firing, therefore it should always be firing in Alertmanager
+            and always fire against a receiver. There are integrations with various notification
+            mechanisms that send a notification when this alert is not firing. For example the
+            "DeadMansSnitch" integration in PagerDuty.
+        expr: vector(1)
+        labels:
+          severity: none
