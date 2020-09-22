@@ -3,6 +3,7 @@ kind: Kustomization
 resources:
   - ../../../../../modules/monitoring/prometheus
   - internal-ingress.yaml
+  - config
 
 commonLabels:
   env: prod
@@ -19,18 +20,6 @@ images:
   - name: node-exporter
     newName: prom/node-exporter
     newTag: "v1.0.1"
-
-configMapGenerator:
-  - name: prometheus-server
-    namespace: monitoring
-    behavior: create
-    files:
-      - config/prometheus.yaml
-  - name: prometheus-rules
-    namespace: monitoring
-    behavior: create
-    files:
-      - config/prometheus.rules
 
 generatorOptions:
   disableNameSuffixHash: true
