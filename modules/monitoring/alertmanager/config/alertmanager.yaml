@@ -16,8 +16,11 @@ route:
   repeat_interval: 2h
   routes:
     - match:
-        severity: "critical"
+        severity: "warning"
       receiver: googlechat
+    - match:
+        severity: "critical"
+      receiver: googlechat # should be pagerduty when live
     - match:
         severity: "info"
       receiver: blackhole

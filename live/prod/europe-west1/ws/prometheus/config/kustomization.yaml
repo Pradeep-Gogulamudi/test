@@ -16,11 +16,6 @@ configMapGenerator:
       - cluster.rules
       - node.rules
       - misc.rules
-  - name: thanos-query
-    namespace: monitoring
-    behavior: create
-    files:
-      - thanos-query.yaml
 
 generatorOptions:
   disableNameSuffixHash: true
