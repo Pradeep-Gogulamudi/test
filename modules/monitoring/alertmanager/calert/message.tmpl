@@ -1,4 +1,3 @@
-`------`
 *{{.Labels.severity | toUpper }} - {{ .Labels.alertname | Title }}*
 {{ .Labels.env }} - {{ .Labels.cluster }} - {{ .Labels.domain }}
 {{.Status | Title }}
@@ -12,4 +11,5 @@ Time:
 ---
 Tags:
 _{{ .Labels.SortedPairs.Values | join ", " }}_
-`------`
+
+
