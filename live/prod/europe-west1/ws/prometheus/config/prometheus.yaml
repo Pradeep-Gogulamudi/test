@@ -10,7 +10,8 @@ alerting:
     - scheme: http
       static_configs:
         - targets:
-            - alert.monitoring.local:80
+            - alert-0.monitoring.local:80
+            - alert-1.monitoring.local:80
 rule_files:
   - /etc/rules/*.rules
 scrape_configs:
