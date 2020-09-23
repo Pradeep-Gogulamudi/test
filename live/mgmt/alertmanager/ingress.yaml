@@ -13,7 +13,7 @@ spec:
         - name: https-only
           namespace: default
       services:
-        - name: alertmanager
+        - name: alertmanager-0
           port: 9093
 ---
 apiVersion: traefik.containo.us/v1alpha1
@@ -28,7 +28,7 @@ spec:
     - kind: Rule
       match: Host(`alertmanager.vdxl.cts-gcp.com`) && PathPrefix(`/`)
       services:
-        - name: alertmanager
+        - name: alertmanager-0
           port: 9093
   tls:
     secretName: alertmanager-cert
