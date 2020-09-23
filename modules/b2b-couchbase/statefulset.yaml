@@ -1,43 +1,52 @@
 ---
-  apiVersion: apps/v1
-  kind: StatefulSet
-  metadata:
-    name: couchbase-db
-    namespace: b2b-couchbase
-    labels:
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: couchbase-db
+  namespace: b2b-couchbase
+  labels:
+    app: couchbase-db
+spec:
+  selector:
+    matchLabels:
       app: couchbase-db
-  spec:
-    selector:
-      matchLabels:
+  updateStrategy:
+    type: RollingUpdate
+  serviceName: "couchbase-db-discovery"
+  replicas: 1
+  template:
+    metadata:
+      labels:
         app: couchbase-db
-    updateStrategy:
-      type: RollingUpdate
-    serviceName: "couchbase-db-discovery"
-    replicas: 1
-    template:
-      metadata:
-        labels:
-          app: couchbase-db
-      spec:
-        serviceAccountName: b2b-couchbase
-        affinity:
-          podAntiAffinity:
-            requiredDuringSchedulingIgnoredDuringExecution:
+    spec:
+      tolerations:
+        - key: "b2b"
+          operator: "Equal"
+          value: "true"
+          effect: "NoSchedule"
+      serviceAccountName: b2b-couchbase
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
             - labelSelector:
                 matchExpressions:
-                - key: app
-                  operator: In
-                  values:
-                  - couchbase-db
+                  - key: app
+                    operator: In
+                    values:
+                      - couchbase-db
               topologyKey: kubernetes.io/hostname
-        initContainers:
+      initContainers:
         - name: ulimit
           image: busybox
           imagePullPolicy: Always
-          command: ["sh", "-c", "ulimit -n 40960 && ulimit -c 100000000 && ulimit -l 100000000"] # Since unlimited is not supported as a value, it sets the core and memlock values to 100 GB.  
+          command: [
+              "sh",
+              "-c",
+              "ulimit -n 40960 && ulimit -c 100000000 && ulimit -l 100000000",
+            ] # Since unlimited is not supported as a value, it sets the core and memlock values to 100 GB.
           securityContext:
             privileged: true
-        containers:
+      containers:
         - name: couchbase-db
           image: gcr.io/vdxl-mgmt-01/couchbase:6.5.0
           imagePullPolicy: Always
@@ -46,88 +55,88 @@
               cpu: 2
               memory: 4096Mi
             requests:
-              cpu: 1
-              memory: 4096Mi
+              cpu: 500m
+              memory: 1024Mi
           ports:
-          - containerPort: 4369
-          - name: http
-            containerPort: 8091
-          - containerPort: 8092
-          - containerPort: 8093
-          - containerPort: 8094
-          - containerPort: 9100
-          - containerPort: 9101
-          - containerPort: 9102
-          - containerPort: 9103
-          - containerPort: 9104
-          - containerPort: 9105
-          - containerPort: 9998
-          - containerPort: 9999
-          - containerPort: 11207
-          - containerPort: 11209
-          - containerPort: 11210
-          - containerPort: 11211
-          - containerPort: 11214
-          - containerPort: 11215
-          - name: https
-            containerPort: 18091
-          - containerPort: 18092
-          - containerPort: 18093
-          - containerPort: 21100
-          - containerPort: 21101
-          - containerPort: 21299
+            - containerPort: 4369
+            - name: http
+              containerPort: 8091
+            - containerPort: 8092
+            - containerPort: 8093
+            - containerPort: 8094
+            - containerPort: 9100
+            - containerPort: 9101
+            - containerPort: 9102
+            - containerPort: 9103
+            - containerPort: 9104
+            - containerPort: 9105
+            - containerPort: 9998
+            - containerPort: 9999
+            - containerPort: 11207
+            - containerPort: 11209
+            - containerPort: 11210
+            - containerPort: 11211
+            - containerPort: 11214
+            - containerPort: 11215
+            - name: https
+              containerPort: 18091
+            - containerPort: 18092
+            - containerPort: 18093
+            - containerPort: 21100
+            - containerPort: 21101
+            - containerPort: 21299
           env:
-          - name: "AUTOFAILOVER_TIMEOUT"
-            value: "60"
-          - name: "DISCOVERY_SERVICE"
-            value: "127.0.0.1"
-          - name: "FTS_RAM_SIZE_MB"
-            value: "256"
-          - name: "INDEX_RAM_SIZE_MB"
-            value: "256"
-          - name: "USER"
-            value: "Administrator"
-          - name: "CB_REST_PASSWORD"
-            valueFrom:
-              secretKeyRef:
-                name: couchbase-db-secrets
-                key: couchbase-password
-          - name: "PASSWORD"
-            valueFrom:
-              secretKeyRef:
-                name: couchbase-db-secrets
-                key: couchbase-password
-          - name: "APP_NAME"
-            value: "couchbase-db"
-          - name: "RAM_SIZE_MB"
-            value: "2048"
-          - name: "REBALANCE_ON_NODE_ADDITION"
-            value: "0"
-          - name: "SERVICES"
-            value: "data,index,query"
+            - name: "AUTOFAILOVER_TIMEOUT"
+              value: "60"
+            - name: "DISCOVERY_SERVICE"
+              value: "127.0.0.1"
+            - name: "FTS_RAM_SIZE_MB"
+              value: "256"
+            - name: "INDEX_RAM_SIZE_MB"
+              value: "256"
+            - name: "USER"
+              value: "Administrator"
+            - name: "CB_REST_PASSWORD"
+              valueFrom:
+                secretKeyRef:
+                  name: couchbase-db-secrets
+                  key: couchbase-password
+            - name: "PASSWORD"
+              valueFrom:
+                secretKeyRef:
+                  name: couchbase-db-secrets
+                  key: couchbase-password
+            - name: "APP_NAME"
+              value: "couchbase-db"
+            - name: "RAM_SIZE_MB"
+              value: "2048"
+            - name: "REBALANCE_ON_NODE_ADDITION"
+              value: "0"
+            - name: "SERVICES"
+              value: "data,index,query"
           livenessProbe:
             exec:
-              command: ['sh', '-c', '/liveness.sh']
+              command: ["sh", "-c", "/liveness.sh"]
             initialDelaySeconds: 60
             periodSeconds: 30
           readinessProbe:
             exec:
-              command: ['sh', '-c', '/readiness.sh']
+              command: ["sh", "-c", "/readiness.sh"]
             initialDelaySeconds: 10
             failureThreshold: 1
             periodSeconds: 2
           lifecycle:
             preStop:
               exec:
-                command: ['sh', '-c', '/prestop.sh']
+                command: ["sh", "-c", "/prestop.sh"]
           volumeMounts:
-          - name: couchbase-db-data
-            mountPath: /opt/couchbase/var
+            - name: couchbase-db-data
+              mountPath: /opt/couchbase/var
         - name: nginx-proxy
           image: nginx
           ports:
-          - name: nginx-http
-            containerPort: 80
+            - name: nginx-http
+              containerPort: 80
           readinessProbe:
             httpGet:
               path: /healthz
@@ -137,16 +146,16 @@
             - mountPath: /etc/nginx/nginx.conf
               name: nginx-conf-volume
               subPath: nginx.conf
-        volumes:
-          - name: nginx-conf-volume
-            configMap:
-              name: nginx-conf 
-    volumeClaimTemplates:
+      volumes:
+        - name: nginx-conf-volume
+          configMap:
+            name: nginx-conf
+  volumeClaimTemplates:
     - metadata:
         name: couchbase-db-data
         namespace: couchbase
       spec:
-        accessModes: [ "ReadWriteOnce" ]
+        accessModes: ["ReadWriteOnce"]
         storageClassName: test-pd-ssd
         resources:
           requests:
