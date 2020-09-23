@@ -11,8 +11,14 @@ spec:
     - web
   routes:
     - kind: Rule
-      match: Host(`alert.monitoring.local`) && PathPrefix(`/`)
+      match: Host(`alert-0.monitoring.local`) && PathPrefix(`/`)
       services:
-        - name: alertmanager
+        - name: alertmanager-0
+          passHostHeader: true
+          port: 9093
+    - kind: Rule
+      match: Host(`alert-1.monitoring.local`) && PathPrefix(`/`)
+      services:
+        - name: alertmanager-1
           passHostHeader: true
           port: 9093
