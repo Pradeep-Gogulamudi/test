@@ -8,6 +8,6 @@
 Time: {{ .StartsAt }}
 
 Tags:
-{{ range .Labels -}}
+{{ range .Labels.SortedPairs -}}
 _{{ .Value }}_
 {{ end -}}
