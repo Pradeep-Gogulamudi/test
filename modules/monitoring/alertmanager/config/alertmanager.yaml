@@ -27,6 +27,12 @@ route:
     - match:
         severity: "none"
       receiver: blackhole
+    - match:
+        env: "test"
+      receiver: blackhole
+    - match:
+        env: "acc"
+      receiver: blackhole
 
 inhibit_rules:
   - source_match:
