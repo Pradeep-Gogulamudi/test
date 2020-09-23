@@ -11,5 +11,5 @@ Time:
 {{ .StartsAt }}
 ---
 Tags:
-_{{ .Labels.SortedPairs | join ", " }}_
+_{{ .Labels.SortedPairs.Values | join ", " }}_
 `------`
