@@ -8,7 +8,7 @@ resources:
   - webshops-app-service
   - auctions-service
   - bestsellers-service
-  - kiyoh-reviews-service
+  #- kiyoh-reviews-service  # -- temp until working
   - onsite-search-service
   - webshops-verification-service
   - webstore-settings-service
