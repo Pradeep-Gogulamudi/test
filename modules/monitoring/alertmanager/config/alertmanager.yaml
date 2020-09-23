@@ -24,6 +24,9 @@ route:
     - match:
         severity: "info"
       receiver: blackhole
+    - match:
+        severity: "none"
+      receiver: blackhole
 
 inhibit_rules:
   - source_match:
