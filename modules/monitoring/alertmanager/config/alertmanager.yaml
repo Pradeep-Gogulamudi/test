@@ -18,23 +18,11 @@ route:
     - match:
         severity: "warning"
         env: "prod"
-      receiver: googlechat
+      receiver: blackhole # temp
     - match_re:
         severity: "critical"
         env: "prod|mgmt"
       receiver: googlechat # should be pagerduty when live
-    - match:
-        severity: "info"
-      receiver: blackhole
-    - match:
-        severity: "none"
-      receiver: blackhole
-    - match:
-        env: "test"
-      receiver: blackhole
-    - match:
-        env: "acc"
-      receiver: blackhole
 
 inhibit_rules:
   - source_match:
