@@ -19,9 +19,9 @@ route:
         severity: "warning"
         env: "prod"
       receiver: googlechat
-    - match:
+    - match_re:
         severity: "critical"
-        env: "prod"
+        env: "prod|mgmt"
       receiver: googlechat # should be pagerduty when live
     - match:
         severity: "info"
