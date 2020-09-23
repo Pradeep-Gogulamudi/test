@@ -1,14 +1,15 @@
+`------`
 *{{.Labels.severity | toUpper }} - {{ .Labels.alertname | Title }}*
-{{ .Labels.env }} - {{ .Labels.domain }}
+{{ .Labels.env }} - {{ .Labels.cluster }} - {{ .Labels.domain }}
 {{.Status | Title }}
-
+---
 {{ range .Annotations.SortedPairs -}}
 {{ .Name}}: _{{ .Value}}_
 {{ end -}}
-
-Time: {{ .StartsAt }}
-
+---
+Time:
+{{ .StartsAt }}
+---
 Tags:
-{{ range .Labels.SortedPairs -}}
-_{{ .Value }}_
-{{ end -}}
+_{{ .Labels.SortedPairs | join ", " }}_
+`------`
