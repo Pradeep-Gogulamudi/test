@@ -17,7 +17,7 @@ spec:
       serviceAccountName: alertmanager
       containers:
         - name: calert
-          image: mrkaran/calert:v1.2.2
+          image: gcr.io/vdxl-mgmt-01/calert:v1.2.2
           resources: {}
           ports:
             - containerPort: 6000
