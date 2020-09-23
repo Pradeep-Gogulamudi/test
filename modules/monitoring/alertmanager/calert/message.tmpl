@@ -1,4 +1,5 @@
 *{{.Labels.severity | toUpper }} - {{ .Labels.alertname | Title }}*
+{{ .Labels.env }} - {{ .Labels.domain }}
 {{.Status | Title }}
 
 {{ range .Annotations.SortedPairs -}}
