@@ -15,6 +15,10 @@ spec:
       port: 9093
       protocol: TCP
       targetPort: 9093
+    - name: meshpeer
+      port: 6783
+      protocol: TCP
+      targetPort: 6783
   selector: *LabelsHS
 ---
 apiVersion: v1
@@ -23,8 +27,6 @@ metadata:
   labels: &Labels
     app: prometheus
     component: alertmanager
-  annotations:
-    prometheus.io/scrape: "true"
   name: alertmanager
   namespace: monitoring
 spec:
@@ -33,4 +35,8 @@ spec:
       port: 9093
       protocol: TCP
       targetPort: 9093
+    - name: meshpeer
+      port: 6783
+      protocol: TCP
+      targetPort: 6783
   selector: *Labels

@@ -29,8 +29,10 @@ spec:
           args:
             - --config.file=/etc/config/alertmanager.yaml
             - --storage.path=/data
-            - --cluster.listen-address=
-            # - --web.external-url= to set
+            - --cluster.listen-address=0.0.0.0:6783
+            - --cluster.advertise-address=$(POD_IP):6783
+            - --cluster.peer=alertmanager-0.alertmanager-headless:6783
+            - --cluster.peer=alertmanager-1.alertmanager-headless:6783
           ports:
             - containerPort: 9093
           readinessProbe:
