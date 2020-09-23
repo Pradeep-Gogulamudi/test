@@ -18,7 +18,7 @@ spec:
       containers:
         - name: calert
           image: gcr.io/vdxl-mgmt-01/calert:v1.2.2
-          resources: {}
+          imagePullPolicy: Always
           ports:
             - containerPort: 6000
           volumeMounts:
