@@ -10,7 +10,7 @@ spec:
   serviceName: alertmanager-headless
   selector:
     matchLabels: *Labels
-  replicas: 1
+  replicas: 2
   template:
     metadata:
       labels: *Labels
