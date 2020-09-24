@@ -5,9 +5,9 @@ receivers:
     webhook_configs:
       - url: "http://alertmanager-gchat-hook.monitoring/create?room_name=alerts"
         send_resolved: true
-  - name: pagerduty
+  - name: pagerduty-mgmt
     pagerduty_configs:
-      - service_key: xxxxxxxxxxxx
+      - service_key: 536cf639f995430ab7f46fa7a59d1b4a
   - name: blackhole
 route:
   group_interval: 5m
@@ -23,6 +23,10 @@ route:
         severity: "critical"
         env: "prod|mgmt"
       receiver: googlechat # should be pagerduty when live
+    - match_re:
+        severity: "critical"
+        env: "prod|mgmt"
+      receiver: pagerduty-mgmt
 
 inhibit_rules:
   - source_match:
