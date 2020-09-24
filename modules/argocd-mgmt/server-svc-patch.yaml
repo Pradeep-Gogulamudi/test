@@ -1,15 +1,15 @@
 - op: replace
   path: /spec/ports
   value:
-  - name: argocd
-    port: 8080
-    protocol: TCP
-    targetPort: 8080
+    - name: argocd
+      port: 8080
+      protocol: TCP
+      targetPort: 8080
 - op: add
   path: /metadata/annotations
   value:
-    cloud.google.com/app-protocols: '{"argocd":"HTTPS"}'
-    beta.cloud.google.com/backend-config: '{"ports": {"8080":"argocd-backend-secure"}}'
+    prometheus.io/scrape: "true"
+    prometheus.io/port: "8083"
 - op: add
   path: /spec/type
   value: NodePort
