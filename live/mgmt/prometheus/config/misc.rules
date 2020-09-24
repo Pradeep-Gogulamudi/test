@@ -3,9 +3,9 @@ groups:
     rules:
       - alert: AppOutOfSync
         expr: |
-          argocd_app_sync_status{sync_status!="Synced"} > 0
+          argocd_app_info{sync_status!="Synced"} > 0
           or
-          absent(argocd_app_sync_status)
+          absent(argocd_app_info
         for: 5m
         labels:
           severity: critical
