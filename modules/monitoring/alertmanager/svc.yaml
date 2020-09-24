@@ -4,8 +4,6 @@ metadata:
   labels: &LabelsHS
     app: prometheus
     component: alertmanager
-  annotations:
-    prometheus.io/scrape: "true"
   name: alertmanager-headless
   namespace: monitoring
 spec:
@@ -27,6 +25,9 @@ metadata:
   labels:
     app: prometheus
     component: alertmanager
+  annotations:
+    prometheus.io/scrape: "true"
+    prometheus.io/port: "9093"
   name: alertmanager-0
   namespace: monitoring
 spec:
@@ -48,6 +49,9 @@ metadata:
   labels:
     app: prometheus
     component: alertmanager
+  annotations:
+    prometheus.io/scrape: "true"
+    prometheus.io/port: "9093"
   name: alertmanager-1
   namespace: monitoring
 spec:

@@ -26,6 +26,11 @@ patchesJson6902:
     path: server-svc-patch.yaml
   - target:
       version: v1
+      kind: Service
+      name: argocd-metrics
+    path: metrics-svc-patch.yaml
+  - target:
+      version: v1
       group: apps
       kind: Deployment
       name: argocd-server
