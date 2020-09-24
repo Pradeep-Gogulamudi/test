@@ -1,6 +1,5 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
-namespace:  kb8-ext-secrets
-
+namespace: external-secrets
 resources:
-- crd.yaml
+  - crd.yaml

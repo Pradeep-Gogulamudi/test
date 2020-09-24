@@ -2,9 +2,9 @@
 apiVersion: rbac.authorization.k8s.io/v1beta1
 kind: ClusterRole
 metadata:
-  name: kb8-ext-secrets
+  name: external-secrets
   labels:
-    app: kb8-ext-secrets
+    app: external-secrets
 rules:
   - apiGroups: [""]
     resources: ["secrets"]
@@ -29,29 +29,29 @@ rules:
 apiVersion: rbac.authorization.k8s.io/v1beta1
 kind: ClusterRoleBinding
 metadata:
-  name: kb8-ext-secrets
+  name: external-secrets
   labels:
-    app: kb8-ext-secrets
+    app: external-secrets
 roleRef:
   apiGroup: rbac.authorization.k8s.io
   kind: ClusterRole
-  name: kb8-ext-secrets
+  name: external-secrets
 subjects:
-  - name: kb8-ext-secrets
-    namespace: "kb8-ext-secrets"
+  - name: external-secrets
+    namespace: "external-secrets"
     kind: ServiceAccount
 ---
 apiVersion: rbac.authorization.k8s.io/v1beta1
 kind: ClusterRoleBinding
 metadata:
-  name: kb8-ext-secrets-auth
+  name: external-secrets-auth
   labels:
-    app: kb8-ext-secrets
+    app: external-secrets
 roleRef:
   apiGroup: rbac.authorization.k8s.io
   kind: ClusterRole
   name: system:auth-delegator
 subjects:
-- name: kb8-ext-secrets
-  namespace: "kb8-ext-secrets"
-  kind: ServiceAccount
+  - name: external-secrets
+    namespace: "external-secrets"
+    kind: ServiceAccount
