@@ -148,14 +148,20 @@ data:
     num-shards=1
     max-shards-per-node=1
     replication-factor=2
-    config-set-version=202009211531
-    num-collections-to-keep=5
-
+    products-config-set-version=202009211531
+    searchterms-config-set-version=202009211531
+    categories-config-set-version=202009211531
     [content]
     job-name=search-content-ingest
-    input-files-pattern=gs://vidaxl-selling-products/selling-products-$date.json.gz
+    products-input-files-pattern=gs://vidaxl-selling-products/selling-products-$date.json.gz
+    #attributes-input-files-pattern=gs://search-content-acc-in/attribute.json.gz
+    #categories-input-files-pattern=gs://search-content-acc-in/category.json.gz
+    #categories-attributes-input-files-pattern=gs://search-content-acc-in/category-attributes.json.gz
 
     [metrics]
+    attributes-config-set-version=202009211531
+    num-collections-to-keep=3
+
     job-name=search-metrics-ingest
     firestore-db=search-service-metrics
     ga-credentials=/var/secrets/google/key.json
