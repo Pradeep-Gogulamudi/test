@@ -151,6 +151,9 @@ data:
     products-config-set-version=202009211531
     searchterms-config-set-version=202009211531
     categories-config-set-version=202009211531
+    attributes-config-set-version=202009211531
+    num-collections-to-keep=3
+    
     [content]
     job-name=search-content-ingest
     products-input-files-pattern=gs://vidaxl-selling-products/selling-products-$date.json.gz
@@ -159,9 +162,6 @@ data:
     #categories-attributes-input-files-pattern=gs://search-content-acc-in/category-attributes.json.gz
 
     [metrics]
-    attributes-config-set-version=202009211531
-    num-collections-to-keep=3
-
     job-name=search-metrics-ingest
     firestore-db=search-service-metrics
     ga-credentials=/var/secrets/google/key.json
