@@ -7,6 +7,9 @@ spec:
     spec:
       containers:
         - name: zookeeper
+          env:
+            - name: ZK_HEAP_SIZE
+              value: "4g"
           resources:
             limits:
               cpu: 4
