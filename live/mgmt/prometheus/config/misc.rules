@@ -6,7 +6,7 @@ groups:
           argocd_app_info{sync_status!="Synced", name=~".*-mgmt-.*|.*-prod-.*"} > 0
           or
           absent(argocd_app_info)
-        for: 5m
+        for: 10m
         labels:
           severity: critical
         annotations:
