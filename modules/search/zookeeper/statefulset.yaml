@@ -48,11 +48,11 @@ spec:
             - "/config-scripts/run"
           resources:
             limits:
-              cpu: 2
-              memory: 2048Mi
+              cpu: 4
+              memory: 5120Mi
             requests:
               cpu: 2
-              memory: 2048Mi
+              memory: 5120Mi
           ports:
             - name: client
               containerPort: 2181
@@ -115,6 +115,8 @@ spec:
               value: "false"
             - name: ZOO_TICK_TIME
               value: "2000"
+            - name: ZK_HEAP_SIZE
+              value: "4g"
           volumeMounts:
             - name: data
               mountPath: /data

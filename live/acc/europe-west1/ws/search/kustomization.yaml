@@ -53,10 +53,6 @@ patches:
     target:
       kind: StatefulSet
       name: solr
-  - path: zk-patch.yaml
-    target:
-      kind: StatefulSet
-      name: zookeeper
   - path: sa-patch.yaml
     target:
       kind: ServiceAccount
