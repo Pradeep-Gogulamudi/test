@@ -51,7 +51,7 @@ spec:
               cpu: 4
               memory: 5120Mi
             requests:
-              cpu: 2
+              cpu: 1
               memory: 5120Mi
           ports:
             - name: client
