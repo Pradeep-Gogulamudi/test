@@ -209,6 +209,9 @@ spec:
         - name: solr-1-svc
           passHostHeader: true
           port: 8983
+        - name: solr-2-svc
+          passHostHeader: true
+          port: 8983
 ---
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
@@ -226,6 +229,9 @@ spec:
           passHostHeader: true
           port: 8983
         - name: solr-1-svc
+          passHostHeader: true
+          port: 8983
+        - name: solr-2-svc
           passHostHeader: true
           port: 8983
   tls:
