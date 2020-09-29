@@ -4,7 +4,7 @@ metadata:
   namespace: b2b
   name: node-env-cm
 data:
-    NODE_ENV: acc
+  NODE_ENV: acc
 ---
 apiVersion: v1
 kind: ConfigMap
@@ -12,7 +12,7 @@ metadata:
   namespace: b2b
   name: admin-portal-cm
 data:
-  b2bPortalService: "http://b2b-portal-service"
+  b2bPortalService: "https://b2b-portal-service"
   BASE_URL: https://partners-acc.vidaxl.com/admin/api/v1/
 ---
 apiVersion: v1
