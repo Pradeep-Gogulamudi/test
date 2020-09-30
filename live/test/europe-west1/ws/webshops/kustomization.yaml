@@ -19,7 +19,7 @@ images:
   newTag: test
 - name: kiyoh-reviews-service
   newName: gcr.io/vdxl-mgmt-01/kiyoh-reviews-service
-  newTag: ca20d2b7b3ce327bd0c4acd061f12b0985ae07c5
+  newTag: e9dea15372328397d2050dfcfe978055a7fdf2c5
 - name: onsite-search-service
   newName: gcr.io/vdxl-mgmt-01/onsite-search-service
   newTag: e292e7f3a60e903986b3f827ec9d6b3ac3a90ed6
