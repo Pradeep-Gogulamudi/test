@@ -1,0 +1,31 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../../../../modules/monitoring/prometheus
+  - internal-ingress.yaml
+  - config
+
+commonLabels:
+  env: acc
+  domain: monitoring
+  region: europe-west1
+
+images:
+  - name: thanos
+    newName: thanosio/thanos
+    newTag: "v0.14.0"
+  - name: prometheus-server
+    newName: prom/prometheus
+    newTag: "v2.20.1"
+  - name: node-exporter
+    newName: prom/node-exporter
+    newTag: "v1.0.1"
+
+generatorOptions:
+  disableNameSuffixHash: true
+
+patches:
+  - path: sa-patch.yaml
+    target:
+      kind: ServiceAccount
+      name: prometheus
