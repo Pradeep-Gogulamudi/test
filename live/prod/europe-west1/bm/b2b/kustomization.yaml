@@ -5,6 +5,7 @@ resources:
 - ../../../../../modules/b2b
 - config
 - ingress.yaml
+- toleration-patch.yaml
 
 commonLabels:
   domain: b2b
