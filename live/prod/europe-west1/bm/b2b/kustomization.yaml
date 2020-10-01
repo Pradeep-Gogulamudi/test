@@ -20,7 +20,7 @@ patches:
 - path: toleration-patch.yaml
   target:
     kind: Deployment
-     name: admin-portal
+    name: admin-portal
 - path: toleration-patch.yaml
   target:
     kind: Deployment
