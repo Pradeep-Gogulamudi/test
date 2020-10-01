@@ -8,6 +8,8 @@ resources:
 - b2b.yaml
 - traefik.yaml
 - cert-manager.yaml
+- traefik-internal.yaml
+- prometheus.yaml
 
 patches:
 - target:
