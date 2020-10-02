@@ -1,14 +1,18 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
-  - ../../../../../modules/traefik-internal
+  - ../../../../../modules/traefik-int
 
 patches:
   - path: svc-patch.yaml
     target:
       kind: Service
       name: traefik-internal-ingress-service
-
+  - path: toleration-patch.yaml
+    target:
+      kind: Deployment
+      name: traefik-internal-ingress-controller    
 commonLabels:
   env: acc
   region: europe-west1
+  domain: shared
