@@ -1,0 +1,13 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: not-important
+spec:
+  template:
+    spec:
+      tolerations:
+      - key: "shared"
+        operator: "Equal"
+        value: "true"
+        effect: "NoSchedule"
+
