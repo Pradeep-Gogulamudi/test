@@ -11,7 +11,7 @@ resources:
 - cert-manager.yaml
 - traefik-internal.yaml
 - prometheus.yaml
-- external-secrets
+- external-secrets.yaml
 
 patches:
 - target:
