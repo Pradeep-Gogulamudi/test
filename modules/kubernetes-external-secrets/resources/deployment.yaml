@@ -33,7 +33,15 @@ spec:
             - name: "POLLER_INTERVAL_MILLISECONDS"
               value: "10000"
             - name: "VAULT_ADDR"
-              value: "http://127.0.0.1:8200"
+              valueFrom:
+                configMapKeyRef:
+                  name: external-secrets-cm
+                  ket: VAULT_ADDR
+            - name: NODE_ENV
+              valueFrom:
+                configMapKeyRef:
+                  name: external-secrets-cm
+                  key: NODE_ENV 
           # Params for env vars populated from k8s secrets
       securityContext:
         runAsNonRoot: true

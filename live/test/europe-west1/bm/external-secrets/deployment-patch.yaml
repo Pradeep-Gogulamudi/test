@@ -1,9 +1,0 @@
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: not-important
-spec:
-  containers:
-    - env:
-        - name: "VAULT_ADDR"
-          value: "http://10.249.248.8:8200"
