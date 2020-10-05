@@ -4,20 +4,22 @@ kind: Deployment
 metadata:
   namespace: external-secrets
   name: external-secrets
-  labels: &Labels
+  labels:
     app: external-secrets
 spec:
   replicas: 1
   selector:
-    matchLabels: *Labels
+    matchLabels:
+      app: external-secrets
   template:
     metadata:
-      labels: *Labels
+      labels:
+        app: external-secrets
     spec:
       serviceAccountName: external-secrets
       containers:
         - name: external-secrets
-          image: "godaddy/kubernetes-external-secrets:5.1.0"
+          image: external-secrets
           ports:
             - name: external-secrets
               containerPort: 3001
