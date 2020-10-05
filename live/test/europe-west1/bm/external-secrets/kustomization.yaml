@@ -4,7 +4,7 @@ resources:
 - ../../../../../modules/kubernetes-external-secrets
 
 patches:
-  - path: deployment.yaml
+  - path: deployment-patch.yaml
     target:
       kind: Deployment
       name: external-secrets
