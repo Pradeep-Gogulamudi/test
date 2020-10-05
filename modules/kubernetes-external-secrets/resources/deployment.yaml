@@ -36,7 +36,7 @@ spec:
               valueFrom:
                 configMapKeyRef:
                   name: external-secrets-cm
-                  ket: VAULT_ADDR
+                  key: VAULT_ADDR
             - name: NODE_ENV
               valueFrom:
                 configMapKeyRef:
