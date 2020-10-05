@@ -3,7 +3,7 @@ kind: Deployment
 metadata:
   name: not-important
 spec:
-  template:
-    env:
-      - name: "VAULT_ADDR"
-        value: "http://10.249.248.8:8200"
+  containers:
+    - env:
+        - name: "VAULT_ADDR"
+          value: "http://10.249.248.8:8200"
