@@ -23,12 +23,6 @@ spec:
         - name: atlantis
           image: atlantis
           imagePullPolicy: Always
-          command: ["bash"]
-          args:
-            [
-              "-c",
-              "git config --global user.name ${ATLANTIS_BITBUCKET_USER} && docker-entrypoint.sh server",
-            ]
           ports:
             - name: atlantis
               containerPort: 4141
@@ -54,6 +48,8 @@ spec:
           env:
             - name: ATLANTIS_DEFAULT_TF_VERSION
               value: v0.12.28
+            - name: ATLANTIS_WRITE_GIT_CREDS
+              value: true
             - name: GIT_SSH_COMMAND
               value: "ssh -i /home/atlantis/ssh/id_rsa -o 'StrictHostKeyChecking no'"
             - name: TERRAGRUNT_TFPATH
