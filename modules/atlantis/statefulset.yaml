@@ -20,74 +20,74 @@ spec:
         fsGroup: 1000
       serviceAccountName: atlantis
       containers:
-      - name: atlantis
-        image: atlantis
-        imagePullPolicy: Always
-        command:
-        ports:
         - name: atlantis
-          containerPort: 4141
-        livenessProbe:
-          periodSeconds: 60
-          httpGet:
-            path: /healthz
-            port: 4141
-            scheme: HTTP
-        readinessProbe:
-          periodSeconds: 60
-          httpGet:
-            path: /healthz
-            port: 4141
-            scheme: HTTP
+          image: atlantis
+          imagePullPolicy: Always
+          command:
+          ports:
+            - name: atlantis
+              containerPort: 4141
+          livenessProbe:
+            periodSeconds: 60
+            httpGet:
+              path: /healthz
+              port: 4141
+              scheme: HTTP
+          readinessProbe:
+            periodSeconds: 60
+            httpGet:
+              path: /healthz
+              port: 4141
+              scheme: HTTP
+          resources:
+            requests:
+              cpu: 250m
+              memory: 500Mi
+            limits:
+              cpu: 1000m
+              memory: 1Gi
+          env:
+            - name: ATLANTIS_DEFAULT_TF_VERSION
+              value: v0.12.28
+            - name: GIT_SSH_COMMAND
+              value: "ssh -i /home/atlantis/ssh/id_rsa -o 'StrictHostKeyChecking no'"
+            - name: TERRAGRUNT_TFPATH
+              value: "/home/atlantis/.atlantis/bin/terraform0.12.28"
+            - name: ATLANTIS_REPO_CONFIG_JSON
+              valueFrom:
+                configMapKeyRef:
+                  name: atlantis-repos-cm
+                  key: repos.json
+            - name: ATLANTIS_BITBUCKET_WEBHOOK_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: atlantis-secret
+                  key: ATLANTIS_BITBUCKET_WEBHOOK_SECRET
+            - name: ATLANTIS_BITBUCKET_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: atlantis-secret
+                  key: ATLANTIS_BITBUCKET_TOKEN
+          envFrom:
+            - configMapRef:
+                name: atlantis-cm
+          volumeMounts:
+            - name: atlantis-data
+              mountPath: /atlantis
+            - name: sshkeys
+              mountPath: /home/atlantis/ssh/
+      volumes:
+        - name: sshkeys
+          secret:
+            defaultMode: 0600
+            secretName: atlantis-ssh-secret
+  volumeClaimTemplates:
+    - metadata:
+        name: atlantis-data
+      spec:
+        storageClassName: standard
+        accessModes:
+          - ReadWriteOnce
         resources:
           requests:
-            cpu: 250m
-            memory: 500Mi
-          limits:
-            cpu: 1000m
-            memory: 1Gi
-        env:
-          - name: ATLANTIS_DEFAULT_TF_VERSION
-            value: v0.12.24
-          - name: GIT_SSH_COMMAND
-            value: "ssh -i /home/atlantis/ssh/id_rsa -o 'StrictHostKeyChecking no'"
-          - name: TERRAGRUNT_TFPATH
-            value: "/home/atlantis/.atlantis/bin/terraform0.12.24"
-          - name: ATLANTIS_REPO_CONFIG_JSON
-            valueFrom:
-              configMapKeyRef:
-                name: atlantis-repos-cm
-                key: repos.json
-          - name: ATLANTIS_BITBUCKET_WEBHOOK_SECRET
-            valueFrom:
-              secretKeyRef:
-                name: atlantis-secret
-                key: ATLANTIS_BITBUCKET_WEBHOOK_SECRET
-          - name: ATLANTIS_BITBUCKET_TOKEN
-            valueFrom:
-              secretKeyRef:
-                name: atlantis-secret
-                key: ATLANTIS_BITBUCKET_TOKEN
-        envFrom:
-        - configMapRef:
-            name: atlantis-cm
-        volumeMounts:
-          - name: atlantis-data
-            mountPath: /atlantis
-          - name: sshkeys
-            mountPath: /home/atlantis/ssh/
-      volumes:
-      - name: sshkeys
-        secret:
-          defaultMode: 0600
-          secretName: atlantis-ssh-secret
-  volumeClaimTemplates:
-  - metadata:
-      name: atlantis-data
-    spec:
-      storageClassName: standard
-      accessModes:
-        - ReadWriteOnce
-      resources:
-        requests:
-          storage: "2.5Gi"
+            storage: "2.5Gi"
