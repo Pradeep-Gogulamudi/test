@@ -23,7 +23,12 @@ spec:
         - name: atlantis
           image: atlantis
           imagePullPolicy: Always
-          command:
+          command: ["bash"]
+          args:
+            [
+              "-c",
+              "git config --global user.name ${ATLANTIS_BITBUCKET_USER} && docker-entrypoint.sh server",
+            ]
           ports:
             - name: atlantis
               containerPort: 4141
@@ -63,6 +68,11 @@ spec:
                 secretKeyRef:
                   name: atlantis-secret
                   key: ATLANTIS_BITBUCKET_WEBHOOK_SECRET
+            - name: ATLANTIS_BITBUCKET_USER
+              valueFrom:
+                secretKeyRef:
+                  name: atlantis-secret
+                  key: ATLANTIS_BITBUCKET_USER
             - name: ATLANTIS_BITBUCKET_TOKEN
               valueFrom:
                 secretKeyRef:
