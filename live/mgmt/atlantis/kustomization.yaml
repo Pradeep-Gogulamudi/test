@@ -1,40 +1,40 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
-- ../../../modules/atlantis
-- atlantis-ssh-ss.yaml
-- atlantis-secrets-ss.yaml
-- ingress.yaml
+  - ../../../modules/atlantis
+  - atlantis-ssh-ss.yaml
+  - atlantis-secrets-ss.yaml
+  - ingress.yaml
 
 configMapGenerator:
-- name: atlantis-cm
-  namespace: atlantis
-  literals:
-  - ATLANTIS_BITBUCKET_USER=atlantis
-  - ATLANTIS_REPO_WHITELIST="code.vidaxl.beer/scm/gcp/cts-infra-live,code.vidaxl.beer/scm/gcp/cts-infra-modules"
-  - ATLANTIS_LOG_LEVEL=info
-  - ATLANTIS_PORT="4141"
-  - ATLANTIS_BITBUCKET_BASE_URL="https://code.vidaxl.beer"
-- name: atlantis-repos-cm
-  namespace: atlantis
-  files:
-  - repos.json
-- name: atlantis-cm
-  namespace: atlantis
-  behavior: merge
-  literals:
-  - ATLANTIS_ATLANTIS_URL="https://atlantis.vidaxl.beer/"
+  - name: atlantis-cm
+    namespace: atlantis
+    literals:
+      - ATLANTIS_BITBUCKET_USER=atlantis
+      - ATLANTIS_REPO_WHITELIST="https://code.vidaxl.beer/scm/gcp/cts-infra-live.git,https://code.vidaxl.beer/scm/gcp/cts-infra-modules.git"
+      - ATLANTIS_LOG_LEVEL=info
+      - ATLANTIS_PORT="4141"
+      - ATLANTIS_BITBUCKET_BASE_URL="https://code.vidaxl.beer"
+  - name: atlantis-repos-cm
+    namespace: atlantis
+    files:
+      - repos.json
+  - name: atlantis-cm
+    namespace: atlantis
+    behavior: merge
+    literals:
+      - ATLANTIS_ATLANTIS_URL="https://atlantis.vidaxl.beer/"
 
 generatorOptions:
   disableNameSuffixHash: true
 
 images:
-- name: atlantis
-  newName: gcr.io/vdxl-mgmt-01/atlantis-tg
-  newTag: v0.11.1-0.23.2
+  - name: atlantis
+    newName: gcr.io/vdxl-mgmt-01/atlantis-tg
+    newTag: v0.11.1-0.23.2
 
 patches:
-- path: serviceaccount-patch.yaml
-  target:
-    kind: ServiceAccount
-    name: atlantis 
+  - path: serviceaccount-patch.yaml
+    target:
+      kind: ServiceAccount
+      name: atlantis
