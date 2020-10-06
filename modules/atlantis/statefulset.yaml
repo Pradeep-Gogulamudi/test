@@ -70,8 +70,8 @@ spec:
                   key: ATLANTIS_BITBUCKET_WEBHOOK_SECRET
             - name: ATLANTIS_BITBUCKET_USER
               valueFrom:
-                secretKeyRef:
-                  name: atlantis-secret
+                configMapKeyRef:
+                  name: atlantis-cm
                   key: ATLANTIS_BITBUCKET_USER
             - name: ATLANTIS_BITBUCKET_TOKEN
               valueFrom:

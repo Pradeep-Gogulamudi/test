@@ -15,15 +15,11 @@ configMapGenerator:
       - ATLANTIS_LOG_LEVEL=info
       - ATLANTIS_PORT="4141"
       - ATLANTIS_BITBUCKET_BASE_URL="https://code.vidaxl.beer"
+      - ATLANTIS_ATLANTIS_URL="https://atlantis.vidaxl.beer/"
   - name: atlantis-repos-cm
     namespace: atlantis
     files:
       - repos.json
-  - name: atlantis-cm
-    namespace: atlantis
-    behavior: merge
-    literals:
-      - ATLANTIS_ATLANTIS_URL="https://atlantis.vidaxl.beer/"
 
 generatorOptions:
   disableNameSuffixHash: true
