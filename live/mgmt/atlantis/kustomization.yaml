@@ -11,7 +11,7 @@ configMapGenerator:
     namespace: atlantis
     literals:
       - ATLANTIS_BITBUCKET_USER=atlantis
-      - ATLANTIS_REPO_WHITELIST="code.vidaxl.beer/scm/gcp/cts-infra-live.git,code.vidaxl.beer/scm/gcp/cts-infra-modules.git"
+      - ATLANTIS_REPO_WHITELIST="code.vidaxl.beer/*,192.168.11.226:7999/*"
       - ATLANTIS_LOG_LEVEL=info
       - ATLANTIS_PORT="4141"
       - ATLANTIS_BITBUCKET_BASE_URL="https://code.vidaxl.beer"
