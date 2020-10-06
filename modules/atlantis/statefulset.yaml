@@ -49,7 +49,7 @@ spec:
             - name: ATLANTIS_DEFAULT_TF_VERSION
               value: v0.12.28
             - name: ATLANTIS_WRITE_GIT_CREDS
-              value: true
+              value: "true"
             - name: GIT_SSH_COMMAND
               value: "ssh -i /home/atlantis/ssh/id_rsa -o 'StrictHostKeyChecking no'"
             - name: TERRAGRUNT_TFPATH
