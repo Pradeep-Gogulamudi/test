@@ -4,7 +4,7 @@ metadata:
   labels:
     app: test
   name: test
-  namespace: external-secrets
+  namespace: vault-agent
 spec:
   progressDeadlineSeconds: 600
   replicas: 1
