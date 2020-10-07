@@ -2,8 +2,8 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   labels:
-    name: test
     app: test
+  name: test
   namespace: external-secrets
 spec:
   progressDeadlineSeconds: 600
