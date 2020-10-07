@@ -21,3 +21,7 @@ patches:
     target:
       kind: ServiceAccount
       name: nfs
+  - path: ss-patch.yaml
+    target:
+      kind: StatefulSet
+      name: nfs
