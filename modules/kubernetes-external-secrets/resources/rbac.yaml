@@ -38,7 +38,7 @@ roleRef:
   name: external-secrets
 subjects:
   - name: external-secrets
-    namespace: "external-secrets"
+    namespace:  "vault-agent"
     kind: ServiceAccount
 ---
 apiVersion: rbac.authorization.k8s.io/v1beta1
@@ -53,5 +53,5 @@ roleRef:
   name: system:auth-delegator
 subjects:
   - name: external-secrets
-    namespace: "external-secrets"
+    namespace:  "vault-agent"
     kind: ServiceAccount
