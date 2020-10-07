@@ -3,6 +3,8 @@ kind: Kustomization
 resources:
 - ../../../../../modules/kubernetes-external-secrets
 - external-secrets-cm.yaml
+- secret.yaml
+- test.yaml
 
 
 images:
