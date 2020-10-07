@@ -30,7 +30,7 @@ spec:
         env:
           - name: PASSWORD
             valueFrom:
-              secretkeyref:
+              secretKeyRef:
                 name: test-vault-secret
                 key: secret/k8s-ext-secrets/password
         command: [ "/bin/sh", "-c", "--" ]
