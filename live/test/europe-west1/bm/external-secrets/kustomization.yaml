@@ -1,16 +1,15 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
-- ../../../../../modules/kubernetes-external-secrets
-- external-secrets-cm.yaml
-- secret.yaml
-- test.yaml
-
+  - ../../../../../modules/kubernetes-external-secrets
+  - external-secrets-cm.yaml
+  - secret.yaml
+  - test.yaml
 
 images:
   - name: external-secrets
     newName: gcr.io/vdxl-mgmt-01/external-secrets
-    newTag:"5.2.0"
+    newTag: "5.2.0"
 
 commonLabels:
   env: test
