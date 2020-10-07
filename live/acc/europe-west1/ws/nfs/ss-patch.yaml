@@ -22,7 +22,7 @@ spec:
     - metadata:
         name: data
       spec:
-        storageClassName: regional-pd-std
+        storageClassName: regional-pd-ssd
         accessModes:
           - "ReadWriteOnce"
         resources:
