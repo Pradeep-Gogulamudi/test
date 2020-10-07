@@ -32,7 +32,7 @@ spec:
             valueFrom:
               secretKeyRef:
                 name: test-vault-secret
-                key: secret/k8s-ext-secrets/password
+                key: password
         command: [ "/bin/sh", "-c", "--" ]
         args: [ "while true; do sleep 30; done;" ]
       restartPolicy: Always
