@@ -46,8 +46,6 @@ spec:
           volumeMounts:
             - name: vault
               mountPath: /etc/ssl/certs/
-              subPath: vault.crt
-              readOnly: false
       securityContext:
         runAsNonRoot: true
       volumes:
