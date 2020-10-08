@@ -45,3 +45,12 @@ spec:
           # Params for env vars populated from k8s secrets
       securityContext:
         runAsNonRoot: true
+        volumeMounts:
+          - name: vault
+            mountPath: /etc/ssl/certs/vault.crt
+            subPath: vault.crt
+            readOnly: false
+      volumes:
+        - name: vault
+          secret:
+            secretName: vault-tls
