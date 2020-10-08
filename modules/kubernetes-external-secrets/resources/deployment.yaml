@@ -41,11 +41,11 @@ spec:
               valueFrom:
                 configMapKeyRef:
                   name: external-secrets-cm
-                  key: NODE_ENV 
+                  key: NODE_ENV
           # Params for env vars populated from k8s secrets
           volumeMounts:
             - name: vault
-              mountPath: /etc/ssl/certs/vault.crt
+              mountPath: /etc/ssl/certs/
               subPath: vault.crt
               readOnly: false
       securityContext:
@@ -54,3 +54,6 @@ spec:
         - name: vault
           secret:
             secretName: vault-tls
+            items:
+              - key: ca.crt
+                value: vault.crt
