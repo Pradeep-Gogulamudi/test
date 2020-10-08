@@ -37,11 +37,11 @@ spec:
                 configMapKeyRef:
                   name: external-secrets-cm
                   key: VAULT_ADDR
-            - name: NODE_ENV
+            - name: NODE_EXTRA_CA_CERTS
               valueFrom:
                 configMapKeyRef:
                   name: external-secrets-cm
-                  key: NODE_ENV
+                  key: NODE_EXTRA_CA_CERTS
           # Params for env vars populated from k8s secrets
           volumeMounts:
             - name: vault
