@@ -54,4 +54,4 @@ spec:
             secretName: vault-tls
             items:
               - key: ca.crt
-                path: vault.crt
+                path: vault.pem
