@@ -19,7 +19,7 @@
     "gnetId": 12250,
     "graphTooltip": 0,
     "id": 22,
-    "iteration": 1602156435471,
+    "iteration": 1602249071808,
     "links": [],
     "panels": [
         {
@@ -282,11 +282,11 @@
             "steppedLine": false,
             "targets": [
                 {
-                    "expr": "rate(traefik_entrypoint_requests_total{env=~\"$env\", cluster=~\"$cluster\", entrypoint=~\"$entrypoint\",code=\"200\"}[5m])",
+                    "expr": "sum(increase(traefik_entrypoint_requests_total{env=~\"$env\", cluster=~\"$cluster\", entrypoint=~\"$entrypoint\",code=\"200\"}[1m])) by (method, entrypoint)",
                     "format": "time_series",
                     "interval": "",
                     "intervalFactor": 2,
-                    "legendFormat": "{{method}} : {{code}}",
+                    "legendFormat": "{{method}} : {{code}} : {{entrypoint}}",
                     "refId": "A"
                 }
             ],
@@ -294,7 +294,7 @@
             "timeFrom": null,
             "timeRegions": [],
             "timeShift": null,
-            "title": "Status code 200 over 5min",
+            "title": "Status code 200 over 1min",
             "tooltip": {
                 "shared": true,
                 "sort": 0,
@@ -380,11 +380,11 @@
             "steppedLine": false,
             "targets": [
                 {
-                    "expr": "rate(traefik_entrypoint_requests_total{env=~\"$env\", cluster=~\"$cluster\", entrypoint=~\"$entrypoint\",code!=\"200\"}[5m])",
+                    "expr": "sum(increase(traefik_entrypoint_requests_total{env=~\"$env\", cluster=~\"$cluster\", entrypoint=~\"$entrypoint\",code!=\"200\"}[1m])) by (code, method, entrypoint)",
                     "format": "time_series",
                     "interval": "",
                     "intervalFactor": 2,
-                    "legendFormat": "{{ method }} : {{code}}",
+                    "legendFormat": "{{ method }} : {{code}} : {{entrypoint}}",
                     "refId": "A"
                 }
             ],
@@ -591,11 +591,11 @@
             "steppedLine": false,
             "targets": [
                 {
-                    "expr": "rate(traefik_service_requests_total{env=~\"$env\", cluster=~\"$cluster\", code=\"200\", service=~\"$namespace-.*\"}[1m])",
+                    "expr": "sum(increase(traefik_service_requests_total{env=~\"$env\", cluster=~\"$cluster\", code=\"200\", service=~\"$namespace-.*\"}[1m])) by (method)",
                     "format": "time_series",
                     "interval": "",
                     "intervalFactor": 2,
-                    "legendFormat": "{{method}} : {{code}}",
+                    "legendFormat": "{{method}}",
                     "refId": "A"
                 }
             ],
@@ -788,7 +788,7 @@
             "steppedLine": false,
             "targets": [
                 {
-                    "expr": "rate(traefik_service_requests_total{env=~\"$env\", cluster=~\"$cluster\", code!=\"200\", service=~\"$namespace-.*\"}[1m])",
+                    "expr": "sum(increase(traefik_service_requests_total{env=~\"$env\", cluster=~\"$cluster\", code!=\"200\", service=~\"$namespace-.*\"}[1m])) by (code)",
                     "format": "time_series",
                     "interval": "",
                     "intervalFactor": 2,
@@ -977,7 +977,7 @@
             "strokeWidth": 1,
             "targets": [
                 {
-                    "expr": "traefik_service_requests_total{env=~\"$env\", cluster=~\"$cluster\", service=\"$service\"}",
+                    "expr": "sum(traefik_service_requests_total{env=~\"$env\", cluster=~\"$cluster\", service=\"$service\"}) by (code, service)",
                     "format": "time_series",
                     "interval": "",
                     "intervalFactor": 2,
@@ -1038,7 +1038,7 @@
             "steppedLine": false,
             "targets": [
                 {
-                    "expr": "sum(rate(traefik_service_requests_total{env=~\"$env\", cluster=~\"$cluster\", service=\"$service\"}[5m]))",
+                    "expr": "sum(increase(traefik_service_requests_total{env=~\"$env\", cluster=~\"$cluster\", service=\"$service\"}[1m]))",
                     "format": "time_series",
                     "interval": "",
                     "intervalFactor": 2,
@@ -1050,7 +1050,7 @@
             "timeFrom": null,
             "timeRegions": [],
             "timeShift": null,
-            "title": "Total requests over 5min $service",
+            "title": "Requests/min for $service",
             "tooltip": {
                 "shared": true,
                 "sort": 0,
@@ -1178,7 +1178,7 @@
             {
                 "allValue": null,
                 "current": {
-                    "selected": true,
+                    "selected": false,
                     "text": "All",
                     "value": [
                         "$__all"
@@ -1232,7 +1232,7 @@
         ]
     },
     "time": {
-        "from": "now-1h",
+        "from": "now-30m",
         "to": "now"
     },
     "timepicker": {
@@ -1262,5 +1262,5 @@
     "timezone": "",
     "title": "Traefik 2.2",
     "uid": "O23g2BeWk",
-    "version": 7
+    "version": 10
 }
