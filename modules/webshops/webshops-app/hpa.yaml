@@ -11,7 +11,7 @@ spec:
     kind: Deployment
     name: webshops-app
   metrics:
-  - type: Resource
-    resource:
-      name: cpu
-      targetAverageUtilization: 80
+    - type: Resource
+      resource:
+        name: cpu
+        targetAverageUtilization: 60
