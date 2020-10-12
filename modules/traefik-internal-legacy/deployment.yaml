@@ -30,6 +30,11 @@ spec:
                         - traefik-internal-ingress-lb
                 topologyKey: failure-domain.beta.kubernetes.io/zone
       serviceAccountName: traefik-internal-ingress-controller
+      tolerations:
+        - key: "search"
+          operator: "Equal"
+          value: "true"
+          effect: "NoSchedule"
       terminationGracePeriodSeconds: 60
       containers:
         - image: traefik:v2.2
@@ -44,6 +49,12 @@ spec:
             - name: admin
               containerPort: 8080
               hostPort: 8080
+            - name: solr
+              containerPort: 8983
+              hostPort: 8983
+            - name: zk
+              containerPort: 2181
+              hostPort: 2181
           args:
             - --api
             - --ping
@@ -54,4 +65,6 @@ spec:
             - --entrypoints.websecure.http.tls=true
             - --providers.kubernetesIngress
             - --serverstransport.insecureskipverify=true
+            - --entrypoints.solr.address=:8983
+            - --entrypoints.zk.address=:2181
             - --providers.kubernetescrd.ingressclass=traefik-internal
