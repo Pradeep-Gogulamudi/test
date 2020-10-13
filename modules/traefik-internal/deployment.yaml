@@ -41,6 +41,10 @@ spec:
               containerPort: 443
             - name: admin
               containerPort: 8080
+            - name: solr
+              containerPort: 8983
+            - name: zk
+              containerPort: 2181
           args:
             - --api
             - --ping
