@@ -19,7 +19,7 @@ images:
   newTag: 54cd6047efa70cc53b9bda98416fa3b462e227e4
 - name: search-data-ingest
   newName: gcr.io/vdxl-mgmt-01/search-data-ingest
-  newTag: 1f0439a0bb579737146fd6fd5afa69240148ec83
+  newTag: b553b8ec65be69bb7dd3ad7d513dad808ecafc5e
 - name: search-service
   newName: gcr.io/vdxl-mgmt-01/search-service
   newTag: a1e44aeb106148133186aea97435de165343d0dd
