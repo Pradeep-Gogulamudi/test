@@ -49,6 +49,8 @@ spec:
             - --entrypoints.web.address=:80
             - --entrypoints.websecure.address=:443
             - --entrypoints.websecure.http.tls=true
+            - --entrypoints.solr.address=:8983
+            - --entrypoints.zk.address=:2181
             - --providers.kubernetesIngress
             - --serverstransport.insecureskipverify=true
             - --providers.kubernetescrd.ingressclass=traefik-internal
