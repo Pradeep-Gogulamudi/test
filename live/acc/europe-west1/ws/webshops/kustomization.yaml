@@ -1,0 +1,87 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - ../../../../../modules/webshops
+  - config
+  - ingress.yaml
+  - pwa-api-proxy.yaml
+
+images:
+  - name: auctions-service
+    newName: gcr.io/vdxl-mgmt-01/auctions-service
+    newTag: c443c57f575d6cecdf9dfda09b639a0e108d873a
+  - name: bestsellers-service
+    newName: gcr.io/vdxl-mgmt-01/bestsellers-service
+    newTag: b8a7d0a7fa0fdb7f291be9dfaf7f21b0912c85e9
+  - name: customers-service
+    newName: gcr.io/vdxl-mgmt-01/customers-service
+    newTag: test
+  - name: kiyoh-reviews-service
+    newName: gcr.io/vdxl-mgmt-01/kiyoh-reviews-service
+    newTag: e9dea15372328397d2050dfcfe978055a7fdf2c5
+  - name: onsite-search-service
+    newName: gcr.io/vdxl-mgmt-01/onsite-search-service
+    newTag: 246a90eb49a45409957beecfe9cb6c4fe3b142db
+  - name: product-offers-service
+    newName: gcr.io/vdxl-mgmt-01/product-offers-service
+    newTag: test
+  - name: sdo-service
+    newName: gcr.io/vdxl-mgmt-01/sdo-service
+    newTag: test
+  - name: varnish
+    newName: gcr.io/vdxl-mgmt-01/varnish
+    newTag: 6.4.0-alpine-dynamic
+  - name: varnish-exporter
+    newName: gcr.io/vdxl-mgmt-01/varnish-exporter
+    newTag: 1.5.2
+  - name: webshops-app
+    newName: gcr.io/vdxl-mgmt-01/webshops-app
+    newTag: cfff152b85051e3d14dadea18e0aa65f6d290b7d
+  - name: webshops-app-service
+    newName: gcr.io/vdxl-mgmt-01/webshops-app-service
+    newTag: aebf26214b4ca92ef284d16cd153fc0551940429
+  - name: webshops-varnish
+    newName: gcr.io/vdxl-mgmt-01/webshops-varnish
+    newTag: feaec34c4d56afb26285f18f2cd50972c279f60b
+  - name: webshops-verification-service
+    newName: gcr.io/vdxl-mgmt-01/placeholder-app
+    newTag: latest
+  - name: webstore-settings-service
+    newName: gcr.io/vdxl-mgmt-01/webstore-settings-service
+    newTag: test
+
+commonLabels:
+  domain: webshops
+  env: acc
+  region: europe-west1
+
+patches:
+  - path: patches/serviceaccount.yaml
+    target:
+      kind: ServiceAccount
+      name: webshops
+  - path: patches/webshops-app-service.yaml
+    target:
+      kind: Deployment
+      name: webshops-app-service
+  - path: patches/onsite-search-service.yaml
+    target:
+      kind: Deployment
+      name: onsite-search-service
+  - path: patches/webstore-settings-service.yaml
+    target:
+      kind: Deployment
+      name: webstore-settings-service
+  - path: patches/auctions-service.yaml
+    target:
+      kind: Deployment
+      name: auctions-service
+  - path: patches/bestsellers-service.yaml
+    target:
+      kind: Deployment
+      name: bestsellers-service
+  - path: patches/sdo-service.yaml
+    target:
+      kind: Deployment
+      name: sdo-service

@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+    name: bestsellers-service
+    namespace: webshops
+    labels:
+        app: bestsellers-service
+data:
+    NODE_ENV: acc
