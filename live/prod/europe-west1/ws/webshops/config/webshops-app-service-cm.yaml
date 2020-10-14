@@ -1,0 +1,10 @@
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: webshops-app-service
+  namespace: webshops
+  labels:
+    app: webshops-app-service
+data:
+  NODE_ENV: prod

@@ -1,0 +1,64 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+    name: varnish-cm
+    namespace: webshops
+    labels:
+        app: varnish
+data:
+    default.vcl: |
+        vcl 4.0;
+
+        # main webshops app
+        backend default {
+            .host = "webshops-app.webshops.svc.cluster.local";
+            .port = "3000";
+        }
+
+        backend api {
+            .host = "webshops-app-service.webshops.svc.cluster.local";
+            .port = "8080";
+        }
+
+        # synthetic healthcheck for kubernetes
+        sub vcl_recv {
+                if(req.url == "/healthcheck") {
+                return(synth(200,"OK"));
+            }
+        }
+
+        # rewrite http headers so backend gets locale and pass requests to api to director pool.
+        # REMOVED FOR PHASE 1
+
+        sub vcl_recv {
+            if (req.url ~ "^/api/") {
+              set req.backend_hint = api;
+            } else {
+              set req.backend_hint = default;
+            }
+
+            if (req.method != "GET") {
+                return (pass);
+            }
+
+            if (req.url ~ "/checkout" || req.url ~ "/adyen") {
+                return (pass);
+            }
+
+            return (hash);
+        }
+
+        # check cache filter
+        sub vcl_hash {
+            if (req.backend_hint==default) {
+                hash_data(req.http.CF-Device-Type);
+            }
+        }
+
+        sub vcl_deliver {
+            set resp.http.X-Powered-By = "vidaXL B.V.";
+            set resp.http.Strict-Transport-Security = "max-age=31536000";
+            return (deliver);
+        }
+
+    ENV: prod

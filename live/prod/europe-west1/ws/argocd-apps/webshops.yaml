@@ -1,0 +1,23 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: webshops
+  namespace: argocd
+  labels:
+    domain: webshops
+spec:
+  project: webshops
+  destination:
+    namespace: webshops
+  source:
+    path: live/prod/europe-west1/ws/webshops
+
+  # Sync policy automatic for test environment
+  syncPolicy:
+    automated:
+      prune: true
+  ignoreDifferences:
+    - group: apps
+      kind: Deployment
+      jsonPointers:
+        - /spec/replicas
