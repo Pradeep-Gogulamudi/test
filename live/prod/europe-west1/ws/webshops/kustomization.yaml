@@ -57,7 +57,7 @@ commonLabels:
   region: europe-west1
 
 patches:
-  - path: patches/serviceprodount.yaml
+  - path: patches/serviceaccount.yaml
     target:
       kind: Serviceprodount
       name: webshops
