@@ -17,6 +17,14 @@ patches:
   - target:
       kind: Application
     path: app-patch.yaml
+  - target:
+      kind: Application
+      labelSelector: domain=search
+    path: search-app-patch.yaml
+  - target:
+      kind: Application
+      labelSelector: domain=webshops
+    path: ws-app-patch.yaml
 
 commonLabels:
   cluster: ws

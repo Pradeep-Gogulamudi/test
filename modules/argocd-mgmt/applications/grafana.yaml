@@ -4,7 +4,7 @@ metadata:
   name: grafana
   namespace: argocd
 spec:
-  project: default
+  project: mgmt
   destination:
     namespace: argocd
     server: "https://kubernetes.default.svc"

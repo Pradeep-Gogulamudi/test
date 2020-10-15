@@ -4,7 +4,7 @@ metadata:
   name: cluster
   namespace: argocd
 spec:
-  project: default
+  project: mgmt
   destination:
     namespace: default
     server: https://kubernetes.default.svc

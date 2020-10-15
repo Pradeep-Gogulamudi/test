@@ -3,12 +3,13 @@ kind: Application
 metadata:
   name: search
   namespace: argocd
+  labels:
+    domain: search
 spec:
   destination:
     namespace: search
   source:
     path: live/prod/europe-west1/ws/search
-
   # Sync policy automatic for prod environment
   # syncPolicy:
   #   automated:
