@@ -14,8 +14,7 @@ spec:
   # Only permit applications to deploy to the namespace
   destinations:
     - namespace: "*"
-      server: in-cluster
-
+      server: https://kubernetes.default.svc.argocd
   # Deny all cluster-scoped resources from being created, except for Namespace
   clusterResourceWhitelist:
     - group: "*"
