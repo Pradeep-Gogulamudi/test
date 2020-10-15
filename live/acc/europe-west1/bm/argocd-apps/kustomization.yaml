@@ -3,22 +3,22 @@ kind: Kustomization
 nameSuffix: -acc-bm-eu1
 
 resources:
-- sealed-secrets.yaml
-- cluster.yaml
-- b2b.yaml
-- traefik.yaml
-- cert-manager.yaml
-- traefik-internal.yaml
-- prometheus.yaml
+  - sealed-secrets.yaml
+  - cluster.yaml
+  - b2b.yaml
+  - traefik.yaml
+  - cert-manager.yaml
+  - traefik-internal.yaml
+  - prometheus.yaml
 
 patches:
-- target:
-    kind: Application
-  path: app-patch.yaml
-- target: 
-    kind: Application
-    labelSelector: domain=b2b
-  path: b2b-app-patch.yaml
+  - target:
+      kind: Application
+    path: app-patch.yaml
+  - target:
+      kind: Application
+      labelSelector: domain=b2b
+    path: b2b-app-patch.yaml
 
 commonLabels:
   cluster: bm

@@ -7,7 +7,7 @@ metadata:
     on-sync-failed.recipients.argocd-notifications.argoproj.io: "slack:bt-domain-b2b-deployments"
     on-health-degraded.recipients.argocd-notifications.argoproj.io: "slack:bt-domain-b2b-alerts"
 spec:
-  project: default
+  project: bm-tooling
   source:
     repoURL: "https://code.vidaxl.beer/scm/gcp/cts-k8s.git"
     targetRevision: master

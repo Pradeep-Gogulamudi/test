@@ -19,6 +19,8 @@ spec:
       kind: "*"
     - namespace: b2b
       server: https://34.78.73.110
+    - namespace: b2b
+      server: https://35.187.126.30
     - group: "rbac.authorization.k8s.io"
       kind: "*"
 

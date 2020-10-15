@@ -1,0 +1,15 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: not-important
+  annotations:
+    on-sync-succeeded.recipients.argocd-notifications.argoproj.io: "slack:bt-domain-b2b-deployments"
+    on-sync-failed.recipients.argocd-notifications.argoproj.io: "slack:bt-domain-b2b-deployments"
+    on-health-degraded.recipients.argocd-notifications.argoproj.io: "slack:bt-domain-b2b-alerts"
+spec:
+  project: b2b
+  source:
+    repoURL: "https://code.vidaxl.beer/scm/gcp/cts-k8s.git"
+    targetRevision: master
+  destination:
+    server: https://35.187.126.30
