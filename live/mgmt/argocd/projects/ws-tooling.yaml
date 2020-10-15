@@ -17,6 +17,8 @@ spec:
       server: https://34.76.180.23
     - namespace: "*"
       server: https://146.148.10.155
+    - namespace: "*"
+      server: https://35.187.184.57
 
   # Deny all cluster-scoped resources from being created, except for Namespace
   clusterResourceWhitelist:
