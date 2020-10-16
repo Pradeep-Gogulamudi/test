@@ -38,6 +38,25 @@ spec:
           port: 8983
 ---
 apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: solr-2-internal
+  namespace: search
+  annotations:
+    kubernetes.io/ingress.class: traefik-internal
+spec:
+  entryPoints:
+    - web
+    - solr
+  routes:
+    - kind: Rule
+      match: Host(`solr-2.solr.local`) && PathPrefix(`/`)
+      services:
+        - name: solr-2-svc
+          passHostHeader: true
+          port: 8983
+---
+apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRouteTCP
 metadata:
   name: zookeeper-internal

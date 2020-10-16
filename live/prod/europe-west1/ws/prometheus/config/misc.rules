@@ -37,3 +37,13 @@ groups:
         annotations:
           summary: "Traefik response time is much higher than average (instance {{ $labels.instance}})"
           description: "Traefik response time is much higher than average\n VALUE {{ $value }}\n LABELS: {{ $labels }}"
+  - name: solr
+    rules:
+      - alert: SolrJVMFull
+        expr: solr_metrics_jvm_memory_heap_bytes{item="used"} / 1024 / 1024 / 1024 > 11
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Solr JVM has been at 11GB heap (out of 12) for >5m and not cleared"
+          description: "Solr java vm has not done GC for some time - heap size >11gb out of 12gb max"
