@@ -7,7 +7,7 @@ metadata:
     app: solr
 spec:
   serviceName: solr-headless
-  replicas: 2
+  replicas: 3
   podManagementPolicy: Parallel
   selector:
     matchLabels:
@@ -89,7 +89,7 @@ spec:
               cpu: 6
               memory: 20480Mi
             requests:
-              cpu: 6
+              cpu: 4
               memory: 20480Mi
           ports:
             - containerPort: 8983
