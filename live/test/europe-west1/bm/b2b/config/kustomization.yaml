@@ -13,3 +13,4 @@ resources:
 - fileshare-pv-nfs.yaml
 - fileshare-pvc-nfs.yaml
 - file-assets-backup-cm.yaml
+- ../secrets
