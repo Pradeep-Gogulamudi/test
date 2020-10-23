@@ -1,0 +1,49 @@
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: prometheus-http
+  namespace: monitoring
+spec:
+  entryPoints:
+    - web
+  routes:
+    - kind: Rule
+      match: Host(`prometheus-ws.vdxl.cts-gcp.com`) && PathPrefix(`/`)
+      middlewares:
+        - name: https-only
+          namespace: default
+      services:
+        - name: prometheus-server
+          port: 9090
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: prometheus
+  namespace: monitoring
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - kind: Rule
+      match: Host(`prometheus-ws.vdxl.cts-gcp.com`) && PathPrefix(`/`)
+      services:
+        - name: prometheus-server
+          port: 9090
+  tls:
+    secretName: prometheus-cert
+---
+apiVersion: cert-manager.io/v1alpha2
+kind: Certificate
+metadata:
+  name: prometheus-cert
+  namespace: monitoring
+spec:
+  secretName: prometheus-cert
+  issuerRef:
+    name: letsencrypt-prod
+    kind: ClusterIssuer
+  commonName: prometheus-ws.vdxl.cts-gcp.com
+  dnsNames:
+    - prometheus-ws.vdxl.cts-gcp.com
