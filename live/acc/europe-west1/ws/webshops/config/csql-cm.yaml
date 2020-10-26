@@ -6,3 +6,14 @@ metadata:
   name: csql-cm
 data:
   CLOUDSQL_PROXY_CONN_STR: "vdxl-acc-ws-webshops-01:europe-west1:webshops-cc2q"
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  namespace: webshops
+  name: cloudsql-backup-cm
+data:
+  INSTANCE_NAME: "webshops-cc2q"
+  BUCKET_NAME: "webshops-reviews-backups"
+  DB_NAME: webshops
+  GCP_SQL_PROJECT: vdxl-acc-ws-webshops-01
