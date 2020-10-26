@@ -26,7 +26,7 @@ spec:
             - name: NODE_ENV
               valueFrom:
                 configMapKeyRef:
-                  name: sdo-service
+                  name: env-cm
                   key: NODE_ENV
           resources:
             requests:

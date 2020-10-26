@@ -1,9 +1,0 @@
-apiVersion: v1
-kind: ConfigMap
-metadata:
-    name: auctions-service
-    namespace: webshops
-    labels:
-        app: auctions-service
-data:
-    NODE_ENV: acc

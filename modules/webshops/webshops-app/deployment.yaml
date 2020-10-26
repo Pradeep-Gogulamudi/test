@@ -45,7 +45,7 @@ spec:
             - name: CONFIG
               valueFrom:
                 configMapKeyRef:
-                  name: webshops-app
+                  name: env-cm
                   key: CONFIG
       nodeSelector:
         domain: webshops

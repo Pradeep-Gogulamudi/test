@@ -28,7 +28,7 @@ spec:
             - name: NODE_ENV
               valueFrom:
                 configMapKeyRef:
-                  name: bestsellers-service
+                  name: env-cm
                   key: NODE_ENV
           livenessProbe:
             httpGet:

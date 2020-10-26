@@ -6,4 +6,5 @@ metadata:
     labels:
         app: auctions-service
 data:
-    NODE_ENV: prod
+    NODE_ENV: acc
+    CONFIG: acc

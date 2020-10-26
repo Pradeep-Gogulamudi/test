@@ -3,11 +3,5 @@ kind: Kustomization
 
 resources:
   - webshops-varnish-cm.yaml
-  - webshops-app-cm.yaml
-  - webshops-app-service-cm.yaml
-  - onsite-search-service-cm.yaml
-  - auctions-service-cm.yaml
-  - webstore-settings-service-cm.yaml
-  - bestsellers-service.yaml
-  - sdo-service-cm.yaml
+  - env-cm.yaml
   - csql-cm.yaml

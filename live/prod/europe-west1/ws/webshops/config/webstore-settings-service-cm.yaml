@@ -1,9 +1,0 @@
-apiVersion: v1
-kind: ConfigMap
-metadata:
-    name: webstore-settings-service
-    namespace: webshops
-    labels:
-        app: webstore-settings-service
-data:
-    NODE_ENV: prod

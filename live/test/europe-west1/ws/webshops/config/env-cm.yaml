@@ -1,9 +1,10 @@
 apiVersion: v1
 kind: ConfigMap
 metadata:
-    name: onsite-search-service
+    name: auctions-service
     namespace: webshops
     labels:
-        app: onsite-search-service
+        app: auctions-service
 data:
     NODE_ENV: acc
+    CONFIG: acc

@@ -1,9 +1,0 @@
-apiVersion: v1
-kind: ConfigMap
-metadata:
-    name: onsite-search-service
-    namespace: webshops
-    labels:
-        app: onsite-search-service
-data:
-    NODE_ENV: prod
