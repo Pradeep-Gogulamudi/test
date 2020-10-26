@@ -1,0 +1,8 @@
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  namespace: b2b
+  name: csql-cm
+data:
+  CLOUDSQL_PROXY_CONN_STR: "vdxl-prod-ws-webshops-01:europe-west1:webshops-4mxo"

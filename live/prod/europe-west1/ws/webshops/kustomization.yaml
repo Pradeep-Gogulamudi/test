@@ -50,6 +50,9 @@ images:
   - name: webstore-settings-service
     newName: gcr.io/vdxl-mgmt-01/webstore-settings-service
     newTag: test
+  - name: gce-proxy
+    newName: gcr.io/cloudsql-docker/gce-proxy
+    newTag: "1.16"
 
 commonLabels:
   domain: webshops
@@ -85,3 +88,7 @@ patches:
     target:
       kind: Deployment
       name: sdo-service
+  - path: patches/kiyoh-reviews-service.yaml
+    target:
+      kind: Deployment
+      name: kiyoh-reviews-service
