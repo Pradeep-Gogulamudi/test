@@ -6,5 +6,5 @@ metadata:
     labels:
         app: webshops
 data:
-    NODE_ENV: acc
-    CONFIG: acc
+    NODE_ENV: prod
+    CONFIG: prod
