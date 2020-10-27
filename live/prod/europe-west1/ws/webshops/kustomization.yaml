@@ -62,7 +62,7 @@ commonLabels:
 patches:
   - path: patches/serviceaccount.yaml
     target:
-      kind: Serviceprodount
+      kind: Serviceaccount
       name: webshops
   - path: patches/webshops-app-service.yaml
     target:
