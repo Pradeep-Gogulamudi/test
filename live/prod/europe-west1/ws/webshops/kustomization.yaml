@@ -52,7 +52,7 @@ images:
     newTag: test
   - name: gce-proxy
     newName: gcr.io/cloudsql-docker/gce-proxy
-    newTag: "1.18"
+    newTag: "1.18.0"
 
 commonLabels:
   domain: webshops
