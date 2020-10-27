@@ -198,21 +198,21 @@ metadata:
   namespace: webshops
 spec:
   headers:
-    prodessControlAllowMethods:
+    accessControlAllowMethods:
       - "GET"
       - "OPTIONS"
       - "PUT"
       - "POST"
       - "PATCH"
       - "DELETE"
-    prodessControlAllowCredentials: true
-    prodessControlAllowHeaders:
+    accessControlAllowCredentials: true
+    accessControlAllowHeaders:
       - "Content-Type"
       - "Authorization"
       - "Origin"
       - "prodept"
       - "X-Request-With"
-    prodessControlAllowOriginList:
+    accessControlAllowOriginList:
       - "*"
-    prodessControlMaxAge: 100
+    accessControlMaxAge: 100
     addVaryHeader: true
