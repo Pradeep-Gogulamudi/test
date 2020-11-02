@@ -7,22 +7,49 @@ receivers:
         send_resolved: true
   - name: pagerduty-mgmt
     pagerduty_configs:
-      - service_key: xxxxx
+      - service_key: 536cf639f995430ab7f46fa7a59d1b4a
+  - name: pagerduty-b2b
+    pagerduty_configs:
+      - service_key: 581a7b64785e43d3b730a6f62b5916ac
+  - name: pagerduty-ws
+    pagerduty_configs:
+      - service_key: 6d7574b11dbb4d1fa2b0fc1bf065fc12
+  - name: pagerduty-search
+    pagerduty_configs:
+      - service_key: 06758fb386f946b8a3a87486730e653c
   - name: blackhole
 route:
+  group_by: ["alertname", "kuberetes_namespace"]
   group_interval: 5m
   group_wait: 20s
   receiver: blackhole
   repeat_interval: 120h
   routes:
+    # mgmt
     - match:
-        severity: "warning"
-        env: "prod"
-      receiver: blackhole # temp
+        env: "mgmt"
+      receiver: googlechat
+      routes:
+        - match:
+            severity: "critical"
+          receiver: pagerduty-mgmt
+    # prod ws alerts
     - match_re:
-        severity: "critical"
-        env: "prod|mgmt"
-      receiver: googlechat # should be pagerduty when live
+        env: "prod"
+      receiver: googlechat
+      routes:
+        - match:
+            severity: "critical"
+            kuberetes_namespace: "webshops"
+          receiver: pagerduty-ws
+        - match:
+            severity: "critical"
+            kuberetes_namespace: "search"
+          receiver: pagerduty-search
+        - match:
+            severity: "critical"
+          receiver: pagerduty-mgmt
+
 inhibit_rules:
   - source_match:
       severity: "critical"
