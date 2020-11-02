@@ -9,7 +9,7 @@ spec:
     - web
   routes:
     - kind: Rule
-      match: Host(`prod.vidaxl.lv`) && PathPrefix(`/`)
+      match: Host(`www.vidaxl.lv`) && PathPrefix(`/`)
       middlewares:
         - name: https-only
           namespace: default
@@ -30,7 +30,7 @@ spec:
     - websecure
   routes:
     - kind: Rule
-      match: Host(`prod.vidaxl.lv`) && PathPrefix(`/`)
+      match: Host(`www.vidaxl.lv`) && PathPrefix(`/`)
       middlewares:
         - name: ipwhitelist
           namespace: default
@@ -53,9 +53,9 @@ spec:
   issuerRef:
     name: letsencrypt-prod
     kind: ClusterIssuer
-  commonName: prod.vidaxl.lv
+  commonName: www.vidaxl.lv
   dnsNames:
-    - prod.vidaxl.lv
+    - www.vidaxl.lv
 ---
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
@@ -67,7 +67,7 @@ spec:
     - web
   routes:
     - kind: Rule
-      match: Host(`prod.vidaxl.bg`) && PathPrefix(`/`)
+      match: Host(`www.vidaxl.bg`) && PathPrefix(`/`)
       middlewares:
         - name: https-only
           namespace: default
@@ -88,7 +88,7 @@ spec:
     - websecure
   routes:
     - kind: Rule
-      match: Host(`prod.vidaxl.bg`) && PathPrefix(`/`)
+      match: Host(`www.vidaxl.bg`) && PathPrefix(`/`)
       middlewares:
         - name: ipwhitelist
           namespace: default
@@ -111,9 +111,9 @@ spec:
   issuerRef:
     name: letsencrypt-prod
     kind: ClusterIssuer
-  commonName: prod.vidaxl.bg
+  commonName: www.vidaxl.bg
   dnsNames:
-    - prod.vidaxl.bg
+    - www.vidaxl.bg
 ---
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
@@ -125,7 +125,7 @@ spec:
     - web
   routes:
     - kind: Rule
-      match: Host(`prod.vidaxl.ee`) && PathPrefix(`/`)
+      match: Host(`www.vidaxl.ee`) && PathPrefix(`/`)
       middlewares:
         - name: https-only
           namespace: default
@@ -146,7 +146,7 @@ spec:
     - websecure
   routes:
     - kind: Rule
-      match: Host(`prod.vidaxl.ee`) && PathPrefix(`/`)
+      match: Host(`www.vidaxl.ee`) && PathPrefix(`/`)
       middlewares:
         - name: ipwhitelist
           namespace: default
@@ -169,9 +169,9 @@ spec:
   issuerRef:
     name: letsencrypt-prod
     kind: ClusterIssuer
-  commonName: prod.vidaxl.ee
+  commonName: www.vidaxl.ee
   dnsNames:
-    - prod.vidaxl.ee
+    - www.vidaxl.ee
 ---
 apiVersion: traefik.containo.us/v1alpha1
 kind: TLSOption
