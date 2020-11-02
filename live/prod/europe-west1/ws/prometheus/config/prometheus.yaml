@@ -2,9 +2,9 @@ global:
   scrape_interval: 5s
   evaluation_interval: 5s
   external_labels:
-    env: prod
-    cluster: ws
-    region: europe-west1
+    env: "prod"
+    cluster: "ws"
+    region: "europe-west1"
 alerting:
   alertmanagers:
     - scheme: http
