@@ -74,7 +74,7 @@ groups:
           kube_deployment_status_replicas_unavailable > 0
           or
           absent(kube_deployment_status_replicas_unavailable)
-        for: 5m
+        for: 7m
         labels:
           severity: critical
         annotations:
