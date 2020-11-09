@@ -21,3 +21,5 @@ Ingress is managed by traefik, and adding a new site involves the creation of tw
 4. Push this to git, and let argoCD sync the new routes.
 5. Change the DNS to point at the traefik ingress IP. Other sites of that environment will use the same IP, this should be the IP. Alternatively, check with Stefan Zhelyazkov or open a support ticket with CTS to find out.
 6. Check the DNS change has propagated, the certificate has resolved and the site is working.
+7. Once working, add a new uptime check in the stackdriver workspace. This should point at `/` on the new site, and follow the same naming convention as other SD uptime checks for the webshops sites. Add the "webshops PD" communication channel to add it to the CTS alerting.
+8. Open a support ticket with CTS to inform of the new site, so that relevant CTS-Internal runbooks can be updated and check that it has been added appropriately to monitoring.
