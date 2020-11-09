@@ -3,7 +3,6 @@ kind: Kustomization
 
 resources:
   - middleware.yaml
-  - webshop.yaml
   - ee.yaml
   - bg.yaml
   - lv.yaml
