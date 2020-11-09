@@ -31,7 +31,7 @@ images:
   newTag: test
 - name: sdo-service
   newName: gcr.io/vdxl-mgmt-01/sdo-service
-  newTag: test
+  newTag: f913825ac00c405781f84f31d6d378bbbe628c06
 - name: varnish
   newName: gcr.io/vdxl-mgmt-01/varnish
   newTag: 6.4.0-alpine-dynamic
