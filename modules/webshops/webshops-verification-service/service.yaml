@@ -2,18 +2,15 @@ apiVersion: v1
 kind: Service
 metadata:
   labels:
-    app.kubernetes.io/instance: webshops-test-ws-eu1
+    app: webshops-verification-service
     domain: webshops
-    env: test
-    region: europe-west1
   name: webshops-verification-service
   namespace: webshops
 spec:
   ports:
-  - port: 80
-    protocol: TCP
-    targetPort: 8080
+    - port: 80
+      protocol: TCP
+      targetPort: 8080
   selector:
     domain: webshops
-    env: test
-    region: europe-west1
+    app: webshops-verification-service

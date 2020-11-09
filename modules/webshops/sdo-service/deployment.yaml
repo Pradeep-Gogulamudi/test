@@ -3,20 +3,16 @@ kind: Deployment
 metadata:
   name: sdo-service
   namespace: webshops
-  labels:
+  labels: &Labels
     app: sdo-service
     domain: webshops
 spec:
   replicas: 1
   selector:
-    matchLabels:
-      app: sdo-service
-      domain: webshops
+    matchLabels: *Labels
   template:
     metadata:
-      labels:
-        app: sdo-service
-        domain: webshops
+      labels: *Labels
     spec:
       serviceAccountName: webshops
       containers:

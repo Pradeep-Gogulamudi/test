@@ -3,20 +3,16 @@ kind: Deployment
 metadata:
   name: kiyoh-reviews-service
   namespace: webshops
-  labels:
+  labels: &Labels
     app: kiyoh-reviews-service
     domain: webshops
 spec:
   replicas: 1
   selector:
-    matchLabels:
-      app: kiyoh-reviews-service
-      domain: webshops
+    matchLabels: *Labels
   template:
     metadata:
-      labels:
-        app: kiyoh-reviews-service
-        domain: webshops
+      labels: *Labels
     spec:
       serviceAccountName: webshops
       containers:
