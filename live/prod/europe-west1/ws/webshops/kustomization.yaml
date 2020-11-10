@@ -52,7 +52,7 @@ images:
   newTag: latest
 - name: webstore-settings-service
   newName: gcr.io/vdxl-mgmt-01/webstore-settings-service
-  newTag: test
+  newTag: 90139a4487d22f502a85123d170cf67ed3534a49
 
 commonLabels:
   domain: webshops
