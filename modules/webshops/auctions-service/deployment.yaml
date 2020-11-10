@@ -24,6 +24,8 @@ spec:
                 configMapKeyRef:
                   name: env-cm
                   key: NODE_ENV
+            - name: ELASTIC_APM_PAYLOAD_LOG_FILE
+              value: "/dev/stdout"
           resources:
             requests:
               cpu: 150m
