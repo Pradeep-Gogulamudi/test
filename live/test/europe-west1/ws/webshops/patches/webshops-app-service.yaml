@@ -21,6 +21,9 @@ spec:
     spec:
       containers:
         - name: webshop-app-service
+          env:
+            - name: ELASTIC_APM_PAYLOAD_LOG_FILE
+              value: "/dev/stdout"
           args:
             [
               "/bin/sh",
