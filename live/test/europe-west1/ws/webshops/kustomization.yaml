@@ -31,7 +31,7 @@ images:
   newTag: test
 - name: sdo-service
   newName: gcr.io/vdxl-mgmt-01/sdo-service
-  newTag: 3f82041b6d719895b298966a621ea83c785978af
+  newTag: 97e5e6d1b1a4e26d311e791c5da69e2a136a9caf
 - name: solr-service
   newName: gcr.io/vdxl-mgmt-01/solr-service
   newTag: b93693e8330033c2256896da8a9b328abcd7877b
