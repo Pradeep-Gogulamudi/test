@@ -3,20 +3,16 @@ kind: Deployment
 metadata:
   name: auctions-service
   namespace: webshops
-  labels:
+  labels: &Labels
     app: auctions-service
     domain: webshops
 spec:
   replicas: 1
   selector:
-    matchLabels:
-      app: auctions-service
-      domain: webshops
+    matchLabels: *Labels
   template:
     metadata:
-      labels:
-        app: auctions-service
-        domain: webshops
+      labels: *Labels
     spec:
       serviceAccountName: webshops
       containers:

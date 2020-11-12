@@ -1,19 +1,18 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  labels:
+  labels: &Labels
     domain: webshops
+    app: bestsellers-service
   name: bestsellers-service
   namespace: webshops
 spec:
   replicas: 1
   selector:
-    matchLabels:
-      domain: webshops
+    matchLabels: *Labels
   template:
     metadata:
-      labels:
-        domain: webshops
+      labels: *Labels
     spec:
       containers:
         - image: bestsellers-service

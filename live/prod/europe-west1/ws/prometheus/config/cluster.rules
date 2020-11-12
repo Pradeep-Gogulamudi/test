@@ -69,17 +69,17 @@ groups:
           severity: critical
   - name: k8s
     rules:
-      - alert: ReplicasUnavailable
+      - alert: DeploymentReplicasUnavailable
         expr: |
           kube_deployment_status_replicas_unavailable > 0
           or
           absent(kube_deployment_status_replicas_unavailable)
-        for: 7m
+        for: 10m
         labels:
           severity: critical
         annotations:
           summary: "Deployment {{ $labels.deployment }} has unavailable replicas"
-          description: "{{ $labels.deployment }} has had {{ $value }} replicas unavailable for more than 3 minutes."
+          description: "{{ $labels.deployment }} has had {{ $value }} replicas unavailable for more than 10 minutes."
       - alert: KubePodCrashLooping
         expr: |
           rate(kube_pod_container_status_restarts_total[15m]) * 60 * 5 > 0.5

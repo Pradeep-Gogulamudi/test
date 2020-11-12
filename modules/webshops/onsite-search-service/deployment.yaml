@@ -3,20 +3,16 @@ kind: Deployment
 metadata:
   name: onsite-search-service
   namespace: webshops
-  labels:
+  labels: &Labels
     app: onsite-search-service
     domain: webshops
 spec:
   replicas: 1
   selector:
-    matchLabels:
-      app: onsite-search-service
-      domain: webshops
+    matchLabels: *Labels
   template:
     metadata:
-      labels:
-        app: onsite-search-service
-        domain: webshops
+      labels: *Labels
     spec:
       serviceAccountName: webshops
       containers:

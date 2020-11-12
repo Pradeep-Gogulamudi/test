@@ -4,34 +4,37 @@ kind: Kustomization
 resources:
 - ../../../../../modules/webshops
 - config
-- ingress.yaml
+- ingress
 - pwa-api-proxy.yaml
 
 images:
 - name: auctions-service
   newName: gcr.io/vdxl-mgmt-01/auctions-service
-  newTag: 97064e2130e205031c4b4d241464b6d26f89d540
+  newTag: 1ac1200aa7569ff03036eda1f38494bcde7eb3ad
 - name: bestsellers-service
   newName: gcr.io/vdxl-mgmt-01/bestsellers-service
-  newTag: b8a7d0a7fa0fdb7f291be9dfaf7f21b0912c85e9
+  newTag: 93c815d214584d8e1b572c43cf1e60708bcfd575
 - name: customers-service
   newName: gcr.io/vdxl-mgmt-01/customers-service
   newTag: test
 - name: gce-proxy
   newName: gcr.io/cloudsql-docker/gce-proxy
   newTag: 1.18.0
-- name: kiyoh-reviews-service
-  newName: gcr.io/vdxl-mgmt-01/kiyoh-reviews-service
-  newTag: e9dea15372328397d2050dfcfe978055a7fdf2c5
 - name: onsite-search-service
   newName: gcr.io/vdxl-mgmt-01/onsite-search-service
-  newTag: c24779b28657597b5ed838584f30648055e11d54
+  newTag: 931411b6dced3dae994926df464e71a74e7a3a36
 - name: product-offers-service
   newName: gcr.io/vdxl-mgmt-01/product-offers-service
   newTag: test
+- name: reviews-service
+  newName: gcr.io/vdxl-mgmt-01/reviews-service
+  newTag: d876ee38b601648fbbea05747989ec9afe390915
 - name: sdo-service
   newName: gcr.io/vdxl-mgmt-01/sdo-service
-  newTag: test
+  newTag: 97e5e6d1b1a4e26d311e791c5da69e2a136a9caf
+- name: solr-service
+  newName: gcr.io/vdxl-mgmt-01/solr-service
+  newTag: b93693e8330033c2256896da8a9b328abcd7877b
 - name: varnish
   newName: gcr.io/vdxl-mgmt-01/varnish
   newTag: 6.4.0-alpine-dynamic
@@ -40,10 +43,10 @@ images:
   newTag: 1.5.2
 - name: webshops-app
   newName: gcr.io/vdxl-mgmt-01/webshops-app
-  newTag: 57f801dca923536d8ff0b2917d5150b074ed1c7e
+  newTag: de2c6166d23b8e5b6b0382c2af93315503dc490c
 - name: webshops-app-service
   newName: gcr.io/vdxl-mgmt-01/webshops-app-service
-  newTag: 9be2a3f720c1d1b5bff39806176c37b10b8520c0
+  newTag: 756bec439f09eb8531c7edb38c095ce820f6fba9
 - name: webshops-varnish
   newName: gcr.io/vdxl-mgmt-01/webshops-varnish
   newTag: feaec34c4d56afb26285f18f2cd50972c279f60b
@@ -52,7 +55,7 @@ images:
   newTag: latest
 - name: webstore-settings-service
   newName: gcr.io/vdxl-mgmt-01/webstore-settings-service
-  newTag: test
+  newTag: 98589b9d354576440b177c9780d1b8fb007f34af
 
 commonLabels:
   domain: webshops
@@ -88,7 +91,7 @@ patches:
   target:
     kind: Deployment
     name: sdo-service
-- path: patches/kiyoh-reviews-service.yaml
+- path: patches/reviews-service.yaml
   target:
     kind: Deployment
-    name: kiyoh-reviews-service
+    name: reviews-service

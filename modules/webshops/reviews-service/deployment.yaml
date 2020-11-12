@@ -1,22 +1,18 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: kiyoh-reviews-service
+  name: reviews-service
   namespace: webshops
-  labels:
-    app: kiyoh-reviews-service
+  labels: &Labels
+    app: reviews-service
     domain: webshops
 spec:
   replicas: 1
   selector:
-    matchLabels:
-      app: kiyoh-reviews-service
-      domain: webshops
+    matchLabels: *Labels
   template:
     metadata:
-      labels:
-        app: kiyoh-reviews-service
-        domain: webshops
+      labels: *Labels
     spec:
       serviceAccountName: webshops
       containers:
@@ -32,8 +28,8 @@ spec:
           envFrom:
             - configMapRef:
                 name: csql-cm
-        - name: kiyoh-reviews-service
-          image: kiyoh-reviews-service
+        - name: reviews-service
+          image: reviews-service
           env:
             - name: NODE_ENV
               valueFrom:

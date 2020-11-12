@@ -4,34 +4,34 @@ kind: Kustomization
 resources:
 - ../../../../../modules/webshops
 - config
-- ingress.yaml
+- ingress
 - pwa-api-proxy.yaml
 
 images:
 - name: auctions-service
   newName: gcr.io/vdxl-mgmt-01/auctions-service
-  newTag: 97064e2130e205031c4b4d241464b6d26f89d540
+  newTag: be959486e56f9a1472bc522a324fe90c805bed47
 - name: bestsellers-service
   newName: gcr.io/vdxl-mgmt-01/bestsellers-service
-  newTag: b8a7d0a7fa0fdb7f291be9dfaf7f21b0912c85e9
+  newTag: 93c815d214584d8e1b572c43cf1e60708bcfd575
 - name: customers-service
   newName: gcr.io/vdxl-mgmt-01/customers-service
   newTag: test
 - name: gce-proxy
   newName: gcr.io/cloudsql-docker/gce-proxy
   newTag: 1.18.0
-- name: kiyoh-reviews-service
-  newName: gcr.io/vdxl-mgmt-01/kiyoh-reviews-service
-  newTag: e9dea15372328397d2050dfcfe978055a7fdf2c5
 - name: onsite-search-service
   newName: gcr.io/vdxl-mgmt-01/onsite-search-service
-  newTag: 246a90eb49a45409957beecfe9cb6c4fe3b142db
+  newTag: 098255c506117d681db80af821ac777347559765
 - name: product-offers-service
   newName: gcr.io/vdxl-mgmt-01/product-offers-service
   newTag: test
+- name: reviews-service
+  newName: gcr.io/vdxl-mgmt-01/reviews-service
+  newTag: e9dea15372328397d2050dfcfe978055a7fdf2c5
 - name: sdo-service
   newName: gcr.io/vdxl-mgmt-01/sdo-service
-  newTag: test
+  newTag: 97e5e6d1b1a4e26d311e791c5da69e2a136a9caf
 - name: varnish
   newName: gcr.io/vdxl-mgmt-01/varnish
   newTag: 6.4.0-alpine-dynamic
@@ -52,7 +52,7 @@ images:
   newTag: latest
 - name: webstore-settings-service
   newName: gcr.io/vdxl-mgmt-01/webstore-settings-service
-  newTag: test
+  newTag: 90139a4487d22f502a85123d170cf67ed3534a49
 
 commonLabels:
   domain: webshops
@@ -88,7 +88,7 @@ patches:
   target:
     kind: Deployment
     name: sdo-service
-- path: patches/kiyoh-reviews-service.yaml
+- path: patches/reviews-service.yaml
   target:
     kind: Deployment
-    name: kiyoh-reviews-service
+    name: reviews-service
