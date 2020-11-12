@@ -2,60 +2,60 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
 resources:
-- ../../../../../modules/webshops
-- config
-- ingress
-- pwa-api-proxy.yaml
+  - ../../../../../modules/webshops
+  - config
+  - ingress
+  - pwa-api-proxy.yaml
 
 images:
-- name: auctions-service
-  newName: gcr.io/vdxl-mgmt-01/auctions-service
-  newTag: 1ac1200aa7569ff03036eda1f38494bcde7eb3ad
-- name: bestsellers-service
-  newName: gcr.io/vdxl-mgmt-01/bestsellers-service
-  newTag: 93c815d214584d8e1b572c43cf1e60708bcfd575
-- name: customers-service
-  newName: gcr.io/vdxl-mgmt-01/customers-service
-  newTag: test
-- name: gce-proxy
-  newName: gcr.io/cloudsql-docker/gce-proxy
-  newTag: 1.18.0
-- name: kiyoh-reviews-service
-  newName: gcr.io/vdxl-mgmt-01/kiyoh-reviews-service
-  newTag: d876ee38b601648fbbea05747989ec9afe390915
-- name: onsite-search-service
-  newName: gcr.io/vdxl-mgmt-01/onsite-search-service
-  newTag: 0d738c6bacf5358ba7ea92946d62144ddcb6cea9
-- name: product-offers-service
-  newName: gcr.io/vdxl-mgmt-01/product-offers-service
-  newTag: test
-- name: sdo-service
-  newName: gcr.io/vdxl-mgmt-01/sdo-service
-  newTag: 97e5e6d1b1a4e26d311e791c5da69e2a136a9caf
-- name: solr-service
-  newName: gcr.io/vdxl-mgmt-01/solr-service
-  newTag: b93693e8330033c2256896da8a9b328abcd7877b
-- name: varnish
-  newName: gcr.io/vdxl-mgmt-01/varnish
-  newTag: 6.4.0-alpine-dynamic
-- name: varnish-exporter
-  newName: gcr.io/vdxl-mgmt-01/varnish-exporter
-  newTag: 1.5.2
-- name: webshops-app
-  newName: gcr.io/vdxl-mgmt-01/webshops-app
-  newTag: 2200435ba54fa83fb6b53dfa5648ccd8e2a2a0dc
-- name: webshops-app-service
-  newName: gcr.io/vdxl-mgmt-01/webshops-app-service
-  newTag: 756bec439f09eb8531c7edb38c095ce820f6fba9
-- name: webshops-varnish
-  newName: gcr.io/vdxl-mgmt-01/webshops-varnish
-  newTag: feaec34c4d56afb26285f18f2cd50972c279f60b
-- name: webshops-verification-service
-  newName: gcr.io/vdxl-mgmt-01/placeholder-app
-  newTag: latest
-- name: webstore-settings-service
-  newName: gcr.io/vdxl-mgmt-01/webstore-settings-service
-  newTag: 98589b9d354576440b177c9780d1b8fb007f34af
+  - name: auctions-service
+    newName: gcr.io/vdxl-mgmt-01/auctions-service
+    newTag: 1ac1200aa7569ff03036eda1f38494bcde7eb3ad
+  - name: bestsellers-service
+    newName: gcr.io/vdxl-mgmt-01/bestsellers-service
+    newTag: 93c815d214584d8e1b572c43cf1e60708bcfd575
+  - name: customers-service
+    newName: gcr.io/vdxl-mgmt-01/customers-service
+    newTag: test
+  - name: gce-proxy
+    newName: gcr.io/cloudsql-docker/gce-proxy
+    newTag: 1.18.0
+  - name: reviews-service
+    newName: gcr.io/vdxl-mgmt-01/reviews-service
+    newTag: d876ee38b601648fbbea05747989ec9afe390915
+  - name: onsite-search-service
+    newName: gcr.io/vdxl-mgmt-01/onsite-search-service
+    newTag: 0d738c6bacf5358ba7ea92946d62144ddcb6cea9
+  - name: product-offers-service
+    newName: gcr.io/vdxl-mgmt-01/product-offers-service
+    newTag: test
+  - name: sdo-service
+    newName: gcr.io/vdxl-mgmt-01/sdo-service
+    newTag: 97e5e6d1b1a4e26d311e791c5da69e2a136a9caf
+  - name: solr-service
+    newName: gcr.io/vdxl-mgmt-01/solr-service
+    newTag: b93693e8330033c2256896da8a9b328abcd7877b
+  - name: varnish
+    newName: gcr.io/vdxl-mgmt-01/varnish
+    newTag: 6.4.0-alpine-dynamic
+  - name: varnish-exporter
+    newName: gcr.io/vdxl-mgmt-01/varnish-exporter
+    newTag: 1.5.2
+  - name: webshops-app
+    newName: gcr.io/vdxl-mgmt-01/webshops-app
+    newTag: 2200435ba54fa83fb6b53dfa5648ccd8e2a2a0dc
+  - name: webshops-app-service
+    newName: gcr.io/vdxl-mgmt-01/webshops-app-service
+    newTag: 756bec439f09eb8531c7edb38c095ce820f6fba9
+  - name: webshops-varnish
+    newName: gcr.io/vdxl-mgmt-01/webshops-varnish
+    newTag: feaec34c4d56afb26285f18f2cd50972c279f60b
+  - name: webshops-verification-service
+    newName: gcr.io/vdxl-mgmt-01/placeholder-app
+    newTag: latest
+  - name: webstore-settings-service
+    newName: gcr.io/vdxl-mgmt-01/webstore-settings-service
+    newTag: 98589b9d354576440b177c9780d1b8fb007f34af
 
 commonLabels:
   domain: webshops
@@ -63,35 +63,35 @@ commonLabels:
   region: europe-west1
 
 patches:
-- path: patches/serviceaccount.yaml
-  target:
-    kind: ServiceAccount
-    name: webshops
-- path: patches/webshops-app-service.yaml
-  target:
-    kind: Deployment
-    name: webshops-app-service
-- path: patches/onsite-search-service.yaml
-  target:
-    kind: Deployment
-    name: onsite-search-service
-- path: patches/webstore-settings-service.yaml
-  target:
-    kind: Deployment
-    name: webstore-settings-service
-- path: patches/auctions-service.yaml
-  target:
-    kind: Deployment
-    name: auctions-service
-- path: patches/bestsellers-service.yaml
-  target:
-    kind: Deployment
-    name: bestsellers-service
-- path: patches/sdo-service.yaml
-  target:
-    kind: Deployment
-    name: sdo-service
-- path: patches/kiyoh-reviews-service.yaml
-  target:
-    kind: Deployment
-    name: kiyoh-reviews-service
+  - path: patches/serviceaccount.yaml
+    target:
+      kind: ServiceAccount
+      name: webshops
+  - path: patches/webshops-app-service.yaml
+    target:
+      kind: Deployment
+      name: webshops-app-service
+  - path: patches/onsite-search-service.yaml
+    target:
+      kind: Deployment
+      name: onsite-search-service
+  - path: patches/webstore-settings-service.yaml
+    target:
+      kind: Deployment
+      name: webstore-settings-service
+  - path: patches/auctions-service.yaml
+    target:
+      kind: Deployment
+      name: auctions-service
+  - path: patches/bestsellers-service.yaml
+    target:
+      kind: Deployment
+      name: bestsellers-service
+  - path: patches/sdo-service.yaml
+    target:
+      kind: Deployment
+      name: sdo-service
+  - path: patches/reviews-service.yaml
+    target:
+      kind: Deployment
+      name: reviews-service

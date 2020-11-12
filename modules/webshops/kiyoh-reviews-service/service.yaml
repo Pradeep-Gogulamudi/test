@@ -3,8 +3,8 @@ kind: Service
 metadata:
   labels:
     domain: webshops
-    app: kiyoh-reviews-service
-  name: kiyoh-reviews-service
+    app: reviews-service
+  name: reviews-service
   namespace: webshops
 spec:
   type: NodePort
@@ -13,4 +13,4 @@ spec:
       targetPort: 3000
   selector:
     domain: webshops
-    app: kiyoh-reviews-service
+    app: reviews-service

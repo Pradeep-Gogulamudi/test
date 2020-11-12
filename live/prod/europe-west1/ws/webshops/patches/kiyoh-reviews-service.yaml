@@ -12,9 +12,9 @@ spec:
         vault.hashicorp.com/agent-inject: "true"
         vault.hashicorp.com/role: "prod-ws-webshops"
         vault.hashicorp.com/agent-pre-populate-only: "true"
-        vault.hashicorp.com/agent-inject-secret-prod.json: "secret/webshops/prod/kiyoh-reviews-service"
+        vault.hashicorp.com/agent-inject-secret-prod.json: "secret/webshops/prod/reviews-service"
         vault.hashicorp.com/secret-volume-path-prod.json: "/app/src/config"
         vault.hashicorp.com/agent-inject-template-prod.json: |
-          {{- with secret "secret/webshops/prod/kiyoh-reviews-service" }}
+          {{- with secret "secret/webshops/prod/reviews-service" }}
             {{.Data.config}}
           {{- end}}
