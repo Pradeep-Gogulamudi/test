@@ -14,11 +14,11 @@ spec:
   # Only permit applications to deploy to the namespace
   destinations:
     - namespace: "*"
-      server: https://35.233.75.15
+      server: https://34.78.190.246
     - namespace: "*"
-      server: https://34.78.73.110
+      server: https://34.78.190.246
     - namespace: "*"
-      server: https://34.78.73.110
+      server: https://34.78.190.246
 
   # Deny all cluster-scoped resources from being created, except for Namespace
   clusterResourceWhitelist:
