@@ -3,8 +3,6 @@ kind: Kustomization
 resources:
 - ../../../../../modules/customer-svc
 
-images:
-
 commonLabels:
   domain: customer-svc
   env: test
