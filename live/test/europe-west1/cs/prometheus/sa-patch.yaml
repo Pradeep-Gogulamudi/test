@@ -4,4 +4,4 @@ metadata:
   name: prometheus
   namespace: monitoring
   annotations:
-    iam.gke.io/gcp-service-account: prometheus-europe-west1@vdxl-test-shared-ws-01.iam.gserviceaccount.com
+    iam.gke.io/gcp-service-account: prometheus-europe-west1@vdxl-test-shared-cs-01.iam.gserviceaccount.com
