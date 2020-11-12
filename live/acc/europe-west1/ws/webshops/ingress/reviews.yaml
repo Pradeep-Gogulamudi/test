@@ -1,0 +1,58 @@
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: webshops-reviews-service-http
+  namespace: webshops
+spec:
+  entryPoints:
+    - web
+  routes:
+    - kind: Rule
+      match: Host(`reviews-service-acc.vidaxl.org`) && PathPrefix(`/`)
+      middlewares:
+        - name: https-only
+          namespace: default
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: reviews-service
+          passHostHeader: true
+          port: 80
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: webshops-reviews-service
+  namespace: webshops
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - kind: Rule
+      match: Host(`reviews-service-acc.vidaxl.org`) && PathPrefix(`/`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: reviews-service
+          passHostHeader: true
+          port: 80
+  tls:
+    secretName: webshops-reviews-service-ingress
+    options:
+      name: tls13
+---
+apiVersion: cert-manager.io/v1alpha2
+kind: Certificate
+metadata:
+  name: webshops-reviews-service-ingress
+  namespace: webshops
+spec:
+  secretName: webshops-reviews-service-ingress
+  issuerRef:
+    name: letsencrypt-prod
+    kind: ClusterIssuer
+  commonName: reviews-service-acc.vidaxl.org
+  dnsNames:
+    - reviews-service-acc.vidaxl.org
