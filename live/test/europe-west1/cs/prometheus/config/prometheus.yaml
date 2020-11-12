@@ -3,7 +3,7 @@ global:
   evaluation_interval: 5s
   external_labels:
     env: test
-    cluster: ws
+    cluster: cs
     region: europe-west1
 alerting:
   alertmanagers:

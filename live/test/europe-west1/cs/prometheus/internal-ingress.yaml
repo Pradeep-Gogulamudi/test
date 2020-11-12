@@ -11,7 +11,7 @@ spec:
     - web
   routes:
     - kind: Rule
-      match: Host(`test-ws.monitoring.local`) && PathPrefix(`/`)
+      match: Host(`test-cs.monitoring.local`) && PathPrefix(`/`)
       services:
         - name: prometheus-server
           scheme: h2c

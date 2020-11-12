@@ -7,4 +7,4 @@ spec:
   destination:
     namespace: kube-system
   source:
-    path: live/test/europe-west1/ws/traefik
+    path: live/test/europe-west1/cs/traefik

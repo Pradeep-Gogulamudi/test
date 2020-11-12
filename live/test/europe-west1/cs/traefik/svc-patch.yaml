@@ -5,5 +5,5 @@ metadata:
   namespace: kube-system
 spec:
   type: LoadBalancer
-  loadBalancerIP: "34.78.170.201"
+  loadBalancerIP: "34.78.57.177"
   externalTrafficPolicy: Local
