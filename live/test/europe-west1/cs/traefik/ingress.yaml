@@ -9,7 +9,7 @@ spec:
     - web
   routes:
     - kind: Rule
-      match: Host(`traefik-ws-test.vidaxl.beer`) && PathPrefix(`/`)
+      match: Host(`traefik-cs-test.vidaxl.beer`) && PathPrefix(`/`)
       middlewares:
         - name: traefik-dash-auth
           namespace: kube-system
@@ -30,7 +30,7 @@ spec:
     - websecure
   routes:
     - kind: Rule
-      match: Host(`traefik-ws-test.vidaxl.beer`) && PathPrefix(`/`)
+      match: Host(`traefik-cs-test.vidaxl.beer`) && PathPrefix(`/`)
       middlewares:
         - name: traefik-dash-auth
           namespace: kube-system
@@ -51,6 +51,6 @@ spec:
   issuerRef:
     name: letsencrypt-prod
     kind: ClusterIssuer
-  commonName: traefik-ws-test.vidaxl.beer
+  commonName: traefik-cs-test.vidaxl.beer
   dnsNames:
-    - traefik-ws-test.vidaxl.beer
+    - traefik-cs-test.vidaxl.beer

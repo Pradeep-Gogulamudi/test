@@ -14,7 +14,7 @@ spec:
   # Only permit applications to deploy to the namespace
   destinations:
     - namespace: customer-svc
-      server: https://
+      server: https://34.78.73.110
     - group: "rbac.authorization.k8s.io"
       kind: "*"
     - namespace: customer-svc
