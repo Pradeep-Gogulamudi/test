@@ -21,6 +21,20 @@ spec:
             requests:
               cpu: 150m
               memory: 256Mi
+          livenessProbe:
+            httpGet:
+              port: 3000
+              path: /v1/status
+            initialDelaySeconds: 30
+            periodSeconds: 30
+            timeoutSeconds: 5
+          readinessProbe:
+            httpGet:
+              port: 3000
+              path: /v1/status
+            initialDelaySeconds: 30
+            periodSeconds: 30
+            timeoutSeconds: 5
           ports:
             - containerPort: 8080
       serviceAccountName: webshops
