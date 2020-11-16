@@ -30,6 +30,7 @@ spec:
                 name: csql-cm
         - name: reviews-service
           image: reviews-service
+          command: ["/bin/sh", "-c", "sleep 5 && npm start"]
           env:
             - name: NODE_ENV
               valueFrom:
