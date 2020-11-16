@@ -4,3 +4,4 @@ resources:
   - service.yaml
   - deployment.yaml
   - cronjob.yaml
+  - hpa.yaml
