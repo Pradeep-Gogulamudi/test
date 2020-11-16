@@ -34,8 +34,7 @@ spec:
             initialDelaySeconds: 60
             failureThreshold: 3
             httpGet:
-              #path: /api/v1/status -- temp until connections are resolved
-              path: /api/v1/api-docs
+              path: /api/v1/status
               port: 3000
               scheme: HTTP
             periodSeconds: 10
@@ -45,8 +44,7 @@ spec:
             initialDelaySeconds: 60
             failureThreshold: 3
             httpGet:
-              #path: /api/v1/status -- temp until connections are resolved
-              path: /api/v1/api-docs
+              path: /api/v1/status
               port: 3000
               scheme: HTTP
             periodSeconds: 10
