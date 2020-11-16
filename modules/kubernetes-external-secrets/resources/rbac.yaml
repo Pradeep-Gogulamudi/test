@@ -8,7 +8,7 @@ metadata:
 rules:
   - apiGroups: [""]
     resources: ["secrets"]
-    verbs: ["create", "update"]
+    verbs: ["create", "update", "get", "watch", "list", "delete"]
   - apiGroups: [""]
     resources: ["namespaces"]
     verbs: ["get", "watch", "list"]
@@ -38,7 +38,7 @@ roleRef:
   name: external-secrets
 subjects:
   - name: external-secrets
-    namespace:  "vault-agent"
+    namespace: "vault-agent"
     kind: ServiceAccount
 ---
 apiVersion: rbac.authorization.k8s.io/v1beta1
@@ -53,5 +53,5 @@ roleRef:
   name: system:auth-delegator
 subjects:
   - name: external-secrets
-    namespace:  "vault-agent"
+    namespace: "vault-agent"
     kind: ServiceAccount
