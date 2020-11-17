@@ -114,3 +114,61 @@ spec:
   commonName: sdo-service.vidaxl.org
   dnsNames:
     - sdo-service.vidaxl.org
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: webshops-bestsellers-service-http
+  namespace: webshops
+spec:
+  entryPoints:
+    - web
+  routes:
+    - kind: Rule
+      match: Host(`bestsellers-service.vidaxl.org`) && PathPrefix(`/`)
+      middlewares:
+        - name: https-only
+          namespace: default
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: bestsellers-service
+          passHostHeader: true
+          port: 80
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: webshops-bestsellers-service
+  namespace: webshops
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - kind: Rule
+      match: Host(`bestsellers-service.vidaxl.org`) && PathPrefix(`/`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: bestsellers-service
+          passHostHeader: true
+          port: 80
+  tls:
+    secretName: webshops-bestsellers-service-ingress
+    options:
+      name: tls13
+---
+apiVersion: cert-manager.io/v1alpha2
+kind: Certificate
+metadata:
+  name: webshops-bestsellers-service-ingress
+  namespace: webshops
+spec:
+  secretName: webshops-bestsellers-service-ingress
+  issuerRef:
+    name: letsencrypt-prod
+    kind: ClusterIssuer
+  commonName: bestsellers-service.vidaxl.org
+  dnsNames:
+    - bestsellers-service.vidaxl.org
