@@ -22,7 +22,7 @@ images:
   newTag: eb0855c918d5225eda674e83c287e15d6d96ae6b
 - name: search-service
   newName: gcr.io/vdxl-mgmt-01/search-service
-  newTag: 67d4328e214dffa6528d248785607159ae6af1c8
+  newTag: 76a820ba51d4a9f19e1b4f2e07de2acc128e60f4
 - name: solr
   newName: gcr.io/vdxl-mgmt-01/solr
   newTag: 8.2.0
