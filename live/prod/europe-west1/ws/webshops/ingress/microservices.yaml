@@ -56,3 +56,61 @@ spec:
   commonName: reviews-service.vidaxl.org
   dnsNames:
     - reviews-service.vidaxl.org
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: webshops-sdo-service-http
+  namespace: webshops
+spec:
+  entryPoints:
+    - web
+  routes:
+    - kind: Rule
+      match: Host(`sdo-service.vidaxl.org`) && PathPrefix(`/`)
+      middlewares:
+        - name: https-only
+          namespace: default
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: sdo-service
+          passHostHeader: true
+          port: 80
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: webshops-sdo-service
+  namespace: webshops
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - kind: Rule
+      match: Host(`sdo-service.vidaxl.org`) && PathPrefix(`/`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: sdo-service
+          passHostHeader: true
+          port: 80
+  tls:
+    secretName: webshops-sdo-service-ingress
+    options:
+      name: tls13
+---
+apiVersion: cert-manager.io/v1alpha2
+kind: Certificate
+metadata:
+  name: webshops-sdo-service-ingress
+  namespace: webshops
+spec:
+  secretName: webshops-sdo-service-ingress
+  issuerRef:
+    name: letsencrypt-prod
+    kind: ClusterIssuer
+  commonName: sdo-service.vidaxl.org
+  dnsNames:
+    - sdo-service.vidaxl.org
