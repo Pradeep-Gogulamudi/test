@@ -5,17 +5,12 @@ resources:
   - secret.yaml
   - middleware.yaml
   - ingress.yaml
-  - svc.yaml
 
 patches:
   - path: svc-patch.yaml
     target:
       kind: Service
       name: traefik-ingress-service
-  - path: deployment-patch.yaml
-    target:
-      kind: Deployment
-      name: traefik-ingress-controller
 
 commonLabels:
   env: test
