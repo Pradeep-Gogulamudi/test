@@ -9,10 +9,10 @@ metadata:
 spec:
   replicas: 1
   selector:
-    matchLabels: *Labels
+    matchLabels: *labels
   template:
     metadata:
-      labels: *Labels
+      labels: *labels
     spec:
       containers:
       - image: mirakl-old-service
