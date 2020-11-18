@@ -10,6 +10,8 @@ resources:
   - elasticsearch-connection-service
   - gdpr-service
   - jira-service
+  - mirakl-service
+  - mirakl-old-service  
   - nexus
   - nexus-service
   - order-memos-service
