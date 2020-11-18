@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels: &labels
+    domain: customer-svc
+    app: mirakl-service
+  name: mirakl-service
+  namespace: customer-svc
+spec:
+  replicas: 1
+  selector:
+    matchLabels: *Labels
+  template:
+    metadata:
+      labels: *Labels
+    spec:
+      containers:
+      - image: mirakl-service
+        name: mirakl-service
+        resources:
+          requests: 150m
+          memory: 256mi
+        ports:
+          - containerPort: 3000
+        env:
+          - name: NODE_ENV
+            valueFrom:
+              configMapKeyRef:
+                name: env-cm
+                key: NODE_ENV
+        livenessProbe:
+            httpGet:
+              port: 3000
+              path: /v1/status
+            initialDelaySeconds: 30
+            periodSeconds: 30
+            timeoutSeconds: 5
+        readinessProbe:
+          httpGet:
+            port: 3000
+            path: /v1/status
+          initialDelaySeconds: 15
+          periodSeconds: 30
+          timeoutSeconds: 5
