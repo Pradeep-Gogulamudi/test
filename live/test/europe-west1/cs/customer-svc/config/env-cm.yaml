@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+    name: env-cm
+    namespace: customer-svc
+    labels:
+        app: customer-svc
+data:
+    NODE_ENV: test
+    CONFIG: test
