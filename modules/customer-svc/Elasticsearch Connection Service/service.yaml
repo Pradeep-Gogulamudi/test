@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: elasticsearch-service
+    domain: customer-svc
+  name: elasticsearch-service
+  namespace: customer-svc
+spec:
+  type: NodePort
+  ports:
+    - port: 80
+      targetPort: 3000
+  selector:
+    domain: customer-svc
+    app: elasticsearch-service
