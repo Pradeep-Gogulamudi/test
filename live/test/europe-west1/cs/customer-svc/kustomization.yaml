@@ -18,25 +18,25 @@ patches:
 images:
 - name: jira-service
   newName: gcr.io/vdxl-mgmt-01/jira-service
-  newTag:  "v0.1"
+  newTag: "v0.1"
 - name: sap-service
   newName: gcr.io/vdxl-mgmt-01/sap-service
-  newTag:  "v0.1"
+  newTag: "v0.1"
 - name: tracking-service
   newName: gcr.io/vdxl-mgmt-01/tracking-service
-  newTag:  "v0.1"
+  newTag: "v0.1"
 - name: nexus-service
   newName: gcr.io/vdxl-mgmt-01/nexus-service
-  newTag:  "v0.1"
+  newTag: "v0.1"
 - name: qualitypictures-service
   newName: gcr.io/vdxl-mgmt-01/qualitypictures-service
-  newTag:  "v0.1"
+  newTag: "v0.1"
 - name: chatbot-service
   newName: gcr.io/vdxl-mgmt-01/chatbot-service
-  newTag:  "v0.1"
+  newTag: "v0.1"
 - name: miraki-service
   newName: gcr.io/vdxl-mgmt-01/miraki-service
-  newTag:  "v0.1"
+  newTag: "v0.1"
 - name: permissions-service
   newName: gcr.io/vdxl-mgmt-01/permissions-service
-  newTag:  "v0.1"
+  newTag: "v0.1"
