@@ -4,22 +4,22 @@ resources:
   - ns.yaml
   - sa.yaml
   - ingest-access.yaml
-  - chatbot-service
+  #- chatbot-service
   - couchbase-connection-service-my-vidaxl
   - couchbase-connection-service-userdata
   - elasticsearch-connection-service
-  - gdpr-service
+  #- gdpr-service
   - jira-service
-  - mirakl-service
-  - mirakl-old-service  
-  - nexus
-  - nexus-service
-  - order-memos-service
-  - order-service
-  - order-status-tracking-backend-service
-  - permission-service
-  - quality-images-portal
-  - quality-pictures-service
+  #- mirakl-service
+  #- mirakl-old-service  
+  #- nexus
+  #- nexus-service
+  #- order-memos-service
+  #- order-service
+  #- order-status-tracking-backend-service
+  #- permission-service
+  #- quality-images-portal
+  #- quality-pictures-service
   - sap-service
-  - tracking-portal
+  #- tracking-portal
   - tracking-service
