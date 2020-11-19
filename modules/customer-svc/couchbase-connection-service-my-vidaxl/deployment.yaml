@@ -18,7 +18,8 @@ spec:
       - image: couchbase-myvidaxl-service
         name: couchbase-myvidaxl-service
         resources:
-          requests: 150m
+          requests: 
+          cpu: 150m
           memory: 256Mi
         ports:
           - containerPort: 3000
