@@ -36,3 +36,6 @@ images:
 - name: miraki-service
   newName: gcr.io/vdxl-mgmt-01/miraki-service
   newTag:  "v0.1"
+- name: permissions-service
+  newName: gcr.io/vdxl-mgmt-01/permissions-service
+  newTag:  "v0.1"
