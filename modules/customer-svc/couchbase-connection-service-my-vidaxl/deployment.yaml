@@ -32,9 +32,9 @@ spec:
           httpGet:
             port: 3000
             path: /v1/status
-            initialDelaySeconds: 30
-            periodSeconds: 30
-            timeoutSeconds: 5
+          initialDelaySeconds: 30
+          periodSeconds: 30
+          timeoutSeconds: 5
         readinessProbe:
           httpGet:
             port: 3000
