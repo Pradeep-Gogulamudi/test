@@ -10,16 +10,6 @@ spec:
 apiVersion: traefik.containo.us/v1alpha1
 kind: Middleware
 metadata:
-  name: api-redirect
-  namespace: webshops
-spec:
-  redirectRegex:
-    regex: ^https://webshop.vidaxl.beer/api/(.*)
-    replacement: https://pwa-api.vidaxl.beer/api/${1}
----
-apiVersion: traefik.containo.us/v1alpha1
-kind: Middleware
-metadata:
   name: api-cors
   namespace: webshops
 spec:
