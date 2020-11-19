@@ -18,7 +18,8 @@ spec:
       - image: couchbase-userdata-service
         name: couchbase-userdata-service
         resources:
-          requests: 150m
+          requests:
+          cpu: 150m
           memory: 256mi
         ports:
           - containerPort: 3000
