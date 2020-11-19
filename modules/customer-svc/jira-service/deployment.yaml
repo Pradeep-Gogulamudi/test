@@ -20,7 +20,11 @@ spec:
         resources:
           requests: 
             cpu: 150m
+<<<<<<< HEAD
             memory: 256Mi
+=======
+            memory: 256mi
+>>>>>>> Eduted resrouces
         ports:
           - containerPort: 3000
         env:

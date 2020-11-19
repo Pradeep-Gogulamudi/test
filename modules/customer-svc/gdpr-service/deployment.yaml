@@ -18,8 +18,9 @@ spec:
       - image: gdpr-service
         name: gdpr-service
         resources:
-          requests: 150m
-          memory: 256mi
+          requests: 
+            cpu: 150m
+            memory: 256mi
         ports:
           - containerPort: 3000
         env:
