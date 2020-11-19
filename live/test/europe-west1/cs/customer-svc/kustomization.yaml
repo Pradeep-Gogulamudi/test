@@ -40,3 +40,6 @@ images:
 - name: permissions-service
   newName: gcr.io/vdxl-mgmt-01/permissions-service
   newTag: "v0.1"
+- name: firestore-backup
+  newName: gcr.io/vdxl-mgmt-01/firestore-backup
+  newTag: "0.1"
