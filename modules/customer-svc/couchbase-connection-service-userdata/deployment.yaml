@@ -19,8 +19,8 @@ spec:
         name: couchbase-userdata-service
         resources:
           requests:
-          cpu: 150m
-          memory: 256mi
+            cpu: 150m
+            memory: 256mi
         ports:
           - containerPort: 3000
         env:
