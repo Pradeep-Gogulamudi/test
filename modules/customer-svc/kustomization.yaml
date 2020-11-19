@@ -4,12 +4,8 @@ resources:
   - ns.yaml
   - sa.yaml
   - ingest-access.yaml
-<<<<<<< HEAD
-  #- chatbot-service
-=======
   - firestore-backups.yaml
-  - chatbot-service
->>>>>>> Added firestore backup config
+  #- chatbot-service
   - couchbase-connection-service-my-vidaxl
   - couchbase-connection-service-userdata
   - elasticsearch-connection-service
