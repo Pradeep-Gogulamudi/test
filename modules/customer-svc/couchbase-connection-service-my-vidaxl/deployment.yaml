@@ -19,8 +19,8 @@ spec:
         name: couchbase-myvidaxl-service
         resources:
           requests: 
-          cpu: 150m
-          memory: 256Mi
+            cpu: 150m
+            memory: 256Mi
         ports:
           - containerPort: 3000
         env:
