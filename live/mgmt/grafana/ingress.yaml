@@ -5,16 +5,18 @@ metadata:
   namespace: grafana
 spec:
   entryPoints:
-  - web
+    - web
   routes:
-  - kind: Rule
-    match: Host(`grafana.vdxl.cts-gcp.com`) && PathPrefix(`/`)
-    middlewares:
-    - name: https-only
-      namespace: default
-    services:
-    - name: grafana
-      port: 3000
+    - kind: Rule
+      match: Host(`grafana.vdxl.cts-gcp.com`) && PathPrefix(`/`)
+      middlewares:
+        - name: https-only
+          namespace: default
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: grafana
+          port: 3000
 ---
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
@@ -23,13 +25,16 @@ metadata:
   namespace: grafana
 spec:
   entryPoints:
-  - websecure
+    - websecure
   routes:
-  - kind: Rule
-    match: Host(`grafana.vdxl.cts-gcp.com`) && PathPrefix(`/`)
-    services:
-    - name: grafana
-      port: 3000
+    - kind: Rule
+      match: Host(`grafana.vdxl.cts-gcp.com`) && PathPrefix(`/`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: grafana
+          port: 3000
   tls:
     secretName: grafana-cert
 ---
@@ -45,4 +50,4 @@ spec:
     kind: ClusterIssuer
   commonName: grafana.vdxl.cts-gcp.com
   dnsNames:
-  - grafana.vdxl.cts-gcp.com
+    - grafana.vdxl.cts-gcp.com
