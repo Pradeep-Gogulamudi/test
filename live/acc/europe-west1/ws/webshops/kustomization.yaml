@@ -2,59 +2,59 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
 resources:
-  - ../../../../../modules/webshops
-  - config
-  - ingress
+- ../../../../../modules/webshops
+- config
+- ingress
 
 images:
-  - name: auctions-service
-    newName: gcr.io/vdxl-mgmt-01/auctions-service
-    newTag: 8ae2dfaa8f8c2b4b0a6ef68485f160e3602ec94c
-  - name: bestsellers-service
-    newName: gcr.io/vdxl-mgmt-01/bestsellers-service
-    newTag: 66ada28b04e1507cc4aee96b7d01348815944384
-  - name: customers-service
-    newName: gcr.io/vdxl-mgmt-01/customers-service
-    newTag: test
-  - name: gce-proxy
-    newName: gcr.io/cloudsql-docker/gce-proxy
-    newTag: 1.18.0
-  - name: onsite-search-service
-    newName: gcr.io/vdxl-mgmt-01/onsite-search-service
-    newTag: 098255c506117d681db80af821ac777347559765
-  - name: product-offers-service
-    newName: gcr.io/vdxl-mgmt-01/product-offers-service
-    newTag: test
-  - name: reviews-service
-    newName: gcr.io/vdxl-mgmt-01/kiyoh-reviews-service
-    newTag: aec2fe4d8b7e208336bd80b76bcecb7f8b26f4a4
-  - name: sdo-service
-    newName: gcr.io/vdxl-mgmt-01/sdo-service
-    newTag: 97e5e6d1b1a4e26d311e791c5da69e2a136a9caf
-  - name: solr-service
-    newName: gcr.io/vdxl-mgmt-01/solr-service
-    newTag: dfb08795d8dfd0fcaae4cfc8bcde72c61c387eea
-  - name: varnish
-    newName: gcr.io/vdxl-mgmt-01/varnish
-    newTag: 6.4.0-alpine-dynamic
-  - name: varnish-exporter
-    newName: gcr.io/vdxl-mgmt-01/varnish-exporter
-    newTag: 1.5.2
-  - name: webshops-app
-    newName: gcr.io/vdxl-mgmt-01/webshops-app
-    newTag: 720ea11e2de6ef32f14f7a7eabdca3b495fc14b9
-  - name: webshops-app-service
-    newName: gcr.io/vdxl-mgmt-01/webshops-app-service
-    newTag: ac967f06183f2ad28dbb1322eacba98ede824753
-  - name: webshops-varnish
-    newName: gcr.io/vdxl-mgmt-01/webshops-varnish
-    newTag: feaec34c4d56afb26285f18f2cd50972c279f60b
-  - name: webshops-verification-service
-    newName: gcr.io/vdxl-mgmt-01/placeholder-app
-    newTag: latest
-  - name: webstore-settings-service
-    newName: gcr.io/vdxl-mgmt-01/webstore-settings-service
-    newTag: 90139a4487d22f502a85123d170cf67ed3534a49
+- name: auctions-service
+  newName: gcr.io/vdxl-mgmt-01/auctions-service
+  newTag: 8ae2dfaa8f8c2b4b0a6ef68485f160e3602ec94c
+- name: bestsellers-service
+  newName: gcr.io/vdxl-mgmt-01/bestsellers-service
+  newTag: 66ada28b04e1507cc4aee96b7d01348815944384
+- name: customers-service
+  newName: gcr.io/vdxl-mgmt-01/customers-service
+  newTag: test
+- name: gce-proxy
+  newName: gcr.io/cloudsql-docker/gce-proxy
+  newTag: 1.18.0
+- name: onsite-search-service
+  newName: gcr.io/vdxl-mgmt-01/onsite-search-service
+  newTag: 098255c506117d681db80af821ac777347559765
+- name: product-offers-service
+  newName: gcr.io/vdxl-mgmt-01/product-offers-service
+  newTag: test
+- name: reviews-service
+  newName: gcr.io/vdxl-mgmt-01/kiyoh-reviews-service
+  newTag: aec2fe4d8b7e208336bd80b76bcecb7f8b26f4a4
+- name: sdo-service
+  newName: gcr.io/vdxl-mgmt-01/sdo-service
+  newTag: 97e5e6d1b1a4e26d311e791c5da69e2a136a9caf
+- name: solr-service
+  newName: gcr.io/vdxl-mgmt-01/solr-service
+  newTag: dfb08795d8dfd0fcaae4cfc8bcde72c61c387eea
+- name: varnish
+  newName: gcr.io/vdxl-mgmt-01/varnish
+  newTag: 6.4.0-alpine-dynamic
+- name: varnish-exporter
+  newName: gcr.io/vdxl-mgmt-01/varnish-exporter
+  newTag: 1.5.2
+- name: webshops-app
+  newName: gcr.io/vdxl-mgmt-01/webshops-app
+  newTag: 720ea11e2de6ef32f14f7a7eabdca3b495fc14b9
+- name: webshops-app-service
+  newName: gcr.io/vdxl-mgmt-01/webshops-app-service
+  newTag: ac967f06183f2ad28dbb1322eacba98ede824753
+- name: webshops-varnish
+  newName: gcr.io/vdxl-mgmt-01/webshops-varnish
+  newTag: feaec34c4d56afb26285f18f2cd50972c279f60b
+- name: webshops-verification-service
+  newName: gcr.io/vdxl-mgmt-01/placeholder-app
+  newTag: latest
+- name: webstore-settings-service
+  newName: gcr.io/vdxl-mgmt-01/webstore-settings-service
+  newTag: 3cf982c5e9ca1b33a65a883b0d3e5b36bfa401c3
 
 commonLabels:
   domain: webshops
@@ -62,35 +62,35 @@ commonLabels:
   region: europe-west1
 
 patches:
-  - path: patches/serviceaccount.yaml
-    target:
-      kind: ServiceAccount
-      name: webshops
-  - path: patches/webshops-app-service.yaml
-    target:
-      kind: Deployment
-      name: webshops-app-service
-  - path: patches/onsite-search-service.yaml
-    target:
-      kind: Deployment
-      name: onsite-search-service
-  - path: patches/webstore-settings-service.yaml
-    target:
-      kind: Deployment
-      name: webstore-settings-service
-  - path: patches/auctions-service.yaml
-    target:
-      kind: Deployment
-      name: auctions-service
-  - path: patches/bestsellers-service.yaml
-    target:
-      kind: Deployment
-      name: bestsellers-service
-  - path: patches/sdo-service.yaml
-    target:
-      kind: Deployment
-      name: sdo-service
-  - path: patches/reviews-service.yaml
-    target:
-      kind: Deployment
-      name: reviews-service
+- path: patches/serviceaccount.yaml
+  target:
+    kind: ServiceAccount
+    name: webshops
+- path: patches/webshops-app-service.yaml
+  target:
+    kind: Deployment
+    name: webshops-app-service
+- path: patches/onsite-search-service.yaml
+  target:
+    kind: Deployment
+    name: onsite-search-service
+- path: patches/webstore-settings-service.yaml
+  target:
+    kind: Deployment
+    name: webstore-settings-service
+- path: patches/auctions-service.yaml
+  target:
+    kind: Deployment
+    name: auctions-service
+- path: patches/bestsellers-service.yaml
+  target:
+    kind: Deployment
+    name: bestsellers-service
+- path: patches/sdo-service.yaml
+  target:
+    kind: Deployment
+    name: sdo-service
+- path: patches/reviews-service.yaml
+  target:
+    kind: Deployment
+    name: reviews-service
