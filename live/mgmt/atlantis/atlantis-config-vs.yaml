@@ -10,12 +10,6 @@ spec:
   kvVersion: 1
 
   data:
-    - name: id_rsa
-      key: secret/atlantis/ssh
-      property: id_rsa
-    - name: id_rsa.pub
-      key: secret/atlantis/ssh
-      property: id_rsa.pub
     - name: ATLANTIS_BITBUCKET_TOKEN
       key: secret/atlantis/config
       property: ATLANTIS_BITBUCKET_TOKEN
