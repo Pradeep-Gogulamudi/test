@@ -6,5 +6,6 @@ resources:
   - prometheus.yaml
   - alertmanager.yaml
   - traefik-internal.yaml
+  - external-secrets.yaml
 
 namespace: argocd
