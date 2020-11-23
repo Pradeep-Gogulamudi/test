@@ -62,7 +62,7 @@ spec:
             - name: ATLANTIS_BITBUCKET_WEBHOOK_SECRET
               valueFrom:
                 secretKeyRef:
-                  name: atlantis-secret
+                  name: atlantis-config
                   key: ATLANTIS_BITBUCKET_WEBHOOK_SECRET
             - name: ATLANTIS_BITBUCKET_USER
               valueFrom:
@@ -72,7 +72,7 @@ spec:
             - name: ATLANTIS_BITBUCKET_TOKEN
               valueFrom:
                 secretKeyRef:
-                  name: atlantis-secret
+                  name: atlantis-config
                   key: ATLANTIS_BITBUCKET_TOKEN
           envFrom:
             - configMapRef:
@@ -86,7 +86,7 @@ spec:
         - name: sshkeys
           secret:
             defaultMode: 0600
-            secretName: atlantis-ssh-secret
+            secretName: atlantis-ssh
   volumeClaimTemplates:
     - metadata:
         name: atlantis-data
