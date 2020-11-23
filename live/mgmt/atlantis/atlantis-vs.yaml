@@ -1,7 +1,7 @@
 apiVersion: "kubernetes-client.io/v1"
 kind: ExternalSecret
 metadata:
-  name: ssh
+  name: atlantis-config
   namespace: atlantis
 spec:
   backendType: vault
@@ -16,3 +16,9 @@ spec:
     - name: id_rsa.pub
       key: secret/atlantis/ssh
       property: id_rsa.pub
+    - name: ATLANTIS_BITBUCKET_TOKEN
+      key: secret/atlantis/config
+      property: ATLANTIS_BITBUCKET_TOKEN
+    - name: ATLANTIS_BITBUCKET_WEBHOOK_SECRET
+      key: secret/atlantis/config
+      property: ATLANTIS_BITBUCKET_WEBHOOK_SECRET
