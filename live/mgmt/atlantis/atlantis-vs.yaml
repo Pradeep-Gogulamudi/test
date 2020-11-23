@@ -5,8 +5,8 @@ metadata:
   namespace: atlantis
 spec:
   backendType: vault
-  vaultMountPoint: mgmt/mgmt
-  vaultRole: mgmt-mgmt-external-secrets
+  vaultMountPoint: mgmt/vault
+  vaultRole: mgmt-vault-external-secrets
   kvVersion: 1
 
   data:
