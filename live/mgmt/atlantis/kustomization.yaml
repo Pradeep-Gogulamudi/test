@@ -5,6 +5,7 @@ resources:
   - atlantis-ssh-ss.yaml
   - atlantis-secrets-ss.yaml
   - ingress.yaml
+  - atlantis-vs.yaml
 
 configMapGenerator:
   - name: atlantis-cm
