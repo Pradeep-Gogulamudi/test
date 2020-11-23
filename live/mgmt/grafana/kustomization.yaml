@@ -1,9 +1,10 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
-- ../../../modules/grafana/
-- configmap.yaml
-- ingress.yaml
+  - ../../../modules/grafana/
+  - configmap.yaml
+  - ingress.yaml
+  - grafana-users-vs.yaml
 
 generatorOptions:
   disableNameSuffixHash: true
@@ -13,14 +14,14 @@ generatorOptions:
 #   - dashboard-nodes.json
 
 patches:
-- path: sa-patch.yaml
-  target:
-    kind: ServiceAccount
-    name: grafana
-- path: ss-patch.yaml
-  target:
-    kind: StatefulSet
-    name: grafana
+  - path: sa-patch.yaml
+    target:
+      kind: ServiceAccount
+      name: grafana
+  - path: ss-patch.yaml
+    target:
+      kind: StatefulSet
+      name: grafana
 
 commonLabels:
   domain: mgmt
@@ -28,6 +29,6 @@ commonLabels:
   region: europe-west1
 
 images:
-- name: grafana
-  newName: docker.io/grafana/grafana
-  newTag: 7.1.0
+  - name: grafana
+    newName: docker.io/grafana/grafana
+    newTag: 7.1.0
