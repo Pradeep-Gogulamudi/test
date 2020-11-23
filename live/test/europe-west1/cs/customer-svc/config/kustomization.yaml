@@ -3,4 +3,4 @@ kind: Kustomization
 
 resources:
 - env-cm.yaml
-- firebase-backups-cm.yaml
+- firestore-backups-cm.yaml
