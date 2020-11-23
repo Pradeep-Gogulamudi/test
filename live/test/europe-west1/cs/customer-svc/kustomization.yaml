@@ -3,6 +3,8 @@ kind: Kustomization
 resources:
 - ../../../../../modules/customer-svc
 - config
+- secrets
+
 
 commonLabels:
   domain: customer-svc

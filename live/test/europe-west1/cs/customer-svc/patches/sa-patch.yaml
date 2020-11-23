@@ -4,4 +4,4 @@ metadata:
   name: customer-svc
   namespace: customer-svc
   annotations:
-    iam.gke.io/gcp-service-account: customer-svc-europe-west1@vdxl-test-shared-ws-01.iam.gserviceaccount.com 
+    iam.gke.io/gcp-service-account: customer-svc-europe-west1@vdxl-test-shared-cs-01.iam.gserviceaccount.com 
