@@ -25,6 +25,16 @@ spec:
           env:
             - name: GF_INSTALL_PLUGINS
               value: "grafana-piechart-panel,btplc-status-dot-panel"
+            - name: GF_SECURITY_ADMIN_USER
+              valueFrom:
+                secretKeyRef:
+                  name: grafana-users
+                  key: GF_SECURITY_ADMIN_USER
+            - name: GF_SECURITY_ADMIN_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: grafana-users
+                  key: GF_SECURITY_ADMIN_PASSWORD
           volumeMounts:
             - name: config
               mountPath: "/etc/grafana/"
