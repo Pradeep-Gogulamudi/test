@@ -3,8 +3,8 @@ kind: Deployment
 metadata:
   labels: &labels
     domain: customer-svc
-    app: elasticsearch-service
-  name: elasticsearch-service
+    app: elasticsearch-db-service
+  name: elasticsearch-db-service
   namespace: customer-svc
 spec:
   replicas: 1
@@ -15,8 +15,8 @@ spec:
       labels: *labels
     spec:
       containers:
-      - image: elasticsearch-service
-        name: elasticsearch-service
+      - image: elasticsearch-db-service
+        name: elasticsearch-db-service
         resources:
           requests: 
             cpu: 150m

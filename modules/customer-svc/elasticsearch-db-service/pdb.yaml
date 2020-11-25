@@ -1,13 +1,13 @@
 apiVersion: "policy/v1beta1"
 kind: PodDisruptionBudget
 metadata:
-  name: elasticsearch-service
+  name: elasticsearch-db-service
   namespace: customer-svc
   labels:
-    app: elasticsearch-service
+    app: elasticsearch-db-service
 
 spec:
   selector:
     matchLabels:
-      app: elasticsearch-service
+      app: elasticsearch-db-service
   maxUnavailable: 1

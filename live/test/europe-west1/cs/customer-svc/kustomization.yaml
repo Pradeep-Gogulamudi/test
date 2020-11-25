@@ -4,18 +4,12 @@ resources:
 - ../../../../../modules/customer-svc
 - config
 - secrets
-
+- patches
 
 commonLabels:
   domain: customer-svc
   env: test
   region: europe-west1
-
-patches:
-- path: patches/sa-patch.yaml
-  target:
-    kind: ServiceAccount
-    name: customer-svc
 
 images:
 - name: jira-service
@@ -45,3 +39,6 @@ images:
 - name: firestore-backup
   newName: gcr.io/vdxl-mgmt-01/firestore-backup
   newTag: "0.1"
+- name: elasticsearch-db-service
+  newName: gcr.io/vdxl-mgmt-01/elasticsearch-db-service
+  newTag: "testing"

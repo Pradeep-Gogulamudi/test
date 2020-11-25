@@ -2,9 +2,9 @@ apiVersion: v1
 kind: Service
 metadata:
   labels:
-    app: elasticsearch-service
+    app: elasticsearch-db-service
     domain: customer-svc
-  name: elasticsearch-service
+  name: elasticsearch-db-service
   namespace: customer-svc
 spec:
   type: NodePort
@@ -13,4 +13,4 @@ spec:
       targetPort: 3000
   selector:
     domain: customer-svc
-    app: elasticsearch-service
+    app: elasticsearch-db-service

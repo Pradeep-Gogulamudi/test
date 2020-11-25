@@ -8,7 +8,7 @@ resources:
   #- chatbot-service
   - couchbase-connection-service-my-vidaxl
   - couchbase-connection-service-userdata
-  - elasticsearch-connection-service
+  - elasticsearch-db-service
   #- gdpr-service
   - jira-service
   #- mirakl-service
