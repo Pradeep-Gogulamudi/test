@@ -4,7 +4,16 @@ resources:
 - ../../../../../modules/customer-svc
 - config
 - secrets
-- patches
+
+patches:
+- path: patches/sa-patch.yaml
+  target:
+    kind: ServiceAccount
+    name: customer-svc
+- path: patches/elasticsearch-db-service.yaml
+  target:
+    kind: Deployment
+    name: elasticsearch-db-service
 
 commonLabels:
   domain: customer-svc

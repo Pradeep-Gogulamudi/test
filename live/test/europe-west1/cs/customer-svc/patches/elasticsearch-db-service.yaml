@@ -1,20 +1,19 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: elasticsearch-db-service
-  namespace: customer-svc
+  name: not-important
 spec:
   template:
     spec:
       containers:
         - name: elasticsearch-db-service
           volumeMounts:
-          - name: config
-            mountPath: "/app/config"
-            subPath: test.json
+            - name: config
+              mountPath: "/app/config"
+              subPath: test.json
       volumes:
-      - name: config
-        secret: 
-          secretName: elasticsearch-db-service
+        - name: config
+          secret: 
+            secretName: elasticsearch-db-service
         
         
