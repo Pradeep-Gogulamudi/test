@@ -7,15 +7,23 @@ spec:
     metadata:
       annotations:
         vault.hashicorp.com/auth-path: "auth/prod/ws"
+        #vault.hashicorp.com/tls-skip-verify: "true"
         vault.hashicorp.com/tls-secret: "vault-tls"
         vault.hashicorp.com/ca-cert: "/vault/tls/ca.crt"
         vault.hashicorp.com/agent-inject: "true"
         vault.hashicorp.com/role: "prod-ws-webshops"
         vault.hashicorp.com/agent-pre-populate-only: "true"
         vault.hashicorp.com/agent-inject-secret-prod.json: "secret/webshops/prod/reviews-service"
-        vault.hashicorp.com/secret-volume-path-prod.json: "/app/src/config"
-        vault.hashicorp.com/agent-inject-file-prod.json: "prod.json"
         vault.hashicorp.com/agent-inject-template-prod.json: |
           {{- with secret "secret/webshops/prod/reviews-service" }}
             {{.Data.config}}
           {{- end}}
+    spec:
+      containers:
+        - name: reviews-service
+          args:
+            [
+              "/bin/sh",
+              "-c",
+              "cp /vault/secrets/prod.json /app/src/config/ && npm start",
+            ]
