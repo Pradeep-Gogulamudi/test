@@ -21,9 +21,9 @@ spec:
     spec:
       containers:
         - name: reviews-service
-          args:
+          command:
             [
               "/bin/sh",
               "-c",
-              "cp /vault/secrets/prod.json /app/src/config/ && npm start",
+              "cp /vault/secrets/prod.json /app/src/config/ && sleep 5 && npm start",
             ]
