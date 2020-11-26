@@ -58,6 +58,10 @@ route:
         - match:
             severity: "critical"
           receiver: pagerduty-mgmt
+    # test/acc ws alerts
+    - match_re:
+        env: "test|acc"
+      receiver: vida-slack-ws
 
 inhibit_rules:
   - source_match:
