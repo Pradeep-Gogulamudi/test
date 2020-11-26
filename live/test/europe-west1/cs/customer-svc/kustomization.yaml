@@ -4,6 +4,7 @@ resources:
 - ../../../../../modules/customer-svc
 - config
 - secrets
+- ingress
 
 patches:
 - path: patches/sa-patch.yaml
