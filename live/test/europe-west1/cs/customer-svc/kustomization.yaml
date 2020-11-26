@@ -22,6 +22,14 @@ patches:
   target:
     kind: Deployment
     name: user-data-couchbase-service
+- path: patches/sap-service.yaml
+  target:
+    kind: Deployment
+    name: sap-service
+- path: patches/tracking-service.yaml
+  target:
+    kind: Deployment
+    name: tracking-service
 
 commonLabels:
   domain: customer-svc
