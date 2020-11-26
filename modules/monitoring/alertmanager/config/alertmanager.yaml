@@ -61,6 +61,8 @@ route:
     # test/acc ws alerts
     - match_re:
         env: "test|acc"
+        severity: "warning|critical"
+        kuberetes_namespace: "webshops"
       receiver: vida-slack-ws
 
 inhibit_rules:
