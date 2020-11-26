@@ -15,11 +15,11 @@ spec:
         app.kubernetes.io/name: argocd-notifications-controller
     spec:
       containers:
-      - command:
-        - /app/argocd-notifications
-        - controller
-        image: argoprojlabs/argocd-notifications:latest
-        imagePullPolicy: Always
-        name: argocd-notifications-controller
-        workingDir: /app
+        - command:
+            - /app/argocd-notifications
+            - controller
+          image: argoprojlabs/argocd-notifications:v0.7.0
+          imagePullPolicy: Always
+          name: argocd-notifications-controller
+          workingDir: /app
       serviceAccountName: argocd-notifications-controller
