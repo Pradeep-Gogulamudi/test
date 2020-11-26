@@ -13,15 +13,15 @@ patches:
 - path: patches/elasticsearch-db-service.yaml
   target:
     kind: Deployment
-    name: myvidaxl-couchbase-service
+    name: elasticsearch-db-service
 - path: patches/myvidaxl-couchbase-service.yaml
   target:
     kind: Deployment
-    name: user-data-couchbase-service
+    name: myvidaxl-couchbase-service
 - path: patches/user-data-couchbase-service.yaml
   target:
     kind: Deployment
-    name: elasticsearch-db-service
+    name: user-data-couchbase-service
 
 commonLabels:
   domain: customer-svc
