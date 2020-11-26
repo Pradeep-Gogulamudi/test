@@ -17,6 +17,11 @@ receivers:
   - name: pagerduty-search
     pagerduty_configs:
       - service_key: 06758fb386f946b8a3a87486730e653c
+  - name: vida-slack-ws
+    slack_configs:
+      - send_resolved: true
+        api_url: "https://hooks.slack.com/services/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"
+        channel: "#bt-shops-alerts"
   - name: blackhole
 route:
   group_by: ["alertname", "kuberetes_namespace"]
@@ -41,7 +46,11 @@ route:
         - match:
             severity: "critical"
             kuberetes_namespace: "webshops"
+            continue: true
           receiver: pagerduty-ws
+        - match:
+            kuberetes_namespace: "webshops"
+          receiver: vida-slack-ws
         - match:
             severity: "critical"
             kuberetes_namespace: "search"
