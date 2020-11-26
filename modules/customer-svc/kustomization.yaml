@@ -6,8 +6,8 @@ resources:
   - ingest-access.yaml
   - firestore-backups.yaml
   #- chatbot-service
-  - couchbase-connection-service-my-vidaxl
-  - couchbase-connection-service-userdata
+  - myvidaxl-couchbase-service
+  - user-data-couchbase-service
   - elasticsearch-db-service
   #- gdpr-service
   - jira-service

@@ -3,8 +3,8 @@ kind: Deployment
 metadata:
   labels: &labels
     domain: customer-svc
-    app: couchbase-userdata-service
-  name: couchbase-userdata-service
+    app: myvidaxl-couchbase-service
+  name: myvidaxl-couchbase-service
   namespace: customer-svc
 spec:
   replicas: 1
@@ -15,10 +15,10 @@ spec:
       labels: *labels
     spec:
       containers:
-      - image: couchbase-userdata-service
-        name: couchbase-userdata-service
+      - image: myvidaxl-couchbase-service
+        name: myvidaxl-couchbase-service
         resources:
-          requests:
+          requests: 
             cpu: 150m
             memory: 256Mi
         ports:

@@ -59,4 +59,10 @@ images:
   newTag: "0.1"
 - name: elasticsearch-db-service
   newName: gcr.io/vdxl-mgmt-01/elasticsearch-db-service
-  newTag: "testing"
+  newTag: "0.1"
+- name: myvidaxl-couchbase-service
+  newName: gcr.io/vdxl-mgmt-01/myvidaxl-couchbase-service
+  newTag: "0.1"
+- name: user-data-couchbase-service
+  newName: gcr.io/vdxl-mgmt-01/user-data-couchbase-service
+  newTag: "0.1"

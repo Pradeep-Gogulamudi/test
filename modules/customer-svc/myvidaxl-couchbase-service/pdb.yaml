@@ -1,13 +1,13 @@
 apiVersion: "policy/v1beta1"
 kind: PodDisruptionBudget
 metadata:
-  name: couchbase-userdata-service
+  name: myvidaxl-couchbase-service
   namespace: customer-svc
   labels:
-    app: couchbase-userdata-service
+    app: myvidaxl-couchbase-service
 
 spec:
   selector:
     matchLabels:
-      app: couchbase-userdata-service
+      app: myvidaxl-couchbase-service
   maxUnavailable: 1
