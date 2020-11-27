@@ -31,6 +31,10 @@ patches:
   target:
     kind: Deployment
     name: tracking-service
+- path: patches/order-service.yaml
+  target:
+    kind: Deployment
+    name: order-service
 
 commonLabels:
   domain: customer-svc
@@ -74,3 +78,7 @@ images:
 - name: myvidaxl-couchbase-service
   newName: gcr.io/vdxl-mgmt-01/myvidaxl-couchbase-service
   newTag: "v0.1"
+- name: order-service
+  newName: gcr.io/vdxl-mgmt-01/order-service
+  newTag: "v0.1"
+  

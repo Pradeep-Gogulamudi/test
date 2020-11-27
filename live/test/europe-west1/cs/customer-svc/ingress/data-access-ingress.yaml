@@ -262,7 +262,7 @@ spec:
     - websecure
   routes:
     - kind: Rule
-      match: Host(`user-data-couchbase-test.vidaxl.org`) && PathPrefix(`/`)
+      match: Host(`user-data-couchbase-service-test.vidaxl.org`) && PathPrefix(`/`)
       middlewares:
         - name: ipwhitelist
           namespace: default
@@ -288,4 +288,62 @@ spec:
   commonName: user-data-couchbase-service-test.vidaxl.org
   dnsNames:
     - user-data-couchbase-service-test.vidaxl.org
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: order-service-http
+  namespace: customer-svc
+spec:
+  entryPoints:
+    - web
+  routes:
+    - kind: Rule
+      match: Host(`order-service-test.vidaxl.org`) && PathPrefix(`/`)
+      middlewares:
+        - name: https-only
+          namespace: default
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: order-service
+          passHostHeader: true
+          port: 80
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: order-service
+  namespace: customer-svc
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - kind: Rule
+      match: Host(`order-service-test.vidaxl.org`) && PathPrefix(`/`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: order-service
+          passHostHeader: true
+          port: 80
+  tls:
+    secretName: order-service-ingress
+    options:
+      name: tls13
+---
+apiVersion: cert-manager.io/v1alpha2
+kind: Certificate
+metadata:
+  name: order-service-ingress
+  namespace: customer-svc
+spec:
+  secretName: order-service-ingress
+  issuerRef:
+    name: letsencrypt-staging
+    kind: ClusterIssuer
+  commonName: order-service-test.vidaxl.org
+  dnsNames:
+    - order-service-test.vidaxl.org
 ...
