@@ -21,7 +21,7 @@ images:
   newTag: 1.18.0
 - name: onsite-search-service
   newName: gcr.io/vdxl-mgmt-01/onsite-search-service
-  newTag: 14e4f739e5ebdc563c7dc75d531e19a2289ad383
+  newTag: 90d24cb7b6b97600ed103b41b50901b5618d4ff2
 - name: product-offers-service
   newName: gcr.io/vdxl-mgmt-01/product-offers-service
   newTag: test
@@ -42,7 +42,7 @@ images:
   newTag: 1.5.2
 - name: webshops-app
   newName: gcr.io/vdxl-mgmt-01/webshops-app
-  newTag: 754c560c09b3309038700f4d599219242e0331dc
+  newTag: 2c92a8c9b2eb8c1cda72f56c4c7996c8d193bbce
 - name: webshops-app-service
   newName: gcr.io/vdxl-mgmt-01/webshops-app-service
   newTag: ea3325426dc6dec232632980d910632bc4b067f7
