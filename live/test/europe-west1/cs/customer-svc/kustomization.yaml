@@ -83,8 +83,8 @@ images:
 - name: miraki-service
   newName: gcr.io/vdxl-mgmt-01/miraki-service
   newTag: "v0.1"
-- name: permissions-service
-  newName: gcr.io/vdxl-mgmt-01/permissions-service
+- name: permission-service
+  newName: gcr.io/vdxl-mgmt-01/permission-service
   newTag: "v0.1"
 - name: firestore-backup
   newName: gcr.io/vdxl-mgmt-01/firestore-backup
