@@ -35,6 +35,10 @@ patches:
   target:
     kind: Deployment
     name: order-service
+- path: patches/order-portal.yaml
+  target:
+    kind: Deployment
+    name: order-portal
 
 commonLabels:
   domain: customer-svc
@@ -80,5 +84,8 @@ images:
   newTag: "v0.1"
 - name: order-service
   newName: gcr.io/vdxl-mgmt-01/order-service
+  newTag: "v0.1"
+- name: order-portal
+  newName: gcr.io/vdxl-mgmt-01/order-portal
   newTag: "v0.1"
   

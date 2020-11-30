@@ -13,7 +13,7 @@ resources:
   - jira-service
   #- mirakl-service
   #- mirakl-old-service  
-  #- nexus
+  - order-portal
   #- nexus-service
   #- order-memos-service
   - order-service

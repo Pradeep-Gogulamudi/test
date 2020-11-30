@@ -3,8 +3,8 @@ kind: Deployment
 metadata:
   labels: &labels
     domain: customer-svc
-    app: nexus-service
-  name: nexus-service
+    app: order-portal
+  name: order-portal
   namespace: customer-svc
 spec:
   replicas: 1
@@ -15,14 +15,17 @@ spec:
       labels: *labels
     spec:
       containers:
-      - image: nexus-service
-        name: nexus-service
+      - image: order-portal
+        name: order-portal
         resources:
           requests: 
             cpu: 150m
             memory: 256Mi
         ports:
-          - containerPort: 3000
+          - containerPort: 80
+            name: http
+          - containerPort: 9001
+            name: websocket
         env:
           - name: NODE_ENV
             valueFrom:
@@ -34,17 +37,3 @@ spec:
             operator: "Equal"
             value: "true"
             effect: "NoSchedule"
-        livenessProbe:
-            httpGet:
-              port: 3000
-              path: /v1/status
-            initialDelaySeconds: 30
-            periodSeconds: 30
-            timeoutSeconds: 5
-        readinessProbe:
-          httpGet:
-            port: 3000
-            path: /v1/status
-          initialDelaySeconds: 15
-          periodSeconds: 30
-          timeoutSeconds: 5
