@@ -29,11 +29,6 @@ spec:
               configMapKeyRef:
                 name: env-cm
                 key: NODE_ENV
-        tolerations:
-          - key: "customer-svc"
-            operator: "Equal"
-            value: "true"
-            effect: "NoSchedule"
         livenessProbe:
             httpGet:
               port: 3000
@@ -48,3 +43,11 @@ spec:
           initialDelaySeconds: 15
           periodSeconds: 30
           timeoutSeconds: 5
+      nodeSelector:
+        domain: customer-svc
+      tolerations:
+        - key: "customer-svc"
+          operator: "Equal"
+          value: "true"
+          effect: "NoSchedule" 
+    
