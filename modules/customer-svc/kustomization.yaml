@@ -5,7 +5,7 @@ resources:
   - sa.yaml
   - ingest-access.yaml
   - firestore-backups.yaml
-  #- chatbot-service
+  - chatbot-service
   - myvidaxl-couchbase-service
   - user-data-couchbase-service
   - elasticsearch-db-service
