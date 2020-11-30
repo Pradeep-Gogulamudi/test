@@ -32,8 +32,10 @@ spec:
               configMapKeyRef:
                 name: env-cm
                 key: NODE_ENV
-        tolerations:
-          - key: "customer-svc"
-            operator: "Equal"
-            value: "true"
-            effect: "NoSchedule"
+      nodeSelector:
+        domain: customer-svc
+      tolerations:
+        - key: "customer-svc"
+          operator: "Equal"
+          value: "true"
+          effect: "NoSchedule" 
