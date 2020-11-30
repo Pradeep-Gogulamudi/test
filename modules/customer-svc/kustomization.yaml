@@ -9,7 +9,7 @@ resources:
   - myvidaxl-couchbase-service
   - user-data-couchbase-service
   - elasticsearch-db-service
-  #- gdpr-service
+  - gdpr-service
   - jira-service
   #- mirakl-service
   #- mirakl-old-service  

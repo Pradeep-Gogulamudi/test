@@ -39,6 +39,11 @@ patches:
   target:
     kind: Deployment
     name: chatbot-service
+- path: patches/gdpr-service.yaml
+  target: 
+    kind: Deployment
+    name: gdpr-service
+
 
 commonLabels:
   domain: customer-svc
@@ -88,4 +93,6 @@ images:
 - name: chatbot-service
   newName: gcr.io/vdxl-mgmt-01/chatbot-service
   newTag: "v0.1"
-  
+- name: gdpr-service
+  newName: gcr.io/vdxl-mgmt-01/gdpr-service
+  newTag: "v0.1"
