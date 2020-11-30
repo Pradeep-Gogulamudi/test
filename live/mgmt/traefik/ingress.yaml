@@ -5,17 +5,17 @@ metadata:
   namespace: vault
 spec:
   entryPoints:
-  - web
+    - web
   routes:
-  - kind: Rule
-    match: Host(`vault.vdxl.cts-gcp.com`) && PathPrefix(`/`)
-    middlewares:
-    - name: https-only
-      namespace: default
-    services:
-    - name: vault
-      namespace: vault
-      port: 443
+    - kind: Rule
+      match: Host(`cts-hcv.vidaxl.beer`) && PathPrefix(`/`)
+      middlewares:
+        - name: https-only
+          namespace: default
+      services:
+        - name: vault
+          namespace: vault
+          port: 443
 ---
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
@@ -24,28 +24,27 @@ metadata:
   namespace: vault
 spec:
   entryPoints:
-  - websecure
+    - websecure
   routes:
-  - kind: Rule
-    match: Host(`vault.vdxl.cts-gcp.com`) && PathPrefix(`/`)
-    services:
-    - name: vault
-      namespace: vault
-      port: 443
+    - kind: Rule
+      match: Host(`cts-hcv.vidaxl.beer`) && PathPrefix(`/`)
+      services:
+        - name: vault
+          namespace: vault
+          port: 443
   tls:
     secretName: vault-cert
 ---
 apiVersion: cert-manager.io/v1alpha2
 kind: Certificate
-metadata: 
+metadata:
   name: vault-cert
   namespace: vault
 spec:
   secretName: vault-cert
-  issuerRef: 
+  issuerRef:
     name: letsencrypt-prod
     kind: ClusterIssuer
-  commonName: vault.vdxl.cts-gcp.com
+  commonName: cts-hcv.vidaxl.beer
   dnsNames:
-  - vault.vdxl.cts-gcp.com
-    
+    - cts-hcv.vidaxl.beer
