@@ -89,7 +89,7 @@ images:
   newTag: "v0.1"
 - name: permission-service
   newName: gcr.io/vdxl-mgmt-01/permission-service
-  newTag: "v0.1"
+  newTag: "v0.2"
 - name: firestore-backup
   newName: gcr.io/vdxl-mgmt-01/firestore-backup
   newTag: "0.1"
