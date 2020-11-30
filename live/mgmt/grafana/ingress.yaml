@@ -8,7 +8,7 @@ spec:
     - web
   routes:
     - kind: Rule
-      match: Host(`grafana.vdxl.cts-gcp.com`) && PathPrefix(`/`)
+      match: Host(`cts-grafana.vidaxl.beer`) && PathPrefix(`/`)
       middlewares:
         - name: https-only
           namespace: default
@@ -28,7 +28,7 @@ spec:
     - websecure
   routes:
     - kind: Rule
-      match: Host(`grafana.vdxl.cts-gcp.com`) && PathPrefix(`/`)
+      match: Host(`cts-grafana.vidaxl.beer`) && PathPrefix(`/`)
       middlewares:
         - name: ipwhitelist
           namespace: default
@@ -48,6 +48,6 @@ spec:
   issuerRef:
     name: letsencrypt-prod
     kind: ClusterIssuer
-  commonName: grafana.vdxl.cts-gcp.com
+  commonName: cts-grafana.vidaxl.beer
   dnsNames:
-    - grafana.vdxl.cts-gcp.com
+    - cts-grafana.vidaxl.beer
