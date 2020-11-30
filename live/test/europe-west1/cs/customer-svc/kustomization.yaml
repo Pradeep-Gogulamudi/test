@@ -94,16 +94,12 @@ images:
 - name: order-service
   newName: gcr.io/vdxl-mgmt-01/order-service
   newTag: "v0.1"
-<<<<<<< HEAD
 - name: order-portal
   newName: gcr.io/vdxl-mgmt-01/order-portal
-  newTag: "v0.1"
-  
-=======
+  newTag: "v0.1" 
 - name: chatbot-service
   newName: gcr.io/vdxl-mgmt-01/chatbot-service
   newTag: "v0.1"
 - name: gdpr-service
   newName: gcr.io/vdxl-mgmt-01/gdpr-service
   newTag: "v0.1"
->>>>>>> eefe9575f828732adb6632873e658cae08621628
