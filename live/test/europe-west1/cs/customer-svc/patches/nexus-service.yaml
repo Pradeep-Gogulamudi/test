@@ -9,7 +9,7 @@ spec:
         - name: nexus-service
           volumeMounts:
             - name: config
-              mountPath: "/app/config/test.json"
+              mountPath: "/app/src/config/test.json"
               subPath: test.json
       volumes:
         - name: config
