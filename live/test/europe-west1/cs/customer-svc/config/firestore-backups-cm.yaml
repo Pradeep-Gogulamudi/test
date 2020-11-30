@@ -7,5 +7,5 @@
     labels:
       app: firestore
   data:
-    # COLLECTION_IDS: ""
+    # COLLECTION_IDS: "qpsReferences"
     BUCKET: gs://test-cs-firestore-backup/

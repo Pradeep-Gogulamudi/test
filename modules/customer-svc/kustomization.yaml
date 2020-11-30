@@ -5,11 +5,11 @@ resources:
   - sa.yaml
   - ingest-access.yaml
   - firestore-backups.yaml
-  #- chatbot-service
+  - chatbot-service
   - myvidaxl-couchbase-service
   - user-data-couchbase-service
   - elasticsearch-db-service
-  #- gdpr-service
+  - gdpr-service
   - jira-service
   #- mirakl-service
   #- mirakl-old-service  
