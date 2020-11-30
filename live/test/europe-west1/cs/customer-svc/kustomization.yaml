@@ -47,7 +47,10 @@ patches:
   target: 
     kind: Deployment
     name: gdpr-service
-
+- path: patches/nexus-service.yaml
+  target: 
+    kind: Deployment
+    name: nexus-service
 
 commonLabels:
   domain: customer-svc

@@ -14,7 +14,7 @@ resources:
   #- mirakl-service
   #- mirakl-old-service  
   - order-portal
-  #- nexus-service
+  - nexus-service
   #- order-memos-service
   - order-service
   #- order-status-tracking-backend-service

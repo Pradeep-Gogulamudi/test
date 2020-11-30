@@ -2,9 +2,9 @@ apiVersion: v1
 kind: Service
 metadata:
   labels:
-    app: nexus
+    app: nexus-service
     domain: customer-svc
-  name: nexus
+  name: nexus-service
   namespace: customer-svc
 spec:
   type: NodePort
@@ -13,4 +13,4 @@ spec:
       targetPort: 3000
   selector:
     domain: customer-svc
-    app: nexus
+    app: nexus-service

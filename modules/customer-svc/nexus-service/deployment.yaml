@@ -3,8 +3,8 @@ kind: Deployment
 metadata:
   labels: &labels
     domain: customer-svc
-    app: nexus
-  name: nexus
+    app: nexus-service
+  name: nexus-service
   namespace: customer-svc
 spec:
   replicas: 1
@@ -15,8 +15,8 @@ spec:
       labels: *labels
     spec:
       containers:
-      - image: nexus
-        name: nexus
+      - image: nexus-service
+        name: nexus-service
         resources:
           requests: 
             cpu: 150m
@@ -29,11 +29,6 @@ spec:
               configMapKeyRef:
                 name: env-cm
                 key: NODE_ENV
-        tolerations:
-          - key: "customer-svc"
-            operator: "Equal"
-            value: "true"
-            effect: "NoSchedule"        
         livenessProbe:
             httpGet:
               port: 3000
@@ -48,3 +43,10 @@ spec:
           initialDelaySeconds: 15
           periodSeconds: 30
           timeoutSeconds: 5
+      nodeSelector:
+        domain: customer-svc
+      tolerations:
+        - key: "customer-svc"
+          operator: "Equal"
+          value: "true"
+          effect: "NoSchedule" 
