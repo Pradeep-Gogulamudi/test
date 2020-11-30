@@ -35,6 +35,10 @@ patches:
   target:
     kind: Deployment
     name: order-service
+- path: patches/chatbot-service.yaml
+  target:
+    kind: Deployment
+    name: chatbot-service
 
 commonLabels:
   domain: customer-svc
@@ -80,5 +84,8 @@ images:
   newTag: "v0.1"
 - name: order-service
   newName: gcr.io/vdxl-mgmt-01/order-service
+  newTag: "v0.1"
+- name: chatbot-service
+  newName: gcr.io/vdxl-mgmt-01/chatbot-service
   newTag: "v0.1"
   
