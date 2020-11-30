@@ -55,6 +55,10 @@ patches:
   target: 
     kind: Deployment
     name: permission-service
+- path: patches/mirakl-service.yaml
+  target:
+    kind: Deployment
+    name: mirakl-service
 
 commonLabels:
   domain: customer-svc
@@ -112,4 +116,7 @@ images:
   newTag: "v0.1"
 - name: permission-service
   newName: gcr.io/vdxl-mgmt-01/permission
+  newTag: "v0.1"
+- name: mirakl-service
+  newName: gcr.io/vdxl-mgmt-01/mirakl-service
   newTag: "v0.1"

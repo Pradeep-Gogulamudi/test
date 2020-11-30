@@ -11,7 +11,7 @@ resources:
   - elasticsearch-db-service
   - gdpr-service
   - jira-service
-  #- mirakl-service
+  - mirakl-service
   #- mirakl-old-service  
   - order-portal
   - nexus-service
