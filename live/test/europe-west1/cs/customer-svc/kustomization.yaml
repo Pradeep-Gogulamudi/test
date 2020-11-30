@@ -51,6 +51,10 @@ patches:
   target: 
     kind: Deployment
     name: nexus-service
+- path: patches/permission-service.yaml
+  target: 
+    kind: Deployment
+    name: permission-service
 
 commonLabels:
   domain: customer-svc
@@ -105,4 +109,7 @@ images:
   newTag: "v0.1"
 - name: gdpr-service
   newName: gcr.io/vdxl-mgmt-01/gdpr-service
+  newTag: "v0.1"
+- name: permission-service
+  newName: gcr.io/vdxl-mgmt-01/permission
   newTag: "v0.1"
