@@ -63,6 +63,10 @@ patches:
   target:
     kind: Deployment
     name: old-mirakl-service
+- path: patches/order-memos-service.yaml
+  target:
+    kind: Deployment
+    name: order-memos-service
 
 commonLabels:
   domain: customer-svc
@@ -126,4 +130,7 @@ images:
   newTag: "v0.1"
 - name: old-mirakl-service
   newName: gcr.io/vdxl-mgmt-01/old-mirakl-service
+  newTag: "v0.1"
+- name: order-memos-service
+  newName: gcr.io/vdxl-mgmt-01/order-memos-service
   newTag: "v0.1"

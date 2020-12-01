@@ -15,7 +15,7 @@ resources:
   - old-mirakl-service  
   - order-portal
   - nexus-service
-  #- order-memos-service
+  - order-memos-service
   - order-service
   #- order-status-tracking-backend-service
   - permission-service
