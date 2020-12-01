@@ -3,8 +3,8 @@ kind: Deployment
 metadata:
   labels: &labels
     domain: customer-svc
-    app: mirakl-old-service
-  name: mirakl-old-service
+    app: old-mirakl-service
+  name: old-mirakl-service
   namespace: customer-svc
 spec:
   replicas: 1
@@ -15,8 +15,8 @@ spec:
       labels: *labels
     spec:
       containers:
-      - image: mirakl-old-service
-        name: mirakl-old-service
+      - image: old-mirakl-service
+        name: old-mirakl-service
         resources:
           requests: 
             cpu: 150m

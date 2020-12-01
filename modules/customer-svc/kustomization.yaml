@@ -12,7 +12,7 @@ resources:
   - gdpr-service
   - jira-service
   - mirakl-service
-  #- mirakl-old-service  
+  - mirakl-old-service  
   - order-portal
   - nexus-service
   #- order-memos-service

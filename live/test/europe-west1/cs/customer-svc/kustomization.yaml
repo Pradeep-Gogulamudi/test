@@ -59,6 +59,10 @@ patches:
   target:
     kind: Deployment
     name: mirakl-service
+- path: patches/old-mirakl-service.yaml
+  target:
+    kind: Deployment
+    name: old-mirakl-service
 
 commonLabels:
   domain: customer-svc
@@ -119,4 +123,7 @@ images:
   newTag: "v0.1"
 - name: mirakl-service
   newName: gcr.io/vdxl-mgmt-01/mirakl-service
+  newTag: "v0.1"
+- name: old-mirakl-service
+  newName: gcr.io/vdxl-mgmt-01/old-mirakl-service
   newTag: "v0.1"
