@@ -17,7 +17,7 @@ resources:
   - nexus-service
   - order-memos-service
   - order-service
-  #- order-status-tracking-backend-service
+  - order-status-tracking-backend
   - permission-service
   #- quality-images-portal
   #- quality-pictures-service
