@@ -71,6 +71,10 @@ patches:
   target:
     kind: Deployment
     name: order-status-tracking-backend
+- path: patches/tracking-portal.yaml
+  target:
+    kind: Deployment
+    name: tracking-portal
 
 commonLabels:
   domain: customer-svc
@@ -140,4 +144,7 @@ images:
   newTag: "v0.1"
 - name: order-status-tracking-backend
   newName: gcr.io/vdxl-mgmt-01/order-status-tracking-backend
+  newTag: "v0.1"
+- name: tracking-portal
+  newName: gcr.io/vdxl-mgmt-01/tracking-portal
   newTag: "v0.1"

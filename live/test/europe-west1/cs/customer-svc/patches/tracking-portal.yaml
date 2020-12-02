@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: not-important
+spec:
+  template:
+    spec:
+      containers:
+        - name: tracking-portal
+          volumeMounts:
+            - name: config
+              mountPath: "/app/config/test.js"
+              subPath: test.js
+      volumes:
+        - name: config
+          secret: 
+            secretName: tracking-portal
+        
+        
