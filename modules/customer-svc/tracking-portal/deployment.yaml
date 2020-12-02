@@ -3,8 +3,8 @@ kind: Deployment
 metadata:
   labels: &labels
     domain: customer-svc
-    app: tracking-portal-service
-  name: tracking-portal-service
+    app: tracking-portal
+  name: tracking-portal
   namespace: customer-svc
 spec:
   replicas: 1
@@ -15,8 +15,8 @@ spec:
       labels: *labels
     spec:
       containers:
-      - image: tracking-portal-service
-        name: tracking-portal-service
+      - image: tracking-portal
+        name: tracking-portal
         resources:
           requests: 
             cpu: 150m
