@@ -12,7 +12,7 @@ resources:
   - traefik-internal.yaml
   - prometheus.yaml
   - webshops.yaml
-  #- external-secrets.yaml
+  - external-secrets.yaml
 
 patches:
   - target:
