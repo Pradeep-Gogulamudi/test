@@ -12,6 +12,7 @@ resources:
   - nfs.yaml
   - traefik-internal.yaml
   - prometheus.yaml
+  - external-secrets.yaml
 
 patches:
   - target:
