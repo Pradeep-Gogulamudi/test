@@ -26,7 +26,7 @@ images:
   newName: gcr.io/vdxl-mgmt-01/product-offers-service
   newTag: test
 - name: reviews-service
-  newName: gcr.io/vdxl-mgmt-01/kiyoh-reviews-service
+  newName: gcr.io/vdxl-mgmt-01/reviews-service
   newTag: 03046e0d258e3a42612c0d4f44840a42f549b274
 - name: sdo-service
   newName: gcr.io/vdxl-mgmt-01/sdo-service
