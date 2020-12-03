@@ -4,18 +4,14 @@ metadata:
   name: not-important
 spec:
   template:
-    metadata:
-      annotations:
-        vault.hashicorp.com/auth-path: "auth/test/ws"
-        #vault.hashicorp.com/tls-skip-verify: "true"
-        vault.hashicorp.com/tls-secret: "vault-tls"
-        vault.hashicorp.com/ca-cert: "/vault/tls/ca.crt"
-        vault.hashicorp.com/agent-inject: "true"
-        vault.hashicorp.com/role: "test-ws-webshops"
-        vault.hashicorp.com/agent-pre-populate-only: "true"
-        vault.hashicorp.com/agent-inject-secret-test.json: "secret/webshops/test/sdo-service"
-        vault.hashicorp.com/secret-volume-path-test.json: "/app/src/config"
-        vault.hashicorp.com/agent-inject-template-test.json: |
-          {{- with secret "secret/webshops/test/sdo-service" }}
-            {{.Data.config}}
-          {{- end}}
+    spec:
+      containers:
+        - name: sdo-service
+          volumeMounts:
+            - name: config
+              mountPath: "/app/src/config/test.json"
+              subPath: test.json
+      volumes:
+        - name: config
+          secret: 
+            secretName: sdo-service
