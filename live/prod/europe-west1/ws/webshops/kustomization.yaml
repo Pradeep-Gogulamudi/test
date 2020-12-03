@@ -5,6 +5,7 @@ resources:
 - ../../../../../modules/webshops
 - config
 - ingress
+- secrets
 
 images:
 - name: auctions-service
