@@ -4,25 +4,14 @@ metadata:
   name: not-important
 spec:
   template:
-    metadata:
-      annotations:
-        vault.hashicorp.com/auth-path: "auth/acc/ws"
-        vault.hashicorp.com/tls-secret: "vault-tls"
-        vault.hashicorp.com/ca-cert: "/vault/tls/ca.crt"
-        vault.hashicorp.com/agent-inject: "true"
-        vault.hashicorp.com/role: "acc-ws-webshops"
-        vault.hashicorp.com/agent-pre-populate-only: "true"
-        vault.hashicorp.com/agent-inject-secret-acc.json: "secret/webshops/acc/webstore-settings-service"
-        vault.hashicorp.com/agent-inject-template-acc.json: |
-          {{- with secret "secret/webshops/acc/webstore-settings-service" }}
-            {{.Data.config}}
-          {{- end}}
     spec:
       containers:
         - name: webstore-settings-service
-          command:
-            [
-              "/bin/sh",
-              "-c",
-              "cp /vault/secrets/acc.json /app/src/config && npm start",
-            ]
+          volumeMounts:
+            - name: config
+              mountPath: "/app/src/config/acc.json"
+              subPath: acc.json
+      volumes:
+        - name: config
+          secret: 
+            secretName: webstore-settings-service
