@@ -4,3 +4,11 @@
 - op: replace
   path: /spec/template/spec/containers/0/command/4
   value: "25"
+- op: replace
+  path: /spec/replicas
+  value: 3
+- op: add
+  path: /spec/template/spec/containers/0/env
+  value:
+    - name: "ARGOCD_CONTROLLER_REPLICAS"
+      value: "3"
