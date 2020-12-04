@@ -11,7 +11,7 @@ spec:
       ttlSecondsAfterFinished: 0
       template:
         spec:
-          serviceAccountName: b2b
+          serviceAccountName: webshops
           containers:
             - name: gcloud
               image: gcr.io/google.com/cloudsdktool/cloud-sdk:latest
