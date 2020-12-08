@@ -1,0 +1,60 @@
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: webshops-ch-http
+  namespace: webshops
+spec:
+  entryPoints:
+    - web
+  routes:
+    - kind: Rule
+      match: ( Host(`acc.vidaxl.ch`) || Host(`acc-de.vidaxl.ch`) || Host(`acc-fr.vidaxl.ch`) ) && PathPrefix(`/`)
+      middlewares:
+        - name: https-only
+          namespace: default
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: webshops-varnish
+          passHostHeader: true
+          port: 80
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: webshops-ch
+  namespace: webshops
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - kind: Rule
+      match: ( Host(`acc.vidaxl.ch`) || Host(`acc-de.vidaxl.ch`) || Host(`acc-fr.vidaxl.ch`) ) && PathPrefix(`/`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: webshops-varnish
+          passHostHeader: true
+          port: 80
+  tls:
+    secretName: webshops-ch-ingress
+    options:
+      name: tls13
+---
+apiVersion: cert-manager.io/v1alpha2
+kind: Certificate
+metadata:
+  name: webshops-ch-ingress
+  namespace: webshops
+spec:
+  secretName: webshops-ch-ingress
+  issuerRef:
+    name: letsencrypt-prod
+    kind: ClusterIssuer
+  commonName: acc.vidaxl.ch
+  dnsNames:
+    - acc.vidaxl.ch
+    - acc-de.vidaxl.ch
+    - acc-fr.vidaxl.ch
