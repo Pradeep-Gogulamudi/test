@@ -1,0 +1,58 @@
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: webshops-pl-http
+  namespace: webshops
+spec:
+  entryPoints:
+    - web
+  routes:
+    - kind: Rule
+      match: Host(`test.vidaxl.pl`) && PathPrefix(`/`)
+      middlewares:
+        - name: https-only
+          namespace: default
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: webshops-varnish
+          passHostHeader: true
+          port: 80
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: webshops-pl
+  namespace: webshops
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - kind: Rule
+      match: Host(`test.vidaxl.pl`) && PathPrefix(`/`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: webshops-varnish
+          passHostHeader: true
+          port: 80
+  tls:
+    secretName: webshops-pl-ingress
+    options:
+      name: tls13
+---
+apiVersion: cert-manager.io/v1alpha2
+kind: Certificate
+metadata:
+  name: webshops-pl-ingress
+  namespace: webshops
+spec:
+  secretName: webshops-pl-ingress
+  issuerRef:
+    name: letsencrypt-prod
+    kind: ClusterIssuer
+  commonName: test.vidaxl.pl
+  dnsNames:
+    - test.vidaxl.pl
