@@ -18,7 +18,7 @@ resources:
   - order-memos-service
   - order-service
   - order-status-tracking-backend
-  - permission-service
+  - permissions-service
   #- quality-images-portal
   #- quality-pictures-service
   - sap-service

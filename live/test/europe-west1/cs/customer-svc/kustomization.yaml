@@ -51,10 +51,10 @@ patches:
   target:
     kind: Deployment
     name: nexus-service
-- path: patches/permission-service.yaml
+- path: patches/permissions-service.yaml
   target:
     kind: Deployment
-    name: permission-service
+    name: permissions-service
 - path: patches/mirakl-service.yaml
   target:
     kind: Deployment
@@ -124,9 +124,9 @@ images:
 - name: order-status-tracking-backend
   newName: gcr.io/vdxl-mgmt-01/order-status-tracking-backend
   newTag: v0.1
-- name: permission-service
-  newName: gcr.io/vdxl-mgmt-01/permission-service
-  newTag: v0.2
+- name: permissions-service
+  newName: gcr.io/vdxl-mgmt-01/permissions-service
+  newTag: v0.1
 - name: permissions-service
   newName: gcr.io/vdxl-mgmt-01/permissions-service
   newTag: b377226146ffd7c102f2b927c8c7e2caae81054f

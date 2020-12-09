@@ -6,7 +6,7 @@ spec:
   template:
     spec:
       containers:
-        - name: permission-service
+        - name: permissions-service
           volumeMounts:
             - name: config
               mountPath: "/app/src/config/test.json"
@@ -14,4 +14,4 @@ spec:
       volumes:
         - name: config
           secret: 
-            secretName: permission-service
+            secretName: permissions-service
