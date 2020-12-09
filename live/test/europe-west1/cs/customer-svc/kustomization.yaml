@@ -44,15 +44,15 @@ patches:
     kind: Deployment
     name: chatbot-service
 - path: patches/gdpr-service.yaml
-  target: 
+  target:
     kind: Deployment
     name: gdpr-service
 - path: patches/nexus-service.yaml
-  target: 
+  target:
     kind: Deployment
     name: nexus-service
 - path: patches/permission-service.yaml
-  target: 
+  target:
     kind: Deployment
     name: permission-service
 - path: patches/mirakl-service.yaml
@@ -82,69 +82,63 @@ commonLabels:
   region: europe-west1
 
 images:
-- name: jira-service
-  newName: gcr.io/vdxl-mgmt-01/jira-service
-  newTag: "v0.1"
-- name: sap-service
-  newName: gcr.io/vdxl-mgmt-01/sap-service
-  newTag: "v0.1"
-- name: tracking-service
-  newName: gcr.io/vdxl-mgmt-01/tracking-service
-  newTag: "v0.1"
-- name: nexus-service
-  newName: gcr.io/vdxl-mgmt-01/nexus-service
-  newTag: "v0.1"
-- name: qualitypictures-service
-  newName: gcr.io/vdxl-mgmt-01/qualitypictures-service
-  newTag: "v0.1"
 - name: chatbot-service
   newName: gcr.io/vdxl-mgmt-01/chatbot-service
-  newTag: "v0.1"
-- name: miraki-service
-  newName: gcr.io/vdxl-mgmt-01/miraki-service
-  newTag: "v0.1"
-- name: permission-service
-  newName: gcr.io/vdxl-mgmt-01/permission-service
-  newTag: "v0.2"
+  newTag: b8ab32b41f9df8fc3641f6bb1b9e332d4a54d171
+- name: elasticsearch-db-service
+  newName: gcr.io/vdxl-mgmt-01/elasticsearch-db-service
+  newTag: testing
 - name: firestore-backup
   newName: gcr.io/vdxl-mgmt-01/firestore-backup
   newTag: "0.1"
-- name: elasticsearch-db-service
-  newName: gcr.io/vdxl-mgmt-01/elasticsearch-db-service
-  newTag: "testing"
-- name: user-data-couchbase-service
-  newName: gcr.io/vdxl-mgmt-01/user-data-couchbase-service
-  newTag: "v0.1"
-- name: myvidaxl-couchbase-service
-  newName: gcr.io/vdxl-mgmt-01/myvidaxl-couchbase-service
-  newTag: "v0.1"
-- name: order-service
-  newName: gcr.io/vdxl-mgmt-01/order-service
-  newTag: "v0.1"
-- name: order-portal
-  newName: gcr.io/vdxl-mgmt-01/order-portal
-  newTag: "v0.1" 
-- name: chatbot-service
-  newName: gcr.io/vdxl-mgmt-01/chatbot-service
-  newTag: "v0.1"
 - name: gdpr-service
   newName: gcr.io/vdxl-mgmt-01/gdpr-service
-  newTag: "v0.1"
-- name: permission-service
-  newName: gcr.io/vdxl-mgmt-01/permission
-  newTag: "v0.1"
+  newTag: v0.1
+- name: jira-service
+  newName: gcr.io/vdxl-mgmt-01/jira-service
+  newTag: v0.1
+- name: miraki-service
+  newName: gcr.io/vdxl-mgmt-01/miraki-service
+  newTag: v0.1
 - name: mirakl-service
   newName: gcr.io/vdxl-mgmt-01/mirakl-service
-  newTag: "v0.1"
+  newTag: v0.1
+- name: myvidaxl-couchbase-service
+  newName: gcr.io/vdxl-mgmt-01/myvidaxl-couchbase-service
+  newTag: v0.1
+- name: nexus-service
+  newName: gcr.io/vdxl-mgmt-01/nexus-service
+  newTag: v0.1
 - name: old-mirakl-service
   newName: gcr.io/vdxl-mgmt-01/old-mirakl-service
-  newTag: "v0.1"
+  newTag: v0.1
 - name: order-memos-service
   newName: gcr.io/vdxl-mgmt-01/order-memos-service
-  newTag: "v0.1"
+  newTag: v0.1
+- name: order-portal
+  newName: gcr.io/vdxl-mgmt-01/order-portal
+  newTag: v0.1
+- name: order-service
+  newName: gcr.io/vdxl-mgmt-01/order-service
+  newTag: v0.1
 - name: order-status-tracking-backend
   newName: gcr.io/vdxl-mgmt-01/order-status-tracking-backend
-  newTag: "v0.1"
+  newTag: v0.1
+- name: permission-service
+  newName: gcr.io/vdxl-mgmt-01/permission-service
+  newTag: v0.2
+- name: qualitypictures-service
+  newName: gcr.io/vdxl-mgmt-01/qualitypictures-service
+  newTag: v0.1
+- name: sap-service
+  newName: gcr.io/vdxl-mgmt-01/sap-service
+  newTag: v0.1
 - name: tracking-portal
   newName: gcr.io/vdxl-mgmt-01/tracking-portal
-  newTag: "v0.1"
+  newTag: v0.1
+- name: tracking-service
+  newName: gcr.io/vdxl-mgmt-01/tracking-service
+  newTag: v0.1
+- name: user-data-couchbase-service
+  newName: gcr.io/vdxl-mgmt-01/user-data-couchbase-service
+  newTag: v0.1
