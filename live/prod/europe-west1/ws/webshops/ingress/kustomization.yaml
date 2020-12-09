@@ -4,8 +4,9 @@ kind: Kustomization
 resources:
   - middleware.yaml
   - microservices.yaml
-  - ee.yaml
   - bg.yaml
+  - ee.yaml
   - gr.yaml
-  - lv.yaml
+  - hr.yaml
   - ie.yaml
+  - lv.yaml
