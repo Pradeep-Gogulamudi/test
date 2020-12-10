@@ -132,7 +132,7 @@ images:
   newTag: v0.1
 - name: sap-service
   newName: gcr.io/vdxl-mgmt-01/sap-service
-  newTag: v0.1
+  newTag: 813aaed86ed47616ac8b0c680e1f3e251322bf45
 - name: tracking-portal
   newName: gcr.io/vdxl-mgmt-01/tracking-portal
   newTag: v0.1
