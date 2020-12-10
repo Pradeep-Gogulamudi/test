@@ -82,7 +82,7 @@ groups:
           description: "{{ $labels.deployment }} has had {{ $value }} replicas unavailable for more than 3 minutes."
       - alert: KubePodCrashLooping
         expr: |
-          rate(kube_pod_container_status_restarts_total[15m]) * 60 * 5 > 0
+          rate(kube_pod_container_status_restarts_total[15m]) * 60 * 5 > 1.67
           or
           absent(kube_pod_container_status_restarts_total)
         for: 5m
