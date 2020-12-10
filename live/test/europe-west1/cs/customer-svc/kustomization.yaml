@@ -85,6 +85,9 @@ images:
 - name: chatbot-service
   newName: gcr.io/vdxl-mgmt-01/chatbot-service
   newTag: b8ab32b41f9df8fc3641f6bb1b9e332d4a54d171
+- name: customer-portal-proxy-service
+  newName: gcr.io/vdxl-mgmt-01/customer-portal-proxy-service
+  newTag: 583b61a4f2984840db14c22de4df255f76190c99
 - name: elasticsearch-db-service
   newName: gcr.io/vdxl-mgmt-01/elasticsearch-db-service
   newTag: testing
