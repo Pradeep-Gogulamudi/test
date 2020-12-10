@@ -120,7 +120,7 @@ images:
   newTag: v0.1
 - name: order-service
   newName: gcr.io/vdxl-mgmt-01/order-service
-  newTag: v0.1
+  newTag: b08a55ff79e5c565ad9cfd9d7a63101645164cbe
 - name: order-status-tracking-backend
   newName: gcr.io/vdxl-mgmt-01/order-status-tracking-backend
   newTag: v0.1
