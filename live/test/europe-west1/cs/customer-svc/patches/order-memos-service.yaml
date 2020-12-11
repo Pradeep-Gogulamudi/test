@@ -9,7 +9,7 @@ spec:
         - name: order-memos-service
           volumeMounts:
             - name: config
-              mountPath: "/config/test.json"
+              mountPath: "/app/config/test.json"
               subPath: test.json
       volumes:
         - name: config
