@@ -111,7 +111,7 @@ images:
   newTag: v0.1
 - name: nexus-service
   newName: gcr.io/vdxl-mgmt-01/nexus-service
-  newTag: v0.1
+  newTag: 081342b10d7f487b173ef5fb2c10886ae850f12f
 - name: old-mirakl-service
   newName: gcr.io/vdxl-mgmt-01/old-mirakl-service
   newTag: v0.1
