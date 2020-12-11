@@ -87,7 +87,7 @@ images:
   newTag: 762852bb4b2f921c46a256b87af9be32f239ecdb
 - name: customer-portal-proxy-service
   newName: gcr.io/vdxl-mgmt-01/customer-portal-proxy-service
-  newTag: 6ac6d5a800bee96c1da35839d16b6415def154b0
+  newTag: af9b955f9d9e03b15e3429150ec4b284170eea00
 - name: elasticsearch-db-service
   newName: gcr.io/vdxl-mgmt-01/elasticsearch-db-service
   newTag: testing
