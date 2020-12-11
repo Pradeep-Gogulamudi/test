@@ -141,7 +141,7 @@ images:
   newTag: v0.1
 - name: tracking-service
   newName: gcr.io/vdxl-mgmt-01/tracking-service
-  newTag: v0.1
+  newTag: 837731d7eb4fa896d60a4a104fdeeb1f9106616e
 - name: user-data-couchbase-service
   newName: gcr.io/vdxl-mgmt-01/user-data-couchbase-service
   newTag: 9a957cc890d7362b2391a083329631b6743cb974
