@@ -114,7 +114,7 @@ images:
   newTag: 081342b10d7f487b173ef5fb2c10886ae850f12f
 - name: old-mirakl-service
   newName: gcr.io/vdxl-mgmt-01/old-mirakl-service
-  newTag: v0.1
+  newTag: e039009b6fac2a2b72c4c3d66f0945a3e09ccf7e
 - name: order-memos-service
   newName: gcr.io/vdxl-mgmt-01/order-memos-service
   newTag: dae85af6e2ffb252dc1096b05122fa5c6438ee55
