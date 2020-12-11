@@ -129,7 +129,7 @@ images:
   newTag: v0.1
 - name: permissions-service
   newName: gcr.io/vdxl-mgmt-01/permissions-service
-  newTag: 798e2141bfdac26c5abee0fd6f1e9ead31d22511
+  newTag: 342e6238c4c8743cfe9e3a01b77eb816869f8342
 - name: qualitypictures-service
   newName: gcr.io/vdxl-mgmt-01/qualitypictures-service
   newTag: v0.1
