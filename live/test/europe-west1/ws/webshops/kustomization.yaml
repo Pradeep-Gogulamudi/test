@@ -34,7 +34,7 @@ images:
   newTag: 97e5e6d1b1a4e26d311e791c5da69e2a136a9caf
 - name: solr-service
   newName: gcr.io/vdxl-mgmt-01/solr-service
-  newTag: 74ebd7e4a3a54ddfb3949eff1d3816bf00cad8a9
+  newTag: 0350b697811b53b669bb4f89ba1eeec78c7f7d02
 - name: varnish
   newName: gcr.io/vdxl-mgmt-01/varnish
   newTag: 6.4.0-alpine-dynamic
