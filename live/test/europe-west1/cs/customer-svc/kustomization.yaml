@@ -141,7 +141,7 @@ images:
   newTag: e28bd11c55d8a93d4cb9ac6f7bad240a1a0f43e1
 - name: tracking-portal
   newName: gcr.io/vdxl-mgmt-01/tracking-portal
-  newTag: v0.1
+  newTag: 057daf75b7c9e73765791b34ea6520278aabf550
 - name: tracking-service
   newName: gcr.io/vdxl-mgmt-01/tracking-service
   newTag: 5d0e621df18d29cbe0edfdd276a1459805ca67d6
