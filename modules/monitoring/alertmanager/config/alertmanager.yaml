@@ -21,7 +21,7 @@ receivers:
     slack_configs:
       - send_resolved: true
         api_url: "https://hooks.slack.com/services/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"
-        channel: "#bt-domain-shops-alerts"
+        channel: "#bt-domain-pwa-alerts"
   - name: blackhole
 route:
   group_by: ["alertname", "kuberetes_namespace"]
