@@ -4,26 +4,14 @@ metadata:
   name: not-important
 spec:
   template:
-    metadata:
-      annotations:
-        vault.hashicorp.com/auth-path: "auth/prod/ws"
-        #vault.hashicorp.com/tls-skip-verify: "true"
-        vault.hashicorp.com/tls-secret: "vault-tls"
-        vault.hashicorp.com/ca-cert: "/vault/tls/ca.crt"
-        vault.hashicorp.com/agent-inject: "true"
-        vault.hashicorp.com/role: "prod-ws-webshops"
-        vault.hashicorp.com/agent-pre-populate-only: "true"
-        vault.hashicorp.com/agent-inject-secret-prod.json: "secret/webshops/prod/webshops-app-service"
-        vault.hashicorp.com/agent-inject-template-prod.json: |
-          {{- with secret "secret/webshops/prod/webshops-app-service" }}
-            {{.Data.config}}
-          {{- end}}
     spec:
       containers:
         - name: webshop-app-service
-          args:
-            [
-              "/bin/sh",
-              "-c",
-              "cp /vault/secrets/prod.json /app/src/config/ && npm start",
-            ]
+          volumeMounts:
+            - name: config
+              mountPath: "/app/src/config/prod.json"
+              subPath: prod.json
+      volumes:
+        - name: config
+          secret: 
+            secretName: webshops-app-service
