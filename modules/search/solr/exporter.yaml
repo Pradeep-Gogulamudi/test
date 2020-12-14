@@ -33,6 +33,13 @@ spec:
       labels:
         app: solr-export
     spec:
+      nodeSelector:
+        domain: search
+      tolerations:
+        - key: "search"
+          operator: "Equal"
+          value: "true"
+          effect: "NoSchedule"
       containers:
         - name: exporter
           image: solr-export
