@@ -167,6 +167,7 @@ data:
     job-name=search-metrics-ingest
     firestore-db=search-service-metrics
     ga-credentials=/var/secrets/google/key.json
+    visits-input-files-pattern=gs://vxl-search-findings/dataTill_2020-10-31-0.csv
 
     [locales]
     # Austria
