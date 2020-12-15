@@ -134,6 +134,7 @@ data:
   search-data-ingest-cloud.ini: |-
     [gcp]
     project=vdxl-test-shared-ws-01
+    num-workers=2
     service-account-email=search-europe-west1@vdxl-test-shared-ws-01.iam.gserviceaccount.com
     temp-location=gs://test-full-content-tmp/
     staging-location=gs://test-full-content-stg/
@@ -147,10 +148,11 @@ data:
     num-shards=1
     max-shards-per-node=1
     replication-factor=2
-    products-config-set-version=202012041133
+    products-config-set-version=202012150809
     searchterms-config-set-version=202011231337
     attributes-config-set-version=202011301027
     categories-config-set-version=202011301027
+    metrics-config-set-version=202012150809
     num-collections-to-keep=2
 
     [content]
