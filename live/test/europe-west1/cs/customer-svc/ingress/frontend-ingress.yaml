@@ -81,7 +81,7 @@ spec:
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
-  name: nexus
+  name: customer-portal-v2-vue
   namespace: customer-svc
 spec:
   entryPoints:
