@@ -75,6 +75,10 @@ patches:
   target:
     kind: Deployment
     name: tracking-portal
+- path: patches/customer-portal-v2-vue
+  target:
+    kind: Deployment
+    name: customer-portal-v2-vue
 
 commonLabels:
   domain: customer-svc
