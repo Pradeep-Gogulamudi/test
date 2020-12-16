@@ -75,11 +75,11 @@ patches:
   target:
     kind: Deployment
     name: tracking-portal
-- path: patches/customer-portal-v2-vue
+- path: patches/customer-portal-v2-vue.yaml
   target:
     kind: Deployment
     name: customer-portal-v2-vue
-- path: patches/oauth
+- path: patches/oauth.yaml
   target:
     kind: Deployment
     name: oauth
