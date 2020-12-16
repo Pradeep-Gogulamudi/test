@@ -56,4 +56,62 @@ spec:
   commonName: nexus-test.vidaxl.org
   dnsNames:
     - nexus-test.vidaxl.org
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: customer-portal-v2-vue-http
+  namespace: customer-svc
+spec:
+  entryPoints:
+    - web
+  routes:
+    - kind: Rule
+      match: Host(`customer-portal-v2-vue-test.vidaxl.org`) && PathPrefix(`/`)
+      middlewares:
+        - name: https-only
+          namespace: default
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: customer-portal-v2-vue-service
+          passHostHeader: true
+          port: 80
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: nexus
+  namespace: customer-svc
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - kind: Rule
+      match: Host(`customer-portal-v2-vue-test.vidaxl.org`) && PathPrefix(`/`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: customer-portal-v2-vue-service
+          passHostHeader: true
+          port: 80
+  tls:
+    secretName: customer-portal-v2-vue-ingress
+    options:
+      name: tls13
+---
+apiVersion: cert-manager.io/v1alpha2
+kind: Certificate
+metadata:
+  name: nexus-ingress
+  namespace: customer-svc
+spec:
+  secretName: customer-portal-v2-vue-ingress
+  issuerRef:
+    name: letsencrypt-staging
+    kind: ClusterIssuer
+  commonName: customer-portal-v2-vue-test.vidaxl.org
+  dnsNames:
+    - customer-portal-v2-vue-test.vidaxl.org
 ...

@@ -151,3 +151,6 @@ images:
 - name: zendesk-service
   newName: gcr.io/vdxl-mgmt-01/zendesk-service
   newTag: 88ad85bcb5a5d77a45f851363e1c43615988a460
+- name: customer-portal-v2-vue
+  newName: gcr.io/vdxl-mgmt-01/customer-portal-v2-vue
+  newTag: v0.1
