@@ -79,6 +79,10 @@ patches:
   target:
     kind: Deployment
     name: customer-portal-v2-vue
+- path: patches/oauth
+  target:
+    kind: Deployment
+    name: oauth
 
 commonLabels:
   domain: customer-svc
@@ -119,6 +123,9 @@ images:
 - name: nexus-service
   newName: gcr.io/vdxl-mgmt-01/nexus-service
   newTag: 59f4b0e10d90c3d393c58986812fd11d741d8c87
+- name: oauth
+  newName: gcr.io/vdxl-mgmt-01/oauth
+  newTag: v0.1
 - name: old-mirakl-service
   newName: gcr.io/vdxl-mgmt-01/old-mirakl-service
   newTag: e039009b6fac2a2b72c4c3d66f0945a3e09ccf7e
