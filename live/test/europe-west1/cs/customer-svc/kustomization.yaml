@@ -88,6 +88,9 @@ images:
 - name: customer-portal-proxy-service
   newName: gcr.io/vdxl-mgmt-01/customer-portal-proxy-service
   newTag: 1ced5be40eff21ecc795a4dd9fe94ea8714d5d0b
+- name: customer-portal-v2-vue
+  newName: gcr.io/vdxl-mgmt-01/customer-portal-v2-vue
+  newTag: v0.1
 - name: elasticsearch-db-service
   newName: gcr.io/vdxl-mgmt-01/elasticsearch-db-service
   newTag: 9b835ec36d3252bd31f84873a5077e87fccba0f2
@@ -123,7 +126,7 @@ images:
   newTag: 8a002e8f051a6c07f1aeda45e374375ef38249ec
 - name: order-service
   newName: gcr.io/vdxl-mgmt-01/order-service
-  newTag: c9fa7ed32409760ca3405527c546140f84977810
+  newTag: 8e8dadcbec6bf0f96dd3953aca125fbf2bcd8cf7
 - name: order-status-tracking-backend
   newName: gcr.io/vdxl-mgmt-01/order-status-tracking-backend
   newTag: v0.1
@@ -151,6 +154,3 @@ images:
 - name: zendesk-service
   newName: gcr.io/vdxl-mgmt-01/zendesk-service
   newTag: 88ad85bcb5a5d77a45f851363e1c43615988a460
-- name: customer-portal-v2-vue
-  newName: gcr.io/vdxl-mgmt-01/customer-portal-v2-vue
-  newTag: v0.1
