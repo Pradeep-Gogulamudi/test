@@ -17,6 +17,14 @@ groups:
         expr: sum(rate(traefik_service_requests_total{code=~"5.*"}[3m])) by (service) / sum(rate(traefik_service_requests_total[3m])) by (service) * 100 > 5
         for: 5m
         labels:
+          severity: warning
+        annotations:
+          summary: "Traefik high HTTP 5xx error rate service (instance {{ $labels.instance }})"
+          description: "Traefik service 5xx error rate is above 10%\n  VALUE = {{ $value }}\n  LABELS: {{ $labels }}"
+      - alert: TraefikHighHttp5xxErrorRateService
+        expr: sum(rate(traefik_service_requests_total{code=~"5.*"}[3m])) by (service) / sum(rate(traefik_service_requests_total[3m])) by (service) * 100 > 10
+        for: 5m
+        labels:
           severity: critical
         annotations:
           summary: "Traefik high HTTP 5xx error rate service (instance {{ $labels.instance }})"
