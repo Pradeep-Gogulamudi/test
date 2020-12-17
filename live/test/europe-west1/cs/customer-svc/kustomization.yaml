@@ -83,6 +83,10 @@ patches:
   target:
     kind: Deployment
     name: oauth
+- path: patches/jira-service.yaml
+  target:
+    kind: Deployment
+    name: jira-service
 
 commonLabels:
   domain: customer-svc
