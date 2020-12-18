@@ -105,7 +105,7 @@ images:
   newTag: v0.1
 - name: elasticsearch-db-service
   newName: gcr.io/vdxl-mgmt-01/elasticsearch-db-service
-  newTag: 9b835ec36d3252bd31f84873a5077e87fccba0f2
+  newTag: 0044023fa00089a2c57aa8d278c941811f7fee8b
 - name: firestore-backup
   newName: gcr.io/vdxl-mgmt-01/firestore-backup
   newTag: "0.1"
