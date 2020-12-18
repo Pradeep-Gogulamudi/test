@@ -99,7 +99,7 @@ images:
   newTag: 762852bb4b2f921c46a256b87af9be32f239ecdb
 - name: customer-portal-proxy-service
   newName: gcr.io/vdxl-mgmt-01/customer-portal-proxy-service
-  newTag: 1ced5be40eff21ecc795a4dd9fe94ea8714d5d0b
+  newTag: d6b66b414e609e48393fdd0e67ff7698a2a7dd6e
 - name: customer-portal-v2-vue
   newName: gcr.io/vdxl-mgmt-01/customer-portal-v2-vue
   newTag: v0.1
