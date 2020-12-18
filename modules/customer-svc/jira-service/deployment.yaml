@@ -32,14 +32,14 @@ spec:
         livenessProbe:
             httpGet:
               port: 3000
-              path: /v1/status
+              path: /v1/jira/status
             initialDelaySeconds: 30
             periodSeconds: 30
             timeoutSeconds: 5
         readinessProbe:
           httpGet:
             port: 3000
-            path: /v1/status
+            path: /v1/jira/status
           initialDelaySeconds: 15
           periodSeconds: 30
           timeoutSeconds: 5
