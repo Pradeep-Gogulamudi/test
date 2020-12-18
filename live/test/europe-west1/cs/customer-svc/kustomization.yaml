@@ -112,7 +112,7 @@ images:
   newTag: 0044023fa00089a2c57aa8d278c941811f7fee8b
 - name: firestore-backup
   newName: gcr.io/vdxl-mgmt-01/firestore-backup
-  newTag: "v0.1"
+  newTag: v0.1
 - name: gdpr-service
   newName: gcr.io/vdxl-mgmt-01/gdpr-service
   newTag: 6fb755acc0dafc785213d5d1ea612d78e43aa26d
