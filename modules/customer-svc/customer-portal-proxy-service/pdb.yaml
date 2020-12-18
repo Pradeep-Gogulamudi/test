@@ -1,0 +1,13 @@
+apiVersion: "policy/v1beta1"
+kind: PodDisruptionBudget
+metadata:
+  name: customer-portal-proxy-service
+  namespace: customer-svc
+  labels:
+    app: customer-portal-proxy-service
+
+spec:
+  selector:
+    matchLabels:
+      app: customer-portal-proxy-service
+  maxUnavailable: 1
