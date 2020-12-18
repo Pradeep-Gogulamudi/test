@@ -44,9 +44,9 @@ spec:
           periodSeconds: 30
           timeoutSeconds: 5
       nodeSelector:
-          domain: customer-svc
+        domain: customer-svc
       tolerations:
-          - key: "customer-svc"
-            operator: "Equal"
-            value: "true"
-            effect: "NoSchedule"     
+        - key: "customer-svc"
+          operator: "Equal"
+          value: "true"
+          effect: "NoSchedule"     
