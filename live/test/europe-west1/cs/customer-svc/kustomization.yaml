@@ -87,6 +87,10 @@ patches:
   target:
     kind: Deployment
     name: jira-service
+- path: patches/customer-portal-proxy-service.yaml
+  target:
+    kind: Deployment
+    name: customer-portal-proxy-service
 
 commonLabels:
   domain: customer-svc
