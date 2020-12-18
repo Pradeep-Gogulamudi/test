@@ -106,7 +106,7 @@ images:
   newTag: d6b66b414e609e48393fdd0e67ff7698a2a7dd6e
 - name: customer-portal-v2-vue
   newName: gcr.io/vdxl-mgmt-01/customer-portal-v2-vue
-  newTag: v0.1
+  newTag: 75ec4de9f26700b8e05b5b16743892ec2a3a406e
 - name: elasticsearch-db-service
   newName: gcr.io/vdxl-mgmt-01/elasticsearch-db-service
   newTag: 0044023fa00089a2c57aa8d278c941811f7fee8b
@@ -133,7 +133,7 @@ images:
   newTag: 72046b548d65f0561b3290f63729a6aec50d37b0
 - name: oauth
   newName: gcr.io/vdxl-mgmt-01/oauth
-  newTag: "v0.1"
+  newTag: v0.1
 - name: old-mirakl-service
   newName: gcr.io/vdxl-mgmt-01/old-mirakl-service
   newTag: e039009b6fac2a2b72c4c3d66f0945a3e09ccf7e
