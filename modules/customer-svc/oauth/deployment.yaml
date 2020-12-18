@@ -15,7 +15,7 @@ spec:
       labels: *labels
     spec:
       containers:
-      - image: oauth
+      - image: oauth-service
         name: oauth
         resources:
           requests: 
