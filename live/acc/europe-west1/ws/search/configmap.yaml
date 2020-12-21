@@ -139,23 +139,27 @@ data:
     temp-location=gs://acc-full-content-tmp/
     staging-location=gs://acc-full-content-stg/
     region=europe-west1
+    num-workers=2
+    experiments=shuffle_mode=service
     #network=default
     sub-network=https://www.googleapis.com/compute/v1/projects/vdxl-acc-svpc-host-01/regions/europe-west1/subnetworks/ws-gke-nodes
 
     [solr]
     zookeeper-hosts=zookeeper-0.solr.local:2181,zookeeper-1.solr.local:2181,zookeeper-2.solr.local:2181
-    batch-size=5000
     num-shards=1
     max-shards-per-node=1
     replication-factor=2
-    products-config-set-version=202011171601
-    categories-config-set-version=202009281037
-    attributes-config-set-version=202009281037
-    searchterms-config-set-version=202010271411
+    products-config-set-version=202012170836
+    metrics-config-set-version=202012170836
+    categories-config-set-version=202012170836
+    attributes-config-set-version=202012170836
+    searchterms-config-set-version=202012170836
     num-collections-to-keep=2
 
     [content]
     job-name=search-content-ingest
+    firestore-db=search-service-config
+    index-batch-size=5000
     products-input-files-pattern=gs://vidaxl-selling-products/selling-products-$date.json.gz
     #attributes-input-files-pattern=gs://search-content-acc-in/attribute.json.gz
     #categories-input-files-pattern=gs://search-content-acc-in/category.json.gz
@@ -164,6 +168,8 @@ data:
     [metrics]
     job-name=search-metrics-ingest
     firestore-db=search-service-metrics
+    index-batch-size=200
+    visits-input-files-pattern=gs://vxl-search-findings-acc/dataTill_2020-10-31-0.csv
     ga-credentials=/var/secrets/google/key.json
 
     [locales]
