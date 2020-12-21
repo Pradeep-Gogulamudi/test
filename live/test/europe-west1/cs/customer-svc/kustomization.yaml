@@ -139,7 +139,7 @@ images:
   newTag: e039009b6fac2a2b72c4c3d66f0945a3e09ccf7e
 - name: order-memos-service
   newName: gcr.io/vdxl-mgmt-01/order-memos-service
-  newTag: b56380f8cb3a233c6914c4c40008f325850c8682
+  newTag: 30c5ec42634e8d7a2334ac6206786b3c558e8d4e
 - name: order-portal
   newName: gcr.io/vdxl-mgmt-01/order-portal
   newTag: 95f3b19e69158f9bcc43248f77238be4c34a079d
