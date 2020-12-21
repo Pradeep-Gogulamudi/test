@@ -100,7 +100,7 @@ commonLabels:
 images:
 - name: chatbot-service
   newName: gcr.io/vdxl-mgmt-01/chatbot-service
-  newTag: 33fd3a5d1fd62f31c505b4454a6e59d0e849c00a
+  newTag: e692c226e626d8c8b3b64e8675b6f3a37c23ea27
 - name: customer-portal-proxy-service
   newName: gcr.io/vdxl-mgmt-01/customer-portal-proxy-service
   newTag: d6b66b414e609e48393fdd0e67ff7698a2a7dd6e
