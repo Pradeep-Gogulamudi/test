@@ -22,7 +22,7 @@ images:
   newTag: 1.18.0
 - name: onsite-search-service
   newName: gcr.io/vdxl-mgmt-01/onsite-search-service
-  newTag: 9ab905cde6ab78a41b4100ed23bb49a8059bef09
+  newTag: d21dffe83f51ebc2c5000f8533f7ae02ddd84339
 - name: product-offers-service
   newName: gcr.io/vdxl-mgmt-01/product-offers-service
   newTag: test
@@ -43,10 +43,10 @@ images:
   newTag: 1.5.2
 - name: webshops-app
   newName: gcr.io/vdxl-mgmt-01/webshops-app
-  newTag: 39c44df91ae8edd7ba6ee3f3714207cc841a9069
+  newTag: 30823f8fc8f437f6c7dc60bc87b42c746a70ed59
 - name: webshops-app-service
   newName: gcr.io/vdxl-mgmt-01/webshops-app-service
-  newTag: dc3ec0e947670a873cf25493d7faee7ffc71bac6
+  newTag: ef443bbed600352299bb6d391b7551f4ec637c9e
 - name: webshops-varnish
   newName: gcr.io/vdxl-mgmt-01/webshops-varnish
   newTag: b21de6711459ba2b0a6ac1c43483f20b0410bbf4
@@ -55,7 +55,7 @@ images:
   newTag: latest
 - name: webstore-settings-service
   newName: gcr.io/vdxl-mgmt-01/webstore-settings-service
-  newTag: 9c0b93de0381b0c880134d71ebc4c811b0a99448
+  newTag: b382a798d0d051c8f3bf6cdacfebc1a9fc265806
 
 commonLabels:
   domain: webshops
