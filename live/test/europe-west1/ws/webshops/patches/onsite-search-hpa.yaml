@@ -1,0 +1,8 @@
+apiVersion: autoscaling/v2beta1
+kind: HorizontalPodAutoscaler
+metadata:
+  name: onsite-search-service
+  namespace: webshops
+spec:
+  maxReplicas: 5
+  minReplicas: 2
