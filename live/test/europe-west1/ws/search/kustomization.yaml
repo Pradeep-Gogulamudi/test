@@ -54,6 +54,7 @@ patches:
     kind: StatefulSet
     name: solr
 - path: zk-disk-patch.yaml
+  target:
     kind: StatefulSet
     name: zookeeper
 - path: sa-patch.yaml
