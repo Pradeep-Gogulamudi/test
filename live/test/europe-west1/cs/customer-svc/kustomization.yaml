@@ -124,7 +124,7 @@ images:
   newTag: v0.1
 - name: mirakl-service
   newName: gcr.io/vdxl-mgmt-01/mirakl-service
-  newTag: cf0701855903f1dea038522e7d8514faee15138f
+  newTag: 5bf815984c34a5afdff83ac0219c4d6674612e8a
 - name: myvidaxl-couchbase-service
   newName: gcr.io/vdxl-mgmt-01/myvidaxl-couchbase-service
   newTag: c86cbb6cd38af373e6ad4f0270135d6b67ee0da9
