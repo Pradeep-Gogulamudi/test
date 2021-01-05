@@ -3,12 +3,13 @@ kind: Kustomization
 
 resources:
 - configmap.yaml
-- portal-cm-ss.yaml
-- admin-portal-backend-cm-ss.yaml
-- portal-backend-cm-ss.yaml
-- wave-cm-ss.yaml
-- wp-db-ss.yaml
+# - portal-cm-ss.yaml
+# - admin-portal-backend-cm-ss.yaml
+# - portal-backend-cm-ss.yaml
+# - wave-cm-ss.yaml
+# - wp-db-ss.yaml
 - cloudsql-backup-cm.yaml
 - fileshare-pv-nfs.yaml
 - fileshare-pvc-nfs.yaml
 - file-assets-backup-cm.yaml
+- ../secrets
