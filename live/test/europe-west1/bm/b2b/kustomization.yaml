@@ -6,6 +6,7 @@ resources:
 - couchbase
 - config
 - ingress.yaml
+- secrets
 
 
 commonLabels:
