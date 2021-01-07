@@ -46,10 +46,14 @@ route:
         - match:
             severity: "critical"
             kubernetes_namespace: "webshops"
-            continue: true
+          continue: true
           receiver: pagerduty-ws
         - match:
             kubernetes_namespace: "webshops"
+          receiver: vida-slack-ws
+        - match_re:
+            service: webshops-.*
+          continue: true
           receiver: vida-slack-ws
         - match:
             severity: "critical"
