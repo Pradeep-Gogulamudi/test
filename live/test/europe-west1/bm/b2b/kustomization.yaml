@@ -56,6 +56,15 @@ patches:
     kind: Deployment
     name: wave
 
+patchesJson6902:
+- path: patches/admin-portal.yaml
+  target:
+    group: "apps" 
+    version: v1
+    kind: Deployment
+    name: admin-portal
+  
+
 images:
 - name: b2b-admin-portal
   newName: gcr.io/vdxl-mgmt-01/b2b-admin-portal
