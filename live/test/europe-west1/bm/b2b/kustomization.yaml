@@ -55,6 +55,10 @@ patches:
   target:
     kind: Deployment
     name: wave
+- path: patches/admin-portal.yaml
+  target:
+    kind: Deployment
+    name: admin-portal
 
 images:
 - name: b2b-admin-portal

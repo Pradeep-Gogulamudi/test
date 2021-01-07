@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: not-important
+spec:
+  template:
+    spec:
+      containers:
+        - name: admin-portal
+          env:
+            - name: b2bPortalService 
+              valueFrom:
+                secretKeyRef:
+                  name: admin-portal
+                  key: b2bPortalService
+            - name: BASE_URL 
+              valueFrom:
+                secretKeyRef:
+                  name: admin-portal
+                  key: BASE_URL
