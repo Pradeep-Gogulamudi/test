@@ -55,14 +55,13 @@ patches:
   target:
     kind: Deployment
     name: wave
-
-patchesJson6902:
-- target:
+- path: admin-portal-patch.yaml
+  target:
     version: v1
     group: apps
     kind: Deployment
     name: admin-portal
-  path: admin-portal-patch.yaml
+  
 
 images:
 - name: b2b-admin-portal
