@@ -1,6 +1,7 @@
 - op: replace
   path: /spec/template/spec/containers/0/env/1
   value:
+    name: BASE_URL
     valueFrom:
       secretKeyRef:
         name: admin-portal
@@ -9,6 +10,7 @@
 - op: replace
   path: /spec/template/spec/containers/0/env/2
   value:
+    name: b2bPortalService
     valueFrom:
       secretKeyRef:
         name: admin-portal
