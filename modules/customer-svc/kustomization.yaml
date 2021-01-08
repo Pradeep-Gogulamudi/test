@@ -20,8 +20,8 @@ resources:
   - order-service
   - order-status-tracking-backend
   - permissions-service
-  #- quality-images-portal
-  #- quality-pictures-service
+  - quality-images-portal
+  - quality-pictures-service
   - sap-service
   - tracking-portal
   - tracking-service

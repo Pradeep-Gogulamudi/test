@@ -91,6 +91,10 @@ patches:
   target:
     kind: Deployment
     name: customer-portal-proxy-service
+- path: patches/quality-pictures-service.yaml
+  target:
+    kind: Deployment
+    name: quality-pictures-service
 
 commonLabels:
   domain: customer-svc
@@ -158,9 +162,6 @@ images:
 - name: quality-pictures-service
   newName: gcr.io/vdxl-mgmt-01/quality-pictures-service
   newTag: 3d887543521e5f7b46b1d044882affacddcbcf2e
-- name: qualitypictures-service
-  newName: gcr.io/vdxl-mgmt-01/qualitypictures-service
-  newTag: v0.1
 - name: sap-service
   newName: gcr.io/vdxl-mgmt-01/sap-service
   newTag: 8bc6bfacc9dfa583378f5cdf5849bf0c79d4f8c1
