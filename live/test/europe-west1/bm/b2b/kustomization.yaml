@@ -55,7 +55,8 @@ patches:
   target:
     kind: Deployment
     name: wave
-- target:
+- path: patches/admin-portal-patch.yaml
+  target:
     version: v1
     group: apps
     kind: Deployment
