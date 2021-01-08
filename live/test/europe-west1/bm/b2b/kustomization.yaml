@@ -55,8 +55,6 @@ patches:
   target:
     kind: Deployment
     name: wave
-
-patchesJson6902:
 - target:
     version: v1
     group: apps
