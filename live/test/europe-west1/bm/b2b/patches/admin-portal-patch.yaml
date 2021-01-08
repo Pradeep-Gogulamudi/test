@@ -1,0 +1,15 @@
+- op: replace
+  path: /spec/template/spec/containers/0/env/1
+  value:
+    valueFrom:
+      secretKeyRef:
+        name: admin-portal
+        key: BASE_URL
+
+- op: replace
+  path: /spec/template/spec/containers/0/env/2
+  value:
+    valueFrom:
+      secretKeyRef:
+        name: admin-portal
+        key: b2bPortalService
