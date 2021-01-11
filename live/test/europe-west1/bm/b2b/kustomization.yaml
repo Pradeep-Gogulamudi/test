@@ -61,6 +61,12 @@ patches:
     group: apps
     kind: Deployment
     name: admin-portal
+- path: patches/portal-patch.yaml
+  target:
+    version: v1
+    group: apps
+    kind: Deployment
+    name: portal
   
 
 images:
