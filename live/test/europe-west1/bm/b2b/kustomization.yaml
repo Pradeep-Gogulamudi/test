@@ -73,6 +73,12 @@ patches:
     group: apps
     kind: Deployment
     name: file-assets
+- path: patches/vat-calculator-patch.yaml
+  target:
+    version: v1
+    group: apps
+    kind: Deployment
+    name: vat-calculator
   
 
 images:
