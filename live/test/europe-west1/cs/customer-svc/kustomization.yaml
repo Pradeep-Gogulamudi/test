@@ -107,43 +107,43 @@ images:
   newTag: e692c226e626d8c8b3b64e8675b6f3a37c23ea27
 - name: customer-portal-proxy-service
   newName: gcr.io/vdxl-mgmt-01/customer-portal-proxy-service
-  newTag: 7d2695f933e9ccbaa7bc18cd1667cfa6d96ef585
+  newTag: 95ee57c042d322a802a46a26bbae3635e4d286fb
 - name: customer-portal-v2-vue
   newName: gcr.io/vdxl-mgmt-01/customer-portal-v2-vue
   newTag: cd1fe4b553161f6edd29c300f6eaf8910f165ff7
 - name: elasticsearch-db-service
   newName: gcr.io/vdxl-mgmt-01/elasticsearch-db-service
-  newTag: 812609fab726b2024581f59ba22995b169a5f32c
+  newTag: 16cd645ff3a683998f7fbd9d7ab127c0feda560a
 - name: firestore-backup
   newName: gcr.io/vdxl-mgmt-01/firestore-backup
   newTag: v0.1
 - name: gdpr-service
   newName: gcr.io/vdxl-mgmt-01/gdpr-service
-  newTag: db625c7e322fd0e4f5f67b915c8cfab6637e7b73
+  newTag: c59a19670479d68c56384f5c8b87df9685d6d65f
 - name: jira-service
   newName: gcr.io/vdxl-mgmt-01/jira-service
-  newTag: 8e0a2b0a426971522acc76d11e3fae2854969d79
+  newTag: f4d325809e6f582ec63bcb3198258e4a84e6bca1
 - name: miraki-service
   newName: gcr.io/vdxl-mgmt-01/miraki-service
   newTag: v0.1
 - name: mirakl-service
   newName: gcr.io/vdxl-mgmt-01/mirakl-service
-  newTag: 2da38cc15cf66dd271fac2162da8b031267dbedc
+  newTag: 5a513cd7eb031667574fe8c8ac8924b3cfed700e
 - name: myvidaxl-couchbase-service
   newName: gcr.io/vdxl-mgmt-01/myvidaxl-couchbase-service
   newTag: c86cbb6cd38af373e6ad4f0270135d6b67ee0da9
 - name: nexus-service
   newName: gcr.io/vdxl-mgmt-01/nexus-service
-  newTag: 991ce7fb50b26679945940c2557cc15c301cf462
+  newTag: a715c4fee36c825722359bece311e64c93b7f3e5
 - name: oauth-service
   newName: gcr.io/vdxl-mgmt-01/oauth-service
   newTag: 439f3618009b8d06de6c61638acd6216d883f1b2
 - name: old-mirakl-service
   newName: gcr.io/vdxl-mgmt-01/old-mirakl-service
-  newTag: e039009b6fac2a2b72c4c3d66f0945a3e09ccf7e
+  newTag: a5189b48198f88259fe701762bb50bcd1004953c
 - name: order-memos-service
   newName: gcr.io/vdxl-mgmt-01/order-memos-service
-  newTag: 30c5ec42634e8d7a2334ac6206786b3c558e8d4e
+  newTag: 3ae0060d4c21d93af0437c06dd23051c9f0fc59a
 - name: order-portal
   newName: gcr.io/vdxl-mgmt-01/order-portal
   newTag: 6827882127cd518941a0c6330bc33ef8d5dd2a80
@@ -173,7 +173,7 @@ images:
   newTag: 426faf29881d0f4b42b23524635d6b47e7c9213b
 - name: user-data-couchbase-service
   newName: gcr.io/vdxl-mgmt-01/user-data-couchbase-service
-  newTag: 21295be37f412eb07e068eb8261b8a2d2a6a7c1f
+  newTag: 8eaec52fa23516eb995e094e5b0a224d10784ec4
 - name: zendesk-service
   newName: gcr.io/vdxl-mgmt-01/zendesk-service
-  newTag: 4c8b1ddbeeb64e7fdebcdd1e1b53ae97b45e7001
+  newTag: 2d5bd0604517d325b0d5b9bee514766009da3adc
