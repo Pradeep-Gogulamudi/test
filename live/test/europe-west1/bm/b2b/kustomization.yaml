@@ -67,6 +67,12 @@ patches:
     group: apps
     kind: Deployment
     name: portal
+- path: patches/file-assets-patch.yaml
+  target:
+    version: v1
+    group: apps
+    kind: Deployment
+    name: file-assets
   
 
 images:

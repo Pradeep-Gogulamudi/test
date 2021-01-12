@@ -1,0 +1,19 @@
+- op: replace
+  path: /spec/template/spec/containers/0/volumeMounts/1
+  name: configmap
+  value:
+    name: config
+    mouthPath: "/app/src/config/test.json"
+    subPath: test.json
+
+- op: replace
+  path: /spec/template/spec/volumes/1
+  name: configmap
+  value:
+    name: config
+    secret: 
+      secretName: file-assets
+
+    
+
+    
