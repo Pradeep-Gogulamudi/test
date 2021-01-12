@@ -104,7 +104,7 @@ commonLabels:
 images:
 - name: chatbot-service
   newName: gcr.io/vdxl-mgmt-01/chatbot-service
-  newTag: e692c226e626d8c8b3b64e8675b6f3a37c23ea27
+  newTag: 4448281b98ed1f2df7b0b9f31db8788140f6bd0e
 - name: customer-portal-proxy-service
   newName: gcr.io/vdxl-mgmt-01/customer-portal-proxy-service
   newTag: 95ee57c042d322a802a46a26bbae3635e4d286fb
@@ -131,13 +131,13 @@ images:
   newTag: 5a513cd7eb031667574fe8c8ac8924b3cfed700e
 - name: myvidaxl-couchbase-service
   newName: gcr.io/vdxl-mgmt-01/myvidaxl-couchbase-service
-  newTag: c86cbb6cd38af373e6ad4f0270135d6b67ee0da9
+  newTag: 9985d27fdc70aae20cbe67f22c60319692f90383
 - name: nexus-service
   newName: gcr.io/vdxl-mgmt-01/nexus-service
   newTag: a715c4fee36c825722359bece311e64c93b7f3e5
 - name: oauth-service
   newName: gcr.io/vdxl-mgmt-01/oauth-service
-  newTag: 439f3618009b8d06de6c61638acd6216d883f1b2
+  newTag: 5d36b054225b438a7a3c4c6ef2c191a4adb97cc2
 - name: old-mirakl-service
   newName: gcr.io/vdxl-mgmt-01/old-mirakl-service
   newTag: a5189b48198f88259fe701762bb50bcd1004953c
@@ -149,19 +149,19 @@ images:
   newTag: 6827882127cd518941a0c6330bc33ef8d5dd2a80
 - name: order-service
   newName: gcr.io/vdxl-mgmt-01/order-service
-  newTag: 767cec8ca63e321b72611d98ba52890c3a2a80c6
+  newTag: f890f7dd8b5094e1e5b56285bd739857d1384e6a
 - name: order-status-tracking-backend
   newName: gcr.io/vdxl-mgmt-01/order-status-tracking-backend
   newTag: v0.1
 - name: order-status-tracking-service
   newName: gcr.io/vdxl-mgmt-01/order-status-tracking-service
-  newTag: f8f659af67e0dce20e76f583b65a3d597b6fb063
+  newTag: e2376c659019edabf4196a43cfd346c95b7bed3d
 - name: permissions-service
   newName: gcr.io/vdxl-mgmt-01/permissions-service
-  newTag: eec75cf9ea0229d9d98e149a4d32ba05f4b1329f
+  newTag: 462d5b9ac4489c24c65d1d34ab19ff6f361e49bc
 - name: quality-pictures-service
   newName: gcr.io/vdxl-mgmt-01/quality-pictures-service
-  newTag: 3d887543521e5f7b46b1d044882affacddcbcf2e
+  newTag: c45214a04bd91831a7eeae04b348435561e91e4f
 - name: sap-service
   newName: gcr.io/vdxl-mgmt-01/sap-service
   newTag: 8bc6bfacc9dfa583378f5cdf5849bf0c79d4f8c1
@@ -170,7 +170,7 @@ images:
   newTag: bad80abf564c3d2d3f38bb0accd18d536236c22f
 - name: tracking-service
   newName: gcr.io/vdxl-mgmt-01/tracking-service
-  newTag: 426faf29881d0f4b42b23524635d6b47e7c9213b
+  newTag: 62c77944f624c41fff1a822f81c5e54179d55748
 - name: user-data-couchbase-service
   newName: gcr.io/vdxl-mgmt-01/user-data-couchbase-service
   newTag: 8eaec52fa23516eb995e094e5b0a224d10784ec4
