@@ -9,19 +9,6 @@ data:
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: vat-calc-cm
-  namespace: b2b
-  labels:
-    app: vat-calculator
-data:
-  test.json: |
-    {
-      "apmServerUrl":"https://apmlogs.vidaxl.com/"
-    }
----
-apiVersion: v1
-kind: ConfigMap
-metadata:
   namespace: b2b
   name: b2b-commercial-site-cm
 data:
