@@ -3,7 +3,7 @@
   name: configmap
   value:
     name: config
-    mouthPath: "/app/src/config/test.json"
+    mountPath: "/app/src/config/test.json"
     subPath: test.json
 
 - op: replace
