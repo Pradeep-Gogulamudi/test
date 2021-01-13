@@ -1,8 +1,0 @@
-- op: replace
-  path: /spec/template/spec/containers/1/envFrom/0
-  name: not-important
-  value:
-    envFrom:
-      - secretRef:
-          name: b2b-commercial-site
-

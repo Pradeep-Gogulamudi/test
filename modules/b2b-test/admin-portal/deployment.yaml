@@ -1,0 +1,75 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: admin-portal
+  namespace: b2b
+  labels:
+    app: admin-portal
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: admin-portal
+  template:
+    metadata:
+      labels:
+        app: admin-portal
+    spec:
+      serviceAccountName: b2b
+      affinity:
+        podAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchExpressions:
+              - key: app
+                operator: In
+                values:
+                - admin-portal-service
+            topologyKey: failure-domain.beta.kubernetes.io/zone
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 50
+            podAffinityTerm:
+              labelSelector:
+                matchExpressions:
+                - key: app
+                  operator: In
+                  values:
+                  - admin-portal
+              topologyKey: failure-domain.beta.kubernetes.io/zone
+      containers:
+      - name: admin-portal
+        image: b2b-admin-portal
+        env:
+        - name: NODE_ENV
+          valueFrom:
+            configMapKeyRef:
+              name: node-env-cm
+              key: NODE_ENV
+        - name: BASE_URL
+          valueFrom:
+            configMapKeyRef:
+              name: admin-portal-cm
+              key: BASE_URL
+        - name: b2bPortalService
+          valueFrom:
+            configMapKeyRef:
+              name: admin-portal-cm
+              key: b2bPortalService
+        ports:
+        - containerPort: 3000
+        livenessProbe:
+          httpGet:
+            port: 3000
+            path: /admin
+          initialDelaySeconds: 300
+          periodSeconds: 30
+          timeoutSeconds: 2
+        readinessProbe:
+          httpGet:
+            port: 3000
+            path: /admin
+          initialDelaySeconds: 300
+          periodSeconds: 30
+          timeoutSeconds: 2
+      restartPolicy: Always

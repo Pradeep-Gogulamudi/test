@@ -1,0 +1,28 @@
+apiVersion: batch/v1beta1
+kind: CronJob
+metadata:
+  name: backup-csql
+spec:
+  schedule: "0 */4 * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  jobTemplate:
+    spec:
+      ttlSecondsAfterFinished: 0
+      template:
+        spec:
+          serviceAccountName: b2b
+          containers:
+          - name: gcloud
+            image: gcr.io/google.com/cloudsdktool/cloud-sdk:latest
+            env:
+            - name: ENV
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.labels['env']
+            envFrom:
+            - configMapRef:
+                name: cloudsql-backup-cm
+            command: [ '/bin/sh' ]
+            args: [ '-c', 'gcloud sql export sql ${INSTANCE_NAME} gs://${ENV}-${BUCKET_NAME}/sqldump_$(date +%Y-%m-%d_%T).gz --database=${DB_NAME} --project=${GCP_SQL_PROJECT} --async' ]
+          restartPolicy: OnFailure

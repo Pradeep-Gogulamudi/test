@@ -1,0 +1,65 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels: &Labels
+    app: b2b-commercial-site
+  name: b2b-commercial-site
+  namespace: b2b
+  annotations:
+    cluster-autoscaler.kubernetes.io/safe-to-evict: "true"
+spec:
+  replicas: 1
+  selector:
+    matchLabels: *Labels
+  template:
+    metadata:
+      labels: *Labels
+    spec:
+      serviceAccountName: b2b
+      containers:
+      - name: cloudsql-proxy
+        image: gce-proxy
+        imagePullPolicy: IfNotPresent
+        command: ["/cloud_sql_proxy",
+                  "-instances=$(CLOUDSQL_PROXY_CONN_STR)=tcp:3306",
+                  "-ip_address_types=PRIVATE"]
+        envFrom:
+        - secretRef:
+            name: csql
+      - name: b2b-commercial-site
+        image: b2b-commercial-site
+        env:
+        - name: WORDPRESS_DB_HOST
+          value: "127.0.0.1:3306"
+        - name: WORDPRESS_DB_NAME
+          value: b2b
+        - name: WORDPRESS_DB_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: wp-db-secret
+              key: WORDPRESS_DB_PASSWORD
+        envFrom:
+        - secretRef:
+            name: b2b-commercial-site
+        livenessProbe:
+          httpGet:
+            port: 80
+            path: /wp-admin/images/wordpress-logo.svg
+          initialDelaySeconds: 30
+          periodSeconds: 30
+        readinessProbe:
+          httpGet:
+            port: 80
+            path: /wp-admin/images/wordpress-logo.svg
+          initialDelaySeconds: 60
+          timeoutSeconds: 10
+        ports:
+        - containerPort: 80
+          name: http
+        volumeMounts:
+        - name: pers-storage
+          mountPath: /var/www/html
+      volumes:
+      - name: pers-storage
+        persistentVolumeClaim:
+          claimName: b2b-commercial-site-pvc

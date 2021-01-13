@@ -2,7 +2,7 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
 resources:
-- ../../../../../modules/b2b
+- ../../../../../modules/b2b-test
 - couchbase
 - config
 - ingress.yaml
@@ -79,13 +79,6 @@ patches:
     group: apps
     kind: Deployment
     name: vat-calculator
-- path: patches/b2b-commercial-site-patch.yaml
-  target:
-    version: v1
-    group: apps
-    kind: Deployment
-    name: b2b-commercial-site
-  
 
 images:
 - name: b2b-admin-portal

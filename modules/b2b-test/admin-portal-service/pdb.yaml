@@ -1,0 +1,11 @@
+---
+  apiVersion: policy/v1beta1
+  kind: PodDisruptionBudget
+  metadata:
+    name: admin-portal-service
+    namespace: b2b
+  spec:
+    selector:
+      matchLabels:
+        app: admin-portal-service
+    minAvailable: 1

@@ -1,0 +1,35 @@
+apiVersion: batch/v1beta1
+kind: CronJob
+metadata:
+  name: backup-fs
+spec:
+  schedule: "0 */4 * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  jobTemplate:
+    spec:
+      ttlSecondsAfterFinished: 0
+      template:
+        spec:
+          serviceAccountName: b2b
+          containers:
+          - name: gcloud
+            image: gcr.io/google.com/cloudsdktool/cloud-sdk:latest
+            env:
+            - name: ENV
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.labels['env']
+            envFrom:
+              - configMapRef:
+                  name: fileassets-backup-cm
+            volumeMounts:
+            - name: file-assets-nfs
+              mountPath: /mnt/assets
+            command: [ '/bin/sh' ]
+            args: [ '-c', 'gsutil rsync -r /mnt/assets gs://${ENV}-${BUCKET_NAME}' ]
+          volumes:
+          - name: file-assets-nfs
+            persistentVolumeClaim:
+              claimName: file-assets-nfs-pvc
+          restartPolicy: OnFailure

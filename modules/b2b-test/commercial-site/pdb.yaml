@@ -1,0 +1,11 @@
+---
+apiVersion: policy/v1beta1
+kind: PodDisruptionBudget
+metadata:
+  name: b2b-commercial-site
+  namespace: b2b
+spec:
+  selector:
+    matchLabels:
+      app: b2b-commercial-site
+  minAvailable: 1

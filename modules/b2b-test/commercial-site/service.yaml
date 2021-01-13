@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  annotations:
+    beta.cloud.google.com/backend-config: '{"ports": {"80":"b2b-backendconfig"}}'
+  name: b2b-commercial-site
+  namespace: b2b
+  labels:
+    app: b2b-commercial-site
+spec:
+  ports:
+    - port: 80
+  selector:
+    app: b2b-commercial-site
+  type: NodePort
