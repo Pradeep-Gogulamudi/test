@@ -8,7 +8,3 @@ data:
     triggers:
      - name: on-sync-succeeded
        enabled: true
-     - name: on-health-degraded
-       enabled: true
-     - name: on-sync-failed
-       enabled: true
