@@ -1,0 +1,13 @@
+apiVersion: "policy/v1beta1"
+kind: PodDisruptionBudget
+metadata:
+  name: webshops-app
+  namespace: webshops
+  labels:
+    app: webshops-app
+
+spec:
+  selector:
+    matchLabels:
+      app: webshops-app
+  maxUnavailable: 1

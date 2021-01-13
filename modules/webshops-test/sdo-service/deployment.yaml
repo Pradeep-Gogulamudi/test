@@ -1,0 +1,53 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sdo-service
+  namespace: webshops
+  labels: &Labels
+    app: sdo-service
+    domain: webshops
+spec:
+  replicas: 1
+  selector:
+    matchLabels: *Labels
+  template:
+    metadata:
+      labels: *Labels
+    spec:
+      serviceAccountName: webshops
+      containers:
+        - name: sdo-service
+          image: sdo-service
+          env:
+            - name: NODE_ENV
+              valueFrom:
+                configMapKeyRef:
+                  name: env-cm
+                  key: NODE_ENV
+          livenessProbe:
+            httpGet:
+              port: 3000
+              path: /v1/sdo/status
+            initialDelaySeconds: 30
+            periodSeconds: 30
+            timeoutSeconds: 5
+          readinessProbe:
+            httpGet:
+              port: 3000
+              path: /v1/sdo/status
+            initialDelaySeconds: 15
+            periodSeconds: 30
+            timeoutSeconds: 5
+          resources:
+            requests:
+              cpu: 150m
+              memory: 256Mi
+          ports:
+            - containerPort: 3000
+      nodeSelector:
+        domain: webshops
+      tolerations:
+        - key: "webshops"
+          operator: "Equal"
+          value: "true"
+          effect: "NoSchedule"

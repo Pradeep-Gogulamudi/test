@@ -1,0 +1,66 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: reviews-service
+  namespace: webshops
+  labels: &Labels
+    app: reviews-service
+    domain: webshops
+spec:
+  replicas: 1
+  selector:
+    matchLabels: *Labels
+  template:
+    metadata:
+      labels: *Labels
+    spec:
+      serviceAccountName: webshops
+      containers:
+        - name: cloudsql-proxy
+          image: gce-proxy
+          imagePullPolicy: IfNotPresent
+          command:
+            [
+              "/cloud_sql_proxy",
+              "-instances=$(CLOUDSQL_PROXY_CONN_STR)=tcp:3306",
+              "-ip_address_types=PRIVATE",
+            ]
+          envFrom:
+            - configMapRef:
+                name: csql-cm
+        - name: reviews-service
+          image: reviews-service
+          command: ["/bin/sh", "-c", "sleep 5 && npm start"]
+          env:
+            - name: NODE_ENV
+              valueFrom:
+                configMapKeyRef:
+                  name: env-cm
+                  key: NODE_ENV
+          livenessProbe:
+            httpGet:
+              port: 3000
+              path: /v1/kiyoh/status
+            initialDelaySeconds: 30
+            periodSeconds: 30
+            timeoutSeconds: 5
+          readinessProbe:
+            httpGet:
+              port: 3000
+              path: /v1/kiyoh/status
+            initialDelaySeconds: 15
+            periodSeconds: 30
+            timeoutSeconds: 5
+          resources:
+            requests:
+              cpu: 150m
+              memory: 256Mi
+          ports:
+            - containerPort: 3000
+      nodeSelector:
+        domain: webshops
+      tolerations:
+        - key: "webshops"
+          operator: "Equal"
+          value: "true"
+          effect: "NoSchedule"

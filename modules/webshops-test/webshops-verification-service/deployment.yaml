@@ -1,0 +1,47 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels: &Labels
+    domain: webshops
+    app: webshops-verification-service
+  name: webshops-verification-service
+  namespace: webshops
+spec:
+  replicas: 1
+  selector:
+    matchLabels: *Labels
+  template:
+    metadata:
+      labels: *Labels
+    spec:
+      containers:
+        - image: webshops-verification-service
+          name: webshops-verification-service
+          resources:
+            requests:
+              cpu: 150m
+              memory: 256Mi
+          # livenessProbe:
+          #   httpGet:
+          #     port: 3000
+          #     path: /v1/status
+          #   initialDelaySeconds: 30
+          #   periodSeconds: 30
+          #   timeoutSeconds: 5
+          # readinessProbe:
+          #   httpGet:
+          #     port: 3000
+          #     path: /v1/status
+          #   initialDelaySeconds: 15
+          #   periodSeconds: 30
+          #   timeoutSeconds: 5
+          ports:
+            - containerPort: 8080
+      serviceAccountName: webshops
+      nodeSelector:
+        domain: webshops
+      tolerations:
+        - key: "webshops"
+          operator: "Equal"
+          value: "true"
+          effect: "NoSchedule"
