@@ -131,7 +131,7 @@ images:
   newTag: 5a513cd7eb031667574fe8c8ac8924b3cfed700e
 - name: myvidaxl-couchbase-service
   newName: gcr.io/vdxl-mgmt-01/myvidaxl-couchbase-service
-  newTag: 9985d27fdc70aae20cbe67f22c60319692f90383
+  newTag: 01671ad0aaf3f463db64771346229f879a2abeb6
 - name: nexus-service
   newName: gcr.io/vdxl-mgmt-01/nexus-service
   newTag: a715c4fee36c825722359bece311e64c93b7f3e5
@@ -158,7 +158,7 @@ images:
   newTag: e2376c659019edabf4196a43cfd346c95b7bed3d
 - name: permissions-service
   newName: gcr.io/vdxl-mgmt-01/permissions-service
-  newTag: 462d5b9ac4489c24c65d1d34ab19ff6f361e49bc
+  newTag: 1f4a4ccdda3bcd8b9ad2e17c3621ddf2c15dc214
 - name: quality-pictures-service
   newName: gcr.io/vdxl-mgmt-01/quality-pictures-service
   newTag: c45214a04bd91831a7eeae04b348435561e91e4f
@@ -173,7 +173,7 @@ images:
   newTag: 62c77944f624c41fff1a822f81c5e54179d55748
 - name: user-data-couchbase-service
   newName: gcr.io/vdxl-mgmt-01/user-data-couchbase-service
-  newTag: 8eaec52fa23516eb995e094e5b0a224d10784ec4
+  newTag: d0df65a646d4513b057310ed35903417acec56da
 - name: zendesk-service
   newName: gcr.io/vdxl-mgmt-01/zendesk-service
   newTag: 2d5bd0604517d325b0d5b9bee514766009da3adc
