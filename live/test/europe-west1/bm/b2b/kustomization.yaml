@@ -61,6 +61,30 @@ patches:
     group: apps
     kind: Deployment
     name: admin-portal
+- path: patches/portal-patch.yaml
+  target:
+    version: v1
+    group: apps
+    kind: Deployment
+    name: portal
+- path: patches/file-assets-patch.yaml
+  target:
+    version: v1
+    group: apps
+    kind: Deployment
+    name: file-assets
+- path: patches/vat-calculator-patch.yaml
+  target:
+    version: v1
+    group: apps
+    kind: Deployment
+    name: vat-calculator
+- path: patches/b2b-commercial-site-patch.yaml
+  target:
+    version: v1
+    group: apps
+    kind: Deployment
+    name: b2b-commercial-site
   
 
 images:

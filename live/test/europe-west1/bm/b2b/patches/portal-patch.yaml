@@ -1,0 +1,92 @@
+- op: replace
+  path: /spec/template/spec/containers/0/env/1
+  name: BASE_URL
+  value:
+    name: BASE_URL
+    valueFrom:
+      secretKeyRef:
+        name: portal
+        key: BASE_URL
+
+- op: replace
+  path: /spec/template/spec/containers/0/env/2
+  name: PaypalHostedButtonPath
+  value:
+    name: PaypalHostedButtonPath
+    valueFrom:
+      secretKeyRef:
+        name: portal
+        key: PaypalHostedButtonPath
+
+- op: replace
+  path: /spec/template/spec/containers/0/env/3
+  name: VidaxlHostedButtonId
+  value:
+    name: VidaxlHostedButtonId
+    valueFrom:
+      secretKeyRef:
+        name: portal
+        key: VidaxlHostedButtonId
+
+- op: replace
+  path: /spec/template/spec/containers/0/env/4
+  name: EUHostedButtonId
+  value:
+    name: EUHostedButtonId
+    valueFrom:
+      secretKeyRef:
+        name: portal
+        key: EUHostedButtonId
+
+- op: replace
+  path: /spec/template/spec/containers/0/env/5
+  name: INTHostedButtonId
+  value:
+    name: INTHostedButtonId
+    valueFrom:
+      secretKeyRef:
+        name: portal
+        key: INTHostedButtonId
+
+- op: replace
+  path: /spec/template/spec/containers/0/env/6
+  name: SWHostedButtonId
+  value:
+    name: SWHostedButtonId
+    valueFrom:
+      secretKeyRef:
+        name: portal
+        key: SWHostedButtonId
+
+- op: replace
+  path: /spec/template/spec/containers/0/env/7
+  name: AUHostedButtonId
+  value:
+    name: AUHostedButtonId
+    valueFrom:
+      secretKeyRef:
+        name: portal
+        key: AUHostedButtonId
+
+- op: replace
+  path: /spec/template/spec/containers/0/env/8
+  name: USHostedButtonId
+  value:
+    name: USHostedButtonId
+    valueFrom:
+      secretKeyRef:
+        name: portal
+        key: USHostedButtonId
+
+- op: replace
+  path: /spec/template/spec/containers/0/env/9
+  name: DEBUG
+  value:
+    name: DEBUG
+    valueFrom:
+      secretKeyRef:
+        name: portal
+        key: DEBUG
+
+
+        
