@@ -1,0 +1,56 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: webshops-app
+  namespace: webshops
+spec:
+  selector:
+    matchLabels:
+      app: webshops-app
+  replicas: 1
+  template:
+    metadata:
+      name: webshops-app
+      labels:
+        app: webshops-app
+        name: webshops-app
+    spec:
+      containers:
+        - name: webshops-app
+          image: webshops-app
+          imagePullPolicy: Always
+          resources:
+            # set inline with cluster size 8cpu 32gb allows upto 32 instances per node at max util.
+            # limits:
+            #   cpu: 250m
+            #   memory: "1000Mi"
+            requests:
+              cpu: 500m
+              memory: "250Mi"
+          livenessProbe:
+            tcpSocket:
+              port: 3000
+            initialDelaySeconds: 210
+            periodSeconds: 10
+            timeoutSeconds: 5
+          readinessProbe:
+            tcpSocket:
+              port: 3000
+            initialDelaySeconds: 210
+            periodSeconds: 10
+            timeoutSeconds: 5
+          ports:
+            - containerPort: 3000
+          env:
+            - name: CONFIG
+              valueFrom:
+                configMapKeyRef:
+                  name: env-cm
+                  key: CONFIG
+      nodeSelector:
+        domain: webshops
+      tolerations:
+        - key: "webshops"
+          operator: "Equal"
+          value: "true"
+          effect: "NoSchedule"

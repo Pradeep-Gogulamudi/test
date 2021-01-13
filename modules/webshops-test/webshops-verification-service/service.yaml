@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: webshops-verification-service
+    domain: webshops
+  name: webshops-verification-service
+  namespace: webshops
+spec:
+  ports:
+    - port: 80
+      protocol: TCP
+      targetPort: 8080
+  selector:
+    domain: webshops
+    app: webshops-verification-service
