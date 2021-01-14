@@ -17,6 +17,9 @@ receivers:
   - name: pagerduty-search
     pagerduty_configs:
       - service_key: 06758fb386f946b8a3a87486730e653c
+  - name: pagerduty-escalation
+    pagerduty_configs:
+      - service_key: a3c22d2c6a444093864ead8235ec5cd2
   - name: vida-slack-ws
     slack_configs:
       - send_resolved: true
@@ -30,6 +33,10 @@ route:
   receiver: blackhole
   repeat_interval: 120h
   routes:
+    # escalation - any severity outage go straight to escalation point. these should have been going for ~20 mins and have a critical already
+    - match:
+        severity: "outage"
+        receiver: pagerduty-escalation
     # mgmt
     - match:
         env: "mgmt"
