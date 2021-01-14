@@ -36,7 +36,7 @@ route:
     # escalation - any severity outage go straight to escalation point. these should have been going for ~20 mins and have a critical already
     - match:
         severity: "outage"
-        receiver: pagerduty-escalation
+      receiver: pagerduty-escalation
     # mgmt
     - match:
         env: "mgmt"
