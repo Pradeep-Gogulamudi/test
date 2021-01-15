@@ -5,6 +5,10 @@ receivers:
     webhook_configs:
       - url: "http://alertmanager-gchat-hook.monitoring/create?room_name=alerts"
         send_resolved: true
+  - name: pd-test
+    pagerduty_configs:
+      - service_key: 536cf639f995430ab7f46fa7a59d1b4a
+        description: '[{{ .Status | toUpper }}{{ if eq .Status "firing" }}:{{ .Alerts.Firing | len }}{{ end }}] {{ .GroupLabels.SortedPairs.Values | join " " }} {{ .Annotations.Summary }} {{ end }}'
   - name: pagerduty-mgmt
     pagerduty_configs:
       - service_key: 536cf639f995430ab7f46fa7a59d1b4a
@@ -33,6 +37,10 @@ route:
   receiver: blackhole
   repeat_interval: 120h
   routes:
+    # temp route with different severity to test with
+    - match:
+        severity: "test_alert"
+      receiver: pd-test
     # escalation - any severity outage go straight to escalation point. these should have been going for ~20 mins and have a critical already
     - match:
         severity: "outage"
