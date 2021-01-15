@@ -12,9 +12,10 @@ spec:
     path: live/prod/europe-west1/ws/search
   ignoreDifferences:
     - group: apps
-      kind: Deployment
+      kind: StatefulSet
       jsonPointers:
-        - /spec/volumeMounts
+      - /spec/template/spec/volumes
+      - /spec/template/spec/containers/0/volumeMounts
   # Sync policy automatic for prod environment
   # syncPolicy:
   #   automated:
