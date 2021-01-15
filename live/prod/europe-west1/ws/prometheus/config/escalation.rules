@@ -59,6 +59,14 @@ groups:
         annotations:
           summary: "Traefik response time is 30% higher than average; Comparison 10m -> 24h (instance {{ $labels.instance}})"
           description: "Traefik response time is 30% higher than rolling average over the last 10 minutes, compared to a rolling 24h. \n VALUE {{ $value }}\n LABELS: {{ $labels }}"
+      - alert: OutageTraefikDropInRequests
+        expr: sum(rate(traefik_entrypoint_requests_total[3m])) by (service) / sum(rate(traefik_entrypoint_requests_total[1d])) by (service) < 0.7
+        for: 25m
+        labels:
+          severity: outage
+        annotations:
+          summary: "Traefik has lost 30% of its requests compared to average"
+          description: "Traefik request total is 30% less than the rolling average of 3m vs 1d. Something is likely seriously broken"
   - name: solr
     rules:
       - alert: OutageSolrJVMFull
