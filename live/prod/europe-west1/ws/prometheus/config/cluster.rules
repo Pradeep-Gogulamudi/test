@@ -89,6 +89,7 @@ groups:
         labels:
           severity: critical
         annotations:
+          summary: "{{ $labels.pod }} is crashLooping"
           description: "Pod {{ $labels.namespace }}/{{ $labels.pod }} ({{ $labels.container }}) is restarting {{ $value }} times / 5 minutes."
       - alert: KubePodNotReady
         expr: |

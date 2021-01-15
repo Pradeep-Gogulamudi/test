@@ -5,25 +5,26 @@ receivers:
     webhook_configs:
       - url: "http://alertmanager-gchat-hook.monitoring/create?room_name=alerts"
         send_resolved: true
-  - name: pd-test
-    pagerduty_configs:
-      - service_key: 536cf639f995430ab7f46fa7a59d1b4a
-        description: '[{{ .Status | toUpper }}{{ if eq .Status "firing" }}:{{ .Alerts.Firing | len }}{{ end }}] {{ .GroupLabels.SortedPairs.Values | join " " }} - {{ with index .Alerts 0 }}{{ .Annotations.summary }} {{ end }}'
   - name: pagerduty-mgmt
     pagerduty_configs:
       - service_key: 536cf639f995430ab7f46fa7a59d1b4a
+        description: '[{{ .Status | toUpper }}{{ if eq .Status "firing" }}:{{ .Alerts.Firing | len }}{{ end }}] {{ .GroupLabels.SortedPairs.Values | join " " }} - {{ with index .Alerts 0 }}{{ .Annotations.summary }} {{ end }}'
   - name: pagerduty-b2b
     pagerduty_configs:
       - service_key: 581a7b64785e43d3b730a6f62b5916ac
+        description: '[{{ .Status | toUpper }}{{ if eq .Status "firing" }}:{{ .Alerts.Firing | len }}{{ end }}] {{ .GroupLabels.SortedPairs.Values | join " " }} - {{ with index .Alerts 0 }}{{ .Annotations.summary }} {{ end }}'
   - name: pagerduty-ws
     pagerduty_configs:
       - service_key: 6d7574b11dbb4d1fa2b0fc1bf065fc12
+        description: '[{{ .Status | toUpper }}{{ if eq .Status "firing" }}:{{ .Alerts.Firing | len }}{{ end }}] {{ .GroupLabels.SortedPairs.Values | join " " }} - {{ with index .Alerts 0 }}{{ .Annotations.summary }} {{ end }}'
   - name: pagerduty-search
     pagerduty_configs:
       - service_key: 06758fb386f946b8a3a87486730e653c
+        description: '[{{ .Status | toUpper }}{{ if eq .Status "firing" }}:{{ .Alerts.Firing | len }}{{ end }}] {{ .GroupLabels.SortedPairs.Values | join " " }} - {{ with index .Alerts 0 }}{{ .Annotations.summary }} {{ end }}'
   - name: pagerduty-escalation
     pagerduty_configs:
       - service_key: a3c22d2c6a444093864ead8235ec5cd2
+        description: '[{{ .Status | toUpper }}{{ if eq .Status "firing" }}:{{ .Alerts.Firing | len }}{{ end }}] {{ .GroupLabels.SortedPairs.Values | join " " }} - {{ with index .Alerts 0 }}{{ .Annotations.summary }} {{ end }}'
   - name: vida-slack-ws
     slack_configs:
       - send_resolved: true
@@ -37,10 +38,6 @@ route:
   receiver: blackhole
   repeat_interval: 120h
   routes:
-    # temp route with different severity to test with
-    - match:
-        severity: "test_alert"
-      receiver: pd-test
     # escalation - any severity outage go straight to escalation point. these should have been going for ~20 mins and have a critical already
     - match:
         severity: "outage"
