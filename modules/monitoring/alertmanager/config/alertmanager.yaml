@@ -8,7 +8,7 @@ receivers:
   - name: pd-test
     pagerduty_configs:
       - service_key: 536cf639f995430ab7f46fa7a59d1b4a
-        description: '[{{ .Status | toUpper }}{{ if eq .Status "firing" }}:{{ .Alerts.Firing | len }}{{ end }}] {{ .GroupLabels.SortedPairs.Values | join " " }} {{ .CommonAnnotations.Summary }}'
+        description: '[{{ .Status | toUpper }}{{ if eq .Status "firing" }}:{{ .Alerts.Firing | len }}{{ end }}] {{ .GroupLabels.SortedPairs.Values | join " " }} - {{ Range .Alerts }}{{ .Annotations.Summary }} {{ end }}'
   - name: pagerduty-mgmt
     pagerduty_configs:
       - service_key: 536cf639f995430ab7f46fa7a59d1b4a
