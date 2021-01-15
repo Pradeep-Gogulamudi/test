@@ -83,7 +83,7 @@ groups:
       - alert: OutageVarnishUp
         expr: varnish_up < 1
         for: 25m
-        labels
+        labels:
           severity: critical
         annotations:
           summary: "Varnish {{ $labels.instance }} is down"
@@ -91,7 +91,7 @@ groups:
       - alert: OutageVarnishCacheLow
         expr: avg(rate(varnish_main_cache_hit[5m]) / rate(varnish_main_client_req[5m])) < 0.1
         for: 25m
-        labels
+        labels:
           severity: critical
         annotations:
           summary: "Varnish {{ $labels.instance }} cache is < 10%"
