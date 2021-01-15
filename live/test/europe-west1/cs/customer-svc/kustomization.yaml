@@ -110,7 +110,7 @@ images:
   newTag: 2ef91b2812197a3041dedd2b49def4dfa9501cb2
 - name: customer-portal-v2-vue
   newName: gcr.io/vdxl-mgmt-01/customer-portal-v2-vue
-  newTag: eece4cd4986f7c9b4c1930a97ac2b47fac4b0c26
+  newTag: b3a596e854288984574d376ea22a7bd20769267f
 - name: elasticsearch-db-service
   newName: gcr.io/vdxl-mgmt-01/elasticsearch-db-service
   newTag: 455a4cb4f1141da868b3948cb4b92eb71cf2d197
