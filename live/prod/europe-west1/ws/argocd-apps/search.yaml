@@ -10,12 +10,12 @@ spec:
     namespace: search
   source:
     path: live/prod/europe-west1/ws/search
+  ignoreDifferences:
+    - group: apps
+      kind: Deployment
+      jsonPointers:
+        - /spec/volumeMounts
   # Sync policy automatic for prod environment
   # syncPolicy:
   #   automated:
   #     prune: true
-  # ignoreDifferences:
-  #   - group: apps
-  #     kind: Deployment
-  #     jsonPointers:
-  #       - /spec/replicas
