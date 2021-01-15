@@ -2,7 +2,7 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
   - ns.yaml
-  - github.com/argoproj/argo-cd.git//manifests/cluster-install?ref=v1.5.8
+  - github.com/argoproj/argo-cd.git//manifests/cluster-install?ref=v1.6.2
   - backend-config.yaml
   - applications
 
