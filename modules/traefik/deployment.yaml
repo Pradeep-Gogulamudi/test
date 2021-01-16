@@ -34,6 +34,10 @@ spec:
       containers:
         - image: traefik:v2.2
           name: traefik-ingress-lb
+          resources:
+            requests:
+              cpu: 250m
+              memory: "256Mi"
           ports:
             - name: web
               containerPort: 80
