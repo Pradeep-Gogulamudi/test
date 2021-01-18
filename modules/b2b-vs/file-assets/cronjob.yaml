@@ -20,9 +20,11 @@ spec:
               valueFrom:
                 fieldRef:
                   fieldPath: metadata.labels['env']
-            envFrom:
-              - configMapRef:
-                  name: fileassets-backup-cm
+            - name: BUCKET_NAME
+              valueFrom:
+                secretKeyRef:
+                  name: file-bkup
+                  key: BUCKET_NAME
             volumeMounts:
             - name: file-assets-nfs
               mountPath: /mnt/assets

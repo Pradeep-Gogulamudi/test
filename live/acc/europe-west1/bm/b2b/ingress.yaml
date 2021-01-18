@@ -1,4 +1,4 @@
-# portal - partners.test.vidaxl.beer
+# portal - partners.acc.vidaxl.beer
 ---
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
@@ -122,7 +122,7 @@ spec:
   dnsNames:
   - partners-acc.vidaxl.com
 
-# b2b-commercial-site - dropshipping-test.vidaxl.com
+# b2b-commercial-site - dropshipping-acc.vidaxl.com
 ---
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute

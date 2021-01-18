@@ -3,7 +3,5 @@ kind: Kustomization
 
 resources:
 - configmap.yaml
-- cloudsql-backup-cm.yaml
 - fileshare-pv-nfs.yaml
 - fileshare-pvc-nfs.yaml
-- file-assets-backup-cm.yaml
