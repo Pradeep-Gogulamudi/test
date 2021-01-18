@@ -54,7 +54,7 @@ spec:
           imagePullPolicy: Always
           env: []
           args:
-            - --storage.tsdb.retention.time=2d
+            - --storage.tsdb.retention.time=3h
             - --storage.tsdb.min-block-duration=2h
             - --storage.tsdb.max-block-duration=2h
             - --config.file=/etc/config/prometheus.yaml
