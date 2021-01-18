@@ -23,9 +23,12 @@ spec:
         command: ["/cloud_sql_proxy",
                   "-instances=$(CLOUDSQL_PROXY_CONN_STR)=tcp:3306",
                   "-ip_address_types=PRIVATE"]
-      envFrom:
-        - secretRef:
-            name: csql
+        env:
+        - name: CLOUDSQL_PROXY_CONN_STR
+          valueFrom:
+            secretKeyRef:
+              name: csql
+              key: CLOUDSQL_PROXY_CONN_STR
       - name: b2b-commercial-site
         image: b2b-commercial-site
         env:
@@ -38,9 +41,16 @@ spec:
             secretKeyRef:
               name: wp-db-secret
               key: WORDPRESS_DB_PASSWORD
-      envFrom:
-        - secretRef:
-            name: b2b-commercial-site
+        - name: WORDPRESS_DB_USER
+          valueFrom:
+            secretKeyRef:
+              name: b2b-commercial-site
+              key: WORDPRESS_DB_USER
+        - name: WORDPRESS_DB_NAME
+          valueFrom:
+            secretKeyRef:
+              name: b2b-commercial-site
+              key: WORDPRESS_DB_NAME
         livenessProbe:
           httpGet:
             port: 80

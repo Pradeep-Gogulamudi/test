@@ -20,9 +20,22 @@ spec:
               valueFrom:
                 fieldRef:
                   fieldPath: metadata.labels['env']
-            envFrom:
-            - configMapRef:
-                name: cloudsql-backup-cm
+            - name: INSTANCE_NAME
+              valueFrom:
+                secretKeyRef:
+                  name: csql-bkup
+                  key: INSTANCE_NAME
+            - name: DB_NAME 
+              valueFrom:
+                secretKeyRef:
+                  name: csql-bkup
+                  key: DB_NAME
+            - name: GCP_SQL_PROJECT
+              valueFrom:
+                secretKeyRef:
+                  name: csql-bkup
+                  key: GCP_SQL_PROJECT
+            
             command: [ '/bin/sh' ]
             args: [ '-c', 'gcloud sql export sql ${INSTANCE_NAME} gs://${ENV}-${BUCKET_NAME}/sqldump_$(date +%Y-%m-%d_%T).gz --database=${DB_NAME} --project=${GCP_SQL_PROJECT} --async' ]
           restartPolicy: OnFailure
