@@ -86,7 +86,7 @@ spec:
             successThreshold: 1
           resources:
             limits:
-              cpu: 17500m
+              cpu: 1750m
               memory: 2500Mi
             requests:
               cpu: 750m
