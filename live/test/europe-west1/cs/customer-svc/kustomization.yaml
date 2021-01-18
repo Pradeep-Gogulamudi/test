@@ -113,7 +113,7 @@ images:
   newTag: ebd8fea0482f02b4a53e7aab280bd5f588247ecc
 - name: elasticsearch-db-service
   newName: gcr.io/vdxl-mgmt-01/elasticsearch-db-service
-  newTag: a50433f1880da45c2b516bc0e91ac84705c7ac6f
+  newTag: f75bbc8696eca4a4e5f75da698e028f49e5710b6
 - name: firestore-backup
   newName: gcr.io/vdxl-mgmt-01/firestore-backup
   newTag: v0.1
@@ -134,7 +134,7 @@ images:
   newTag: 6fa8e6926ff5788aeebe9619580e99dd059d4c1c
 - name: nexus-service
   newName: gcr.io/vdxl-mgmt-01/nexus-service
-  newTag: e333f9e4a70bf32cd5b4fcc90a48b881c87a262c
+  newTag: 7c0f1c72be3fa746f012f958c70e671a3076b11f
 - name: oauth-service
   newName: gcr.io/vdxl-mgmt-01/oauth-service
   newTag: 5d36b054225b438a7a3c4c6ef2c191a4adb97cc2
@@ -146,7 +146,7 @@ images:
   newTag: 3ae0060d4c21d93af0437c06dd23051c9f0fc59a
 - name: order-portal
   newName: gcr.io/vdxl-mgmt-01/order-portal
-  newTag: 381c79a0df782f9e574697f1e5d27cb4a49634f8
+  newTag: 0e7b2126ef6b34381bcbfc06ac5a053b60745a33
 - name: order-service
   newName: gcr.io/vdxl-mgmt-01/order-service
   newTag: d7fa984f572981d95b7d30bfe2c6bce1c6e4f17c
@@ -158,7 +158,7 @@ images:
   newTag: e2376c659019edabf4196a43cfd346c95b7bed3d
 - name: permissions-service
   newName: gcr.io/vdxl-mgmt-01/permissions-service
-  newTag: 1f4a4ccdda3bcd8b9ad2e17c3621ddf2c15dc214
+  newTag: d9af86b8afeb4539683287ce64b7f14de7661f15
 - name: quality-pictures-service
   newName: gcr.io/vdxl-mgmt-01/quality-pictures-service
   newTag: 43529d9cf17bcd972052ce8cbadabf4817a0c369
@@ -170,7 +170,7 @@ images:
   newTag: bad80abf564c3d2d3f38bb0accd18d536236c22f
 - name: tracking-service
   newName: gcr.io/vdxl-mgmt-01/tracking-service
-  newTag: 62c77944f624c41fff1a822f81c5e54179d55748
+  newTag: 2e24d9cdf5d2a82d9beb9df20914b307c7dd65cc
 - name: user-data-couchbase-service
   newName: gcr.io/vdxl-mgmt-01/user-data-couchbase-service
   newTag: d0df65a646d4513b057310ed35903417acec56da

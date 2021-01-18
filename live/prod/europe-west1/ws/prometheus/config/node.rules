@@ -243,6 +243,14 @@ groups:
         record: "node:node_filesystem_avail:"
   - name: nodes
     rules:
+      - alert: NodeMemMax
+        expr: node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes < 0.05
+        for: 5m
+        labels:
+          severity: 5m
+        annotations:
+          summary: "Node {{ $labels.node }} has < 5% memory"
+          description: "Node {{ $labels.node }} has less than 5% memory left. Needs investigation or check on scaling."
       - alert: NodesUnschedulable
         expr: |
           kube_node_spec_unschedulable > 0
