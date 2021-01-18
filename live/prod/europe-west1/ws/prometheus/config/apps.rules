@@ -1,31 +1,32 @@
 groups:
   - name: kubernetes-apps
     rules:
-      - alert: KubePodNotReady
-        annotations:
-          message:
-            Pod {{ $labels.namespace }}/{{ $labels.pod }} has been in a non-ready
-            state for longer than 10 mins.
-          runbook_url: https://github.com/kubernetes-monitoring/kubernetes-mixin/tree/master/runbook.md#alert-name-kubepodnotready
-        expr: |
-          sum by (namespace, pod) (kube_pod_status_phase{job="kube-state-metrics", phase=~"Pending|Unknown"}) > 0
-        for: 10m
-        labels:
-          severity: critical
-      - alert: KubeDeploymentGenerationMismatch
-        annotations:
-          message:
-            Deployment generation for {{ $labels.namespace }}/{{ $labels.deployment
-            }} does not match, this indicates that the Deployment has failed but has
-            not been rolled back.
-          runbook_url: https://github.com/kubernetes-monitoring/kubernetes-mixin/tree/master/runbook.md#alert-name-kubedeploymentgenerationmismatch
-        expr: |
-          kube_deployment_status_observed_generation{job="kube-state-metrics"}
-            !=
-          kube_deployment_metadata_generation{job="kube-state-metrics"}
-        for: 15m
-        labels:
-          severity: critical
+     ## commented to reduce load on working out numerous rules that haven't alerted
+      # - alert: KubePodNotReady
+      #   annotations:
+      #     message:
+      #       Pod {{ $labels.namespace }}/{{ $labels.pod }} has been in a non-ready
+      #       state for longer than 10 mins.
+      #     runbook_url: https://github.com/kubernetes-monitoring/kubernetes-mixin/tree/master/runbook.md#alert-name-kubepodnotready
+      #   expr: |
+      #     sum by (namespace, pod) (kube_pod_status_phase{job="kube-state-metrics", phase=~"Pending|Unknown"}) > 0
+      #   for: 10m
+      #   labels:
+      #     severity: critical
+      # - alert: KubeDeploymentGenerationMismatch
+      #   annotations:
+      #     message:
+      #       Deployment generation for {{ $labels.namespace }}/{{ $labels.deployment
+      #       }} does not match, this indicates that the Deployment has failed but has
+      #       not been rolled back.
+      #     runbook_url: https://github.com/kubernetes-monitoring/kubernetes-mixin/tree/master/runbook.md#alert-name-kubedeploymentgenerationmismatch
+      #   expr: |
+      #     kube_deployment_status_observed_generation{job="kube-state-metrics"}
+      #       !=
+      #     kube_deployment_metadata_generation{job="kube-state-metrics"}
+      #   for: 15m
+      #   labels:
+      #     severity: critical
       - alert: KubeDeploymentReplicasMismatch
         annotations:
           message:
@@ -52,41 +53,41 @@ groups:
         for: 5m
         labels:
           severity: critical
-      - alert: KubeStatefulSetGenerationMismatch
-        annotations:
-          message:
-            StatefulSet generation for {{ $labels.namespace }}/{{ $labels.statefulset
-            }} does not match, this indicates that the StatefulSet has failed but has
-            not been rolled back.
-          runbook_url: https://github.com/kubernetes-monitoring/kubernetes-mixin/tree/master/runbook.md#alert-name-kubestatefulsetgenerationmismatch
-        expr: |
-          kube_statefulset_status_observed_generation{job="kube-state-metrics"}
-            !=
-          kube_statefulset_metadata_generation{job="kube-state-metrics"}
-        for: 5m
-        labels:
-          severity: critical
-      - alert: KubeStatefulSetUpdateNotRolledOut
-        annotations:
-          message:
-            StatefulSet {{ $labels.namespace }}/{{ $labels.statefulset }} update
-            has not been rolled out.
-          runbook_url: https://github.com/kubernetes-monitoring/kubernetes-mixin/tree/master/runbook.md#alert-name-kubestatefulsetupdatenotrolledout
-        expr: |
-          max without (revision) (
-            kube_statefulset_status_current_revision{job="kube-state-metrics"}
-              unless
-            kube_statefulset_status_update_revision{job="kube-state-metrics"}
-          )
-            *
-          (
-            kube_statefulset_replicas{job="kube-state-metrics"}
-              !=
-            kube_statefulset_status_replicas_updated{job="kube-state-metrics"}
-          )
-        for: 5m
-        labels:
-          severity: critical
+      # - alert: KubeStatefulSetGenerationMismatch
+      #   annotations:
+      #     message:
+      #       StatefulSet generation for {{ $labels.namespace }}/{{ $labels.statefulset
+      #       }} does not match, this indicates that the StatefulSet has failed but has
+      #       not been rolled back.
+      #     runbook_url: https://github.com/kubernetes-monitoring/kubernetes-mixin/tree/master/runbook.md#alert-name-kubestatefulsetgenerationmismatch
+      #   expr: |
+      #     kube_statefulset_status_observed_generation{job="kube-state-metrics"}
+      #       !=
+      #     kube_statefulset_metadata_generation{job="kube-state-metrics"}
+      #   for: 5m
+      #   labels:
+      #     severity: critical
+      # - alert: KubeStatefulSetUpdateNotRolledOut
+      #   annotations:
+      #     message:
+      #       StatefulSet {{ $labels.namespace }}/{{ $labels.statefulset }} update
+      #       has not been rolled out.
+      #     runbook_url: https://github.com/kubernetes-monitoring/kubernetes-mixin/tree/master/runbook.md#alert-name-kubestatefulsetupdatenotrolledout
+      #   expr: |
+      #     max without (revision) (
+      #       kube_statefulset_status_current_revision{job="kube-state-metrics"}
+      #         unless
+      #       kube_statefulset_status_update_revision{job="kube-state-metrics"}
+      #     )
+      #       *
+      #     (
+      #       kube_statefulset_replicas{job="kube-state-metrics"}
+      #         !=
+      #       kube_statefulset_status_replicas_updated{job="kube-state-metrics"}
+      #     )
+      #   for: 5m
+      #   labels:
+      #     severity: critical
       - alert: KubeDaemonSetRolloutStuck
         annotations:
           message:
@@ -113,28 +114,28 @@ groups:
         for: 10m
         labels:
           severity: warning
-      - alert: KubeDaemonSetMisScheduled
-        annotations:
-          message:
-            "{{ $value }} Pods of DaemonSet {{ $labels.namespace }}/{{ $labels.daemonset
-            }} are running where they are not supposed to run."
-          runbook_url: https://github.com/kubernetes-monitoring/kubernetes-mixin/tree/master/runbook.md#alert-name-kubedaemonsetmisscheduled
-        expr: |
-          kube_daemonset_status_number_misscheduled{job="kube-state-metrics"} > 0
-        for: 10m
-        labels:
-          severity: warning
-      - alert: KubeCronJobRunning
-        annotations:
-          message:
-            CronJob {{ $labels.namespace }}/{{ $labels.cronjob }} is taking more
-            than 1h to complete.
-          runbook_url: https://github.com/kubernetes-monitoring/kubernetes-mixin/tree/master/runbook.md#alert-name-kubecronjobrunning
-        expr: |
-          time() - kube_cronjob_next_schedule_time{job="kube-state-metrics"} > 3600
-        for: 1h
-        labels:
-          severity: warning
+      # - alert: KubeDaemonSetMisScheduled
+      #   annotations:
+      #     message:
+      #       "{{ $value }} Pods of DaemonSet {{ $labels.namespace }}/{{ $labels.daemonset
+      #       }} are running where they are not supposed to run."
+      #     runbook_url: https://github.com/kubernetes-monitoring/kubernetes-mixin/tree/master/runbook.md#alert-name-kubedaemonsetmisscheduled
+      #   expr: |
+      #     kube_daemonset_status_number_misscheduled{job="kube-state-metrics"} > 0
+      #   for: 10m
+      #   labels:
+      #     severity: warning
+      # - alert: KubeCronJobRunning
+      #   annotations:
+      #     message:
+      #       CronJob {{ $labels.namespace }}/{{ $labels.cronjob }} is taking more
+      #       than 1h to complete.
+      #     runbook_url: https://github.com/kubernetes-monitoring/kubernetes-mixin/tree/master/runbook.md#alert-name-kubecronjobrunning
+      #   expr: |
+      #     time() - kube_cronjob_next_schedule_time{job="kube-state-metrics"} > 3600
+      #   for: 1h
+      #   labels:
+      #     severity: warning
       - alert: KubeJobCompletion
         annotations:
           message:

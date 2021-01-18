@@ -44,7 +44,7 @@ groups:
           severity: critical
         annotations:
           summary: "Traefik response time is 30% higher than average for {{ $labels.service}}"
-          description: "Traefik response time is 30% higher than rolling average over the last 10 minutes, compared to a rolling 24h. \n VALUE {{ $value }}\n LABELS: {{ $labels }}"
+          description: "Traefik response time is 30% higher than rolling average over the last 10 minutes, compared to a rolling 6h. \n VALUE {{ $value }}\n LABELS: {{ $labels }}"
       - alert: TraefikDropInRequests
         expr: sum(rate(traefik_entrypoint_requests_total[5m])) by (service) / sum(rate(traefik_entrypoint_requests_total[1h])) by (service) < 0.5
         for: 5m

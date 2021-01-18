@@ -101,20 +101,20 @@ groups:
           severity: critical
         annotations:
           description: "Pod {{ $labels.namespace }}/{{ $labels.pod }} has been in a non-ready state for longer than an hour."
-      - alert: KubeDeploymentGenerationMismatch
-        expr: |
-          kube_deployment_status_observed_generation
-          !=
-          kube_deployment_metadata_generation
-          or
-          absent(kube_deployment_status_observed_generation)
-          or
-          absent(kube_deployment_metadata_generation)
-        for: 15m
-        labels:
-          severity: critical
-        annotations:
-          description: "Deployment generation for {{ $labels.namespace }}/{{ $labels.deployment }} does not match, this indicates that the Deployment has failed but has not been rolled back."
+      # - alert: KubeDeploymentGenerationMismatch
+      #   expr: |
+      #     kube_deployment_status_observed_generation
+      #     !=
+      #     kube_deployment_metadata_generation
+      #     or
+      #     absent(kube_deployment_status_observed_generation)
+      #     or
+      #     absent(kube_deployment_metadata_generation)
+      #   for: 15m
+      #   labels:
+      #     severity: critical
+      #   annotations:
+      #     description: "Deployment generation for {{ $labels.namespace }}/{{ $labels.deployment }} does not match, this indicates that the Deployment has failed but has not been rolled back."
       - alert: KubeDaemonSetRolloutStuck
         expr: |
           kube_daemonset_status_number_ready/kube_daemonset_status_desired_number_scheduled * 100 < 100
