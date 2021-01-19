@@ -13,10 +13,10 @@ images:
   newTag: "0.1"
 - name: search-admin-tool-backend
   newName: gcr.io/vdxl-mgmt-01/search-admin-tool-backend
-  newTag: 000140c6339a5a16b672a291fcebb69ebdfb23db
+  newTag: c89639b11347ac60c06e4e8cdc6ae613aed42335
 - name: search-admin-tool-frontend
   newName: gcr.io/vdxl-mgmt-01/search-admin-tool-frontend
-  newTag: 000140c6339a5a16b672a291fcebb69ebdfb23db
+  newTag: c89639b11347ac60c06e4e8cdc6ae613aed42335
 - name: search-data-ingest
   newName: gcr.io/vdxl-mgmt-01/search-data-ingest
   newTag: b359c1902db3f12d922861dad77a60195db353ee
