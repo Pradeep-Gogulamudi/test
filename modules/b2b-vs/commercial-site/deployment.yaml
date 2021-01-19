@@ -73,3 +73,10 @@ spec:
       - name: pers-storage
         persistentVolumeClaim:
           claimName: b2b-commercial-site-pvc
+      nodeSelector:
+        domain: b2b
+      tolerations:
+        - key: "b2b"
+          operator: "Equal"
+          value: "true"
+          effect: "NoSchedule"

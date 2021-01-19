@@ -114,3 +114,10 @@ spec:
           periodSeconds: 30
           timeoutSeconds: 2
       restartPolicy: Always
+      nodeSelector:
+        domain: b2b
+      tolerations:
+        - key: "b2b"
+          operator: "Equal"
+          value: "true"
+          effect: "NoSchedule"

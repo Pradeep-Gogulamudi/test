@@ -47,3 +47,10 @@ spec:
         - name: config
           secret: 
             secretName: file-assets
+      nodeSelector:
+        domain: b2b
+      tolerations:
+        - key: "b2b"
+          operator: "Equal"
+          value: "true"
+          effect: "NoSchedule"

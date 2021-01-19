@@ -58,3 +58,10 @@ spec:
       - name: configmap
         secret:
           secretName: wave-cm-secret
+      nodeSelector:
+        domain: b2b
+      tolerations:
+        - key: "b2b"
+          operator: "Equal"
+          value: "true"
+          effect: "NoSchedule"

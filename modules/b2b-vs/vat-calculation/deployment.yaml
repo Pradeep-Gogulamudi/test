@@ -54,4 +54,11 @@ spec:
       - name: config
         secret: 
           secretName: vat-calculator
+      nodeSelector:
+        domain: b2b
+      tolerations:
+        - key: "b2b"
+          operator: "Equal"
+          value: "true"
+          effect: "NoSchedule"
 
