@@ -95,7 +95,7 @@ spec:
         - name: UKHostedButtonId
           valueFrom:
             secretKeyRef:
-              name: UKHostedButtonId
+              name: portal
               key: UKHostedButtonId
         ports:
         - containerPort: 3000
