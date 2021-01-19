@@ -49,49 +49,54 @@ spec:
               key: NODE_ENV
         - name: BASE_URL
           valueFrom:
-            configMapKeyRef:
-              name: portal-cm
+            secretKeyRef:
+              name: portal 
               key: BASE_URL
         - name: PaypalHostedButtonPath
           valueFrom:
-            configMapKeyRef:
-              name: portal-cm
+            secretKeyRef:
+              name: portal
               key: PaypalHostedButtonPath
         - name: VidaxlHostedButtonId
           valueFrom:
-            configMapKeyRef:
-              name: portal-cm
+            secretKeyRef:
+              name: portal
               key: VidaxlHostedButtonId
         - name: EUHostedButtonId
           valueFrom:
-            configMapKeyRef:
-              name: portal-cm
+            secretKeyRef:
+              name: portal
               key: EUHostedButtonId
         - name: INTHostedButtonId
           valueFrom:
-            configMapKeyRef:
-              name: portal-cm
+            secretKeyRef:
+              name: portal
               key: INTHostedButtonId
         - name: SWHostedButtonId
           valueFrom:
-            configMapKeyRef:
-              name: portal-cm
+            secretKeyRef:
+              name: portal
               key: SWHostedButtonId
         - name: AUHostedButtonId
           valueFrom:
-            configMapKeyRef:
-              name: portal-cm
+            secretKeyRef:
+              name: portal
               key: AUHostedButtonId
         - name: USHostedButtonId
           valueFrom:
-            configMapKeyRef:
-              name: portal-cm
+            secretKeyRef:
+              name: portal
               key: USHostedButtonId
         - name: DEBUG
           valueFrom:
-            configMapKeyRef:
-              name: portal-cm
+            secretKeyRef:
+              name: portal
               key: DEBUG
+        - name: UKHostedButtonId
+          valueFrom:
+            secretKeyRef:
+              name: UKHostedButtonId
+              key: UKHostedButtonId
         ports:
         - containerPort: 3000
         livenessProbe:
