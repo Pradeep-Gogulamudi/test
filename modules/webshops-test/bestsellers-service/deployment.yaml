@@ -19,8 +19,8 @@ spec:
           name: bestsellers-service
           resources:
             requests:
-              cpu: 150m
-              memory: 256Mi
+              cpu: 50m
+              memory: 100Mi
           ports:
             - containerPort: 3000
           env:
