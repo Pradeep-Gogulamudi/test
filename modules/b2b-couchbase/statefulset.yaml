@@ -150,6 +150,13 @@ spec:
         - name: nginx-conf-volume
           configMap:
             name: nginx-conf
+      nodeSelector:
+        domain: b2b
+      tolerations:
+        - key: "b2b"
+          operator: "Equal"
+          value: "true"
+          effect: "NoSchedule"      
   volumeClaimTemplates:
     - metadata:
         name: couchbase-db-data
@@ -160,3 +167,4 @@ spec:
         resources:
           requests:
             storage: 5Gi
+    
