@@ -37,12 +37,13 @@ spec:
         volumeMounts:
         - mountPath: /mnt/assets
           name: assets
-        - name:  configmap
-          mountPath:  app/src/config
+        - name: config
+          mountPath: "/app/src/config/${ENV}.json"
+          subPath: ${ENV}.json
       volumes:
         - name: assets
           persistentVolumeClaim:
             claimName: file-assets-nfs-pvc
-        - name: configmap
-          configMap:
-            name: file-assets-cm
+        - name: config
+          secret: 
+            secretName: file-assets

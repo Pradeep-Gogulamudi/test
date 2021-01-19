@@ -55,24 +55,6 @@ patches:
   target:
     kind: Deployment
     name: wave
-- path: patches/admin-portal-patch.yaml
-  target:
-    version: v1
-    group: apps
-    kind: Deployment
-    name: admin-portal
-- path: patches/file-assets-patch.yaml
-  target:
-    version: v1
-    group: apps
-    kind: Deployment
-    name: file-assets
-- path: patches/vat-calculator-patch.yaml
-  target:
-    version: v1
-    group: apps
-    kind: Deployment
-    name: vat-calculator
 
 images:
 - name: b2b-admin-portal

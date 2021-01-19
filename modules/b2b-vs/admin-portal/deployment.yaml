@@ -48,13 +48,13 @@ spec:
               key: NODE_ENV
         - name: BASE_URL
           valueFrom:
-            configMapKeyRef:
+            secretKeyRef:
               name: admin-portal-cm
               key: BASE_URL
         - name: b2bPortalService
           valueFrom:
-            configMapKeyRef:
-              name: admin-portal-cm
+            secretKeyRef:
+              name: admin-portal
               key: b2bPortalService
         ports:
         - containerPort: 3000

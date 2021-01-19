@@ -47,10 +47,11 @@ spec:
           periodSeconds: 30
           timeoutSeconds: 2
         volumeMounts:
-        - name:  configmap
-          mountPath:  app/src/config
+        - name: config
+          mountPath: "/app/src/config/${ENV}.json"
+          subPath: ${ENV}.json
       volumes:
-      - name: configmap
-        configMap:
-          name: vat-calc-cm
+      - name: config
+        secret: 
+          secretName: vat-calculator
 
