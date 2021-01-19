@@ -88,5 +88,15 @@
         name: portal
         key: DEBUG
 
+- op: add
+  path: /spec/template/spec/containers/0/env/10
+  name: UKHostedButtonId
+  value:
+    name: UKHostedButtonId
+    valueFrom:
+      secretKeyRef:
+        name: portal
+        key: UKHostedButtonId
+
 
         
