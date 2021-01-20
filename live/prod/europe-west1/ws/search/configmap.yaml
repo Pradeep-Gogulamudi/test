@@ -135,6 +135,8 @@ data:
     [gcp]
     #project=vdxl-prod-ws-search-01
     project=vdxl-prod-shared-ws-01
+    num-workers=2
+    experiments=shuffle_mode=service
     service-account-email=search-europe-west1@vdxl-prod-shared-ws-01.iam.gserviceaccount.com
     temp-location=gs://prod-full-content-tmp/
     staging-location=gs://prod-full-content-stg/
@@ -144,25 +146,29 @@ data:
 
     [solr]
     zookeeper-hosts=zookeeper-0.solr.local:2181,zookeeper-1.solr.local:2181,zookeeper-2.solr.local:2181
-    batch-size=3000
     num-shards=1
     max-shards-per-node=1
     replication-factor=2
-    products-config-set-version=202011171605
-    searchterms-config-set-version=202010271411
-    categories-config-set-version=202009211531
-    attributes-config-set-version=202009211531
+    products-config-set-version=202012170836
+    metrics-config-set-version=202012170836
+    searchterms-config-set-version=202012170836
+    categories-config-set-version=202012170836
+    attributes-config-set-version=202012170836
     num-collections-to-keep=2
     
     [content]
     job-name=search-content-ingest
+    index-batch-size=5000
+    firestore-db=search-service-config
     products-input-files-pattern=gs://vidaxl-selling-products/selling-products-$date.json.gz
-    #attributes-input-files-pattern=gs://search-content-acc-in/attribute.json.gz
-    #categories-input-files-pattern=gs://search-content-acc-in/category.json.gz
-    #categories-attributes-input-files-pattern=gs://search-content-acc-in/category-attributes.json.gz
+    attributes-input-files-pattern=gs://search-content-acc-in/attribute.json.gz
+    categories-input-files-pattern=gs://search-content-acc-in/category.json.gz
+    categories-attributes-input-files-pattern=gs://search-content-acc-in/category-attributes.json.gz
 
     [metrics]
     job-name=search-metrics-ingest
+    index-batch-size=200
+    visits-input-files-pattern=gs://vxl-search-findings/dataTill_2020-10-31-0.csv
     firestore-db=search-service-metrics
     ga-credentials=/var/secrets/google/key.json
 
