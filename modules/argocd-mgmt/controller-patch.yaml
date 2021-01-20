@@ -8,6 +8,12 @@
   path: /spec/replicas
   value: 3
 - op: add
+  path: /spec/template/spec/containers/0/command/5
+  value: "--kubectl-parallelism-limit"
+- op: add
+  path: /spec/template/spec/containers/0/command/6
+  value: "10"
+- op: add
   path: /spec/template/spec/containers/0/env
   value:
     - name: "ARGOCD_CONTROLLER_REPLICAS"
