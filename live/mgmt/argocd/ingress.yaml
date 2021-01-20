@@ -1,37 +1,37 @@
-# apiVersion: traefik.containo.us/v1alpha1
-# kind: IngressRoute
-# metadata:
-#   name: argocd-http
-#   namespace: argocd
-# spec:
-#   entryPoints:
-#   - web
-#   routes:
-#   - kind: Rule
-#     match: Host(`argocd.vidaxl.beer`) && PathPrefix(`/`)
-#     middlewares:
-#     - name: https-only
-#       namespace: default
-#     services:
-#     - name: argocd-server
-#       port: 8080
-# ---
-# apiVersion: traefik.containo.us/v1alpha1
-# kind: IngressRoute
-# metadata:
-#   name: argocd
-#   namespace: argocd
-# spec:
-#   entryPoints:
-#   - websecure
-#   routes:
-#   - kind: Rule
-#     match: Host(`argocd.vidaxl.beer`) && PathPrefix(`/`)
-#     services:
-#     - name: argocd-server
-#       port: 8080
-#   tls:
-#     secretName: argocd-cert
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: argocd-http
+  namespace: argocd
+spec:
+  entryPoints:
+  - web
+  routes:
+  - kind: Rule
+    match: Host(`argocd.vidaxl.beer`) && PathPrefix(`/`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    services:
+    - name: argocd-server
+      port: 8080
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: argocd
+  namespace: argocd
+spec:
+  entryPoints:
+  - websecure
+  routes:
+  - kind: Rule
+    match: Host(`argocd.vidaxl.beer`) && PathPrefix(`/`)
+    services:
+    - name: argocd-server
+      port: 8080
+  tls:
+    secretName: argocd-cert
 ---
 apiVersion: cert-manager.io/v1alpha2
 kind: Certificate
