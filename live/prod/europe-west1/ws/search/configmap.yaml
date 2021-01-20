@@ -161,9 +161,9 @@ data:
     index-batch-size=5000
     firestore-db=search-service-config
     products-input-files-pattern=gs://vidaxl-selling-products/selling-products-$date.json.gz
-    attributes-input-files-pattern=gs://search-content-acc-in/attribute.json.gz
-    categories-input-files-pattern=gs://search-content-acc-in/category.json.gz
-    categories-attributes-input-files-pattern=gs://search-content-acc-in/category-attributes.json.gz
+    attributes-input-files-pattern=gs://vidaxl-selling-products/attribute-$date.json.gz
+    categories-input-files-pattern=gs://vidaxl-selling-products/category-$date.json.gz
+    categories-attributes-input-files-pattern=gs://vidaxl-selling-products/category-attributes-$date.json.gz
 
     [metrics]
     job-name=search-metrics-ingest
