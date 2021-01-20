@@ -10,7 +10,7 @@ resources:
 images:
 - name: auctions-service
   newName: gcr.io/vdxl-mgmt-01/auctions-service
-  newTag: c37fc621ef1461526dcd252420d0a6a9d60190a2
+  newTag: 60278129c6e55291718207aa85ae4a76788310d3
 - name: bestsellers-service
   newName: gcr.io/vdxl-mgmt-01/bestsellers-service
   newTag: 13f4287f1443f52e7eb2caa9143e105ffd60ce9b
