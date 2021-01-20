@@ -39,3 +39,10 @@ spec:
             command: [ '/bin/sh' ]
             args: [ '-c', 'gcloud sql export sql ${INSTANCE_NAME} gs://${ENV}-${BUCKET_NAME}/sqldump_$(date +%Y-%m-%d_%T).gz --database=${DB_NAME} --project=${GCP_SQL_PROJECT} --async' ]
           restartPolicy: OnFailure
+          nodeSelector:
+            domain: b2b
+          tolerations:
+            - key: "b2b"
+              operator: "Equal"
+              value: "true"
+              effect: "NoSchedule"

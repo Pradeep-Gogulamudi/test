@@ -35,3 +35,10 @@ spec:
             persistentVolumeClaim:
               claimName: file-assets-nfs-pvc
           restartPolicy: OnFailure
+          nodeSelector:
+            domain: b2b
+          tolerations:
+            - key: "b2b"
+              operator: "Equal"
+              value: "true"
+              effect: "NoSchedule"
