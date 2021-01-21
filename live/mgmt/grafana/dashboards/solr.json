@@ -17,7 +17,7 @@
   "gnetId": null,
   "graphTooltip": 0,
   "id": 36,
-  "iteration": 1600168498464,
+  "iteration": 1611220573101,
   "links": [],
   "panels": [
     {
@@ -5396,9 +5396,9 @@
       {
         "allValue": null,
         "current": {
-          "selected": true,
-          "text": "prod",
-          "value": "prod"
+          "selected": false,
+          "text": "mgmt",
+          "value": "mgmt"
         },
         "datasource": "Prometheus",
         "definition": "label_values(kube_node_info, env)",
@@ -5610,5 +5610,5 @@
   "timezone": "browser",
   "title": "Solr",
   "uid": "J2wQVkOMz",
-  "version": 3
+  "version": 4
 }

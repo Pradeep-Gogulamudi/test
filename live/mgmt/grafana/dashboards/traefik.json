@@ -19,7 +19,7 @@
     "gnetId": 12250,
     "graphTooltip": 0,
     "id": 22,
-    "iteration": 1602249071808,
+    "iteration": 1611220105094,
     "links": [],
     "panels": [
         {
@@ -392,7 +392,7 @@
             "timeFrom": null,
             "timeRegions": [],
             "timeShift": null,
-            "title": "Others status code over 5min",
+            "title": "Others status code over 1min",
             "tooltip": {
                 "shared": true,
                 "sort": 0,
@@ -603,7 +603,7 @@
             "timeFrom": null,
             "timeRegions": [],
             "timeShift": null,
-            "title": "Status code 200 over 5min",
+            "title": "Status code 200 over 1min",
             "tooltip": {
                 "shared": true,
                 "sort": 0,
@@ -800,7 +800,7 @@
             "timeFrom": null,
             "timeRegions": [],
             "timeShift": null,
-            "title": "Status code other over 5min",
+            "title": "Status code other over 1min",
             "tooltip": {
                 "shared": true,
                 "sort": 0,
@@ -852,142 +852,193 @@
             "type": "row"
         },
         {
-            "cacheTimeout": null,
-            "colorBackground": false,
-            "colorValue": false,
-            "colors": [
-                "#299c46",
-                "rgba(237, 129, 40, 0.89)",
-                "#d44a3a"
-            ],
             "datasource": "Prometheus",
             "fieldConfig": {
                 "defaults": {
-                    "custom": {}
+                    "custom": {},
+                    "links": [],
+                    "mappings": [],
+                    "thresholds": {
+                        "mode": "absolute",
+                        "steps": [
+                            {
+                                "color": "green",
+                                "value": null
+                            },
+                            {
+                                "color": "red",
+                                "value": 80
+                            }
+                        ]
+                    },
+                    "unit": "s"
                 },
                 "overrides": []
             },
-            "format": "ms",
-            "gauge": {
-                "maxValue": 100,
-                "minValue": 0,
-                "show": false,
-                "thresholdLabels": false,
-                "thresholdMarkers": true
-            },
             "gridPos": {
-                "h": 7,
-                "w": 8,
+                "h": 3,
+                "w": 4,
                 "x": 0,
                 "y": 31
             },
-            "id": 4,
-            "interval": null,
+            "id": 27,
             "links": [],
-            "mappingType": 1,
-            "mappingTypes": [
-                {
-                    "name": "value to text",
-                    "value": 1
+            "options": {
+                "colorMode": "value",
+                "graphMode": "none",
+                "justifyMode": "auto",
+                "orientation": "auto",
+                "reduceOptions": {
+                    "calcs": [
+                        "last"
+                    ],
+                    "fields": "",
+                    "values": false
                 },
-                {
-                    "name": "range to text",
-                    "value": 2
-                }
-            ],
-            "maxDataPoints": 100,
-            "nullPointMode": "connected",
-            "nullText": null,
-            "postfix": "",
-            "postfixFontSize": "50%",
-            "prefix": "",
-            "prefixFontSize": "50%",
-            "rangeMaps": [
-                {
-                    "from": "null",
-                    "text": "N/A",
-                    "to": "null"
-                }
-            ],
-            "sparkline": {
-                "fillColor": "rgba(31, 118, 189, 0.18)",
-                "full": false,
-                "lineColor": "rgb(31, 120, 193)",
-                "show": true
+                "textMode": "auto"
             },
-            "tableColumn": "",
+            "pluginVersion": "7.1.0",
             "targets": [
                 {
-                    "expr": "sum(traefik_service_request_duration_seconds_sum{env=~\"$env\", cluster=~\"$cluster\", service=\"$service\"}) / sum(traefik_service_requests_total{env=~\"$env\", cluster=~\"$cluster\", service=\"$service\"}) * 1000",
+                    "expr": "sum(avg_over_time(traefik_service_request_duration_seconds_sum{env=~\"$env\", cluster=~\"$cluster\", service=~\"$service\"}[10m])) / sum(avg_over_time(traefik_service_request_duration_seconds_count{env=~\"$env\", cluster=~\"$cluster\", service=~\"$service\"}[10m]))",
                     "format": "time_series",
                     "interval": "",
                     "intervalFactor": 2,
-                    "legendFormat": "",
-                    "refId": "A"
+                    "legendFormat": " {{service}}",
+                    "refId": "A",
+                    "step": 240
                 }
             ],
-            "thresholds": "",
-            "title": "$service response time",
-            "type": "singlestat",
-            "valueFontSize": "80%",
-            "valueMaps": [
-                {
-                    "op": "=",
-                    "text": "N/A",
-                    "value": "null"
-                }
-            ],
-            "valueName": "avg"
+            "timeFrom": null,
+            "timeShift": null,
+            "title": "10m response time",
+            "type": "stat"
         },
         {
-            "aliasColors": {},
-            "breakPoint": "50%",
-            "cacheTimeout": null,
-            "combine": {
-                "label": "Others",
-                "threshold": 0
-            },
             "datasource": "Prometheus",
             "fieldConfig": {
                 "defaults": {
-                    "custom": {}
+                    "custom": {},
+                    "links": [],
+                    "mappings": [],
+                    "thresholds": {
+                        "mode": "absolute",
+                        "steps": [
+                            {
+                                "color": "green",
+                                "value": null
+                            },
+                            {
+                                "color": "red",
+                                "value": 80
+                            }
+                        ]
+                    },
+                    "unit": "s"
                 },
                 "overrides": []
             },
-            "fontSize": "80%",
-            "format": "short",
             "gridPos": {
-                "h": 7,
-                "w": 8,
-                "x": 8,
+                "h": 3,
+                "w": 4,
+                "x": 4,
                 "y": 31
             },
-            "id": 2,
-            "interval": null,
-            "legend": {
-                "percentage": true,
-                "show": true,
-                "values": true
-            },
-            "legendType": "Right side",
+            "id": 29,
             "links": [],
-            "maxDataPoints": 3,
-            "nullPointMode": "connected",
-            "pieType": "pie",
-            "strokeWidth": 1,
+            "options": {
+                "colorMode": "value",
+                "graphMode": "none",
+                "justifyMode": "auto",
+                "orientation": "auto",
+                "reduceOptions": {
+                    "calcs": [
+                        "last"
+                    ],
+                    "fields": "",
+                    "values": false
+                },
+                "textMode": "auto"
+            },
+            "pluginVersion": "7.1.0",
             "targets": [
                 {
-                    "expr": "sum(traefik_service_requests_total{env=~\"$env\", cluster=~\"$cluster\", service=\"$service\"}) by (code, service)",
+                    "expr": "sum(avg_over_time(traefik_service_request_duration_seconds_sum{env=~\"$env\", cluster=~\"$cluster\", service=~\"$service\"}[1h])) / sum(avg_over_time(traefik_service_request_duration_seconds_count{env=~\"$env\", cluster=~\"$cluster\", service=~\"$service\"}[1h]))",
                     "format": "time_series",
                     "interval": "",
                     "intervalFactor": 2,
-                    "legendFormat": "{{method}} : {{code}}",
-                    "refId": "A"
+                    "legendFormat": " {{service}}",
+                    "refId": "A",
+                    "step": 240
                 }
             ],
-            "title": "$service return code",
-            "type": "grafana-piechart-panel",
-            "valueName": "current"
+            "timeFrom": null,
+            "timeShift": null,
+            "title": "1h response time",
+            "type": "stat"
+        },
+        {
+            "datasource": "Prometheus",
+            "fieldConfig": {
+                "defaults": {
+                    "custom": {},
+                    "links": [],
+                    "mappings": [],
+                    "thresholds": {
+                        "mode": "absolute",
+                        "steps": [
+                            {
+                                "color": "green",
+                                "value": null
+                            },
+                            {
+                                "color": "red",
+                                "value": 80
+                            }
+                        ]
+                    },
+                    "unit": "s"
+                },
+                "overrides": []
+            },
+            "gridPos": {
+                "h": 3,
+                "w": 4,
+                "x": 8,
+                "y": 31
+            },
+            "id": 25,
+            "links": [],
+            "options": {
+                "colorMode": "value",
+                "graphMode": "none",
+                "justifyMode": "auto",
+                "orientation": "auto",
+                "reduceOptions": {
+                    "calcs": [
+                        "last"
+                    ],
+                    "fields": "",
+                    "values": false
+                },
+                "textMode": "auto"
+            },
+            "pluginVersion": "7.1.0",
+            "targets": [
+                {
+                    "expr": "sum(avg_over_time(traefik_service_request_duration_seconds_sum{env=~\"$env\", cluster=~\"$cluster\", service=~\"$service\"}[3h])) / sum(avg_over_time(traefik_service_request_duration_seconds_count{env=~\"$env\", cluster=~\"$cluster\", service=~\"$service\"}[3h]))",
+                    "format": "time_series",
+                    "interval": "",
+                    "intervalFactor": 2,
+                    "legendFormat": " {{service}}",
+                    "refId": "A",
+                    "step": 240
+                }
+            ],
+            "timeFrom": null,
+            "timeShift": null,
+            "title": "3h response time",
+            "type": "stat"
         },
         {
             "aliasColors": {},
@@ -1006,8 +1057,8 @@
             "fillGradient": 0,
             "gridPos": {
                 "h": 7,
-                "w": 8,
-                "x": 16,
+                "w": 12,
+                "x": 12,
                 "y": 31
             },
             "hiddenSeries": false,
@@ -1086,9 +1137,544 @@
                 "align": false,
                 "alignLevel": null
             }
+        },
+        {
+            "aliasColors": {},
+            "bars": false,
+            "dashLength": 10,
+            "dashes": false,
+            "datasource": "Prometheus",
+            "fieldConfig": {
+                "defaults": {
+                    "custom": {},
+                    "links": []
+                },
+                "overrides": []
+            },
+            "fill": 1,
+            "fillGradient": 0,
+            "gridPos": {
+                "h": 8,
+                "w": 12,
+                "x": 0,
+                "y": 34
+            },
+            "hiddenSeries": false,
+            "id": 23,
+            "legend": {
+                "alignAsTable": false,
+                "avg": false,
+                "current": false,
+                "max": false,
+                "min": false,
+                "rightSide": true,
+                "show": false,
+                "total": false,
+                "values": false
+            },
+            "lines": true,
+            "linewidth": 1,
+            "links": [],
+            "nullPointMode": "null",
+            "percentage": false,
+            "pluginVersion": "7.1.0",
+            "pointradius": 5,
+            "points": false,
+            "renderer": "flot",
+            "seriesOverrides": [],
+            "spaceLength": 10,
+            "stack": false,
+            "steppedLine": false,
+            "targets": [
+                {
+                    "expr": "sum(traefik_service_request_duration_seconds_sum{env=~\"$env\", cluster=~\"$cluster\", service=~\"$service\"}) by (service) / sum(traefik_service_request_duration_seconds_count{env=~\"$env\", cluster=~\"$cluster\", service=~\"$service\"}) by (service)",
+                    "format": "time_series",
+                    "interval": "",
+                    "intervalFactor": 2,
+                    "legendFormat": " {{service}}",
+                    "refId": "A",
+                    "step": 240
+                }
+            ],
+            "thresholds": [],
+            "timeFrom": null,
+            "timeRegions": [],
+            "timeShift": null,
+            "title": "Average response time for $service",
+            "tooltip": {
+                "shared": true,
+                "sort": 0,
+                "value_type": "individual"
+            },
+            "type": "graph",
+            "xaxis": {
+                "buckets": null,
+                "mode": "time",
+                "name": null,
+                "show": true,
+                "values": []
+            },
+            "yaxes": [
+                {
+                    "format": "s",
+                    "label": null,
+                    "logBase": 1,
+                    "max": null,
+                    "min": "0",
+                    "show": true
+                },
+                {
+                    "format": "short",
+                    "label": null,
+                    "logBase": 1,
+                    "max": null,
+                    "min": null,
+                    "show": true
+                }
+            ],
+            "yaxis": {
+                "align": false,
+                "alignLevel": null
+            }
+        },
+        {
+            "aliasColors": {},
+            "bars": true,
+            "dashLength": 10,
+            "dashes": false,
+            "datasource": "Prometheus",
+            "fieldConfig": {
+                "defaults": {
+                    "custom": {},
+                    "links": []
+                },
+                "overrides": []
+            },
+            "fill": 1,
+            "fillGradient": 0,
+            "gridPos": {
+                "h": 7,
+                "w": 12,
+                "x": 12,
+                "y": 38
+            },
+            "hiddenSeries": false,
+            "id": 24,
+            "legend": {
+                "alignAsTable": true,
+                "avg": false,
+                "current": true,
+                "max": true,
+                "min": true,
+                "rightSide": true,
+                "show": true,
+                "total": false,
+                "values": true
+            },
+            "lines": false,
+            "linewidth": 1,
+            "links": [],
+            "nullPointMode": "null",
+            "percentage": false,
+            "pluginVersion": "7.1.0",
+            "pointradius": 5,
+            "points": false,
+            "renderer": "flot",
+            "seriesOverrides": [],
+            "spaceLength": 10,
+            "stack": true,
+            "steppedLine": false,
+            "targets": [
+                {
+                    "expr": "sum(increase(traefik_service_requests_total{env=~\"$env\", cluster=~\"$cluster\", code!=\"200\", service=~\"$service\"}[1m])) by (code)",
+                    "format": "time_series",
+                    "interval": "",
+                    "intervalFactor": 2,
+                    "legendFormat": "{{method}} : {{code}}",
+                    "refId": "A"
+                }
+            ],
+            "thresholds": [],
+            "timeFrom": null,
+            "timeRegions": [],
+            "timeShift": null,
+            "title": "Status code other over 1min for $service",
+            "tooltip": {
+                "shared": true,
+                "sort": 0,
+                "value_type": "individual"
+            },
+            "type": "graph",
+            "xaxis": {
+                "buckets": null,
+                "mode": "time",
+                "name": null,
+                "show": true,
+                "values": []
+            },
+            "yaxes": [
+                {
+                    "format": "short",
+                    "label": null,
+                    "logBase": 1,
+                    "max": null,
+                    "min": null,
+                    "show": true
+                },
+                {
+                    "format": "short",
+                    "label": null,
+                    "logBase": 1,
+                    "max": null,
+                    "min": null,
+                    "show": true
+                }
+            ],
+            "yaxis": {
+                "align": false,
+                "alignLevel": null
+            }
+        },
+        {
+            "datasource": "Prometheus",
+            "fieldConfig": {
+                "defaults": {
+                    "custom": {},
+                    "links": [],
+                    "mappings": [],
+                    "thresholds": {
+                        "mode": "absolute",
+                        "steps": [
+                            {
+                                "color": "green",
+                                "value": null
+                            },
+                            {
+                                "color": "red",
+                                "value": 80
+                            }
+                        ]
+                    },
+                    "unit": "s"
+                },
+                "overrides": []
+            },
+            "gridPos": {
+                "h": 3,
+                "w": 4,
+                "x": 0,
+                "y": 42
+            },
+            "id": 28,
+            "links": [],
+            "options": {
+                "colorMode": "value",
+                "graphMode": "none",
+                "justifyMode": "auto",
+                "orientation": "auto",
+                "reduceOptions": {
+                    "calcs": [
+                        "last"
+                    ],
+                    "fields": "",
+                    "values": false
+                },
+                "textMode": "auto"
+            },
+            "pluginVersion": "7.1.0",
+            "targets": [
+                {
+                    "expr": "sum(avg_over_time(traefik_service_request_duration_seconds_sum{env=~\"$env\", cluster=~\"$cluster\", service=~\"$service\"}[6h])) / sum(avg_over_time(traefik_service_request_duration_seconds_count{env=~\"$env\", cluster=~\"$cluster\", service=~\"$service\"}[6h]))",
+                    "format": "time_series",
+                    "interval": "",
+                    "intervalFactor": 2,
+                    "legendFormat": " {{service}}",
+                    "refId": "A",
+                    "step": 240
+                }
+            ],
+            "timeFrom": null,
+            "timeShift": null,
+            "title": "6h response time",
+            "type": "stat"
+        },
+        {
+            "datasource": "Prometheus",
+            "fieldConfig": {
+                "defaults": {
+                    "custom": {},
+                    "links": [],
+                    "mappings": [],
+                    "thresholds": {
+                        "mode": "absolute",
+                        "steps": [
+                            {
+                                "color": "green",
+                                "value": null
+                            },
+                            {
+                                "color": "red",
+                                "value": 80
+                            }
+                        ]
+                    },
+                    "unit": "s"
+                },
+                "overrides": []
+            },
+            "gridPos": {
+                "h": 3,
+                "w": 4,
+                "x": 4,
+                "y": 42
+            },
+            "id": 30,
+            "links": [],
+            "options": {
+                "colorMode": "value",
+                "graphMode": "none",
+                "justifyMode": "auto",
+                "orientation": "auto",
+                "reduceOptions": {
+                    "calcs": [
+                        "last"
+                    ],
+                    "fields": "",
+                    "values": false
+                },
+                "textMode": "auto"
+            },
+            "pluginVersion": "7.1.0",
+            "targets": [
+                {
+                    "expr": "sum(avg_over_time(traefik_service_request_duration_seconds_sum{env=~\"$env\", cluster=~\"$cluster\", service=~\"$service\"}[12h])) / sum(avg_over_time(traefik_service_request_duration_seconds_count{env=~\"$env\", cluster=~\"$cluster\", service=~\"$service\"}[12h]))",
+                    "format": "time_series",
+                    "interval": "",
+                    "intervalFactor": 2,
+                    "legendFormat": " {{service}}",
+                    "refId": "A",
+                    "step": 240
+                }
+            ],
+            "timeFrom": null,
+            "timeShift": null,
+            "title": "12h response time",
+            "type": "stat"
+        },
+        {
+            "datasource": "Prometheus",
+            "fieldConfig": {
+                "defaults": {
+                    "custom": {},
+                    "links": [],
+                    "mappings": [],
+                    "thresholds": {
+                        "mode": "absolute",
+                        "steps": [
+                            {
+                                "color": "green",
+                                "value": null
+                            },
+                            {
+                                "color": "red",
+                                "value": 80
+                            }
+                        ]
+                    },
+                    "unit": "s"
+                },
+                "overrides": []
+            },
+            "gridPos": {
+                "h": 3,
+                "w": 4,
+                "x": 8,
+                "y": 42
+            },
+            "id": 31,
+            "links": [],
+            "options": {
+                "colorMode": "value",
+                "graphMode": "none",
+                "justifyMode": "auto",
+                "orientation": "auto",
+                "reduceOptions": {
+                    "calcs": [
+                        "last"
+                    ],
+                    "fields": "",
+                    "values": false
+                },
+                "textMode": "auto"
+            },
+            "pluginVersion": "7.1.0",
+            "targets": [
+                {
+                    "expr": "sum(avg_over_time(traefik_service_request_duration_seconds_sum{env=~\"$env\", cluster=~\"$cluster\", service=~\"$service\"}[1d])) / sum(avg_over_time(traefik_service_request_duration_seconds_count{env=~\"$env\", cluster=~\"$cluster\", service=~\"$service\"}[1d]))",
+                    "format": "time_series",
+                    "interval": "",
+                    "intervalFactor": 2,
+                    "legendFormat": " {{service}}",
+                    "refId": "A",
+                    "step": 240
+                }
+            ],
+            "timeFrom": null,
+            "timeShift": null,
+            "title": "1d response time",
+            "type": "stat"
+        },
+        {
+            "aliasColors": {},
+            "bars": false,
+            "dashLength": 10,
+            "dashes": false,
+            "datasource": "Prometheus",
+            "fieldConfig": {
+                "defaults": {
+                    "custom": {},
+                    "links": []
+                },
+                "overrides": []
+            },
+            "fill": 1,
+            "fillGradient": 0,
+            "gridPos": {
+                "h": 7,
+                "w": 12,
+                "x": 0,
+                "y": 45
+            },
+            "hiddenSeries": false,
+            "id": 32,
+            "legend": {
+                "alignAsTable": false,
+                "avg": false,
+                "current": false,
+                "max": false,
+                "min": false,
+                "rightSide": true,
+                "show": false,
+                "total": false,
+                "values": false
+            },
+            "lines": true,
+            "linewidth": 1,
+            "links": [],
+            "nullPointMode": "null",
+            "percentage": false,
+            "pluginVersion": "7.1.0",
+            "pointradius": 5,
+            "points": false,
+            "renderer": "flot",
+            "seriesOverrides": [],
+            "spaceLength": 10,
+            "stack": false,
+            "steppedLine": false,
+            "targets": [
+                {
+                    "expr": "sum(traefik_service_open_connections{env=~\"$env\", cluster=~\"$cluster\", service=~\"$service\"})",
+                    "format": "time_series",
+                    "interval": "",
+                    "intervalFactor": 2,
+                    "legendFormat": " {{service}}",
+                    "refId": "A",
+                    "step": 240
+                }
+            ],
+            "thresholds": [],
+            "timeFrom": null,
+            "timeRegions": [],
+            "timeShift": null,
+            "title": "Open Connections for $service",
+            "tooltip": {
+                "shared": true,
+                "sort": 0,
+                "value_type": "individual"
+            },
+            "type": "graph",
+            "xaxis": {
+                "buckets": null,
+                "mode": "time",
+                "name": null,
+                "show": true,
+                "values": []
+            },
+            "yaxes": [
+                {
+                    "format": "none",
+                    "label": null,
+                    "logBase": 1,
+                    "max": null,
+                    "min": "0",
+                    "show": true
+                },
+                {
+                    "format": "short",
+                    "label": null,
+                    "logBase": 1,
+                    "max": null,
+                    "min": null,
+                    "show": true
+                }
+            ],
+            "yaxis": {
+                "align": false,
+                "alignLevel": null
+            }
+        },
+        {
+            "aliasColors": {},
+            "breakPoint": "50%",
+            "cacheTimeout": null,
+            "combine": {
+                "label": "Others",
+                "threshold": 0
+            },
+            "datasource": "Prometheus",
+            "fieldConfig": {
+                "defaults": {
+                    "custom": {}
+                },
+                "overrides": []
+            },
+            "fontSize": "80%",
+            "format": "short",
+            "gridPos": {
+                "h": 7,
+                "w": 12,
+                "x": 12,
+                "y": 45
+            },
+            "id": 2,
+            "interval": null,
+            "legend": {
+                "percentage": true,
+                "show": true,
+                "values": true
+            },
+            "legendType": "Right side",
+            "links": [],
+            "maxDataPoints": 3,
+            "nullPointMode": "connected",
+            "pieType": "pie",
+            "strokeWidth": 1,
+            "targets": [
+                {
+                    "expr": "sum(traefik_service_requests_total{env=~\"$env\", cluster=~\"$cluster\", service=\"$service\"}) by (code, service)",
+                    "format": "time_series",
+                    "interval": "",
+                    "intervalFactor": 2,
+                    "legendFormat": "{{method}} : {{code}}",
+                    "refId": "A"
+                }
+            ],
+            "title": "$service return code",
+            "type": "grafana-piechart-panel",
+            "valueName": "current"
         }
     ],
-    "refresh": "10s",
+    "refresh": "2h",
     "schemaVersion": 26,
     "style": "dark",
     "tags": [
@@ -1100,9 +1686,9 @@
             {
                 "allValue": null,
                 "current": {
-                    "selected": false,
-                    "text": "test",
-                    "value": "test"
+                    "selected": true,
+                    "text": "prod",
+                    "value": "prod"
                 },
                 "datasource": "Prometheus",
                 "definition": "label_values(kube_node_info,env)",
@@ -1178,7 +1764,7 @@
             {
                 "allValue": null,
                 "current": {
-                    "selected": false,
+                    "selected": true,
                     "text": "All",
                     "value": [
                         "$__all"
@@ -1206,9 +1792,9 @@
             {
                 "allValue": null,
                 "current": {
-                    "selected": false,
-                    "text": "webshops-webshops-lv-ca86f60bb7df968529e0@kubernetescrd",
-                    "value": "webshops-webshops-lv-ca86f60bb7df968529e0@kubernetescrd"
+                    "selected": true,
+                    "text": "webshops-webshops-es-80274d4a19b981a4e404@kubernetescrd",
+                    "value": "webshops-webshops-es-80274d4a19b981a4e404@kubernetescrd"
                 },
                 "datasource": "Prometheus",
                 "definition": "label_values(traefik_service_requests_total{env=\"$env\"}, service)",
@@ -1232,7 +1818,7 @@
         ]
     },
     "time": {
-        "from": "now-30m",
+        "from": "now-6h",
         "to": "now"
     },
     "timepicker": {
@@ -1262,5 +1848,5 @@
     "timezone": "",
     "title": "Traefik 2.2",
     "uid": "O23g2BeWk",
-    "version": 10
+    "version": 18
 }
