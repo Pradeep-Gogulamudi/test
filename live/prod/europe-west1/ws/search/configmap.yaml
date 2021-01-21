@@ -163,7 +163,7 @@ data:
     products-input-files-pattern=gs://vidaxl-selling-products/selling-products-$date.json.gz
     attributes-input-files-pattern=gs://vidaxl-selling-products/attribute-$date.json.gz
     categories-input-files-pattern=gs://vidaxl-selling-products/category-$date.json.gz
-    categories-attributes-input-files-pattern=gs://vidaxl-selling-products/category-attributes-$date.json.gz
+    categories-attributes-input-files-pattern=gs://vidaxl-selling-products/category_attribute_relation-$date.json.gz
 
     [metrics]
     job-name=search-metrics-ingest
