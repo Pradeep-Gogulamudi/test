@@ -3,5 +3,5 @@
   name: config
   value:
     name: config
-    mountPath: "/app/src/config/test.json"
+    mountPath: "/app/src/config/acc.json"
     subPath: test.json
