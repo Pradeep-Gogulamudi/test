@@ -48,8 +48,8 @@ spec:
           timeoutSeconds: 2
         volumeMounts:
         - name: config
-          mountPath: "/app/src/config/${ENV}.json"
-          subPath: ${ENV}.json
+          mountPath: "/app/src/config/env.json"
+          subPath: env.json
       volumes:
       - name: config
         secret: 

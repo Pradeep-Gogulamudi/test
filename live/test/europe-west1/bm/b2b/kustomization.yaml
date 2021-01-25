@@ -19,6 +19,18 @@ patches:
   target:
     kind: ServiceAccount
     name: b2b
+- path: patches/file-assets-patch.yaml
+  target:
+    version: v1
+    group: apps
+    kind: Deployment
+    name: file-assets
+- path: patches/vat-calc-patch.yaml
+  target:
+    version: v1
+    group: apps
+    kind: Deployment
+    name: vat-calculator
 
 images:
 - name: b2b-admin-portal

@@ -38,8 +38,8 @@ spec:
         - mountPath: /mnt/assets
           name: assets
         - name: config
-          mountPath: "/app/src/config/${ENV}.json"
-          subPath: ${ENV}.json
+          mountPath: "/app/src/config/env.json"
+          subPath: env.json
       volumes:
         - name: assets
           persistentVolumeClaim:
