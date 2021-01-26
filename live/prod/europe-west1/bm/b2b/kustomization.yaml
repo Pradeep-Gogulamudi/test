@@ -2,8 +2,9 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
 resources:
-- ../../../../../modules/b2b
+- ../../../../../modules/b2b-vs
 - config
+- secrets
 - ingress.yaml
 
 
@@ -17,42 +18,19 @@ patches:
   target:
     kind: ServiceAccount
     name: b2b
-- path: toleration-patch.yaml
+- path: patches/file-assets-patch.yaml
   target:
-    kind: Deployment
-    name: admin-portal
-- path: toleration-patch.yaml
-  target:
-    kind: Deployment
-    name: admin-portal-service
-- path: toleration-patch.yaml
-  target:
-    kind: Deployment
-    name: b2b-commercial-site
-- path: toleration-patch.yaml
-  target:
-    kind: Deployment
-    name: couchbase
-- path: toleration-patch.yaml
-  target:
+    version: v1
+    group: apps
     kind: Deployment
     name: file-assets
-- path: toleration-patch.yaml
+- path: patches/vat-calc-patch.yaml
   target:
-    kind: Deployment
-    name: portal
-- path: toleration-patch.yaml
-  target:
-    kind: Deployment
-    name: portal-service
-- path: toleration-patch.yaml
-  target:
+    version: v1
+    group: apps
     kind: Deployment
     name: vat-calculator
-- path: toleration-patch.yaml
-  target:
-    kind: Deployment
-    name: wave
+
 
 images:
 - name: b2b-admin-portal

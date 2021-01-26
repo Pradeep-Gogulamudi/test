@@ -1,0 +1,7 @@
+- op: replace
+  path: /spec/template/spec/containers/0/volumeMounts/0
+  name: config
+  value:
+    name: config
+    mountPath: "/app/src/config/prod.json"
+    subPath: prod.json
