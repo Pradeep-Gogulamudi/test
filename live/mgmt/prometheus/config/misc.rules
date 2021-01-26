@@ -30,7 +30,7 @@ groups:
           summary: "Traefik high HTTP 5xx error rate for {{ $labels.service}}"
           description: "Traefik service 5xx error rate is above 15%\n  VALUE = {{ $value }}\n  LABELS: {{ $labels }}"
       - alert: TraefikHighHttp4xxErrorRateService
-        expr: sum(rate(traefik_service_requests_total{code=~"4.*"}[10m])) by (service) / sum(rate(traefik_service_requests_total[10m])) by (service) * 100 > 50
+        expr: sum(rate(traefik_service_requests_total{code=~"4.*"}[10m])) by (service) / sum(rate(traefik_service_requests_total[10m])) by (service) * 100 > 50 and sum(rate(traefik_service_requests_total{code=~"4.*"}[10m])) by (service) / sum(rate(traefik_service_requests_total[10m])) by (service) * 100 < 90
         for: 10m
         labels:
           severity: critical
