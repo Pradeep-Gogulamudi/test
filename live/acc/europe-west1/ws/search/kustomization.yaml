@@ -57,3 +57,7 @@ patches:
   target:
     kind: ServiceAccount
     name: search
+- path: zk-disk-patch.yaml
+  target:
+    kind: StatefulSet
+    name: zookeeper
