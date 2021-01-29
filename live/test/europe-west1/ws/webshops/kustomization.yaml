@@ -10,10 +10,10 @@ resources:
 images:
 - name: auctions-service
   newName: gcr.io/vdxl-mgmt-01/auctions-service
-  newTag: 0ffa272cb51e0e67d0cff3d3b0535cd7773228e0
+  newTag: 5ba0824b64f13583bcc3817ed79de3ee3ed8087f
 - name: bestsellers-service
   newName: gcr.io/vdxl-mgmt-01/bestsellers-service
-  newTag: 2f0ccd575b79c3281266b21f904c2897fa49d0bd
+  newTag: 360217c087667856d4a9d54d44b52dca93fd9a78
 - name: customers-service
   newName: gcr.io/vdxl-mgmt-01/customers-service
   newTag: test
@@ -31,7 +31,7 @@ images:
   newTag: 83141b21d5b5259641bf3b43450ea60f11076bec
 - name: sdo-service
   newName: gcr.io/vdxl-mgmt-01/sdo-service
-  newTag: 16579b3efff2effe53186f4b5a9fe0f15c920487
+  newTag: 57c13f872c13798016a55e0fab76a74742bf9eb6
 - name: solr-service
   newName: gcr.io/vdxl-mgmt-01/solr-service
   newTag: 0350b697811b53b669bb4f89ba1eeec78c7f7d02
@@ -43,10 +43,10 @@ images:
   newTag: 1.5.2
 - name: webshops-app
   newName: gcr.io/vdxl-mgmt-01/webshops-app
-  newTag: 59f0ae2f3de6972ab83f0cb38171b77e6469ec42
+  newTag: fda839977c74c0226763a2b87f3d6967ec7a3a78
 - name: webshops-app-service
   newName: gcr.io/vdxl-mgmt-01/webshops-app-service
-  newTag: 289dad284d55684982742e7a160a61c3a5e580fd
+  newTag: 721fcf61bca68c782bbdb5b2f6e1cf370f378f6a
 - name: webshops-varnish
   newName: gcr.io/vdxl-mgmt-01/webshops-varnish
   newTag: feaec34c4d56afb26285f18f2cd50972c279f60b
