@@ -9,7 +9,7 @@ spec:
       - name: zookeeper
         env:
           - name: "ZOO_AUTOPURGE_PURGEINTERVAL"
-            value: "12"
+            value: "6"
           - name: "ZOO_AUTOPURGE_SNAPRETAINCOUNT"
             value: "3"
   volumeClaimTemplates:
