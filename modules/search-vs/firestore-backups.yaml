@@ -1,0 +1,33 @@
+apiVersion: batch/v1beta1
+kind: CronJob
+metadata:
+  name: firestore-backup
+  namespace: search
+spec:
+  schedule: "0 * * * *"
+  startingDeadlineSeconds: 180
+  jobTemplate:
+    spec:
+      template:
+        metadata:
+          name: firestore-backup
+          labels:
+            app: firestore-backup
+            name: firestore-backup
+        spec:
+          restartPolicy: OnFailure
+          serviceAccountName: search
+          nodeSelector:
+            domain: search
+          tolerations:
+            - key: "search"
+              operator: "Equal"
+              value: "true"
+              effect: "NoSchedule"
+          containers:
+            - name: firestore-backup
+              imagePullPolicy: Always
+              envFrom:
+              - configMapRef:
+                  name: firestore-backups-cm
+              image: firestore-backup

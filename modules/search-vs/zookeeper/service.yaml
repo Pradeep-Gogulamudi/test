@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: zookeeper
+  namespace: search
+  labels:
+    app: zookeeper
+    release: zookeeper-3.5.8
+spec:
+  type: ClusterIP
+  ports:
+    - name: client
+      port: 2181
+      protocol: TCP
+      targetPort: client
+    - name: admin-ui
+      port: 8080
+      protocol: TCP
+      targetPort: admin-ui
+  selector:
+    app: zookeeper
+    release: zookeeper-3.5.8

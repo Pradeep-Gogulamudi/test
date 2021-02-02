@@ -1,0 +1,67 @@
+apiVersion: batch/v1beta1
+kind: CronJob
+metadata:
+  name: solr-backup
+  namespace: search
+spec:
+  schedule: "*/5 6-13 * * *"
+  startingDeadlineSeconds: 180
+  jobTemplate:
+    spec:
+      template:
+        metadata:
+          name: solr-backup
+          labels:
+            app: solr-backup
+            name: solr-backup
+        spec:
+          restartPolicy: OnFailure
+          serviceAccountName: search
+          nodeSelector:
+            domain: search
+          tolerations:
+            - key: "search"
+              operator: "Equal"
+              value: "true"
+              effect: "NoSchedule"
+          containers:
+            - name: solr-backup
+              imagePullPolicy: Always
+              envFrom:
+                - configMapRef:
+                    name: solr-backups-cm
+              image: solr-backup
+---
+apiVersion: batch/v1beta1
+kind: CronJob
+metadata:
+  name: solr-collections-deleter
+  namespace: search
+spec:
+  schedule: "0 0 * * *"
+  startingDeadlineSeconds: 180
+  jobTemplate:
+    spec:
+      template:
+        metadata:
+          name: solr-collections-deleter
+          labels:
+            app: solr-collections-deleter
+            name: solr-collections-deleter
+        spec:
+          restartPolicy: OnFailure
+          serviceAccountName: search
+          nodeSelector:
+            domain: search
+          tolerations:
+            - key: "search"
+              operator: "Equal"
+              value: "true"
+              effect: "NoSchedule"
+          containers:
+            - name: solr-collections-deleter
+              imagePullPolicy: Always
+              envFrom:
+                - configMapRef:
+                    name: solr-collections-deleter-cm
+              image: solr-collections-deleter

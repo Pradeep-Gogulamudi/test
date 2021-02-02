@@ -1,0 +1,19 @@
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: search-deny-egress
+  namespace: search
+  labels:
+    env: test
+    region: europe-west1
+spec:
+  podSelector: {}
+  policyTypes:
+  - Egress
+  egress: 
+    - ports:
+      - port: 53
+        protocol: TCP
+      - port: 53
+        protocol: UDP
