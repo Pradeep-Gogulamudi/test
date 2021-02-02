@@ -131,7 +131,7 @@ images:
   newTag: 5a513cd7eb031667574fe8c8ac8924b3cfed700e
 - name: myvidaxl-couchbase-service
   newName: gcr.io/vdxl-mgmt-01/myvidaxl-couchbase-service
-  newTag: 4a2fdc706ed0d63f0193d681c2a177776e108e93
+  newTag: e9cf1de399334272785fe4d46f9d207b8111ce15
 - name: nexus-service
   newName: gcr.io/vdxl-mgmt-01/nexus-service
   newTag: 5b38785af54ed3f3f5c934d514a8aed5803c49a4
