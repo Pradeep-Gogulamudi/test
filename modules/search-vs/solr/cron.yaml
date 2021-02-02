@@ -60,8 +60,18 @@ spec:
               effect: "NoSchedule"
           containers:
             - name: solr-collections-deleter
-              imagePullPolicy: Always
-              envFrom:
-                - configMapRef:
-                    name: solr-collections-deleter-cm
               image: solr-collections-deleter
+              imagePullPolicy: Always
+              env:
+              - name: NODE_ENV
+                valueFrom:
+                  configMapKeyRef:
+                    name: env-cm
+                    key: NODE_ENV
+              - name: BASE_URL
+                valueFrom:
+                  secretKeyRef:
+                    name: solr-collections-deleter-cm
+                    key: BASE_URL
+
+              
