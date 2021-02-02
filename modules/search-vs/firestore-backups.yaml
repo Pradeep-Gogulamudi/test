@@ -26,8 +26,22 @@ spec:
               effect: "NoSchedule"
           containers:
             - name: firestore-backup
-              imagePullPolicy: Always
-              envFrom:
-              - configMapRef:
-                  name: firestore-backups-cm
               image: firestore-backup
+              imagePullPolicy: Always
+              env:
+              - name: NODE_ENV
+                valueFrom:
+                  configMapKeyRef:
+                    name: env-cm
+                    key: NODE_ENV
+              - name: BUCKET
+                valueFrom:
+                  secretKeyRef:
+                    name: firestore-backups-cm
+                    key: BUCKET
+              - name: COLLECTION_IDS
+                  valueFrom:
+                    secretKeyRef:
+                      name: firestore-backups-cm
+                      key: COLLECTION_IDS
+              

@@ -63,4 +63,5 @@ spec:
               subPath: test.json
       volumes:
         - name: search-config
-          secretName: search-admin-backend-cm
+          secret:
+            secretName: search-admin-backend-cm
