@@ -26,11 +26,24 @@ spec:
               effect: "NoSchedule"
           containers:
             - name: solr-backup
-              imagePullPolicy: Always
-              envFrom:
-                - configMapRef:
-                    name: solr-backups-cm
               image: solr-backup
+              imagePullPolicy: Always
+              env:
+              - name: BACKUP_DIR
+                valueFrom:
+                  secretKeyRef:
+                    name: solr-backups-cm
+                    key: BUCKET
+              - name: BACKUP_DIR
+                valueFrom:
+                  secretKeyRef:
+                    name: solr-backups-cm
+                    key: BUCKET
+              - name: HOST
+                valueFrom:
+                  secretKeyRef:
+                    name: solr-backups-cm
+                    key: HOST             
 ---
 apiVersion: batch/v1beta1
 kind: CronJob
