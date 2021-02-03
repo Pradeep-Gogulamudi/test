@@ -1,0 +1,68 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: search-admin-frontend
+  namespace: search
+  labels:
+    env: test
+    region: europe-west1
+    app: search-frontend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: search-frontend
+  template:
+    metadata:
+      name: search-admin-frontend
+      labels:
+        app: search-frontend
+        name: search-admin-frontend
+    spec:
+      serviceAccountName: search
+      nodeSelector:
+        domain: search
+      tolerations:
+        - key: "search"
+          operator: "Equal"
+          value: "true"
+          effect: "NoSchedule"
+      containers:
+        - name: search-admin-frontend
+          image: search-admin-tool-frontend
+          imagePullPolicy: Always
+          env:
+          - name: NODE_ENV
+            valueFrom:
+              configMapKeyRef:
+                name: env-cm
+                key: NODE_ENV          
+          resources:
+            limits:
+              cpu: 1.5
+            requests:
+              cpu: 0.5
+          ports:
+            - containerPort: 80
+          livenessProbe:
+            httpGet:
+              port: 80
+              path: /login
+            initialDelaySeconds: 60
+            periodSeconds: 30
+            timeoutSeconds: 2
+          readinessProbe:
+            httpGet:
+              port: 80
+              path: /login
+            initialDelaySeconds: 60
+            periodSeconds: 60
+            timeoutSeconds: 10
+          volumeMounts:
+            - name: search-config
+              mountPath: /etc/nginx/conf.d/default.conf
+              subPath: default.conf
+      volumes:
+      - name: search-config
+        secret:
+          secretName: search-admin-frontend-cm

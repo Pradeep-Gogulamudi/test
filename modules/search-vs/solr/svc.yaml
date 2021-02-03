@@ -1,0 +1,50 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: solr-0-svc
+  namespace: search
+  labels:
+    app: solr
+spec:
+  type: ClusterIP
+  ports:
+    - port: 8983
+      name: solr-client
+    - port: 8981
+      name: solr-test
+  selector:
+    statefulset.kubernetes.io/pod-name: solr-0
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: solr-1-svc
+  namespace: search
+  labels:
+    app: solr
+spec:
+  type: ClusterIP
+  ports:
+    - port: 8983
+      name: solr-client
+    - port: 8981
+      name: solr-test
+  selector:
+    statefulset.kubernetes.io/pod-name: solr-1
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: solr-2-svc
+  namespace: search
+  labels:
+    app: solr
+spec:
+  type: ClusterIP
+  ports:
+    - port: 8983
+      name: solr-client
+    - port: 8981
+      name: solr-test
+  selector:
+    statefulset.kubernetes.io/pod-name: solr-2

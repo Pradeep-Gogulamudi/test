@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+    name: search-admin-backend
+    namespace: search
+    labels: 
+        app: search-backend
+spec:
+    type: NodePort
+    ports:
+     - targetPort: 5000
+       port: 80
+    selector:
+        app: search-backend

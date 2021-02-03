@@ -1,0 +1,67 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: search-admin-backend
+  namespace: search
+  labels:
+    env: test
+    region: europe-west1
+    app: search-backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: search-backend
+  template:
+    metadata:
+      name: search-admin-backend
+      labels:
+        app: search-backend
+        name: search-admin-backend
+    spec:
+      serviceAccountName: search
+      nodeSelector:
+        domain: search
+      tolerations:
+        - key: "search"
+          operator: "Equal"
+          value: "true"
+          effect: "NoSchedule"
+      containers:
+        - name: search-admin-backend
+          env:
+            - name: NODE_ENV
+              valueFrom:
+                configMapKeyRef:
+                  name: env-cm
+                  key: NODE_ENV
+          image: search-admin-tool-backend
+          resources:
+            limits:
+              cpu: 1.5
+            requests:
+              cpu: 0.5
+          ports:
+            - containerPort: 5000
+          livenessProbe:
+            httpGet:
+              port: 5000
+              path: /v1/status
+            initialDelaySeconds: 60
+            periodSeconds: 30
+            timeoutSeconds: 2
+          readinessProbe:
+            httpGet:
+              port: 5000
+              path: /v1/status
+            initialDelaySeconds: 60
+            periodSeconds: 60
+            timeoutSeconds: 10
+          volumeMounts:
+            - name: search-config
+              mountPath: "/app/config/test.json"
+              subPath: test.json
+      volumes:
+        - name: search-config
+          secret:
+            secretName: search-admin-backend-cm

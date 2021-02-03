@@ -1,0 +1,65 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: search-service
+  namespace: search
+  labels:
+    env: test
+    region: europe-west1
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: search-service
+  template:
+    metadata:
+      name: search-service
+      labels:
+        app: search-service
+        name: search-service
+    spec:
+      serviceAccountName: search
+      nodeSelector:
+        domain: search
+      tolerations:
+        - key: "search"
+          operator: "Equal"
+          value: "true"
+          effect: "NoSchedule"
+      containers:
+        - name: search-service
+          image: search-service
+          env:
+          - name: NODE_ENV
+            valueFrom:
+              configMapKeyRef:
+                name: env-cm
+                key: NODE_ENV
+          resources:
+            limits:
+              cpu: 1.5
+            requests:
+              cpu: 0.5
+          ports:
+            - containerPort: 3000
+          livenessProbe:
+            httpGet:
+              port: 3000
+              path: /api-docs
+            initialDelaySeconds: 30
+            periodSeconds: 30
+            timeoutSeconds: 30
+          readinessProbe:
+            httpGet:
+              port: 3000
+              path: /api-docs
+            initialDelaySeconds: 30
+            periodSeconds: 60
+            timeoutSeconds: 15
+          volumeMounts:
+            - name: search-config
+              mountPath: /app/config
+      volumes:
+        - name: search-config
+          secret:
+            secretName: search-svc-cm

@@ -1,0 +1,60 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: search-di
+  namespace: search
+  labels:
+    env: test
+    region: europe-west1
+    app: search-di
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: search-di
+  template:
+    metadata:
+      name: search-di
+      labels:
+        app: search-di
+        name: search-di
+    spec:
+      serviceAccountName: search
+      nodeSelector:
+        domain: search
+      tolerations:
+        - key: "search"
+          operator: "Equal"
+          value: "true"
+          effect: "NoSchedule"
+      containers:
+        - name: search-di
+          image: search-data-ingest
+          imagePullPolicy: Always
+          env:
+          - name: NODE_ENV
+            valueFrom:
+              configMapKeyRef:
+                name: env-cm
+                key: NODE_ENV   
+          resources:
+            limits:
+              cpu: 1.5
+            requests:
+              cpu: 0.5
+          ports:
+            - containerPort: 3000
+          volumeMounts:
+            - name: search-config
+              mountPath: /search-data-ingest-cloud.ini
+              subPath: search-data-ingest-cloud.ini
+            - name: sa-secret
+              mountPath: /var/secrets/google/key.json
+              subPath: key.json
+      volumes:
+        - name: search-config
+          secret:
+            secretName: search-cm-di
+        - name: sa-secret
+          secret:
+            secretName: search-di-sa-key
