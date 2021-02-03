@@ -13,7 +13,7 @@ images:
   newTag: 60278129c6e55291718207aa85ae4a76788310d3
 - name: bestsellers-service
   newName: gcr.io/vdxl-mgmt-01/bestsellers-service
-  newTag: 3b17d8b78be2900ac9f6738e2b73b9917d524a38
+  newTag: ea5f393cbadee424ed84e415a88a72ef285c0aed
 - name: customers-service
   newName: gcr.io/vdxl-mgmt-01/customers-service
   newTag: test
