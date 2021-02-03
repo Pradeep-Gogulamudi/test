@@ -22,7 +22,7 @@ images:
   newTag: 1.18.0
 - name: onsite-search-service
   newName: gcr.io/vdxl-mgmt-01/onsite-search-service
-  newTag: fb4f773a850a8b4e4a92900103dc0597a814d06a
+  newTag: 7ce63744b9ab3f5a8f8f16deac0309346f42bbcf
 - name: product-offers-service
   newName: gcr.io/vdxl-mgmt-01/product-offers-service
   newTag: test
