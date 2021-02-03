@@ -40,8 +40,8 @@ spec:
                     name: firestore-backups-cm
                     key: BUCKET
               - name: COLLECTION_IDS
-                  valueFrom:
-                    secretKeyRef:
-                      name: firestore-backups-cm
-                      key: COLLECTION_IDS
+                valueFrom:
+                  secretKeyRef:
+                    name: firestore-backups-cm
+                    key: COLLECTION_IDS
               
