@@ -1,8 +1,9 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
-- ../../../../../modules/search
-- configmap.yaml
+- ../../../../../modules/search-vs
+- config
+- secrets
 - ingress.yaml
 - pvc.yaml
 - internal-ingress.yaml
@@ -45,10 +46,6 @@ commonLabels:
   region: europe-west1
 
 patches:
-- path: deployment-patch.yaml
-  target:
-    kind: Deployment
-    name: search-di
 - path: solr-patch.yaml
   target:
     kind: StatefulSet
