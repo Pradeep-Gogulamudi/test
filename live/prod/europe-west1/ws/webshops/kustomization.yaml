@@ -13,7 +13,7 @@ images:
   newTag: 66c426308ca197d624180a9c04ee892557c20cb3
 - name: bestsellers-service
   newName: gcr.io/vdxl-mgmt-01/bestsellers-service
-  newTag: 3b17d8b78be2900ac9f6738e2b73b9917d524a38
+  newTag: ea5f393cbadee424ed84e415a88a72ef285c0aed
 - name: customers-service
   newName: gcr.io/vdxl-mgmt-01/customers-service
   newTag: test
@@ -28,13 +28,13 @@ images:
   newTag: test
 - name: reviews-service
   newName: gcr.io/vdxl-mgmt-01/reviews-service
-  newTag: bcbe3e699718c161e0233f110052cdaf07202a95
+  newTag: 0b00e2d2aedaf908a1d9c48f2fdd7e59d1032a04
 - name: sdo-service
   newName: gcr.io/vdxl-mgmt-01/sdo-service
   newTag: b7cc5f8cd13a44173b21fd58a5c5f142cbd42273
 - name: solr-service
   newName: gcr.io/vdxl-mgmt-01/solr-service
-  newTag: 62edb70a2742fa9bb830f739a75a8ef8b44c9699
+  newTag: 546061a1a4bb0caa5fffae39fb3728dcb030f8a2
 - name: varnish
   newName: gcr.io/vdxl-mgmt-01/varnish
   newTag: 6.4.0-alpine-dynamic
@@ -43,10 +43,10 @@ images:
   newTag: 1.5.2
 - name: webshops-app
   newName: gcr.io/vdxl-mgmt-01/webshops-app
-  newTag: bd5d313e7f7a04063d06587bbdbe1d011818bc1d
+  newTag: b2f774cd1e512e367c5a93ecc6e5e8199762a1a5
 - name: webshops-app-service
   newName: gcr.io/vdxl-mgmt-01/webshops-app-service
-  newTag: abd6b1050d0587cd50cb874354e5d003151772b8
+  newTag: d94e8c43ac3f44d918a7e71595752b5b605c7f0e
 - name: webshops-varnish
   newName: gcr.io/vdxl-mgmt-01/webshops-varnish
   newTag: feaec34c4d56afb26285f18f2cd50972c279f60b
@@ -55,7 +55,7 @@ images:
   newTag: latest
 - name: webstore-settings-service
   newName: gcr.io/vdxl-mgmt-01/webstore-settings-service
-  newTag: b382a798d0d051c8f3bf6cdacfebc1a9fc265806
+  newTag: 2511c9cf9aaf119150cd1d59c3f1623b08f7c9db
 
 commonLabels:
   domain: webshops
