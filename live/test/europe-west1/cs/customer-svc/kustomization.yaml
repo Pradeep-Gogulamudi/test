@@ -11,10 +11,6 @@ patches:
   target:
     kind: ServiceAccount
     name: customer-svc
-- path: patches/elasticsearch-db-service.yaml
-  target:
-    kind: Deployment
-    name: elasticsearch-db-service
 - path: patches/myvidaxl-couchbase-service.yaml
   target:
     kind: Deployment

@@ -8,7 +8,6 @@ resources:
   - chatbot-service
   - myvidaxl-couchbase-service
   - user-data-couchbase-service
-  - elasticsearch-db-service
   - gdpr-service
   - jira-service
   - mirakl-service
@@ -20,7 +19,6 @@ resources:
   - order-service
   - order-status-tracking-backend
   - permissions-service
-  - quality-images-portal
   - quality-pictures-service
   - sap-service
   - tracking-portal
