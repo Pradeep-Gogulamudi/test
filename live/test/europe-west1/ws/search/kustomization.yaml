@@ -58,3 +58,9 @@ patches:
   target:
     kind: ServiceAccount
     name: search
+- path: patches/search-admin-backend-patch.yaml
+  target:
+    group: apps
+    kind: Deployment
+    name: search-admin-backend
+    version: v1

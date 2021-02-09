@@ -59,8 +59,8 @@ spec:
             timeoutSeconds: 10
           volumeMounts:
             - name: search-config
-              mountPath: "/app/config/test.json"
-              subPath: test.json
+              mountPath: "/app/config/env.json"
+              subPath: env.json
       volumes:
         - name: search-config
           secret:
