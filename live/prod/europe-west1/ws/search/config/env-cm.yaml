@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+    name: env-cm
+    namespace: search
+    labels:
+        app: search
+data:
+    NODE_ENV: prod
+    CONFIG: prod
