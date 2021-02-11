@@ -4,7 +4,7 @@ metadata:
   labels:
     app: order-portal
     domain: customer-svc
-  name: order-portal-service
+  name: order-portal
   namespace: customer-svc
 spec:
   type: NodePort
