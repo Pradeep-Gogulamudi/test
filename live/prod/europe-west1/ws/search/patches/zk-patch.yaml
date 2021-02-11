@@ -6,7 +6,7 @@
       name: data
     spec:
       accessModes:
-        "ReadWriteOnce"
+        - "ReadWriteOnce"
       resources:
         requests:
           storage: "5Gi"
