@@ -1,4 +1,3 @@
-# Http ingress for service
 ---
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
@@ -20,7 +19,6 @@ spec:
         - name: order-portal
           passHostHeader: true
           port: 80
-# Https connection to services
 ---
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
