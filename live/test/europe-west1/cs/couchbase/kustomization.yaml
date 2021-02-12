@@ -7,3 +7,9 @@ resources:
 - hs.yaml
 - pdb.yaml
 - sa.yaml
+- couchbase-db-cm-secret.yaml
+
+images:
+- name: cs-couchbase-db-service
+  newName: gcr.io/vdxl-mgmt-01/cs-couchbase-db-service
+  newTag: "v0.1"
