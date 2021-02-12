@@ -32,11 +32,11 @@ spec:
       - name: couchbase
         env:
         - name: NODE_ENV
+          image: cs-couchbase-db-service
           valueFrom:
             configMapKeyRef:
               name: env-cm
               key: NODE_ENV
-        image: cs-couchbase-db-service
         resources:
           limits:
             cpu: 1

@@ -5,6 +5,7 @@ resources:
 - config
 - secrets
 - ingress
+- couchbase
 
 patches:
 - path: patches/sa-patch.yaml
@@ -173,3 +174,6 @@ images:
 - name: zendesk-service
   newName: gcr.io/vdxl-mgmt-01/zendesk-service
   newTag: c92f330d2539e746b57db16cce487126c67c0766
+- name: cs-couchbase-db-service
+  newName: gcr.io/vdxl-mgmt-01/cs-couchbase-db-service
+  newTag: "v0.1"

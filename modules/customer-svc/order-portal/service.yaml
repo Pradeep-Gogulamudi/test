@@ -9,9 +9,9 @@ metadata:
 spec:
   type: NodePort
   ports:
-    - name: http80
+    - name: http
       port: 80
-    - name: websocker
+    - name: websocket
       port: 9001
   selector:
     domain: customer-svc
