@@ -1,0 +1,68 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: couchbase
+  namespace: couchbase
+  labels:
+    app: couchbase
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: couchbase
+  template:
+    metadata:
+      labels:
+        app: couchbase
+    spec:
+      serviceAccountName: couchbase
+      affinity:
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 50
+            podAffinityTerm:
+              labelSelector:
+                matchExpressions:
+                - key: app
+                  operator: In
+                  values:
+                  - couchbase
+              topologyKey: failure-domain.beta.kubernetes.io/zone
+      containers:
+      - name: couchbase
+        image: cs-couchbase-db-service
+        env:
+        - name: NODE_ENV
+          valueFrom:
+            configMapKeyRef:
+              name: env-cm
+              key: NODE_ENV
+        resources:
+          limits:
+            cpu: 1
+          requests:
+            memory: 2Gi
+        ports:
+        - containerPort: 3000
+        volumeMounts:
+        - name:  configmap
+          mountPath:  app/src/config
+        livenessProbe:
+          httpGet:
+            port: 3000
+            path: /v1/api-docs
+          initialDelaySeconds: 60
+          timeoutSeconds: 6
+          periodSeconds: 30
+
+      volumes:
+      - name: configmap
+        secret:
+          secretName: couchbase-db-cm-secret
+      nodeSelector:
+        domain: databases
+      tolerations:
+        - key: "databases"
+          operator: "Equal"
+          value: "true"
+          effect: "NoSchedule"
