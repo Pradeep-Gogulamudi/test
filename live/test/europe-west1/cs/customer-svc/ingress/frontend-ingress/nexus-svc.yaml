@@ -44,9 +44,9 @@ spec:
         - name: ipwhitelist
           namespace: default
       services:
-        - name: order-portal
+        - name: nexus-service
           passHostHeader: true
-          port: 9001
+          port: 80
   tls:
     secretName: nexus-ingress
     options:
