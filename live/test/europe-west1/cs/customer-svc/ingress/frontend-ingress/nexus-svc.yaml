@@ -39,7 +39,7 @@ spec:
           passHostHeader: true
           port: 80
     - kind: Rule
-      match: Host(`nexus-test.vidaxl.org`) && PathPrefix (`api`)
+      match: Host(`nexus-test.vidaxl.org`) && PathPrefix (`/api`)
       middlewares:
         - name: ipwhitelist
           namespace: default
