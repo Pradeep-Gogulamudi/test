@@ -8,6 +8,7 @@ resources:
 - pdb.yaml
 - sa.yaml
 - couchbase-db-cm-secret.yaml
+- env-cm.yaml
 
 images:
 - name: cs-couchbase-db-service
