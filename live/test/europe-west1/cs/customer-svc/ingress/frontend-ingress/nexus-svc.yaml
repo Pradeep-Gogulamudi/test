@@ -61,7 +61,7 @@ metadata:
 spec:
   secretName: nexus-ingress
   issuerRef:
-    name: letsencrypt
+    name: letsencrypt-prod
     kind: ClusterIssuer
   commonName: nexus-test.vidaxl.org
   dnsNames:
