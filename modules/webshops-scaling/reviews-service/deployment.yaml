@@ -28,10 +28,6 @@ spec:
           envFrom:
             - configMapRef:
                 name: csql-cm
-          resources:
-            requests:
-              cpu: 150m
-              memory: 150Mi
         - name: reviews-service
           image: reviews-service
           command: ["/bin/sh", "-c", "sleep 5 && npm start"]

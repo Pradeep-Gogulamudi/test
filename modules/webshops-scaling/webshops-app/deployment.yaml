@@ -30,15 +30,15 @@ spec:
           livenessProbe:
             tcpSocket:
               port: 3000
+            initialDelaySeconds: 210
             periodSeconds: 10
             timeoutSeconds: 5
-            failureThreshold: 2 # allow for a probe fail before marking unhealthy
           readinessProbe:
             tcpSocket:
               port: 3000
+            initialDelaySeconds: 210
             periodSeconds: 10
             timeoutSeconds: 5
-            failureThreshold: 30 # gives a 5 minute window to compile within, allowing earlier to go ready and late to still be covered up to 5min
           ports:
             - containerPort: 3000
           env:
