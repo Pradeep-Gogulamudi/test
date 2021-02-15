@@ -11,14 +11,14 @@ spec:
     - kind: Rule
       match: Host(`nexus-test.vidaxl.org`) && PathPrefix(`/`)
       middlewares:
-        - name: https-only  
+        - name: https-only
           namespace: default
         - name: ipwhitelist
           namespace: default
       services:
         - name: order-portal
           passHostHeader: true
-          port: 80     
+          port: 80
 ---
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
@@ -39,7 +39,7 @@ spec:
           passHostHeader: true
           port: 80
     - kind: Rule
-      match: Host(`nexus-test.vidaxl.org`) && PathPrefix (`/api`)
+      match: Host(`nexus-test.vidaxl.org`) && PathPrefix (`/v1`)
       middlewares:
         - name: ipwhitelist
           namespace: default
@@ -66,4 +66,3 @@ spec:
   commonName: nexus-test.vidaxl.org
   dnsNames:
     - nexus-test.vidaxl.org
-
