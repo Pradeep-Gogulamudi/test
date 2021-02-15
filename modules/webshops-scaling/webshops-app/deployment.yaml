@@ -33,7 +33,7 @@ spec:
             periodSeconds: 10
             timeoutSeconds: 5
             failureThreshold: 2 # allow for a probe fail before marking unhealthy
-          startupProbe:
+          readinessProbe:
             tcpSocket:
               port: 3000
             periodSeconds: 10
