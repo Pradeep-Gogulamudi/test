@@ -3,7 +3,7 @@ kind: Deployment
 metadata:
   labels: &labels
     domain: customer-svc
-    app: nexus-portal.
+    app: nexus-portal
   name: nexus-portal.
   namespace: customer-svc
 spec:
@@ -15,8 +15,8 @@ spec:
       labels: *labels
     spec:
       containers:
-        - image: nexus-portal.
-          name: nexus-portal.
+        - image: nexus-portal
+          name: nexus-portal
           resources:
             requests:
               cpu: 150m
