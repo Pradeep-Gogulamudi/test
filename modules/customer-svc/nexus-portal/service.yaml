@@ -2,9 +2,9 @@ apiVersion: v1
 kind: Service
 metadata:
   labels:
-    app: order-portal
+    app: nexus-portal.
     domain: customer-svc
-  name: order-portal
+  name: nexus-portal.
   namespace: customer-svc
 spec:
   type: NodePort
@@ -15,4 +15,4 @@ spec:
       port: 9001
   selector:
     domain: customer-svc
-    app: order-portal
+    app: nexus-portal.
