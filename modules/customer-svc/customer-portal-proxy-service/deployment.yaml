@@ -15,34 +15,34 @@ spec:
       labels: *labels
     spec:
       containers:
-      - image: customer-portal-proxy-service
-        name: customer-portal-proxy-service
-        resources:
-          requests: 
-            cpu: 150m
-            memory: 256Mi
-        ports:
-          - containerPort: 3000
-        env:
-          - name: NODE_ENV
-            valueFrom:
-              configMapKeyRef:
-                name: env-cm
-                key: NODE_ENV
-        livenessProbe:
+        - image: customer-portal-proxy-service
+          name: customer-portal-proxy-service
+          resources:
+            requests:
+              cpu: 150m
+              memory: 256Mi
+          ports:
+            - containerPort: 3000
+          env:
+            - name: NODE_ENV
+              valueFrom:
+                configMapKeyRef:
+                  name: env-cm
+                  key: NODE_ENV
+          livenessProbe:
             httpGet:
               port: 3000
-              path: /api/status
+              path: /v1/status
             initialDelaySeconds: 30
             periodSeconds: 30
             timeoutSeconds: 5
-        readinessProbe:
-          httpGet:
-            port: 3000
-            path: /api/status
-          initialDelaySeconds: 15
-          periodSeconds: 30
-          timeoutSeconds: 5
+          readinessProbe:
+            httpGet:
+              port: 3000
+              path: /v1/status
+            initialDelaySeconds: 15
+            periodSeconds: 30
+            timeoutSeconds: 5
       nodeSelector:
         domain: customer-svc
       tolerations:
