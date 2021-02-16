@@ -4,7 +4,7 @@ metadata:
   labels: &labels
     domain: customer-svc
     app: nexus-portal
-  name: nexus-portal.
+  name: nexus-portal
   namespace: customer-svc
 spec:
   replicas: 1
