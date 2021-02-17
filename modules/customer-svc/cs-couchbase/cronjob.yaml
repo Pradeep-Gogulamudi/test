@@ -42,10 +42,3 @@ spec:
           volumes:
             - name: couchbase-data
               emptyDir: {}
-        nodeSelector:
-        domain: databases
-      tolerations:
-        - key: "databases"
-          operator: "Equal"
-          value: "true"
-          effect: "NoSchedule"
