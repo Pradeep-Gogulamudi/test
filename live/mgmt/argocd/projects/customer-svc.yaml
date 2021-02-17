@@ -23,8 +23,8 @@ spec:
     - namespace: customer-svc
       server: https://34.78.190.246
     - group: "rbac.authorization.k8s.io"
-      kind: "*"
-     - namespace: customer-svc
+    - kind: "*"
+    - namespace: customer-svc
       server: https://34.78.190.246
     - group: "rbac.authorization.k8s.io"
       kind: "*"
@@ -60,4 +60,4 @@ spec:
       policies:
         - p, proj:couchbasec:read-only, applications, get, couchbase/*, allow
       groups:
-        - couchbase-viewer    
+        - couchbase-viewer
