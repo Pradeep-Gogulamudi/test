@@ -1,16 +1,17 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
-  - ns.yaml
-  - deployment.yaml
-  - service.yaml
-  - hs.yaml
-  - pdb.yaml
-  - sa.yaml
-  - couchbase-db-cm-secret.yaml
-  - env-cm.yaml
+  - ../../../../../modules/customer-svc/cs-couchbase
+  - secrets
+  - ingress.yaml
 
-images:
-  - name: cs-couchbase-db-service
-    newName: gcr.io/vdxl-mgmt-01/cs-couchbase-db-service
-    newTag: "v0.2"
+commonLabels:
+  domain: databases
+  env: test
+  region: europe-west1
+
+patches:
+  - path: sa-patch.yaml
+    target:
+      kind: ServiceAccount
+      name: cb-backups
