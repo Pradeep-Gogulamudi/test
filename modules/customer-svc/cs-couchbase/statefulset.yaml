@@ -24,7 +24,7 @@ spec:
           operator: "Equal"
           value: "true"
           effect: "NoSchedule"
-      serviceAccountName: b2b-couchbase
+      serviceAccountName: couchbase
       affinity:
         podAntiAffinity:
           requiredDuringSchedulingIgnoredDuringExecution:
@@ -151,9 +151,9 @@ spec:
           configMap:
             name: nginx-conf
       nodeSelector:
-        domain: b2b
+        domain: databases
       tolerations:
-        - key: "b2b"
+        - key: "databases"
           operator: "Equal"
           value: "true"
           effect: "NoSchedule"      
