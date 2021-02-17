@@ -24,6 +24,16 @@ spec:
       server: https://34.78.190.246
     - group: "rbac.authorization.k8s.io"
       kind: "*"
+     - namespace: customer-svc
+      server: https://34.78.190.246
+    - group: "rbac.authorization.k8s.io"
+      kind: "*"
+    - namespace: couchbase
+      server: https://34.78.190.246
+    - namespace: couchbase
+      server: https://34.78.190.246
+    - group: "rbac.authorization.k8s.io"
+      kind: "*"
 
   # Deny all cluster-scoped resources from being created, except for Namespace
   clusterResourceWhitelist:
@@ -44,3 +54,10 @@ spec:
         - p, proj:customer-svc:read-only, applications, get, customer-svc/*, allow
       groups:
         - customer-svc-viewer
+
+    - name: couchbase-viewer
+      description: Read-only privileges to customer-svc
+      policies:
+        - p, proj:couchbasec:read-only, applications, get, couchbase/*, allow
+      groups:
+        - couchbase-viewer    
