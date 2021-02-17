@@ -1,0 +1,51 @@
+apiVersion: batch/v1beta1
+kind: CronJob
+metadata:
+  name: couchbase-bkup
+  namespace: couchbase
+spec:
+  schedule: "5 */4 * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  jobTemplate:
+    spec:
+      ttlSecondsAfterFinished: 0
+      template:
+        spec:
+          serviceAccountName: couchbase
+          containers:
+            - name: couchbase-bkup
+              image: gcr.io/vdxl-mgmt-01/couchbasebkup:6.5.0
+              imagePullPolicy: Always
+              volumeMounts:
+                - name: couchbase-data
+                  mountPath: "/backups"
+              env:
+                - name: "USER"
+                  value: "Administrator"
+                - name: ENV
+                  valueFrom:
+                    fieldRef:
+                      fieldPath: metadata.labels['env']
+                - name: "CB_REST_PASSWORD"
+                  valueFrom:
+                    secretKeyRef:
+                      name: couchbase-db-secret
+                      key: couchbase-password
+              command: ["/bin/bash"]
+              args:
+                [
+                  "-c",
+                  "/opt/couchbase/bin/cbbackup http://couchbase-db-discovery.couchbase.svc.cluster.local:8091 ~/backups -u ${USER} -p ${CB_REST_PASSWORD} && gsutil cp -r ~/backups gs://${ENV}-cs-couchbase-bkups/",
+                ]
+          restartPolicy: OnFailure
+          volumes:
+            - name: couchbase-data
+              emptyDir: {}
+        nodeSelector:
+        domain: databases
+      tolerations:
+        - key: "databases"
+          operator: "Equal"
+          value: "true"
+          effect: "NoSchedule"
