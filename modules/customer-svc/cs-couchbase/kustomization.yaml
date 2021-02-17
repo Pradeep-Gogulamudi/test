@@ -1,17 +1,16 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
-- namespace.yaml
-- service.yaml
-- serviceaccount.yaml
-- pdb.yaml
-- backend-config.yaml
-- statefulset.yaml
-- cronjob.yaml
+  - namespace.yaml
+  - service.yaml
+  - serviceaccount.yaml
+  - pdb.yaml
+  - backend-config.yaml
+  - statefulset.yaml
+  - cronjob.yaml
 
 configMapGenerator:
-- name: nginx-conf
-  namespace: b2b-couchbase
-  files:
-    - nginx.conf
-    
+  - name: nginx-conf
+    namespace: couchbase
+    files:
+      - nginx.conf
