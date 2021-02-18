@@ -235,19 +235,19 @@ items:
                               update is at least 70% of desired pods.'
                         type: object
                       type:
-                        description: Type of deployment. Can be "Recreate" or "RollingUpdate".
-                          Default is RollingUpdate.
+                        description: 'Type of deployment. Can be "Recreate" or "RollingUpdate".
+                          Default is RollingUpdate.'
                         type: string
                     type: object
                 type: object
               elasticsearchRefs:
-                description: ElasticsearchRefs is a reference to a list of Elasticsearch
+                description: 'ElasticsearchRefs is a reference to a list of Elasticsearch
                   clusters running in the same Kubernetes cluster. Due to existing
-                  limitations, only a single ES cluster is currently supported.
+                  limitations, only a single ES cluster is currently supported.'
                 items:
                   properties:
                     name:
-                      description: Name of the Kubernetes object.
+                      description: 'Name of the Kubernetes object.'
                       type: string
                     namespace:
                       description: Namespace of the Kubernetes object. If empty, defaults
@@ -264,10 +264,10 @@ items:
                   to match the Agent in the image.
                 type: string
               secureSettings:
-                description: SecureSettings is a list of references to Kubernetes
+                description: 'SecureSettings is a list of references to Kubernetes
                   Secrets containing sensitive configuration options for the Agent.
                   Secrets data can be then referenced in the Agent config using the
-                  Secret's keys or as specified in `Entries` field of each SecureSetting.
+                  Secret's keys or as specified in `Entries` field of each SecureSetting.'
                 items:
                   description: SecretSource defines a data source based on a Kubernetes
                     Secret.
@@ -280,7 +280,7 @@ items:
                         corresponding paths.
                       items:
                         description: KeyToPath defines how to map a key in a Secret
-                          object to a filesystem path.
+                          object to a filesystem path.'
                         properties:
                           key:
                             description: Key is the key contained in the secret.
