@@ -11,16 +11,16 @@ resources:
   - prometheus.yaml
   - customer-svc.yaml
   - couchbase.yaml
+  - elastic-operator.yaml
 
 patches:
   - target:
       kind: Application
-    path: app-patch.yaml 
+    path: app-patch.yaml
   - target:
       kind: Application
       labelSelector: domain=customer-svc
     path: cs-app-patch.yaml
-  
 
 commonLabels:
   cluster: cs
