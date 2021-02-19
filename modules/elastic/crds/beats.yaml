@@ -9,37 +9,37 @@ metadata:
     app.kubernetes.io/version: 1.4.0
 spec:
   additionalPrinterColumns:
-    - JSONPath: .status.health
-      name: health
-      type: string
-    - JSONPath: .status.availableNodes
-      description: Available nodes
-      name: available
-      type: integer
-    - JSONPath: .status.expectedNodes
-      description: Expected nodes
-      name: expected
-      type: integer
-    - JSONPath: .spec.type
-      description: Beat type
-      name: type
-      type: string
-    - JSONPath: .status.version
-      description: Beat version
-      name: version
-      type: string
-    - JSONPath: .metadata.creationTimestamp
-      name: age
-      type: date
+  - JSONPath: .status.health
+    name: health
+    type: string
+  - JSONPath: .status.availableNodes
+    description: Available nodes
+    name: available
+    type: integer
+  - JSONPath: .status.expectedNodes
+    description: Expected nodes
+    name: expected
+    type: integer
+  - JSONPath: .spec.type
+    description: Beat type
+    name: type
+    type: string
+  - JSONPath: .status.version
+    description: Beat version
+    name: version
+    type: string
+  - JSONPath: .metadata.creationTimestamp
+    name: age
+    type: date
   group: beat.k8s.elastic.co
   names:
     categories:
-      - elastic
+    - elastic
     kind: Beat
     listKind: BeatList
     plural: beats
     shortNames:
-      - beat
+    - beat
     singular: beat
   scope: Namespaced
   subresources:
@@ -325,9 +325,9 @@ spec:
       - name: v1beta1
         served: true
         storage: true
-  status:
-    acceptedNames:
-      kind: ""
-      plural: ""
+status:
+  acceptedNames:
+    kind: ""
+    plural: ""
     conditions: []
     storedVersions: []
