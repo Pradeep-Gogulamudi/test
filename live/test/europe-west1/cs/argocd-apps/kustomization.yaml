@@ -11,6 +11,7 @@ resources:
   - prometheus.yaml
   - customer-svc.yaml
   - couchbase.yaml
+  - elastic-operator.yaml
 
 patches:
   - target:
