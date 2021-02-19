@@ -9,30 +9,30 @@ metadata:
   name: kibanas.kibana.k8s.elastic.co
 spec:
   additionalPrinterColumns:
-    - JSONPath: .status.health
-      name: health
-      type: string
-    - JSONPath: .status.availableNodes
-      description: "Available nodes"
-      name: nodes
-      type: integer
-    - JSONPath: .status.version
-      description: "Kibana version"
-      name: version
-      type: string
-    - JSONPath: .metadata.creationTimestamp
-      name: age
-      type: date
+  - JSONPath: .status.health
+    name: health
+    type: string
+  - JSONPath: .status.availableNodes
+    description: "Available nodes"
+    name: nodes
+    type: integer
+  - JSONPath: .status.version
+    description: "Kibana version"
+    name: version
+    type: string
+  - JSONPath: .metadata.creationTimestamp
+    name: age
+    type: date
   group: kibana.k8s.elastic.co
   names:
     categories:
-      - elastic
+    - elastic
     kind: Kibana
     listKind: KibanaList
     plural: kibanas
     scope: Namespaced
     shortNames:
-      - kb
+    - kb
     singular: kibana
     subresources:
       status: {}
@@ -279,9 +279,9 @@ spec:
       - name: v1alpha1
         served: false
         storage: false
-  status:
-    acceptedNames:
-      kind: ""
-      plural: ""
+status:
+  acceptedNames:
+    kind: ""
+    plural: ""
     conditions: []
     storedVersions: []

@@ -9,29 +9,29 @@ metadata:
     app.kubernetes.io/version: 1.4.0
 spec:
   additionalPrinterColumns:
-    - JSONPath: .status.health
-      name: health
-      type: string
-    - JSONPath: .status.availableNodes
-      description: Available nodes
-      name: nodes
-      type: integer
-    - JSONPath: .status.version
-      description: APM version
-      name: version
-      type: string
-    - JSONPath: .metadata.creationTimestamp
-      name: age
-      type: date
+  - JSONPath: .status.health
+    name: health
+    type: string
+  - JSONPath: .status.availableNodes
+    description: Available nodes
+    name: nodes
+    type: integer
+  - JSONPath: .status.version
+    description: APM version
+    name: version
+    type: string
+  - JSONPath: .metadata.creationTimestamp
+    name: age
+    type: date
   group: apm.k8s.elastic.co
   names:
     categories:
-      - elastic
+    - elastic
     kind: ApmServer
     listKind: ApmServerList
     plural: apmservers
     shortNames:
-      - apm
+    - apm
     singular: apmserver
     scope: Namespaced
     subresources:
@@ -524,9 +524,9 @@ spec:
       - name: v1alpha1
         served: false
         storage: false
-  status:
-    acceptedNames:
-      kind: ""
-      plural: ""
+status:
+  acceptedNames:
+    kind: ""
+    plural: ""
     conditions: []
     storedVersions: []
