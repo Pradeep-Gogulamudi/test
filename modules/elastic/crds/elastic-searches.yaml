@@ -29,12 +29,12 @@ spec:
   group: elasticsearch.k8s.elastic.co
   names:
     categories:
-      - elastic
+    - elastic
     kind: Elasticsearch
     listKind: ElasticsearchList
     plural: elasticsearches
     shortNames:
-      - es
+    - es
     singular: elasticsearch
   scope: Namespaced
   subresources:
@@ -1204,8 +1204,8 @@ spec:
                 specifies the lowest version currently running."
               type: string
           type: object
-  version: v1
-  versions:
+    version: v1
+    versions:
     - name: v1
       served: true
       storage: true
