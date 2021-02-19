@@ -10,29 +10,29 @@ metadata:
   name: enterprisesearches.enterprisesearch.k8s.elastic.co
 spec:
   additionalPrinterColumns:
-    - JSONPath: .status.health
-      name: health
-      type: string
-    - JSONPath: .status.availableNodes
-      description: Available nodes
-      name: nodes
-      type: integer
-    - JSONPath: .status.version
-      description: Enterprise Search version
-      name: version
-      type: string
-    - JSONPath: .metadata.creationTimestamp
-      name: age
-      type: date
+  - JSONPath: .status.health
+    name: health
+    type: string
+  - JSONPath: .status.availableNodes
+    description: Available nodes
+    name: nodes
+    type: integer
+  - JSONPath: .status.version
+    description: Enterprise Search version
+    name: version
+    type: string
+  - JSONPath: .metadata.creationTimestamp
+    name: age
+    type: date
   group: enterprisesearch.k8s.elastic.co
   names:
     categories:
-      - elastic
+    - elastic
     kind: EnterpriseSearch
     listKind: EnterpriseSearchList
     plural: enterprisesearches
     shortNames:
-      - ent
+    - ent
     singular: enterprisesearch
   scope: Namespaced
   subresources:
@@ -452,8 +452,8 @@ spec:
       - name: v1beta1
         served: true
         storage: true
-  status:
-    acceptedNames:
-      kind: ""
-      plural: ""
+status:
+  acceptedNames:
+    kind: ""
+    plural: ""
     conditions: []
