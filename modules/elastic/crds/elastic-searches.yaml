@@ -9,32 +9,32 @@ metadata:
   name: elasticsearches.elasticsearch.k8s.elastic.co
 spec:
   additionalPrinterColumns:
-  - JSONPath: .status.health
-    name: health
-    type: string
-  - JSONPath: .status.availableNodes
-    description: Available nodes
-    name: nodes
-    type: integer
-  - JSONPath: .status.version
-    description: Elasticsearch version
-    name: version
-    type: string
-  - JSONPath: .status.phase
-    name: phase
-    type: string
-  - JSONPath: .metadata.creationTimestamp
-    name: age
-    type: date
+    - JSONPath: .status.health
+      name: health
+      type: string
+    - JSONPath: .status.availableNodes
+      description: Available nodes
+      name: nodes
+      type: integer
+    - JSONPath: .status.version
+      description: Elasticsearch version
+      name: version
+      type: string
+    - JSONPath: .status.phase
+      name: phase
+      type: string
+    - JSONPath: .metadata.creationTimestamp
+      name: age
+      type: date
   group: elasticsearch.k8s.elastic.co
   names:
     categories:
-    - elastic
+      - elastic
     kind: Elasticsearch
     listKind: ElasticsearchList
     plural: elasticsearches
     shortNames:
-    - es
+      - es
     singular: elasticsearch
   scope: Namespaced
   subresources:
@@ -1205,16 +1205,16 @@ spec:
               type: string
           type: object
     version: v1
-    versions:
-    - name: v1
-      served: true
-      storage: true
-    - name: v1beta1
-      served: true
-      storage: false
-    - name: v1alpha1
-      served: false
-      storage: false
+versions:
+  - name: v1
+    served: true
+    storage: true
+  - name: v1beta1
+    served: true
+    storage: false
+  - name: v1alpha1
+    served: false
+    storage: false
 status:
   acceptedNames:
     kind: ""
