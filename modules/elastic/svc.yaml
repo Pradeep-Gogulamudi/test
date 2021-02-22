@@ -9,7 +9,7 @@ metadata:
   namespace: elastic-system
 spec:
   ports:
-    name: https
+  - name: https
     port: 443
     targetPort: 9443
     selector:
