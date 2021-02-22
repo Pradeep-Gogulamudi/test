@@ -320,11 +320,11 @@ spec:
                   specifies the lowest version currently running."
                 type: string
             type: object
-    version: v1beta1
-    versions:
-      - name: v1beta1
-        served: true
-        storage: true
+  version: v1beta1
+  versions:
+    - name: v1beta1
+      served: true
+      storage: true
 status:
   acceptedNames:
     kind: ""
