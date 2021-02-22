@@ -182,14 +182,14 @@ spec:
                             by scaling up the new ReplicaSet, ensuring that the
                             total number of pods available at all times during the
                             update is at least 70% of desired pods."
-                        type: object
-                      type:
-                        description:
-                          Type of deployment. Can be "Recreate" or "RollingUpdate".
-                          Default is RollingUpdate.
-                        type: string
-                    type: object
-                type: object
+                      type: object
+                    type:
+                      description:
+                        Type of deployment. Can be "Recreate" or "RollingUpdate".
+                        Default is RollingUpdate.
+                      type: string
+                  type: object
+              type: object
             elasticsearchRef:
               description:
                 ElasticsearchRef is a reference to an Elasticsearch cluster
