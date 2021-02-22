@@ -12,6 +12,7 @@ resources:
   - customer-svc.yaml
   - couchbase.yaml
   - elastic-operator.yaml
+  - elastic.yaml
 
 patches:
   - target:
