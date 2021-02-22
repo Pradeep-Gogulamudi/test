@@ -80,7 +80,7 @@ spec:
                 secretName:
                   description: SecretName is the name of the secret.
                   type: string
-                type: object
+              type: object
             daemonSet:
               description: DaemonSet specifies the Beat should be deployed as a
                 DaemonSet, and allows providing its spec. Cannot be used along with
@@ -190,76 +190,72 @@ spec:
                         type: string
                     type: object
                 type: object
-              elasticsearchRef:
-                description:
-                  ElasticsearchRef is a reference to an Elasticsearch cluster
-                  running in the same Kubernetes cluster.
-                properties:
-                  name:
-                    description: Name of the Kubernetes object.
-                    type: string
-                  namespace:
-                    description:
-                      Namespace of the Kubernetes object. If empty, defaults
-                      to the current namespace.
-                    type: string
-                required:
-                  - name
-                type: object
-              image:
-                description:
-                  Image is the Beat Docker image to deploy. Version and
-                  Type have to match the Beat in the image.
-                type: string
-              kibanaRef:
-                description:
-                  KibanaRef is a reference to a Kibana instance running
-                  in the same Kubernetes cluster. It allows automatic setup of dashboards
-                  and visualizations.
-                properties:
-                  name:
-                    description: Name of the Kubernetes object.
-                    type: string
-                  namespace:
-                    description:
-                      Namespace of the Kubernetes object. If empty, defaults
-                      to the current namespace.
-                    type: string
-                required:
-                  - name
-                type: object
-              secureSettings:
-                description:
-                  SecureSettings is a list of references to Kubernetes
-                  Secrets containing sensitive configuration options for the Beat.
-                  Secrets data can be then referenced in the Beat config using the
-                  Secret's keys or as specified in `Entries` field of each SecureSetting.
-                items:
+            elasticsearchRef:
+              description:
+                ElasticsearchRef is a reference to an Elasticsearch cluster
+                running in the same Kubernetes cluster.
+              properties:
+                name:
+                  description: Name of the Kubernetes object.
+                  type: string
+                namespace:
                   description:
-                    SecretSource defines a data source based on a Kubernetes
-                    Secret.
-                  properties:
-                    entries:
+                    Namespace of the Kubernetes object. If empty, defaults
+                    to the current namespace.
+                  type: string
+              required:
+                - name
+              type: object
+            image:
+              description: Image is the Beat Docker image to deploy. Version and
+                Type have to match the Beat in the image.
+              type: string
+            kibanaRef:
+              description: KibanaRef is a reference to a Kibana instance running
+                in the same Kubernetes cluster. It allows automatic setup of dashboards
+                and visualizations.
+              properties:
+                name:
+                  description: Name of the Kubernetes object.
+                  type: string
+                namespace:
+                  description:
+                    Namespace of the Kubernetes object. If empty, defaults
+                    to the current namespace.
+                  type: string
+              required:
+                - name
+              type: object
+            secureSettings:
+              description: SecureSettings is a list of references to Kubernetes
+                Secrets containing sensitive configuration options for the Beat.
+                Secrets data can be then referenced in the Beat config using the
+                Secret's keys or as specified in `Entries` field of each SecureSetting.
+              items:
+                description:
+                  SecretSource defines a data source based on a Kubernetes
+                  Secret.
+                properties:
+                  entries:
+                    description:
+                      Entries define how to project each key-value pair
+                      in the secret to filesystem paths. If not defined, all keys
+                      will be projected to similarly named paths in the filesystem.
+                      If defined, only the specified keys will be projected to the
+                      corresponding paths.
+                    items:
                       description:
-                        Entries define how to project each key-value pair
-                        in the secret to filesystem paths. If not defined, all keys
-                        will be projected to similarly named paths in the filesystem.
-                        If defined, only the specified keys will be projected to the
-                        corresponding paths.
-                      items:
-                        description:
-                          KeyToPath defines how to map a key in a Secret
-                          object to a filesystem path.
-                        properties:
-                          key:
-                            description: Key is the key contained in the secret.
-                            type: string
-                          path:
-                            description:
-                              Path is the relative file path to map the
-                              key to. Path must not be an absolute file path and must
-                              not contain any ".." components.
-                            type: string
+                        KeyToPath defines how to map a key in a Secret
+                        object to a filesystem path.
+                      properties:
+                        key:
+                          description: Key is the key contained in the secret.
+                          type: string
+                        path:
+                          description: Path is the relative file path to map the
+                            key to. Path must not be an absolute file path and must
+                            not contain any ".." components.
+                          type: string
                         required:
                           - key
                         type: object
