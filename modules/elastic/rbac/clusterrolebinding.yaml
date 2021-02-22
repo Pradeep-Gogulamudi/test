@@ -5,11 +5,11 @@ metadata:
     app.kubernetes.io/version: 1.4.0
     control-plane: elastic-operator
   name: elastic-operator
-  roleRef:
-    apiGroup: rbac.authorization.k8s.io
-    kind: ClusterRole
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: elastic-operator
+subjects:
+  - kind: ServiceAccount
     name: elastic-operator
-  subjects:
-    - kind: ServiceAccount
-      name: elastic-operator
-      namespace: elastic-system
+    namespace: elastic-system
