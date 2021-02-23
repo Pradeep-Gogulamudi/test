@@ -5,6 +5,7 @@ metadata: {}
 webhooks:
   - clientConfig:
       caBundle: Cg==
+      enable-webhook: true
       service:
         name: elastic-webhook-server
         namespace: elastic-system
@@ -23,6 +24,7 @@ webhooks:
           - agents
   - clientConfig:
       caBundle: Cg==
+      enable-webhook: true
       service:
         name: elastic-webhook-server
         namespace: elastic-system
@@ -41,6 +43,7 @@ webhooks:
           - apmservers
   - clientConfig:
       caBundle: Cg==
+      enable-webhook: true
       service:
         name: elastic-webhook-server
         namespace: elastic-system
@@ -59,6 +62,7 @@ webhooks:
           - apmservers
   - clientConfig:
       caBundle: Cg==
+      enable-webhook: true
       service:
         name: elastic-webhook-server
         namespace: elastic-system
@@ -77,6 +81,7 @@ webhooks:
           - beats
   - clientConfig:
       caBundle: Cg==
+      enable-webhook: true
       service:
         name: elastic-webhook-server
         namespace: elastic-system
@@ -95,6 +100,7 @@ webhooks:
           - enterprisesearches
   - clientConfig:
       caBundle: Cg==
+      enable-webhook: true
       service:
         name: elastic-webhook-server
         namespace: elastic-system
@@ -113,6 +119,7 @@ webhooks:
           - elasticsearches
   - clientConfig:
       caBundle: Cg==
+      enable-webhook: true
       service:
         name: elastic-webhook-server
         namespace: elastic-system
@@ -131,6 +138,7 @@ webhooks:
           - elasticsearches
   - clientConfig:
       caBundle: Cg==
+      enable-webhook: true
       service:
         name: elastic-webhook-server
         namespace: elastic-system
@@ -149,6 +157,7 @@ webhooks:
           - kibanas
   - clientConfig:
       caBundle: Cg==
+      enable-webhook: true
       service:
         name: elastic-webhook-server
         namespace: elastic-system
