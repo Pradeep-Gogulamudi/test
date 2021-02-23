@@ -16,15 +16,15 @@ webhooks:
     failurePolicy: Ignore
     name: elastic-agent-validation-v1alpha1.k8s.elastic.co
     rules:
-    - apiGroups:
-      - agent.k8s.elastic.co
-      apiVersions:
-      - v1alpha1
-      operations:
-      - CREATE
-      - UPDATE
-      resources:
-      - agents
+      - apiGroups:
+          - agent.k8s.elastic.co
+        apiVersions:
+          - v1alpha1
+        operations:
+          - CREATE
+          - UPDATE
+        resources:
+          - agents
   - clientConfig:
       caBundle: Cg==
       service:
@@ -34,15 +34,15 @@ webhooks:
     failurePolicy: Ignore
     name: elastic-apm-validation-v1.k8s.elastic.co
     rules:
-    - apiGroups:
-      - apm.k8s.elastic.co
-      apiVersions:
-      - v1
-      operations:
-      - CREATE
-      - UPDATE
-      resources:
-      - apmservers
+      - apiGroups:
+          - apm.k8s.elastic.co
+        apiVersions:
+          - v1
+        operations:
+          - CREATE
+          - UPDATE
+        resources:
+          - apmservers
   - clientConfig:
       caBundle: Cg==
       service:
@@ -52,15 +52,15 @@ webhooks:
     failurePolicy: Ignore
     name: elastic-apm-validation-v1beta1.k8s.elastic.co
     rules:
-    - apiGroups:
-      - apm.k8s.elastic.co
-      apiVersions:
-      - v1beta1
-      operations:
-      - CREATE
-      - UPDATE
-      resources:
-      - apmservers
+      - apiGroups:
+          - apm.k8s.elastic.co
+        apiVersions:
+          - v1beta1
+        operations:
+          - CREATE
+          - UPDATE
+        resources:
+          - apmservers
   - clientConfig:
       caBundle: Cg==
       service:
@@ -70,15 +70,15 @@ webhooks:
     failurePolicy: Ignore
     name: elastic-beat-validation-v1beta1.k8s.elastic.co
     rules:
-    - apiGroups:
-      - beat.k8s.elastic.co
-      apiVersions:
-      - v1beta1
-      operations:
-      - CREATE
-      - UPDATE
-      resources:
-      - beats
+      - apiGroups:
+          - beat.k8s.elastic.co
+        apiVersions:
+          - v1beta1
+        operations:
+          - CREATE
+          - UPDATE
+        resources:
+          - beats
   - clientConfig:
       caBundle: Cg==
       service:
@@ -88,15 +88,15 @@ webhooks:
     failurePolicy: Ignore
     name: elastic-ent-validation-v1beta1.k8s.elastic.co
     rules:
-    - apiGroups:
-      - enterprisesearch.k8s.elastic.co
-      apiVersions:
-      - v1beta1
-      operations:
-      - CREATE
-      - UPDATE
-      resources:
-      - enterprisesearches
+      - apiGroups:
+          - enterprisesearch.k8s.elastic.co
+        apiVersions:
+          - v1beta1
+        operations:
+          - CREATE
+          - UPDATE
+        resources:
+          - enterprisesearches
   - clientConfig:
       caBundle: Cg==
       service:
@@ -106,15 +106,15 @@ webhooks:
     failurePolicy: Ignore
     name: elastic-es-validation-v1.k8s.elastic.co
     rules:
-    - apiGroups:
-      - elasticsearch.k8s.elastic.co
-      apiVersions:
-      - v1
-      operations:
-      - CREATE
-      - UPDATE
-      resources:
-      - elasticsearches
+      - apiGroups:
+          - elasticsearch.k8s.elastic.co
+        apiVersions:
+          - v1
+        operations:
+          - CREATE
+          - UPDATE
+        resources:
+          - elasticsearches
   - clientConfig:
       caBundle: Cg==
       service:
@@ -124,15 +124,15 @@ webhooks:
     failurePolicy: Ignore
     name: elastic-es-validation-v1beta1.k8s.elastic.co
     rules:
-    - apiGroups:
-      - elasticsearch.k8s.elastic.co
-      apiVersions:
-      - v1beta1
-      operations:
-      - CREATE
-      - UPDATE
-      resources:
-      - elasticsearches
+      - apiGroups:
+          - elasticsearch.k8s.elastic.co
+        apiVersions:
+          - v1beta1
+        operations:
+          - CREATE
+          - UPDATE
+        resources:
+          - elasticsearches
   - clientConfig:
       caBundle: Cg==
       service:
@@ -142,15 +142,15 @@ webhooks:
     failurePolicy: Ignore
     name: elastic-kb-validation-v1.k8s.elastic.co
     rules:
-    - apiGroups:
-      - kibana.k8s.elastic.co
-      apiVersions:
-      - v1
-      operations:
-      - CREATE
-      - UPDATE
-      resources:
-      - kibanas
+      - apiGroups:
+          - kibana.k8s.elastic.co
+        apiVersions:
+          - v1
+        operations:
+          - CREATE
+          - UPDATE
+        resources:
+          - kibanas
   - clientConfig:
       caBundle: Cg==
       service:
@@ -160,14 +160,12 @@ webhooks:
     failurePolicy: Ignore
     name: elastic-kb-validation-v1beta1.k8s.elastic.co
     rules:
-    - apiGroups:
-      - kibana.k8s.elastic.co
-      apiVersions:
-      - v1beta1
-      operations:
-      - CREATE
-      - UPDATE
-      resources:
-      - kibanas
-kind: List
-metadata: {}
+      - apiGroups:
+          - kibana.k8s.elastic.co
+        apiVersions:
+          - v1beta1
+        operations:
+          - CREATE
+          - UPDATE
+        resources:
+          - kibanas
