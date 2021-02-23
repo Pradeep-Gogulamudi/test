@@ -10,3 +10,4 @@ resources:
   - svc.yaml
   - statefulset.yaml
   - webhook.yaml
+  - validating-webhook.yaml
