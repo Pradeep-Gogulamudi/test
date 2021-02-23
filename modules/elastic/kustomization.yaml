@@ -8,6 +8,6 @@ resources:
   - sa.yaml
   - secret.yaml
   - svc.yaml
-  - statefulset.yaml
   - webhook.yaml
   - validating-webhook.yaml
+  - statefulset.yaml
