@@ -14,7 +14,6 @@ webhooks:
         namespace: elastic-system
         path: /validate-agent-k8s-elastic-co-v1alpha1-agent
     failurePolicy: Ignore
-    timeoutSeconds: 60
     name: elastic-agent-validation-v1alpha1.k8s.elastic.co
     rules:
       - apiGroups:
