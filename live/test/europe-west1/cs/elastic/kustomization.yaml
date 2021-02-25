@@ -4,6 +4,7 @@ resources:
   - ns.yaml
   - sa.yaml
   - elasticsearch.yaml
+  - secrets
 
 commonLabels:
   domain: databases

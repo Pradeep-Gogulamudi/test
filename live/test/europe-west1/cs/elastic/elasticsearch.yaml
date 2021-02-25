@@ -7,6 +7,8 @@ metadata:
   labels:
     app: elastic-search
 spec:
+  secureSettings:
+    - secretName: cs-elastic-es-elastic-user
   version: 7.11.1
   nodeSets:
     - name: default
