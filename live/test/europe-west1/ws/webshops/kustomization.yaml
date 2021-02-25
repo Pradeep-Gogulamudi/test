@@ -8,6 +8,9 @@ resources:
 - secrets
 
 images:
+- name: adyen-service
+  newName: gcr.io/vdxl-mgmt-01/adyen-service
+  newTag: test
 - name: auctions-service
   newName: gcr.io/vdxl-mgmt-01/auctions-service
   newTag: 5ba0824b64f13583bcc3817ed79de3ee3ed8087f
@@ -47,6 +50,9 @@ images:
 - name: webshops-app-service
   newName: gcr.io/vdxl-mgmt-01/webshops-app-service
   newTag: b839d92a2c43bd5f0090d720dc163c541605d4d4
+- name: webshops-checkout-service
+  newName: gcr.io/vdxl-mgmt-01/webshops-checkout-service
+  newTag: test
 - name: webshops-varnish
   newName: gcr.io/vdxl-mgmt-01/webshops-varnish
   newTag: feaec34c4d56afb26285f18f2cd50972c279f60b
@@ -67,10 +73,22 @@ patches:
   target:
     kind: ServiceAccount
     name: webshops
+- path: patches/adyen-service.yaml
+  target:
+    kind: Deployment
+    name: adyen-service
+- path: patches/customers-service.yaml
+  target:
+    kind: Deployment
+    name: customers-service
 - path: patches/webshops-app-service.yaml
   target:
     kind: Deployment
     name: webshops-app-service
+- path: patches/webshops-checkout-service.yaml
+  target:
+    kind: Deployment
+    name: webshops-checkout-service
 - path: patches/onsite-search-service.yaml
   target:
     kind: Deployment
