@@ -7,11 +7,11 @@ metadata:
   labels:
     app: elastic-search
 spec:
-  secureSettings:
-    - secretName: cs-elastic-es-elastic-user
+  # secureSettings:
+  #   - secretName: cs-elastic-es-elastic-user
   version: 7.11.1
   nodeSets:
-    - name: default
+    - name: test
       count: 1
       config:
         node.store.allow_mmap: false
