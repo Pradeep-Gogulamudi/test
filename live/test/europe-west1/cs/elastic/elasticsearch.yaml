@@ -35,7 +35,7 @@ spec:
                   cpu: 2
                   memory: 4Gi
     - name: test-data
-      count: 1
+      count: 2
       config:
         node.roles: ["data"]
         node.store.allow_mmap: false
