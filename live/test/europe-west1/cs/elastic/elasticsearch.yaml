@@ -7,13 +7,17 @@ metadata:
   labels:
     app: elastic-search
 spec:
-  # secureSettings:
-  #   - secretName: cs-elastic-es-elastic-user
   version: 7.11.1
   nodeSets:
-    - name: test
+    - name: test-master
       count: 1
       config:
+        node.roles: ["master"]
+        node.store.allow_mmap: false
+    - name: test-data
+      count: 1
+      config:
+        node.roles: ["data"]
         node.store.allow_mmap: false
       podTemplate:
         spec:
