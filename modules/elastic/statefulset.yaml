@@ -26,6 +26,7 @@ spec:
             - manager
             - --config=/conf/eck.yaml
             - --distribution-channel=all-in-one
+            - --manage-webhook-certs=false
           env:
             - name: OPERATOR_NAMESPACE
               valueFrom:

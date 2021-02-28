@@ -1,0 +1,15 @@
+---
+apiVersion: cert-manager.io/v1alpha2
+kind: Certificate
+metadata:
+  name: elastic-webhook
+  namespace: elastic-system
+spec:
+  commonName: elastic-webhook.elastic-system.svc
+  dnsNames:
+    - elastic-webhook.elastic-system.svc.cluster.local
+    - elastic-webhook.elastic-system.svc
+  issuerRef:
+    name: letsencrypt-prod
+    kind: ClusterIssuer
+  secretName: elastic-webhook-server-cert
