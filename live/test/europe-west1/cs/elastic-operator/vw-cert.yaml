@@ -1,15 +1,21 @@
+apiVersion: cert-manager.io/v1alpha2
+kind: Issuer
+metadata:
+  name: selfsigned-issuer
+spec:
+  selfSigned: {}
 ---
 apiVersion: cert-manager.io/v1alpha2
 kind: Certificate
 metadata:
-  name: elastic-webhook
-  namespace: elastic-system
+  name: cs-elastic-es-cert
 spec:
-  commonName: elastic-webhook.elastic-system.svc
+  isCA: true
   dnsNames:
-    - elastic-webhook.elastic-system.svc.cluster.local
-    - elastic-webhook.elastic-system.svc
+    - cs-elastic-es-http
+    - cs-elastic-es-http.default.svc
+    - cs-elastic-es-http.default.svc.cluster.local
   issuerRef:
-    name: letsencrypt-prod
-    kind: ClusterIssuer
-  secretName: elastic-webhook-server-cert
+    kind: Issuer
+    name: selfsigned-issuer
+  secretName: cs-elastic-es-cert
