@@ -118,14 +118,6 @@ spec:
   - webshops-services-test.vidaxl.org
 ---
 apiVersion: traefik.containo.us/v1alpha1
-kind: TLSOption
-metadata:
-  name: tls13
-  namespace: webshops
-spec:
-  minVersion: VersionTLS13
----
-apiVersion: traefik.containo.us/v1alpha1
 kind: Middleware
 metadata:
   name: bestsellers-service-rewrite
