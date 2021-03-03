@@ -8,9 +8,6 @@ resources:
 - secrets
 
 images:
-- name: adyen-service
-  newName: gcr.io/vdxl-mgmt-01/adyen-service
-  newTag: test
 - name: auctions-service
   newName: gcr.io/vdxl-mgmt-01/auctions-service
   newTag: 5ba0824b64f13583bcc3817ed79de3ee3ed8087f
@@ -73,10 +70,6 @@ patches:
   target:
     kind: ServiceAccount
     name: webshops
-- path: patches/adyen-service.yaml
-  target:
-    kind: Deployment
-    name: adyen-service
 - path: patches/customers-service.yaml
   target:
     kind: Deployment
