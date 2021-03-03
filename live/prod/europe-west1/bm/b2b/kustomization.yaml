@@ -20,22 +20,22 @@ patches:
     name: b2b
 - path: patches/file-assets-patch.yaml
   target:
-    version: v1
     group: apps
     kind: Deployment
     name: file-assets
+    version: v1
 - path: patches/vat-calc-patch.yaml
   target:
-    version: v1
     group: apps
     kind: Deployment
     name: vat-calculator
+    version: v1
 
 
 images:
 - name: b2b-admin-portal
   newName: gcr.io/vdxl-mgmt-01/b2b-admin-portal
-  newTag: 5ee6beb7979568893c101f6442c5ad3b1b10caa4
+  newTag: f8535ad4cce2a6f2a32b66b4f01334beb218a626
 - name: b2b-admin-portal-service
   newName: gcr.io/vdxl-mgmt-01/b2b-admin-portal-service
   newTag: 6c6eeedf65a6b41c805c4f54e6f25def941c8151
