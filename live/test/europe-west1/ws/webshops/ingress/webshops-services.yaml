@@ -1,0 +1,166 @@
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: webshops-services-http
+  namespace: webshops
+spec:
+  entryPoints:
+  - web
+  routes:
+  - kind: Rule
+    match: Host(`webshops-services-test.vidaxl.org`) && PathPrefix(`/bestsellers-service`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+  - kind: Rule
+    match: Host(`webshops-services-test.vidaxl.org`) && PathPrefix(`/onsite-search-service`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+  - kind: Rule
+    match: Host(`webshops-services-test.vidaxl.org`) && PathPrefix(`/reviews-service`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+  - kind: Rule
+    match: Host(`webshops-services-test.vidaxl.org`) && PathPrefix(`/sdo-service`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: webshops-services-https
+  namespace: webshops
+spec:
+  entryPoints:
+  - websecure
+  routes:
+  - kind: Rule
+    match: Host(`webshops-services-test.vidaxl.org`) && PathPrefix(`/bestsellers-service`)
+    middlewares:
+    - name: bestsellers-service-rewrite
+    - name: ipwhitelist
+      namespace: default
+    namespace: webshops
+    services:
+    - name: bestsellers-service
+      passHostHeader: true
+      port: 3000
+    secretName: webshops-services-cert
+    options:
+      name: tls13
+  - kind: Rule
+    match: Host(`webshops-services-test.vidaxl.org`) && PathPrefix(`/onsite-search-service`)
+    middlewares:
+    - name: onsite-search-service-rewrite
+    - name: ipwhitelist
+      namespace: default
+    namespace: webshops
+    services:
+    - name: onsite-search-service
+      passHostHeader: true
+      port: 3000
+    secretName: webshops-services-cert
+    options:
+      name: tls13
+  - kind: Rule
+    match: Host(`webshops-services-test.vidaxl.org`) && PathPrefix(`/reviews-service`)
+    middlewares:
+    - name: reviews-service-rewrite
+    - name: ipwhitelist
+      namespace: default
+    namespace: webshops
+    services:
+    - name: reviews-service
+      passHostHeader: true
+      port: 3000
+    secretName: webshops-services-cert
+    options:
+      name: tls13
+  - kind: Rule
+    match: Host(`webshops-services-test.vidaxl.org`) && PathPrefix(`/sdo-service`)
+    middlewares:
+    - name: sdo-service-rewrite
+    - name: ipwhitelist
+      namespace: default
+    namespace: webshops
+    services:
+    - name: sdo-service
+      passHostHeader: true
+      port: 3000
+    secretName: webshops-services-cert
+    options:
+      name: tls13
+---
+apiVersion: cert-manager.io/v1alpha2
+kind: Certificate
+metadata: 
+  name: webshops-services-cert
+  namespace: webshops
+spec:
+  secretName: webshops-services-cert
+  issuerRef: 
+    name: letsencrypt-prod
+    kind: ClusterIssuer
+  commonName: webshops-services-test.vidaxl.org
+  dnsNames:
+  - webshops-services-test.vidaxl.org
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: TLSOption
+metadata:
+  name: tls13
+  namespace: webshops
+spec:
+  minVersion: VersionTLS13
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: bestsellers-service-rewrite
+  namespace: webshops
+spec:
+  replacePathRegex:
+    regex: ^/bestsellers-service/(.*)
+    replacement: /$1
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: onsite-search-service-rewrite
+  namespace: webshops
+spec:
+  replacePathRegex:
+    regex: ^/onsite-search-service/(.*)
+    replacement: /$1
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: reviews-service-rewrite
+  namespace: webshops
+spec:
+  replacePathRegex:
+    regex: ^/reviews-service/(.*)
+    replacement: /$1
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: sdo-service-rewrite
+  namespace: webshops
+spec:
+  replacePathRegex:
+    regex: ^/sdo-service/(.*)
+    replacement: /$1
