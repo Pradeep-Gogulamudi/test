@@ -1,0 +1,8 @@
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  labels:
+    app: sftpgo
+  name: sftpgo
+  namespace: sftpgo
