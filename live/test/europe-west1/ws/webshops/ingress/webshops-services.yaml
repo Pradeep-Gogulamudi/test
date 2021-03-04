@@ -36,6 +36,13 @@ spec:
       namespace: default
     - name: ipwhitelist
       namespace: default
+  - kind: Rule
+    match: Host(`webshops-services-test.vidaxl.org`) && PathPrefix(`/webshops-app-service`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
 ---
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
@@ -102,6 +109,20 @@ spec:
     secretName: webshops-services-cert
     options:
       name: tls13
+  - kind: Rule
+    match: Host(`webshops-services-test.vidaxl.org`) && PathPrefix(`/webshops-app-service`)
+    middlewares:
+    - name: webshops-app-service-rewrite
+    - name: ipwhitelist
+      namespace: default
+    namespace: webshops
+    services:
+    - name: webshops-app-service
+      passHostHeader: true
+      port: 3000
+    secretName: webshops-services-cert
+    options:
+      name: tls13
 ---
 apiVersion: cert-manager.io/v1alpha2
 kind: Certificate
@@ -155,4 +176,14 @@ metadata:
 spec:
   replacePathRegex:
     regex: ^/sdo-service/(.*)
+    replacement: /$1
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: webshops-app-service-rewrite
+  namespace: webshops
+spec:
+  replacePathRegex:
+    regex: ^/webshops-app-service/(.*)
     replacement: /$1
