@@ -49,7 +49,7 @@ metadata:
   name: ws-sftp-ingress
   namespace: sftpgo
 spec:
-  secretName: -ingress
+  secretName: sftp-ingress
   issuerRef:
     name: letsencrypt-prod
     kind: ClusterIssuer
