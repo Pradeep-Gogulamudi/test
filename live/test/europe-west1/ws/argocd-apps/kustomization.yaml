@@ -13,6 +13,7 @@ resources:
   - traefik-internal.yaml
   - prometheus.yaml
   - external-secrets.yaml
+  - sftpgo.yaml
 
 patches:
   - target:
@@ -21,12 +22,11 @@ patches:
   - target:
       kind: Application
       labelSelector: domain=search
-    path: search-app-patch.yaml  
+    path: search-app-patch.yaml
   - target:
       kind: Application
       labelSelector: domain=webshops
     path: ws-app-patch.yaml
-  
 
 commonLabels:
   cluster: ws

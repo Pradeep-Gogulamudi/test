@@ -1,0 +1,39 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sftpgo
+  namespace: sftpgo
+  labels:
+    app: sftpgo
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: sftpgo
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: sftpgo
+    spec:
+      securityContext:
+        fsGroup: 1000
+      serviceAccountName: sftpgo
+      containers:
+        - name: sftpgo
+          image: "ghcr.io/drakkan/sftpgo:v2.0.1"
+          ports:
+            - name: sftp
+              containerPort: 2022
+              protocol: TCP
+            - name: http
+              containerPort: 8080
+              protocol: TCP
+          resources: {}
+          volumeMounts:
+            - name: app-storage
+              mountPath: /var/lib/sftpgo
+      volumes:
+        - name: app-storage
+          persistentVolumeClaim:
+            claimName: sftpgo
