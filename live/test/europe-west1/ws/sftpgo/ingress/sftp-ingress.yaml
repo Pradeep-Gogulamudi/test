@@ -17,6 +17,7 @@ spec:
           namespace: default
       services:
         - name: sftpgo
+          passHostHeader: true
           port: 8080
 ---
 apiVersion: traefik.containo.us/v1alpha1
@@ -35,6 +36,7 @@ spec:
           namespace: default
       services:
         - name: sftpgo
+          passHostHeader: true
           port: 8080
   tls:
     secretName: sftp-ingress
