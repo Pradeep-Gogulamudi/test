@@ -3,3 +3,7 @@
   value:
     name: sftp
     containerPort: 22
+
+- op: add
+  path: /spec/template/spec/containers/0/args/16
+  value: --entryPoints.sftpentry.address=:22
