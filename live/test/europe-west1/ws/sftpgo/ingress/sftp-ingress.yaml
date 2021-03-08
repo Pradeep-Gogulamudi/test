@@ -19,6 +19,22 @@ spec:
         - name: sftpgo
           passHostHeader: true
           port: 80
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRouteTCP
+metadata:
+  name: sftpgo-tcp-ingress
+  namespace: sftpgo
+spec:
+  entryPoints:
+    - sftp
+  routes:
+    - kind: Rule
+      match: HostSNI(`*`)
+      services:
+        - name: sftpgo
+          passHostHeader: true
+          port: 22
 
 ---
 apiVersion: traefik.containo.us/v1alpha1
