@@ -34,12 +34,6 @@ spec:
       services:
         - name: sftpgo
           port: 22
-  tls:
-    secretName: sftp-ingress
-    passthrough: true
-    options:
-      name: tls13
-
 ---
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
