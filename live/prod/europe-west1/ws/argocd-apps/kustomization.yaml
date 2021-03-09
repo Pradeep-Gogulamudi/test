@@ -13,6 +13,7 @@ resources:
   - prometheus.yaml
   - webshops.yaml
   - external-secrets.yaml
+  - sftpgo.yaml
 
 patches:
   - target:
