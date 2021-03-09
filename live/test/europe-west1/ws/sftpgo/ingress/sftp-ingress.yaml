@@ -35,6 +35,10 @@ spec:
         - name: sftpgo
           passHostHeader: true
           port: 22
+  tls:
+    secretName: sftp-ingress
+    options:
+      name: tls13
 
 ---
 apiVersion: traefik.containo.us/v1alpha1
