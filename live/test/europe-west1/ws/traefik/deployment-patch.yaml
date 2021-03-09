@@ -2,8 +2,8 @@
   path: /spec/template/spec/containers/0/ports/4
   value:
     name: sftp
-    containerPort: 22
+    containerPort: 2022
 
 - op: add
   path: /spec/template/spec/containers/0/args/16
-  value: --entryPoints.sftp.address=:22
+  value: --entryPoints.sftp.address=:2022
