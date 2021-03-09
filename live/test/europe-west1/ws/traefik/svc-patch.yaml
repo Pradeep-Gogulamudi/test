@@ -10,4 +10,5 @@ spec:
   ports:
     - protocol: TCP
       port: 22
+      targetPort: 2022
       name: sftp
