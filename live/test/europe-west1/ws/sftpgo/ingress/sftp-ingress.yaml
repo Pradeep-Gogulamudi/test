@@ -33,10 +33,10 @@ spec:
       match: HostSNI(`ws-sftp-test.vidaxl.org`)
       services:
         - name: sftpgo
-          passHostHeader: true
           port: 22
   tls:
     secretName: sftp-ingress
+    passthrough: true
     options:
       name: tls13
 
