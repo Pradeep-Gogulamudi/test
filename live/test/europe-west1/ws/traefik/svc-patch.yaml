@@ -8,6 +8,6 @@ spec:
   loadBalancerIP: "34.78.170.201"
   externalTrafficPolicy: Local
   ports:
-    - rotocol: TCP
+    - protocol: TCP
       port: 22
       name: sftp
