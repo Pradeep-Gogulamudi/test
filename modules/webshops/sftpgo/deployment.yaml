@@ -37,10 +37,3 @@ spec:
         - name: app-storage
           persistentVolumeClaim:
             claimName: sftpgo
-      nodeSelector:
-        domain: webshops
-      tolerations:
-        - key: "webshops"
-          operator: "Equal"
-          value: "true"
-          effect: "NoSchedule"
