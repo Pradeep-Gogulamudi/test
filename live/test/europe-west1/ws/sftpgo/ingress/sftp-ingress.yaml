@@ -30,7 +30,7 @@ spec:
     - sftp
   routes:
     - kind: Rule
-      match: HostSNI(`ws-sftp-test.vidaxl.org`)
+      match: HostSNI(`*`)
       services:
         - name: sftpgo
           port: 22
