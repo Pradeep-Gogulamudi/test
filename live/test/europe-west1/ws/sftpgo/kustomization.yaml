@@ -4,6 +4,7 @@ kind: Kustomization
 resources:
   - ../../../../../modules/webshops/sftpgo
   - ingress
+  - secrets
 
 images:
   - name: sftpgo

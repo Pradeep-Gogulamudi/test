@@ -22,6 +22,23 @@ spec:
       containers:
         - name: sftpgo
           image: "ghcr.io/drakkan/sftpgo:v2.0.1"
+          imagePullPolicy: IfNotPresent
+          args:
+            - sftpgo
+            - serve
+          env:
+            - name: SFTPGO_SFTPD__BINDINGS__0__PORT
+              value: "2022"
+            - name: SFTPGO_SFTPD__BINDINGS__0__ADDRESS
+              value: "127.0.0.1"
+            - name: SFTPGO_HTTPD__BINDINGS__0__PORT
+              value: "8080"
+            - name: SFTPGO_HTTPD__BINDINGS__0__ADDRESS
+              value: "127.0.0.1"
+            - name: SFTPGO_TELEMETRY__BIND_PORT
+              value: "10000"
+            - name: SFTPGO_TELEMETRY__BIND_ADDRESS
+              value: "127.0.0.1"
           ports:
             - name: sftp
               containerPort: 2022
@@ -29,11 +46,34 @@ spec:
             - name: http
               containerPort: 8080
               protocol: TCP
-          resources: {}
+            - name: telemetry
+              containerPort: 10000
+              protocol: TCP
+          resources:
+            requests:
+              cpu: 150m
+              memory: 256Mi
+            limits:
+              cpu: 300m
+              memory: 500Mi
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: telemetry
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: telemetry
           volumeMounts:
+            - name: sftpgo-config
+              mountPath: "/etc/sftpgo/sftpgo.json"
+              subPath: sftpgo.json
             - name: app-storage
               mountPath: /var/lib/sftpgo
       volumes:
+        - name: sftpgo-config
+          secret:
+            secretName: sftpgo-config
         - name: app-storage
           persistentVolumeClaim:
             claimName: sftpgo

@@ -20,5 +20,10 @@ spec:
       port: 80
       targetPort: http
       protocol: TCP
+    - name: telemetry
+      port: 10000
+      targetPort: telemetry
+      protocol: TCP
+      appProtocol: http
   selector:
     app.kubernetes.io/name: sftpgo
