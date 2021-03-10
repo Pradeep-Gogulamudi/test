@@ -97,6 +97,11 @@ spec:
             secretKeyRef:
               name: portal
               key: UKHostedButtonId
+        - name: GOOGLE_TAG_MANAGER_ID
+          valueFrom:
+            configMapKeyRef:
+              name: portal-cm
+              key: GOOGLE_TAG_MANAGER_ID
         ports:
         - containerPort: 3000
         livenessProbe:
