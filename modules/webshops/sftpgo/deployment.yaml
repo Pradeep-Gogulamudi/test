@@ -76,4 +76,4 @@ spec:
             secretName: sftpgo-config
         - name: app-storage
           persistentVolumeClaim:
-            claimName: sftpgo
+            claimName: sftpgo-data
