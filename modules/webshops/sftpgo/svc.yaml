@@ -6,6 +6,9 @@ metadata:
   namespace: sftpgo
   labels:
     app: sftpgo
+  annotations:
+    prometheus.io/scrape: "true"
+    prometheus.io/port: "9131"
 spec:
   type: ClusterIP
   ports:
