@@ -30,15 +30,15 @@ spec:
             - name: SFTPGO_SFTPD__BINDINGS__0__PORT
               value: "2022"
             - name: SFTPGO_SFTPD__BINDINGS__0__ADDRESS
-              value: "127.0.0.1"
+              value: "0.0.0.0"
             - name: SFTPGO_HTTPD__BINDINGS__0__PORT
               value: "8080"
             - name: SFTPGO_HTTPD__BINDINGS__0__ADDRESS
-              value: "127.0.0.1"
+              value: "0.0.0.0"
             - name: SFTPGO_TELEMETRY__BIND_PORT
               value: "10000"
             - name: SFTPGO_TELEMETRY__BIND_ADDRESS
-              value: "127.0.0.1"
+              value: "0.0.0.0"
           ports:
             - name: sftp
               containerPort: 2022
