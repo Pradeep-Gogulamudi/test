@@ -99,8 +99,8 @@ spec:
               key: UKHostedButtonId
         - name: GOOGLE_TAG_MANAGER_ID
           valueFrom:
-            configMapKeyRef:
-              name: portal-cm
+            secretKeyRef:
+              name: portal
               key: GOOGLE_TAG_MANAGER_ID
         ports:
         - containerPort: 3000
