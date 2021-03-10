@@ -76,7 +76,7 @@ spec:
             secretName: sftpgo-config
         - name: app-storage
           persistentVolumeClaim:
-            claimName: sftpgo-data
+            claimName: sftpgo
       nodeSelector:
         domain: webshops
       tolerations:
