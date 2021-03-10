@@ -4,6 +4,9 @@ kind: Service
 metadata:
   name: sftpgo
   namespace: sftpgo
+  annotations:
+    prometheus.io/scrape: "true"
+    prometheus.io/port: "9131"
   labels:
     app: sftpgo
 spec:
