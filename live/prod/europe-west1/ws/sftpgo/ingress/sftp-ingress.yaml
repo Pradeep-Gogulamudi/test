@@ -9,7 +9,7 @@ spec:
     - web
   routes:
     - kind: Rule
-      match: Host(`ws-sftp-prod.vidaxl.org`) && PathPrefix(`/`)
+      match: Host(`ws-sftp.vidaxl.org`) && PathPrefix(`/`)
       middlewares:
         # - name: https-only
         #   namespace: default
@@ -45,7 +45,7 @@ spec:
     - websecure
   routes:
     - kind: Rule
-      match: Host(`ws-sftp-prod.vidaxl.org`) && PathPrefix(`/`)
+      match: Host(`ws-sftp.vidaxl.org`) && PathPrefix(`/`)
       middlewares:
         - name: ipwhitelist
           namespace: default
@@ -69,6 +69,6 @@ spec:
   issuerRef:
     name: letsencrypt-prod
     kind: ClusterIssuer
-  commonName: ws-sftp-prod.vidaxl.org
+  commonName: ws-sftp.vidaxl.org
   dnsNames:
-    - ws-sftp-prod.vidaxl.org
+    - ws-sftp.vidaxl.org
