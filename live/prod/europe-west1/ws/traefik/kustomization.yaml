@@ -11,6 +11,12 @@ patches:
     target:
       kind: Service
       name: traefik-ingress-service
+  - path: deployment-patch.yaml
+    target:
+      group: apps
+      kind: Deployment
+      name: traefik-ingress-controller
+      version: v1
 
 commonLabels:
   env: prod
