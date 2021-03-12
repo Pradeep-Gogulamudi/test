@@ -6,8 +6,10 @@ resources:
   - varnish
   - webshops-app
   - webshops-app-service
+  - webshops-checkout-service
   - auctions-service
   - bestsellers-service
+  - customers-service
   - reviews-service
   - onsite-search-service
   - webshops-verification-service
