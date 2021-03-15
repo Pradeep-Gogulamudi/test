@@ -3,8 +3,6 @@ kind: Kustomization
 
 resources:
 - ../../../../../modules/webshops-scaling
-- ../../../../../modules/webshops-scaling/customers-service
-- ../../../../../modules/webshops-scaling/webshops-checkout-service
 - config
 - ingress
 - secrets
