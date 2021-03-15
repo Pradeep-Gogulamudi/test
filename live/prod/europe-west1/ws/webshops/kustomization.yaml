@@ -74,6 +74,10 @@ patches:
   target:
     kind: Deployment
     name: webshops-app-service
+- path: patches/webshops-checkout-service.yaml
+  target:
+    kind: Deployment
+    name: webshops-checkout-service
 - path: patches/onsite-search-service.yaml
   target:
     kind: Deployment
@@ -90,6 +94,10 @@ patches:
   target:
     kind: Deployment
     name: bestsellers-service
+- path: patches/customers-service.yaml
+  target:
+    kind: Deployment
+    name: customers-service
 - path: patches/sdo-service.yaml
   target:
     kind: Deployment
