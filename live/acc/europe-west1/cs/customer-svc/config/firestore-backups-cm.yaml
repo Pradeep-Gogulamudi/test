@@ -1,0 +1,12 @@
+---
+  apiVersion: v1
+  kind: ConfigMap
+  metadata:
+    name: firestore-backups-cm
+    namespace: customer-svc
+    labels:
+      app: firestore
+  data:
+    COLLECTION_IDS: "qpsReferences"
+    BUCKET: gs://acc-cs-firestore-backup/
+    PROJECT: "vdxl-acc-cs-customer-svc-01"

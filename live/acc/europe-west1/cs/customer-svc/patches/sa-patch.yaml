@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: customer-svc
+  namespace: customer-svc
+  annotations:
+    iam.gke.io/gcp-service-account: customer-svc-europe-west1@vdxl-acc-shared-cs-01.iam.gserviceaccount.com 
