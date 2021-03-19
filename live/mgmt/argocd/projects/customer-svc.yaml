@@ -16,16 +16,18 @@ spec:
   destinations:
     - namespace: customer-svc
       server: https://34.78.190.246
+    - namespace: customer-svc
+      server: https://104.155.33.242
+    - group: "rbac.authorization.k8s.io"
+      kind: "*"
+    - namespace: customer-svc
+      server: https://34.78.190.246
     - group: "rbac.authorization.k8s.io"
       kind: "*"
     - namespace: customer-svc
       server: https://34.78.190.246
     - namespace: customer-svc
-      server: https://34.78.190.246
-    - group: "rbac.authorization.k8s.io"
-    - kind: "*"
-    - namespace: customer-svc
-      server: https://34.78.190.246
+      server: https://104.155.33.242
     - group: "rbac.authorization.k8s.io"
       kind: "*"
     - namespace: couchbase
