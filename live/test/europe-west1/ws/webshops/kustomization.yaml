@@ -74,6 +74,10 @@ patches:
   target:
     kind: Deployment
     name: customers-service
+- path: patches/webshops-app.yaml
+  target:
+    kind: Deployment
+    name: webshops-app
 - path: patches/webshops-app-service.yaml
   target:
     kind: Deployment
