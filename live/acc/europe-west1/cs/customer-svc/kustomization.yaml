@@ -11,10 +11,6 @@ patches:
     target:
       kind: ServiceAccount
       name: customer-svc
-  - path: patches/nexus-portal.yaml
-    target:
-      kind: Deployment
-      name: nexus-portal
   - path: patches/gdpr-service.yaml
     target:
       kind: Deployment
