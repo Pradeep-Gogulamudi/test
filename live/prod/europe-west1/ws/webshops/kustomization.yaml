@@ -93,6 +93,10 @@ patches:
   target:
     kind: Deployment
     name: auctions-service
+- path: patches/auctions-service-pwa.yaml
+  target:
+    kind: Deployment
+    name: auctions-service-pwa
 - path: patches/bestsellers-service.yaml
   target:
     kind: Deployment
