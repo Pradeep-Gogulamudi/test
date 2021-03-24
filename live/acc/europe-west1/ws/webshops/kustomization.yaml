@@ -13,8 +13,8 @@ images:
   newName: gcr.io/vdxl-mgmt-01/auctions-service
   newTag: 66c426308ca197d624180a9c04ee892557c20cb3
 - name: auctions-service-pwa
-  newName: gcr.io/vdxl-mgmt-01/auctions-service
-  newTag: 66c426308ca197d624180a9c04ee892557c20cb3
+  newName: gcr.io/vdxl-mgmt-01/auctions-service-pwa
+  newTag: 7ec8e772bd857f7cc021563008d040d42183e97e
 - name: bestsellers-service
   newName: gcr.io/vdxl-mgmt-01/bestsellers-service
   newTag: ea5f393cbadee424ed84e415a88a72ef285c0aed
