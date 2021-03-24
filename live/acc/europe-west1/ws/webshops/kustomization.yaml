@@ -3,12 +3,16 @@ kind: Kustomization
 
 resources:
 - ../../../../../modules/webshops-scaling
+- ../../../../../modules/webshops-scaling/auctions-service-pwa
 - config
 - ingress
 - secrets
 
 images:
 - name: auctions-service
+  newName: gcr.io/vdxl-mgmt-01/auctions-service
+  newTag: 66c426308ca197d624180a9c04ee892557c20cb3
+- name: auctions-service-pwa
   newName: gcr.io/vdxl-mgmt-01/auctions-service
   newTag: 66c426308ca197d624180a9c04ee892557c20cb3
 - name: bestsellers-service
@@ -90,6 +94,10 @@ patches:
   target:
     kind: Deployment
     name: auctions-service
+- path: patches/auctions-service-pwa.yaml
+  target:
+    kind: Deployment
+    name: auctions-service-pwa
 - path: patches/bestsellers-service.yaml
   target:
     kind: Deployment
