@@ -3,7 +3,6 @@ kind: Kustomization
 
 resources:
 - ../../../../../modules/webshops-scaling
-- ../../../../../modules/webshops-scaling/auctions-service-pwa
 - config
 - ingress
 - secrets
