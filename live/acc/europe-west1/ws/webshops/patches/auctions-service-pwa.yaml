@@ -1,0 +1,17 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: not-important
+spec:
+  template:
+    spec:
+      containers:
+        - name: auctions-service-pwa
+          volumeMounts:
+            - name: config
+              mountPath: "/app/src/config/acc.json"
+              subPath: acc.json
+      volumes:
+        - name: config
+          secret: 
+            secretName: auctions-service-pwa
