@@ -16,7 +16,7 @@ images:
   newTag: 360217c087667856d4a9d54d44b52dca93fd9a78
 - name: customers-service
   newName: gcr.io/vdxl-mgmt-01/customers-service
-  newTag: df9994f2366823748b9d309caf26915eccf3de13
+  newTag: 16a1e49a0ef10ce46f9770248af8067e2119b9fc
 - name: gce-proxy
   newName: gcr.io/cloudsql-docker/gce-proxy
   newTag: 1.18.0
