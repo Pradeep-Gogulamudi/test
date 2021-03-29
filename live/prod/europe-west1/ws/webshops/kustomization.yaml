@@ -70,6 +70,10 @@ patches:
   target:
     kind: ServiceAccount
     name: webshops
+- path: patches/webshops-app.yaml
+  target:
+    kind: Deployment
+    name: webshops-app
 - path: patches/webshops-app-service.yaml
   target:
     kind: Deployment
