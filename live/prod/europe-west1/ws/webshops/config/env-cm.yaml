@@ -7,4 +7,4 @@ metadata:
         app: webshops
 data:
     NODE_ENV: prod
-    CONFIG: prod-k8s
+    CONFIG: prod
