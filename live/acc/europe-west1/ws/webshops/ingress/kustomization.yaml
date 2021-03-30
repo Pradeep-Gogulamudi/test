@@ -3,7 +3,6 @@ kind: Kustomization
 
 resources:
   - middleware.yaml
-  - microservices.yaml
   - webshops-services.yaml
   - au.yaml
   - be.yaml
