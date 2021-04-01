@@ -49,7 +49,7 @@ images:
   newTag: 7cded2404659bd6367455a5c7533f282affde147
 - name: webshops-checkout-service
   newName: gcr.io/vdxl-mgmt-01/webshops-checkout-service
-  newTag: 9a04ccd5bfddf4543e60c114a074e9d499587b17
+  newTag: 185426d19371253223b0cd2607a95f975ee4990a
 - name: webshops-varnish
   newName: gcr.io/vdxl-mgmt-01/webshops-varnish
   newTag: feaec34c4d56afb26285f18f2cd50972c279f60b
