@@ -168,7 +168,7 @@ images:
   newTag: 89bc12535c810bd6c102303b99b3a8069a546e77
 - name: user-data-couchbase-service
   newName: gcr.io/vdxl-mgmt-01/user-data-couchbase-service
-  newTag: 58f4b30c51edfd9a06f0b3f9a356bb0b11842352
+  newTag: ba66b77b580df1edda0d33584070ade5a3c55e69
 - name: zendesk-service
   newName: gcr.io/vdxl-mgmt-01/zendesk-service
   newTag: c92f330d2539e746b57db16cce487126c67c0766
