@@ -2,7 +2,7 @@ apiVersion: v1
 kind: ConfigMap
 metadata:
     name: env-cm
-    namespace: webshops
+    namespace: salesforce
     labels:
         app: salesforce
 data:
