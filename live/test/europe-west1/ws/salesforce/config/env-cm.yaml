@@ -4,7 +4,7 @@ metadata:
     name: env-cm
     namespace: webshops
     labels:
-        app: webshops
+        app: salesforce
 data:
     NODE_ENV: test
     CONFIG: test
