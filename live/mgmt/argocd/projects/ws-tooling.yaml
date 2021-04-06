@@ -40,3 +40,4 @@ spec:
         - p, proj:ws-tooling:read-only, applications, get, ws-tooling/*, allow
       groups:
         - search-viewer
+        - salesforce-viewer
