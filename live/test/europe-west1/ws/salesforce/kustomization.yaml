@@ -6,3 +6,14 @@ resources:
   - config
   - ingress
   - secrets
+
+commonLabels:
+  domain: salesforce
+  env: test
+  region: europe-west1
+
+patches:
+  - path: patches/serviceaccount.yaml
+    target:
+      kind: ServiceAccount
+      name: salesforce
