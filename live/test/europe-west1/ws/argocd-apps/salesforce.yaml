@@ -1,0 +1,23 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: salesforce
+  namespace: argocd
+  labels:
+    domain: salesforce
+spec:
+  project: salesforce
+  destination:
+    namespace: salesforce
+  source:
+    path: live/test/europe-west1/ws/salesforce
+
+  # Sync policy automatic for test environment
+  syncPolicy:
+    automated:
+      prune: true
+  ignoreDifferences:
+    - group: apps
+      kind: Deployment
+      jsonPointers:
+        - /spec/replicas

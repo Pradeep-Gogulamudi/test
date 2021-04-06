@@ -9,7 +9,7 @@ spec:
     - web
   routes:
     - kind: Rule
-      match: Host(`cs-couchbase-test.vidaxl.beer`) && PathPrefix(`/`)
+      match: Host(`customer-services-test.vidaxl.org`) && PathPrefix(`/`)
       # middlewares:
       # - name: https-only
       #   namespace: default
@@ -27,7 +27,7 @@ spec:
     - websecure
   routes:
     - kind: Rule
-      match: Host(`cs-couchbase-test.vidaxl.beer`) && PathPrefix(`/`)
+      match: Host(`customer-services-test.vidaxl.org`) && PathPrefix(`/`)
       services:
         - name: couchbase-ui
           port: 80
@@ -44,6 +44,6 @@ spec:
   issuerRef:
     name: letsencrypt-prod
     kind: ClusterIssuer
-  commonName: cs-couchbase-test.vidaxl.beer
+  commonName: customer-services-test.vidaxl.org
   dnsNames:
-    - cs-couchbase-test.vidaxl.beer
+    - customer-services-test.vidaxl.org
