@@ -1,0 +1,53 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: auctions-service
+  namespace: salesforce
+  labels: &Labels
+    app: auctions-service
+    domain: salesforce
+spec:
+  replicas: 1
+  selector:
+    matchLabels: *Labels
+  template:
+    metadata:
+      labels: *Labels
+    spec:
+      serviceAccountName: salesforce
+      containers:
+        - name: auctions-service
+          image: auctions-service
+          env:
+            - name: NODE_ENV
+              valueFrom:
+                configMapKeyRef:
+                  name: env-cm
+                  key: NODE_ENV
+          livenessProbe:
+            httpGet:
+              port: 3000
+              path: /v1/status
+            initialDelaySeconds: 30
+            periodSeconds: 30
+            timeoutSeconds: 5
+          readinessProbe:
+            httpGet:
+              port: 3000
+              path: /v1/status
+            initialDelaySeconds: 15
+            periodSeconds: 30
+            timeoutSeconds: 5
+          resources:
+            requests:
+              cpu: 150m
+              memory: 256Mi
+          ports:
+            - containerPort: 3000
+      nodeSelector:
+        domain: salesforce
+      tolerations:
+        - key: "salesforce"
+          operator: "Equal"
+          value: "true"
+          effect: "NoSchedule"
