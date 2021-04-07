@@ -15,7 +15,7 @@ spec:
       #   namespace: default
       services:
         - name: couchbase-ui
-          port: 80
+          port: 8091
 ---
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
@@ -30,7 +30,8 @@ spec:
       match: Host(`customer-services-test.vidaxl.org`) && PathPrefix(`/couchbase-ui`)
       services:
         - name: couchbase-ui
-          port: 80
+          port: 8091
+          passHostHeader: true
   tls:
     secretName: cs-couchbase-cert
 ---
