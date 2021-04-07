@@ -10,9 +10,9 @@ spec:
   routes:
     - kind: Rule
       match: Host(`customer-services-test.vidaxl.org`) && PathPrefix(`/`)
-      # middlewares:
-      # - name: https-only
-      #   namespace: default
+      middlewares:
+        - name: https-only
+          namespace: default
       services:
         - name: couchbase-ui
           port: 80
@@ -28,6 +28,9 @@ spec:
   routes:
     - kind: Rule
       match: Host(`customer-services-test.vidaxl.org`) && PathPrefix(`/`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
       services:
         - name: couchbase-ui
           port: 80
