@@ -21,7 +21,7 @@ apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
   name: cs-couchbase
-  namespace: cs-couchbase
+  namespace: couchbase
 spec:
   entryPoints:
     - websecure
