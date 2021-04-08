@@ -15,3 +15,8 @@ patches:
     target:
       kind: ServiceAccount
       name: cb-backups
+
+images:
+  - name: cs-couchbase
+    newName: gcr.io/vdxl-mgmt-01/cs-couchbase
+    newTag: "v6.6.0"

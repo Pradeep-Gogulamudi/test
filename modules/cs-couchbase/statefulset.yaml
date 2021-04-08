@@ -48,7 +48,7 @@ spec:
             privileged: true
       containers:
         - name: couchbase-db
-          image: gcr.io/vdxl-mgmt-01/couchbase:6.5.0
+          image: cs-couchbase
           imagePullPolicy: Always
           resources:
             limits:
