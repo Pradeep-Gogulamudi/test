@@ -2,10 +2,10 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
 resources:
-  - ../../../../../modules/salesforce
-  - config
-  - ingress
-  - secrets
+- ../../../../../modules/salesforce
+- config
+- ingress
+- secrets
 
 commonLabels:
   domain: salesforce
@@ -13,16 +13,16 @@ commonLabels:
   region: europe-west1
 
 patches:
-  - path: patches/serviceaccount.yaml
-    target:
-      kind: ServiceAccount
-      name: salesforce
-  - path: patches/auctions-service.yaml
-    target:
-      kind: Deployment
-      name: auctions-service
+- path: patches/serviceaccount.yaml
+  target:
+    kind: ServiceAccount
+    name: salesforce
+- path: patches/auctions-service.yaml
+  target:
+    kind: Deployment
+    name: auctions-service
 
 images:
-  - name: auctions-service
-    newName: gcr.io/vdxl-mgmt-01/auction-service-sf
-    newTag: "v0.1"
+- name: auctions-service
+  newName: gcr.io/vdxl-mgmt-01/auctions-service
+  newTag: ff9fa63f1ebf7a2166e857c81d03a3a6706b2e34
