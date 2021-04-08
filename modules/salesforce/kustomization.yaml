@@ -3,4 +3,4 @@ kind: Kustomization
 resources:
   - ns.yaml
   - sa.yaml
-  - auction-service
+  - auctions-service
