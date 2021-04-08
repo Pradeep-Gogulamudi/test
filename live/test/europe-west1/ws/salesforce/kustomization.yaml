@@ -17,12 +17,12 @@ patches:
     target:
       kind: ServiceAccount
       name: salesforce
-  - path: patches/auction-service.yaml
+  - path: patches/auctions-service.yaml
     target:
       kind: Deployment
-      name: auction-service
+      name: auctions-service
 
 images:
-  - name: aution-service
+  - name: auctions-service
     newName: gcr.io/vdxl-mgmt-01/auction-service-sf
     newTag: "v0.1"
