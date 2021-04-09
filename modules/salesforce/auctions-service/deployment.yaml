@@ -31,34 +31,34 @@ spec:
                 secretKeyRef:
                   name: csql
                   key: CLOUDSQL_PROXY_CONN_STR
-            - name: auctions-service
-              image: auctions-service
-              env:
-                - name: NODE_ENV
-                  valueFrom:
-                    configMapKeyRef:
-                      name: env-cm
-                      key: NODE_ENV
-              livenessProbe:
-                httpGet:
-                  port: 3000
-                  path: /v2/status
-                initialDelaySeconds: 30
-                periodSeconds: 30
-                timeoutSeconds: 5
-              readinessProbe:
-                httpGet:
-                  port: 3000
-                  path: /v2/status
-                initialDelaySeconds: 15
-                periodSeconds: 30
-                timeoutSeconds: 5
-              resources:
-                requests:
-                  cpu: 150m
-                  memory: 256Mi
-              ports:
-                - containerPort: 3000
+        - name: auctions-service
+          image: auctions-service
+          env:
+            - name: NODE_ENV
+              valueFrom:
+                configMapKeyRef:
+                  name: env-cm
+                  key: NODE_ENV
+          livenessProbe:
+            httpGet:
+              port: 3000
+              path: /v2/status
+            initialDelaySeconds: 30
+            periodSeconds: 30
+            timeoutSeconds: 5
+          readinessProbe:
+            httpGet:
+              port: 3000
+              path: /v2/status
+            initialDelaySeconds: 15
+            periodSeconds: 30
+            timeoutSeconds: 5
+          resources:
+            requests:
+              cpu: 150m
+              memory: 256Mi
+          ports:
+            - containerPort: 3000
       nodeSelector:
         domain: salesforce
       tolerations:
