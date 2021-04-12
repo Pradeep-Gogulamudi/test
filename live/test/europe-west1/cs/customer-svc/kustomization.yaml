@@ -79,6 +79,10 @@ patches:
     target:
       kind: Deployment
       name: quality-pictures-service
+  - path: patches/elasticsearch-db-service.yaml
+    target:
+      kind: Deployment
+      name: elasticsearch-db-service
 
 commonLabels:
   domain: customer-svc
@@ -158,3 +162,6 @@ images:
   - name: zendesk-service
     newName: gcr.io/vdxl-mgmt-01/zendesk-service
     newTag: c92f330d2539e746b57db16cce487126c67c0766
+  - name: elasticsearch-db-service
+    newName: gcr.io/vdxl-mgmt-01/elasticsearch-db-service
+    newTag: "v0.1"
