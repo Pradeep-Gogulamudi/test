@@ -30,7 +30,7 @@ spec:
     - websecure
   routes:
     - kind: Rule
-      match: Host(`shops-services-test.vidaxl.or`) && PathPrefix(`/auctions-service`)
+      match: Host(`shops-services-test.vidaxl.org`) && PathPrefix(`/auctions-service`)
       middlewares:
         - name: ipwhitelist
           namespace: default
