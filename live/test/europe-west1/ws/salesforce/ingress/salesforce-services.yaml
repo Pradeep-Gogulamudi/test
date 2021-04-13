@@ -9,14 +9,14 @@ spec:
     - web
   routes:
     - kind: Rule
-      match: Host(`shops-services-test.vidaxl.org`) && PathPrefix(`/auction-services`)
+      match: Host(`shops-services-test.vidaxl.org`) && PathPrefix(`/auctions-services`)
       middlewares:
         - name: https-only
           namespace: default
         - name: ipwhitelist
           namespace: default
       services:
-        - name: auction-service
+        - name: auctions-service
           passHostHeader: true
           port: 80
 ---
@@ -30,14 +30,14 @@ spec:
     - websecure
   routes:
     - kind: Rule
-      match: Host(`shops-services-test.vidaxl.or`) && PathPrefix(`/auction-services`)
+      match: Host(`shops-services-test.vidaxl.or`) && PathPrefix(`/auctions-services`)
       middlewares:
         - name: ipwhitelist
           namespace: default
-        - name: auction-service-rewrite
+        - name: auctions-service-rewrite
           namespace: salesforce
       services:
-        - name: auction-service
+        - name: auctions-service
           passHostHeader: true
           port: 80
   tls:
@@ -63,9 +63,9 @@ spec:
 apiVersion: traefik.containo.us/v1alpha1
 kind: Middleware
 metadata:
-  name: auction-service-rewrite
+  name: auctions-service-rewrite
   namespace: salesforce
 spec:
   replacePathRegex:
-    regex: ^/auction-service/(.*)
+    regex: ^/auctions-service/(.*)
     replacement: /$1
