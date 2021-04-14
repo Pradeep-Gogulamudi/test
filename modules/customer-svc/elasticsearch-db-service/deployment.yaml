@@ -29,8 +29,6 @@ spec:
                 configMapKeyRef:
                   name: env-cm
                   key: NODE_ENV
-            - name: NODE_TLS_REJECT_UNAUTHORIZED
-              value: 0
           livenessProbe:
             httpGet:
               port: 3000
