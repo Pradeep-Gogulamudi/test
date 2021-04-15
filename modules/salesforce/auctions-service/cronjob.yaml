@@ -14,7 +14,7 @@ spec:
           serviceAccountName: salesforce
           containers:
             - name: gcloud
-              image: gce-proxy
+              image: gcr.io/google.com/cloudsdktool/cloud-sdk:latest
               env:
                 - name: ENV
                   valueFrom:
