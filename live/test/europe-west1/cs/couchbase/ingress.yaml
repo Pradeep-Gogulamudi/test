@@ -27,7 +27,7 @@ spec:
     - websecure
   routes:
     - kind: Rule
-      match: Host(`customer-services-test.vidaxl.org`) && PathPrefix(`/ui`)
+      match: Host(`customer-services-test.vidaxl.org`) && PathPrefix(`/`)
       middlewares:
         - name: ipwhitelist
           namespace: default
