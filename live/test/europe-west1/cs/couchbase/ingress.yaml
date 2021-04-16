@@ -61,5 +61,5 @@ metadata:
   namespace: couchbase
 spec:
   replacePathRegex:
-    regex: ^/ui/(.*)
+    regex: ^/(.*)
     replacement: /couchbase-ui/$1
