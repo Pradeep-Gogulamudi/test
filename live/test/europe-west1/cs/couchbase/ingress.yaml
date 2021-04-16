@@ -27,7 +27,7 @@ spec:
     - websecure
   routes:
     - kind: Rule
-      match: Host(`customer-services-test.vidaxl.org`) && PathPrefix(`/`)
+      match: Host(`customer-services-test.vidaxl.org`) && PathPrefix(`/ui`)
       middlewares:
         - name: ipwhitelist
           namespace: default
@@ -62,4 +62,4 @@ metadata:
 spec:
   replacePathRegex:
     regex: ^/ui/(.*)
-    replacement: /couchbase-ui
+    replacement: /couchbase-ui/$1
