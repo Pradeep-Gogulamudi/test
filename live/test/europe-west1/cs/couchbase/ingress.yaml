@@ -51,13 +51,3 @@ spec:
   commonName: customer-services-test.vidaxl.org
   dnsNames:
     - customer-services-test.vidaxl.org
----
-apiVersion: traefik.containo.us/v1alpha1
-kind: Middleware
-metadata:
-  name: couchbase-ui-rewrite
-  namespace: couchbase
-spec:
-  replacePathRegex:
-    regex: ^/ui/(.*)
-    replacement: /couchbase-ui/$1
