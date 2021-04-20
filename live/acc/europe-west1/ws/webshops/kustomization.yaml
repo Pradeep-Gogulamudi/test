@@ -28,7 +28,7 @@ images:
   newTag: test
 - name: reviews-service
   newName: gcr.io/vdxl-mgmt-01/reviews-service
-  newTag: d1ac49a50b8ed2a426477e50a57b46b142db3b1d
+  newTag: b846e459e799fc47ee87a64d66d7b28f6a5224be
 - name: sdo-service
   newName: gcr.io/vdxl-mgmt-01/sdo-service
   newTag: 71382aff1778dd3754b5547578bc92b47c820303
