@@ -52,7 +52,7 @@ images:
   newTag: acc-workaround03
 - name: nexus-service
   newName: gcr.io/vdxl-mgmt-01/nexus-service
-  newTag: 614769c81762907a2d9228d97452688b3b024596
+  newTag: f54bc14ffdcfc3a657798de277e8492d8937e823
 - name: permissions-service
   newName: gcr.io/vdxl-mgmt-01/permissions-service
   newTag: 1266c6f0347af9bee8b79aa7b03717fdf088bf18
