@@ -9,7 +9,7 @@ spec:
         - name: permissions-service
           volumeMounts:
             - name: config
-              mountPath: "/app/src/config/acc.json"
+              mountPath: "/app/config/acc.json"
               subPath: acc.json
       volumes:
         - name: config
