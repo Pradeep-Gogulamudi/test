@@ -36,6 +36,8 @@ spec:
           namespace: default
         - name: auctions-service-rewrite
           namespace: salesforce
+        - name: api-cors
+          namespace: salesforce
       services:
         - name: auctions-service
           passHostHeader: true
