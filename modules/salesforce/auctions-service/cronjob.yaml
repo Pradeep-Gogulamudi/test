@@ -35,6 +35,11 @@ spec:
                     secretKeyRef:
                       name: csql
                       key: GCP_SQL_PROJECT
+                - name: BUCKET_NAME
+                  valueFrom:
+                    secretKeyRef:
+                      name: csql
+                      key: BUCKET_NAME
 
               command: ["/bin/sh"]
               args:
