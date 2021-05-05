@@ -1,0 +1,73 @@
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: shops-services-http
+  namespace: salesforce
+spec:
+  entryPoints:
+    - web
+  routes:
+    - kind: Rule
+      match: Host(`shops-services-acc.vidaxl.org`) && PathPrefix(`/auctions-service`)
+      middlewares:
+        - name: https-only
+          namespace: default
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: auctions-service
+          passHostHeader: true
+          port: 80
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: shops-services-https
+  namespace: salesforce
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - kind: Rule
+      match: Host(`shops-services-acc.vidaxl.org`) && PathPrefix(`/auctions-service`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+        - name: auctions-service-rewrite
+          namespace: salesforce
+        - name: api-cors
+          namespace: salesforce
+      services:
+        - name: auctions-service
+          passHostHeader: true
+          port: 80
+  tls:
+    secretName: shops-services-ingress
+    options:
+      name: tls13
+---
+# Certificates for svc
+apiVersion: cert-manager.io/v1alpha2
+kind: Certificate
+metadata:
+  name: shops-services-ingress
+  namespace: salesforce
+spec:
+  secretName: shops-services-ingress
+  issuerRef:
+    name: letsencrypt-prod
+    kind: ClusterIssuer
+  commonName: shops-services-acc.vidaxl.org
+  dnsNames:
+    - shops-services-acc.vidaxl.org
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: auctions-service-rewrite
+  namespace: salesforce
+spec:
+  replacePathRegex:
+    regex: ^/auctions-service/(.*)
+    replacement: /$1
