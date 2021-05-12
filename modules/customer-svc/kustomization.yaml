@@ -6,6 +6,7 @@ resources:
   - ingest-access.yaml
   - firestore-backups.yaml
   - chatbot-service
+  - chatbot-service-test
   - user-data-couchbase-service
   - gdpr-service
   - jira-service
