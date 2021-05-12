@@ -24,6 +24,8 @@ spec:
       kind: "*"
     - namespace: salesforce
       server: https://35.187.184.57
+    - group: "rbac.authorization.k8s.io"
+      kind: "*"
 
   # Deny all cluster-scoped resources from being created, except for Namespace
   clusterResourceWhitelist:
