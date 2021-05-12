@@ -9,7 +9,7 @@ resources:
 
 commonLabels:
   domain: salesforce
-  env: acc
+  env: prod
   region: europe-west1
 
 patches:
