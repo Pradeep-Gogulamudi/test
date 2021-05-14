@@ -25,7 +25,7 @@ patches:
 images:
 - name: auctions-service
   newName: gcr.io/vdxl-mgmt-01/auctions-service
-  newTag: a575d890067206bd845fd95a22839bf3d0048da9
+  newTag: 6d56a50480c0cf0d0d3384aff1145d456f2a8335
 - name: gce-proxy
   newName: gcr.io/cloudsql-docker/gce-proxy
   newTag: 1.18.0
