@@ -31,6 +31,10 @@ patches:
   target:
     kind: Deployment
     name: chatbot-service
+- path: patches/chatbot-service-test.yaml
+  target:
+    kind: Deployment
+    name: chatbot-service-test
 - path: patches/gdpr-service.yaml
   target:
     kind: Deployment
