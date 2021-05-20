@@ -55,7 +55,7 @@ images:
   newTag: f54bc14ffdcfc3a657798de277e8492d8937e823
 - name: order-service
   newName: gcr.io/vdxl-mgmt-01/order-service
-  newTag: 649891df5dd326519d8ba2b2abe93b2dc62316b7
+  newTag: 1655234b81eabee335ce180a9e8a597ffffacf1f
 - name: permissions-service
   newName: gcr.io/vdxl-mgmt-01/permissions-service
   newTag: 1266c6f0347af9bee8b79aa7b03717fdf088bf18
