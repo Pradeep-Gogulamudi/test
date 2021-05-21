@@ -1,0 +1,21 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: customer-svc
+  namespace: argocd
+  labels:
+    domain: customer-svc
+spec:
+  destination:
+    namespace: customer-svc
+  source:
+    path: live/prod/europe-west1/cs/customer-svc
+  #Sync policy automatic for acc environment
+  syncPolicy:
+    automated:
+      prune: true
+  ignoreDifferences:
+    - group: apps
+      kind: Deployment
+      jsonPointers:
+        - /spec/replicas

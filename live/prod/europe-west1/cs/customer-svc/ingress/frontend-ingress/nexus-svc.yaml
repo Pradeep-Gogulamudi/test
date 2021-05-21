@@ -1,0 +1,68 @@
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: nexus-http
+  namespace: customer-svc
+spec:
+  entryPoints:
+    - web
+  routes:
+    - kind: Rule
+      match: Host(`nexus.vidaxl.org`) && PathPrefix(`/`)
+      middlewares:
+        - name: https-only
+          namespace: default
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: nexus-portal
+          passHostHeader: true
+          port: 80
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: nexus
+  namespace: customer-svc
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - kind: Rule
+      match: Host(`nexus.vidaxl.org`) && PathPrefix(`/`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: nexus-portal
+          passHostHeader: true
+          port: 80
+    - kind: Rule
+      match: Host(`nexus.vidaxl.org`) && PathPrefix (`/v1`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: nexus-service
+          passHostHeader: true
+          port: 80
+  tls:
+    secretName: nexus-ingress
+    options:
+      name: tls13
+---
+# Certificates for svc
+apiVersion: cert-manager.io/v1alpha2
+kind: Certificate
+metadata:
+  name: nexusingress
+  namespace: customer-svc
+spec:
+  secretName: nexus-ingress
+  issuerRef:
+    name: letsencrypt-prod
+    kind: ClusterIssuer
+  commonName: nexus.vidaxl.org
+  dnsNames:
+    - nexus.vidaxl.org
