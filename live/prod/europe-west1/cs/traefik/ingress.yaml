@@ -30,8 +30,7 @@ spec:
     - websecure
   routes:
     - kind: Rule
-      match: Host(`traefik-cs-
-      .vidaxl.beer`) && PathPrefix(`/`)
+      match: Host(`traefik-cs-prod.vidaxl.beer`) && PathPrefix(`/`)
       middlewares:
         - name: traefik-dash-auth
           namespace: kube-system
