@@ -147,7 +147,7 @@ images:
   newTag: v0.1
 - name: order-status-tracking-service
   newName: gcr.io/vdxl-mgmt-01/order-status-tracking-service
-  newTag: a06a9d5d39dbba166031b4923ef777cfcf865514
+  newTag: ec1f22551be7f2206daca90a1ff564d496cdb88d
 - name: permissions-service
   newName: gcr.io/vdxl-mgmt-01/permissions-service
   newTag: 6cfecc49ac04a79f9439047ff317bf9ae529636f
