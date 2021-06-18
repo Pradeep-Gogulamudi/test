@@ -7,13 +7,3 @@ repos:
           - --allow-multiple-documents
       - id: end-of-file-fixer
       # - id: trailing-whitespace # terraform-docs breaks this
-  - repo: git://github.com/chriscunningham-cts/pre-commit-terraform
-    rev: v2.0.2
-    hooks:
-      - id: terraform_docs
-      - id: markdownlint
-  - repo: https://github.com/Yelp/detect-secrets
-    rev: v0.14.3
-    hooks:
-      - id: detect-secrets
-        args: ["--baseline", ".secrets.baseline"]

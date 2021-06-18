@@ -22,13 +22,13 @@ groups:
           summary: "Traefik high HTTP 5xx error rate for {{ $labels.service}}"
           description: "Traefik service 5xx error rate is above 5%\n  VALUE = {{ $value }}\n  LABELS: {{ $labels }}"
       - alert: TraefikHighHttp5xxErrorRateService
-        expr: sum(rate(traefik_service_requests_total{code=~"5.*"}[3m])) by (service) / sum(rate(traefik_service_requests_total[3m])) by (service) * 100 > 5
+        expr: sum(rate(traefik_service_requests_total{code=~"5.*"}[3m])) by (service) / sum(rate(traefik_service_requests_total[3m])) by (service) * 100 > 10
         for: 5m
         labels:
           severity: critical
         annotations:
-          summary: "Traefik high HTTP 5xx error rate (5%) for {{ $labels.service}}"
-          description: "Traefik service 5xx error rate is above 5%\n  VALUE = {{ $value }}\n  LABELS: {{ $labels }}"
+          summary: "Traefik high HTTP 5xx error rate (10%) for {{ $labels.service}}"
+          description: "Traefik service 5xx error rate is above 10%\n  VALUE = {{ $value }}\n  LABELS: {{ $labels }}"
       - alert: TraefikHighHttp4xxErrorRateService
         expr: sum(rate(traefik_service_requests_total{code=~"4.*"}[10m])) by (service) / sum(rate(traefik_service_requests_total[10m])) by (service) * 100 > 50
         for: 10m
