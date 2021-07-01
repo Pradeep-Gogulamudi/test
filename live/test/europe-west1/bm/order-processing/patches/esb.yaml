@@ -1,0 +1,17 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: not-important
+spec:
+  template:
+    spec:
+      containers:
+        - name: esb
+          volumeMounts:
+            - name: config
+              mountPath: "/var/www/config/autoload/local.php"
+              subPath: local.php
+      volumes:
+        - name: config
+          secret:
+            secretName: esb

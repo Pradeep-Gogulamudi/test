@@ -1,0 +1,57 @@
+apiVersion: batch/v1beta1
+kind: CronJob
+metadata:
+  name: backup-csql
+spec:
+  schedule: "0 */4 * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  jobTemplate:
+    spec:
+      ttlSecondsAfterFinished: 0
+      template:
+        spec:
+          serviceAccountName: order-processing
+          containers:
+            - name: gcloud
+              image: gcr.io/google.com/cloudsdktool/cloud-sdk:latest
+              env:
+                - name: ENV
+                  valueFrom:
+                    fieldRef:
+                      fieldPath: metadata.labels['env']
+                - name: INSTANCE_NAME
+                  valueFrom:
+                    secretKeyRef:
+                      name: csql
+                      key: INSTANCE_NAME
+                - name: DB_NAME
+                  valueFrom:
+                    secretKeyRef:
+                      name: csql
+                      key: DB_NAME
+                - name: GCP_SQL_PROJECT
+                  valueFrom:
+                    secretKeyRef:
+                      name: csql
+                      key: GCP_SQL_PROJECT
+                - name: BUCKET_NAME
+                  valueFrom:
+                    secretKeyRef:
+                      name: csql
+                      key: BUCKET_NAME
+
+              command: ["/bin/sh"]
+              args:
+                [
+                  "-c",
+                  "gcloud sql export sql ${INSTANCE_NAME} gs://${BUCKET_NAME}/sqldump_$(date +%Y-%m-%d_%T).gz --database=${DB_NAME} --project=${GCP_SQL_PROJECT} --async",
+                ]
+          restartPolicy: OnFailure
+          nodeSelector:
+            domain: order-processing
+          tolerations:
+            - key: "b2b"
+              operator: "Equal"
+              value: "true"
+              effect: "NoSchedule"

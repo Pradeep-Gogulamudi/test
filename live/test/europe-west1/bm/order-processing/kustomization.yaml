@@ -1,0 +1,29 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+- ../../../../../modules/order-processing
+- secrets
+
+commonLabels:
+  domain: order-processing
+  env: test
+  region: europe-west1
+
+patches:
+- path: patches/serviceaccount.yaml
+  target:
+    kind: ServiceAccount
+    name: order-processing
+- path: patches/esb.yaml
+  target:
+    kind: Deployment
+    name: esb
+
+images:
+- name: esb
+  newName: gcr.io/vdxl-mgmt-01/auctions-service
+  newTag: b9587105c973ae6c70f363a982b85c362e9c2c43
+- name: gce-proxy
+  newName: gcr.io/cloudsql-docker/gce-proxy
+  newTag: 1.18.0
