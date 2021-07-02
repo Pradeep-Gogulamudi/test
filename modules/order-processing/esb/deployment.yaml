@@ -60,9 +60,9 @@ spec:
           ports:
             - containerPort: 80
       nodeSelector:
-        domain: b2b
+        domain: order-processing
       tolerations:
-        - key: "b2b"
+        - key: "order-processing"
           operator: "Equal"
           value: "true"
           effect: "NoSchedule"

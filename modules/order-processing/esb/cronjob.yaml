@@ -51,7 +51,7 @@ spec:
           nodeSelector:
             domain: order-processing
           tolerations:
-            - key: "b2b"
+            - key: "order-processing"
               operator: "Equal"
               value: "true"
               effect: "NoSchedule"
