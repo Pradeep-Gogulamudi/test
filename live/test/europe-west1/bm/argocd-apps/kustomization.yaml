@@ -8,6 +8,7 @@ resources:
 - b2b.yaml
 - b2b-couchbase.yaml
 - traefik.yaml
+- order-processing.yaml	
 - cert-manager.yaml
 - traefik-internal.yaml
 - prometheus.yaml
