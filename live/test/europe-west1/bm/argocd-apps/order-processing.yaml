@@ -10,7 +10,7 @@ spec:
   destination:
     namespace: order-processing
   source:
-    path: live/test/europe-west1/ws/order-processing
+    path: live/test/europe-west1/bm/order-processing
 
   # Sync policy automatic for test environment
   syncPolicy:
