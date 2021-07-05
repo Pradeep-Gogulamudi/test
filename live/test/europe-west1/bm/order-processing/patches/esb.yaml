@@ -7,7 +7,7 @@ spec:
     spec:
       containers:
         - name: esb
-          command: "/start.sh"
+          command: ["/start.sh"]
           volumeMounts:
             - name: config
               mountPath: "/var/www/config/autoload/local.php"
