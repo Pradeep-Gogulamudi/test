@@ -1,4 +1,7 @@
 # Source: https://github.com/rabbitmq/cluster-operator/releases/download/v1.8.0/cluster-operator.yml
+# Within this directory, there are intentionally no changes. Customer configuration can be found in 
+# the directory `live/`. In this way, it is easier to update the RabbitMQ Operator without losing
+# custom configuration.
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
