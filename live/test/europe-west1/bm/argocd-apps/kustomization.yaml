@@ -10,6 +10,7 @@ resources:
 - traefik.yaml
 - order-processing.yaml	
 - rabbitmq.yaml
+- rabbitmq-operator.yaml
 - cert-manager.yaml
 - traefik-internal.yaml
 - prometheus.yaml
