@@ -6,10 +6,10 @@ spec:
   replicas: 3
   resources:
     requests:
-      cpu: 100mi
+      cpu: 100m
       memory: 100Mi
     limits:
-      cpu: 200mi
+      cpu: 200m
       memory: 200Mi
   tolerations:
     - key: "order-processing"
