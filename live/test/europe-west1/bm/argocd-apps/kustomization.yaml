@@ -9,6 +9,7 @@ resources:
 - b2b-couchbase.yaml
 - traefik.yaml
 - order-processing.yaml	
+- rabbitmq.yml
 - cert-manager.yaml
 - traefik-internal.yaml
 - prometheus.yaml
