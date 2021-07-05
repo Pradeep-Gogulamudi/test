@@ -1,0 +1,10 @@
+# Source: https://github.com/rabbitmq/cluster-operator/releases/download/v1.8.0/cluster-operator.yml
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+ - crd.yml
+ - deployment.yml
+ - ns.yml
+ - original.yml
+ - rbac
+ - sa.yaml
