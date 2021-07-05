@@ -16,21 +16,23 @@ spec:
   destinations:
     - namespace: order-processing
       server: https://34.76.180.23
-    - group: "rbac.authorization.k8s.io"
-      kind: "*"
     - namespace: order-processing
       server: https://146.148.10.155
-    - group: "rbac.authorization.k8s.io"
-      kind: "*"
     - namespace: order-processing
       server: https://35.187.184.57
-    - group: "rbac.authorization.k8s.io"
-      kind: "*"
+    - namespace: rabbitmq
+      server: https://34.76.180.23
+    - namespace: rabbitmq
+      server: https://146.148.10.155
+    - namespace: rabbitmq
+      server: https://35.187.184.57
 
   # Deny all cluster-scoped resources from being created, except for Namespace
   clusterResourceWhitelist:
     - group: ""
       kind: Namespace
+    - group: ""
+      kind: PersistentVolume
 
   # Enables namespace orphaned resource monitoring.
   orphanedResources:
@@ -44,3 +46,9 @@ spec:
         - p, proj:order-processing:read-only, applications, get, order-processing/*, allow
       groups:
         - order-processing-viewer
+    - name: rabbitmq-viewer
+      description: Read-only privileges to rabbitmq
+      policies:
+        - p, proj:rabbitmq:read-only, applications, get, rabbitmq/*, allow
+      groups:
+        - rabbitmq-viewer
