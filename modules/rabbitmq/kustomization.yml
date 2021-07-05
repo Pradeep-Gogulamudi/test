@@ -8,6 +8,5 @@ resources:
  - crd.yml
  - deployment.yml
  - ns.yml
- - original.yml
  - rbac
  - sa.yaml
