@@ -11,8 +11,6 @@ spec:
     limits:
       cpu: 200m
       memory: 200Mi
-  nodeSelector:
-    domain: order-processing
   tolerations:
     - key: "order-processing"
       operator: "Equal"
@@ -27,6 +25,8 @@ spec:
         template:
           spec:
             containers: []
+            nodeSelector:
+              domain: order-processing
             topologySpreadConstraints:
             - maxSkew: 1
               topologyKey: "topology.kubernetes.io/zone"
