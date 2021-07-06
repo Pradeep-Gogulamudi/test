@@ -1,0 +1,73 @@
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: order-processing-services-http
+  namespace: order-processing
+spec:
+  entryPoints:
+    - web
+  routes:
+    - kind: Rule
+      match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/esb`)
+      middlewares:
+        - name: https-only
+          namespace: default
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: esb
+          passHostHeader: true
+          port: 80
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: order-processing-services-https
+  namespace: order-processing
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - kind: Rule
+      match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/esb`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+        - name: esb-rewrite
+          namespace: order-processing
+        - name: api-cors
+          namespace: order-processing
+      services:
+        - name: esb
+          passHostHeader: true
+          port: 80
+  tls:
+    secretName: order-processing-services-ingress
+    options:
+      name: tls13
+---
+# Certificates for svc
+apiVersion: cert-manager.io/v1alpha2
+kind: Certificate
+metadata:
+  name: order-processing-services-ingress
+  namespace: order-processing
+spec:
+  secretName: order-processing-services-ingress
+  issuerRef:
+    name: letsencrypt-prod
+    kind: ClusterIssuer
+  commonName: op-services-test.vidaxl.org
+  dnsNames:
+    - op-services-test.vidaxl.org
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: esb-rewrite
+  namespace: order-processing
+spec:
+  replacePathRegex:
+    regex: ^/esb/(.*)
+    replacement: /$1

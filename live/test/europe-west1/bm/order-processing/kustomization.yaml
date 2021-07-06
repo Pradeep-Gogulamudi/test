@@ -3,6 +3,7 @@ kind: Kustomization
 
 resources:
 - ../../../../../modules/order-processing
+- ingress
 - secrets
 
 commonLabels:
