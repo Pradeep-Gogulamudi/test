@@ -17,7 +17,7 @@ spec:
       value: "true"
       effect: "NoSchedule"
   persistence:
-    storageClassName: ssd
+    storageClassName: standard
     storage: "1Gi"
   override:
     statefulSet:
