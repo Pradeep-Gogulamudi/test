@@ -17,7 +17,7 @@ spec:
       value: "true"
       effect: "NoSchedule"
   persistence:
-    storageClassName: standard
+    storageClassName: "regional-pd-ssd"
     storage: "1Gi"
   override:
     statefulSet:
