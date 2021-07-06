@@ -11,8 +11,10 @@ spec:
     limits:
       cpu: 200m
       memory: 200Mi
+  nodeSelector:
+    domain: order-processing
   tolerations:
-    - key: "order-processing-intentionally-incorrect"
+    - key: "order-processing"
       operator: "Equal"
       value: "true"
       effect: "NoSchedule"
