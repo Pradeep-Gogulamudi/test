@@ -3,4 +3,4 @@ kind: Kustomization
 
 resources:
   - middleware.yaml
-  - order-processing-services.yaml
+  - esb.yaml
