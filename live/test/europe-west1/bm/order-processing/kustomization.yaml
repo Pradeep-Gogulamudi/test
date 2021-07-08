@@ -24,7 +24,7 @@ patches:
 images:
 - name: esb
   newName: gcr.io/vdxl-mgmt-01/esb
-  newTag: e8250ef4aa781717dc08c04143b48d7544686a19
+  newTag: 110d75c65b00ffc02fef4e94bf11775692377ef0
 - name: gce-proxy
   newName: gcr.io/cloudsql-docker/gce-proxy
   newTag: 1.18.0
