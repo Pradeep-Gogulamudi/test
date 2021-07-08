@@ -12,8 +12,8 @@ spec:
             $patch: replace
             exec:
               command:
-                - pgrep
-                - php
+                - echo
+                - test
             initialDelaySeconds: 30
             periodSeconds: 30
             timeoutSeconds: 5
@@ -21,8 +21,8 @@ spec:
             $patch: replace
             exec:
               command:
-                - pgrep
-                - php
+                - echo
+                - test
             initialDelaySeconds: 15
             periodSeconds: 30
             timeoutSeconds: 5
