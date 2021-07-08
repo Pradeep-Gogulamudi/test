@@ -1,0 +1,61 @@
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: rabbitmq-http
+  namespace: rabbitmq
+spec:
+  entryPoints:
+    - web
+  routes:
+    - kind: Rule
+      match: Host(`op-rabbitmq-test.vidaxl.org`)
+      middlewares:
+        - name: https-only
+          namespace: default
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: rabbitmq
+          passHostHeader: true
+          port: 15672
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: rabbitmq-https
+  namespace: rabbitmq
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - kind: Rule
+      match: Host(`op-rabbitmq-test.vidaxl.org`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+        - name: api-cors
+          namespace: order-processing
+      services:
+        - name: rabbitmq
+          passHostHeader: true
+          port: 15672
+  tls:
+    secretName: rabbitmq-ingress
+    options:
+      name: tls13
+---
+# Certificates for svc
+apiVersion: cert-manager.io/v1alpha2
+kind: Certificate
+metadata:
+  name: rabbitmq-ingress
+  namespace: rabbitmq
+spec:
+  secretName: rabbitmq-ingress
+  issuerRef:
+    name: letsencrypt-prod
+    kind: ClusterIssuer
+  commonName: op-rabbitmq-test.vidaxl.org
+  dnsNames:
+    - op-rabbitmq-test.vidaxl.org
