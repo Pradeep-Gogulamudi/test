@@ -36,6 +36,10 @@ spec:
               cpu: 150m
               memory: 256Mi
         - name: esb
+          command: ["apachectl","-DFOREGROUND"]
+          env:
+            - name: LOGFILE
+              value: php://stdout
           image: esb
           livenessProbe:
             httpGet:
@@ -44,6 +48,8 @@ spec:
             initialDelaySeconds: 30
             periodSeconds: 30
             timeoutSeconds: 5
+          ports:
+            - containerPort: 80
           readinessProbe:
             httpGet:
               path: /
@@ -55,9 +61,6 @@ spec:
             requests:
               cpu: 150m
               memory: 256Mi
-          command: ["apachectl","-DFOREGROUND"]
-          ports:
-            - containerPort: 80
       nodeSelector:
         domain: order-processing
       tolerations:
