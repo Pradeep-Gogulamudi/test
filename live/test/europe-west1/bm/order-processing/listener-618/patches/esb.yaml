@@ -8,3 +8,13 @@ spec:
       containers:
         - name: esb
           command: ["/usr/bin/php","/var/www/public/index.php","listenerservice","start","618","Order_ManorOrder"]
+          livenessProbe:
+            exec:
+              command:
+                - pgrep
+                - php
+          readinessProbe:
+            exec:
+              command:
+                - pgrep
+                - php
