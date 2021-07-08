@@ -31,21 +31,23 @@ spec:
                 secretKeyRef:
                   name: csql
                   key: CLOUDSQL_PROXY_CONN_STR
+          resources:
+            requests:
+              cpu: 150m
+              memory: 256Mi
         - name: esb
           image: esb
           livenessProbe:
-            exec:
-              command:
-                - pgrep
-                - php
+            httpGet:
+              path: /
+              port: 80
             initialDelaySeconds: 30
             periodSeconds: 30
             timeoutSeconds: 5
           readinessProbe:
-            exec:
-              command:
-                - pgrep
-                - php
+            httpGet:
+              path: /
+              port: 80
             initialDelaySeconds: 15
             periodSeconds: 30
             timeoutSeconds: 5
