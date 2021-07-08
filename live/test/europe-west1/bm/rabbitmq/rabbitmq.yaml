@@ -3,6 +3,9 @@ kind: RabbitmqCluster
 metadata:
     name: rabbitmq
 spec:
+  rabbitmq:
+    additionalPlugins:
+      - rabbitmq_management
   replicas: 3
   resources:
     requests:
