@@ -7,7 +7,6 @@ spec:
     spec:
       containers:
         - name: esb
-          command: ["/usr/bin/php","/var/www/public/index.php","listenerservice","start","618","Order_ManorOrder"]
           volumeMounts:
             - name: config
               mountPath: "/var/www/config/autoload/local.php"
