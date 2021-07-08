@@ -29,3 +29,6 @@ images:
 - name: gce-proxy
   newName: gcr.io/cloudsql-docker/gce-proxy
   newTag: 1.18.0
+- name: vidaxl-b2b-api
+  newName: gcr.io/vdxl-mgmt-01/vidaxl-b2b-api
+  newTag: e2083fc86467e6913c60835b1452e4b06299c024
