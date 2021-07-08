@@ -4,7 +4,6 @@ nameSuffix: listener-618
 
 resources:
 - ../../../../../../modules/order-processing/esb/deployment
-- ../secrets
 
 commonLabels:
   domain: order-processing
