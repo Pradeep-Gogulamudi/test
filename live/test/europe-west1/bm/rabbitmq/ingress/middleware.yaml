@@ -3,7 +3,7 @@ apiVersion: traefik.containo.us/v1alpha1
 kind: TLSOption
 metadata:
   name: tls13
-  namespace: order-processing
+  namespace: rabbitmq
 spec:
   minVersion: VersionTLS13
 ---
@@ -11,7 +11,7 @@ apiVersion: traefik.containo.us/v1alpha1
 kind: Middleware
 metadata:
   name: api-cors
-  namespace: order-processing
+  namespace: rabbitmq
 spec:
   headers:
     accessControlAllowMethods:

@@ -35,7 +35,7 @@ spec:
         - name: ipwhitelist
           namespace: default
         - name: api-cors
-          namespace: order-processing
+          namespace: rabbitmq
       services:
         - name: rabbitmq
           passHostHeader: true
