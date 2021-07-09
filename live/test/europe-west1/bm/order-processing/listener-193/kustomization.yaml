@@ -9,7 +9,6 @@ commonLabels:
   domain: order-processing
   env: test
   region: europe-west1
-  app: esb-listener-193
 
 patches:
 - path: patches/esb.yaml
