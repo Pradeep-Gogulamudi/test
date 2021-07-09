@@ -6,6 +6,9 @@ metadata:
     app: esb-listener-193
 spec:
   template:
+    metadata:
+      labels:
+        app: esb-listener-193
     spec:
       containers:
         - name: esb
