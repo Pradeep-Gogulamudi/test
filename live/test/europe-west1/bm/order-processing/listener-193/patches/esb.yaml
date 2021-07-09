@@ -2,6 +2,8 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: not-important
+  labels:
+    app: esb-listener-193
 spec:
   template:
     spec:
