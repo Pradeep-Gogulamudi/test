@@ -2,14 +2,16 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: not-important
-  labels: &Labels
+  labels
     app: esb-listener-193
 spec:
   selector:
-    matchLabels: *Labels
+    matchLabels:
+      app: esb-listener-193
   template:
     metadata:
-      labels: *Labels
+      labels:
+        app: esb-listener-193
     spec:
       containers:
         - name: esb
