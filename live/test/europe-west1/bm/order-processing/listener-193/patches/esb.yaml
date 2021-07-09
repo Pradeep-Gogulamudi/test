@@ -2,8 +2,19 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: not-important
+  labels:
+    app: esb-listener-193
+    domain: order-processing  
 spec:
+  selector:
+    matchLabels:
+      app: esb-listener-193
+      domain: order-processing  
   template:
+    metadata:
+      labels:
+        app: esb-listener-193
+        domain: order-processing  
     spec:
       containers:
         - name: esb
