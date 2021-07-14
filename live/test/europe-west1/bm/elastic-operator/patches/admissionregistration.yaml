@@ -2,6 +2,5 @@ apiVersion: admissionregistration.k8s.io/v1beta1
 kind: ValidatingWebhookConfiguration
 metadata:
   annotations:
-    kubectl.kubernetes.io/last-applied-configuration:
-      $patch: delete
+    kubectl.kubernetes.io/last-applied-configuration: null
 spec:
