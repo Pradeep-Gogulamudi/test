@@ -3,6 +3,12 @@ kind: Kustomization
 resources:
   - ../../../../../modules/elastic
 
+patches:
+- path: patches/elastic-operator.yaml
+  target:
+    kind: StatefulSet
+    name: elastic-operator
+
 commonLabels:
   env: test
   domain: order-processing

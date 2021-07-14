@@ -1,0 +1,14 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: not-important
+spec:
+  template:
+    spec:
+      nodeSelector:
+        domain: order-processing
+      tolerations:
+        - key: "order-processing"
+          operator: "Equal"
+          value: "true"
+          effect: "NoSchedule"
