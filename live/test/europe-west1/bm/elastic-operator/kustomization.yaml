@@ -13,3 +13,4 @@ commonLabels:
   env: test
   domain: order-processing
   region: europe-west1
+  app.kubernetes.io/instance: elastic-operator-test-bm-eu1
