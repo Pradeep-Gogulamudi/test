@@ -31,10 +31,10 @@ spec:
                   value: -Xms1g -Xmx1g
               resources:
                 requests:
-                  cpu: 2
+                  cpu: 100m
                   memory: 2Gi
                 limits:
-                  cpu: 2
+                  cpu: 500m
                   memory: 4Gi
     - name: test-data
       count: 2
@@ -58,8 +58,8 @@ spec:
                   value: -Xms1g -Xmx1g
               resources:
                 requests:
-                  cpu: 2
+                  cpu: 100m
                   memory: 2Gi
                 limits:
-                  cpu: 2
+                  cpu: 500m
                   memory: 4Gi
