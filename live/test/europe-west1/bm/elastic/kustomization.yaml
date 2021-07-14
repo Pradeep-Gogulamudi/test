@@ -1,0 +1,12 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ns.yaml
+  - sa.yaml
+  - elasticsearch.yaml
+  - secrets
+
+commonLabels:
+  domain: order-processing
+  env: test
+  region: europe-west1
