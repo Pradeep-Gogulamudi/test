@@ -1,0 +1,13 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: elastic
+  namespace: argocd
+  labels:
+    domain: order-processing
+spec:
+  project: order-processing
+  destination:
+    namespace: elastic
+  source:
+    path: live/test/europe-west1/bm/elastic
