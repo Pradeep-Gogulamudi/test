@@ -16,6 +16,8 @@ spec:
         node.store.allow_mmap: false
       podTemplate:
         spec:
+          nodeSelector:
+            domain: order-processing
           tolerations:
             - key: "order-processing"
               operator: "Equal"
@@ -41,6 +43,8 @@ spec:
         node.store.allow_mmap: false
       podTemplate:
         spec:
+          nodeSelector:
+            domain: order-processing
           tolerations:
             - key: "order-processing"
               operator: "Equal"
