@@ -7,6 +7,8 @@ resources:
 - cluster.yaml
 - b2b.yaml
 - b2b-couchbase.yaml
+- elastic.yaml
+- elastic-operator.yaml
 - traefik.yaml
 - order-processing.yaml	
 - rabbitmq.yaml
