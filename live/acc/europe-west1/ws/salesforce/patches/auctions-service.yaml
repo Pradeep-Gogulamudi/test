@@ -6,7 +6,7 @@ spec:
   template:
     spec:
       initContainers:
-        - name: auctions-service
+        - name: auctions-service-init
           image: auctions-service
           command: ["/bin/sh","-c","id"]
       containers:
