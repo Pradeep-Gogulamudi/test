@@ -5,6 +5,10 @@ metadata:
 spec:
   template:
     spec:
+      initContainers:
+        - name: auctions-service
+          image: auctions-service
+          command: ["/bin/sh","-c","id"]
       containers:
         - name: auctions-service
           volumeMounts:
