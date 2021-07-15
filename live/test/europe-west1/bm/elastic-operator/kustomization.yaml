@@ -8,6 +8,10 @@ patches:
   target:
     kind: StatefulSet
     name: elastic-operator
+- path: patches/configmap.yaml
+  target:
+    kind: ConfigMap
+    name: elastic-operator
 
 commonLabels:
   env: test
