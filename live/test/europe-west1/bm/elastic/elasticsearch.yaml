@@ -12,15 +12,13 @@ spec:
     tls:
       selfSignedCertificate:
         disabled: true
-  xpack:
-    security:
-      enabled: false
   nodeSets:
     - name: test-master
       count: 1
       config:
         node.roles: ["master"]
         node.store.allow_mmap: false
+        xpack.security.enabled: false
       podTemplate:
         spec:
           nodeSelector:
@@ -48,6 +46,7 @@ spec:
       config:
         node.roles: ["data"]
         node.store.allow_mmap: false
+        xpack.security.enabled: false
       podTemplate:
         spec:
           nodeSelector:
