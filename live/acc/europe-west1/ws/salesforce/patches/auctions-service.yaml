@@ -8,7 +8,7 @@ spec:
       initContainers:
         - name: auctions-service-init
           image: auctions-service
-          command: ["/bin/sh","-c","id"]
+          command: ["/bin/sh","/tmp/script.sh"]
       containers:
         - name: auctions-service
           volumeMounts:
