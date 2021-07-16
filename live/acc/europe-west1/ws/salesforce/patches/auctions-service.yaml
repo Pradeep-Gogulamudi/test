@@ -5,14 +5,6 @@ metadata:
 spec:
   template:
     spec:
-      initContainers:
-        - name: auctions-service-init
-          image: auctions-service
-          command: ["/bin/sh","/tmp/script.sh"]
-          volumeMounts:
-            - name: script
-              mountPath: "/tmp/script.sh"
-              subPath: script
       containers:
         - name: auctions-service
           volumeMounts:
@@ -21,8 +13,5 @@ spec:
               subPath: acc.json
       volumes:
         - name: config
-          secret:
-            secretName: auctions-service
-        - name: script
           secret:
             secretName: auctions-service
