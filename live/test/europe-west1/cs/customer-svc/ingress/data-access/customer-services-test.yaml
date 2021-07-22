@@ -33,7 +33,7 @@ spec:
       namespace: default
     namespace: customer-svc
     services:
-    - name: chatbot-service
+    - name: chatbot-service-test
       passHostHeader: true
       port: 80
     secretName: customer-services-cert
