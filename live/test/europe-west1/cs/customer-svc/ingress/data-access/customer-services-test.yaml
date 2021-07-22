@@ -1,0 +1,65 @@
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: customer-services-http
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - web
+  routes:
+  - kind: Rule
+    match: Host(`customer-services-test.vidaxl.org`) && PathPrefix(`/chatbot-service`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: customer-services-https
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - websecure
+  routes:
+  - kind: Rule
+    match: Host(`customer-services-test.vidaxl.org`) && PathPrefix(`/chatbot-service`)
+    middlewares:
+    - name: chatbot-service-rewrite
+    - name: ipwhitelist
+      namespace: default
+    namespace: customer-svc
+    services:
+    - name: chatbot-service-test
+      passHostHeader: true
+      port: 80
+    secretName: customer-services-cert
+    options:
+      name: tls13
+---
+apiVersion: cert-manager.io/v1alpha2
+kind: Certificate
+metadata: 
+  name: customer-services-cert
+  namespace: customer-svc
+spec:
+  secretName: customer-services-cert
+  issuerRef: 
+    name: letsencrypt-prod
+    kind: ClusterIssuer
+  commonName: customer-services-test.vidaxl.org
+  dnsNames:
+  - customer-services-test.vidaxl.org
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: chatbot-service-rewrite
+  namespace: customer-svc
+spec:
+  replacePathRegex:
+    regex: ^/chatbot-service/(.*)
+    replacement: /$1
