@@ -26,9 +26,9 @@ images:
 - name: auctions-service
   newName: gcr.io/vdxl-mgmt-01/auctions-service
   newTag: b9587105c973ae6c70f363a982b85c362e9c2c43
+- name: dropshippers-service
+  newName: gcr.io/vdxl-mgmt-01/dropshippers-service
+  newTag: 4a9f62922947dd4cbe6bf3c0a2585fa667794f02
 - name: gce-proxy
   newName: gcr.io/cloudsql-docker/gce-proxy
   newTag: 1.18.0
-- name: dropshippers-service
-  newName: gcr.io/vdxl-mgmt-01/dropshippers-service
-  newTag: ebad143d986824bace29c81c320cea7eb5834550
