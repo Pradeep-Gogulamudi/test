@@ -99,7 +99,7 @@ images:
   newTag: 9e4e24a46130ed54f2299ea0787423224ad09970
 - name: chatbot-service-test
   newName: gcr.io/vdxl-mgmt-01/chatbot-service-test
-  newTag: c1b5250f7e660a654bf5bfdb305f3efd834a3f73
+  newTag: 6958b9187d64969b1ea911fe82bedf33ffba5215
 - name: cs-couchbase-db-service
   newName: gcr.io/vdxl-mgmt-01/cs-couchbase-db-service
   newTag: v0.1
