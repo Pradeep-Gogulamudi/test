@@ -103,6 +103,9 @@ images:
   newName: gcr.io/vdxl-mgmt-01/chatbot-service
   newTag: 9e4e24a46130ed54f2299ea0787423224ad09970
 - name: chatbot-service-test
+  newName: gcr.io/vdxl-mgmt-01/chatbot-service-test
+  newTag: 6958b9187d64969b1ea911fe82bedf33ffba5215
+- name: s4hana-service
   newName: gcr.io/vdxl-mgmt-01/s4hana-service
   newTag: b1bc1ec8bd61c5341102997a9499a87c71ce1925
 - name: cs-couchbase-db-service
