@@ -87,6 +87,10 @@ patches:
   target:
     kind: Deployment
     name: elasticsearch-db-service
+- path: patches/s4hana-service.yaml
+  target:
+    kind: Deployment
+    name: s4hana-service
 
 commonLabels:
   domain: customer-svc
