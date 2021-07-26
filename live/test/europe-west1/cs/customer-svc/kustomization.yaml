@@ -103,11 +103,8 @@ images:
   newName: gcr.io/vdxl-mgmt-01/chatbot-service
   newTag: 9e4e24a46130ed54f2299ea0787423224ad09970
 - name: chatbot-service-test
-  newName: gcr.io/vdxl-mgmt-01/chatbot-service-test
-  newTag: 6958b9187d64969b1ea911fe82bedf33ffba5215
-- name: s4hana-service
   newName: gcr.io/vdxl-mgmt-01/s4hana-service
-  newTag: b1bc1ec8bd61c5341102997a9499a87c71ce1925
+  newTag: bdd4be0614c5fcc8ac322686d85b697de0644cbf
 - name: cs-couchbase-db-service
   newName: gcr.io/vdxl-mgmt-01/cs-couchbase-db-service
   newTag: v0.1
@@ -162,6 +159,9 @@ images:
 - name: quality-pictures-service
   newName: gcr.io/vdxl-mgmt-01/quality-pictures-service
   newTag: 2f2111203632961ba311b5524858f9767f519a31
+- name: s4hana-service
+  newName: gcr.io/vdxl-mgmt-01/s4hana-service
+  newTag: b1bc1ec8bd61c5341102997a9499a87c71ce1925
 - name: sap-service
   newName: gcr.io/vdxl-mgmt-01/sap-service
   newTag: 21f520b65529fba1b36f1c99ed1f61135ed9008c
