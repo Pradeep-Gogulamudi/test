@@ -87,7 +87,7 @@ patches:
   target:
     kind: Deployment
     name: elasticsearch-db-service
-- path: patches/s4hana-service.yaml
+- path: ../../../../../modules/customer-svc/s4hana-service
   target:
     kind: Deployment
     name: s4hana-service
