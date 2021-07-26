@@ -2,6 +2,7 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
 - ../../../../../modules/customer-svc
+- ../../../../../modules/customer-svc/s4hana-service
 - config
 - secrets
 - ingress
@@ -87,6 +88,10 @@ patches:
   target:
     kind: Deployment
     name: elasticsearch-db-service
+- path: patches/s4hana-service.yaml
+  target:
+    kind: Deployment
+    name: s4hana-service
 
 commonLabels:
   domain: customer-svc
