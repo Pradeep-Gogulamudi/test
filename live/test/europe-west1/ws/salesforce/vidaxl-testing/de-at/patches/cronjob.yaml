@@ -3,7 +3,7 @@ kind: CronJob
 metadata:
   name: not-important
 spec:
-  schedule: "10 0 * * *"
+  schedule: "40 * * * *"
   jobTemplate:
     spec:
       template:
