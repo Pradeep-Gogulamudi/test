@@ -4,6 +4,7 @@ kind: Kustomization
 resources:
 - ../../../../../modules/salesforce
 - ../../../../../modules/salesforce/dropshippers-service
+- vidaxl-testing
 - config
 - ingress
 - secrets
