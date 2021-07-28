@@ -4,6 +4,7 @@ kind: Kustomization
 resources:
 - ../../../../../modules/salesforce
 - ../../../../../modules/salesforce/dropshippers-service
+- vidaxl-testing
 - config
 - ingress
 - secrets
@@ -33,3 +34,6 @@ images:
 - name: gce-proxy
   newName: gcr.io/cloudsql-docker/gce-proxy
   newTag: 1.18.0
+- name: vidaxl-testing
+  newName: gcr.io/vdxl-mgmt-01/vidaxl-testing
+  newTag: 3ff37950133a5f311ca225d4478b18d843ee309d

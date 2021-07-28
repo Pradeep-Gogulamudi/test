@@ -1,0 +1,17 @@
+apiVersion: batch/v1beta1
+kind: CronJob
+metadata:
+  name: not-important
+spec:
+  schedule: "10 0 * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+            - name: vidaxl-testing
+              env:
+                - name: BAMBOO_TAG
+                  value: regression-b2c
+                - name: BAMBOO_LOCALE
+                  value: de_AT
