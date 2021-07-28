@@ -20,6 +20,11 @@ spec:
                   value: regression-b2c
                 - name: BAMBOO_LOCALE
                   value: de_AT
+                - name: SLACK_WEBHOOK
+                  valueFrom:
+                    secretKeyRef:
+                      name: vidaxl-testing
+                      key: SLACK_WEBHOOK
           restartPolicy: OnFailure
           nodeSelector:
             domain: salesforce
