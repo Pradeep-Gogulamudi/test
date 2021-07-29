@@ -2,7 +2,7 @@
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
-  name: customer-services-http
+  name: chatbot-service-http
   namespace: customer-svc
 spec:
   entryPoints:
@@ -19,7 +19,7 @@ spec:
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
-  name: customer-services-https
+  name: chatbot-service-https
   namespace: customer-svc
 spec:
   entryPoints:
@@ -63,3 +63,55 @@ spec:
   replacePathRegex:
     regex: ^/chatbot-service/(.*)
     replacement: /$1
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: s4hana-service-http
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - web
+  routes:
+  - kind: Rule
+    match: Host(`customer-services-test.vidaxl.org`) && PathPrefix(`/s4hana-service`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: s4hana-service-https
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - websecure
+  routes:
+  - kind: Rule
+    match: Host(`customer-services-test.vidaxl.org`) && PathPrefix(`/s4hana-service`)
+    middlewares:
+    - name: s4hana-service-rewrite
+    - name: ipwhitelist
+      namespace: default
+    namespace: customer-svc
+    services:
+    - name: s4hana-service
+      passHostHeader: true
+      port: 80
+    secretName: customer-services-cert
+    options:
+      name: tls13
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: s4hana-service-rewrite
+  namespace: customer-svc
+spec:
+  replacePathRegex:
+    regex: ^/s4hana-service/(.*)
+    replacement: /$1
+
