@@ -3,3 +3,4 @@ kind: Kustomization
 
 resources:
 - data-access-ingress.yaml
+- customer-services-acc.yaml
