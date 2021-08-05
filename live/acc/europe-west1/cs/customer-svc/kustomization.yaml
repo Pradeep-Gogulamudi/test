@@ -3,6 +3,7 @@ kind: Kustomization
 resources:
 - ../../../../../modules/cust-svc
 - ../../../../../modules/cust-svc/s4hana-service
+- ../../../../../modules/cust-svc/chatbot-service-test
 - config
 - secrets
 - ingress
@@ -36,6 +37,10 @@ patches:
   target:
     kind: Deployment
     name: s4hana-service
+- path: patches/chatbot-service-test.yaml
+  target:
+    kind: Deployment
+    name: chatbot-service-test
 
 commonLabels:
   domain: customer-svc
