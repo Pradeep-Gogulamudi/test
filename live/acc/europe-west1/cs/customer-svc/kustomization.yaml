@@ -2,6 +2,7 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
 - ../../../../../modules/cust-svc
+- ../../../../../modules/cust-svc/s4hana-service
 - config
 - secrets
 - ingress
@@ -31,6 +32,10 @@ patches:
   target:
     kind: Deployment
     name: quality-pictures-service
+- path: patches/s4hana-service.yaml
+  target:
+    kind: Deployment
+    name: s4hana-service
 
 commonLabels:
   domain: customer-svc
