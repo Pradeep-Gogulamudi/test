@@ -2,8 +2,7 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
 - ../../../../../modules/cust-svc
-- ../../../../../modules/cust-svc/s4hana-service
-- ../../../../../modules/cust-svc/chatbot-service-test
+
 - config
 - secrets
 - ingress
