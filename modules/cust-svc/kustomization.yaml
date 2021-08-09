@@ -5,9 +5,11 @@ resources:
   - sa.yaml
   - ingest-access.yaml
   - firestore-backups.yaml
+  - chatbot-service-test
   - gdpr-service
   - jira-service
   - nexus-portal
   - nexus-service
   - permissions-service
   - quality-pictures-service
+  - s4hana-service
