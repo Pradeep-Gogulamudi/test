@@ -1,8 +1,8 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
+
 resources:
 - ../../../../../modules/cust-svc
-
 - config
 - secrets
 - ingress
@@ -47,6 +47,9 @@ commonLabels:
   region: europe-west1
 
 images:
+- name: chatbot-service-test
+  newName: gcr.io/vdxl-mgmt-01/chatbot-service-test
+  newTag: 5eaa6483319ed19f7437bd97d2e082569135dc6b
 - name: firestore-backup
   newName: gcr.io/vdxl-mgmt-01/firestore-backup
   newTag: v0.1
