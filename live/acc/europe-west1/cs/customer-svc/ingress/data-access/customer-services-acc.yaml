@@ -16,14 +16,14 @@ spec:
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
-  name: quality-pictures-service-http
+  name: chatbot-service-http
   namespace: customer-svc
 spec:
   entryPoints:
   - web
   routes:
   - kind: Rule
-    match: Host(`customer-services-acc.vidaxl.org`) && PathPrefix(`/quality-pictures-service`)
+    match: Host(`customer-services-acc.vidaxl.org`) && PathPrefix(`/chatbot-service`)
     middlewares:
     - name: https-only
       namespace: default
@@ -33,21 +33,21 @@ spec:
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
-  name: quality-pictures-service-https
+  name: chatbot-service-https
   namespace: customer-svc
 spec:
   entryPoints:
   - websecure
   routes:
   - kind: Rule
-    match: Host(`customer-services-acc.vidaxl.org`) && PathPrefix(`/quality-pictures-service`)
+    match: Host(`customer-services-acc.vidaxl.org`) && PathPrefix(`/chatbot-service`)
     middlewares:
-    - name: quality-pictures-service-rewrite
+    - name: chatbot-service-rewrite
     - name: ipwhitelist
       namespace: default
     namespace: customer-svc
     services:
-    - name: quality-pictures-service
+    - name: chatbot-service-test
       passHostHeader: true
       port: 80
     secretName: customer-services-cert
@@ -57,11 +57,11 @@ spec:
 apiVersion: traefik.containo.us/v1alpha1
 kind: Middleware
 metadata:
-  name: quality-pictures-service-rewrite
+  name: chatbot-service-rewrite
   namespace: customer-svc
 spec:
   replacePathRegex:
-    regex: ^/quality-pictures-service/(.*)
+    regex: ^/chatbot-service/(.*)
     replacement: /$1
 ---
 apiVersion: traefik.containo.us/v1alpha1
@@ -118,14 +118,14 @@ spec:
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
-  name: chatbot-service-http
+  name: quality-pictures-service-http
   namespace: customer-svc
 spec:
   entryPoints:
   - web
   routes:
   - kind: Rule
-    match: Host(`customer-services-acc.vidaxl.org`) && PathPrefix(`/chatbot-service`)
+    match: Host(`customer-services-acc.vidaxl.org`) && PathPrefix(`/quality-pictures-service`)
     middlewares:
     - name: https-only
       namespace: default
@@ -135,21 +135,21 @@ spec:
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
-  name: chatbot-service-https
+  name: quality-pictures-service-https
   namespace: customer-svc
 spec:
   entryPoints:
   - websecure
   routes:
   - kind: Rule
-    match: Host(`customer-services-acc.vidaxl.org`) && PathPrefix(`/chatbot-service`)
+    match: Host(`customer-services-acc.vidaxl.org`) && PathPrefix(`/quality-pictures-service`)
     middlewares:
-    - name: chatbot-service-rewrite
+    - name: quality-pictures-service-rewrite
     - name: ipwhitelist
       namespace: default
     namespace: customer-svc
     services:
-    - name: chatbot-service-test
+    - name: quality-pictures-service
       passHostHeader: true
       port: 80
     secretName: customer-services-cert
@@ -159,9 +159,9 @@ spec:
 apiVersion: traefik.containo.us/v1alpha1
 kind: Middleware
 metadata:
-  name: chatbot-service-rewrite
+  name: quality-pictures-service-rewrite
   namespace: customer-svc
 spec:
   replacePathRegex:
-    regex: ^/chatbot-service/(.*)
+    regex: ^/quality-pictures-service/(.*)
     replacement: /$1
