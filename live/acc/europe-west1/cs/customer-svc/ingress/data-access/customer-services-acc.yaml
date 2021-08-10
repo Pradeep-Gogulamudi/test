@@ -63,3 +63,105 @@ spec:
   replacePathRegex:
     regex: ^/quality-pictures-service/(.*)
     replacement: /$1
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: s4hana-service-http
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - web
+  routes:
+  - kind: Rule
+    match: Host(`customer-services-acc.vidaxl.org`) && PathPrefix(`/s4hana-service`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: s4hana-service-https
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - websecure
+  routes:
+  - kind: Rule
+    match: Host(`customer-services-acc.vidaxl.org`) && PathPrefix(`/s4hana-service`)
+    middlewares:
+    - name: s4hana-service-rewrite
+    - name: ipwhitelist
+      namespace: default
+    namespace: customer-svc
+    services:
+    - name: s4hana-service
+      passHostHeader: true
+      port: 80
+    secretName: customer-services-cert
+    options:
+      name: tls13
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: s4hana-service-rewrite
+  namespace: customer-svc
+spec:
+  replacePathRegex:
+    regex: ^/s4hana-service/(.*)
+    replacement: /$1
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: chatbot-service-http
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - web
+  routes:
+  - kind: Rule
+    match: Host(`customer-services-acc.vidaxl.org`) && PathPrefix(`/chatbot-service`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: chatbot-service-https
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - websecure
+  routes:
+  - kind: Rule
+    match: Host(`customer-services-acc.vidaxl.org`) && PathPrefix(`/chatbot-service`)
+    middlewares:
+    - name: chatbot-service-rewrite
+    - name: ipwhitelist
+      namespace: default
+    namespace: customer-svc
+    services:
+    - name: chatbot-service-test
+      passHostHeader: true
+      port: 80
+    secretName: customer-services-cert
+    options:
+      name: tls13
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: chatbot-service-rewrite
+  namespace: customer-svc
+spec:
+  replacePathRegex:
+    regex: ^/chatbot-service/(.*)
+    replacement: /$1
