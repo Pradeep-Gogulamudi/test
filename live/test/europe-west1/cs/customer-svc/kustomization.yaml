@@ -1,8 +1,8 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
+
 resources:
 - ../../../../../modules/customer-svc
-
 - config
 - secrets
 - ingress
@@ -161,7 +161,7 @@ images:
   newTag: 533ec6dbca0b1c0c0bf603e95be9911866d959ea
 - name: s4hana-service
   newName: gcr.io/vdxl-mgmt-01/s4hana-service
-  newTag: 8ff1b7381164bc56c67564e4a0c797e54b86b94a
+  newTag: 734ad7fc074e36e25f135fa8927afc3531307908
 - name: sap-service
   newName: gcr.io/vdxl-mgmt-01/sap-service
   newTag: 21f520b65529fba1b36f1c99ed1f61135ed9008c
