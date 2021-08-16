@@ -114,4 +114,54 @@ spec:
   replacePathRegex:
     regex: ^/s4hana-service/(.*)
     replacement: /$1
-
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: quality-pictures-service-http
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - web
+  routes:
+  - kind: Rule
+    match: Host(`customer-services-test.vidaxl.org`) && PathPrefix(`/quality-pictures-service`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: quality-pictures-service-https
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - websecure
+  routes:
+  - kind: Rule
+    match: Host(`customer-services-test.vidaxl.org`) && PathPrefix(`/quality-pictures-service`)
+    middlewares:
+    - name: quality-pictures-service-rewrite
+    - name: ipwhitelist
+      namespace: default
+    namespace: customer-svc
+    services:
+    - name: quality-pictures-service
+      passHostHeader: true
+      port: 80
+    secretName: customer-services-cert
+    options:
+      name: tls13
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: quality-pictures-service-rewrite
+  namespace: customer-svc
+spec:
+  replacePathRegex:
+    regex: ^/quality-pictures-service/(.*)
+    replacement: /$1
