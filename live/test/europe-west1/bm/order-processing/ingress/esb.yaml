@@ -16,7 +16,7 @@ spec:
         - name: ipwhitelist
           namespace: default
       services:
-        - name: esb
+        - name: esb-connector
           passHostHeader: true
           port: 80
 ---
@@ -37,7 +37,7 @@ spec:
         - name: api-cors
           namespace: order-processing
       services:
-        - name: esb
+        - name: esb-connector
           passHostHeader: true
           port: 80
   tls:
