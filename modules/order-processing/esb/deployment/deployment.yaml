@@ -42,18 +42,20 @@ spec:
               value: php://stdout
           image: esb
           livenessProbe:
-            httpGet:
-              path: /
-              port: 80
+            exec:
+              command:
+                - echo
+                - test
             initialDelaySeconds: 30
             periodSeconds: 30
             timeoutSeconds: 5
           ports:
             - containerPort: 80
           readinessProbe:
-            httpGet:
-              path: /
-              port: 80
+            exec:
+              command:
+                - echo
+                - test
             initialDelaySeconds: 15
             periodSeconds: 30
             timeoutSeconds: 5

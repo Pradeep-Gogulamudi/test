@@ -4,6 +4,7 @@ nameSuffix: listener-193
 
 resources:
 - ../../../../../../modules/order-processing/esb/deployment
+- ../../../../../../modules/order-processing/esb/hpa
 
 commonLabels:
   app: esb-listener-193

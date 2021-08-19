@@ -1,0 +1,13 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: not-important
+spec:
+  template:  
+    spec:
+      containers:
+        - name: esb
+          command: ["/start.sh"]
+          env:
+            - name: ESB_HOSTNAME
+              value: esb-listener

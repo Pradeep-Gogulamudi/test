@@ -8,21 +8,3 @@ spec:
       containers:
         - name: esb
           command: ["/usr/bin/php","/var/www/public/index.php","listenerservice","start","407","OrderStatus_Bol"]
-          livenessProbe:
-            $patch: replace
-            exec:
-              command:
-                - echo
-                - test
-            initialDelaySeconds: 30
-            periodSeconds: 30
-            timeoutSeconds: 5
-          readinessProbe:
-            $patch: replace
-            exec:
-              command:
-                - echo
-                - test
-            initialDelaySeconds: 15
-            periodSeconds: 30
-            timeoutSeconds: 5

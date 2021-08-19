@@ -10,22 +10,20 @@ spec:
           command: ["/start.sh"]
           env:
             - name: ESB_HOSTNAME
-              value: esb-listener
+              value: esb-connector
           livenessProbe:
             $patch: replace
-            exec:
-              command:
-                - echo
-                - test
+            httpGet:
+              path: /
+              port: 80
             initialDelaySeconds: 30
             periodSeconds: 30
             timeoutSeconds: 5
           readinessProbe:
             $patch: replace
-            exec:
-              command:
-                - echo
-                - test
+            httpGet:
+              path: /
+              port: 80
             initialDelaySeconds: 15
             periodSeconds: 30
             timeoutSeconds: 5
