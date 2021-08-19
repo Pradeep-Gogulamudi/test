@@ -11,3 +11,5 @@ spec:
           env:
             - name: ESB_HOSTNAME
               value: esb-listener
+            - $patch: delete
+              name: LOGFILE
