@@ -33,4 +33,4 @@ spec:
           emptyDir: {}
         - name: filebeat
           secret:
-            secretName: filebeat
+            secretName: esb
