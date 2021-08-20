@@ -17,6 +17,7 @@ spec:
             - mountPath: /var/www/data/log
               name: varwwwdatalog
         - name: filebeat
+          command: ["filebeat","-e"]
           image: filebeat
           resources:
             requests:
