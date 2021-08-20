@@ -13,9 +13,9 @@ spec:
               value: esb-cron
             - $patch: delete
               name: LOGFILE
-          volumeMounts:
-            - mountPath: /var/www/data/log
-              name: varwwwdatalog
+#          volumeMounts:
+#            - mountPath: /var/www/data/log
+#              name: varwwwdatalog
         - name: filebeat
           command: ["filebeat","-e"]
           image: filebeat
