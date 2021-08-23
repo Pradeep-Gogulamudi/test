@@ -23,6 +23,10 @@ patches:
   target:
     kind: Deployment
     name: auctions-service
+- path: patches/dropshippers-service.yaml
+  target:
+    kind: Deployment
+    name: dropshippers-service
 
 images:
 - name: auctions-service
