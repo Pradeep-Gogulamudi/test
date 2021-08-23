@@ -19,6 +19,17 @@ spec:
         - name: auctions-service
           passHostHeader: true
           port: 80
+    - kind: Rule
+      match: Host(`shops-services-test.vidaxl.org`) && PathPrefix(`/dropshippers-service`)
+      middlewares:
+        - name: https-only
+          namespace: default
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: dropshippers-service
+          passHostHeader: true
+          port: 80
 ---
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
@@ -40,6 +51,19 @@ spec:
           namespace: salesforce
       services:
         - name: auctions-service
+          passHostHeader: true
+          port: 80
+    - kind: Rule
+      match: Host(`shops-services-test.vidaxl.org`) && PathPrefix(`/dropshippers-service`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+        - name: dropshippers-service-rewrite
+          namespace: salesforce
+        - name: api-cors
+          namespace: salesforce
+      services:
+        - name: dropshippers-service
           passHostHeader: true
           port: 80
   tls:
@@ -70,4 +94,14 @@ metadata:
 spec:
   replacePathRegex:
     regex: ^/auctions-service/(.*)
+    replacement: /$1
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: dropshippers-service-rewrite
+  namespace: salesforce
+spec:
+  replacePathRegex:
+    regex: ^/dropshippers-service/(.*)
     replacement: /$1
