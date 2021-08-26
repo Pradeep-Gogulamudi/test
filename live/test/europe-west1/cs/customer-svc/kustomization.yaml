@@ -161,7 +161,7 @@ images:
   newTag: 533ec6dbca0b1c0c0bf603e95be9911866d959ea
 - name: s4hana-service
   newName: gcr.io/vdxl-mgmt-01/s4hana-service
-  newTag: d328c09b430bd9f4423fe3d8726a47f28780e82c
+  newTag: 835aa07bcad6184d0e13805cd72db32051b3d08f
 - name: sap-service
   newName: gcr.io/vdxl-mgmt-01/sap-service
   newTag: 21f520b65529fba1b36f1c99ed1f61135ed9008c
