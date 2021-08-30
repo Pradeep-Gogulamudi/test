@@ -112,7 +112,7 @@ metadata:
   namespace: customer-svc
 spec:
   replacePathRegex:
-    regex: ^/fps-order-sync/(.*)
+    regex: ^/fps-order-sync-service/(.*)
     replacement: /$1
 ---
 apiVersion: traefik.containo.us/v1alpha1
