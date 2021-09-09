@@ -34,7 +34,7 @@ images:
   newTag: b9587105c973ae6c70f363a982b85c362e9c2c43
 - name: dropshippers-service
   newName: gcr.io/vdxl-mgmt-01/dropshippers-service
-  newTag: 4aa503f28f48592f6b899dedc82215a60ddf7266
+  newTag: e84915c89e29eb014dc2370909276c250034c904
 - name: gce-proxy
   newName: gcr.io/cloudsql-docker/gce-proxy
   newTag: 1.18.0
