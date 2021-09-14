@@ -13,7 +13,6 @@ resources:
   - traefik-internal.yaml
   - prometheus.yaml
   - external-secrets.yaml
-  - sftpgo.yaml
   - salesforce.yaml
 
 patches:
