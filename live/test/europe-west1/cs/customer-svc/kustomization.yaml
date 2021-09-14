@@ -32,10 +32,6 @@ patches:
   target:
     kind: Deployment
     name: chatbot-service
-- path: patches/chatbot-service-test.yaml
-  target:
-    kind: Deployment
-    name: chatbot-service-test
 - path: patches/gdpr-service.yaml
   target:
     kind: Deployment
@@ -102,9 +98,6 @@ images:
 - name: chatbot-service
   newName: gcr.io/vdxl-mgmt-01/chatbot-service
   newTag: 9e4e24a46130ed54f2299ea0787423224ad09970
-- name: chatbot-service-test
-  newName: gcr.io/vdxl-mgmt-01/chatbot-service-test
-  newTag: 5eaa6483319ed19f7437bd97d2e082569135dc6b
 - name: cs-couchbase-db-service
   newName: gcr.io/vdxl-mgmt-01/cs-couchbase-db-service
   newTag: v0.1

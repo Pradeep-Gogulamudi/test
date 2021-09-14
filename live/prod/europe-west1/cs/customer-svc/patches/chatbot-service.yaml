@@ -6,12 +6,12 @@ spec:
   template:
     spec:
       containers:
-        - name: chatbot-service-test
+        - name: chatbot-service
           volumeMounts:
             - name: config
-              mountPath: "/app/config/acc.json"
-              subPath: acc.json
+              mountPath: "/app/config/prod.json"
+              subPath: prod.json
       volumes:
         - name: config
           secret:
-            secretName: chatbot-service-test
+            secretName: chatbot-service
