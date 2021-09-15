@@ -32,10 +32,10 @@ patches:
   target:
     kind: Deployment
     name: quality-pictures-service
-- path: patches/s4hana-service.yaml
+- path: patches/fps-order-sync-service.yaml
   target:
     kind: Deployment
-    name: s4hana-service
+    name: fps-order-sync-service
 - path: patches/chatbot-service-test.yaml
   target:
     kind: Deployment
@@ -71,6 +71,6 @@ images:
 - name: quality-pictures-service
   newName: gcr.io/vdxl-mgmt-01/quality-pictures-service
   newTag: fdaaacb3c140bc91e3f8b5dc7043a647f715b0c0
-- name: s4hana-service
-  newName: gcr.io/vdxl-mgmt-01/s4hana-service
+- name: fps-order-sync-service
+  newName: gcr.io/vdxl-mgmt-01/fps-order-sync-service
   newTag: 8ff1b7381164bc56c67564e4a0c797e54b86b94a
