@@ -120,6 +120,9 @@ images:
 - name: firestore-backup
   newName: gcr.io/vdxl-mgmt-01/firestore-backup
   newTag: v0.1
+- name: fps-order-sync-service
+  newName: gcr.io/vdxl-mgmt-01/fps-order-sync-service
+  newTag: 3da0d45535e69e644357f14b105a3aa30105789c
 - name: gdpr-service
   newName: gcr.io/vdxl-mgmt-01/gdpr-service
   newTag: efbfd1f506ddc615360da6d1d5b9fcf6986b5652
@@ -134,7 +137,7 @@ images:
   newTag: c6349e67a77771dff7cd32e943877e468546cb1b
 - name: nexus-portal
   newName: gcr.io/vdxl-mgmt-01/nexus-portal
-  newTag: test-84c573b60c87119e294f6b98dc1d1ab15d03e235
+  newTag: test-347ef8ecaf883aec40192070fab7b16b7292d9be
 - name: nexus-service
   newName: gcr.io/vdxl-mgmt-01/nexus-service
   newTag: 9688673880ebb52baa26e7eefde836cc69159aa9
@@ -159,9 +162,6 @@ images:
 - name: quality-pictures-service
   newName: gcr.io/vdxl-mgmt-01/quality-pictures-service
   newTag: 533ec6dbca0b1c0c0bf603e95be9911866d959ea
-- name: fps-order-sync-service
-  newName: gcr.io/vdxl-mgmt-01/fps-order-sync-service
-  newTag: 835aa07bcad6184d0e13805cd72db32051b3d08f
 - name: sap-service
   newName: gcr.io/vdxl-mgmt-01/sap-service
   newTag: 21f520b65529fba1b36f1c99ed1f61135ed9008c

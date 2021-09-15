@@ -2,7 +2,7 @@ global:
   scrape_interval: 5s
   evaluation_interval: 5s
   external_labels:
-    env: acc
+    env: prod
     cluster: cs
     region: europe-west1
 alerting:
