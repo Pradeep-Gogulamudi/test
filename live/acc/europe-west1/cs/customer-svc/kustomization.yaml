@@ -43,7 +43,7 @@ patches:
 - path: patches/sap-service.yaml
   target:
     kind: Deployment
-    name: sap-service    
+    name: sap-service
 
 commonLabels:
   domain: customer-svc
@@ -84,3 +84,6 @@ images:
 - name: quality-pictures-service
   newName: gcr.io/vdxl-mgmt-01/quality-pictures-service
   newTag: 110b9b870bb23a811605e0a5d4fd16135e5bed7d
+- name: sap-service
+  newName: gcr.io/vdxl-mgmt-01/sap-service
+  newTag: 3ed1e46d9495885ce62fca90025fad2362414d6d
