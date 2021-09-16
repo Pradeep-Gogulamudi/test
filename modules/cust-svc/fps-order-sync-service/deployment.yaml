@@ -3,8 +3,8 @@ kind: Deployment
 metadata:
   labels: &labels
     domain: customer-svc
-    app: s4hana-service
-  name: s4hana-service
+    app: fps-order-sync-service
+  name: fps-order-sync-service
   namespace: customer-svc
 spec:
   replicas: 1
@@ -14,9 +14,10 @@ spec:
     metadata:
       labels: *labels
     spec:
+      serviceAccountName: customer-svc
       containers:
-        - image: s4hana-service
-          name: s4hana-service
+        - image: fps-order-sync-service
+          name: fps-order-sync-service
           resources:
             requests:
               cpu: 150m
@@ -32,14 +33,14 @@ spec:
           livenessProbe:
             httpGet:
               port: 3000
-              path: /v1/s4hana/status
+              path: /v1/fps-order-sync/status
             initialDelaySeconds: 30
             periodSeconds: 30
             timeoutSeconds: 5
           readinessProbe:
             httpGet:
               port: 3000
-              path: /v1/s4hana/status
+              path: /v1/fps-order-sync/status
             initialDelaySeconds: 15
             periodSeconds: 30
             timeoutSeconds: 5

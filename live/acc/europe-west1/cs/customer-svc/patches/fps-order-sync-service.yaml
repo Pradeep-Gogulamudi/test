@@ -6,7 +6,7 @@ spec:
   template:
     spec:
       containers:
-        - name: s4hana-service
+        - name: fps-order-sync-service
           volumeMounts:
             - name: config
               mountPath: "/app/config/acc.json"
@@ -14,4 +14,4 @@ spec:
       volumes:
         - name: config
           secret:
-            secretName: s4hana-service
+            secretName: fps-order-sync-service

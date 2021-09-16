@@ -13,7 +13,6 @@ resources:
   - prometheus.yaml
   - webshops.yaml
   - external-secrets.yaml
-  - sftpgo.yaml
   - salesforce.yaml
 
 patches:
