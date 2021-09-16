@@ -85,3 +85,6 @@ images:
 - name: quality-pictures-service
   newName: gcr.io/vdxl-mgmt-01/quality-pictures-service
   newTag: fdaaacb3c140bc91e3f8b5dc7043a647f715b0c0
+- name: sap-service
+  newName: gcr.io/vdxl-mgmt-01/sap-service
+  newTag: 3ed1e46d9495885ce62fca90025fad2362414d6d
