@@ -2,10 +2,10 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
 resources:
-  - ../../../../../modules/cust-svc
-  - config
-  - secrets
-  - ingress
+- ../../../../../modules/cust-svc
+- config
+- secrets
+- ingress
 
 patches:
 - path: patches/sa-patch.yaml
@@ -54,9 +54,15 @@ images:
 - name: chatbot-service
   newName: gcr.io/vdxl-mgmt-01/chatbot-service
   newTag: 5eaa6483319ed19f7437bd97d2e082569135dc6b
+- name: chatbot-service-test
+  newName: gcr.io/vdxl-mgmt-01/chatbot-service-test
+  newTag: e3f486693c076e4050b6b54dc3d5e6e9571b344f
 - name: firestore-backup
   newName: gcr.io/vdxl-mgmt-01/firestore-backup
   newTag: v0.1
+- name: fps-order-sync-service
+  newName: gcr.io/vdxl-mgmt-01/fps-order-sync-service
+  newTag: 4834705a3091c4adc5078e30af956565919ca804
 - name: gdpr-service
   newName: gcr.io/vdxl-mgmt-01/gdpr-service
   newTag: efbfd1f506ddc615360da6d1d5b9fcf6986b5652
@@ -75,9 +81,3 @@ images:
 - name: quality-pictures-service
   newName: gcr.io/vdxl-mgmt-01/quality-pictures-service
   newTag: fdaaacb3c140bc91e3f8b5dc7043a647f715b0c0
-- name: firestore-backup
-  newName: gcr.io/vdxl-mgmt-01/firestore-backup
-  newTag: v0.1
-- name: fps-order-sync-service
-  newName: gcr.io/vdxl-mgmt-01/fps-order-sync-service
-  newTag: 4834705a3091c4adc5078e30af956565919ca804
