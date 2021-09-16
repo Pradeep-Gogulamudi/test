@@ -5,7 +5,7 @@ resources:
   - sa.yaml
   - ingest-access.yaml
   - firestore-backups.yaml
-  - chatbot-service-test
+  - chatbot-service
   - gdpr-service
   - jira-service
   - nexus-portal

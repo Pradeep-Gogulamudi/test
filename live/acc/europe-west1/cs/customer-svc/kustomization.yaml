@@ -36,10 +36,10 @@ patches:
   target:
     kind: Deployment
     name: fps-order-sync-service
-- path: patches/chatbot-service-test.yaml
+- path: patches/chatbot-service.yaml
   target:
     kind: Deployment
-    name: chatbot-service-test
+    name: chatbot-service
 
 commonLabels:
   domain: customer-svc
@@ -47,8 +47,8 @@ commonLabels:
   region: europe-west1
 
 images:
-- name: chatbot-service-test
-  newName: gcr.io/vdxl-mgmt-01/chatbot-service-test
+- name: chatbot-service
+  newName: gcr.io/vdxl-mgmt-01/chatbot-service
   newTag: 5eaa6483319ed19f7437bd97d2e082569135dc6b
 - name: firestore-backup
   newName: gcr.io/vdxl-mgmt-01/firestore-backup
