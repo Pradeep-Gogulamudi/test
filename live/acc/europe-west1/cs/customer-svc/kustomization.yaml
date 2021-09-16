@@ -40,6 +40,10 @@ patches:
   target:
     kind: Deployment
     name: chatbot-service
+- path: patches/sap-service.yaml
+  target:
+    kind: Deployment
+    name: sap-service    
 
 commonLabels:
   domain: customer-svc
