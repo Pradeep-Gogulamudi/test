@@ -35,7 +35,7 @@ patches:
 - path: patches/s4hana-service.yaml
   target:
     kind: Deployment
-    name: s4hana-service
+    name: fps-order-sync-service
 - path: patches/chatbot-service.yaml
   target:
     kind: Deployment
@@ -68,10 +68,6 @@ patches:
   target:
     kind: Deployment
     name: fps-order-sync-service
-- path: patches/chatbot-service-test.yaml
-  target:
-    kind: Deployment
-    name: chatbot-service-test
 
 commonLabels:
   domain: customer-svc
@@ -103,9 +99,6 @@ images:
 - name: quality-pictures-service
   newName: gcr.io/vdxl-mgmt-01/quality-pictures-service
   newTag: fdaaacb3c140bc91e3f8b5dc7043a647f715b0c0
-- name: s4hana-service
-  newName: gcr.io/vdxl-mgmt-01/s4hana-service
-  newTag: 8ff1b7381164bc56c67564e4a0c797e54b86b94a
 - name: firestore-backup
   newName: gcr.io/vdxl-mgmt-01/firestore-backup
   newTag: v0.1
