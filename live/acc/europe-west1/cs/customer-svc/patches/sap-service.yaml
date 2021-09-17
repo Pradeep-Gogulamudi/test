@@ -11,6 +11,10 @@ spec:
             - name: config
               mountPath: "/app/config/acc.js"
               subPath: acc.js
+      hostAliases:
+        - ip: "10.249.233.10"
+          hostnames:
+            - "vxl-upg-01.woger.local"
       volumes:
         - name: config
           secret:
