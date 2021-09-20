@@ -5,7 +5,6 @@ nameSuffix: -test-bm-eu1
 resources:
 - sealed-secrets.yaml
 - cluster.yaml
-- b2b.yaml
 - b2b-couchbase.yaml
 - elastic.yaml
 - elastic-operator.yaml
