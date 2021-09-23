@@ -19,3 +19,8 @@ resources:
   - projects
 
 namespace: argocd
+patches:
+  - path: controller-patch.yaml
+    target:
+      kind: StatefulSet
+      name: argocd-application-controller

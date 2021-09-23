@@ -24,8 +24,3 @@
   value:
     - name: "ARGOCD_CONTROLLER_REPLICAS"
       value: "3"
-- op: add
-  path: /spec/template/spec/containers/0/resources/requests
-  value:
-    - name: "cpu"
-      value: "1.5"
