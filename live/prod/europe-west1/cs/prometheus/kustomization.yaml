@@ -27,5 +27,5 @@ generatorOptions:
 patches:
   - path: sa-patch.yaml
     target:
-      kind: Serviceaccount
+      kind: ServiceAccount
       name: prometheus
