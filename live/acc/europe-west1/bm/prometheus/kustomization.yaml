@@ -13,13 +13,13 @@ commonLabels:
 images:
   - name: thanos
     newName: thanosio/thanos
-    newTag: "v0.14.0"
+    newTag: "v0.23.1"
   - name: prometheus-server
     newName: prom/prometheus
     newTag: "v2.20.1"
   - name: node-exporter
     newName: prom/node-exporter
-    newTag: "v1.0.1"
+    newTag: "v1.2.2"
 
 generatorOptions:
   disableNameSuffixHash: true
