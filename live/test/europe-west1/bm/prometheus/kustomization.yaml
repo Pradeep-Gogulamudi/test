@@ -16,7 +16,7 @@ images:
     newTag: "v0.23.1"
   - name: prometheus-server
     newName: prom/prometheus
-    newTag: "v2.20.1"
+    newTag: "v2.30"
   - name: node-exporter
     newName: prom/node-exporter
     newTag: "v1.2.2"
