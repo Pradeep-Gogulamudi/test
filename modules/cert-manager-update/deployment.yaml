@@ -77,10 +77,6 @@ spec:
             - --v=2
             - --cluster-resource-namespace=$(POD_NAMESPACE)
             - --leader-election-namespace=kube-system
-            - --webhook-namespace=$(POD_NAMESPACE)
-            - --webhook-ca-secret=cert-manager-webhook-ca
-            - --webhook-serving-secret=cert-manager-webhook-tls
-            - --webhook-dns-names=cert-manager-webhook,cert-manager-webhook.cert-manager,cert-manager-webhook.cert-manager.svc
           ports:
             - containerPort: 9402
               protocol: TCP
