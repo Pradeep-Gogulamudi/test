@@ -1,9 +1,20 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
-- ../../../../../modules/cert-manager
-- clusterIssuer.yaml
+  - ../../../../../modules/cert-manager-update
+  - clusterIssuer.yaml
 
 commonLabels:
   env: test
   region: europe-west1
+
+images:
+  - name: "cert-manager-cainjector"
+    newName: "quay.io/jetstack/cert-manager-cainjector"
+    newTag: "v0.14.3"
+  - name: "cert-manager-controller"
+    newName: "quay.io/jetstack/cert-manager-controller"
+    newTag: "v0.14.3"
+  - name: "cert-manager-webhook"
+    newName: "quay.io/jetstack/cert-manager-webhook"
+    newTag: "v0.14.3"
