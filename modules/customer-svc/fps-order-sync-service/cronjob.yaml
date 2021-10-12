@@ -1,0 +1,25 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  labels: &labels
+    domain: customer-svc
+    app: fps-order-sync-job
+  name: fps-order-sync-job
+  namespace: customer-svc
+spec:
+  suspended: true
+  schedule: "0 7 * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+            - name: fps-order-sync-job
+              image: busybox
+              imagePullPolicy: IfNotPresent
+              command:
+                - curl
+                - -L
+                - -s
+                - http://fps-order-sync-service/orders/sync
+          restartPolicy: OnFailure
