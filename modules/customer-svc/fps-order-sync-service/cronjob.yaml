@@ -20,5 +20,5 @@ spec:
               command:
                 - wget
                 - --spider
-                - http://fps-order-sync-service/orders/sync
+                - http://fps-order-sync-service/v1/fps-order-sync/orders/sync
           restartPolicy: OnFailure
