@@ -97,7 +97,7 @@ commonLabels:
 images:
 - name: chatbot-service
   newName: gcr.io/vdxl-mgmt-01/chatbot-service
-  newTag: ca896288d8fe5193710be0e8020aac6f16b24f4c
+  newTag: 040df1b69c4572f737cb6e94cacf9a286025ae72
 - name: cs-couchbase-db-service
   newName: gcr.io/vdxl-mgmt-01/cs-couchbase-db-service
   newTag: v0.1
