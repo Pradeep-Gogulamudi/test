@@ -27,6 +27,10 @@ patches:
   target:
     kind: Deployment
     name: esb
+- path: patches/sales-offices-service.yaml
+  target:
+    kind: Deployment
+    name: sales-offices-service
 
 images:
 - name: esb
