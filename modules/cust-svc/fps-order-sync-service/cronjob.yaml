@@ -7,7 +7,6 @@ metadata:
   name: fps-order-sync-job
   namespace: customer-svc
 spec:
-  suspend: true
   schedule: "0 7 * * *"
   jobTemplate:
     spec:
