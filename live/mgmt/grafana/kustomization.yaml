@@ -25,6 +25,6 @@ commonLabels:
   region: europe-west1
 
 images:
-  - name: grafana/grafana
-    newName: docker.io/grafana/grafana
-    newTag: 8.2.3@sha256:e2f007ff6dce3116de380055f919f0b08f41b56a7bcc5940c3a7ef372211586c
+  - name: grafana
+    newName: registry.hub.docker.com/grafana/grafana
+    newTag: 8.2.3
