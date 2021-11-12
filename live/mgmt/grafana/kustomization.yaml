@@ -26,5 +26,5 @@ commonLabels:
 
 images:
   - name: grafana
-    newName: grafana/grafana
+    newName: registry.hub.docker.com/grafana/grafana
     newTag: 8.2.3
