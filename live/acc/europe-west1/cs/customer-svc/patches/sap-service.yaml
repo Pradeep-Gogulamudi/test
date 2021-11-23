@@ -15,6 +15,9 @@ spec:
         - ip: "10.249.233.10"
           hostnames:
             - "vxl-upg-01.woger.local"
+        - ip: "10.249.144.156"
+          hostnames:
+            - "ecq-pas-01.sapgcp.local"
       volumes:
         - name: config
           secret:
