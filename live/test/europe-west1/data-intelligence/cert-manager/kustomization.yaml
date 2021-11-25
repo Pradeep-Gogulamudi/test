@@ -7,3 +7,8 @@ resources:
 commonLabels:
   env: test
   region: europe-west1
+
+patches:
+  - path: deployment-patch.yaml
+    target:
+      kind: Deployment

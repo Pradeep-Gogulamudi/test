@@ -7,8 +7,3 @@ spec:
   type: LoadBalancer
   loadBalancerIP: "35.205.58.246"
   externalTrafficPolicy: Local
-  ports:
-    - protocol: TCP
-      port: 22
-      targetPort: 2022
-      name: sftp
