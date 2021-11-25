@@ -8,6 +8,9 @@ patches:
     target:
       kind: Service
       name: traefik-internal-ingress-service
+  - path: deployment-patch.yaml
+    target:
+      kind: Deployment
 
 commonLabels:
   env: test

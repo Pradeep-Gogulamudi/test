@@ -1,0 +1,10 @@
+spec:
+  template:
+    spec:
+      nodeSelector:
+        domain: mgmt-tools
+      tolerations:
+        - key: "mgmt"
+          operator: "Equal"
+          value: "true"
+          effect: "NoSchedule"
