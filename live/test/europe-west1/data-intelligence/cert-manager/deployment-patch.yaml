@@ -1,8 +1,12 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: not-important
 spec:
   template:
     spec:
       nodeSelector:
-        domain: mgmt-tools
+        name: mgmt-tools
       tolerations:
         - key: "mgmt"
           operator: "Equal"
