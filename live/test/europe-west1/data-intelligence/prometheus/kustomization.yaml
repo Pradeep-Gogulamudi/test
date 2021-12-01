@@ -34,7 +34,7 @@ patches:
       kind: Deployment
   - path: daemonset-patch.yaml
     target:
-      kind: Deployment
+      kind: DaemonSet
   - path: statefulset-patch.yaml
     target:
-      kind: Deployment
+      kind: StatefulSet
