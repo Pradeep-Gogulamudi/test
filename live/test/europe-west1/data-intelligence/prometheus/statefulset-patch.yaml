@@ -1,0 +1,14 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: not-important
+spec:
+  template:
+    spec:
+      nodeSelector:
+        node_pool: mgmt-tools-test
+      tolerations:
+        - key: "mgmt"
+          operator: "Equal"
+          value: "true"
+          effect: "NoSchedule"

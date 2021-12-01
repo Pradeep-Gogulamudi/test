@@ -1,0 +1,12 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: not-important
+spec:
+  template:
+    spec:
+      tolerations:
+        - key: "mgmt"
+          operator: "Equal"
+          value: "true"
+          effect: "NoSchedule"
