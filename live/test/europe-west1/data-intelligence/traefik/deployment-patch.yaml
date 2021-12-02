@@ -6,7 +6,7 @@ spec:
   template:
     spec:
       nodeSelector:
-        node_pool: mgmt-tools-test
+        node_pool: mgmt-tools
       tolerations:
         - key: "mgmt"
           operator: "Equal"
