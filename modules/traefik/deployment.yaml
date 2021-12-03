@@ -11,6 +11,11 @@ spec:
   selector:
     matchLabels:
       k8s-app: traefik-ingress-lb
+  strategy:
+      type: RollingUpdate
+      rollingUpdate:
+        maxSurge: 1
+        maxUnavailable: 1
   template:
     metadata:
       labels:
