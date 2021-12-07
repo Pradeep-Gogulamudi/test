@@ -16,10 +16,10 @@ spec:
   destinations:
     - namespace: "*"
       server: https://146.148.14.251
+    - namespace: "*"
+      server: https://35.205.227.187
     # - namespace: "*"
-    #   server: https://34.78.73.110 #ACC
-    # - namespace: "*"
-    #   server: https://35.187.126.30 #PROD
+    #   server: https://<PROD CLUSTER IP>
 
   # Deny all cluster-scoped resources from being created, except for Namespace
   clusterResourceWhitelist:

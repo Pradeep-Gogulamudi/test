@@ -1,0 +1,9 @@
+kind: Service
+apiVersion: v1
+metadata:
+  name: traefik-ingress-service
+  namespace: kube-system
+spec:
+  type: LoadBalancer
+  loadBalancerIP: "35.240.35.153"
+  externalTrafficPolicy: Local
