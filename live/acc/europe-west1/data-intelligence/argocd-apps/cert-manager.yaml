@@ -7,4 +7,4 @@ spec:
   destination:
     namespace: cert-manager
   source:
-    path: live/test/europe-west1/data-intelligence/cert-manager
+    path: live/acc/europe-west1/data-intelligence/cert-manager
