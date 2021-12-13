@@ -10,7 +10,7 @@ images:
     newTag: "5.2.0"
 
 commonLabels:
-  env: test
+  env: acc
   region: europe-west1
 
 patches:
