@@ -5,7 +5,7 @@ resources:
 - clusterIssuer.yaml
 
 commonLabels:
-  env: test
+  env: acc
   region: europe-west1
 
 patches:
