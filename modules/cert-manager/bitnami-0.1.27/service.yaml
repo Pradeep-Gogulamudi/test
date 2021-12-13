@@ -1,0 +1,45 @@
+---
+# Source: cert-manager/templates/controller/service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: cert-manager-controller-metrics
+  namespace: "cert-manager"
+  labels:
+    app.kubernetes.io/name: cert-manager
+    helm.sh/chart: cert-manager-0.1.27
+    app.kubernetes.io/instance: cert-manager
+    app.kubernetes.io/component: controller
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: cert-manager
+    app.kubernetes.io/instance: cert-manager
+    app.kubernetes.io/component: controller
+  ports:
+    - name: controller
+      port: 9402
+      protocol: TCP
+      targetPort: 9402
+---
+# Source: cert-manager/templates/webhook/service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: cert-manager-webhook
+  namespace: "cert-manager"
+  labels:
+    app.kubernetes.io/name: cert-manager
+    helm.sh/chart: cert-manager-0.1.27
+    app.kubernetes.io/instance: cert-manager
+    app.kubernetes.io/component: webhook
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: cert-manager
+    app.kubernetes.io/instance: cert-manager
+    app.kubernetes.io/component: webhook
+  ports:
+    - name: https
+      port: 443
+      targetPort: 10250

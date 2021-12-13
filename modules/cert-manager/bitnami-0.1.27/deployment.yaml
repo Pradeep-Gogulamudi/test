@@ -1,0 +1,256 @@
+---
+# Source: cert-manager/templates/cainjector/deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cert-manager-cainjector
+  namespace: "cert-manager"
+  labels:
+    app.kubernetes.io/name: cert-manager
+    helm.sh/chart: cert-manager-0.1.27
+    app.kubernetes.io/instance: cert-manager
+    app.kubernetes.io/component: cainjector
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: cert-manager
+      app.kubernetes.io/instance: cert-manager
+      app.kubernetes.io/component: cainjector
+  strategy:
+    rollingUpdate: {}
+    type: RollingUpdate
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: cert-manager
+        helm.sh/chart: cert-manager-0.1.27
+        app.kubernetes.io/instance: cert-manager
+        app.kubernetes.io/component: cainjector
+      annotations:
+    spec:
+      securityContext:
+        fsGroup: 1001
+      affinity:
+        podAffinity:
+
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - podAffinityTerm:
+                labelSelector:
+                  matchLabels:
+                    app.kubernetes.io/name: cert-manager
+                    app.kubernetes.io/instance: cert-manager
+                namespaces:
+                  - "default"
+                topologyKey: kubernetes.io/hostname
+              weight: 1
+        nodeAffinity:
+
+      initContainers:
+      serviceAccountName: cert-manager-cainjector
+      containers:
+        - name: cainjector
+          image: docker.io/bitnami/cainjector:1.6.1-debian-10-r26
+          imagePullPolicy: "IfNotPresent"
+          args:
+            - --v=2
+            - --leader-election-namespace=kube-system
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 1001
+          env:
+            - name: BITNAMI_DEBUG
+              value: "false"
+            - name: POD_NAMESPACE
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.namespace
+          envFrom:
+          resources:
+            limits: {}
+            requests: {}
+          volumeMounts:
+      volumes:
+---
+# Source: cert-manager/templates/controller/deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cert-manager-controller
+  namespace: "cert-manager"
+  labels:
+    app.kubernetes.io/name: cert-manager
+    helm.sh/chart: cert-manager-0.1.27
+    app.kubernetes.io/instance: cert-manager
+    app.kubernetes.io/component: controller
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: cert-manager
+      app.kubernetes.io/instance: cert-manager
+      app.kubernetes.io/component: controller
+  strategy:
+    rollingUpdate: {}
+    type: RollingUpdate
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: cert-manager
+        helm.sh/chart: cert-manager-0.1.27
+        app.kubernetes.io/instance: cert-manager
+        app.kubernetes.io/component: controller
+      annotations:
+        prometheus.io/path: /metrics
+        prometheus.io/port: "9402"
+        prometheus.io/scrape: "true"
+    spec:
+      securityContext:
+        fsGroup: 1001
+      affinity:
+        podAffinity:
+
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - podAffinityTerm:
+                labelSelector:
+                  matchLabels:
+                    app.kubernetes.io/name: cert-manager
+                    app.kubernetes.io/instance: cert-manager
+                namespaces:
+                  - "default"
+                topologyKey: kubernetes.io/hostname
+              weight: 1
+        nodeAffinity:
+
+      initContainers:
+      serviceAccountName: cert-manager-controller
+      containers:
+        - name: cert-manager
+          image: docker.io/bitnami/cert-manager:1.6.1-debian-10-r25
+          imagePullPolicy: "IfNotPresent"
+          args:
+            - --v=2
+            - --cluster-resource-namespace=$(POD_NAMESPACE)
+            - --leader-election-namespace=kube-system
+            - --acme-http01-solver-image=docker.io/bitnami/acmesolver:1.6.1-debian-10-r27
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 1001
+          env:
+            - name: BITNAMI_DEBUG
+              value: "false"
+            - name: POD_NAMESPACE
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.namespace
+          envFrom:
+          ports:
+            - protocol: TCP
+              containerPort: 9402
+          resources:
+            limits: {}
+            requests: {}
+          volumeMounts:
+      volumes:
+---
+# Source: cert-manager/templates/webhook/deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cert-manager-webhook
+  namespace: "cert-manager"
+  labels:
+    app.kubernetes.io/name: cert-manager
+    helm.sh/chart: cert-manager-0.1.27
+    app.kubernetes.io/instance: cert-manager
+    app.kubernetes.io/component: webhook
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: cert-manager
+      app.kubernetes.io/instance: cert-manager
+      app.kubernetes.io/component: webhook
+  strategy:
+    rollingUpdate: {}
+    type: RollingUpdate
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: cert-manager
+        helm.sh/chart: cert-manager-0.1.27
+        app.kubernetes.io/instance: cert-manager
+        app.kubernetes.io/component: webhook
+      annotations:
+    spec:
+      securityContext:
+        fsGroup: 1001
+      affinity:
+        podAffinity:
+
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - podAffinityTerm:
+                labelSelector:
+                  matchLabels:
+                    app.kubernetes.io/name: cert-manager
+                    app.kubernetes.io/instance: cert-manager
+                namespaces:
+                  - "default"
+                topologyKey: kubernetes.io/hostname
+              weight: 1
+        nodeAffinity:
+
+      initContainers:
+      serviceAccountName: cert-manager-webhook
+      containers:
+        - name: cert-manager-webhook
+          image: docker.io/bitnami/cert-manager-webhook:1.6.1-debian-10-r27
+          imagePullPolicy: "IfNotPresent"
+          args:
+            - --v=2
+            - --secure-port=10250
+            - --dynamic-serving-ca-secret-namespace=$(POD_NAMESPACE)
+            - --dynamic-serving-ca-secret-name=cert-manager-webhook-ca
+            - --dynamic-serving-dns-names=cert-manager-webhook,cert-manager-webhook.default,cert-manager-webhook.default.svc
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 1001
+          env:
+            - name: BITNAMI_DEBUG
+              value: "false"
+            - name: POD_NAMESPACE
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.namespace
+          envFrom:
+          ports:
+            - name: https
+              containerPort: 10250
+          livenessProbe:
+            httpGet:
+              path: /livez
+              scheme: HTTP
+              port: 6080
+            initialDelaySeconds: 60
+            periodSeconds: 10
+            timeoutSeconds: 1
+            successThreshold: 1
+            failureThreshold: 3
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 6080
+              scheme: HTTP
+            initialDelaySeconds: 5
+            periodSeconds: 5
+            timeoutSeconds: 1
+            successThreshold: 1
+            failureThreshold: 3
+          resources:
+            limits: {}
+            requests: {}
+          volumeMounts:
+      volumes:
