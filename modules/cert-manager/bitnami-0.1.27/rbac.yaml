@@ -6,7 +6,6 @@ metadata:
   name: cert-manager-cainjector
   labels:
     app.kubernetes.io/name: cert-manager
-    helm.sh/chart: cert-manager-0.1.27
     app.kubernetes.io/instance: cert-manager
     app.kubernetes.io/component: cainjector
 rules:
@@ -40,7 +39,6 @@ metadata:
   name: cert-manager-controller-controller-issuers
   labels:
     app.kubernetes.io/name: cert-manager
-    helm.sh/chart: cert-manager-0.1.27
     app.kubernetes.io/instance: cert-manager
     app.kubernetes.io/component: controller
 rules:
@@ -64,7 +62,6 @@ metadata:
   name: cert-manager-controller-controller-clusterissuers
   labels:
     app.kubernetes.io/name: cert-manager
-    helm.sh/chart: cert-manager-0.1.27
     app.kubernetes.io/instance: cert-manager
     app.kubernetes.io/component: controller
 rules:
@@ -88,7 +85,6 @@ metadata:
   name: cert-manager-controller-controller-certificates
   labels:
     app.kubernetes.io/name: cert-manager
-    helm.sh/chart: cert-manager-0.1.27
     app.kubernetes.io/instance: cert-manager
     app.kubernetes.io/component: controller
 rules:
@@ -125,7 +121,6 @@ metadata:
   name: cert-manager-controller-controller-orders
   labels:
     app.kubernetes.io/name: cert-manager
-    helm.sh/chart: cert-manager-0.1.27
     app.kubernetes.io/instance: cert-manager
     app.kubernetes.io/component: controller
 rules:
@@ -158,7 +153,6 @@ metadata:
   name: cert-manager-controller-controller-challenges
   labels:
     app.kubernetes.io/name: cert-manager
-    helm.sh/chart: cert-manager-0.1.27
     app.kubernetes.io/instance: cert-manager
     app.kubernetes.io/component: controller
 rules:
@@ -207,7 +201,6 @@ metadata:
   name: cert-manager-controller-controller-ingress-shim
   labels:
     app.kubernetes.io/name: cert-manager
-    helm.sh/chart: cert-manager-0.1.27
     app.kubernetes.io/instance: cert-manager
     app.kubernetes.io/component: controller
 rules:
@@ -235,7 +228,6 @@ metadata:
   name: cert-manager-controller-view
   labels:
     app.kubernetes.io/name: cert-manager
-    helm.sh/chart: cert-manager-0.1.27
     app.kubernetes.io/instance: cert-manager
     app.kubernetes.io/component: controller
 rules:
@@ -253,7 +245,6 @@ metadata:
   name: cert-manager-controller-edit
   labels:
     app.kubernetes.io/name: cert-manager
-    helm.sh/chart: cert-manager-0.1.27
     app.kubernetes.io/instance: cert-manager
     app.kubernetes.io/component: controller
 rules:
@@ -271,7 +262,6 @@ metadata:
   name: cert-manager-controller-controller-approve
   labels:
     app.kubernetes.io/name: cert-manager
-    helm.sh/chart: cert-manager-0.1.27
     app.kubernetes.io/instance: cert-manager
     app.kubernetes.io/component: cert-manager
 rules:
@@ -288,7 +278,6 @@ metadata:
   name: cert-manager-webhook-subjectaccessreviews
   labels:
     app.kubernetes.io/name: cert-manager
-    helm.sh/chart: cert-manager-0.1.27
     app.kubernetes.io/instance: cert-manager
     app.kubernetes.io/component: webhook
 rules:
@@ -303,7 +292,6 @@ metadata:
   name: cert-manager-cainjector
   labels:
     app.kubernetes.io/name: cert-manager
-    helm.sh/chart: cert-manager-0.1.27
     app.kubernetes.io/instance: cert-manager
     app.kubernetes.io/component: cainjector
 roleRef:
@@ -322,7 +310,6 @@ metadata:
   name: cert-manager-controller-controller-issuers
   labels:
     app.kubernetes.io/name: cert-manager
-    helm.sh/chart: cert-manager-0.1.27
     app.kubernetes.io/instance: cert-manager
     app.kubernetes.io/component: controller
 roleRef:
@@ -341,7 +328,6 @@ metadata:
   name: cert-manager-controller-controller-clusterissuers
   labels:
     app.kubernetes.io/name: cert-manager
-    helm.sh/chart: cert-manager-0.1.27
     app.kubernetes.io/instance: cert-manager
     app.kubernetes.io/component: controller
 roleRef:
@@ -360,7 +346,6 @@ metadata:
   name: cert-manager-controller-controller-certificates
   labels:
     app.kubernetes.io/name: cert-manager
-    helm.sh/chart: cert-manager-0.1.27
     app.kubernetes.io/instance: cert-manager
     app.kubernetes.io/component: controller
 roleRef:
@@ -379,7 +364,6 @@ metadata:
   name: cert-manager-controller-controller-orders
   labels:
     app.kubernetes.io/name: cert-manager
-    helm.sh/chart: cert-manager-0.1.27
     app.kubernetes.io/instance: cert-manager
     app.kubernetes.io/component: controller
 roleRef:
@@ -398,7 +382,6 @@ metadata:
   name: cert-manager-controller-controller-challenges
   labels:
     app.kubernetes.io/name: cert-manager
-    helm.sh/chart: cert-manager-0.1.27
     app.kubernetes.io/instance: cert-manager
     app.kubernetes.io/component: controller
 roleRef:
@@ -417,7 +400,6 @@ metadata:
   name: cert-manager-controller-controller-ingress-shim
   labels:
     app.kubernetes.io/name: cert-manager
-    helm.sh/chart: cert-manager-0.1.27
     app.kubernetes.io/instance: cert-manager
     app.kubernetes.io/component: controller
 roleRef:
@@ -436,7 +418,6 @@ metadata:
   name: cert-manager-controller-controller-approve
   labels:
     app.kubernetes.io/name: cert-manager
-    helm.sh/chart: cert-manager-0.1.27
     app.kubernetes.io/instance: cert-manager
     app.kubernetes.io/component: cert-manager
 roleRef:
@@ -455,7 +436,6 @@ metadata:
   name: cert-manager-webhook-subjectaccessreviews
   labels:
     app.kubernetes.io/name: cert-manager
-    helm.sh/chart: cert-manager-0.1.27
     app.kubernetes.io/instance: cert-manager
     app.kubernetes.io/component: webhook
 roleRef:
@@ -476,7 +456,6 @@ metadata:
   namespace: kube-system
   labels:
     app.kubernetes.io/name: cert-manager
-    helm.sh/chart: cert-manager-0.1.27
     app.kubernetes.io/instance: cert-manager
     app.kubernetes.io/component: cainjector
 rules:
@@ -507,7 +486,6 @@ metadata:
   namespace: kube-system
   labels:
     app.kubernetes.io/name: cert-manager
-    helm.sh/chart: cert-manager-0.1.27
     app.kubernetes.io/instance: cert-manager
     app.kubernetes.io/component: controller
 rules:
@@ -534,7 +512,6 @@ metadata:
   namespace: "cert-manager"
   labels:
     app.kubernetes.io/name: cert-manager
-    helm.sh/chart: cert-manager-0.1.27
     app.kubernetes.io/instance: cert-manager
     app.kubernetes.io/component: webhook
 rules:
@@ -555,7 +532,6 @@ metadata:
   namespace: kube-system
   labels:
     app.kubernetes.io/name: cert-manager
-    helm.sh/chart: cert-manager-0.1.27
     app.kubernetes.io/instance: cert-manager
     app.kubernetes.io/component: cainjector
 roleRef:
@@ -575,7 +551,6 @@ metadata:
   namespace: kube-system
   labels:
     app.kubernetes.io/name: cert-manager
-    helm.sh/chart: cert-manager-0.1.27
     app.kubernetes.io/instance: cert-manager
     app.kubernetes.io/component: controller
 roleRef:
@@ -596,7 +571,6 @@ metadata:
   namespace: "cert-manager"
   labels:
     app.kubernetes.io/name: cert-manager
-    helm.sh/chart: cert-manager-0.1.27
     app.kubernetes.io/instance: cert-manager
     app.kubernetes.io/component: webhook
 roleRef:

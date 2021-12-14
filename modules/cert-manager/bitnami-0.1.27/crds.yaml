@@ -8,7 +8,6 @@ metadata:
     cert-manager.io/inject-ca-from-secret: "default/cert-manager-webhook-ca"
   labels:
     app.kubernetes.io/name: cert-manager
-    helm.sh/chart: cert-manager-0.1.27
     app.kubernetes.io/instance: cert-manager
 spec:
   group: cert-manager.io
@@ -731,7 +730,6 @@ metadata:
     cert-manager.io/inject-ca-from-secret: "default/cert-manager-webhook-ca"
   labels:
     app.kubernetes.io/name: cert-manager
-    helm.sh/chart: cert-manager-0.1.27
     app.kubernetes.io/instance: cert-manager
 spec:
   group: cert-manager.io
@@ -1990,7 +1988,6 @@ metadata:
     cert-manager.io/inject-ca-from-secret: "default/cert-manager-webhook-ca"
   labels:
     app.kubernetes.io/name: cert-manager
-    helm.sh/chart: cert-manager-0.1.27
     app.kubernetes.io/instance: cert-manager
 spec:
   group: acme.cert-manager.io
@@ -5333,7 +5330,6 @@ metadata:
     cert-manager.io/inject-ca-from-secret: "default/cert-manager-webhook-ca"
   labels:
     app.kubernetes.io/name: cert-manager
-    helm.sh/chart: cert-manager-0.1.27
     app.kubernetes.io/instance: cert-manager
 spec:
   group: cert-manager.io
@@ -9529,7 +9525,6 @@ metadata:
     cert-manager.io/inject-ca-from-secret: "default/cert-manager-webhook-ca"
   labels:
     app.kubernetes.io/name: cert-manager
-    helm.sh/chart: cert-manager-0.1.27
     app.kubernetes.io/instance: cert-manager
 spec:
   group: cert-manager.io
@@ -13725,7 +13720,6 @@ metadata:
     cert-manager.io/inject-ca-from-secret: "default/cert-manager-webhook-ca"
   labels:
     app.kubernetes.io/name: cert-manager
-    helm.sh/chart: cert-manager-0.1.27
     app.kubernetes.io/instance: cert-manager
 spec:
   group: acme.cert-manager.io

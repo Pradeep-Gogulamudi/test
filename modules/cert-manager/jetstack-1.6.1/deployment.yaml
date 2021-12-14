@@ -11,7 +11,6 @@ metadata:
     app.kubernetes.io/instance: cert-manager
     app.kubernetes.io/component: "cainjector"
     app.kubernetes.io/version: "v1.6.1"
-    helm.sh/chart: cert-manager-v1.6.1
 spec:
   replicas: 1
   selector:
@@ -27,7 +26,6 @@ spec:
         app.kubernetes.io/instance: cert-manager
         app.kubernetes.io/component: "cainjector"
         app.kubernetes.io/version: "v1.6.1"
-        helm.sh/chart: cert-manager-v1.6.1
     spec:
       serviceAccountName: cert-manager-cainjector
       securityContext:
@@ -58,7 +56,6 @@ metadata:
     app.kubernetes.io/instance: cert-manager
     app.kubernetes.io/component: "controller"
     app.kubernetes.io/version: "v1.6.1"
-    helm.sh/chart: cert-manager-v1.6.1
 spec:
   replicas: 1
   selector:
@@ -74,7 +71,6 @@ spec:
         app.kubernetes.io/instance: cert-manager
         app.kubernetes.io/component: "controller"
         app.kubernetes.io/version: "v1.6.1"
-        helm.sh/chart: cert-manager-v1.6.1
       annotations:
         prometheus.io/path: "/metrics"
         prometheus.io/scrape: "true"
@@ -113,7 +109,6 @@ metadata:
     app.kubernetes.io/instance: cert-manager
     app.kubernetes.io/component: "webhook"
     app.kubernetes.io/version: "v1.6.1"
-    helm.sh/chart: cert-manager-v1.6.1
 spec:
   replicas: 1
   selector:
@@ -129,7 +124,6 @@ spec:
         app.kubernetes.io/instance: cert-manager
         app.kubernetes.io/component: "webhook"
         app.kubernetes.io/version: "v1.6.1"
-        helm.sh/chart: cert-manager-v1.6.1
     spec:
       serviceAccountName: cert-manager-webhook
       securityContext:
