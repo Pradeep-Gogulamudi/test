@@ -12,7 +12,7 @@ helm repo update
 
 Use `jetstack/cert-manager` for the chart identifier
 
-## Chart version == 1.6.1
+#### Chart version == 1.6.1
 
 ---
 
@@ -21,6 +21,8 @@ Use `jetstack/cert-manager` for the chart identifier
 In order to generate a compatible version of the manifests required to start a running `cert-manager` service, a donar Helm chart is used to render base manifests.
 The manifests produced are then altered to work with the target envionrments using kustomise.
 A `kustomization.yaml` file is created to provide the resource mainifesets expected to be included in an application.
+
+---
 
 ### Generate the base manifests
 
@@ -38,3 +40,10 @@ Breakdown the content of the manifests.yaml output into separate files that cont
 +   sa (service accounts)
 +   service (services)
 +   ns (kubernetes namespace)
+
+---
+
+### Useful Links
+
++   <https://cert-manager.io/docs/installation/upgrading/remove-deprecated-apis/>
++   <https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definition-versioning/#upgrade-existing-objects-to-a-new-stored-version>
