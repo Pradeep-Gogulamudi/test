@@ -1,72 +1,103 @@
 ---
-kind: Deployment
 apiVersion: apps/v1
+kind: Deployment
 metadata:
   name: traefik-ingress-controller
   namespace: kube-system
   labels:
-    k8s-app: traefik-ingress-lb
+    app.kubernetes.io/name: traefik
+    app.kubernetes.io/instance: traefik
+  annotations:
 spec:
-  replicas: 3
+  replicas: 1
   selector:
     matchLabels:
-      k8s-app: traefik-ingress-lb
+      app.kubernetes.io/name: traefik
+      app.kubernetes.io/instance: traefik
   strategy:
-      type: RollingUpdate
-      rollingUpdate:
-        maxSurge: 1
-        maxUnavailable: 1
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 1
   template:
     metadata:
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/path: "/metrics"
+        prometheus.io/port: "9100"
       labels:
-        k8s-app: traefik-ingress-lb
-        name: traefik-ingress-lb
+        app.kubernetes.io/name: traefik
+        app.kubernetes.io/instance: traefik
     spec:
-      affinity:
-        podAntiAffinity:
-          preferredDuringSchedulingIgnoredDuringExecution:
-            - weight: 50
-              podAffinityTerm:
-                labelSelector:
-                  matchExpressions:
-                    - key: k8s-app
-                      operator: In
-                      values:
-                        - traefik-ingress-lb
-                topologyKey: failure-domain.beta.kubernetes.io/zone
       serviceAccountName: traefik-ingress-controller
       terminationGracePeriodSeconds: 60
+      hostNetwork: false
       containers:
-        - image: traefik:v2.2
-          name: traefik-ingress-lb
+        - image: "traefik:2.5.4"
+          imagePullPolicy: IfNotPresent
+          name: traefik-ingress-controller
           resources:
-            requests:
-              cpu: 250m
-              memory: "256Mi"
+          readinessProbe:
+            httpGet:
+              path: /ping
+              port: 9000
+            failureThreshold: 1
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: /ping
+              port: 9000
+            failureThreshold: 3
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 2
           ports:
-            - name: web
-              containerPort: 80
-            - name: websecure
-              containerPort: 443
-            - name: admin
-              containerPort: 8080
-            - name: metrics
-              containerPort: 8888
-              hostPort: 8888
+            - name: "metrics"
+              containerPort: 9100
+              protocol: "TCP"
+            - name: "traefik"
+              containerPort: 9000
+              protocol: "TCP"
+            - name: "web"
+              containerPort: 8000
+              protocol: "TCP"
+            - name: "websecure"
+              containerPort: 8443
+              protocol: "TCP"
+          securityContext:
+            capabilities:
+              drop:
+                - ALL
+            readOnlyRootFilesystem: true
+            runAsGroup: 65532
+            runAsNonRoot: true
+            runAsUser: 65532
+          volumeMounts:
+            - name: data
+              mountPath: /data
+            - name: tmp
+              mountPath: /tmp
           args:
-            - --api
-            - --api.dashboard=true
-            - --ping
-            - --accesslog
-            - --providers.kubernetescrd
-            - --entrypoints.web.address=:80
-            - --entrypoints.websecure.address=:443
-            - --entrypoints.websecure.http.tls=true
-            - --providers.kubernetesIngress
-            - --serverstransport.insecureskipverify=true
-            - --metrics=true
-            - --metrics.prometheus=true
-            - --entrypoints.metrics.address=:8888
-            - --metrics.prometheus.entrypoint=metrics
-            - --metrics.prometheus.addEntryPointsLabels=true
-            - --metrics.prometheus.addServicesLabels=true
+            - "--global.checknewversion"
+            - "--global.sendanonymoususage"
+            - "--entryPoints.metrics.address=:9100/tcp"
+            - "--entryPoints.traefik.address=:9000/tcp"
+            - "--entryPoints.web.address=:8000/tcp"
+            - "--entryPoints.websecure.address=:8443/tcp"
+            - "--api.dashboard=true"
+            - "--ping=true"
+            - "--metrics.prometheus=true"
+            - "--metrics.prometheus.entrypoint=metrics"
+            - "--providers.kubernetescrd"
+            - "--providers.kubernetesingress"
+      volumes:
+        - name: data
+          emptyDir: {}
+        - name: tmp
+          emptyDir: {}
+      securityContext:
+        fsGroup: 65532

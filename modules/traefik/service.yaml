@@ -1,21 +1,32 @@
-kind: Service
+---
 apiVersion: v1
+kind: List
 metadata:
-  name: traefik-ingress-service
+  name: traefik-ingress-controller
   namespace: kube-system
-spec:
-  selector:
-    k8s-app: traefik-ingress-lb
-  ports:
-    - protocol: TCP
-      port: 80
-      name: web
-    - protocol: TCP
-      port: 443
-      name: websecure
-    - protocol: TCP
-      port: 8080
-      name: admin
+items:
+  - apiVersion: v1
+    kind: Service
+    metadata:
+      name: traefik-ingress-controller
+      labels:
+        app.kubernetes.io/name: traefik
+        app.kubernetes.io/instance: traefik
+      annotations:
+    spec:
+      type: LoadBalancer
+      selector:
+        app.kubernetes.io/name: traefik
+        app.kubernetes.io/instance: traefik
+      ports:
+        - port: 80
+          name: web
+          targetPort: "web"
+          protocol: "TCP"
+        - port: 443
+          name: websecure
+          targetPort: "websecure"
+          protocol: "TCP"
 ---
 apiVersion: v1
 kind: Service
@@ -24,11 +35,12 @@ metadata:
   namespace: kube-system
 spec:
   selector:
-    k8s-app: traefik-ingress-lb
+    app.kubernetes.io/name: traefik
+    app.kubernetes.io/instance: traefik
   ports:
     - name: web
       port: 80
-      targetPort: 8080
+      targetPort: 9000
 ---
 apiVersion: v1
 kind: Service
@@ -40,8 +52,9 @@ metadata:
     prometheus.io/port: "8888"
 spec:
   selector:
-    k8s-app: traefik-ingress-lb
+    app.kubernetes.io/name: traefik
+    app.kubernetes.io/instance: traefik
   ports:
     - name: metrics
       port: 8888
-      targetPort: 8888
+      targetPort: 9100
