@@ -9,7 +9,7 @@ metadata:
   labels:
     app: "cert-manager"
     app.kubernetes.io/name: "cert-manager"
-    app.kubernetes.io/instance: "RELEASE-NAME"
+    app.kubernetes.io/instance: "cert-manager"
     # Generated labels
     app.kubernetes.io/version: "v1.6.1"
 spec:
@@ -737,7 +737,7 @@ metadata:
   labels:
     app: "cert-manager"
     app.kubernetes.io/name: "cert-manager"
-    app.kubernetes.io/instance: "RELEASE-NAME"
+    app.kubernetes.io/instance: "cert-manager"
     # Generated labels
     app.kubernetes.io/version: "v1.6.1"
 spec:
@@ -2058,7 +2058,7 @@ metadata:
   labels:
     app: "cert-manager"
     app.kubernetes.io/name: "cert-manager"
-    app.kubernetes.io/instance: "RELEASE-NAME"
+    app.kubernetes.io/instance: "cert-manager"
     # Generated labels
     app.kubernetes.io/version: "v1.6.1"
 spec:
@@ -5990,7 +5990,7 @@ metadata:
   labels:
     app: "cert-manager"
     app.kubernetes.io/name: "cert-manager"
-    app.kubernetes.io/instance: "RELEASE-NAME"
+    app.kubernetes.io/instance: "cert-manager"
     # Generated labels
     app.kubernetes.io/version: "v1.6.1"
 spec:
@@ -10771,7 +10771,7 @@ metadata:
   labels:
     app: "cert-manager"
     app.kubernetes.io/name: "cert-manager"
-    app.kubernetes.io/instance: "RELEASE-NAME"
+    app.kubernetes.io/instance: "cert-manager"
     # Generated labels
     app.kubernetes.io/version: "v1.6.1"
 spec:
@@ -15552,7 +15552,7 @@ metadata:
   labels:
     app: "cert-manager"
     app.kubernetes.io/name: "cert-manager"
-    app.kubernetes.io/instance: "RELEASE-NAME"
+    app.kubernetes.io/instance: "cert-manager"
     # Generated labels
     app.kubernetes.io/version: "v1.6.1"
 spec:
