@@ -28,7 +28,7 @@ A `kustomization.yaml` file is created to provide the resource mainifesets expec
 Starting with generating the output of the following command:
 
 ```bash
-helm template traefik/traefik --set installCRDs=true > manifests.yaml
+helm template traefik/traefik --include-crds --version 10.7.1 > manifests.yaml
 ```
 
 Breakdown the content of the manifests.yaml output into separate files that contain resource definitions for specific types.
