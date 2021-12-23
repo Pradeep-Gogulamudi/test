@@ -10,6 +10,7 @@ resources:
   - traefik-internal.yaml
   - prometheus.yaml
   - customer-svc.yaml
+  - couchbase.yaml
 
 patches:
   - target:
