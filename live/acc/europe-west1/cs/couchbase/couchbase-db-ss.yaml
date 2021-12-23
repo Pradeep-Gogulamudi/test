@@ -1,0 +1,15 @@
+apiVersion: bitnami.com/v1alpha1
+kind: SealedSecret
+metadata:
+  creationTimestamp: null
+  name: couchbase-db-secrets
+  namespace: couchbase
+spec:
+  encryptedData:
+    couchbase-password: AgCRALE14AUZALhF78GBnyYLu4TO5WIKpwQ0RRyvlTxC4H+YvLrgdZo+SSh+fzLYduct1nCOQeFNpNhi0PtpPA7CVMzfh6Hl6lyIRaOze2/r7md2AUVY4yFto/jekLU3ss6CijsHn4l3DGqaBaQvmS/0e6ksbRHVmhaoXQdPtvlacCZRqN6IFUOAf23NLhpBbUtj/dEAs3GTblQ6/0ymIYrp1IfhkJgIQW6EO0oj/VVXAvZFEbum7mz1oAl1BFh+vn4EvOvTjnbdJxZtVLTHS+KiGmpiJC92hiRXjqd0+2a4jW8X/1IlhyJ147cZX+tTQ0h2/prB7wsRlCjIiraYkYAZC2jDNYrXUBrCKYcW79VwxodPvg+HuxujXpM5SXGWWof/f0fsU8ll9h0Ej8iuXZq+z+it8fOceqki7ZCOeoZTv+IHdwvhLptqCFcIHOceNeVDbVDH7dmkpcYuh8hNUbEvLlx1GhFa2WOuMK2h/5cpHKnOK9+j6pmvTl0fTI5aqDMfgj+SIxI9AxD61mEAvT7cqRLehZRtfPM6pn3jSMYnMzYGi31zQOjkYc8p/Sde+wYTaZoZbLhx19CplDG3lqKiK6PsEYowhx9g+8NrGqPpOHl17xTj95nhURPf/dbTfakbrK+kv2aKbUWYJD5QHBNt2uztQjFu9P38sqpYaEW9SkGsfOb1ZK3CyfxHuWm3ojXceN5H6Q2qON8=
+  template:
+    metadata:
+      creationTimestamp: null
+      name: couchbase-db-secrets
+      namespace: b2b-couchbase
+status: {}
