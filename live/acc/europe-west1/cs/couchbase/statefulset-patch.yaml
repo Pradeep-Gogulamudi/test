@@ -11,3 +11,6 @@ spec:
       spec:
         storageClassName: acc-pd-ssd
         accessModes: ["ReadWriteOnce"]
+        resources:
+          requests:
+            storage: 5Gi
