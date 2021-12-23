@@ -10,3 +10,4 @@ spec:
         namespace: couchbase
       spec:
         storageClassName: acc-pd-ssd
+        accessModes: ["ReadWriteOnce"]
