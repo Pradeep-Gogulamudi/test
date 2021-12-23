@@ -1,0 +1,13 @@
+apiVersion: "policy/v1beta1"
+kind: PodDisruptionBudget
+metadata:
+  name: user-data-couchbase-service
+  namespace: customer-svc
+  labels:
+    app: user-data-couchbase-service
+
+spec:
+  selector:
+    matchLabels:
+      app: user-data-couchbase-service
+  maxUnavailable: 1
