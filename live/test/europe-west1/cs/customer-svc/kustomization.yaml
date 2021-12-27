@@ -133,7 +133,7 @@ images:
   newTag: test-b49f707f5dd165b6767e1eb3a242080d4ea68fb1
 - name: nexus-service
   newName: gcr.io/vdxl-mgmt-01/nexus-service
-  newTag: 8ab62fdfacdbcbb3d9305d688546729cc36bc5ee
+  newTag: 8d1fb17aefe41ad1c8ff7ff0b3f1bd7cabd24c2d
 - name: oauth-service
   newName: gcr.io/vdxl-mgmt-01/oauth-service
   newTag: 514a2705395a785bb24e27152c1f2965bbd7b283
