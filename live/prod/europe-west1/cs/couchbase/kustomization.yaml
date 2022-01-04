@@ -1,0 +1,26 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../../../../modules/cs-couchbase
+  - secrets
+  - ingress.yaml
+
+commonLabels:
+  domain: databases
+  env: prod
+  region: europe-west1
+
+patches:
+  - path: sa-patch.yaml
+    target:
+      kind: ServiceAccount
+      name: cb-backups
+  - path: statefulset-patch.yaml
+    target:
+      kind: StatefulSet
+      name: couchbase-db
+
+images:
+  - name: cs-couchbase
+    newName: gcr.io/vdxl-mgmt-01/cs-couchbase
+    newTag: "6.6.0"
