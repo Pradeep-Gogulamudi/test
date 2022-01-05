@@ -1,0 +1,16 @@
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: couchbase-db
+spec:
+  volumeClaimTemplates:
+    - metadata:
+        name: couchbase-db-data
+        namespace: couchbase
+      spec:
+        storageClassName: prod-pd-ssd
+        accessModes: ["ReadWriteOnce"]
+        resources:
+          requests:
+            storage: 5Gi

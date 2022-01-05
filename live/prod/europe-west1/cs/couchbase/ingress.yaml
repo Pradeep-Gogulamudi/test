@@ -1,0 +1,53 @@
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: cs-couchbase-http
+  namespace: couchbase
+spec:
+  entryPoints:
+    - web
+  routes:
+    - kind: Rule
+      match: Host(`customer-services-prod.vidaxl.org`) && PathPrefix(`/`)
+      middlewares:
+        - name: https-only
+          namespace: default
+      services:
+        - name: couchbase-ui
+          port: 80
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: cs-couchbase
+  namespace: couchbase
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - kind: Rule
+      match: Host(`customer-services-prod.vidaxl.org`) && PathPrefix(`/`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: couchbase-ui
+          port: 80
+          passHostHeader: true
+  tls:
+    secretName: cs-couchbase-cert
+---
+apiVersion: cert-manager.io/v1alpha2
+kind: Certificate
+metadata:
+  name: cs-couchbase-cert
+  namespace: couchbase
+spec:
+  secretName: cs-couchbase-cert
+  issuerRef:
+    name: letsencrypt-prod
+    kind: ClusterIssuer
+  commonName: customer-services-prod.vidaxl.org
+  dnsNames:
+    - customer-services-prod.vidaxl.org
