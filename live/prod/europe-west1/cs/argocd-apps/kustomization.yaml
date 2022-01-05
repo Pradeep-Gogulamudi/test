@@ -5,6 +5,7 @@ nameSuffix: -prod-cs-eu1
 resources:
   - external-secrets.yaml
   - cluster.yaml
+  - couchbase.yaml
   - traefik.yaml
   - cert-manager.yaml
   - traefik-internal.yaml
