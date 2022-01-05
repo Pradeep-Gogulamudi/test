@@ -14,7 +14,7 @@ patches:
   - path: sa-patch.yaml
     target:
       kind: ServiceAccount
-      name: cb-backups
+      name: couchbase
   - path: statefulset-patch.yaml
     target:
       kind: StatefulSet
