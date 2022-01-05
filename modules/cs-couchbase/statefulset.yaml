@@ -151,12 +151,7 @@ spec:
           configMap:
             name: nginx-conf
       nodeSelector:
-        domain: databases
-      tolerations:
-        - key: "databases"
-          operator: "Equal"
-          value: "true"
-          effect: "NoSchedule"      
+        domain: databases    
   volumeClaimTemplates:
     - metadata:
         name: couchbase-db-data

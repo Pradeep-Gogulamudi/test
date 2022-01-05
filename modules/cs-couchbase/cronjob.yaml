@@ -12,7 +12,7 @@ spec:
       ttlSecondsAfterFinished: 0
       template:
         spec:
-          serviceAccountName: couchbase
+          serviceAccountName: cb-backups
           containers:
             - name: couchbase-bkup
               image: gcr.io/vdxl-mgmt-01/couchbasebkup:6.5.0
