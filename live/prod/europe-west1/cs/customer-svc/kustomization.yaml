@@ -87,7 +87,7 @@ images:
   newTag: fdaaacb3c140bc91e3f8b5dc7043a647f715b0c0
 - name: sap-service
   newName: gcr.io/vdxl-mgmt-01/sap-service
-  newTag: 3ed1e46d9495885ce62fca90025fad2362414d6d
+  newTag: ec56970df084cc161c62ae93c2831a7d462a2fe0
 - name: user-data-couchbase-service
   newName: gcr.io/vdxl-mgmt-01/user-data-couchbase-service
   newTag: 96fe14a041b396d32a7c33d708dcc17339282171
