@@ -85,6 +85,9 @@ images:
 - name: quality-pictures-service
   newName: gcr.io/vdxl-mgmt-01/quality-pictures-service
   newTag: fdaaacb3c140bc91e3f8b5dc7043a647f715b0c0
+- name: s4hana-service
+  newName: gcr.io/vdxl-mgmt-01/s4hana-service
+  newTag: 644446c53d1a5de08df20c3f2b7b5e31817e0d58
 - name: sap-service
   newName: gcr.io/vdxl-mgmt-01/sap-service
   newTag: ec56970df084cc161c62ae93c2831a7d462a2fe0
