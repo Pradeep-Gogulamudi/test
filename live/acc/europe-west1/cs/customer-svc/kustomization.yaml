@@ -74,7 +74,7 @@ images:
   newTag: acc-c2f3d03479f8bc69b4822bde565f82ffa9e2ced8
 - name: nexus-service
   newName: gcr.io/vdxl-mgmt-01/nexus-service
-  newTag: eaeb291e01d92e7ce2171ff46fea5504f3dcbcc9
+  newTag: a560ae20634dd021a3eeae985b0bf813c86d5add
 - name: order-service
   newName: gcr.io/vdxl-mgmt-01/order-service
   newTag: a3943560139e3ce2150fe06a3245fea05ab17fe9
