@@ -27,7 +27,7 @@ generatorOptions:
 images:
   - name: atlantis
     newName: gcr.io/vdxl-mgmt-01/atlantis-tg
-    newTag: v0.15.0-0.23.40
+    newTag: v0.17.0-0.28.24
 
 patches:
   - path: serviceaccount-patch.yaml
