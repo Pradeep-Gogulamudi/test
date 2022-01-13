@@ -19,14 +19,14 @@
             "plan": {
                 "steps": [
                     {
-                        "run": "terragrunt run-all plan --terragrunt-non-interactive -no-color -out $PLANFILE"
+                        "run": "terragrunt run-all plan --terragrunt-non-interactive -no-color -out ./tg_plan"
                     }
                 ]
             },
             "apply": {
                 "steps": [
                     {
-                        "run": "terragrunt run-all apply --terragrunt-non-interactive -no-color"
+                        "run": "terragrunt run-all apply --terragrunt-non-interactive -no-color ./tg_plan"
                     }
                 ]
             }
