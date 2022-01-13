@@ -19,26 +19,14 @@
             "plan": {
                 "steps": [
                     {
-                        "env": {
-                            "name": "PLANFILE",
-                            "command": "echo `pwd`/.tg_plan"
-                        }
-                    },
-                    {
-                        "run": "terragrunt run-all plan --terragrunt-non-interactive -no-color -out $PLANFILE"
+                        "run": "terragrunt run-all plan --terragrunt-non-interactive -no-color -out ./.tg_planfile"
                     }
                 ]
             },
             "apply": {
                 "steps": [
                     {
-                        "env": {
-                            "name": "PLANFILE",
-                            "command": "echo `pwd`/.tg_plan"
-                        }
-                    },
-                    {
-                        "run": "terragrunt run-all apply --terragrunt-non-interactive -no-color $PLANFILE"
+                        "run": "terragrunt run-all apply --terragrunt-non-interactive -no-color ./.tg_planfile"
                     }
                 ]
             }
