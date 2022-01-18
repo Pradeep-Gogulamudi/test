@@ -53,7 +53,7 @@ spec:
       name: tls13
 ---
 # Certificates for svc
-apiVersion: cert-manager.io/v1alpha2
+apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata:
   name: nexusingress
