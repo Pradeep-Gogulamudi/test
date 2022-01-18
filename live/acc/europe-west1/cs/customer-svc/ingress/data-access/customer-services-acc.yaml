@@ -1,17 +1,17 @@
 ---
-apiVersion: cert-manager.io/v1alpha2
+apiVersion: cert-manager.io/v1
 kind: Certificate
-metadata: 
+metadata:
   name: customer-services-cert
   namespace: customer-svc
 spec:
   secretName: customer-services-cert
-  issuerRef: 
+  issuerRef:
     name: letsencrypt-prod
     kind: ClusterIssuer
   commonName: customer-services-acc.vidaxl.org
   dnsNames:
-  - customer-services-acc.vidaxl.org
+    - customer-services-acc.vidaxl.org
 ---
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
@@ -20,15 +20,15 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-  - web
+    - web
   routes:
-  - kind: Rule
-    match: Host(`customer-services-acc.vidaxl.org`) && PathPrefix(`/chatbot-service`)
-    middlewares:
-    - name: https-only
-      namespace: default
-    - name: ipwhitelist
-      namespace: default
+    - kind: Rule
+      match: Host(`customer-services-acc.vidaxl.org`) && PathPrefix(`/chatbot-service`)
+      middlewares:
+        - name: https-only
+          namespace: default
+        - name: ipwhitelist
+          namespace: default
 ---
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
@@ -37,22 +37,22 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-  - websecure
+    - websecure
   routes:
-  - kind: Rule
-    match: Host(`customer-services-acc.vidaxl.org`) && PathPrefix(`/chatbot-service`)
-    middlewares:
-    - name: chatbot-service-rewrite
-    - name: ipwhitelist
-      namespace: default
-    namespace: customer-svc
-    services:
-    - name: chatbot-service
-      passHostHeader: true
-      port: 80
-    secretName: customer-services-cert
-    options:
-      name: tls13
+    - kind: Rule
+      match: Host(`customer-services-acc.vidaxl.org`) && PathPrefix(`/chatbot-service`)
+      middlewares:
+        - name: chatbot-service-rewrite
+        - name: ipwhitelist
+          namespace: default
+      namespace: customer-svc
+      services:
+        - name: chatbot-service
+          passHostHeader: true
+          port: 80
+      secretName: customer-services-cert
+      options:
+        name: tls13
 ---
 apiVersion: traefik.containo.us/v1alpha1
 kind: Middleware
@@ -71,15 +71,15 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-  - web
+    - web
   routes:
-  - kind: Rule
-    match: Host(`customer-services-acc.vidaxl.org`) && PathPrefix(`/fps-order-sync-service`)
-    middlewares:
-    - name: https-only
-      namespace: default
-    - name: ipwhitelist
-      namespace: default
+    - kind: Rule
+      match: Host(`customer-services-acc.vidaxl.org`) && PathPrefix(`/fps-order-sync-service`)
+      middlewares:
+        - name: https-only
+          namespace: default
+        - name: ipwhitelist
+          namespace: default
 ---
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
@@ -88,22 +88,22 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-  - websecure
+    - websecure
   routes:
-  - kind: Rule
-    match: Host(`customer-services-acc.vidaxl.org`) && PathPrefix(`/fps-order-sync-service`)
-    middlewares:
-    - name: fps-order-sync-service-rewrite
-    - name: ipwhitelist
-      namespace: default
-    namespace: customer-svc
-    services:
-    - name: fps-order-sync-service
-      passHostHeader: true
-      port: 80
-    secretName: customer-services-cert
-    options:
-      name: tls13
+    - kind: Rule
+      match: Host(`customer-services-acc.vidaxl.org`) && PathPrefix(`/fps-order-sync-service`)
+      middlewares:
+        - name: fps-order-sync-service-rewrite
+        - name: ipwhitelist
+          namespace: default
+      namespace: customer-svc
+      services:
+        - name: fps-order-sync-service
+          passHostHeader: true
+          port: 80
+      secretName: customer-services-cert
+      options:
+        name: tls13
 ---
 apiVersion: traefik.containo.us/v1alpha1
 kind: Middleware
@@ -122,15 +122,15 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-  - web
+    - web
   routes:
-  - kind: Rule
-    match: Host(`customer-services-acc.vidaxl.org`) && PathPrefix(`/quality-pictures-service`)
-    middlewares:
-    - name: https-only
-      namespace: default
-    - name: ipwhitelist
-      namespace: default
+    - kind: Rule
+      match: Host(`customer-services-acc.vidaxl.org`) && PathPrefix(`/quality-pictures-service`)
+      middlewares:
+        - name: https-only
+          namespace: default
+        - name: ipwhitelist
+          namespace: default
 ---
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
@@ -139,22 +139,22 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-  - websecure
+    - websecure
   routes:
-  - kind: Rule
-    match: Host(`customer-services-acc.vidaxl.org`) && PathPrefix(`/quality-pictures-service`)
-    middlewares:
-    - name: quality-pictures-service-rewrite
-    - name: ipwhitelist
-      namespace: default
-    namespace: customer-svc
-    services:
-    - name: quality-pictures-service
-      passHostHeader: true
-      port: 80
-    secretName: customer-services-cert
-    options:
-      name: tls13
+    - kind: Rule
+      match: Host(`customer-services-acc.vidaxl.org`) && PathPrefix(`/quality-pictures-service`)
+      middlewares:
+        - name: quality-pictures-service-rewrite
+        - name: ipwhitelist
+          namespace: default
+      namespace: customer-svc
+      services:
+        - name: quality-pictures-service
+          passHostHeader: true
+          port: 80
+      secretName: customer-services-cert
+      options:
+        name: tls13
 ---
 apiVersion: traefik.containo.us/v1alpha1
 kind: Middleware
