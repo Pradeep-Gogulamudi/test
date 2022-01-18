@@ -38,7 +38,7 @@ spec:
   tls:
     secretName: cs-couchbase-cert
 ---
-apiVersion: cert-manager.io/v1alpha2
+apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata:
   name: cs-couchbase-cert

@@ -43,7 +43,7 @@ spec:
     options:
       name: tls13
 ---
-apiVersion: cert-manager.io/v1alpha2
+apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata:
   name: customer-svc-reviews-service-ingress
@@ -101,7 +101,7 @@ spec:
     options:
       name: tls13
 ---
-apiVersion: cert-manager.io/v1alpha2
+apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata:
   name: sap-service-ingress
@@ -159,7 +159,7 @@ spec:
     options:
       name: tls13
 ---
-apiVersion: cert-manager.io/v1alpha2
+apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata:
   name: elasticsearch-db-service-ingress
@@ -217,7 +217,7 @@ spec:
     options:
       name: tls13
 ---
-apiVersion: cert-manager.io/v1alpha2
+apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata:
   name: myvidaxl-couchbase-service-ingress
@@ -275,7 +275,7 @@ spec:
     options:
       name: tls13
 ---
-apiVersion: cert-manager.io/v1alpha2
+apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata:
   name: user-data-couchbase-service-ingress
@@ -333,7 +333,7 @@ spec:
     options:
       name: tls13
 ---
-apiVersion: cert-manager.io/v1alpha2
+apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata:
   name: order-service-ingress
@@ -346,4 +346,3 @@ spec:
   commonName: order-service-acc.vidaxl.org
   dnsNames:
     - order-service-acc.vidaxl.org
-...
