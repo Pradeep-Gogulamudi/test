@@ -3,7 +3,6 @@ kind: Kustomization
 resources:
   - ../../../../../modules/cs-couchbase
   - secrets
-  - ingress.yaml
 
 commonLabels:
   domain: databases

@@ -176,64 +176,6 @@ spec:
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
-  name: myvidaxl-couchbase-service-http
-  namespace: customer-svc
-spec:
-  entryPoints:
-    - web
-  routes:
-    - kind: Rule
-      match: Host(`myvidaxl-couchbase-service-acc.vidaxl.org`) && PathPrefix(`/`)
-      middlewares:
-        - name: https-only
-          namespace: default
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: myvidaxl-couchbase-service
-          passHostHeader: true
-          port: 80
----
-apiVersion: traefik.containo.us/v1alpha1
-kind: IngressRoute
-metadata:
-  name: myvidaxl-couchbase-service
-  namespace: customer-svc
-spec:
-  entryPoints:
-    - websecure
-  routes:
-    - kind: Rule
-      match: Host(`myvidaxl-couchbase-service-acc.vidaxl.org`) && PathPrefix(`/`)
-      middlewares:
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: myvidaxl-couchbase-db-service
-          passHostHeader: true
-          port: 80
-  tls:
-    secretName: myvidaxl-couchbase-service-ingress
-    options:
-      name: tls13
----
-apiVersion: cert-manager.io/v1
-kind: Certificate
-metadata:
-  name: myvidaxl-couchbase-service-ingress
-  namespace: customer-svc
-spec:
-  secretName: myvidaxl-coucbase-service-ingress
-  issuerRef:
-    name: letsencrypt-staging
-    kind: ClusterIssuer
-  commonName: myvidaxl-couchbase-service-acc.vidaxl.org
-  dnsNames:
-    - myvidaxl-couchbase-service-acc.vidaxl.org
----
-apiVersion: traefik.containo.us/v1alpha1
-kind: IngressRoute
-metadata:
   name: user-data-couchbase-service-http
   namespace: customer-svc
 spec:
