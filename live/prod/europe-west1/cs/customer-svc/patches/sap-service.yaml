@@ -11,6 +11,10 @@ spec:
             - name: config
               mountPath: "/app/config/prod.js"
               subPath: prod.js
+      hostAliases:
+        - ip: "10.249.160.156"
+          hostnames:
+            - "ecp-pas-01.sapgcp.local"
       volumes:
         - name: config
           secret:
