@@ -11,10 +11,10 @@ spec:
         - name: couchbase-db
           resources:
             limits:
-              cpu: 2.5
+              cpu: 3.5
               memory: 8192Mi
             requests:
-              cpu: 1
+              cpu: 3
               memory: 2048Mi
   volumeClaimTemplates:
     - metadata:
