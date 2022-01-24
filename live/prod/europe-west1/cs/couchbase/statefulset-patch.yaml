@@ -26,3 +26,12 @@ spec:
         resources:
           requests:
             storage: 5Gi
+        containers:
+          - name: couchbase-db
+            env:
+              - name: "FTS_RAM_SIZE_MB"
+                value: "1024"
+              - name: "INDEX_RAM_SIZE_MB"
+                value: "1024"
+              - name: "RAM_SIZE_MB"
+                value: "4096"
