@@ -16,6 +16,13 @@ spec:
             requests:
               cpu: 3
               memory: 2048Mi
+          env:
+            - name: "FTS_RAM_SIZE_MB"
+              value: "1024"
+            - name: "INDEX_RAM_SIZE_MB"
+              value: "1024"
+            - name: "RAM_SIZE_MB"
+              value: "4096"
   volumeClaimTemplates:
     - metadata:
         name: couchbase-db-data
@@ -26,20 +33,3 @@ spec:
         resources:
           requests:
             storage: 5Gi
-        selector:
-          matchLabels:
-            app: couchbase-db
-          template:
-            metadata:
-              labels:
-                app: couchbase-db
-            spec:
-              containers:
-                - name: couchbase-db
-                  env:
-                    - name: "FTS_RAM_SIZE_MB"
-                      value: "1024"
-                    - name: "INDEX_RAM_SIZE_MB"
-                      value: "1024"
-                    - name: "RAM_SIZE_MB"
-                      value: "4096"
