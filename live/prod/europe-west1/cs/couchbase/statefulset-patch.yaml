@@ -4,6 +4,18 @@ kind: StatefulSet
 metadata:
   name: couchbase-db
 spec:
+  replicas: 1
+  template:
+    spec:
+      containers:
+        - name: couchbase-db
+          resources:
+            limits:
+              cpu: 2.5
+              memory: 8192Mi
+            requests:
+              cpu: 1
+              memory: 2048Mi
   volumeClaimTemplates:
     - metadata:
         name: couchbase-db-data
