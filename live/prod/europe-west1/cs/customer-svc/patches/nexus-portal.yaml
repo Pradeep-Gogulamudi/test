@@ -3,6 +3,4 @@ kind: Deployment
 metadata:
   name: not-important
 spec:
-  template:
-    spec:
-      replicas: 2
+  replicas: 2

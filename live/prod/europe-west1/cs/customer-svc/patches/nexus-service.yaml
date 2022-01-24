@@ -3,9 +3,9 @@ kind: Deployment
 metadata:
   name: not-important
 spec:
+  replicas: 2
   template:
     spec:
-      replicas: 2
       containers:
         - name: nexus-service
           volumeMounts:
