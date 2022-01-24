@@ -11,5 +11,5 @@ spec:
     metadata:
       creationTimestamp: null
       name: couchbase-db-secrets
-      namespace: b2b-couchbase
+      namespace: couchbase
 status: {}
