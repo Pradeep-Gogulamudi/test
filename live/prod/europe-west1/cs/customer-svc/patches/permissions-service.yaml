@@ -5,6 +5,7 @@ metadata:
 spec:
   template:
     spec:
+      replicas: 2
       containers:
         - name: permissions-service
           volumeMounts:
@@ -13,5 +14,5 @@ spec:
               subPath: prod.json
       volumes:
         - name: config
-          secret: 
+          secret:
             secretName: permissions-service

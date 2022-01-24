@@ -5,6 +5,7 @@ metadata:
 spec:
   template:
     spec:
+      replicas: 2
       containers:
         - name: nexus-service
           volumeMounts:

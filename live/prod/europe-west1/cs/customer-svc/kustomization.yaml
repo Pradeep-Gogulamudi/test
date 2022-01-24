@@ -2,52 +2,56 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
 resources:
-- ../../../../../modules/cust-svc
-- config
-- secrets
-- ingress
+  - ../../../../../modules/cust-svc
+  - config
+  - secrets
+  - ingress
 
 patches:
-- path: patches/sa-patch.yaml
-  target:
-    kind: ServiceAccount
-    name: customer-svc
-- path: patches/gdpr-service.yaml
-  target:
-    kind: Deployment
-    name: gdpr-service
-- path: patches/nexus-service.yaml
-  target:
-    kind: Deployment
-    name: nexus-service
-- path: patches/permissions-service.yaml
-  target:
-    kind: Deployment
-    name: permissions-service
-- path: patches/jira-service.yaml
-  target:
-    kind: Deployment
-    name: jira-service
-- path: patches/quality-pictures-service.yaml
-  target:
-    kind: Deployment
-    name: quality-pictures-service
-- path: patches/chatbot-service.yaml
-  target:
-    kind: Deployment
-    name: chatbot-service
-- path: patches/sa-patch.yaml
-  target:
-    kind: ServiceAccount
-    name: customer-svc
-- path: patches/fps-order-sync-service.yaml
-  target:
-    kind: Deployment
-    name: fps-order-sync-service
-- path: patches/sap-service.yaml
-  target:
-    kind: Deployment
-    name: sap-service
+  - path: patches/sa-patch.yaml
+    target:
+      kind: ServiceAccount
+      name: customer-svc
+  - path: patches/gdpr-service.yaml
+    target:
+      kind: Deployment
+      name: gdpr-service
+  - path: patches/nexus-portal.yaml
+    target:
+      kind: Deployment
+      name: nexus-portal
+  - path: patches/nexus-service.yaml
+    target:
+      kind: Deployment
+      name: nexus-service
+  - path: patches/permissions-service.yaml
+    target:
+      kind: Deployment
+      name: permissions-service
+  - path: patches/jira-service.yaml
+    target:
+      kind: Deployment
+      name: jira-service
+  - path: patches/quality-pictures-service.yaml
+    target:
+      kind: Deployment
+      name: quality-pictures-service
+  - path: patches/chatbot-service.yaml
+    target:
+      kind: Deployment
+      name: chatbot-service
+  - path: patches/sa-patch.yaml
+    target:
+      kind: ServiceAccount
+      name: customer-svc
+  - path: patches/fps-order-sync-service.yaml
+    target:
+      kind: Deployment
+      name: fps-order-sync-service
+  - path: patches/sap-service.yaml
+    target:
+      kind: Deployment
+      name: sap-service
 
 commonLabels:
   domain: customer-svc
@@ -55,42 +59,42 @@ commonLabels:
   region: europe-west1
 
 images:
-- name: chatbot-service
-  newName: gcr.io/vdxl-mgmt-01/chatbot-service
-  newTag: 49fd7818b60f5a2503591103a22eb9e8dde7f699
-- name: chatbot-service-test
-  newName: gcr.io/vdxl-mgmt-01/chatbot-service-test
-  newTag: e3f486693c076e4050b6b54dc3d5e6e9571b344f
-- name: firestore-backup
-  newName: gcr.io/vdxl-mgmt-01/firestore-backup
-  newTag: v0.1
-- name: fps-order-sync-service
-  newName: gcr.io/vdxl-mgmt-01/fps-order-sync-service
-  newTag: 4d4984848dbf5168476c8c5a5907a477e7de4698
-- name: gdpr-service
-  newName: gcr.io/vdxl-mgmt-01/gdpr-service
-  newTag: efbfd1f506ddc615360da6d1d5b9fcf6986b5652
-- name: jira-service
-  newName: gcr.io/vdxl-mgmt-01/jira-service
-  newTag: 9c11ad91ef6c33eb53378c6329bd75b5d098df65
-- name: nexus-portal
-  newName: gcr.io/vdxl-mgmt-01/nexus-portal
-  newTag: prod-bbe7d50470ecbf5c77234fad4f587506a01b6e2d
-- name: nexus-service
-  newName: gcr.io/vdxl-mgmt-01/nexus-service
-  newTag: 727aa898dcb7c571f60ecb0583497f72487bc1e6
-- name: permissions-service
-  newName: gcr.io/vdxl-mgmt-01/permissions-service
-  newTag: b680d707863aec9b90aa5cff4802cb0ac0ab7644
-- name: quality-pictures-service
-  newName: gcr.io/vdxl-mgmt-01/quality-pictures-service
-  newTag: fdaaacb3c140bc91e3f8b5dc7043a647f715b0c0
-- name: s4hana-service
-  newName: gcr.io/vdxl-mgmt-01/s4hana-service
-  newTag: 644446c53d1a5de08df20c3f2b7b5e31817e0d58
-- name: sap-service
-  newName: gcr.io/vdxl-mgmt-01/sap-service
-  newTag: ec56970df084cc161c62ae93c2831a7d462a2fe0
-- name: user-data-couchbase-service
-  newName: gcr.io/vdxl-mgmt-01/user-data-couchbase-service
-  newTag: 96fe14a041b396d32a7c33d708dcc17339282171
+  - name: chatbot-service
+    newName: gcr.io/vdxl-mgmt-01/chatbot-service
+    newTag: 49fd7818b60f5a2503591103a22eb9e8dde7f699
+  - name: chatbot-service-test
+    newName: gcr.io/vdxl-mgmt-01/chatbot-service-test
+    newTag: e3f486693c076e4050b6b54dc3d5e6e9571b344f
+  - name: firestore-backup
+    newName: gcr.io/vdxl-mgmt-01/firestore-backup
+    newTag: v0.1
+  - name: fps-order-sync-service
+    newName: gcr.io/vdxl-mgmt-01/fps-order-sync-service
+    newTag: 4d4984848dbf5168476c8c5a5907a477e7de4698
+  - name: gdpr-service
+    newName: gcr.io/vdxl-mgmt-01/gdpr-service
+    newTag: efbfd1f506ddc615360da6d1d5b9fcf6986b5652
+  - name: jira-service
+    newName: gcr.io/vdxl-mgmt-01/jira-service
+    newTag: 9c11ad91ef6c33eb53378c6329bd75b5d098df65
+  - name: nexus-portal
+    newName: gcr.io/vdxl-mgmt-01/nexus-portal
+    newTag: prod-bbe7d50470ecbf5c77234fad4f587506a01b6e2d
+  - name: nexus-service
+    newName: gcr.io/vdxl-mgmt-01/nexus-service
+    newTag: 727aa898dcb7c571f60ecb0583497f72487bc1e6
+  - name: permissions-service
+    newName: gcr.io/vdxl-mgmt-01/permissions-service
+    newTag: b680d707863aec9b90aa5cff4802cb0ac0ab7644
+  - name: quality-pictures-service
+    newName: gcr.io/vdxl-mgmt-01/quality-pictures-service
+    newTag: fdaaacb3c140bc91e3f8b5dc7043a647f715b0c0
+  - name: s4hana-service
+    newName: gcr.io/vdxl-mgmt-01/s4hana-service
+    newTag: 644446c53d1a5de08df20c3f2b7b5e31817e0d58
+  - name: sap-service
+    newName: gcr.io/vdxl-mgmt-01/sap-service
+    newTag: ec56970df084cc161c62ae93c2831a7d462a2fe0
+  - name: user-data-couchbase-service
+    newName: gcr.io/vdxl-mgmt-01/user-data-couchbase-service
+    newTag: 96fe14a041b396d32a7c33d708dcc17339282171
