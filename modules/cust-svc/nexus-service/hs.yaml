@@ -4,7 +4,7 @@ metadata:
   creationTimestamp: null
   name: nexus-service
 spec:
-  maxReplicas: 12
+  maxReplicas: 15
   minReplicas: 2
   scaleTargetRef:
     apiVersion: apps/v1
