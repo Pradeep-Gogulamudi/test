@@ -7,7 +7,7 @@ metadata:
   name: fps-order-sync-job
   namespace: customer-svc
 spec:
-  schedule: "0 7 * * *"
+  schedule: "0 19 * * *"
   jobTemplate:
     spec:
       template:
