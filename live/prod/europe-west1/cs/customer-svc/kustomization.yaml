@@ -88,7 +88,7 @@ images:
   newTag: f1420fbb75581643d8e9a9c95a3b873b5c40e6b2
 - name: quality-pictures-service
   newName: gcr.io/vdxl-mgmt-01/quality-pictures-service
-  newTag: fdaaacb3c140bc91e3f8b5dc7043a647f715b0c0
+  newTag: 85d418e3f9ae02e301bb94271d70d5e65703d7a8
 - name: s4hana-service
   newName: gcr.io/vdxl-mgmt-01/s4hana-service
   newTag: 644446c53d1a5de08df20c3f2b7b5e31817e0d58
