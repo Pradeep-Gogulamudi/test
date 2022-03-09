@@ -155,6 +155,9 @@ images:
 - name: quality-pictures-service
   newName: gcr.io/vdxl-mgmt-01/quality-pictures-service
   newTag: ee60d69977940993bde81d7d96b10ab01217d65a
+- name: return-self-service
+  newName: gcr.io/vdxl-mgmt-01/return-self-service
+  newTag: 040df1b69c4572f737cb6e94cacf9a286025ae72
 - name: sap-service
   newName: gcr.io/vdxl-mgmt-01/sap-service
   newTag: 7d8eba8a4003320a0755b7a46ec82a6dda1bfb19
