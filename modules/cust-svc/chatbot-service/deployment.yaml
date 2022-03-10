@@ -15,7 +15,7 @@ spec:
       labels: *labels
     spec:
       containers:
-        - image: chatbot-service
+        - image: return-self-service
           name: chatbot-service
           resources:
             requests:
