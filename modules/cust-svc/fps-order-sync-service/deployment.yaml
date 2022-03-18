@@ -7,7 +7,7 @@ metadata:
   name: fps-order-sync-service
   namespace: customer-svc
 spec:
-  replicas: 2
+  replicas: 4
   selector:
     matchLabels: *labels
   template:
