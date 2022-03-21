@@ -6,3 +6,5 @@
   sshPrivateKeySecret:
     key: sshPrivateKey
     name: argocd-config
+    insecure: true
+    insecureIgnoreHostKey: true
