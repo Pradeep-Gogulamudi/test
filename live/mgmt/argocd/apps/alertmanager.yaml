@@ -9,7 +9,7 @@ spec:
     namespace: default
     server: "https://kubernetes.default.svc"
   source:
-    repoURL: "https://code.vidaxl.beer/scm/gcp/cts-k8s.git"
+    repoURL: "ssh://git@code.vidaxl.beer:7999/gcp/cts-k8s.git"
     targetRevision: master
     path: live/mgmt/alertmanager
   syncPolicy:

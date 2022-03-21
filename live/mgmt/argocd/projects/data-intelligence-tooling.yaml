@@ -9,7 +9,7 @@ spec:
 
   # Allow manifests to deploy from any Git repos
   sourceRepos:
-    - "https://code.vidaxl.beer/scm/gcp/cts-k8s.git"
+    - "ssh://git@code.vidaxl.beer:7999/gcp/cts-k8s.git"
     - "git@github.com:Cloud-Technology-Solutions/vidaxl-k8s.git"
 
   # Only permit applications to deploy to the namespace
