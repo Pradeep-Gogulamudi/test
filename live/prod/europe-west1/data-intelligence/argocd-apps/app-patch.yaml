@@ -5,7 +5,7 @@ metadata:
 spec:
   project: data-intelligence-tooling
   source:
-    repoURL: "ssh://git@code.vidaxl.beer:7999/gcp/cts-k8s.git"
+    repoURL: "https://code.vidaxl.beer/scm/gcp/cts-k8s.git"
     targetRevision: master
   destination:
     server: https://34.140.148.12

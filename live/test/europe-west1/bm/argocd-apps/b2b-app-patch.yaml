@@ -8,7 +8,7 @@ metadata:
 spec:
   project: b2b
   source:
-    repoURL: "ssh://git@code.vidaxl.beer:7999/gcp/cts-k8s.git"
+    repoURL: "https://code.vidaxl.beer/scm/gcp/cts-k8s.git"
     targetRevision: master
   destination:
     server: https://35.233.75.15
