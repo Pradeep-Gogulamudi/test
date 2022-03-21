@@ -128,6 +128,9 @@ images:
 - name: mirakl-service
   newName: gcr.io/vdxl-mgmt-01/mirakl-service
   newTag: e5c059abde8f084b1b3ca9af52deea4b5090ec24
+- name: my-account-api-service
+  newName: gcr.io/vdxl-mgmt-01/my-account-api-service
+  newTag: 45b1ced7a4479bd949d11fab7e65e4949a955a3f
 - name: nexus-portal
   newName: gcr.io/vdxl-mgmt-01/nexus-portal
   newTag: test-99ba7c2a368877c17ae3b41bb1a9b18f3c4a78be
