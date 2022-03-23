@@ -25,7 +25,7 @@ patches:
 images:
 - name: auctions-service
   newName: gcr.io/vdxl-mgmt-01/auctions-service
-  newTag: 0c10352dc420dca02a74c6450de7f03bbb8bb3d5
+  newTag: 1a23d14863e669ee9ebc4ae8a00c19b0b022c83e
 - name: dropshippers-service
   newName: gcr.io/vdxl-mgmt-01/dropshippers-service
   newTag: 1b029c53f6970f53904df4f6f3be138046c830a0
