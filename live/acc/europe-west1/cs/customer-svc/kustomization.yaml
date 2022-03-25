@@ -44,7 +44,7 @@ patches:
   target:
     kind: Deployment
     name: sap-service
-- path: patches/my-account-api-service.yaml
+- path: patches/my-account-api-service-vs.yaml
   target:
     kind: Deployment
     name: my-account-api-service
