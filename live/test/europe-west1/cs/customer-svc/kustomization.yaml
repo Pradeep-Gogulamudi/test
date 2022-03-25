@@ -88,7 +88,7 @@ patches:
   target:
     kind: Deployment
     name: fps-order-sync-service
-- path: patches/my-account-api-service-vs.yaml
+- path: patches/my-account-api-service.yaml
   target:
     kind: Deployment
     name: my-account-api-service
