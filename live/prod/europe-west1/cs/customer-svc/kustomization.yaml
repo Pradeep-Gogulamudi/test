@@ -77,6 +77,9 @@ images:
 - name: jira-service
   newName: gcr.io/vdxl-mgmt-01/jira-service
   newTag: 9c11ad91ef6c33eb53378c6329bd75b5d098df65
+- name: my-account-api-service
+  newName: gcr.io/vdxl-mgmt-01/my-account-api-service
+  newTag: 7b70018a99729112e5762e7521a8936d12ba2fe8
 - name: nexus-portal
   newName: gcr.io/vdxl-mgmt-01/nexus-portal
   newTag: prod-2d094fbee9b745a84bb66efc240f4a6218e6bd2d
