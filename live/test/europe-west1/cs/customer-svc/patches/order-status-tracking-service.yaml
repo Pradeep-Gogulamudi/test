@@ -6,7 +6,7 @@ spec:
   template:
     spec:
       containers:
-        - name: order-status-tracking-backend
+        - name: order-status-tracking-service
           volumeMounts:
             - name: config
               mountPath: "/app/config/test.json"
@@ -14,6 +14,6 @@ spec:
       volumes:
         - name: config
           secret: 
-            secretName: order-status-tracking-backend
+            secretName: order-status-tracking-service
         
         

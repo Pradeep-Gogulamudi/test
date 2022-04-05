@@ -3,8 +3,8 @@ kind: Deployment
 metadata:
   labels: &labels
     domain: customer-svc
-    app: order-status-tracking-backend
-  name: order-status-tracking-backend
+    app: order-status-tracking-service
+  name: order-status-tracking-service
   namespace: customer-svc
 spec:
   replicas: 1
@@ -15,8 +15,8 @@ spec:
       labels: *labels
     spec:
       containers:
-        - image: order-status-tracking-backend
-          name: order-status-tracking-backend
+        - image: order-status-tracking-service
+          name: order-status-tracking-service
           resources:
             requests:
               cpu: 150m
