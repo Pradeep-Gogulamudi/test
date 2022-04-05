@@ -52,10 +52,10 @@ patches:
   target:
     kind: Deployment
     name: old-mirakl-service
-- path: patches/order-status-tracking-backend.yaml
+- path: patches/order-status-tracking-service.yaml
   target:
     kind: Deployment
-    name: order-status-tracking-backend
+    name: order-status-tracking-service
 - path: patches/tracking-portal.yaml
   target:
     kind: Deployment
@@ -150,8 +150,8 @@ images:
 - name: order-service
   newName: gcr.io/vdxl-mgmt-01/order-service
   newTag: 77a0b3d4620efa7377827a5eba8a2a66fd9145ad
-- name: order-status-tracking-backend
-  newName: gcr.io/vdxl-mgmt-01/order-status-tracking-backend
+- name: order-status-tracking-service
+  newName: gcr.io/vdxl-mgmt-01/order-status-tracking-service
   newTag: v0.1
 - name: order-status-tracking-service
   newName: gcr.io/vdxl-mgmt-01/order-status-tracking-service
