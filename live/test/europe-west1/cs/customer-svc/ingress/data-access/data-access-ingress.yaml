@@ -288,3 +288,61 @@ spec:
   commonName: order-service-test.vidaxl.org
   dnsNames:
     - order-service-test.vidaxl.org
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: my-account-api-service-http
+  namespace: customer-svc
+spec:
+  entryPoints:
+    - web
+  routes:
+    - kind: Rule
+      match: Host(`my-account-api-service-test.vidaxl.org`) && PathPrefix(`/`)
+      middlewares:
+        - name: https-only
+          namespace: default
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: my-account-api-service
+          passHostHeader: true
+          port: 80
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: my-account-api-service
+  namespace: customer-svc
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - kind: Rule
+      match: Host(`my-account-api-service-test.vidaxl.org`) && PathPrefix(`/`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: my-account-api-service
+          passHostHeader: true
+          port: 80
+  tls:
+    secretName: my-account-api-service-ingress
+    options:
+      name: tls13
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: customer-svc-reviews-service-ingress
+  namespace: customer-svc
+spec:
+  secretName: my-account-api-service-ingress
+  issuerRef:
+    name: letsencrypt-staging
+    kind: ClusterIssuer
+  commonName: my-account-api-service-test.vidaxl.org
+  dnsNames:
+    - my-account-api-service-test.vidaxl.org
