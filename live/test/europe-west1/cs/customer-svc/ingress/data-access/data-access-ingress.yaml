@@ -336,7 +336,7 @@ spec:
 apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata:
-  name: customer-svc-reviews-service-ingress
+  name: my-account-api-service-ingress
   namespace: customer-svc
 spec:
   secretName: my-account-api-service-ingress
