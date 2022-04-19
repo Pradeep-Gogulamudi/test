@@ -56,6 +56,10 @@ patches:
   target:
     kind: Deployment
     name: my-account-api-service
+- path: patches/tracking-portal.yaml
+  target:
+    kind: Deployment
+    name: tracking-portal
 
 commonLabels:
   domain: customer-svc
