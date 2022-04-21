@@ -18,7 +18,7 @@ spec:
       containers:
       - command:
         - controller
-        image: quay.io/bitnami/sealed-secrets-controller:v0.9.6
+        image: gcr.io/cts-public-images-1/sealed-secrets-controller/sealed-secrets-controller:v0.9.6
         livenessProbe:
           httpGet:
             path: /healthz
