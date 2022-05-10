@@ -5,6 +5,7 @@ resources:
 - ../../../../../modules/order-processing
 - connector
 - cron
+- config
 - listener
 - transformer
 - listener-193
