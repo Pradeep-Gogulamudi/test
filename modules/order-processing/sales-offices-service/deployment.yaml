@@ -14,6 +14,7 @@ spec:
     metadata:
       labels: *labels
     spec:
+      serviceAccountName: order-processing
       containers:
         - name: cloudsql-proxy
           image: gce-proxy
