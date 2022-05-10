@@ -42,3 +42,6 @@ images:
 - name: gce-proxy
   newName: gcr.io/cloudsql-docker/gce-proxy
   newTag: 1.18.0
+- name: sales-offices-service
+  newName: gcr.io/vdxl-mgmt-01/sales-offices-service
+  newTag: e096eeb55f0c16cda18ab315111898371afe15b0
