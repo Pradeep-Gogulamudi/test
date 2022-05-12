@@ -10,8 +10,8 @@ spec:
         - name: tracking-portal
           volumeMounts:
             - name: config
-              mountPath: "/app/config/prod.json"
-              subPath: prod.json
+              mountPath: "/app/config/prod.js"
+              subPath: prod.js
       volumes:
         - name: config
           secret:
