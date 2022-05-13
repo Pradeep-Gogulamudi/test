@@ -72,11 +72,16 @@ spec:
                 secretKeyRef:
                   name: atlantis-config
                   key: ATLANTIS_BITBUCKET_TOKEN
-            - name: ATLANTIS_GH_USER
+            - name: ATLANTIS_GH_TOKEN
               valueFrom:
-                configMapKeyRef:
-                  name: atlantis-cm
-                  key: ATLANTIS_GH_USER
+                secretKeyRef:
+                  name: atlantis-config
+                  key: ATLANTIS_GH_TOKEN
+            - name: ATLANTIS_GH_WEBHOOK_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: atlantis-config
+                  key: ATLANTIS_GH_WEBHOOK_SECRET
           envFrom:
             - configMapRef:
                 name: atlantis-cm
