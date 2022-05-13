@@ -44,7 +44,7 @@ spec:
         - name: ipwhitelist
           namespace: default
       services:
-        - name: tracking-service
+        - name: tracking-portal
           passHostHeader: true
           port: 80
   tls:
