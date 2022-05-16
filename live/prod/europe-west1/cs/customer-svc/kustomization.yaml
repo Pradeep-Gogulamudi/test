@@ -109,6 +109,9 @@ images:
 - name: sap-service
   newName: gcr.io/vdxl-mgmt-01/sap-service
   newTag: ec56970df084cc161c62ae93c2831a7d462a2fe0
+- name: tracking-portal
+  newName: gcr.io/vdxl-mgmt-01/tracking-portal
+  newTag: 9d355d9679a4baff885d1186576a816df5bd2189
 - name: user-data-couchbase-service
   newName: gcr.io/vdxl-mgmt-01/user-data-couchbase-service
   newTag: 96fe14a041b396d32a7c33d708dcc17339282171
