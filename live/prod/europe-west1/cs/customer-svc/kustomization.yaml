@@ -98,6 +98,9 @@ images:
 - name: nexus-service
   newName: gcr.io/vdxl-mgmt-01/nexus-service
   newTag: 84d741e5f7735365eb9de1389c279ae593e699ff
+- name: order-status-tracking-service
+  newName: gcr.io/vdxl-mgmt-01/order-status-tracking-service
+  newTag: cc31538cc6892d31c00d6849ffa46da9ce3c2190
 - name: permissions-service
   newName: gcr.io/vdxl-mgmt-01/permissions-service
   newTag: f1420fbb75581643d8e9a9c95a3b873b5c40e6b2
