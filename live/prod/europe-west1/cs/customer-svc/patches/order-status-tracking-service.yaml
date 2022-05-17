@@ -1,0 +1,18 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: not-important
+spec:
+  replicas: 1
+  template:
+    spec:
+      containers:
+        - name: order-status-tracking-service
+          volumeMounts:
+            - name: config
+              mountPath: "/app/config/prod.json"
+              subPath: prod.json
+      volumes:
+        - name: config
+          secret:
+            secretName: order-status-tracking-service
