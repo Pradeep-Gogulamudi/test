@@ -97,7 +97,7 @@ images:
   newTag: prod-9ecc304555b519813cbaace112fd13ae9a6f5351
 - name: nexus-service
   newName: gcr.io/vdxl-mgmt-01/nexus-service
-  newTag: 84d741e5f7735365eb9de1389c279ae593e699ff
+  newTag: 54bd59a6b4b73c971644896a5c74fdf717ca7be3
 - name: order-status-tracking-service
   newName: gcr.io/vdxl-mgmt-01/order-status-tracking-service
   newTag: cc31538cc6892d31c00d6849ffa46da9ce3c2190
