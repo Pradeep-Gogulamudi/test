@@ -9,7 +9,7 @@ spec:
         - name: my-account-api-service
           volumeMounts:
             - name: config
-              mountPath: "/app/src/config/prod.json"
+              mountPath: "/app/config/prod.json"
               subPath: prod.json
       volumes:
         - name: config
