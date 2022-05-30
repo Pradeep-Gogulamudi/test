@@ -8,6 +8,8 @@ spec:
       containers:
         - name: argocd-application-controller
           resources:
+            limits:
+              cpu: 3
             requests:
               cpu: 2
               memory: "2Gi"
