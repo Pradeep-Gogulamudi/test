@@ -96,6 +96,10 @@ patches:
   target:
     kind: Deployment
     name: zendesk-api-service
+- path: patches/zendesk-search-app.yaml
+  target:
+    kind: Deployment
+    name: zendesk-search-app
 
 commonLabels:
   domain: customer-svc
