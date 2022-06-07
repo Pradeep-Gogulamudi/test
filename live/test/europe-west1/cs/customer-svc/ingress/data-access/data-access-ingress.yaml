@@ -462,3 +462,61 @@ spec:
   commonName: zendesk-api-service-test.vidaxl.org
   dnsNames:
     - zendesk-api-service-test.vidaxl.org
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: zendesk-search-app-http
+  namespace: customer-svc
+spec:
+  entryPoints:
+    - web
+  routes:
+    - kind: Rule
+      match: Host(`zendesk-search-app-test.vidaxl.org`) && PathPrefix(`/`)
+      middlewares:
+        - name: https-only
+          namespace: default
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: zendesk-search-app
+          passHostHeader: true
+          port: 80
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: zendesk-search-app
+  namespace: customer-svc
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - kind: Rule
+      match: Host(`zendesk-search-app-test.vidaxl.org`) && PathPrefix(`/`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: zendesk-search-app
+          passHostHeader: true
+          port: 80
+  tls:
+    secretName: zendesk-search-app-ingress
+    options:
+      name: tls13
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: zendesk-search-app-ingress
+  namespace: customer-svc
+spec:
+  secretName: zendesk-search-app-ingress
+  issuerRef:
+    name: letsencrypt-staging
+    kind: ClusterIssuer
+  commonName: zendesk-search-app-test.vidaxl.org
+  dnsNames:
+    - zendesk-search-app-test.vidaxl.org
