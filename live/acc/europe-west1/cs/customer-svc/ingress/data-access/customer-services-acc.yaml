@@ -237,7 +237,7 @@ spec:
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
-  name: oauth-https
+  name: my-account-api-https
   namespace: customer-svc
 spec:
   entryPoints:
