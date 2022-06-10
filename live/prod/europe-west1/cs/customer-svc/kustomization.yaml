@@ -64,6 +64,10 @@ patches:
   target:
     kind: Deployment
     name: order-status-tracking-service
+- path: patches/oauth.yaml
+  target:
+    kind: Deployment
+    name: oauth
 
 commonLabels:
   domain: customer-svc
