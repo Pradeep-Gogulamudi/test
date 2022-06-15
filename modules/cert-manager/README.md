@@ -12,7 +12,7 @@ helm repo update
 
 Use `jetstack/cert-manager` for the chart identifier
 
-#### Chart version == 1.6.1
+### Chart version == 1.6.1
 
 ---
 
