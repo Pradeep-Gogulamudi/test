@@ -12,4 +12,18 @@ spec:
       name: argocd-config
       namespace: argocd
 status: {}
-
+---
+apiVersion: bitnami.com/v1alpha1
+kind: SealedSecret
+metadata:
+  name: argocd-gh-config
+  namespace: argocd
+spec:
+  encryptedData:
+    sshPrivateKey: AgCZ+krbc8kUPQaKoUXnBceMsoVFd/C362qrVB0c6hG6jbuG2KwwNvh9sqn64zMKYSAcH4vhAxJUv3DAyBmLXvKb0nVfE+USXscsOBrYsr3vNeOF2GajfiZ4nMCbI3i+vFxQGCUEBF16vJqzO8QSMVrA4kO/eRQ3ANs1UQXnjdoCFNEsgPOEzGT9zkzi/E3eTMQ1tsssiMLTb730BKc6SX2ZYaeKupMra/a0Lzh7G/3Br2IvztPd2bTlLFywPzIjnOA8F5fozYzQUKtazxj3Lg7hvxShHnpW+mrCG3IavpVJi2jt7h+T3zaroEi+XjhGy4uTLLX8Wc/SB8oQ9l5sBWh+wBRQ8A24EXN307DoRYuF1/8GEjxjOLApBKxZvPUoowhSPCPx64vGn8cIa+FOYohCs7ao91fpqEtrumpNqnoy9d+APpB7l9SWjzc5xbrbHqOSuhtgy2d3uwZs1fnFS0tp56m8OLhA8+e/mbtTIa3PYgLoEChKDRf6cQlG1C+3VHM/k+OEyaJDvhoQzTfRTrVeoJATrR558Zx/V+C6kAFPoI1/0/PQjMp1v7ibrj/bva1svOzygkUtAqRnKJEPQ1VQw6zsqcdSqz7cBsFPfOB1l1ePI0Q09e4KdXAKPrcKzbBuZLFy260YTdgjCUZLGmMgLQAMzXeHiqaKS8CLAgK0vZJohthFGsiTm7QEtsD6SwhJPCm33FjtqEB+ZekmGClEbrkLGwpEkF8WyV0XUMjGaFoIZFQOWie9TZJ7GfDmVnTI+fcIRyXh0ntYhLRThV8b+aQUZzBefN6ax4BS3OMTMIYsfYie9+i/mkOQidTHl/YLd6w/w4JlEcoB2Vxw5EZArcp1S2HuNRLEpGrcI05bwFZlmPLtmOHI0PwMWr/99wyLtpNUqNRMmmjYIRPIiHv/ngooJAeiKHODire8dTLyzN6sIxz+f8cC1on3alzjRJod2cK5GkK92kms7blufIhAlZUPCfGb1sJdjXSt0tswSe9fWdL+Moz01R4g6SWHShKXSG9IDM/uz1JUOt3fd3vCGpDGTYR2Pf3f4r6wu3Zcs9rXqe09wEKDqxV9yMvyn1WaOBA2awOBAq5nGSwD0ei8nKC4whNhaQUZ0UQyv60TjEQV5zujUsmH3+NPlwCTv4I+N84pgTFJ33c6cZIIZYF8kJMQJiTkLgLtih05xJsIhdVnD7R0YgjK9Y5UTvTWIzI/IT9q1OuI1DHMP1Q0c6yiApYPLH/bv0VRZQ+cWkuM/H1BHKA=
+  template:
+    metadata:
+      creationTimestamp: null
+      name: argocd-gh-config
+      namespace: argocd
+status: {}
