@@ -1,4 +1,4 @@
-- url: ssh://git@github.com:Cloud-Technology-Solutions/vidaxl-k8s.git
+- url: ssh://git@github.com/Cloud-Technology-Solutions/vidaxl-k8s.git
   sshPrivateKeySecret:
     name: argocd-gh-config
     key: sshPrivateKey
