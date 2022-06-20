@@ -9,7 +9,6 @@ spec:
 
   # Allow manifests to deploy from any Git repos
   sourceRepos:
-    - "ssh://git@github.com/Cloud-Technology-Solutions/vidaxl-k8s.git"
     - "git@github.com:Cloud-Technology-Solutions/vidaxl-k8s.git"
     - "ssh://git@github.com/Cloud-Technology-Solutions/vidaxl-k8s.git"
 
