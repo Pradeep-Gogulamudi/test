@@ -5,7 +5,7 @@ metadata:
 spec:
   project: cs-tooling
   source:
-    repoURL: "ssh://git@code.vidaxl.beer:7999/gcp/cts-k8s.git"
+    repoURL: "ssh://git@github.com/Cloud-Technology-Solutions/vidaxl-k8s.git"
     targetRevision: master
   destination:
     server: https://35.195.207.124
