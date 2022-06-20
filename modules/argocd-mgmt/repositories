@@ -4,9 +4,3 @@
     key: sshPrivateKey
   insecure: true
   insecureIgnoreHostKey: true
-- url: ssh://git@code.vidaxl.beer:7999/gcp/cts-k8s.git
-  sshPrivateKeySecret:
-    key: sshPrivateKey
-    name: argocd-config
-  insecure: true
-  insecureIgnoreHostKey: true
