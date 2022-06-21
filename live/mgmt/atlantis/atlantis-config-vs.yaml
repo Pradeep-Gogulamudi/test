@@ -10,15 +10,9 @@ spec:
   kvVersion: 1
 
   data:
-    - name: ATLANTIS_BITBUCKET_TOKEN
-      key: secret/atlantis/config
-      property: ATLANTIS_BITBUCKET_TOKEN
-    - name: ATLANTIS_BITBUCKET_WEBHOOK_SECRET
-      key: secret/atlantis/config
-      property: ATLANTIS_BITBUCKET_WEBHOOK_SECRET
     - name: ATLANTIS_GH_TOKEN
       key: secret/atlantis/config
       property: ATLANTIS_GH_TOKEN
     - name: ATLANTIS_GH_WEBHOOK_SECRET
       key: secret/atlantis/config
-      property: ATLANTIS_BITBUCKET_WEBHOOK_SECRET
+      property: ATLANTIS_GH_WEBHOOK_SECRET
