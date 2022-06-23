@@ -133,7 +133,7 @@ images:
   newTag: 29cd7fba85a81c1eef5ee11773dfed8bd102b1c0
 - name: jira-service
   newName: gcr.io/vdxl-mgmt-01/jira-service
-  newTag: 1baf1c3c8644d02546d3b00d798645f28db21e95
+  newTag: cc1fd203cd8bf2139b031c621d62a64b10d0a8d4
 - name: miraki-service
   newName: gcr.io/vdxl-mgmt-01/miraki-service
   newTag: v0.1
