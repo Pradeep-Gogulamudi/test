@@ -80,7 +80,7 @@ images:
   newTag: a025b6010e5a8769944c733b7c49ffdd827b58f1
 - name: jira-service
   newName: gcr.io/vdxl-mgmt-01/jira-service
-  newTag: 9c11ad91ef6c33eb53378c6329bd75b5d098df65
+  newTag: bdd0c92a12e6b9e42654c923f50501c4cd28be51
 - name: my-account-api-service
   newName: gcr.io/vdxl-mgmt-01/my-account-api-service
   newTag: a71c39aa930ae12ec220a87cf1dd839b53803737
