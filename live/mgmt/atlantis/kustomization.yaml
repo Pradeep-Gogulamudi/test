@@ -4,13 +4,12 @@ resources:
   - ../../../modules/atlantis
   - ingress.yaml
   - atlantis-config-vs.yaml
-  - atlantis-ssh-vs.yaml
 
 configMapGenerator:
   - name: atlantis-cm
     namespace: atlantis
     literals:
-      - ATLANTIS_REPO_WHITELIST="192.168.11.226:7999/*,github.com/Cloud-Technology-Solutions/*"
+      - ATLANTIS_REPO_WHITELIST="github.com/Cloud-Technology-Solutions/*"
       - ATLANTIS_LOG_LEVEL=info
       - ATLANTIS_PORT="4141"
       - ATLANTIS_ATLANTIS_URL="https://atlantis.vidaxl.beer/"
