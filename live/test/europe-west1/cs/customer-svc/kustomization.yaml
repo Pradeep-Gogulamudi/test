@@ -160,7 +160,7 @@ images:
   newTag: 77a0b3d4620efa7377827a5eba8a2a66fd9145ad
 - name: order-status-tracking-service
   newName: gcr.io/vdxl-mgmt-01/order-status-tracking-service
-  newTag: 0af1d933e06dd31c6bfd58956d706a1b1d893b3a
+  newTag: 509eee6b8fd1f780f32654542276427d7cae2158
 - name: permissions-service
   newName: gcr.io/vdxl-mgmt-01/permissions-service
   newTag: 21e4f814d4b891f5f7559f83e2c2dfd09dedde2c
