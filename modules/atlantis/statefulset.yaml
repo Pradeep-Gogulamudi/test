@@ -50,8 +50,6 @@ spec:
               value: v0.13.6
             - name: ATLANTIS_WRITE_GIT_CREDS
               value: "true"
-            - name: GIT_SSH_COMMAND
-              value: "ssh -i /home/atlantis/ssh/id_rsa -o 'StrictHostKeyChecking no'"
             - name: ATLANTIS_REPO_CONFIG_JSON
               valueFrom:
                 configMapKeyRef:
@@ -78,13 +76,7 @@ spec:
           volumeMounts:
             - name: atlantis-data
               mountPath: /atlantis
-            - name: sshkeys
-              mountPath: /home/atlantis/ssh/
-      volumes:
-        - name: sshkeys
-          secret:
-            defaultMode: 0600
-            secretName: atlantis-ssh
+
   volumeClaimTemplates:
     - metadata:
         name: atlantis-data
