@@ -5,5 +5,5 @@ resources:
 - storage-class.yaml
 
 commonLabels:
-  env: prod
+  env: test
   region: europe-west1

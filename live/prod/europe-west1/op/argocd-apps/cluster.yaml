@@ -7,4 +7,4 @@ spec:
   destination:
     namespace: default
   source:
-    path: live/acc/europe-west1/bm/cluster
+    path: live/prod/europe-west1/bm/cluster
