@@ -44,14 +44,6 @@ groups:
         annotations:
           summary: "Traefik high HTTP 5xx error rate for {{ $labels.service}}"
           description: "Traefik service 5xx error rate is above 50%\n  VALUE = {{ $value }}\n  LABELS: {{ $labels }}"
-      - alert: OutageTraefik4xx
-        expr: (sum(rate(traefik_service_requests_total{code=~"4.*"}[10m])) by (service) / sum(rate(traefik_service_requests_total[10m])) by (service) * 100 > 50) and (sum(rate(traefik_service_requests_total{code=~"4.*"}[10m])) by (service) / sum(rate(traefik_service_requests_total[10m])) by (service) * 100 < 90)
-        for: 25m
-        labels:
-          severity: outage
-        annotations:
-          summary: "Traefik high HTTP 4xx error rate for {{ $labels.service}}"
-          description: "Traefik service 4xx error rate is above 50%\n  VALUE = {{ $value }}\n  LABELS: {{ $labels }}"
       - alert: OutageTraefikDropInRequests
         expr: sum(rate(traefik_entrypoint_requests_total[5m])) by (service) / sum(rate(traefik_entrypoint_requests_total[1h])) by (service) < 0.5
         for: 25m
