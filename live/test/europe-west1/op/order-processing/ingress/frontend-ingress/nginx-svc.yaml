@@ -57,7 +57,7 @@ apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata:
   name: nginxingress
-  namespace: customer-svc
+  namespace: order-processing
 spec:
   secretName: nginx-ingress
   issuerRef:
