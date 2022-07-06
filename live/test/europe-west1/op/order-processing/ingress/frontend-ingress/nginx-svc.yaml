@@ -2,46 +2,53 @@
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
-  name: rabbitmq-http
-  namespace: rabbitmq
+  name: nginx-http
+  namespace: order-processing
 spec:
   entryPoints:
     - web
   routes:
     - kind: Rule
-      match: Host(`op-rabbitmq-test.vidaxl.org`)
+      match: Host(`nginx-test.vidaxl.org`) && PathPrefix(`/`)
       middlewares:
         - name: https-only
           namespace: default
         - name: ipwhitelist
           namespace: default
       services:
-        - name: rabbitmq
+        - name: nginx-svc
           passHostHeader: true
-          port: 15672
+          port: 80
 ---
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
-  name: rabbitmq-https
-  namespace: rabbitmq
+  name: nginx
+  namespace: order-processing
 spec:
   entryPoints:
     - websecure
   routes:
     - kind: Rule
-      match: Host(`op-rabbitmq-test.vidaxl.org`)
+      match: Host(`nginx-test.vidaxl.org`) && PathPrefix(`/`)
       middlewares:
         - name: ipwhitelist
           namespace: default
-        - name: api-cors
-          namespace: rabbitmq
       services:
-        - name: rabbitmq
+        - name: nginx-svc
           passHostHeader: true
-          port: 15672
+          port: 80
+    - kind: Rule
+      match: Host(`nginx-test.vidaxl.org`) && PathPrefix (`/v1`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: nginx-service
+          passHostHeader: true
+          port: 80
   tls:
-    secretName: rabbitmq-ingress
+    secretName: nginx-ingress
     options:
       name: tls13
 ---
@@ -49,13 +56,13 @@ spec:
 apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata:
-  name: rabbitmq-ingress
-  namespace: rabbitmq
+  name: nginxingress
+  namespace: order-processing
 spec:
-  secretName: rabbitmq-ingress
+  secretName: nginx-ingress
   issuerRef:
     name: letsencrypt-prod
     kind: ClusterIssuer
-  commonName: op-rabbitmq-test.vidaxl.org
+  commonName: nginx-test.vidaxl.org
   dnsNames:
-    - op-rabbitmq-test.vidaxl.org
+    - nginx-test.vidaxl.org
