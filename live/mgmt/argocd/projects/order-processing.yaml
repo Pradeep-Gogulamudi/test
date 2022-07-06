@@ -15,17 +15,11 @@ spec:
   # Only permit applications to deploy to the namespace
   destinations:
     - namespace: order-processing
-      server: https://34.76.180.23
+      server: https://35.233.75.15
     - namespace: order-processing
-      server: https://146.148.10.155
+      server: https://34.77.227.197
     - namespace: order-processing
-      server: https://35.187.184.57
-    - namespace: rabbitmq
-      server: https://34.76.180.23
-    - namespace: rabbitmq
-      server: https://146.148.10.155
-    - namespace: rabbitmq
-      server: https://35.187.184.57
+      server: https://35.195.100.64
 
   # Deny all cluster-scoped resources from being created, except for Namespace
   clusterResourceWhitelist:
@@ -46,9 +40,4 @@ spec:
         - p, proj:order-processing:read-only, applications, get, order-processing/*, allow
       groups:
         - order-processing-viewer
-    - name: rabbitmq-viewer
-      description: Read-only privileges to rabbitmq
-      policies:
-        - p, proj:rabbitmq:read-only, applications, get, rabbitmq/*, allow
-      groups:
-        - rabbitmq-viewer
+        
