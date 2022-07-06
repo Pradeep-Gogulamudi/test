@@ -1,16 +1,10 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
-nameSuffix: -test-bm-eu1
+nameSuffix: -test-comm-op-eu1
 
 resources:
-- sealed-secrets.yaml
 - cluster.yaml
-- elastic.yaml
-- elastic-operator.yaml
 - traefik.yaml
-- order-processing.yaml	
-- rabbitmq.yaml
-- rabbitmq-operator.yaml
 - cert-manager.yaml
 - traefik-internal.yaml
 - prometheus.yaml
@@ -22,8 +16,8 @@ patches:
   path: app-patch.yaml
 - target: 
     kind: Application
-    labelSelector: domain=b2b
-  path: b2b-app-patch.yaml
+    labelSelector: domain=order-processing
+  path: comm-op-app-patch.yaml
 
 commonLabels:
-  cluster: bm
+  cluster: comm-op

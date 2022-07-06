@@ -15,7 +15,7 @@ spec:
   # Only permit applications to deploy to the namespace
   destinations:
     - namespace: "*"
-      server: https://35.233.75.15
+      server: https://35.205.11.85
     - namespace: "*"
       server: https://34.77.227.197
     - namespace: "*"
