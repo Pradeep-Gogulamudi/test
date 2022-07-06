@@ -6,9 +6,9 @@ metadata:
   #  on-sync-succeeded.recipients.argocd-notifications.argoproj.io: "slack:bt-domain-b2b-deployments"
   #  on-sync-failed.recipients.argocd-notifications.argoproj.io: "slack:bt-domain-b2b-deployments"
 spec:
-  project: b2b
+  project: comm-op
   source:
     repoURL: "ssh://git@github.com/Cloud-Technology-Solutions/vidaxl-k8s.git"
     targetRevision: master
   destination:
-    server: https://35.233.75.15
+    server: https://35.205.11.85

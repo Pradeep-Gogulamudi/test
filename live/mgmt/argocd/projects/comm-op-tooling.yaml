@@ -1,11 +1,11 @@
 apiVersion: argoproj.io/v1alpha1
 kind: AppProject
 metadata:
-  name: bm-tooling
+  name: comm-op-tooling
   namespace: argocd
 spec:
   # Project description
-  description: VidaXL bm-tooling
+  description: VidaXL comm-op-tooling
 
   # Allow manifests to deploy from any Git repos
   sourceRepos:
@@ -15,11 +15,12 @@ spec:
   # Only permit applications to deploy to the namespace
   destinations:
     - namespace: "*"
-      server: https://35.233.75.15
+      server: https://35.205.11.85
     - namespace: "*"
-      server: https://34.78.73.110
+      server: https://34.77.227.197
     - namespace: "*"
-      server: https://35.187.126.30
+      server: https://35.195.100.64
+
 
   # Deny all cluster-scoped resources from being created, except for Namespace
   clusterResourceWhitelist:
@@ -34,9 +35,9 @@ spec:
 
   roles:
     # A role which provides read-only access to all applications in the project
-    - name: bm-tooling-viewer
-      description: Read-only privileges to bm-tooling
+    - name: comm-op-tooling-viewer
+      description: Read-only privileges to comm-op-tooling
       policies:
-        - p, proj:bm-tooling:read-only, applications, get, bm-tooling/*, allow
+        - p, proj:comm-op-tooling:read-only, applications, get, comm-op-tooling/*, allow
       groups:
-        - bm-tooling-viewer
+        - comm-op-tooling-viewer
