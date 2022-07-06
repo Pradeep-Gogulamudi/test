@@ -7,5 +7,5 @@ metadata:
     cloud.google.com/load-balancer-type: "Internal"
 spec:
   type: LoadBalancer
-  loadBalancerIP: "35.187.31.146"
+  loadBalancerIP: ""
   externalTrafficPolicy: Local
