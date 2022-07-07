@@ -9,7 +9,7 @@ spec:
     - web
   routes:
     - kind: Rule
-      match: Host(`comm-op-test.vidaxl.beer`) && PathPrefix(`/`)
+      match: Host(`comm-op-test.vidaxl.beer`) && PathPrefix(`/traefik`)
       middlewares:
         - name: traefik-dash-auth
           namespace: kube-system
