@@ -3,9 +3,9 @@ kind: Application
 metadata:
   name: not-important
   annotations:
-    on-sync-succeeded.recipients.argocd-notifications.argoproj.io: "slack:bt-domain-b2b-deployments"
-    on-sync-failed.recipients.argocd-notifications.argoproj.io: "slack:bt-domain-b2b-deployments"
-    on-health-degraded.recipients.argocd-notifications.argoproj.io: "slack:bt-domain-b2b-alerts"
+    # on-sync-succeeded.recipients.argocd-notifications.argoproj.io: "slack:bt-domain-b2b-deployments"
+    # on-sync-failed.recipients.argocd-notifications.argoproj.io: "slack:bt-domain-b2b-deployments"
+    # on-health-degraded.recipients.argocd-notifications.argoproj.io: "slack:bt-domain-b2b-alerts"
 spec:
   project: comm-op-tooling
   source:
