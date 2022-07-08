@@ -1,10 +1,10 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: nginx-deployment
+  name: invoice-service-deployment
   namespace: order-processing
   labels: &Labels
-    app: nginx
+    app: invoice-service
     domain: order-processing
 spec:
   replicas: 1
@@ -16,8 +16,8 @@ spec:
     spec:
       serviceAccountName: order-processing
       containers:
-        - name: nginx
-          image: nginx
+        - name: invoice-service
+          image: invoice-service
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 80
@@ -27,18 +27,18 @@ spec:
               memory: 256Mi
           livenessProbe:
             httpGet:
-              path: /
-              port: 80
-            initialDelaySeconds: 3
-            periodSeconds: 3
-            timeoutSeconds: 20
+              path: /v2/status
+              port: 3000
+            initialDelaySeconds: 30
+            periodSeconds: 30
+            timeoutSeconds: 5
           readinessProbe:
             httpGet:
-              path: /
-              port: 80
-            initialDelaySeconds: 3
-            periodSeconds: 3
-            timeoutSeconds: 20
+              path: /v2/status
+              port: 3000
+            initialDelaySeconds: 15
+            periodSeconds: 30
+            timeoutSeconds: 5
       nodeSelector:
         domain: order-processing
       tolerations:
