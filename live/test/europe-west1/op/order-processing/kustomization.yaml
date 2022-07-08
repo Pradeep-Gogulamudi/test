@@ -4,6 +4,10 @@ kind: Kustomization
 resources:
   - ../../../../../modules/order-processing
   - ingress
+-   images:
+      - name: chatbot-service
+        newName: gcr.io/vdxl-mgmt-01/chatbot-service
+
 
 patches:
   - path: patches/sa-patch.yaml
