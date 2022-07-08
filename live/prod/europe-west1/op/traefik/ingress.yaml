@@ -41,7 +41,7 @@ spec:
   tls:
     secretName: traefik-cert
 ---
-apiVersion: cert-manager.io/v1
+apiVersion: cert-manager.io/v1alpha2
 kind: Certificate
 metadata:
   name: traefik-cert

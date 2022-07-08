@@ -5,8 +5,9 @@ resources:
   - ../../../../../modules/order-processing
   - ingress
 -   images:
-      - name: chatbot-service
-        newName: gcr.io/vdxl-mgmt-01/chatbot-service
+      - name: nginx-service
+        newName: gcr.io/vdxl-mgmt-01/nginx-router
+        newTag: 0326c529b546a3458854e919e180f873a686b255
 
 
 patches:
@@ -23,4 +24,4 @@ commonLabels:
 # images:
 #   - name: chatbot-service
 #     newName: gcr.io/vdxl-mgmt-01/chatbot-service
-#     newTag: 040df1b69c4572f737cb6e94cacf9a286025ae72
+#     newTag: 0326c529b546a3458854e919e180f873a686b255
