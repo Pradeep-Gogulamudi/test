@@ -6,7 +6,7 @@ spec:
   template:
     spec:
       tolerations:
-        - key: "b2b"
+        - key: "shared"
           operator: "Equal"
           value: "true"
           effect: "NoSchedule"

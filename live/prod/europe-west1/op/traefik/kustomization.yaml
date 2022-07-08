@@ -13,5 +13,5 @@ patches:
       name: traefik-ingress-service
 
 commonLabels:
-  env: acc
+  env: prod
   region: europe-west1
