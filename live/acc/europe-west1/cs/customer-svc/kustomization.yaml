@@ -96,7 +96,7 @@ images:
   newTag: fce66318ece95739393b97d2c3a32b7419ea2906
 - name: oauth-service
   newName: gcr.io/vdxl-mgmt-01/oauth-service
-  newTag: 7ead0727f7e77c0f66aed4035603a28294ff0181
+  newTag: a5dac783276521d6193e0ddd220872d19e83b646
 - name: order-service
   newName: gcr.io/vdxl-mgmt-01/order-service
   newTag: a3943560139e3ce2150fe06a3245fea05ab17fe9
