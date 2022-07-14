@@ -127,7 +127,7 @@ images:
   newTag: v0.1
 - name: fps-order-sync-service
   newName: gcr.io/vdxl-mgmt-01/fps-order-sync-service
-  newTag: 2564bc296534a13046023a3bbc0b90b0d9758429
+  newTag: 308ed96e5acf1ec9f64a2932e143453d38c112cf
 - name: gdpr-service
   newName: gcr.io/vdxl-mgmt-01/gdpr-service
   newTag: 29cd7fba85a81c1eef5ee11773dfed8bd102b1c0
