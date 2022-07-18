@@ -22,7 +22,7 @@ groups:
           summary: "Traefik high HTTP 5xx error rate service (instance {{ $labels.instance }})"
           description: "Traefik service 5xx error rate is above 5%\n  VALUE = {{ $value }}\n  LABELS: {{ $labels }}"
       - alert: TraefikHighResponseTime
-        expr: sum(rate(traefik_service_request_duration_seconds_sum[2m])) by (service) > 0.5
+        expr: sum(rate(traefik_service_request_duration_seconds_sum[2m])) by (service) > 2
         for: 2m
         labels:
           severity: critical
