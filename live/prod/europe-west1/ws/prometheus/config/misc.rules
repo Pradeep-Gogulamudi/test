@@ -30,8 +30,8 @@ groups:
           summary: "Traefik high HTTP 5xx error rate (15%) for {{ $labels.service}}"
           description: "Traefik service 5xx error rate is above 50%\n  VALUE = {{ $value }}\n  LABELS: {{ $labels }}"
       - alert: TraefikHighResponseTime
-        expr: sum(rate(traefik_service_request_duration_seconds_sum[2m])) by (service) > 2
-        for: 2m
+        expr: (sum(avg_over_time(traefik_service_request_duration_seconds_sum[10m])) by (service) / sum(avg_over_time(traefik_service_requests_total[10m])) by (service)) / (sum(avg_over_time(traefik_service_request_duration_seconds_sum[1d])) by (service) / sum(avg_over_time(traefik_service_requests_total[1d])) by (service)) > 3.0
+        for: 10m
         labels:
           severity: critical
         annotations:
