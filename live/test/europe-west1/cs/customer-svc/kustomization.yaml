@@ -100,10 +100,6 @@ patches:
   target:
     kind: Deployment
     name: zendesk-search-app
-- path: patches/cs-tools-aqm.yaml
-  target:
-    kind: Deployment
-    name: cs-tools-aqm
 
 commonLabels:
   domain: customer-svc
