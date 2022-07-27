@@ -20,8 +20,8 @@ commonLabels:
   domain: order-processing
   env: test
   region: europe-west1
-# Figure out the below later
-# images:
-#   - name: chatbot-service
-#     newName: gcr.io/vdxl-mgmt-01/chatbot-service
-#     newTag: 0326c529b546a3458854e919e180f873a686b255
+
+images:
+  - name: invoice-service
+    newName: gcr.io/vdxl-mgmt-01/invoice-service
+    newTag: 433c456a4593a3196730c4878a49345227f534d8
