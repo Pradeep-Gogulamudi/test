@@ -2,8 +2,8 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
 resources:
-  - ../../../../../modules/order-processing
-  - ingress
+- ../../../../../modules/order-processing
+- ingress
 # -   images:
 #       - name: nginx-service
 #         newName: gcr.io/vdxl-mgmt-01/nginx-router
@@ -11,10 +11,10 @@ resources:
 
 
 patches:
-  - path: patches/sa-patch.yaml
-    target:
-      kind: ServiceAccount
-      name: order-processing
+- path: patches/sa-patch.yaml
+  target:
+    kind: ServiceAccount
+    name: order-processing
 
 commonLabels:
   domain: order-processing
@@ -22,6 +22,6 @@ commonLabels:
   region: europe-west1
 
 images:
-  - name: invoice-service
-    newName: gcr.io/vdxl-mgmt-01/invoice-service
-    newTag: 433c456a4593a3196730c4878a49345227f534d8
+- name: invoice-service
+  newName: gcr.io/vdxl-mgmt-01/invoice-service
+  newTag: ff2189814cd216fcac4332f1a90c66107823b298
