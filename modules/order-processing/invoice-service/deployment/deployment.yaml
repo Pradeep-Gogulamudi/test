@@ -18,6 +18,9 @@ spec:
       containers:
         - name: php-invoice-service
           image: php-invoice-service
+          volumeMounts:
+          - mountPath: /var/run/php
+            name: php-socket
           imagePullPolicy: IfNotPresent
           resources:
             requests:
@@ -25,6 +28,9 @@ spec:
               memory: 256Mi
         - name: caddy-invoice-service
           image: caddy-invoice-service
+          volumeMounts:
+            - mountPath: /var/run/php
+              name: php-socket
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 80
