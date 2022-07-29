@@ -4,7 +4,7 @@ metadata:
   labels:
     domain: order-processing
     app: invoice-service
-  name: caddy-invoice-service
+  name: invoice-service
   namespace: order-processing
 spec:
   type: ClusterIP
