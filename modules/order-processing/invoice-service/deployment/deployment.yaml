@@ -16,8 +16,15 @@ spec:
     spec:
       serviceAccountName: order-processing
       containers:
-        - name: invoice-service
-          image: invoice-service
+        - name: php-invoice-service
+          image: php-invoice-service
+          imagePullPolicy: IfNotPresent
+          resources:
+            requests:
+              cpu: 150m
+              memory: 256Mi
+        - name: caddy-invoice-service
+          image: caddy-invoice-service
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 80
