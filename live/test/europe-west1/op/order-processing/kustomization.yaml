@@ -22,9 +22,12 @@ commonLabels:
   region: europe-west1
 
 images:
+- name: caddy-invoice-service
+  newName: gcr.io/vdxl-mgmt-01/caddy-invoice-service
+  newTag: 5c8bc6f76fd586bc1c8210d2d0307b4540ac576b
 - name: invoice-service
   newName: gcr.io/vdxl-mgmt-01/invoice-service
   newTag: 5c8bc6f76fd586bc1c8210d2d0307b4540ac576b
-- name: caddy-invoice-service
-  newName: gcr.io/vdxl-mgmt-01/caddy-invoice-service
+- name: php-invoice-service
+  newName: gcr.io/vdxl-mgmt-01/php-invoice-service
   newTag: 5c8bc6f76fd586bc1c8210d2d0307b4540ac576b
