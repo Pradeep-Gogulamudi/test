@@ -52,6 +52,9 @@ spec:
             initialDelaySeconds: 15
             periodSeconds: 30
             timeoutSeconds: 5
+      volumes:
+      - name: php-socket
+        emptyDir: {}
       nodeSelector:
         domain: order-processing
       tolerations:
