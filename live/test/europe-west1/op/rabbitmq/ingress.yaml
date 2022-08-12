@@ -52,7 +52,7 @@ metadata:
 spec:
   secretName: rabbitmq-service-ingress
   issuerRef:
-    name: letsencrypt-staging
+    name: letsencrypt-prod
     kind: ClusterIssuer
   commonName: esb-op.rabbitmq.vidaxl.beer
   dnsNames:
