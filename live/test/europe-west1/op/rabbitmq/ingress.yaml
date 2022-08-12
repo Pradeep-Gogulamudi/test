@@ -9,7 +9,7 @@ spec:
     - web
   routes:
     - kind: Rule
-      match: Host(`esb-op.rabbitmq.vidaxl.beer`) && PathPrefix(`/`)
+      match: Host(`esb-op.rabbitmq.vidaxl.beer`) && PathPrefix(`/dashboard`)
       middlewares:
         - name: https-only
           namespace: default
@@ -30,7 +30,7 @@ spec:
     - websecure
   routes:
     - kind: Rule
-      match: Host(`esb-op.rabbitmq.vidaxl.beer`) && PathPrefix(`/`)
+      match: Host(`esb-op.rabbitmq.vidaxl.beer`) && PathPrefix(`/msgbus`)
       middlewares:
         - name: ipwhitelist
           namespace: default
