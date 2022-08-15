@@ -32,6 +32,8 @@ spec:
     - kind: Rule
       match: Host(`esb-op.rabbitmq.vidaxl.beer`) && PathPrefix(`/msgbus`)
       middlewares:
+        - name: https-only
+          namespace: default
         - name: ipwhitelist
           namespace: default
       services:
