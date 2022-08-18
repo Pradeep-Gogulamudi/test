@@ -73,6 +73,9 @@ images:
 - name: chatbot-service-test
   newName: gcr.io/vdxl-mgmt-01/chatbot-service-test
   newTag: e3f486693c076e4050b6b54dc3d5e6e9571b344f
+- name: es-api-service
+  newName: gcr.io/vdxl-mgmt-01/es-api-service
+  newTag: 220215ae6cb5da5e4b78d0b22b6fba48218b73e4
 - name: firestore-backup
   newName: gcr.io/vdxl-mgmt-01/firestore-backup
   newTag: v0.1
