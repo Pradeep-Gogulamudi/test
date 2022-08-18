@@ -87,7 +87,7 @@ images:
   newTag: bdd0c92a12e6b9e42654c923f50501c4cd28be51
 - name: my-account-api-service
   newName: gcr.io/vdxl-mgmt-01/my-account-api-service
-  newTag: 52bf7c86c42b5566758ed8bf8a5ded63f264017d
+  newTag: 73dfb8a0690f5965258bc12418dd2fc43d48f08a
 - name: nexus-portal
   newName: gcr.io/vdxl-mgmt-01/nexus-portal
   newTag: acc-8db37020e6b88694e665d4f4b92ceade35f0cdf2
