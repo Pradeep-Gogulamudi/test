@@ -32,7 +32,7 @@ spec:
           livenessProbe:
             httpGet:
               port: 3000
-              path: /api/status
+              path: /v1/maapi/status
             initialDelaySeconds: 30
             periodSeconds: 30
             timeoutSeconds: 5
