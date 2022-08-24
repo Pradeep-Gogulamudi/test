@@ -113,7 +113,7 @@ commonLabels:
 images:
 - name: agent-monitoring-flask
   newName: gcr.io/vdxl-mgmt-01/agent-monitoring-flask
-  newTag: 5656a7ecb2b9c4912d15ae3feb0cdb5a54d3880b
+  newTag: 62f81a83084a0d2fff0fe7b94be53a82d141d82d
 - name: chatbot-service
   newName: gcr.io/vdxl-mgmt-01/chatbot-service
   newTag: 040df1b69c4572f737cb6e94cacf9a286025ae72
