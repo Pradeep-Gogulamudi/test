@@ -73,12 +73,15 @@ images:
 - name: chatbot-service-test
   newName: gcr.io/vdxl-mgmt-01/chatbot-service-test
   newTag: e3f486693c076e4050b6b54dc3d5e6e9571b344f
+- name: es-api-service
+  newName: gcr.io/vdxl-mgmt-01/es-api-service
+  newTag: 220215ae6cb5da5e4b78d0b22b6fba48218b73e4
 - name: firestore-backup
   newName: gcr.io/vdxl-mgmt-01/firestore-backup
   newTag: v0.1
 - name: fps-order-sync-service
   newName: gcr.io/vdxl-mgmt-01/fps-order-sync-service
-  newTag: d7acf66d87f1084f726893b86a4914e0d307a72d
+  newTag: 488ea1f182583750e963afbcd1a9c354868a7821
 - name: gdpr-service
   newName: gcr.io/vdxl-mgmt-01/gdpr-service
   newTag: a025b6010e5a8769944c733b7c49ffdd827b58f1
@@ -87,13 +90,13 @@ images:
   newTag: bdd0c92a12e6b9e42654c923f50501c4cd28be51
 - name: my-account-api-service
   newName: gcr.io/vdxl-mgmt-01/my-account-api-service
-  newTag: 39dfb6d49b814240baf2aceb347cebb562f8c86a
+  newTag: 73dfb8a0690f5965258bc12418dd2fc43d48f08a
 - name: nexus-portal
   newName: gcr.io/vdxl-mgmt-01/nexus-portal
-  newTag: acc-3285286e80caaacc125ffd7d4092eed9f1ad8374
+  newTag: acc-0535d336ba021e0bc565c5752b372f6a320133c9
 - name: nexus-service
   newName: gcr.io/vdxl-mgmt-01/nexus-service
-  newTag: ff2f6fd304cd2026f7b080f0b24572281dc2cc44
+  newTag: e16b8342f5ddd0c4604814cd77f2c723765fb48a
 - name: oauth-service
   newName: gcr.io/vdxl-mgmt-01/oauth-service
   newTag: a5dac783276521d6193e0ddd220872d19e83b646
@@ -111,13 +114,13 @@ images:
   newTag: 702b92ca06eb0645d0504f1affa9f939aab623fa
 - name: return-self-service
   newName: gcr.io/vdxl-mgmt-01/return-self-service
-  newTag: d87e1972cd7f998e5b61cd721188872e53586b3f
+  newTag: 3595577af8e31dff4abd71e4390b54d4ff5962b4
 - name: sap-service
   newName: gcr.io/vdxl-mgmt-01/sap-service
   newTag: c83c0a0e5369ef2624ebcf8f438fb8a15333b8f6
 - name: tracking-portal
   newName: gcr.io/vdxl-mgmt-01/tracking-portal
-  newTag: 5f1536509e6f1897090a43dd129e199849325611
+  newTag: 33d030ef215f0e2c38a81a1df5656b6b0e1c5825
 - name: user-data-couchbase-service
   newName: gcr.io/vdxl-mgmt-01/user-data-couchbase-service
   newTag: 7f4cda4f3c65e4bc3ae0ac524f75f0ec3acd72bc
