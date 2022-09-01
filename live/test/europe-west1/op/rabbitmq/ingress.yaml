@@ -9,7 +9,7 @@ spec:
     - web
   routes:
     - kind: Rule
-      match: Host(`esb-op.rabbitmq.vidaxl.beer`) && PathPrefix(`/dashboard`)
+      match: Host(`esb-op-rabbitmq.vidaxl.beer`) && PathPrefix(`/dashboard`)
       middlewares:
         - name: https-only
           namespace: default
@@ -30,7 +30,7 @@ spec:
     - websecure
   routes:
     - kind: Rule
-      match: Host(`esb-op.rabbitmq.vidaxl.beer`) && PathPrefix(`/msgbus`)
+      match: Host(`esb-op-rabbitmq.vidaxl.beer`) && PathPrefix(`/msgbus`)
       middlewares:
         - name: https-only
           namespace: default
@@ -56,6 +56,6 @@ spec:
   issuerRef:
     name: letsencrypt-prod
     kind: ClusterIssuer
-  commonName: esb-op.rabbitmq.vidaxl.beer
+  commonName: esb-op-rabbitmq.vidaxl.beer
   dnsNames:
-    - esb-op.rabbitmq.vidaxl.beer
+    - esb-op-rabbitmq.vidaxl.beer
