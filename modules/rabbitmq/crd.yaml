@@ -2,7 +2,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    controller-gen.kubebuilder.io/version: v0.6.0
+    controller-gen.kubebuilder.io/version: v0.9.0
   labels:
     app.kubernetes.io/component: rabbitmq-operator
     app.kubernetes.io/name: rabbitmq-cluster-operator
@@ -13,6 +13,7 @@ spec:
   names:
     categories:
     - all
+    - rabbitmq
     kind: RabbitmqCluster
     listKind: RabbitmqClusterList
     plural: rabbitmqclusters
@@ -341,9 +342,7 @@ spec:
                                     field and the ones listed in the namespaces field.
                                     null selector and null or empty namespaces list
                                     means "this pod's namespace". An empty selector
-                                    ({}) matches all namespaces. This field is alpha-level
-                                    and is only honored when PodAffinityNamespaceSelector
-                                    feature is enabled.
+                                    ({}) matches all namespaces.
                                   properties:
                                     matchExpressions:
                                       description: matchExpressions is a list of label
@@ -398,7 +397,7 @@ spec:
                                     term is applied to the union of the namespaces
                                     listed in this field and the ones selected by
                                     namespaceSelector. null or empty namespaces list
-                                    and null namespaceSelector means "this pod's namespace"
+                                    and null namespaceSelector means "this pod's namespace".
                                   items:
                                     type: string
                                   type: array
@@ -497,8 +496,6 @@ spec:
                                 the ones listed in the namespaces field. null selector
                                 and null or empty namespaces list means "this pod's
                                 namespace". An empty selector ({}) matches all namespaces.
-                                This field is alpha-level and is only honored when
-                                PodAffinityNamespaceSelector feature is enabled.
                               properties:
                                 matchExpressions:
                                   description: matchExpressions is a list of label
@@ -549,7 +546,7 @@ spec:
                                 to the union of the namespaces listed in this field
                                 and the ones selected by namespaceSelector. null or
                                 empty namespaces list and null namespaceSelector means
-                                "this pod's namespace"
+                                "this pod's namespace".
                               items:
                                 type: string
                               type: array
@@ -650,9 +647,7 @@ spec:
                                     field and the ones listed in the namespaces field.
                                     null selector and null or empty namespaces list
                                     means "this pod's namespace". An empty selector
-                                    ({}) matches all namespaces. This field is alpha-level
-                                    and is only honored when PodAffinityNamespaceSelector
-                                    feature is enabled.
+                                    ({}) matches all namespaces.
                                   properties:
                                     matchExpressions:
                                       description: matchExpressions is a list of label
@@ -707,7 +702,7 @@ spec:
                                     term is applied to the union of the namespaces
                                     listed in this field and the ones selected by
                                     namespaceSelector. null or empty namespaces list
-                                    and null namespaceSelector means "this pod's namespace"
+                                    and null namespaceSelector means "this pod's namespace".
                                   items:
                                     type: string
                                   type: array
@@ -806,8 +801,6 @@ spec:
                                 the ones listed in the namespaces field. null selector
                                 and null or empty namespaces list means "this pod's
                                 namespace". An empty selector ({}) matches all namespaces.
-                                This field is alpha-level and is only honored when
-                                PodAffinityNamespaceSelector feature is enabled.
                               properties:
                                 matchExpressions:
                                   description: matchExpressions is a list of label
@@ -858,7 +851,7 @@ spec:
                                 to the union of the namespaces listed in this field
                                 and the ones selected by namespaceSelector. null or
                                 empty namespaces list and null namespaceSelector means
-                                "this pod's namespace"
+                                "this pod's namespace".
                               items:
                                 type: string
                               type: array
@@ -878,7 +871,6 @@ spec:
                     type: object
                 type: object
               image:
-                default: rabbitmq:3.8.18-management
                 description: Image is the name of the RabbitMQ docker image to use
                   for RabbitMQ nodes in the RabbitmqCluster. Must be provided together
                   with ImagePullSecrets in order to use an image in a private registry.
@@ -986,6 +978,7 @@ spec:
                             additionalProperties:
                               type: string
                             type: object
+                            x-kubernetes-map-type: atomic
                           sessionAffinity:
                             type: string
                           sessionAffinityConfig:
@@ -997,10 +990,6 @@ spec:
                                     type: integer
                                 type: object
                             type: object
-                          topologyKeys:
-                            items:
-                              type: string
-                            type: array
                           type:
                             type: string
                         type: object
@@ -1639,6 +1628,16 @@ spec:
                                             failureThreshold:
                                               format: int32
                                               type: integer
+                                            grpc:
+                                              properties:
+                                                port:
+                                                  format: int32
+                                                  type: integer
+                                                service:
+                                                  type: string
+                                              required:
+                                              - port
+                                              type: object
                                             httpGet:
                                               properties:
                                                 host:
@@ -1733,6 +1732,16 @@ spec:
                                             failureThreshold:
                                               format: int32
                                               type: integer
+                                            grpc:
+                                              properties:
+                                                port:
+                                                  format: int32
+                                                  type: integer
+                                                service:
+                                                  type: string
+                                              required:
+                                              - port
+                                              type: object
                                             httpGet:
                                               properties:
                                                 host:
@@ -1863,6 +1872,8 @@ spec:
                                                   type: string
                                                 gmsaCredentialSpecName:
                                                   type: string
+                                                hostProcess:
+                                                  type: boolean
                                                 runAsUserName:
                                                   type: string
                                               type: object
@@ -1879,6 +1890,16 @@ spec:
                                             failureThreshold:
                                               format: int32
                                               type: integer
+                                            grpc:
+                                              properties:
+                                                port:
+                                                  format: int32
+                                                  type: integer
+                                                service:
+                                                  type: string
+                                              required:
+                                              - port
+                                              type: object
                                             httpGet:
                                               properties:
                                                 host:
@@ -2218,6 +2239,16 @@ spec:
                                             failureThreshold:
                                               format: int32
                                               type: integer
+                                            grpc:
+                                              properties:
+                                                port:
+                                                  format: int32
+                                                  type: integer
+                                                service:
+                                                  type: string
+                                              required:
+                                              - port
+                                              type: object
                                             httpGet:
                                               properties:
                                                 host:
@@ -2296,6 +2327,10 @@ spec:
                                             - containerPort
                                             type: object
                                           type: array
+                                          x-kubernetes-list-map-keys:
+                                          - containerPort
+                                          - protocol
+                                          x-kubernetes-list-type: map
                                         readinessProbe:
                                           properties:
                                             exec:
@@ -2308,6 +2343,16 @@ spec:
                                             failureThreshold:
                                               format: int32
                                               type: integer
+                                            grpc:
+                                              properties:
+                                                port:
+                                                  format: int32
+                                                  type: integer
+                                                service:
+                                                  type: string
+                                              required:
+                                              - port
+                                              type: object
                                             httpGet:
                                               properties:
                                                 host:
@@ -2438,6 +2483,8 @@ spec:
                                                   type: string
                                                 gmsaCredentialSpecName:
                                                   type: string
+                                                hostProcess:
+                                                  type: boolean
                                                 runAsUserName:
                                                   type: string
                                               type: object
@@ -2454,6 +2501,16 @@ spec:
                                             failureThreshold:
                                               format: int32
                                               type: integer
+                                            grpc:
+                                              properties:
+                                                port:
+                                                  format: int32
+                                                  type: integer
+                                                service:
+                                                  type: string
+                                              required:
+                                              - port
+                                              type: object
                                             httpGet:
                                               properties:
                                                 host:
@@ -2797,6 +2854,16 @@ spec:
                                             failureThreshold:
                                               format: int32
                                               type: integer
+                                            grpc:
+                                              properties:
+                                                port:
+                                                  format: int32
+                                                  type: integer
+                                                service:
+                                                  type: string
+                                              required:
+                                              - port
+                                              type: object
                                             httpGet:
                                               properties:
                                                 host:
@@ -2891,6 +2958,16 @@ spec:
                                             failureThreshold:
                                               format: int32
                                               type: integer
+                                            grpc:
+                                              properties:
+                                                port:
+                                                  format: int32
+                                                  type: integer
+                                                service:
+                                                  type: string
+                                              required:
+                                              - port
+                                              type: object
                                             httpGet:
                                               properties:
                                                 host:
@@ -3021,6 +3098,8 @@ spec:
                                                   type: string
                                                 gmsaCredentialSpecName:
                                                   type: string
+                                                hostProcess:
+                                                  type: boolean
                                                 runAsUserName:
                                                   type: string
                                               type: object
@@ -3037,6 +3116,16 @@ spec:
                                             failureThreshold:
                                               format: int32
                                               type: integer
+                                            grpc:
+                                              properties:
+                                                port:
+                                                  format: int32
+                                                  type: integer
+                                                service:
+                                                  type: string
+                                              required:
+                                              - port
+                                              type: object
                                             httpGet:
                                               properties:
                                                 host:
@@ -3147,6 +3236,14 @@ spec:
                                     additionalProperties:
                                       type: string
                                     type: object
+                                    x-kubernetes-map-type: atomic
+                                  os:
+                                    properties:
+                                      name:
+                                        type: string
+                                    required:
+                                    - name
+                                    type: object
                                   overhead:
                                     additionalProperties:
                                       anyOf:
@@ -3235,6 +3332,8 @@ spec:
                                             type: string
                                           gmsaCredentialSpecName:
                                             type: string
+                                          hostProcess:
+                                            type: boolean
                                           runAsUserName:
                                             type: string
                                         type: object
@@ -3295,6 +3394,9 @@ spec:
                                               type: object
                                           type: object
                                         maxSkew:
+                                          format: int32
+                                          type: integer
+                                        minDomains:
                                           format: int32
                                           type: integer
                                         topologyKey:
@@ -3507,6 +3609,18 @@ spec:
                                                         type: string
                                                       type: array
                                                     dataSource:
+                                                      properties:
+                                                        apiGroup:
+                                                          type: string
+                                                        kind:
+                                                          type: string
+                                                        name:
+                                                          type: string
+                                                      required:
+                                                      - kind
+                                                      - name
+                                                      type: object
+                                                    dataSourceRef:
                                                       properties:
                                                         apiGroup:
                                                           type: string
@@ -3987,6 +4101,11 @@ spec:
                             properties:
                               rollingUpdate:
                                 properties:
+                                  maxUnavailable:
+                                    anyOf:
+                                    - type: integer
+                                    - type: string
+                                    x-kubernetes-int-or-string: true
                                   partition:
                                     format: int32
                                     type: integer
@@ -4023,6 +4142,18 @@ spec:
                                         type: string
                                       type: array
                                     dataSource:
+                                      properties:
+                                        apiGroup:
+                                          type: string
+                                        kind:
+                                          type: string
+                                        name:
+                                          type: string
+                                      required:
+                                      - kind
+                                      - name
+                                      type: object
+                                    dataSourceRef:
                                       properties:
                                         apiGroup:
                                           type: string
@@ -4190,6 +4321,72 @@ spec:
                       to an implementation-defined value. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/'
                     type: object
                 type: object
+              secretBackend:
+                description: Secret backend configuration for the RabbitmqCluster.
+                  Enables to fetch default user credentials and certificates from
+                  K8s external secret stores.
+                properties:
+                  vault:
+                    description: VaultSpec will add Vault annotations (see https://www.vaultproject.io/docs/platform/k8s/injector/annotations)
+                      to RabbitMQ Pods. It requires a Vault Agent Sidecar Injector
+                      (https://www.vaultproject.io/docs/platform/k8s/injector) to
+                      be installed in the K8s cluster. The injector is a K8s Mutation
+                      Webhook Controller that alters RabbitMQ Pod specifications (based
+                      on the added Vault annotations) to include Vault Agent containers
+                      that render Vault secrets to the volume.
+                    properties:
+                      annotations:
+                        additionalProperties:
+                          type: string
+                        description: Vault annotations that override the Vault annotations
+                          set by the cluster-operator. For a list of valid Vault annotations,
+                          see https://www.vaultproject.io/docs/platform/k8s/injector/annotations
+                        type: object
+                      defaultUserPath:
+                        description: Path in Vault to access a KV (Key-Value) secret
+                          with the fields username and password for the default user.
+                          For example "secret/data/rabbitmq/config".
+                        type: string
+                      defaultUserUpdaterImage:
+                        description: Sidecar container that updates the default user's
+                          password in RabbitMQ when it changes in Vault. Additionally,
+                          it updates /var/lib/rabbitmq/.rabbitmqadmin.conf (used by
+                          rabbitmqadmin CLI). Set to empty string to disable the sidecar
+                          container.
+                        type: string
+                      role:
+                        description: Role in Vault. If vault.defaultUserPath is set,
+                          this role must have capability to read the pre-created default
+                          user credential in Vault. If vault.tls is set, this role
+                          must have capability to create and update certificates in
+                          the Vault PKI engine for the domains "<namespace>" and "<namespace>.svc".
+                        type: string
+                      tls:
+                        properties:
+                          altNames:
+                            description: 'Specifies the requested Subject Alternative
+                              Names (SANs), in a comma-delimited list. These will
+                              be appended to the SANs added by the cluster-operator.
+                              The cluster-operator will add SANs: "<RabbitmqCluster
+                              name>-server-<index>.<RabbitmqCluster name>-nodes.<namespace>"
+                              for each pod, e.g. "myrabbit-server-0.myrabbit-nodes.default".'
+                            type: string
+                          commonName:
+                            description: Specifies the requested certificate Common
+                              Name (CN). Defaults to <serviceName>.<namespace>.svc
+                              if not provided.
+                            type: string
+                          ipSans:
+                            description: Specifies the requested IP Subject Alternative
+                              Names, in a comma-delimited list.
+                            type: string
+                          pkiIssuerPath:
+                            description: Path in Vault PKI engine. For example "pki/issue/hashicorp-com".
+                              required
+                            type: string
+                        type: object
+                    type: object
+                type: object
               service:
                 default:
                   type: ClusterIP
@@ -4301,7 +4498,7 @@ spec:
               binding:
                 description: 'Binding exposes a secret containing the binding information
                   for this RabbitmqCluster. It implements the service binding Provisioned
-                  Service duck type. See: https://k8s-service-bindings.github.io/spec/#provisioned-service'
+                  Service duck type. See: https://github.com/servicebinding/spec#provisioned-service'
                 properties:
                   name:
                     description: 'Name of the referent. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
@@ -4347,7 +4544,7 @@ spec:
                         additionalProperties:
                           type: string
                         description: Key-value pairs in the Secret corresponding to
-                          `username` and `password`
+                          `username`, `password`, `host`, and `port`
                         type: object
                       name:
                         description: Name of the Secret containing the default user
@@ -4390,9 +4587,3 @@ spec:
     storage: true
     subresources:
       status: {}
-status:
-  acceptedNames:
-    kind: ""
-    plural: ""
-  conditions: []
-  storedVersions: []

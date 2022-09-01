@@ -1,0 +1,61 @@
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: rabbitmq-dashboard
+  namespace: rabbitmq-system
+spec:
+  entryPoints:
+    - web
+  routes:
+    - kind: Rule
+      match: Host(`esb-op-rabbitmq.vidaxl.beer`) && PathPrefix(`/dashboard`)
+      middlewares:
+        - name: https-only
+          namespace: default
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: rabbitmq-instance
+          passHostHeader: true
+          port: 15672
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: rabbitmq-msg-bus
+  namespace: rabbitmq-system
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - kind: Rule
+      match: Host(`esb-op-rabbitmq.vidaxl.beer`) && PathPrefix(`/msgbus`)
+      middlewares:
+        - name: https-only
+          namespace: default
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: rabbitmq-instance
+          passHostHeader: true
+          port: 5672
+  tls:
+    secretName: rabbitmq-service-ingress
+    options:
+      name: tls13
+---
+# Certificates for svc
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: rabbitmq-service-ingress
+  namespace: rabbitmq-system
+spec:
+  secretName: rabbitmq-service-ingress
+  issuerRef:
+    name: letsencrypt-prod
+    kind: ClusterIssuer
+  commonName: esb-op-rabbitmq.vidaxl.beer
+  dnsNames:
+    - esb-op-rabbitmq.vidaxl.beer
