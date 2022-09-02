@@ -9,7 +9,7 @@ spec:
     - web
   routes:
     - kind: Rule
-      match: Host(`esb-op-rabbitmq.vidaxl.beer`) && PathPrefix(`/dashboard`)
+      match: Host(`esb-op-rabbitmq.vidaxl.beer`) && PathPrefix(`/`)
       middlewares:
         - name: https-only
           namespace: default
