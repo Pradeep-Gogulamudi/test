@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: not-important
+spec:
+  template:
+    spec:
+      containers:
+        - name: invoice-service
+          volumeMounts:
+            - name: config
+              mountPath: "/config/environment/test.php"
+              subPath: test.php
+            - name: key
+              mountPath: "/config/google_cloud/key_file_test.json"
+              subPath: key_file_test.json
+      volumes:
+        - name: config
+          secret:
+            secretName: invoice-service
+        - name: key
+          secret:
+            secretName: invoice-service
