@@ -4,6 +4,7 @@ kind: Kustomization
 resources:
 - ../../../../../modules/order-processing
 - ingress
+- secrets
 # -   images:
 #       - name: nginx-service
 #         newName: gcr.io/vdxl-mgmt-01/nginx-router
@@ -15,6 +16,10 @@ patches:
   target:
     kind: ServiceAccount
     name: order-processing
+- path: patches/invoice-service.yaml
+  target:
+    kind: Deployment
+    name: invoice-service
 
 commonLabels:
   domain: order-processing

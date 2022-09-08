@@ -9,7 +9,7 @@ spec:
     - web
   routes:
     - kind: Rule
-      match: Host(`op-services-test.vidaxl.org `) && PathPrefix(`/`)
+      match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/`)
       middlewares:
         - name: https-only
           namespace: default
@@ -30,7 +30,7 @@ spec:
     - websecure
   routes:
     - kind: Rule
-      match: Host(`op-services-test.vidaxl.org `) && PathPrefix(`/`)
+      match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/`)
       middlewares:
         - name: ipwhitelist
           namespace: default
@@ -39,7 +39,7 @@ spec:
           passHostHeader: true
           port: 80
     - kind: Rule
-      match: Host(`op-services-test.vidaxl.org `) && PathPrefix (`/v1`)
+      match: Host(`op-services-test.vidaxl.org`) && PathPrefix (`/v1`)
       middlewares:
         - name: ipwhitelist
           namespace: default
@@ -63,8 +63,6 @@ spec:
   issuerRef:
     name: letsencrypt-prod
     kind: ClusterIssuer
-  commonName: op-services-test.vidaxl.org 
+  commonName: op-services-test.vidaxl.org
   dnsNames:
     - op-services-test.vidaxl.org
-
-

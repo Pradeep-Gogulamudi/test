@@ -2,7 +2,28 @@
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
-  name: rabbitmq-dashboard
+  name: rabbitmq-dashboard-http
+  namespace: rabbitmq-system
+spec:
+  entryPoints:
+    - web
+  routes:
+    - kind: Rule
+      match: Host(`esb-op-rabbitmq.vidaxl.beer`) && PathPrefix(`/dashboard`)
+      middlewares:
+        - name: https-only
+          namespace: default
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: rabbitmq-instance
+          passHostHeader: true
+          port: 15672
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: rabbitmq-dashboard-https
   namespace: rabbitmq-system
 spec:
   entryPoints:
@@ -10,15 +31,22 @@ spec:
   routes:
     - kind: Rule
       match: Host(`esb-op-rabbitmq.vidaxl.beer`) && PathPrefix(`/dashboard`)
-      # middlewares:
-      #   - name: https-only
-      #     namespace: default
-      #   - name: ipwhitelist
-      #     namespace: default
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+        - name: rabbitmq-rewrite
+          namespace: rabbitmq-system
+        - name: api-cors
+          namespace: rabbitmq-system
       services:
         - name: rabbitmq-instance
           passHostHeader: true
           port: 15672
+tls:
+  secretName: rabbitmq-service-ingress
+  options:
+    name: tls13
+
 ---
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
@@ -59,3 +87,13 @@ spec:
   commonName: esb-op-rabbitmq.vidaxl.beer
   dnsNames:
     - esb-op-rabbitmq.vidaxl.beer
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: rabbitmq-rewrite
+  namespace: rabbitmq-system
+spec:
+  replacePathRegex:
+    regex: ^/rabbitmq/(.*)
+    replacement: /$1
