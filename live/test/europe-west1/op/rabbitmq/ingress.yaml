@@ -95,5 +95,5 @@ metadata:
   namespace: rabbitmq-system
 spec:
   replacePathRegex:
-    regex: ^/rabbitmq/(.*)
+    regex: ^/dashboard/(.*)
     replacement: /$1
