@@ -29,10 +29,10 @@ commonLabels:
 images:
 - name: caddy-invoice-service
   newName: gcr.io/vdxl-mgmt-01/caddy-invoice-service
-  newTag: 5c8bc6f76fd586bc1c8210d2d0307b4540ac576b
+  newTag: e8a8764adedb8d10c77ca4dd665c13c3d072c554
 - name: invoice-service
   newName: gcr.io/vdxl-mgmt-01/invoice-service
   newTag: 5c8bc6f76fd586bc1c8210d2d0307b4540ac576b
 - name: php-invoice-service
   newName: gcr.io/vdxl-mgmt-01/php-invoice-service
-  newTag: 5c8bc6f76fd586bc1c8210d2d0307b4540ac576b
+  newTag: e8a8764adedb8d10c77ca4dd665c13c3d072c554
