@@ -7,7 +7,7 @@ resources:
 images:
   - name: external-secrets
     newName: gcr.io/vdxl-mgmt-01/external-secrets
-    newTag: "5.2.0"
+    newTag: "8.5.5"
 
 commonLabels:
   env: test
