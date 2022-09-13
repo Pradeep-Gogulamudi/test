@@ -9,10 +9,10 @@ spec:
         - name: php-invoice-service
           volumeMounts:
             - name: config
-              mountPath: "/config/environment/test.php"
+              mountPath: "/srv/app/config/environment/test.php"
               subPath: test.php
             - name: key
-              mountPath: "/config/google_cloud/key_file_test.json"
+              mountPath: "/srv/app/config/google_cloud/key_file_test.json"
               subPath: key_file_test.json
       volumes:
         - name: config
