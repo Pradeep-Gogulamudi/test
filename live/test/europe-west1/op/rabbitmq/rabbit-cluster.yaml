@@ -3,3 +3,5 @@ kind: RabbitmqCluster
 metadata:
   name: rabbitmq-instance
   namespace: rabbitmq-system
+spec:
+  replicas: 3
