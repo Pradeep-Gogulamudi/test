@@ -11,6 +11,7 @@ spec:
     - kind: Rule
       match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/invoice-service`)
       middlewares:
+        - name: invoice-service-rewrite
         - name: https-only
           namespace: default
         - name: ipwhitelist
@@ -65,3 +66,14 @@ metadata:
   namespace: order-processing
 spec:
   minVersion: VersionTLS13
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: invoice-service-rewrite
+  namespace: customer-svc
+spec:
+  replacePathRegex:
+    regex: ^/invoice-service/(.*)
+    replacement: /$1
+---
