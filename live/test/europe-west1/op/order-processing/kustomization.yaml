@@ -5,10 +5,7 @@ resources:
 - ../../../../../modules/order-processing
 - ingress
 - secrets
-# -   images:
-#       - name: nginx-service
-#         newName: gcr.io/vdxl-mgmt-01/nginx-router
-#         newTag: 0326c529b546a3458854e919e180f873a686b255
+- config
 
 
 patches:
