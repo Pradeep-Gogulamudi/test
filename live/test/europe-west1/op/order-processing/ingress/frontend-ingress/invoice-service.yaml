@@ -71,7 +71,7 @@ apiVersion: traefik.containo.us/v1alpha1
 kind: Middleware
 metadata:
   name: invoice-service-rewrite
-  namespace: customer-svc
+  namespace: order-processing
 spec:
   replacePathRegex:
     regex: ^/invoice-service/(.*)
