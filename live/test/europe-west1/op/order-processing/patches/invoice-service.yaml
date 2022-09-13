@@ -14,6 +14,12 @@ spec:
             - name: key
               mountPath: "/srv/app/config/google_cloud/key_file_test.json"
               subPath: key_file_test.json
+            - mountPath: /var/run/php
+              name: php-socket
+        - name: caddy-invoice-service
+          volumeMounts:
+            - mountPath: /var/run/php
+              name: php-socket
       volumes:
         - name: config
           secret:
@@ -21,3 +27,5 @@ spec:
         - name: key
           secret:
             secretName: invoice-service
+        - name: php-socket
+          emptyDir: {}
