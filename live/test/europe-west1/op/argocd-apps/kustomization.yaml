@@ -11,6 +11,8 @@ resources:
   - prometheus.yaml
   - external-secrets.yaml
   - rabbitmq.yaml
+  - elastic-operator.yaml
+  - elastic.yaml
 
 patches:
   - target:
