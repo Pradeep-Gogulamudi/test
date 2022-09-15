@@ -21,7 +21,7 @@ spec:
               operator: "Equal"
               value: "true"
               effect: "NoSchedule"
-          serviceAccountName: elastic
+          serviceAccountName: order-processing
           containers:
             - name: elasticsearch
               env:
@@ -46,7 +46,7 @@ spec:
               operator: "Equal"
               value: "true"
               effect: "NoSchedule"
-          serviceAccountName: elastic
+          serviceAccountName: order-processing
           containers:
             - name: elasticsearch
               env:
