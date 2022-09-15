@@ -17,6 +17,10 @@ patches:
   target:
     kind: Deployment
     name: invoice-service
+- path: patches/sales-offices-service.yaml
+  target:
+    kind: Deployment
+    name: sales-offices-service
 
 commonLabels:
   domain: order-processing
