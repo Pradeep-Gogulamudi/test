@@ -6,6 +6,13 @@ resources:
 - ingress
 - secrets
 - config
+- cron
+- connector
+- listener
+- listener-193
+- listener-407
+- listener-618
+- transformer
 
 
 patches:
@@ -17,10 +24,10 @@ patches:
   target:
     kind: Deployment
     name: invoice-service
-- path: patches/sales-offices-service.yaml
-  target:
-    kind: Deployment
-    name: sales-offices-service
+#- path: patches/sales-offices-service.yaml
+#  target:
+#    kind: Deployment
+#    name: sales-offices-service
 
 commonLabels:
   domain: order-processing
@@ -31,6 +38,15 @@ images:
 - name: caddy-invoice-service
   newName: gcr.io/vdxl-mgmt-01/caddy-invoice-service
   newTag: e8a8764adedb8d10c77ca4dd665c13c3d072c554
+- name: esb
+  newName: gcr.io/vdxl-mgmt-01/esb-op
+  newTag: test-k8s-2
+- name: filebeat
+  newName: docker.elastic.co/beats/filebeat
+  newTag: 7.14.0
+- name: gce-proxy
+  newName: gcr.io/cloudsql-docker/gce-proxy
+  newTag: 1.18.0
 - name: invoice-service
   newName: gcr.io/vdxl-mgmt-01/invoice-service
   newTag: 5c8bc6f76fd586bc1c8210d2d0307b4540ac576b

@@ -1,0 +1,72 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: esb
+  namespace: order-processing
+  labels: &Labels
+    app: esb
+    domain: order-processing
+spec:
+  replicas: 1
+  selector:
+    matchLabels: *Labels
+  template:
+    metadata:
+      labels: *Labels
+    spec:
+      serviceAccountName: order-processing
+      containers:
+        - name: cloudsql-proxy
+          image: gce-proxy
+          imagePullPolicy: IfNotPresent
+          command:
+            [
+              "/cloud_sql_proxy",
+              "-instances=vdxl-test-comm-op-01:europe-west1:test-comm-op-it6l=tcp:3306",
+              "-ip_address_types=PRIVATE",
+            ]
+#          env:
+#            - name: CLOUDSQL_PROXY_CONN_STR
+#              valueFrom:
+#                secretKeyRef:
+#                  name: csql
+#                  key: CLOUDSQL_PROXY_CONN_STR
+          resources:
+            requests:
+              cpu: 150m
+              memory: 256Mi
+        - name: esb
+          command: ["apachectl","-DFOREGROUND"]
+          env:
+            - name: LOGFILE
+              value: php://stdout
+          image: esb
+          livenessProbe:
+            exec:
+              command:
+                - echo
+                - test
+            initialDelaySeconds: 30
+            periodSeconds: 30
+            timeoutSeconds: 5
+          ports:
+            - containerPort: 80
+          readinessProbe:
+            exec:
+              command:
+                - echo
+                - test
+            initialDelaySeconds: 15
+            periodSeconds: 30
+            timeoutSeconds: 5
+          resources:
+            requests:
+              cpu: 150m
+              memory: 256Mi
+#      nodeSelector:
+#        domain: order-processing
+#      tolerations:
+#        - key: "order-processing"
+#          operator: "Equal"
+#          value: "true"
+#          effect: "NoSchedule"
