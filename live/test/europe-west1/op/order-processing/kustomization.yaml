@@ -20,10 +20,10 @@ patches:
   target:
     kind: ServiceAccount
     name: order-processing
-#- path: patches/invoice-service.yaml
-#  target:
-#    kind: Deployment
-#    name: invoice-service
+- path: patches/invoice-service.yaml
+  target:
+    kind: Deployment
+    name: invoice-service
 #- path: patches/sales-offices-service.yaml
 #  target:
 #    kind: Deployment
