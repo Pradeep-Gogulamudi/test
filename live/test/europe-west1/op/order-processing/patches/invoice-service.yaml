@@ -24,8 +24,8 @@ spec:
 #        - name: config
 #          secret:
 #            secretName: invoice-service
-        - name: key
-          secret:
-            secretName: invoice-service
+#        - name: key
+#          secret:
+#            secretName: invoice-service
         - name: php-socket
           emptyDir: {}
