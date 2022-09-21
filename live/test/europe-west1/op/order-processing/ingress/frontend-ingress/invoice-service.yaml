@@ -73,7 +73,7 @@ metadata:
   name: invoice-service-rewrite
   namespace: order-processing
 spec:
-  replacePathRegex:
-    regex: ^/invoice-service/(.*)
-    replacement: /$1
+  stripPrefix:
+    prefixes:
+      - /invoice-service
 ---
