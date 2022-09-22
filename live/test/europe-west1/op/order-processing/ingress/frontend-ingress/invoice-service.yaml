@@ -11,7 +11,6 @@ spec:
     - kind: Rule
       match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/invoice-service`)
       middlewares:
-        - name: invoice-service-rewrite
         - name: https-only
           namespace: default
         - name: ipwhitelist
@@ -33,6 +32,7 @@ spec:
     - kind: Rule
       match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/invoice-service`)
       middlewares:
+        - name: invoice-service-rewrite
         - name: ipwhitelist
           namespace: default
       services:
@@ -73,7 +73,7 @@ metadata:
   name: invoice-service-rewrite
   namespace: order-processing
 spec:
-  replacePathRegex:
-    regex: ^/invoice-service/(.*)
-    replacement: /$1
+  stripPrefix:
+    prefixes:
+      - /invoice-service
 ---
