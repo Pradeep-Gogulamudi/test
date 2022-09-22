@@ -38,4 +38,10 @@ spec:
             requests:
               memory: "2Gi"
               cpu: "1"
-status: {}
+      nodeSelector:
+        domain: customer-svc
+      tolerations:
+        - key: "customer-svc"
+          operator: "Equal"
+          value: "true"
+          effect: "NoSchedule"
