@@ -75,7 +75,7 @@ images:
   newTag: e3f486693c076e4050b6b54dc3d5e6e9571b344f
 - name: es-api-service
   newName: gcr.io/vdxl-mgmt-01/es-api-service
-  newTag: 448e4eec3865ca7f4370a8a0c6c2b952e37229dd
+  newTag: ef859c54942b3af40e1a38b84dcd2a7d8f7d15a8
 - name: firestore-backup
   newName: gcr.io/vdxl-mgmt-01/firestore-backup
   newTag: v0.1
@@ -93,7 +93,7 @@ images:
   newTag: 73dfb8a0690f5965258bc12418dd2fc43d48f08a
 - name: nexus-portal
   newName: gcr.io/vdxl-mgmt-01/nexus-portal
-  newTag: acc-615c3e9e8196ae87d6bb10cfc15f1a6d70e27f4f
+  newTag: acc-4336cb135c8cb377b872fb1589f7ddfc90592ce8
 - name: nexus-service
   newName: gcr.io/vdxl-mgmt-01/nexus-service
   newTag: 735d7f33139fb1fcac147271cb1067e0ec75a374

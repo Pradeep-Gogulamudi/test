@@ -2,20 +2,19 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   creationTimestamp: null
-  labels:
+  labels: &labels
+    domain: customer-svc
     app: test-app
   name: test-app
+  namespace: customer-svc
 spec:
   replicas: 1
   selector:
-    matchLabels:
-      app: test-app
-  strategy: {}
+    matchLabels: *labels
   template:
     metadata:
       creationTimestamp: null
-      labels:
-        app: test-app
+      labels: *labels
     spec:
       containers:
         - name: test-app
