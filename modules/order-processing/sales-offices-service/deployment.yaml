@@ -22,15 +22,15 @@ spec:
           command:
             [
               "/cloud_sql_proxy",
-              "-instances=$(CLOUDSQL_PROXY_CONN_STR)=tcp:3306",
+              "-instances=vdxl-test-order-processing-01:europe-west1:test-order-processing-ow3b=tcp:3306",
               "-ip_address_types=PRIVATE",
             ]
-          env:
-            - name: CLOUDSQL_PROXY_CONN_STR
-              valueFrom:
-                secretKeyRef:
-                  name: csql
-                  key: CLOUDSQL_PROXY_CONN_STR
+          # env:
+          #   - name: CLOUDSQL_PROXY_CONN_STR
+          #     valueFrom:
+          #       secretKeyRef:
+          #         name: csql
+          #         key: CLOUDSQL_PROXY_CONN_STR
           resources:
             requests:
               cpu: 150m
@@ -43,12 +43,12 @@ spec:
               memory: 256Mi
           ports:
             - containerPort: 3000
-          env:
-            - name: NODE_ENV
-              valueFrom:
-                configMapKeyRef:
-                  name: env-cm
-                  key: NODE_ENV
+          # env:
+          #   - name: NODE_ENV
+          #     valueFrom:
+          #       configMapKeyRef:
+          #         name: env-cm
+          #         key: NODE_ENV
           livenessProbe:
             httpGet:
               port: 3000

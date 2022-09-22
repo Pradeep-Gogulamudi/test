@@ -37,10 +37,10 @@ commonLabels:
 images:
 - name: caddy-invoice-service
   newName: gcr.io/vdxl-mgmt-01/caddy-invoice-service
-  newTag: e8a8764adedb8d10c77ca4dd665c13c3d072c554
+  newTag: 298b9494e5de863567c8befef0fd697d8e0a1fff
 - name: esb
   newName: gcr.io/vdxl-mgmt-01/esb-op
-  newTag: test-k8s-2
+  newTag: test-k8s-3
 - name: filebeat
   newName: docker.elastic.co/beats/filebeat
   newTag: 7.14.0
@@ -52,4 +52,4 @@ images:
   newTag: 5c8bc6f76fd586bc1c8210d2d0307b4540ac576b
 - name: php-invoice-service
   newName: gcr.io/vdxl-mgmt-01/php-invoice-service
-  newTag: e8a8764adedb8d10c77ca4dd665c13c3d072c554
+  newTag: 298b9494e5de863567c8befef0fd697d8e0a1fff
