@@ -104,10 +104,6 @@ patches:
     target:
       kind: Deployment
       name: es-api-service
-  - path: patches/test-app.yaml
-    target:
-      kind: Deployment
-      name: test-app
 
 commonLabels:
   domain: customer-svc
