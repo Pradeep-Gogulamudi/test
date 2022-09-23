@@ -1,27 +1,23 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  creationTimestamp: null
-  labels: &labels
-    domain: customer-svc
-    app: test-app
   name: test-app
   namespace: customer-svc
+  labels: &Labels
+    app: test-app
+    domain: customer-svc
 spec:
   replicas: 1
   selector:
-    matchLabels: *labels
+    matchLabels: *Labels
   template:
     metadata:
-      creationTimestamp: null
-      labels: *labels
+      labels: *Labels
     spec:
       containers:
         - name: test-app
-          image: test-app
+          image: gce-proxy
           imagePullPolicy: IfNotPresent
-          securityContext:
-            runAsNonRoot: true
           command:
             [
               "/cloud_sql_proxy",
@@ -36,8 +32,8 @@ spec:
                   key: CLOUDSQL_PROXY_CONN_STR
           resources:
             requests:
-              memory: "2Gi"
-              cpu: "1"
+              cpu: 50m
+              memory: 100Mi
       nodeSelector:
         domain: customer-svc
       tolerations:

@@ -2,112 +2,112 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
 resources:
-- ../../../../../modules/customer-svc
-- config
-- secrets
-- ingress
+  - ../../../../../modules/customer-svc
+  - config
+  - secrets
+  - ingress
 
 patches:
-- path: patches/sa-patch.yaml
-  target:
-    kind: ServiceAccount
-    name: customer-svc
-- path: patches/user-data-couchbase-service.yaml
-  target:
-    kind: Deployment
-    name: user-data-couchbase-service
-- path: patches/sap-service.yaml
-  target:
-    kind: Deployment
-    name: sap-service
-- path: patches/tracking-service.yaml
-  target:
-    kind: Deployment
-    name: tracking-service
-- path: patches/order-service.yaml
-  target:
-    kind: Deployment
-    name: order-service
-- path: patches/chatbot-service.yaml
-  target:
-    kind: Deployment
-    name: chatbot-service
-- path: patches/gdpr-service.yaml
-  target:
-    kind: Deployment
-    name: gdpr-service
-- path: patches/nexus-service.yaml
-  target:
-    kind: Deployment
-    name: nexus-service
-- path: patches/permissions-service.yaml
-  target:
-    kind: Deployment
-    name: permissions-service
-- path: patches/mirakl-service.yaml
-  target:
-    kind: Deployment
-    name: mirakl-service
-- path: patches/old-mirakl-service.yaml
-  target:
-    kind: Deployment
-    name: old-mirakl-service
-- path: patches/order-status-tracking-service.yaml
-  target:
-    kind: Deployment
-    name: order-status-tracking-service
-- path: patches/tracking-portal.yaml
-  target:
-    kind: Deployment
-    name: tracking-portal
-- path: patches/customer-portal-v2-vue.yaml
-  target:
-    kind: Deployment
-    name: customer-portal-v2-vue
-- path: patches/oauth.yaml
-  target:
-    kind: Deployment
-    name: oauth
-- path: patches/jira-service.yaml
-  target:
-    kind: Deployment
-    name: jira-service
-- path: patches/customer-portal-proxy-service.yaml
-  target:
-    kind: Deployment
-    name: customer-portal-proxy-service
-- path: patches/quality-pictures-service.yaml
-  target:
-    kind: Deployment
-    name: quality-pictures-service
-- path: patches/elasticsearch-db-service.yaml
-  target:
-    kind: Deployment
-    name: elasticsearch-db-service
-- path: patches/fps-order-sync-service.yaml
-  target:
-    kind: Deployment
-    name: fps-order-sync-service
-- path: patches/my-account-api-service.yaml
-  target:
-    kind: Deployment
-    name: my-account-api-service
-- path: patches/zendesk-api-service.yaml
-  target:
-    kind: Deployment
-    name: zendesk-api-service
-- path: patches/zendesk-search-app.yaml
-  target:
-    kind: Deployment
-    name: zendesk-search-app
-- path: patches/es-api-service.yaml
-  target:
-    kind: Deployment
-    name: es-api-service
-- path: patches/test-app.yaml
-  target:
-    kind: Deployment
-    name: test-app
+  - path: patches/sa-patch.yaml
+    target:
+      kind: ServiceAccount
+      name: customer-svc
+  - path: patches/user-data-couchbase-service.yaml
+    target:
+      kind: Deployment
+      name: user-data-couchbase-service
+  - path: patches/sap-service.yaml
+    target:
+      kind: Deployment
+      name: sap-service
+  - path: patches/tracking-service.yaml
+    target:
+      kind: Deployment
+      name: tracking-service
+  - path: patches/order-service.yaml
+    target:
+      kind: Deployment
+      name: order-service
+  - path: patches/chatbot-service.yaml
+    target:
+      kind: Deployment
+      name: chatbot-service
+  - path: patches/gdpr-service.yaml
+    target:
+      kind: Deployment
+      name: gdpr-service
+  - path: patches/nexus-service.yaml
+    target:
+      kind: Deployment
+      name: nexus-service
+  - path: patches/permissions-service.yaml
+    target:
+      kind: Deployment
+      name: permissions-service
+  - path: patches/mirakl-service.yaml
+    target:
+      kind: Deployment
+      name: mirakl-service
+  - path: patches/old-mirakl-service.yaml
+    target:
+      kind: Deployment
+      name: old-mirakl-service
+  - path: patches/order-status-tracking-service.yaml
+    target:
+      kind: Deployment
+      name: order-status-tracking-service
+  - path: patches/tracking-portal.yaml
+    target:
+      kind: Deployment
+      name: tracking-portal
+  - path: patches/customer-portal-v2-vue.yaml
+    target:
+      kind: Deployment
+      name: customer-portal-v2-vue
+  - path: patches/oauth.yaml
+    target:
+      kind: Deployment
+      name: oauth
+  - path: patches/jira-service.yaml
+    target:
+      kind: Deployment
+      name: jira-service
+  - path: patches/customer-portal-proxy-service.yaml
+    target:
+      kind: Deployment
+      name: customer-portal-proxy-service
+  - path: patches/quality-pictures-service.yaml
+    target:
+      kind: Deployment
+      name: quality-pictures-service
+  - path: patches/elasticsearch-db-service.yaml
+    target:
+      kind: Deployment
+      name: elasticsearch-db-service
+  - path: patches/fps-order-sync-service.yaml
+    target:
+      kind: Deployment
+      name: fps-order-sync-service
+  - path: patches/my-account-api-service.yaml
+    target:
+      kind: Deployment
+      name: my-account-api-service
+  - path: patches/zendesk-api-service.yaml
+    target:
+      kind: Deployment
+      name: zendesk-api-service
+  - path: patches/zendesk-search-app.yaml
+    target:
+      kind: Deployment
+      name: zendesk-search-app
+  - path: patches/es-api-service.yaml
+    target:
+      kind: Deployment
+      name: es-api-service
+  - path: patches/test-app.yaml
+    target:
+      kind: Deployment
+      name: test-app
 
 commonLabels:
   domain: customer-svc
@@ -115,99 +115,96 @@ commonLabels:
   region: europe-west1
 
 images:
-- name: agent-monitoring-flask
-  newName: gcr.io/vdxl-mgmt-01/agent-monitoring-flask
-  newTag: 62f81a83084a0d2fff0fe7b94be53a82d141d82d
-- name: chatbot-service
-  newName: gcr.io/vdxl-mgmt-01/chatbot-service
-  newTag: 040df1b69c4572f737cb6e94cacf9a286025ae72
-- name: cs-couchbase-db-service
-  newName: gcr.io/vdxl-mgmt-01/cs-couchbase-db-service
-  newTag: v0.1
-- name: customer-portal-proxy-service
-  newName: gcr.io/vdxl-mgmt-01/customer-portal-proxy-service
-  newTag: 1c737df11ecb105008ce069fda03f5e6af9e453e
-- name: customer-portal-v2-vue
-  newName: gcr.io/vdxl-mgmt-01/customer-portal-v2-vue
-  newTag: 53a9ebd9f737ac55b4524f2103a055870d3263bb
-- name: elasticsearch-db-service
-  newName: gcr.io/vdxl-mgmt-01/elasticsearch-db-service
-  newTag: 9dc8de4a8198b5ea58792293e3b4ca938cf81623
-- name: es-api-service
-  newName: gcr.io/vdxl-mgmt-01/es-api-service
-  newTag: 71875438e23b1c0215792580636fe2ab81a25e40
-- name: firestore-backup
-  newName: gcr.io/vdxl-mgmt-01/firestore-backup
-  newTag: v0.1
-- name: fps-order-sync-service
-  newName: gcr.io/vdxl-mgmt-01/fps-order-sync-service
-  newTag: 28630d02b03ce7389b29a2345bafcf83d819627e
-- name: gce-proxy
-  newName: gcr.io/cloudsql-docker/gce-proxy
-  newTag: 1.18.0
-- name: gdpr-service
-  newName: gcr.io/vdxl-mgmt-01/gdpr-service
-  newTag: 29cd7fba85a81c1eef5ee11773dfed8bd102b1c0
-- name: jira-service
-  newName: gcr.io/vdxl-mgmt-01/jira-service
-  newTag: cc1fd203cd8bf2139b031c621d62a64b10d0a8d4
-- name: miraki-service
-  newName: gcr.io/vdxl-mgmt-01/miraki-service
-  newTag: v0.1
-- name: mirakl-service
-  newName: gcr.io/vdxl-mgmt-01/mirakl-service
-  newTag: e5c059abde8f084b1b3ca9af52deea4b5090ec24
-- name: my-account-api-service
-  newName: gcr.io/vdxl-mgmt-01/my-account-api-service
-  newTag: 7052def2536d3fc730e7b5114e269138b7d633d7
-- name: nexus-portal
-  newName: gcr.io/vdxl-mgmt-01/nexus-portal
-  newTag: test-b7d2ba2866bc798a8da40db8bd2794173cbbf99c
-- name: nexus-service
-  newName: gcr.io/vdxl-mgmt-01/nexus-service
-  newTag: 80e88d5544ad0f8e2b140a02e7e52c0f3a12528f
-- name: oauth-service
-  newName: gcr.io/vdxl-mgmt-01/oauth-service
-  newTag: f10d7dca91dba0493d7af6c79f744eac954ec4f8
-- name: old-mirakl-service
-  newName: gcr.io/vdxl-mgmt-01/old-mirakl-service
-  newTag: a5189b48198f88259fe701762bb50bcd1004953c
-- name: order-service
-  newName: gcr.io/vdxl-mgmt-01/order-service
-  newTag: 77a0b3d4620efa7377827a5eba8a2a66fd9145ad
-- name: order-status-tracking-service
-  newName: gcr.io/vdxl-mgmt-01/order-status-tracking-service
-  newTag: 509eee6b8fd1f780f32654542276427d7cae2158
-- name: permissions-service
-  newName: gcr.io/vdxl-mgmt-01/permissions-service
-  newTag: 21e4f814d4b891f5f7559f83e2c2dfd09dedde2c
-- name: quality-pictures-service
-  newName: gcr.io/vdxl-mgmt-01/quality-pictures-service
-  newTag: 983392647326275d086e1dab024652c1ab21679f
-- name: return-self-service
-  newName: gcr.io/vdxl-mgmt-01/return-self-service
-  newTag: 7a14c70a2a59c15ceeeb9e4c80af3fe844436a34
-- name: sap-service
-  newName: gcr.io/vdxl-mgmt-01/sap-service
-  newTag: a7f920492c6184fb598e710e0a0be55eb6053303
-- name: test-app
-  newName: gcr.io/cloudsql-docker/gce-proxy
-  newTag: 1.32.0
-- name: tracking-portal
-  newName: gcr.io/vdxl-mgmt-01/tracking-portal
-  newTag: 00f84ebd7aa79384b59709a651545bde7c1de70f
-- name: tracking-service
-  newName: gcr.io/vdxl-mgmt-01/tracking-service
-  newTag: 12de5138c2a145335240e202f1260b53d8d3008d
-- name: user-data-couchbase-service
-  newName: gcr.io/vdxl-mgmt-01/user-data-couchbase-service
-  newTag: 471f7ed665da42fd7db9b1887302f9869d07ae4f
-- name: zendesk-api-service
-  newName: gcr.io/vdxl-mgmt-01/zendesk-api-service
-  newTag: f063c695247487583965e444cb3a2e45ffefb8cf
-- name: zendesk-search-app
-  newName: gcr.io/vdxl-mgmt-01/zendesk-search-app
-  newTag: f7fbd22e1f9b3507c85cffbfcf8af02d04d4ac95
-- name: zendesk-service
-  newName: gcr.io/vdxl-mgmt-01/zendesk-service
-  newTag: c92f330d2539e746b57db16cce487126c67c0766
+  - name: agent-monitoring-flask
+    newName: gcr.io/vdxl-mgmt-01/agent-monitoring-flask
+    newTag: 62f81a83084a0d2fff0fe7b94be53a82d141d82d
+  - name: chatbot-service
+    newName: gcr.io/vdxl-mgmt-01/chatbot-service
+    newTag: 040df1b69c4572f737cb6e94cacf9a286025ae72
+  - name: cs-couchbase-db-service
+    newName: gcr.io/vdxl-mgmt-01/cs-couchbase-db-service
+    newTag: v0.1
+  - name: customer-portal-proxy-service
+    newName: gcr.io/vdxl-mgmt-01/customer-portal-proxy-service
+    newTag: 1c737df11ecb105008ce069fda03f5e6af9e453e
+  - name: customer-portal-v2-vue
+    newName: gcr.io/vdxl-mgmt-01/customer-portal-v2-vue
+    newTag: 53a9ebd9f737ac55b4524f2103a055870d3263bb
+  - name: elasticsearch-db-service
+    newName: gcr.io/vdxl-mgmt-01/elasticsearch-db-service
+    newTag: 9dc8de4a8198b5ea58792293e3b4ca938cf81623
+  - name: es-api-service
+    newName: gcr.io/vdxl-mgmt-01/es-api-service
+    newTag: 71875438e23b1c0215792580636fe2ab81a25e40
+  - name: firestore-backup
+    newName: gcr.io/vdxl-mgmt-01/firestore-backup
+    newTag: v0.1
+  - name: fps-order-sync-service
+    newName: gcr.io/vdxl-mgmt-01/fps-order-sync-service
+    newTag: 28630d02b03ce7389b29a2345bafcf83d819627e
+  - name: gce-proxy
+    newName: gcr.io/cloudsql-docker/gce-proxy
+    newTag: 1.18.0
+  - name: gdpr-service
+    newName: gcr.io/vdxl-mgmt-01/gdpr-service
+    newTag: 29cd7fba85a81c1eef5ee11773dfed8bd102b1c0
+  - name: jira-service
+    newName: gcr.io/vdxl-mgmt-01/jira-service
+    newTag: cc1fd203cd8bf2139b031c621d62a64b10d0a8d4
+  - name: miraki-service
+    newName: gcr.io/vdxl-mgmt-01/miraki-service
+    newTag: v0.1
+  - name: mirakl-service
+    newName: gcr.io/vdxl-mgmt-01/mirakl-service
+    newTag: e5c059abde8f084b1b3ca9af52deea4b5090ec24
+  - name: my-account-api-service
+    newName: gcr.io/vdxl-mgmt-01/my-account-api-service
+    newTag: 7052def2536d3fc730e7b5114e269138b7d633d7
+  - name: nexus-portal
+    newName: gcr.io/vdxl-mgmt-01/nexus-portal
+    newTag: test-b7d2ba2866bc798a8da40db8bd2794173cbbf99c
+  - name: nexus-service
+    newName: gcr.io/vdxl-mgmt-01/nexus-service
+    newTag: 80e88d5544ad0f8e2b140a02e7e52c0f3a12528f
+  - name: oauth-service
+    newName: gcr.io/vdxl-mgmt-01/oauth-service
+    newTag: f10d7dca91dba0493d7af6c79f744eac954ec4f8
+  - name: old-mirakl-service
+    newName: gcr.io/vdxl-mgmt-01/old-mirakl-service
+    newTag: a5189b48198f88259fe701762bb50bcd1004953c
+  - name: order-service
+    newName: gcr.io/vdxl-mgmt-01/order-service
+    newTag: 77a0b3d4620efa7377827a5eba8a2a66fd9145ad
+  - name: order-status-tracking-service
+    newName: gcr.io/vdxl-mgmt-01/order-status-tracking-service
+    newTag: 509eee6b8fd1f780f32654542276427d7cae2158
+  - name: permissions-service
+    newName: gcr.io/vdxl-mgmt-01/permissions-service
+    newTag: 21e4f814d4b891f5f7559f83e2c2dfd09dedde2c
+  - name: quality-pictures-service
+    newName: gcr.io/vdxl-mgmt-01/quality-pictures-service
+    newTag: 983392647326275d086e1dab024652c1ab21679f
+  - name: return-self-service
+    newName: gcr.io/vdxl-mgmt-01/return-self-service
+    newTag: 7a14c70a2a59c15ceeeb9e4c80af3fe844436a34
+  - name: sap-service
+    newName: gcr.io/vdxl-mgmt-01/sap-service
+    newTag: a7f920492c6184fb598e710e0a0be55eb6053303
+  - name: tracking-portal
+    newName: gcr.io/vdxl-mgmt-01/tracking-portal
+    newTag: 00f84ebd7aa79384b59709a651545bde7c1de70f
+  - name: tracking-service
+    newName: gcr.io/vdxl-mgmt-01/tracking-service
+    newTag: 12de5138c2a145335240e202f1260b53d8d3008d
+  - name: user-data-couchbase-service
+    newName: gcr.io/vdxl-mgmt-01/user-data-couchbase-service
+    newTag: 471f7ed665da42fd7db9b1887302f9869d07ae4f
+  - name: zendesk-api-service
+    newName: gcr.io/vdxl-mgmt-01/zendesk-api-service
+    newTag: f063c695247487583965e444cb3a2e45ffefb8cf
+  - name: zendesk-search-app
+    newName: gcr.io/vdxl-mgmt-01/zendesk-search-app
+    newTag: f7fbd22e1f9b3507c85cffbfcf8af02d04d4ac95
+  - name: zendesk-service
+    newName: gcr.io/vdxl-mgmt-01/zendesk-service
+    newTag: c92f330d2539e746b57db16cce487126c67c0766
