@@ -10,4 +10,4 @@ spec:
           envFrom:
             - secretRef:
                 name: csql-postgres
-                key: CLOUDSQL_PROXY_CONN_ST
+                key: CLOUDSQL_PROXY_CONN_STR
