@@ -58,12 +58,4 @@ spec:
   dnsNames:
     - op-esb-test.vidaxl.org
 ---
-apiVersion: traefik.containo.us/v1alpha1
-kind: TLSOption
-metadata:
-  name: tls13
-  namespace: order-processing
-spec:
-  minVersion: VersionTLS13
----
 
