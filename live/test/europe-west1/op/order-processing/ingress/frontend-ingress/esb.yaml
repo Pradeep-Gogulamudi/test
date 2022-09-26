@@ -1,0 +1,61 @@
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: esb-http
+  namespace: order-processing
+spec:
+  entryPoints:
+    - web
+  routes:
+    - kind: Rule
+      match: Host(`op-esb-test.vidaxl.org`)
+      middlewares:
+        - name: https-only
+          namespace: default
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: esb-connector
+          passHostHeader: true
+          port: 80
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: esb-https
+  namespace: order-processing
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - kind: Rule
+      match: Host(`op-esb-test.vidaxl.org`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+        - name: api-cors
+          namespace: order-processing
+      services:
+        - name: esb-connector
+          passHostHeader: true
+          port: 80
+  tls:
+    secretName: esb-ingress
+    options:
+      name: tls13
+---
+# Certificates for svc
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: esb-ingress
+  namespace: order-processing
+spec:
+  secretName: esb-ingress
+  issuerRef:
+    name: letsencrypt-prod
+    kind: ClusterIssuer
+  commonName: op-esb-test.vidaxl.org
+  dnsNames:
+    - op-esb-test.vidaxl.org
