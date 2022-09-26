@@ -9,7 +9,7 @@ spec:
     - web
   routes:
     - kind: Rule
-      match: Host(`op-esb-test.vidaxl.org`)
+      match: Host(`op-esb-test.vidaxl.org`) && PathPrefix(`/`)
       middlewares:
         - name: https-only
           namespace: default
@@ -30,12 +30,10 @@ spec:
     - websecure
   routes:
     - kind: Rule
-      match: Host(`op-esb-test.vidaxl.org`)
+      match: Host(`op-esb-test.vidaxl.org`) && PathPrefix(`/`)
       middlewares:
         - name: ipwhitelist
           namespace: default
-        - name: api-cors
-          namespace: order-processing
       services:
         - name: esb-connector
           passHostHeader: true
@@ -59,3 +57,13 @@ spec:
   commonName: op-esb-test.vidaxl.org
   dnsNames:
     - op-esb-test.vidaxl.org
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: TLSOption
+metadata:
+  name: tls13
+  namespace: order-processing
+spec:
+  minVersion: VersionTLS13
+---
+
