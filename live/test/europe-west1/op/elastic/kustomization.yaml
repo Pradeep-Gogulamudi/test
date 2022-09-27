@@ -7,6 +7,6 @@ resources:
   - secrets
 
 commonLabels:
-  domain: databases
+  domain: order-processing
   env: test
   region: europe-west1
