@@ -18,6 +18,7 @@ spec:
       config:
         node.roles: ["master"]
         node.store.allow_mmap: false
+        xpack.security.enabled: false
       podTemplate:
         spec:
           nodeSelector:
@@ -45,6 +46,7 @@ spec:
       config:
         node.roles: ["data"]
         node.store.allow_mmap: false
+        xpack.security.enabled: false
       podTemplate:
         spec:
           nodeSelector:
