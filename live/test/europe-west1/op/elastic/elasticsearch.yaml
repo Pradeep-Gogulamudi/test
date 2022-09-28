@@ -17,11 +17,11 @@ spec:
       podTemplate:
         spec:
           tolerations:
-            - key: "databases"
+            - key: "op"
               operator: "Equal"
               value: "true"
               effect: "NoSchedule"
-          serviceAccountName: order-processing
+          serviceAccountName: elastic
           containers:
             - name: elasticsearch
               env:
@@ -42,11 +42,11 @@ spec:
       podTemplate:
         spec:
           tolerations:
-            - key: "databases"
+            - key: "op"
               operator: "Equal"
               value: "true"
               effect: "NoSchedule"
-          serviceAccountName: order-processing
+          serviceAccountName: elastic
           containers:
             - name: elasticsearch
               env:
