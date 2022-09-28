@@ -16,6 +16,8 @@ spec:
         node.store.allow_mmap: false
       podTemplate:
         spec:
+          nodeSelector:
+            node_pool: op
           tolerations:
             - key: "op"
               operator: "Equal"
@@ -29,10 +31,10 @@ spec:
                   value: -Xms1g -Xmx1g
               resources:
                 requests:
-                  cpu: 2
+                  cpu: 1
                   memory: 2Gi
                 limits:
-                  cpu: 2
+                  cpu: 1
                   memory: 4Gi
     - name: test-data
       count: 2
@@ -41,6 +43,8 @@ spec:
         node.store.allow_mmap: false
       podTemplate:
         spec:
+          nodeSelector:
+            node_pool: op
           tolerations:
             - key: "op"
               operator: "Equal"
@@ -54,8 +58,8 @@ spec:
                   value: -Xms1g -Xmx1g
               resources:
                 requests:
-                  cpu: 2
+                  cpu: 1
                   memory: 2Gi
                 limits:
-                  cpu: 2
+                  cpu: 1
                   memory: 4Gi
