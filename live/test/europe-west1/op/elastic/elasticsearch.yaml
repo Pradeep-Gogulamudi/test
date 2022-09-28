@@ -16,8 +16,6 @@ spec:
         node.store.allow_mmap: false
       podTemplate:
         spec:
-          nodeSelector:
-            node_pool: op
           tolerations:
             - key: "op"
               operator: "Equal"
@@ -43,8 +41,6 @@ spec:
         node.store.allow_mmap: false
       podTemplate:
         spec:
-          nodeSelector:
-            node_pool: op
           tolerations:
             - key: "op"
               operator: "Equal"
