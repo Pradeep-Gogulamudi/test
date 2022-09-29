@@ -21,10 +21,13 @@ spec:
 #        - name: filebeat
 #          command: ["filebeat","-e"]
 #          image: filebeat
-#          resources:
-#            requests:
-#              cpu: 150m
-#              memory: 256Mi
+          resources:
+            requests:
+              cpu: 150m
+              memory: 5Gi
+            limits:
+              cpu: "1Gi"
+              memory: "6Gi"
 #          volumeMounts:
 #            - name: filebeat
 #              mountPath: "/usr/share/filebeat/filebeat.yml"
