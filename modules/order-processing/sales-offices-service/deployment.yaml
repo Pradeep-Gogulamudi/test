@@ -22,7 +22,7 @@ spec:
           command:
             [
               "/cloud_sql_proxy",
-              "-instances=vdxl-test-order-processing-01:europe-west1:test-order-processing-ow3b=tcp:3306",
+              "-instances=vdxl-test-comm-op-01:europe-west1:test-comm-op-it6l=tcp:3306",
               "-ip_address_types=PRIVATE",
             ]
           # env:
