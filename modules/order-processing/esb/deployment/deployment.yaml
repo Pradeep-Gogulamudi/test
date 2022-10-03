@@ -67,7 +67,7 @@ spec:
               memory: "2Gi"
               cpu: "1Gi"
       nodeSelector:
-        domain: order-processing
+        node_pool: op
       tolerations:
         - key: "op"
           operator: "Equal"
