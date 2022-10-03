@@ -122,7 +122,7 @@ images:
   newTag: v0.1
 - name: cs-tools-aqm
   newName: gcr.io/vdxl-mgmt-01/cs-tools-aqm
-  newTag: abe21080051f247e42f2ff66a784513038b84f7e
+  newTag: 294aac29c5a87bb6d542f83357968c96891afea0
 - name: customer-portal-proxy-service
   newName: gcr.io/vdxl-mgmt-01/customer-portal-proxy-service
   newTag: 1c737df11ecb105008ce069fda03f5e6af9e453e
