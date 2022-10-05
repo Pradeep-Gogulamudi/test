@@ -15,6 +15,16 @@ spec:
   nodeSets:
     - name: test-master
       count: 1
+      volumeClaimTemplates:
+        - metadata:
+            name: elasticsearch-data # Do not change this name unless you set up a volume mount for the data path.
+          spec:
+            accessModes:
+              - ReadWriteOnce
+            resources:
+              requests:
+                storage: 5Gi
+            storageClassName: standard
       config:
         node.roles: ["master"]
         node.store.allow_mmap: false
@@ -43,6 +53,16 @@ spec:
                   memory: 4Gi
     - name: test-data
       count: 2
+      volumeClaimTemplates:
+        - metadata:
+            name: elasticsearch-data # Do not change this name unless you set up a volume mount for the data path.
+          spec:
+            accessModes:
+              - ReadWriteOnce
+            resources:
+              requests:
+                storage: 5Gi
+            storageClassName: standard
       config:
         node.roles: ["data"]
         node.store.allow_mmap: false
