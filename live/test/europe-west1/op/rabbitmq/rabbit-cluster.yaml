@@ -5,4 +5,4 @@ metadata:
   namespace: rabbitmq-system
 spec:
   image: rabbitmq:3.6.15-management
-  replicas: 3
+  replicas: 1
