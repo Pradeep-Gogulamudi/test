@@ -9,11 +9,11 @@ spec:
         - name: php-invoice-service
           volumeMounts:
           - name: config
-            mountPath: "/srv/app/config/environment/test.php"
-            subPath: test.php
+            mountPath: "/srv/app/config/environment/acc.php"
+            subPath: acc.php
           - name: key
-            mountPath: "/srv/app/config/google_cloud/key_file_test.json"
-            subPath: key_file_test.json
+            mountPath: "/srv/app/config/google_cloud/key_file_acc.json"
+            subPath: key_file_acc.json
           - mountPath: /var/run/php
             name: php-socket
         - name: caddy-invoice-service
