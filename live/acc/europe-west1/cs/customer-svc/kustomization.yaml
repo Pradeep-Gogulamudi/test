@@ -60,6 +60,10 @@ patches:
   target:
     kind: Deployment
     name: oauth
+- path: patches/es-api-service.yaml
+  target:
+    kind: Deployment
+    name: es-api-service
 
 commonLabels:
   domain: customer-svc
