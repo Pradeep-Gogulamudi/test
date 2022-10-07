@@ -10,7 +10,7 @@ spec:
           volumeMounts:
             - name: config
               mountPath: "/srv/app/config/environment/prod.php"
-              subPath: test.php
+              subPath: prod.php
             - name: key
               mountPath: "/srv/app/config/google_cloud/key_file_prod.json"
               subPath: key_file_prod.json
