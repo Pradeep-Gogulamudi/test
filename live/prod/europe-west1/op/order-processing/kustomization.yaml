@@ -2,26 +2,28 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
 resources:
-  - ../../../../../modules/order-processing-prod
-  - ingress
-  - secrets
+- ../../../../../modules/order-processing-prod
+- ingress
+- secrets
 
 patches:
-  - path: patches/sa-patch.yaml
-    target:
-      kind: ServiceAccount
-      name: order-processing
-  - path: patches/invoice-service.yaml
-    target:
-      kind: Deployment
-      name: invoice-service
+- path: patches/sa-patch.yaml
+  target:
+    kind: ServiceAccount
+    name: order-processing
+- path: patches/invoice-service.yaml
+  target:
+    kind: Deployment
+    name: invoice-service
 
 commonLabels:
   domain: order-processing
   env: prod
   region: europe-west1
-# Figure out the below later
-# images:
-#   - name: chatbot-service
-#     newName: gcr.io/vdxl-mgmt-01/chatbot-service
-#     newTag: 040df1b69c4572f737cb6e94cacf9a286025ae72
+images:
+- name: caddy-invoice-service
+  newName: gcr.io/vdxl-mgmt-01/caddy-invoice-service
+  newTag: 298b9494e5de863567c8befef0fd697d8e0a1fff
+- name: php-invoice-service
+  newName: gcr.io/vdxl-mgmt-01/php-invoice-service
+  newTag: 298b9494e5de863567c8befef0fd697d8e0a1fff
