@@ -8,3 +8,8 @@ spec:
     namespace: rabbitmq-system
   source:
     path: live/test/europe-west1/op/rabbitmq
+  syncPolicy:
+    automated:
+      prune: true
+      allowEmpty: true
+      selfHeal: true
