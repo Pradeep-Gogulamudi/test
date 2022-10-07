@@ -2,14 +2,19 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
 resources:
-  - ../../../../../modules/order-processing
+  - ../../../../../modules/order-processing-prod
   - ingress
+  - secrets
 
 patches:
   - path: patches/sa-patch.yaml
     target:
       kind: ServiceAccount
       name: order-processing
+  - path: patches/invoice-service.yaml
+    target:
+      kind: Deployment
+      name: invoice-service
 
 commonLabels:
   domain: order-processing

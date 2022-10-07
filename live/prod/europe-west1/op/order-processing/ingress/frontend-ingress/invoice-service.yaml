@@ -32,6 +32,7 @@ spec:
     - kind: Rule
       match: Host(`op-services.vidaxl.org`) && PathPrefix(`/invoice-service`)
       middlewares:
+        - name: invoice-service-rewrite
         - name: ipwhitelist
           namespace: default
       services:
@@ -57,3 +58,14 @@ spec:
   commonName: op-services.vidaxl.org
   dnsNames:
     - op-services.vidaxl.org
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: invoice-service-rewrite
+  namespace: order-processing
+spec:
+  stripPrefix:
+    prefixes:
+      - /invoice-service
+---
