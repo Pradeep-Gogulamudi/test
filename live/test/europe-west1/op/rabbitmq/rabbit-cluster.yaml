@@ -4,5 +4,4 @@ metadata:
   name: rabbitmq-instance
   namespace: rabbitmq-system
 spec:
-  image: rabbitmq:3.6.15-management
   replicas: 3
