@@ -10,7 +10,7 @@ resources:
   - traefik-internal.yaml
   - prometheus.yaml
   - external-secrets.yaml
-#  - rabbitmq.yaml
+  - rabbitmq.yaml
   - elastic-operator.yaml
   - elastic.yaml
 
