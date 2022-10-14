@@ -124,6 +124,7 @@ metadata:
   name: cerebro-rewrite
   namespace: elastic
 spec:
-  replacePathRegex:
-    regex: ^/cerebro/(.*)
-    replacement: /$1
+  stripPrefix:
+    prefixes:
+      - /cerebro
+---
