@@ -77,3 +77,48 @@ spec:
     prefixes:
       - /invoice-service
 ---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: cerebro-http
+  namespace: elastic
+spec:
+  entryPoints:
+    - web
+  routes:
+    - kind: Rule
+      match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/cerebro`)
+      middlewares:
+        - name: https-only
+          namespace: default
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: cerebro
+          passHostHeader: true
+          port: 80
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: cerebro-https
+  namespace: elastic
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - kind: Rule
+      match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/cerebro`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: cerebro
+          passHostHeader: true
+          port: 80
+  tls:
+    secretName: cerebro-ingress
+    options:
+      name: tls13
+---
+
