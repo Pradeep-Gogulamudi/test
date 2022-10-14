@@ -93,10 +93,6 @@ spec:
           namespace: default
         - name: ipwhitelist
           namespace: default
-      services:
-        - name: cerebro
-          passHostHeader: true
-          port: 80
 ---
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
@@ -113,14 +109,14 @@ spec:
         - name: cerebro-rewrite
         - name: ipwhitelist
           namespace: default
+      namespace: elastic
       services:
         - name: cerebro
           passHostHeader: true
           port: 80
-  tls:
-    secretName: cerebro-ingress
-    options:
-      name: tls13
+      secretName: op-services-cert
+      options:
+        name: tls13
 ---
 apiVersion: traefik.containo.us/v1alpha1
 kind: Middleware
