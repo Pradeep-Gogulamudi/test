@@ -15,6 +15,10 @@ resources:
 - transformer
 
 
+#- path: patches/sales-offices-service.yaml
+#  target:
+#    kind: Deployment
+#    name: sales-offices-service
 patches:
 - path: patches/sa-patch.yaml
   target:
@@ -24,10 +28,6 @@ patches:
   target:
     kind: Deployment
     name: invoice-service
-#- path: patches/sales-offices-service.yaml
-#  target:
-#    kind: Deployment
-#    name: sales-offices-service
 - path: patches/cerebro.yaml
   target:
     kind: Deployment
@@ -44,7 +44,7 @@ images:
   newTag: 298b9494e5de863567c8befef0fd697d8e0a1fff
 - name: esb
   newName: gcr.io/vdxl-mgmt-01/esb-op
-  newTag: test-k8s-php7-5
+  newTag: test-k8s-php7-6
 - name: filebeat
   newName: docker.elastic.co/beats/filebeat
   newTag: 7.14.0
