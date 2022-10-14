@@ -110,6 +110,7 @@ spec:
     - kind: Rule
       match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/cerebro`)
       middlewares:
+        - name: cerebro-rewrite
         - name: ipwhitelist
           namespace: default
       services:
@@ -121,4 +122,12 @@ spec:
     options:
       name: tls13
 ---
-
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: cerebro-rewrite
+  namespace: customer-svc
+spec:
+  replacePathRegex:
+    regex: ^/cerebro/(.*)
+    replacement: /$1
