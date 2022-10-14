@@ -110,7 +110,6 @@ spec:
     - kind: Rule
       match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/cerebro`)
       middlewares:
-        - name: cerebro-rewrite
         - name: ipwhitelist
           namespace: default
       services:
