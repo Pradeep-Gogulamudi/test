@@ -126,7 +126,7 @@ apiVersion: traefik.containo.us/v1alpha1
 kind: Middleware
 metadata:
   name: cerebro-rewrite
-  namespace: customer-svc
+  namespace: elastic
 spec:
   replacePathRegex:
     regex: ^/cerebro/(.*)
