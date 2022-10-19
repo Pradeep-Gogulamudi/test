@@ -44,7 +44,7 @@ images:
   newTag: 1356489f34c4d224572432ae4d6139d96d90c964
 - name: esb
   newName: gcr.io/vdxl-mgmt-01/esb-op
-  newTag: test-k8s-php7-9
+  newTag: test-k8s-php7-10
 - name: filebeat
   newName: docker.elastic.co/beats/filebeat
   newTag: 7.14.0
