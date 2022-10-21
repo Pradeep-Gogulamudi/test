@@ -8,9 +8,9 @@ spec:
       containers:
         - name: php-invoice-service
           volumeMounts:
-#            - name: config
-#              mountPath: "/srv/app/config/environment/test.php"
-#              subPath: test.php
+            - name: config
+              mountPath: "/srv/app/.env"
+              subPath: test.php
 #            - name: key
 #              mountPath: "/srv/app/config/google_cloud/key_file_test.json"
 #              subPath: key_file_test.json
@@ -21,9 +21,9 @@ spec:
             - mountPath: /var/run/php
               name: php-socket
       volumes:
-#        - name: config
-#          secret:
-#            secretName: invoice-service
+        - name: config
+          secret:
+            secretName: invoice-service
 #        - name: key
 #          secret:
 #            secretName: invoice-service
