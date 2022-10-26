@@ -48,10 +48,10 @@ spec:
 apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata:
-  name: invoice-service-ingress
+  name: op-services-cert
   namespace: order-processing
 spec:
-  secretName: invoice-service-ingress
+  secretName: op-services-cert
   issuerRef:
     name: letsencrypt-prod
     kind: ClusterIssuer
@@ -76,4 +76,55 @@ spec:
   stripPrefix:
     prefixes:
       - /invoice-service
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: sales-offices-service-http
+  namespace: order-processing
+spec:
+  entryPoints:
+    - web
+  routes:
+    - kind: Rule
+      match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/sales-offices`)
+      middlewares:
+        - name: https-only
+          namespace: default
+        - name: ipwhitelist
+          namespace: default
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: sales-offices-service-https
+  namespace: order-processing
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - kind: Rule
+      match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/sales-offices`)
+      middlewares:
+        - name: sales-offices-service-rewrite
+        - name: ipwhitelist
+          namespace: default
+      namespace: order-processing
+      services:
+        - name: sales-offices-service
+          passHostHeader: true
+          port: 80
+      secretName: op-services-cert
+      options:
+        name: tls13
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: sales-offices-service-rewrite
+  namespace: order-processing
+spec:
+  replacePathRegex:
+    regex: ^/sales-offices/(.*)
+    replacement: /$1
 ---
