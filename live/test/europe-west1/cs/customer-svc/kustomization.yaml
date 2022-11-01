@@ -104,6 +104,10 @@ patches:
   target:
     kind: Deployment
     name: es-api-service
+- path: patches/memo-service.yaml
+  target:
+    kind: Deployment
+    name: memo-service
 
 commonLabels:
   domain: customer-svc
