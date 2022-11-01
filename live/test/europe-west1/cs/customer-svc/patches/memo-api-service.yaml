@@ -6,7 +6,7 @@ spec:
   template:
     spec:
       containers:
-        - name: memo-service
+        - name: memo-api-service
           volumeMounts:
             - name: config
               mountPath: "/app/config/test.json"
@@ -14,4 +14,4 @@ spec:
       volumes:
         - name: config
           secret:
-            secretName: memo-service
+            secretName: memo-api-service

@@ -3,8 +3,8 @@ kind: Deployment
 metadata:
   labels: &labels
     domain: customer-svc
-    app: memo-service
-  name: memo-service
+    app: memo-api-service
+  name: memo-api-service
   namespace: customer-svc
 spec:
   replicas: 1
@@ -15,8 +15,8 @@ spec:
       labels: *labels
     spec:
       containers:
-        - image: memo-service
-          name: memo-service
+        - image: memo-api-service
+          name: memo-api-service
           resources:
             requests:
               cpu: 150m
