@@ -158,6 +158,9 @@ images:
 - name: jira-service
   newName: gcr.io/vdxl-mgmt-01/jira-service
   newTag: cc1fd203cd8bf2139b031c621d62a64b10d0a8d4
+- name: memo-api-service
+  newName: gcr.io/vdxl-mgmt-01/memo-api-service
+  newTag: 587a52218c793b48719f50bb871c0d5b2faadcd2
 - name: miraki-service
   newName: gcr.io/vdxl-mgmt-01/miraki-service
   newTag: v0.1
