@@ -3,7 +3,7 @@ kind: Kustomization
 nameSuffix: transformer
 
 resources:
-- ../../../../../../modules/order-processing/esb/deployment
+- ../../../../../../modules/order-processing-prod/esb/deployment
 
 commonLabels:
   app: esb-transformer
