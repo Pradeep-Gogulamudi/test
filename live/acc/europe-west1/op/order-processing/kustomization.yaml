@@ -5,6 +5,9 @@ resources:
 - ../../../../../modules/order-processing-prod
 - ingress
 - secrets
+- cron
+- listener
+- transformer
 
 patches:
 - path: patches/sa-patch.yaml
