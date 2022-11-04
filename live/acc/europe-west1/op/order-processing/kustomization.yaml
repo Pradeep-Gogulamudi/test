@@ -8,6 +8,7 @@ resources:
 - cron
 - listener
 - transformer
+- connector
 
 patches:
 - path: patches/sa-patch.yaml
