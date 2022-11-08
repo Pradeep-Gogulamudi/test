@@ -578,3 +578,61 @@ spec:
   commonName: cs-tools-aqm-test.vidaxl.org
   dnsNames:
     - cs-tools-aqm-test.vidaxl.org
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: auth-api-service-http
+  namespace: customer-svc
+spec:
+  entryPoints:
+    - web
+  routes:
+    - kind: Rule
+      match: Host(`auth-api-service-test.vidaxl.org`) && PathPrefix(`/`)
+      middlewares:
+        - name: https-only
+          namespace: default
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: auth-api-service
+          passHostHeader: true
+          port: 80
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: auth-api-service
+  namespace: customer-svc
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - kind: Rule
+      match: Host(`auth-api-service-test.vidaxl.org`) && PathPrefix(`/`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: auth-api-service
+          passHostHeader: true
+          port: 80
+  tls:
+    secretName: auth-api-service-ingress
+    options:
+      name: tls13
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: auth-api-service-ingress
+  namespace: customer-svc
+spec:
+  secretName: auth-api-service-ingress
+  issuerRef:
+    name: letsencrypt-staging
+    kind: ClusterIssuer
+  commonName: auth-api-service-test.vidaxl.org
+  dnsNames:
+    - auth-api-service-test.vidaxl.org
