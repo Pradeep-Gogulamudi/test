@@ -5,6 +5,7 @@ resources:
   - sa.yaml
   - elasticsearch.yaml
   - secrets
+  - ingress.yaml
 
 commonLabels:
   domain: order-processing
