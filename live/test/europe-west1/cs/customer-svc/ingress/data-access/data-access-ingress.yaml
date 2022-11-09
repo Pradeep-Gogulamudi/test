@@ -636,3 +636,61 @@ spec:
   commonName: auth-api-service-test.vidaxl.org
   dnsNames:
     - auth-api-service-test.vidaxl.org
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: memo-api-service-http
+  namespace: customer-svc
+spec:
+  entryPoints:
+    - web
+  routes:
+    - kind: Rule
+      match: Host(`memo-api-service-test.vidaxl.org`) && PathPrefix(`/`)
+      middlewares:
+        - name: https-only
+          namespace: default
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: memo-api-service
+          passHostHeader: true
+          port: 80
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: memo-api-service
+  namespace: customer-svc
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - kind: Rule
+      match: Host(`memo-api-service-test.vidaxl.org`) && PathPrefix(`/`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: memo-api-service
+          passHostHeader: true
+          port: 80
+  tls:
+    secretName: memo-api-service-ingress
+    options:
+      name: tls13
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: memo-api-service-ingress
+  namespace: customer-svc
+spec:
+  secretName: memo-api-service-ingress
+  issuerRef:
+    name: letsencrypt-staging
+    kind: ClusterIssuer
+  commonName: memo-api-service-test.vidaxl.org
+  dnsNames:
+    - memo-api-service-test.vidaxl.org
