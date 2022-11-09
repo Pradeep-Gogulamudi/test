@@ -15,7 +15,7 @@ spec:
         - name: ipwhitelist
           namespace: default
       services:
-        - name: op-elastic-es-http
+        - name: op-elastic-es-test-master
           passHostHeader: true
           port: 9200
 ---
@@ -34,7 +34,7 @@ spec:
         - name: ipwhitelist
           namespace: default
       services:
-        - name: op-elastic-es-http
+        - name: op-elastic-es-test-master
           passHostHeader: true
           port: 9200
   tls:
