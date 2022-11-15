@@ -1,0 +1,91 @@
+---
+apiVersion: elasticsearch.k8s.elastic.co/v1
+kind: Elasticsearch
+metadata:
+  name: op-elastic
+  namespace: elastic
+  labels:
+    app: elastic-search
+spec:
+  version: 7.11.1
+  http:
+    tls:
+      selfSignedCertificate:
+        disabled: true
+  nodeSets:
+    - name: acc-master
+      count: 1
+      volumeClaimTemplates:
+        - metadata:
+            name: elasticsearch-data # Do not change this name unless you set up a volume mount for the data path.
+          spec:
+            accessModes:
+              - ReadWriteOnce
+            resources:
+              requests:
+                storage: 5Gi
+            storageClassName: standard
+      config:
+        node.roles: ["master"]
+        node.store.allow_mmap: false
+        xpack.security.enabled: false
+      podTemplate:
+        spec:
+          nodeSelector:
+            node_pool: databases
+          tolerations:
+            - key: "databases"
+              operator: "Equal"
+              value: "true"
+              effect: "NoSchedule"
+          serviceAccountName: elastic
+          containers:
+            - name: elasticsearch
+              env:
+                - name: ES_JAVA_OPTS
+                  value: -Xms1g -Xmx1g
+              resources:
+                requests:
+                  cpu: 1
+                  memory: 2Gi
+                limits:
+                  cpu: 1
+                  memory: 4Gi
+    - name: acc-data
+      count: 2
+      volumeClaimTemplates:
+        - metadata:
+            name: elasticsearch-data # Do not change this name unless you set up a volume mount for the data path.
+          spec:
+            accessModes:
+              - ReadWriteOnce
+            resources:
+              requests:
+                storage: 5Gi
+            storageClassName: standard
+      config:
+        node.roles: ["data"]
+        node.store.allow_mmap: false
+        xpack.security.enabled: false
+      podTemplate:
+        spec:
+          nodeSelector:
+            node_pool: databases
+          tolerations:
+            - key: "databases"
+              operator: "Equal"
+              value: "true"
+              effect: "NoSchedule"
+          serviceAccountName: elastic
+          containers:
+            - name: elasticsearch
+              env:
+                - name: ES_JAVA_OPTS
+                  value: -Xms1g -Xmx1g
+              resources:
+                requests:
+                  cpu: 1
+                  memory: 2Gi
+                limits:
+                  cpu: 1
+                  memory: 4Gi
