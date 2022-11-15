@@ -32,9 +32,9 @@ spec:
       podTemplate:
         spec:
           nodeSelector:
-            node_pool: databases
+            node_pool: services
           tolerations:
-            - key: "databases"
+            - key: "services"
               operator: "Equal"
               value: "true"
               effect: "NoSchedule"
@@ -70,9 +70,9 @@ spec:
       podTemplate:
         spec:
           nodeSelector:
-            node_pool: databases
+            node_pool: services
           tolerations:
-            - key: "databases"
+            - key: "services"
               operator: "Equal"
               value: "true"
               effect: "NoSchedule"
