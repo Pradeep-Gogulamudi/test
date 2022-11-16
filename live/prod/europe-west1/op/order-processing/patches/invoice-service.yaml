@@ -9,11 +9,8 @@ spec:
         - name: php-invoice-service
           volumeMounts:
             - name: config
-              mountPath: "/srv/app/config/environment/prod.php"
+              mountPath: "/srv/app/.env"
               subPath: prod.php
-            - name: key
-              mountPath: "/srv/app/config/google_cloud/key_file_prod.json"
-              subPath: key_file_prod.json
             - mountPath: /var/run/php
               name: php-socket
         - name: caddy-invoice-service
@@ -22,9 +19,6 @@ spec:
               name: php-socket
       volumes:
         - name: config
-          secret:
-            secretName: invoice-service
-        - name: key
           secret:
             secretName: invoice-service
         - name: php-socket
