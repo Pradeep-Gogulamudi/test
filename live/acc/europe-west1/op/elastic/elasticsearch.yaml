@@ -32,9 +32,9 @@ spec:
       podTemplate:
         spec:
           nodeSelector:
-            node_pool: services
+            node_pool: op
           tolerations:
-            - key: "services"
+            - key: "op"
               operator: "Equal"
               value: "true"
               effect: "NoSchedule"
@@ -70,9 +70,9 @@ spec:
       podTemplate:
         spec:
           nodeSelector:
-            node_pool: services
+            node_pool: op
           tolerations:
-            - key: "services"
+            - key: "op"
               operator: "Equal"
               value: "true"
               effect: "NoSchedule"
