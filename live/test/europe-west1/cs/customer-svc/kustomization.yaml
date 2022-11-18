@@ -163,7 +163,7 @@ images:
   newTag: cc1fd203cd8bf2139b031c621d62a64b10d0a8d4
 - name: memo-api-service
   newName: gcr.io/vdxl-mgmt-01/memo-api-service
-  newTag: 37c1ddfefe6ccab1b639493027b1c152add41a66
+  newTag: c77ec1cbcbf8ef5bc77328631e0c5b6e665d7909
 - name: miraki-service
   newName: gcr.io/vdxl-mgmt-01/miraki-service
   newTag: v0.1
