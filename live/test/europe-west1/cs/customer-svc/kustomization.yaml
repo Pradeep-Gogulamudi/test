@@ -124,7 +124,7 @@ images:
   newTag: 294aac29c5a87bb6d542f83357968c96891afea0
 - name: auth-api-service
   newName: gcr.io/vdxl-mgmt-01/auth-api-service
-  newTag: adf47168a60237e031499c66beec152b8ec49d4b
+  newTag: e12827124c10b3f6e45d6c2d8c05e500a4bae666
 - name: chatbot-service
   newName: gcr.io/vdxl-mgmt-01/chatbot-service
   newTag: 040df1b69c4572f737cb6e94cacf9a286025ae72
