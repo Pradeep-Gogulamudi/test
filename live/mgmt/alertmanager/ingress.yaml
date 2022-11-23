@@ -12,6 +12,8 @@ spec:
       middlewares:
         - name: https-only
           namespace: default
+        - name: ipwhitelist
+          namespace: default
       services:
         - name: alertmanager-0
           port: 9093
