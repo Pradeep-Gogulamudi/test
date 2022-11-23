@@ -12,8 +12,6 @@ spec:
       middlewares:
         - name: https-only
           namespace: default
-        - name: ipwhitelist
-          namespace: default
       services:
         - name: alertmanager-0
           port: 9093
@@ -29,9 +27,6 @@ spec:
   routes:
     - kind: Rule
       match: Host(`alertmanager.vdxl.cts-gcp.com`) && PathPrefix(`/`)
-      middlewares:
-        - name: ipwhitelist
-          namespace: default
       services:
         - name: alertmanager-0
           port: 9093
