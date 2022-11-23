@@ -13,7 +13,7 @@ commonLabels:
 images:
   - name: thanos
     newName: thanosio/thanos
-    newTag: "v0.23.1"
+    newTag: "v0.28.1"
   - name: prometheus-server
     newName: prom/prometheus
     newTag: "v2.30.3"
