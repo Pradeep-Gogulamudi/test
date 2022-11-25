@@ -3,6 +3,8 @@ kind: Kustomization
 
 resources:
   - ../../../modules/argocd-mgmt
+  - secret-ss.yaml
+  - argocd-ss.yaml
   - ingress.yaml
   - apps
   - ../../test/europe-west1/op/argocd-apps
