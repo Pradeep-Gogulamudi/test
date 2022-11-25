@@ -29,3 +29,11 @@ patches:
     target:
       kind: ServiceAccount
       name: prometheus
+  - patch: |-
+      - op: replace
+        path: /spec/template/spec/containers/0/image
+        value: k8s.gcr.io/kube-state-metrics:v2.6.0
+    target:
+      kind: Deployment
+      name: kube-state-metrics
+      namespace: monitoring
