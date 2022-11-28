@@ -9,7 +9,7 @@ spec:
     - web
   routes:
     - kind: Rule
-      match: Host(`prometheus-ws.vdxl.cts-gcp.com`) && PathPrefix(`/`)
+      match: Host(`prometheus-ws.vidaxl.beer`) && PathPrefix(`/`)
       middlewares:
         - name: https-only
           namespace: default
@@ -27,7 +27,7 @@ spec:
     - websecure
   routes:
     - kind: Rule
-      match: Host(`prometheus-ws.vdxl.cts-gcp.com`) && PathPrefix(`/`)
+      match: Host(`prometheus-ws.vidaxl.beer`) && PathPrefix(`/`)
       middlewares:
         - name: ipwhitelist
           namespace: default
@@ -47,6 +47,6 @@ spec:
   issuerRef:
     name: letsencrypt-prod
     kind: ClusterIssuer
-  commonName: prometheus-ws.vdxl.cts-gcp.com
+  commonName: prometheus-ws.vidaxl.beer
   dnsNames:
-    - prometheus-ws.vdxl.cts-gcp.com
+    - prometheus-ws.vidaxl.beer

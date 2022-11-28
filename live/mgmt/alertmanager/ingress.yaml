@@ -8,7 +8,7 @@ spec:
     - web
   routes:
     - kind: Rule
-      match: Host(`alertmanager.vdxl.cts-gcp.com`) && PathPrefix(`/`)
+      match: Host(`alertmanager.vidaxl.beer`) && PathPrefix(`/`)
       middlewares:
         - name: https-only
           namespace: default
@@ -26,7 +26,7 @@ spec:
     - websecure
   routes:
     - kind: Rule
-      match: Host(`alertmanager.vdxl.cts-gcp.com`) && PathPrefix(`/`)
+      match: Host(`alertmanager.vidaxl.beer`) && PathPrefix(`/`)
       services:
         - name: alertmanager-0
           port: 9093
@@ -43,6 +43,6 @@ spec:
   issuerRef:
     name: letsencrypt-prod
     kind: ClusterIssuer
-  commonName: alertmanager.vdxl.cts-gcp.com
+  commonName: alertmanager.vidaxl.beer
   dnsNames:
-    - alertmanager.vdxl.cts-gcp.com
+    - alertmanager.vidaxl.beer
