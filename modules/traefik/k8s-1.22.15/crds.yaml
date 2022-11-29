@@ -8,7 +8,7 @@ spec:
   versions:
     - name: v1alpha1
       served: true
-      stored: true
+      storage: true
   names:
     kind: IngressRoute
     plural: ingressroutes
@@ -26,7 +26,7 @@ spec:
   versions:
     - name: v1alpha1
       served: true
-      stored: true
+      storage: true
   names:
     kind: Middleware
     plural: middlewares
@@ -44,7 +44,7 @@ spec:
   versions:
     - name: v1alpha1
       served: true
-      stored: true
+      storage: true
   names:
     kind: IngressRouteTCP
     plural: ingressroutetcps
@@ -62,7 +62,7 @@ spec:
   versions:
     - name: v1alpha1
       served: true
-      stored: true
+      storage: true
   names:
     kind: IngressRouteUDP
     plural: ingressrouteudps
@@ -80,7 +80,7 @@ spec:
   versions:
     - name: v1alpha1
       served: true
-      stored: true
+      storage: true
   names:
     kind: TLSOption
     plural: tlsoptions
@@ -98,7 +98,7 @@ spec:
   versions:
     - name: v1alpha1
       served: true
-      stored: true
+      storage: true
   names:
     kind: TLSStore
     plural: tlsstores
@@ -116,7 +116,7 @@ spec:
   versions:
     - name: v1alpha1
       served: true
-      stored: true
+      storage: true
   names:
     kind: TraefikService
     plural: traefikservices
