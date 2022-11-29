@@ -21,7 +21,12 @@ patches:
       kind: Deployment
       name: traefik-ingress-controller
       namespace: kube-system
-
+  - patch: |-
+      - op: replace
+        path: /apiVersion
+        value: apiextensions.k8s.io/v1
+    target:
+      kind: CustomResourceDefinition
 commonLabels:
   env: test
   region: europe-west1
