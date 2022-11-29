@@ -7,6 +7,8 @@ spec:
   group: traefik.containo.us
   versions:
     - name: v1alpha1
+      served: true
+      stored: true
   names:
     kind: IngressRoute
     plural: ingressroutes
@@ -23,6 +25,8 @@ spec:
   group: traefik.containo.us
   versions:
     - name: v1alpha1
+      served: true
+      stored: true
   names:
     kind: Middleware
     plural: middlewares
@@ -39,6 +43,8 @@ spec:
   group: traefik.containo.us
   versions:
     - name: v1alpha1
+      served: true
+      stored: true
   names:
     kind: IngressRouteTCP
     plural: ingressroutetcps
@@ -55,6 +61,8 @@ spec:
   group: traefik.containo.us
   versions:
     - name: v1alpha1
+      served: true
+      stored: true
   names:
     kind: IngressRouteUDP
     plural: ingressrouteudps
@@ -71,6 +79,8 @@ spec:
   group: traefik.containo.us
   versions:
     - name: v1alpha1
+      served: true
+      stored: true
   names:
     kind: TLSOption
     plural: tlsoptions
@@ -87,6 +97,8 @@ spec:
   group: traefik.containo.us
   versions:
     - name: v1alpha1
+      served: true
+      stored: true
   names:
     kind: TLSStore
     plural: tlsstores
@@ -103,6 +115,8 @@ spec:
   group: traefik.containo.us
   versions:
     - name: v1alpha1
+      served: true
+      stored: true
   names:
     kind: TraefikService
     plural: traefikservices
