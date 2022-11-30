@@ -3,7 +3,6 @@ kind: Kustomization
 resources:
   - ns.yaml
   - configmap.yaml
-  - crds
   - rbac
   - sa.yaml
   - secret.yaml
@@ -11,3 +10,4 @@ resources:
   - webhook.yaml
   - validating-webhook.yaml
   - statefulset.yaml
+# - crds
