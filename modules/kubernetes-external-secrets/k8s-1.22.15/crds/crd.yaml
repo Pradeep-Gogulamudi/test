@@ -17,6 +17,8 @@ spec:
     name: v1
     served: true
     storage: true
+    subresources:
+      status: {}
     additionalPrinterColumns:
       - jsonPath: .status.lastSync
         name: Last Sync
@@ -120,5 +122,3 @@ spec:
                   - data
               - required:
                   - dataFrom
-  subresources:
-    status: {}
