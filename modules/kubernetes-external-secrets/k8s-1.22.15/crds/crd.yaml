@@ -5,7 +5,6 @@ metadata:
   name: externalsecrets.kubernetes-client.io
 spec:
   group: kubernetes-client.io
-  version: v1
   scope: Namespaced
   names:
     shortNames:
