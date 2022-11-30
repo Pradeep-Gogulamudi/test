@@ -3544,7 +3544,7 @@ items:
     - apiGroups:
       - agent.k8s.elastic.co
       apiVersions:
-      - v1alpha1
+      - v1
       operations:
       - CREATE
       - UPDATE
@@ -3552,7 +3552,7 @@ items:
       - agents
     sideEffects: None
     admissionReviewVersions:
-    - v1alpha1
+    - v1
   - clientConfig:
       caBundle: Cg==
       service:
