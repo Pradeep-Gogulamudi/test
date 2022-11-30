@@ -3537,9 +3537,9 @@ items:
       service:
         name: elastic-webhook-server
         namespace: elastic-system
-        path: /validate-agent-k8s-elastic-co-v1alpha1-agent
+        path: /validate-agent-k8s-elastic-co-v1-agent
     failurePolicy: Ignore
-    name: elastic-agent-validation-v1alpha1.k8s.elastic.co
+    name: elastic-agent-validation-v1.k8s.elastic.co
     rules:
     - apiGroups:
       - agent.k8s.elastic.co
