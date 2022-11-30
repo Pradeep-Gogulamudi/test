@@ -26,6 +26,9 @@ webhooks:
           - UPDATE
         resources:
           - agents
+    sideEffects: None
+    admissionReviewVersions:
+    - v1alpha1
   - clientConfig:
       caBundle: Cg==
       service:
@@ -44,6 +47,9 @@ webhooks:
           - UPDATE
         resources:
           - apmservers
+    sideEffects: None
+    admissionReviewVersions:
+    - v1
   - clientConfig:
       caBundle: Cg==
       service:
@@ -62,6 +68,9 @@ webhooks:
           - UPDATE
         resources:
           - apmservers
+    sideEffects: None
+    admissionReviewVersions:
+    - v1beta1
   - clientConfig:
       caBundle: Cg==
       service:
@@ -80,6 +89,9 @@ webhooks:
           - UPDATE
         resources:
           - beats
+    sideEffects: None
+    admissionReviewVersions:
+    - v1beta1
   - clientConfig:
       caBundle: Cg==
       service:
@@ -98,6 +110,9 @@ webhooks:
           - UPDATE
         resources:
           - enterprisesearches
+    sideEffects: None
+    admissionReviewVersions:
+    - v1beta1
   - clientConfig:
       caBundle: Cg==
       service:
@@ -116,6 +131,9 @@ webhooks:
           - UPDATE
         resources:
           - elasticsearches
+    sideEffects: None
+    admissionReviewVersions:
+    - v1
   - clientConfig:
       caBundle: Cg==
       service:
@@ -134,6 +152,9 @@ webhooks:
           - UPDATE
         resources:
           - elasticsearches
+    sideEffects: None
+    admissionReviewVersions:
+    - v1beta1
   - clientConfig:
       caBundle: Cg==
       service:
@@ -152,6 +173,9 @@ webhooks:
           - UPDATE
         resources:
           - kibanas
+    sideEffects: None
+    admissionReviewVersions:
+    - v1
   - clientConfig:
       caBundle: Cg==
       service:
@@ -170,3 +194,6 @@ webhooks:
           - UPDATE
         resources:
           - kibanas
+    sideEffects: None
+    admissionReviewVersions:
+    - v1beta1
