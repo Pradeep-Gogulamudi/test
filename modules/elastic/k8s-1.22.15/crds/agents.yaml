@@ -24,22 +24,22 @@ spec:
       served: true
       storage: true
       additionalPrinterColumns:
-        - JSONPath: .status.health
+        - jsonPath: .status.health
           name: health
           type: string
-        - JSONPath: .status.availableNodes
+        - jsonPath: .status.availableNodes
           description: Available nodes
           name: available
           type: integer
-        - JSONPath: .status.expectedNodes
+        - jsonPath: .status.expectedNodes
           description: Expected nodes
           name: expected
           type: integer
-        - JSONPath: .status.version
+        - jsonPath: .status.version
           description: Agent version
           name: version
           type: string
-        - JSONPath: .metadata.creationTimestamp
+        - jsonPath: .metadata.creationTimestamp
           name: age
           type: date
       subresources:
