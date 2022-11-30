@@ -160,7 +160,7 @@ images:
   newTag: 0b19c99ede9aeadc5ee667c1b02e1df01a7deaf3
 - name: jira-service
   newName: gcr.io/vdxl-mgmt-01/jira-service
-  newTag: cc1fd203cd8bf2139b031c621d62a64b10d0a8d4
+  newTag: 014566c4c1362c9f077c971ed6342ca09e20ebd5
 - name: memo-api-service
   newName: gcr.io/vdxl-mgmt-01/memo-api-service
   newTag: b05a297ab1d479e4e18f701467c3cf16cc27898f
