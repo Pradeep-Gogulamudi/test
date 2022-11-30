@@ -91,22 +91,22 @@ items:
       served: true
       storage: true
       additionalPrinterColumns:
-      - JSONPath: .status.health
+      - jsonPath: .status.health
         name: health
         type: string
-      - JSONPath: .status.availableNodes
+      - jsonPath: .status.availableNodes
         description: Available nodes
         name: available
         type: integer
-      - JSONPath: .status.expectedNodes
+      - jsonPath: .status.expectedNodes
         description: Expected nodes
         name: expected
         type: integer
-      - JSONPath: .status.version
+      - jsonPath: .status.version
         description: Agent version
         name: version
         type: string
-      - JSONPath: .metadata.creationTimestamp
+      - jsonPath: .metadata.creationTimestamp
         name: age
         type: date
       subresources:
@@ -378,18 +378,18 @@ items:
       served: true
       storage: true
       additionalPrinterColumns:
-      - JSONPath: .status.health
+      - jsonPath: .status.health
         name: health
         type: string
-      - JSONPath: .status.availableNodes
+      - jsonPath: .status.availableNodes
         description: Available nodes
         name: nodes
         type: integer
-      - JSONPath: .status.version
+      - jsonPath: .status.version
         description: APM version
         name: version
         type: string
-      - JSONPath: .metadata.creationTimestamp
+      - jsonPath: .metadata.creationTimestamp
         name: age
         type: date
       subresources:
@@ -856,26 +856,26 @@ items:
       served: true
       storage: true
       additionalPrinterColumns:
-      - JSONPath: .status.health
+      - jsonPath: .status.health
         name: health
         type: string
-      - JSONPath: .status.availableNodes
+      - jsonPath: .status.availableNodes
         description: Available nodes
         name: available
         type: integer
-      - JSONPath: .status.expectedNodes
+      - jsonPath: .status.expectedNodes
         description: Expected nodes
         name: expected
         type: integer
-      - JSONPath: .spec.type
+      - jsonPath: .spec.type
         description: Beat type
         name: type
         type: string
-      - JSONPath: .status.version
+      - jsonPath: .status.version
         description: Beat version
         name: version
         type: string
-      - JSONPath: .metadata.creationTimestamp
+      - jsonPath: .metadata.creationTimestamp
         name: age
         type: date
       subresources:
@@ -1164,21 +1164,21 @@ items:
       served: true
       storage: true
       additionalPrinterColumns:
-      - JSONPath: .status.health
+      - jsonPath: .status.health
         name: health
         type: string
-      - JSONPath: .status.availableNodes
+      - jsonPath: .status.availableNodes
         description: Available nodes
         name: nodes
         type: integer
-      - JSONPath: .status.version
+      - jsonPath: .status.version
         description: Elasticsearch version
         name: version
         type: string
-      - JSONPath: .status.phase
+      - jsonPath: .status.phase
         name: phase
         type: string
-      - JSONPath: .metadata.creationTimestamp
+      - jsonPath: .metadata.creationTimestamp
         name: age
         type: date
       subresources:
@@ -2278,18 +2278,18 @@ items:
       served: true
       storage: true
       additionalPrinterColumns:
-      - JSONPath: .status.health
+      - jsonPath: .status.health
         name: health
         type: string
-      - JSONPath: .status.availableNodes
+      - jsonPath: .status.availableNodes
         description: Available nodes
         name: nodes
         type: integer
-      - JSONPath: .status.version
+      - jsonPath: .status.version
         description: Enterprise Search version
         name: version
         type: string
-      - JSONPath: .metadata.creationTimestamp
+      - jsonPath: .metadata.creationTimestamp
         name: age
         type: date
       subresources:
@@ -2707,18 +2707,18 @@ items:
       served: true
       storage: true
       additionalPrinterColumns:
-      - JSONPath: .status.health
+      - jsonPath: .status.health
         name: health
         type: string
-      - JSONPath: .status.availableNodes
+      - jsonPath: .status.availableNodes
         description: Available nodes
         name: nodes
         type: integer
-      - JSONPath: .status.version
+      - jsonPath: .status.version
         description: Kibana version
         name: version
         type: string
-      - JSONPath: .metadata.creationTimestamp
+      - jsonPath: .metadata.creationTimestamp
         name: age
         type: date
       subresources:
