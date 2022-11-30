@@ -12,15 +12,15 @@ webhooks:
       service:
         name: elastic-webhook-server
         namespace: elastic-system
-        path: /validate-agent-k8s-elastic-co-v1alpha1-agent
+        path: /validate-agent-k8s-elastic-co-v1-agent
     failurePolicy: Ignore
     timeoutSeconds: 30
-    name: elastic-agent-validation-v1alpha1.k8s.elastic.co
+    name: elastic-agent-validation-v1.k8s.elastic.co
     rules:
       - apiGroups:
           - agent.k8s.elastic.co
         apiVersions:
-          - v1alpha1
+          - v1
         operations:
           - CREATE
           - UPDATE
@@ -28,7 +28,7 @@ webhooks:
           - agents
     sideEffects: None
     admissionReviewVersions:
-    - v1alpha1
+    - v1
   - clientConfig:
       caBundle: Cg==
       service:
