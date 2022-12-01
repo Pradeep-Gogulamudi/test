@@ -20,6 +20,8 @@ spec:
       containers:
         - name: external-secrets
           image: external-secrets
+          # TODO: Remove
+          imagePullPolicy: Always
           ports:
             - name: ext-secrets
               containerPort: 3001
