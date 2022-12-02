@@ -72,6 +72,10 @@ patches:
   target:
     kind: Deployment
     name: auth-api-service
+- path: patches/memo-api-service.yaml
+  target:
+    kind: Deployment
+    name: memo-api-service
 
 commonLabels:
   domain: customer-svc
