@@ -36,10 +36,10 @@ spec:
         - name: chatbot-service
           passHostHeader: true
           port: 80
-      secretName: customer-services-cert
-      options:
-        default:
-          minVersion: VersionTLS13
+  tls:
+    secretName: customer-services-cert
+    options:
+      name: tls13
 ---
 apiVersion: cert-manager.io/v1
 kind: Certificate
@@ -102,10 +102,10 @@ spec:
         - name: fps-order-sync-service
           passHostHeader: true
           port: 80
-      secretName: customer-services-cert
-      options:
-        default:
-          minVersion: VersionTLS13
+  tls:
+    secretName: customer-services-cert
+    options:
+      name: tls13
 ---
 apiVersion: traefik.containo.us/v1alpha1
 kind: Middleware
@@ -206,10 +206,10 @@ spec:
         - name: jira-service
           passHostHeader: true
           port: 80
-      secretName: customer-services-cert
-      options:
-        default:
-          minVersion: VersionTLS13
+  tls:
+    secretName: customer-services-cert
+    options:
+      name: tls13
 ---
 apiVersion: traefik.containo.us/v1alpha1
 kind: Middleware
@@ -258,10 +258,10 @@ spec:
         - name: es-api-service
           passHostHeader: true
           port: 80
-      secretName: customer-services-cert
-      options:
-        default:
-          minVersion: VersionTLS13
+  tls:
+    secretName: customer-services-cert
+    options:
+      name: tls13 
 ---
 apiVersion: traefik.containo.us/v1alpha1
 kind: Middleware
