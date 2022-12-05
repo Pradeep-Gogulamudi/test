@@ -53,7 +53,6 @@ spec:
             - --api.dashboard=true
             - --ping
             - --accesslog
-            # - --providers.kubernetescrd
             - --providers.kubernetescrd.allowCrossNamespace=true
             - --entrypoints.web.address=:80
             - --entrypoints.websecure.address=:443
