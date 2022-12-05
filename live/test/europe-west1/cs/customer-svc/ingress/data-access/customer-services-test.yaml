@@ -154,10 +154,10 @@ spec:
         - name: quality-pictures-service
           passHostHeader: true
           port: 80
-      secretName: customer-services-cert
-      options:
-        default:
-          minVersion: VersionTLS13
+  tls:
+    secretName: customer-services-cert
+    options:
+      name tls13
 ---
 apiVersion: traefik.containo.us/v1alpha1
 kind: Middleware
