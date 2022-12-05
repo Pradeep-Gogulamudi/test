@@ -272,12 +272,3 @@ spec:
   replacePathRegex:
     regex: ^/es-api-service/(.*)
     replacement: /$1
----
-apiVersion: traefik.containo.us/v1alpha1
-kind: TLSOption
-metadata:
-  name: tls13
-  namespace: customer-svc
-spec:
-  minVersion: VersionTLS13
----
