@@ -38,7 +38,7 @@ spec:
           port: 80
       secretName: customer-services-cert
       options:
-        mintls13:
+        default:
           minVersion: VersionTLS13
 ---
 apiVersion: cert-manager.io/v1
@@ -104,7 +104,7 @@ spec:
           port: 80
       secretName: customer-services-cert
       options:
-        mintls13:
+        default:
           minVersion: VersionTLS13
 ---
 apiVersion: traefik.containo.us/v1alpha1
@@ -156,7 +156,7 @@ spec:
           port: 80
       secretName: customer-services-cert
       options:
-        mintls13:
+        default:
           minVersion: VersionTLS13
 ---
 apiVersion: traefik.containo.us/v1alpha1
@@ -208,7 +208,7 @@ spec:
           port: 80
       secretName: customer-services-cert
       options:
-        mintls13:
+        default:
           minVersion: VersionTLS13
 ---
 apiVersion: traefik.containo.us/v1alpha1
@@ -260,7 +260,7 @@ spec:
           port: 80
       secretName: customer-services-cert
       options:
-        mintls13:
+        default:
           minVersion: VersionTLS13
 ---
 apiVersion: traefik.containo.us/v1alpha1
