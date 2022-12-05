@@ -215,8 +215,7 @@ spec:
   tls:
     secretName: user-data-couchbase-service-ingress
     options:
-      default:
-        minVersion: VersionTLS13
+      name: tls13
 ---
 apiVersion: cert-manager.io/v1
 kind: Certificate
