@@ -31,7 +31,6 @@ spec:
         - name: chatbot-service-rewrite
         - name: ipwhitelist
           namespace: default
-      namespace: customer-svc
       services:
         - name: chatbot-service
           passHostHeader: true
@@ -96,7 +95,6 @@ spec:
         - name: fps-order-sync-service-rewrite
         - name: ipwhitelist
           namespace: default
-      namespace: customer-svc
       services:
         - name: fps-order-sync-service
           passHostHeader: true
@@ -147,7 +145,6 @@ spec:
         - name: quality-pictures-service-rewrite
         - name: ipwhitelist
           namespace: default
-      namespace: customer-svc
       services:
         - name: quality-pictures-service
           passHostHeader: true
@@ -198,7 +195,6 @@ spec:
         - name: jira-service-rewrite
         - name: ipwhitelist
           namespace: default
-      namespace: customer-svc
       services:
         - name: jira-service
           passHostHeader: true
@@ -249,7 +245,6 @@ spec:
         - name: es-api-service-rewrite
         - name: ipwhitelist
           namespace: default
-      namespace: customer-svc
       services:
         - name: es-api-service
           passHostHeader: true
