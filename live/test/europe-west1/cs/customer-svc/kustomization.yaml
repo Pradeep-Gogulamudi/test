@@ -124,7 +124,7 @@ images:
   newTag: 294aac29c5a87bb6d542f83357968c96891afea0
 - name: auth-api-service
   newName: gcr.io/vdxl-mgmt-01/auth-api-service
-  newTag: 1d029764378949dc7bdb5ef29a9214e1f6624090
+  newTag: 4938002b1f62213dacf5e0cf978350f8cdefe939
 - name: chatbot-service
   newName: gcr.io/vdxl-mgmt-01/chatbot-service
   newTag: 040df1b69c4572f737cb6e94cacf9a286025ae72
@@ -145,25 +145,25 @@ images:
   newTag: 9dc8de4a8198b5ea58792293e3b4ca938cf81623
 - name: es-api-service
   newName: gcr.io/vdxl-mgmt-01/es-api-service
-  newTag: 6dd46d8100216cbaf28a00e8d47cbaaa0164a291
+  newTag: 805d72256cf88ac229ecd053e52cda2971282abe
 - name: firestore-backup
   newName: gcr.io/vdxl-mgmt-01/firestore-backup
   newTag: v0.1
 - name: fps-order-sync-service
   newName: gcr.io/vdxl-mgmt-01/fps-order-sync-service
-  newTag: 28630d02b03ce7389b29a2345bafcf83d819627e
+  newTag: dd6f916028bbd5b58bcf95127a3a828f1396ea7c
 - name: gce-proxy
   newName: gcr.io/cloudsql-docker/gce-proxy
   newTag: 1.18.0
 - name: gdpr-service
   newName: gcr.io/vdxl-mgmt-01/gdpr-service
-  newTag: 29cd7fba85a81c1eef5ee11773dfed8bd102b1c0
+  newTag: 0b19c99ede9aeadc5ee667c1b02e1df01a7deaf3
 - name: jira-service
   newName: gcr.io/vdxl-mgmt-01/jira-service
-  newTag: cc1fd203cd8bf2139b031c621d62a64b10d0a8d4
+  newTag: 014566c4c1362c9f077c971ed6342ca09e20ebd5
 - name: memo-api-service
   newName: gcr.io/vdxl-mgmt-01/memo-api-service
-  newTag: 9b0d7f5282960f6f4889c9fa6c5a71e2612acd60
+  newTag: b05a297ab1d479e4e18f701467c3cf16cc27898f
 - name: miraki-service
   newName: gcr.io/vdxl-mgmt-01/miraki-service
   newTag: v0.1
@@ -175,10 +175,10 @@ images:
   newTag: 7052def2536d3fc730e7b5114e269138b7d633d7
 - name: nexus-portal
   newName: gcr.io/vdxl-mgmt-01/nexus-portal
-  newTag: test-0569c260977b59b7bcfb0fa1bfd457e624e81f89
+  newTag: test-157d25bf6ef106fec2356044c5c6200cdac1d6bf
 - name: nexus-service
   newName: gcr.io/vdxl-mgmt-01/nexus-service
-  newTag: 9f9031769ab3a0899fb1e242cdce70d2464f222d
+  newTag: 8ef6fefd22ceac5f6b662d4fb4d37e5956bcb49e
 - name: oauth-service
   newName: gcr.io/vdxl-mgmt-01/oauth-service
   newTag: f10d7dca91dba0493d7af6c79f744eac954ec4f8
@@ -193,16 +193,16 @@ images:
   newTag: 509eee6b8fd1f780f32654542276427d7cae2158
 - name: permissions-service
   newName: gcr.io/vdxl-mgmt-01/permissions-service
-  newTag: 00e222928d73d4c4e42df31abebd6eb7f0c9dc54
+  newTag: 8f30ba5048d136ce5dd382c8f4ce3396a8cf25e4
 - name: quality-pictures-service
   newName: gcr.io/vdxl-mgmt-01/quality-pictures-service
-  newTag: 983392647326275d086e1dab024652c1ab21679f
+  newTag: 8a2f25189f7114a5f1cbee271c2c692df514c800
 - name: return-self-service
   newName: gcr.io/vdxl-mgmt-01/return-self-service
   newTag: 7a14c70a2a59c15ceeeb9e4c80af3fe844436a34
 - name: sap-service
   newName: gcr.io/vdxl-mgmt-01/sap-service
-  newTag: a7f920492c6184fb598e710e0a0be55eb6053303
+  newTag: 89a42bd18f1b0d9f8833848a50b91dad604ad9f4
 - name: tracking-portal
   newName: gcr.io/vdxl-mgmt-01/tracking-portal
   newTag: 00de05b2fe70f78e14c37a27b6167ef9e61da73e
@@ -214,7 +214,7 @@ images:
   newTag: 471f7ed665da42fd7db9b1887302f9869d07ae4f
 - name: zendesk-api-service
   newName: gcr.io/vdxl-mgmt-01/zendesk-api-service
-  newTag: 8b7bce7f46483ac9e71e2375954f9c23eaa14c9d
+  newTag: 3caef820e697e552aaa97779f37df1286e1da292
 - name: zendesk-search-app
   newName: gcr.io/vdxl-mgmt-01/zendesk-search-app
   newTag: f7fbd22e1f9b3507c85cffbfcf8af02d04d4ac95

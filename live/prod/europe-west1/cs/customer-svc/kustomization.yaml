@@ -91,7 +91,7 @@ images:
   newTag: e3f486693c076e4050b6b54dc3d5e6e9571b344f
 - name: es-api-service
   newName: gcr.io/vdxl-mgmt-01/es-api-service
-  newTag: 473cb4c377b583abef945d42839842f201654420
+  newTag: 8c84a2a17897d00d4b514a513c89f88d5d03a24d
 - name: firestore-backup
   newName: gcr.io/vdxl-mgmt-01/firestore-backup
   newTag: v0.1
@@ -112,10 +112,10 @@ images:
   newTag: d338d7410db751b574bb191da674ffbf06765796
 - name: nexus-portal
   newName: gcr.io/vdxl-mgmt-01/nexus-portal
-  newTag: prod-c0e4f1b01d57342c5522f824fd15481d8b756d22
+  newTag: prod-03c9879e70f2e9355175aa58518ba592b5169521
 - name: nexus-service
   newName: gcr.io/vdxl-mgmt-01/nexus-service
-  newTag: 46663d582db31abecc4ad2656da3badac41320b7
+  newTag: 44dd03f10fb0c51639b2a5512a988e1071efad8d
 - name: oauth-service
   newName: gcr.io/vdxl-mgmt-01/oauth-service
   newTag: f10d7dca91dba0493d7af6c79f744eac954ec4f8
@@ -139,7 +139,7 @@ images:
   newTag: ec56970df084cc161c62ae93c2831a7d462a2fe0
 - name: tracking-portal
   newName: gcr.io/vdxl-mgmt-01/tracking-portal
-  newTag: 823bce45a0fdb712ee3c0e3322bce4d6406c8323
+  newTag: c07788f91ae29a0e75352356827010ee4d1b9148
 - name: user-data-couchbase-service
   newName: gcr.io/vdxl-mgmt-01/user-data-couchbase-service
   newTag: 9913796098be7580a1c3af050a111a62237563d5
