@@ -8,3 +8,6 @@ spec:
     namespace: default
   source:
     path: live/test/europe-west1/op/elastic
+  syncPolicy:
+    automated:
+      prune: true
