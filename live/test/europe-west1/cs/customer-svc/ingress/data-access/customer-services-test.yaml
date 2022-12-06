@@ -154,7 +154,7 @@ spec:
   tls:
     secretName: customer-services-cert
     options:
-      name tls13
+      name: tls13
 ---
 apiVersion: traefik.containo.us/v1alpha1
 kind: Middleware
