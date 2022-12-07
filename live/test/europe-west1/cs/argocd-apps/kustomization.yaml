@@ -8,11 +8,8 @@ resources:
   - traefik.yaml
   - cert-manager.yaml
   - traefik-internal.yaml
-  - prometheus.yaml
   - customer-svc.yaml
   - couchbase.yaml
-  - elastic-operator.yaml
-  - elastic.yaml
 
 patches:
   - target:
