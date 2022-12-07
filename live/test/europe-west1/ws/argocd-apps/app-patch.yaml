@@ -9,3 +9,6 @@ spec:
     targetRevision: master
   destination:
     server: https://34.76.180.23
+  syncPolicy:
+    automated:
+      prune: true
