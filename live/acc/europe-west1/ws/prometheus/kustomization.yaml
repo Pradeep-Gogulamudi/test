@@ -13,7 +13,7 @@ commonLabels:
 images:
   - name: thanos
     newName: thanosio/thanos
-    newTag: "v0.23.1"
+    newTag: "v0.28.1"
   - name: prometheus-server
     newName: prom/prometheus
     newTag: "v2.30.3"
@@ -29,3 +29,11 @@ patches:
     target:
       kind: ServiceAccount
       name: prometheus
+  - patch: |-
+      - op: replace
+        path: /spec/template/spec/containers/0/image
+        value: registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.7.0
+    target:
+      kind: Deployment
+      name: kube-state-metrics
+      namespace: monitoring
