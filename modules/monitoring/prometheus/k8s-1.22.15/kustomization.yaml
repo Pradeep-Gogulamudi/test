@@ -8,7 +8,7 @@ resources:
   - rbac.yaml
   - svc.yaml
   - ../../node-exporter/k8s-1.22.15
-  - ../../kube-state-metrics/k8s.1.22.15
+  - ../../kube-state-metrics/k8s-1.22.15
 
 generatorOptions:
   disableNameSuffixHash: true
