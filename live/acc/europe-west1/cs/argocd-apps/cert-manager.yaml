@@ -8,3 +8,6 @@ spec:
     namespace: cert-manager
   source:
     path: live/acc/europe-west1/cs/cert-manager
+  syncPolicy:
+    automated:
+      prune: true

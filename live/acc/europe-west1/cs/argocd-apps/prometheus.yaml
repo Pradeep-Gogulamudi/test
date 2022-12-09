@@ -8,3 +8,6 @@ spec:
     namespace: default
   source:
     path: live/acc/europe-west1/cs/prometheus
+  syncPolicy:
+    automated:
+      prune: true
