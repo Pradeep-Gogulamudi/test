@@ -19,7 +19,7 @@ images:
     newTag: "v2.37.4"
   - name: node-exporter
     newName: prom/node-exporter
-    newTag: "v1.2.2"
+    newTag: "v1.5.0"
 
 generatorOptions:
   disableNameSuffixHash: true
