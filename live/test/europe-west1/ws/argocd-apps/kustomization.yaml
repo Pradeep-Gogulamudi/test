@@ -10,7 +10,6 @@ resources:
   - traefik-internal.yaml
   - external-secrets.yaml
   - salesforce.yaml
-#  - prometheus.yaml
 
 patches:
   - target:
