@@ -9,3 +9,6 @@ spec:
     targetRevision: master
   destination:
     server: https://104.155.33.242
+  syncPolicy:
+    automated:
+      prune: true
