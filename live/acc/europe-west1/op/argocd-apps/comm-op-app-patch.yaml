@@ -12,3 +12,6 @@ spec:
     targetRevision: master
   destination:
     server: https://34.77.227.197
+  syncPolicy:
+    automated:
+      prune: true
