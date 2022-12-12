@@ -13,6 +13,3 @@ spec:
     - name: ATLANTIS_GH_TOKEN
       key: secret/atlantis/config
       property: ATLANTIS_GH_TOKEN
-    #- name: ATLANTIS_GH_WEBHOOK_SECRET
-    #  key: secret/atlantis/config
-    #  property: ATLANTIS_GH_WEBHOOK_SECRET
