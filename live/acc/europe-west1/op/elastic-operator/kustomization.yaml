@@ -1,7 +1,7 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
-  - ../../../../../modules/elastic
+  - ../../../../../modules/elastic/k8s-1.22.15
 
 commonLabels:
   env: acc
