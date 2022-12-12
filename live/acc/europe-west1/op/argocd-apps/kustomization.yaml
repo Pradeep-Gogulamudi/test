@@ -8,7 +8,6 @@ resources:
   - order-processing.yaml
   - cert-manager.yaml
   - traefik-internal.yaml
-  - prometheus.yaml
   - external-secrets.yaml
   - rabbitmq.yaml
   - elastic.yaml
