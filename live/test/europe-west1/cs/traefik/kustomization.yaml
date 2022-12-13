@@ -16,7 +16,7 @@ patches:
         value: traefik:v2.9.4
       - op: replace
         path: /spec/replicas
-        value: 2
+        value: 1
     target:
       kind: Deployment
       name: traefik-ingress-controller

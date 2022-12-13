@@ -10,6 +10,10 @@ patches:
     target:
       kind: Service
       name: traefik-ingress-service
+  - patch: |-
+      - op: replace
+        path: /spec/replicas
+        value: 2
 
 commonLabels:
   env: acc
