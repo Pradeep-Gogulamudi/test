@@ -8,3 +8,6 @@ spec:
     namespace: kube-system
   source:
     path: live/prod/europe-west1/op/traefik-internal
+  syncPolicy:
+    automated:
+      prune: true
