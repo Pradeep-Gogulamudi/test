@@ -14,6 +14,10 @@ patches:
       - op: replace
         path: /spec/replicas
         value: 2
+    target:
+      kind: Deployment
+      name: traefik-ingress-controller
+      namespace: kube-system
 
 commonLabels:
   env: acc
