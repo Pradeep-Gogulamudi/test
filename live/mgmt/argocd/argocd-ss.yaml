@@ -11,4 +11,7 @@ spec:
       creationTimestamp: null
       name: argocd-gh-config
       namespace: argocd
+    env:
+    - name: SEALED_SECRETS_UPDATE_STATUS
+      value: "1"
 status: {}
