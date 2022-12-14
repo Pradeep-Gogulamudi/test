@@ -8,14 +8,6 @@ patches:
     target:
       kind: Service
       name: traefik-internal-ingress-service
-  - patch: |-
-      - op: replace
-        path: /spec/template/spec/containers/0/image
-        value: traefik:v2.9.4
-    target:
-      kind: Deployment
-      name: traefik-internal-ingress-controller
-      namespace: kube-system
 
 commonLabels:
   env: test

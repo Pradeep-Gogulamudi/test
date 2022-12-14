@@ -9,7 +9,6 @@ resources:
   - traefik.yaml
   - cert-manager.yaml
   - traefik-internal.yaml
-  - prometheus.yaml
   - customer-svc.yaml
 
 patches:
