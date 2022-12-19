@@ -3,12 +3,14 @@ kind: Kustomization
 
 resources:
   - git-mirror.yaml
-  - atlantis.yaml
-  - prometheus.yaml
-  - grafana.yaml
   - alertmanager.yaml
   - traefik-internal.yaml
   - traefik.yaml
   - external-secrets.yaml
+  #- grafana.yaml
+  #- prometheus.yaml
+  # TODO: It looks like Atlantis was manually created at some point, creating
+  # the Application through here creates errors in ArgoCD
+  #- atlantis.yaml 
 
 namespace: argocd
