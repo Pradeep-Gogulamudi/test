@@ -8,4 +8,4 @@ resources:
   - traefik.yaml
   - cert-manager.yaml
   - argocd-notifications.yaml
-  - grafana.yaml
+  # - grafana.yaml
