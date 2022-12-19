@@ -3,9 +3,12 @@ kind: Kustomization
 
 resources:
   - git-mirror.yaml
+  - atlantis.yaml
   - prometheus.yaml
+  - grafana.yaml
   - alertmanager.yaml
   - traefik-internal.yaml
+  - traefik.yaml
   - external-secrets.yaml
 
 namespace: argocd
