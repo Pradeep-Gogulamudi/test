@@ -13,4 +13,5 @@ spec:
     targetRevision: master
     path: live/mgmt/traefik
   syncPolicy:
-    automated: {}
+    automated:
+      prune: true
