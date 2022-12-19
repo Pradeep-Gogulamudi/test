@@ -3,9 +3,14 @@ kind: Kustomization
 
 resources:
   - git-mirror.yaml
-  - prometheus.yaml
   - alertmanager.yaml
   - traefik-internal.yaml
   - external-secrets.yaml
+  # TODO: It looks like some of these applications were created manually at some
+  #       point so there are errors in ArgoCD when they are configured.
+  #- traefik.yaml
+  #- grafana.yaml
+  #- prometheus.yaml
+  #- atlantis.yaml 
 
 namespace: argocd
