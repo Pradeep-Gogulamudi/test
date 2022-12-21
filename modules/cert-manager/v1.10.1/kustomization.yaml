@@ -8,4 +8,4 @@ resources:
   - sa.yaml
   - service.yaml
   # This should only be included in the mgmt environment.
-  # - crds.yaml
+  # - crds
