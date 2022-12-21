@@ -10,7 +10,7 @@ metadata:
     app: "cert-manager"
     app.kubernetes.io/name: "cert-manager"
     # Generated labels
-    app.kubernetes.io/version: "v1.6.1"
+    app.kubernetes.io/version: "v1.10.1"
 spec:
   group: cert-manager.io
   names:
@@ -737,7 +737,7 @@ metadata:
     app: "cert-manager"
     app.kubernetes.io/name: "cert-manager"
     # Generated labels
-    app.kubernetes.io/version: "v1.6.1"
+    app.kubernetes.io/version: "v1.10.1"
 spec:
   group: cert-manager.io
   names:
@@ -2057,7 +2057,7 @@ metadata:
     app: "cert-manager"
     app.kubernetes.io/name: "cert-manager"
     # Generated labels
-    app.kubernetes.io/version: "v1.6.1"
+    app.kubernetes.io/version: "v1.10.1"
 spec:
   group: acme.cert-manager.io
   names:
@@ -5988,7 +5988,7 @@ metadata:
     app: "cert-manager"
     app.kubernetes.io/name: "cert-manager"
     # Generated labels
-    app.kubernetes.io/version: "v1.6.1"
+    app.kubernetes.io/version: "v1.10.1"
 spec:
   group: cert-manager.io
   names:
@@ -10768,7 +10768,7 @@ metadata:
     app: "cert-manager"
     app.kubernetes.io/name: "cert-manager"
     # Generated labels
-    app.kubernetes.io/version: "v1.6.1"
+    app.kubernetes.io/version: "v1.10.1"
 spec:
   group: cert-manager.io
   names:
@@ -15548,7 +15548,7 @@ metadata:
     app: "cert-manager"
     app.kubernetes.io/name: "cert-manager"
     # Generated labels
-    app.kubernetes.io/version: "v1.6.1"
+    app.kubernetes.io/version: "v1.10.1"
 spec:
   group: acme.cert-manager.io
   names:
