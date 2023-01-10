@@ -214,7 +214,7 @@ images:
   newTag: 471f7ed665da42fd7db9b1887302f9869d07ae4f
 - name: zendesk-api-service
   newName: gcr.io/vdxl-mgmt-01/zendesk-api-service
-  newTag: 7289f925e4d8c07627b731e28e10e8e9ce7e1903
+  newTag: b520e32ef8d3af2d09c4203208f051dcfdb87725
 - name: zendesk-search-app
   newName: gcr.io/vdxl-mgmt-01/zendesk-search-app
   newTag: f7fbd22e1f9b3507c85cffbfcf8af02d04d4ac95
