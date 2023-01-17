@@ -10,7 +10,6 @@ resources:
   - ../../test/europe-west1/op/argocd-apps
   - ../../test/europe-west1/ws/argocd-apps
   - ../../test/europe-west1/cs/argocd-apps
-  - ../../test/europe-west1/data-intelligence/argocd-apps
   - ../../acc/europe-west1/op/argocd-apps
   - ../../acc/europe-west1/cs/argocd-apps
   - ../../acc/europe-west1/ws/argocd-apps
