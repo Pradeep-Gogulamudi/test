@@ -10,7 +10,7 @@ resources:
   - traefik-internal.yaml
   - external-secrets.yaml
   - rabbitmq.yaml
-
+  - elastic.yaml
 patches:
   - target:
       kind: Application
