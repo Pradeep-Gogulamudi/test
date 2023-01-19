@@ -65,6 +65,7 @@ spec:
             storageClassName: standard
       config:
         node.roles: ["data"]
+        discovery.seed_hosts: "op-elastic-es-test-master"
         node.store.allow_mmap: false
         xpack.security.enabled: false
       podTemplate:
