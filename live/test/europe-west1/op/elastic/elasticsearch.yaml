@@ -8,10 +8,6 @@ metadata:
     app: elastic-search
 spec:
   version: 8.5.1
-  http:
-    tls:
-      selfSignedCertificate:
-        disabled: true
   nodeSets:
     - name: test-master
       count: 1
