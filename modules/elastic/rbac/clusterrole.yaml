@@ -2,28 +2,50 @@
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRole
 metadata:
-  labels:
-    app.kubernetes.io/version: 1.4.0
-    control-plane: elastic-operator
   name: elastic-operator
+  labels:
+    control-plane: elastic-operator
+    app.kubernetes.io/version: "2.5.0"
 rules:
   - apiGroups:
-      - authorization.k8s.io
+      - "authorization.k8s.io"
     resources:
       - subjectaccessreviews
     verbs:
       - create
   - apiGroups:
+      - coordination.k8s.io
+    resources:
+      - leases
+    verbs:
+      - create
+  - apiGroups:
+      - coordination.k8s.io
+    resources:
+      - leases
+    resourceNames:
+      - elastic-operator-leader
+    verbs:
+      - get
+      - watch
+      - update
+  - apiGroups:
+      - ""
+    resources:
+      - endpoints
+    verbs:
+      - get
+      - list
+      - watch
+  - apiGroups:
       - ""
     resources:
       - pods
-      - endpoints
       - events
       - persistentvolumeclaims
       - secrets
       - services
       - configmaps
-      - serviceaccounts
     verbs:
       - get
       - list
@@ -63,9 +85,7 @@ rules:
     resources:
       - elasticsearches
       - elasticsearches/status
-      - elasticsearches/finalizers
-      - enterpriselicenses
-      - enterpriselicenses/status
+      - elasticsearches/finalizers # needed for ownerReferences with blockOwnerDeletion on OCP
     verbs:
       - get
       - list
@@ -73,13 +93,25 @@ rules:
       - create
       - update
       - patch
-      - delete
+  - apiGroups:
+      - autoscaling.k8s.elastic.co
+    resources:
+      - elasticsearchautoscalers
+      - elasticsearchautoscalers/status
+      - elasticsearchautoscalers/finalizers # needed for ownerReferences with blockOwnerDeletion on OCP
+    verbs:
+      - get
+      - list
+      - watch
+      - create
+      - update
+      - patch
   - apiGroups:
       - kibana.k8s.elastic.co
     resources:
       - kibanas
       - kibanas/status
-      - kibanas/finalizers
+      - kibanas/finalizers # needed for ownerReferences with blockOwnerDeletion on OCP
     verbs:
       - get
       - list
@@ -87,13 +119,12 @@ rules:
       - create
       - update
       - patch
-      - delete
   - apiGroups:
       - apm.k8s.elastic.co
     resources:
       - apmservers
       - apmservers/status
-      - apmservers/finalizers
+      - apmservers/finalizers # needed for ownerReferences with blockOwnerDeletion on OCP
     verbs:
       - get
       - list
@@ -101,13 +132,12 @@ rules:
       - create
       - update
       - patch
-      - delete
   - apiGroups:
       - enterprisesearch.k8s.elastic.co
     resources:
       - enterprisesearches
       - enterprisesearches/status
-      - enterprisesearches/finalizers
+      - enterprisesearches/finalizers # needed for ownerReferences with blockOwnerDeletion on OCP
     verbs:
       - get
       - list
@@ -115,13 +145,12 @@ rules:
       - create
       - update
       - patch
-      - delete
   - apiGroups:
       - beat.k8s.elastic.co
     resources:
       - beats
       - beats/status
-      - beats/finalizers
+      - beats/finalizers # needed for ownerReferences with blockOwnerDeletion on OCP
     verbs:
       - get
       - list
@@ -129,13 +158,12 @@ rules:
       - create
       - update
       - patch
-      - delete
   - apiGroups:
       - agent.k8s.elastic.co
     resources:
       - agents
       - agents/status
-      - agents/finalizers
+      - agents/finalizers # needed for ownerReferences with blockOwnerDeletion on OCP
     verbs:
       - get
       - list
@@ -143,7 +171,19 @@ rules:
       - create
       - update
       - patch
-      - delete
+  - apiGroups:
+      - maps.k8s.elastic.co
+    resources:
+      - elasticmapsservers
+      - elasticmapsservers/status
+      - elasticmapsservers/finalizers # needed for ownerReferences with blockOwnerDeletion on OCP
+    verbs:
+      - get
+      - list
+      - watch
+      - create
+      - update
+      - patch
   - apiGroups:
       - storage.k8s.io
     resources:
@@ -155,7 +195,6 @@ rules:
   - apiGroups:
       - admissionregistration.k8s.io
     resources:
-      - mutatingwebhookconfigurations
       - validatingwebhookconfigurations
     verbs:
       - get
@@ -165,116 +204,84 @@ rules:
       - update
       - patch
       - delete
+  - apiGroups:
+      - ""
+    resources:
+      - nodes
+    verbs:
+      - get
+      - list
+      - watch
 ---
+# Source: eck-operator/templates/cluster-roles.yaml
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRole
 metadata:
+  name: "elastic-operator-view"
   labels:
-    app.kubernetes.io/version: 1.4.0
-    control-plane: elastic-operator
-    rbac.authorization.k8s.io/aggregate-to-admin: "true"
-    rbac.authorization.k8s.io/aggregate-to-edit: "true"
     rbac.authorization.k8s.io/aggregate-to-view: "true"
-  name: elastic-operator-view
+    rbac.authorization.k8s.io/aggregate-to-edit: "true"
+    rbac.authorization.k8s.io/aggregate-to-admin: "true"
+    control-plane: elastic-operator
+    app.kubernetes.io/version: "2.5.0"
 rules:
-  - apiGroups:
-      - elasticsearch.k8s.elastic.co
-    resources:
-      - elasticsearches
-    verbs:
-      - get
-      - list
-      - watch
-  - apiGroups:
-      - apm.k8s.elastic.co
-    resources:
-      - apmservers
-    verbs:
-      - get
-      - list
-      - watch
-  - apiGroups:
-      - kibana.k8s.elastic.co
-    resources:
-      - kibanas
-    verbs:
-      - get
-      - list
-      - watch
-  - apiGroups:
-      - enterprisesearch.k8s.elastic.co
-    resources:
-      - enterprisesearches
-    verbs:
-      - get
-      - list
-      - watch
-  - apiGroups:
-      - beat.k8s.elastic.co
-    resources:
-      - beats
-    verbs:
-      - get
-      - list
-      - watch
+  - apiGroups: ["elasticsearch.k8s.elastic.co"]
+    resources: ["elasticsearches"]
+    verbs: ["get", "list", "watch"]
+  - apiGroups: ["autoscaling.k8s.elastic.co"]
+    resources: ["elasticsearchautoscalers"]
+    verbs: ["get", "list", "watch"]
+  - apiGroups: ["apm.k8s.elastic.co"]
+    resources: ["apmservers"]
+    verbs: ["get", "list", "watch"]
+  - apiGroups: ["kibana.k8s.elastic.co"]
+    resources: ["kibanas"]
+    verbs: ["get", "list", "watch"]
+  - apiGroups: ["enterprisesearch.k8s.elastic.co"]
+    resources: ["enterprisesearches"]
+    verbs: ["get", "list", "watch"]
+  - apiGroups: ["beat.k8s.elastic.co"]
+    resources: ["beats"]
+    verbs: ["get", "list", "watch"]
+  - apiGroups: ["agent.k8s.elastic.co"]
+    resources: ["agents"]
+    verbs: ["get", "list", "watch"]
+  - apiGroups: ["maps.k8s.elastic.co"]
+    resources: ["elasticmapsservers"]
+    verbs: ["get", "list", "watch"]
 ---
+# Source: eck-operator/templates/cluster-roles.yaml
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRole
 metadata:
+  name: "elastic-operator-edit"
   labels:
-    app.kubernetes.io/version: 1.4.0
-    control-plane: elastic-operator
-    rbac.authorization.k8s.io/aggregate-to-admin: "true"
     rbac.authorization.k8s.io/aggregate-to-edit: "true"
-  name: elastic-operator-edit
+    rbac.authorization.k8s.io/aggregate-to-admin: "true"
+    control-plane: elastic-operator
+    app.kubernetes.io/version: "2.5.0"
 rules:
-  - apiGroups:
-      - elasticsearch.k8s.elastic.co
-    resources:
-      - elasticsearches
-    verbs:
-      - create
-      - delete
-      - deletecollection
-      - patch
-      - update
-  - apiGroups:
-      - apm.k8s.elastic.co
-    resources:
-      - apmservers
-    verbs:
-      - create
-      - delete
-      - deletecollection
-      - patch
-      - update
-  - apiGroups:
-      - kibana.k8s.elastic.co
-    resources:
-      - kibanas
-    verbs:
-      - create
-      - delete
-      - deletecollection
-      - patch
-      - update
-  - apiGroups:
-      - enterprisesearch.k8s.elastic.co
-    resources:
-      - enterprisesearches
-    verbs:
-      - create
-      - delete
-      - deletecollection
-      - patch
-      - update
-  - apiGroups:
-      - beat.k8s.elastic.co
-    resources:
-      - beats
-    verbs:
-      - create
-      - delete
-      - deletecollection
-      - patch
-      - update
+  - apiGroups: ["elasticsearch.k8s.elastic.co"]
+    resources: ["elasticsearches"]
+    verbs: ["create", "delete", "deletecollection", "patch", "update"]
+  - apiGroups: ["autoscaling.k8s.elastic.co"]
+    resources: ["elasticsearchautoscalers"]
+    verbs: ["create", "delete", "deletecollection", "patch", "update"]
+  - apiGroups: ["apm.k8s.elastic.co"]
+    resources: ["apmservers"]
+    verbs: ["create", "delete", "deletecollection", "patch", "update"]
+  - apiGroups: ["kibana.k8s.elastic.co"]
+    resources: ["kibanas"]
+    verbs: ["create", "delete", "deletecollection", "patch", "update"]
+  - apiGroups: ["enterprisesearch.k8s.elastic.co"]
+    resources: ["enterprisesearches"]
+    verbs: ["create", "delete", "deletecollection", "patch", "update"]
+  - apiGroups: ["beat.k8s.elastic.co"]
+    resources: ["beats"]
+    verbs: ["create", "delete", "deletecollection", "patch", "update"]
+  - apiGroups: ["agent.k8s.elastic.co"]
+    resources: ["agents"]
+    verbs: ["create", "delete", "deletecollection", "patch", "update"]
+  - apiGroups: ["maps.k8s.elastic.co"]
+    resources: ["elasticmapsservers"]
+    verbs: ["create", "delete", "deletecollection", "patch", "update"]
