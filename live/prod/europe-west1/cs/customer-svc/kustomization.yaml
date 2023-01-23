@@ -119,6 +119,9 @@ images:
 - name: oauth-service
   newName: gcr.io/vdxl-mgmt-01/oauth-service
   newTag: f10d7dca91dba0493d7af6c79f744eac954ec4f8
+- name: order-service
+  newName: gcr.io/vdxl-mgmt-01/order-service
+  newTag: e7c81be3b0848f94e59df1bfaee81484fd79fcde
 - name: order-status-tracking-service
   newName: gcr.io/vdxl-mgmt-01/order-status-tracking-service
   newTag: 72f5b3c325e38109bf05a60b3832d2209e6aec49
