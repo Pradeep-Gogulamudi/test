@@ -157,7 +157,7 @@ images:
   newTag: 1.18.0
 - name: gdpr-service
   newName: gcr.io/vdxl-mgmt-01/gdpr-service
-  newTag: 0b19c99ede9aeadc5ee667c1b02e1df01a7deaf3
+  newTag: cd9b4876edf2b0b5239b1cc340b887a48f193b05
 - name: jira-service
   newName: gcr.io/vdxl-mgmt-01/jira-service
   newTag: 014566c4c1362c9f077c971ed6342ca09e20ebd5
