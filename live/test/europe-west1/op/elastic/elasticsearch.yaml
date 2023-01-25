@@ -8,6 +8,10 @@ metadata:
     app: elastic-search
 spec:
   version: 7.13.0
+  http:
+    tls:
+      selfSignedCertificate:
+        disabled: true
   nodeSets:
     - name: test-master
       count: 1
@@ -24,6 +28,7 @@ spec:
       config:
         node.roles: ["master"]
         node.store.allow_mmap: false
+        xpack.security.enabled: false
       podTemplate:
         spec:
           nodeSelector:
@@ -61,6 +66,7 @@ spec:
       config:
         node.roles: ["data"]
         node.store.allow_mmap: false
+        xpack.security.enabled: false
       podTemplate:
         spec:
           nodeSelector:
