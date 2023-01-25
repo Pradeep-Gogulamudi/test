@@ -22,6 +22,7 @@ spec:
       - agent
     singular: agent
   scope: Namespaced
+  preserveUnknownFields: false
   versions:
     - additionalPrinterColumns:
         - jsonPath: .status.health
@@ -480,6 +481,7 @@ spec:
       - apm
     singular: apmserver
   scope: Namespaced
+  preserveUnknownFields: false
   versions:
     - additionalPrinterColumns:
         - jsonPath: .status.health
@@ -1146,6 +1148,7 @@ spec:
       - beat
     singular: beat
   scope: Namespaced
+  preserveUnknownFields: false
   versions:
     - additionalPrinterColumns:
         - jsonPath: .status.health
@@ -1454,6 +1457,7 @@ spec:
       - ems
     singular: elasticmapsserver
   scope: Namespaced
+  preserveUnknownFields: false
   versions:
     - additionalPrinterColumns:
         - jsonPath: .status.health
@@ -1777,6 +1781,7 @@ spec:
       - esa
     singular: elasticsearchautoscaler
   scope: Namespaced
+  preserveUnknownFields: false
   versions:
     - additionalPrinterColumns:
         - jsonPath: .spec.elasticsearchRef.name
@@ -2076,6 +2081,7 @@ spec:
       - es
     singular: elasticsearch
   scope: Namespaced
+  preserveUnknownFields: false
   versions:
     - additionalPrinterColumns:
         - jsonPath: .status.health
@@ -3682,6 +3688,7 @@ spec:
       - ent
     singular: enterprisesearch
   scope: Namespaced
+  preserveUnknownFields: false
   versions:
     - additionalPrinterColumns:
         - jsonPath: .status.health
@@ -4292,6 +4299,7 @@ spec:
       - kb
     singular: kibana
   scope: Namespaced
+  preserveUnknownFields: false
   versions:
     - additionalPrinterColumns:
         - jsonPath: .status.health
