@@ -7,3 +7,8 @@ commonLabels:
   env: test
   region: europe-west1
 
+patches:
+- path: patches/configmap.yaml
+  target:
+    kind: ConfigMap
+    name: elastic-operator
