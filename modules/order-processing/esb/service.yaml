@@ -14,7 +14,7 @@ spec:
     targetPort: 80
   - name: proxy
     port: 3306
-    tergetPort: 3306
+    targetPort: 3306
   selector:
     domain: order-processing
     app: esb-connector
