@@ -127,7 +127,7 @@ spec:
     - kind: Rule
       match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/phpmyadmin`)
       middlewares:
-        - name: phpmyadmin-rewrite
+        - name: phpmyadmin-strip-prefix
         - name: ipwhitelist
           namespace: default
       namespace: order-processing
@@ -152,9 +152,9 @@ spec:
 apiVersion: traefik.containo.us/v1alpha1
 kind: Middleware
 metadata:
-  name: phpmyadmin-rewrite
+  name: phpmyadmin-strip-prefix
   namespace: order-processing
 spec:
-  replacePathRegex:
-    regex: ^/phpmyadmin/(.*)
-    replacement: /$1
+  stripPrefix:
+    prefixes:
+      - /phpmyadmin
