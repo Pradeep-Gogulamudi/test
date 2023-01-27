@@ -11,7 +11,7 @@ spec:
   ports:
     - name: salesoffices
       port: 80
-      targetPort: 80
+      targetPort: 3000
     - name: phpmyadmin
       port: 8080
       targetPort: 80
