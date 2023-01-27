@@ -93,6 +93,13 @@ spec:
           namespace: default
         - name: ipwhitelist
           namespace: default
+    - kind: Rule
+      match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/phpmyadminm`)
+      middlewares:
+        - name: https-only
+          namespace: default
+        - name: ipwhitelist
+          namespace: default
 ---
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
@@ -114,6 +121,19 @@ spec:
         - name: sales-offices-service
           passHostHeader: true
           port: 80
+      secretName: op-services-cert
+      options:
+        name: tls13
+    - kind: Rule
+      match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/phpmyadmin`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+      namespace: order-processing
+      services:
+        - name: sales-offices-service
+          passHostHeader: true
+          port: 8080
       secretName: op-services-cert
       options:
         name: tls13
