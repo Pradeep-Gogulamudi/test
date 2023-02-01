@@ -50,7 +50,7 @@ images:
   newTag: 7.14.0
 - name: gce-proxy
   newName: gcr.io/cloudsql-docker/gce-proxy
-  newTag: 1.32.0
+  newTag: 1.33.2
 - name: invoice-service
   newName: gcr.io/vdxl-mgmt-01/invoice-service
   newTag: 5c8bc6f76fd586bc1c8210d2d0307b4540ac576b
