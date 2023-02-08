@@ -68,6 +68,10 @@ patches:
   target:
     kind: Deployment
     name: zendesk-api-service
+- path: patches/order-search-api-service.yaml
+  target:
+    kind: Deployment
+    name: order-search-api-service
 
 commonLabels:
   domain: customer-svc
