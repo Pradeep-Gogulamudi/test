@@ -7,7 +7,9 @@ spec:
     spec:
       containers:
         - name: esb
-          envFrom:
-            - secretRef:
-                name: esb
-                key: RMQ_PASSWORD
+          env:
+            - name: RMQ_PASSWORD
+              valueFrom:
+                - secretRef:
+                  name: esb
+                  key: RMQ_PASSWORD
