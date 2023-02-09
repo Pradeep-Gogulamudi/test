@@ -10,6 +10,6 @@ spec:
           env:
             - name: RMQ_PASSWORD
               valueFrom:
-                - secretRef:
+                secretKeyRef:
                   name: esb
                   key: RMQ_PASSWORD
