@@ -31,10 +31,6 @@ patches:
   target:
     kind: Deployment
     name: sales-offices-service
-#- path: patches/esb.yaml
-#  target:
-#    kind: Deployment
-#    name: esb
 
 commonLabels:
   domain: order-processing

@@ -25,6 +25,12 @@ spec:
               "-instances=$(CLOUDSQL_PROXY_CONN_STR)=tcp:3306",
               "-ip_address_types=PRIVATE",
             ]
+          env:
+            - name: CLOUDSQL_PROXY_CONN_STR
+              valueFrom:
+                secretKeyRef:
+                  name: csql
+                  key: CLOUDSQL_PROXY_CONN_STR
           resources:
             requests:
               cpu: 150m
