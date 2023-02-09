@@ -7,11 +7,7 @@ spec:
     spec:
       containers:
         - name: esb
-          volumeMounts:
-            - name: config
-              mountPath: "/var/www/config/autoload/local.php"
-              subPath: local.php
-      volumes:
-        - name: config
-          secret:
-            secretName: esb
+          envFrom:
+            - secretRef:
+                name: esb
+                key: RMQ_PASSWORD
