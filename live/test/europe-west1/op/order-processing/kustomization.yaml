@@ -14,11 +14,6 @@ resources:
 - listener
 - transformer
 
-
-#- path: patches/sales-offices-service.yaml
-#  target:
-#    kind: Deployment
-#    name: sales-offices-service
 patches:
 - path: patches/sa-patch.yaml
   target:
@@ -32,6 +27,14 @@ patches:
   target:
     kind: Deployment
     name: cerebro
+- path: patches/sales-offices-service.yaml
+  target:
+    kind: Deployment
+    name: sales-offices-service
+#- path: patches/esb.yaml
+#  target:
+#    kind: Deployment
+#    name: esb
 
 commonLabels:
   domain: order-processing
