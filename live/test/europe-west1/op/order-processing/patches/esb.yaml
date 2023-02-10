@@ -13,3 +13,33 @@ spec:
                 secretKeyRef:
                   name: esb
                   key: RMQ_PASSWORD
+            - name: RMQ_USER
+              valueFrom:
+                secretKeyRef:
+                  name: esb
+                  key: RMQ_USER
+            - name: RMQ_HOST
+              valueFrom:
+                secretKeyRef:
+                  name: esb
+                  key: RMQ_HOST
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: esb
+                  key: DB_PASSWORD
+            - name: DB_USER
+              valueFrom:
+                secretKeyRef:
+                  name: esb
+                  key: DB_USER
+            - name: ES_HOST
+              valueFrom:
+                secretKeyRef:
+                  name: esb
+                  key: ES_HOST
+            - name: SALES_OFFICES_HOST
+              valueFrom:
+                secretKeyRef:
+                  name: esb
+                  key: SALES_OFFICES_HOST
