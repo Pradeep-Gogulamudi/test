@@ -8,6 +8,8 @@ spec:
       containers:
         - name: esb
           env:
+            - name: LOGFORMAT
+              value: json
             - name: RMQ_PASSWORD
               valueFrom:
                 secretKeyRef:
