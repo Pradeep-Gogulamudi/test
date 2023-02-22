@@ -3,8 +3,8 @@ kind: Deployment
 metadata:
   labels: &labels
     domain: customer-svc
-    app: tracking-api-service
-  name: tracking-api-service
+    app: cs-tracking-api-service
+  name: cs-tracking-api-service
   namespace: customer-svc
 spec:
   replicas: 1
@@ -15,8 +15,8 @@ spec:
       labels: *labels
     spec:
       containers:
-        - image: tracking-api-service
-          name: tracking-api-service
+        - image: cs-tracking-api-service
+          name: cs-tracking-api-service
           resources:
             requests:
               cpu: 150m
@@ -32,14 +32,14 @@ spec:
           livenessProbe:
             httpGet:
               port: 3000
-              path: /v1/tracking-api/status
+              path: /v1/cs-tracking-api/status
             initialDelaySeconds: 30
             periodSeconds: 30
             timeoutSeconds: 5
           readinessProbe:
             httpGet:
               port: 3000
-              path: /v1/tracking-api/status
+              path: /v1/cs-tracking-api/status
             initialDelaySeconds: 15
             periodSeconds: 30
             timeoutSeconds: 5

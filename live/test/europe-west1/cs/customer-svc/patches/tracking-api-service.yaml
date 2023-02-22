@@ -6,7 +6,7 @@ spec:
   template:
     spec:
       containers:
-        - name: tracking-api-service
+        - name: cs-tracking-api-service
           volumeMounts:
             - name: config
               mountPath: "/app/config/test.json"
@@ -14,4 +14,4 @@ spec:
       volumes:
         - name: config
           secret:
-            secretName: tracking-api-service
+            secretName: cs-tracking-api-service

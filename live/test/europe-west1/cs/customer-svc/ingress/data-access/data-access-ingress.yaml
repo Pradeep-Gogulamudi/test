@@ -742,43 +742,43 @@ spec:
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
-  name: tracking-api-service-http
+  name: cs-tracking-api-service-http
   namespace: customer-svc
 spec:
   entryPoints:
     - web
   routes:
     - kind: Rule
-      match: Host(`tracking-api-service-test.vidaxl.org`) && PathPrefix(`/`)
+      match: Host(`cs-tracking-api-service-test.vidaxl.org`) && PathPrefix(`/`)
       middlewares:
         - name: https-only
           namespace: default
         - name: ipwhitelist
           namespace: default
       services:
-        - name: tracking-api-service
+        - name: cs-tracking-api-service
           passHostHeader: true
           port: 80
 ---
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
-  name: tracking-api-service
+  name: cs-tracking-api-service
   namespace: customer-svc
 spec:
   entryPoints:
     - websecure
   routes:
     - kind: Rule
-      match: Host(`tracking-api-service-test.vidaxl.org`) && PathPrefix(`/`)
+      match: Host(`cs-tracking-api-service-test.vidaxl.org`) && PathPrefix(`/`)
       middlewares:
         - name: ipwhitelist
           namespace: default
       services:
-        - name: tracking-api-service
+        - name: cs-tracking-api-service
           passHostHeader: true
           port: 80
   tls:
-    secretName: tracking-api-service-ingress
+    secretName: cs-tracking-api-service-ingress
     options:
       name: tls13

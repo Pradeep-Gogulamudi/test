@@ -2,9 +2,9 @@ apiVersion: v1
 kind: Service
 metadata:
   labels:
-    app: tracking-api-service
+    app: cs-cs-tracking-api-service
     domain: customer-svc
-  name: tracking-api-service
+  name: cs-cs-tracking-api-service
   namespace: customer-svc
 spec:
   type: NodePort
@@ -13,4 +13,4 @@ spec:
       targetPort: 3000
   selector:
     domain: customer-svc
-    app: tracking-api-service
+    app: cs-cs-tracking-api-service
