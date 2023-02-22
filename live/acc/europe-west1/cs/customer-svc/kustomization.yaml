@@ -92,6 +92,9 @@ images:
 - name: chatbot-service-test
   newName: gcr.io/vdxl-mgmt-01/chatbot-service-test
   newTag: e3f486693c076e4050b6b54dc3d5e6e9571b344f
+- name: cs-tracking-api-service
+  newName: gcr.io/vdxl-mgmt-01/cs-tracking-api-service
+  newTag: f8e4746b30fcfca7943435dabb6c5751b901a4b1
 - name: es-api-service
   newName: gcr.io/vdxl-mgmt-01/es-api-service
   newTag: c3208a3193ee9822d89964980b3435e2601415bf
