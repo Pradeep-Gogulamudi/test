@@ -116,7 +116,7 @@ patches:
   target:
     kind: Deployment
     name: order-search-api-service
-- path: patches/cs-tracking-api-service.yaml
+- path: patches/cs-cs-tracking-api-service.yaml
   target:
     kind: Deployment
     name: cs-tracking-api-service
