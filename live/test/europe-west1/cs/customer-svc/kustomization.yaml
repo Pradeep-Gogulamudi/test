@@ -116,6 +116,10 @@ patches:
   target:
     kind: Deployment
     name: order-search-api-service
+- path: patches/cs-tracking-api-service.yaml
+  target:
+    kind: Deployment
+    name: cs-tracking-api-service
 
 commonLabels:
   domain: customer-svc
