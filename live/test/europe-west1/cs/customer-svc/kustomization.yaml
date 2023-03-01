@@ -116,6 +116,10 @@ patches:
   target:
     kind: Deployment
     name: order-search-api-service
+- path: patches/cs-tracking-api-service.yaml
+  target:
+    kind: Deployment
+    name: cs-tracking-api-service
 
 commonLabels:
   domain: customer-svc
@@ -138,6 +142,9 @@ images:
 - name: cs-tools-aqm
   newName: gcr.io/vdxl-mgmt-01/cs-tools-aqm
   newTag: 294aac29c5a87bb6d542f83357968c96891afea0
+- name: cs-tracking-api-service
+  newName: gcr.io/vdxl-mgmt-01/cs-tracking-api-service
+  newTag: b656653705b45b7260267e850505cb57d98125bc
 - name: customer-portal-proxy-service
   newName: gcr.io/vdxl-mgmt-01/customer-portal-proxy-service
   newTag: 1c737df11ecb105008ce069fda03f5e6af9e453e
@@ -149,7 +156,7 @@ images:
   newTag: c3ca2e3132cf96baaf02c414dad05213cb41a9a3
 - name: es-api-service
   newName: gcr.io/vdxl-mgmt-01/es-api-service
-  newTag: 5282996002be998ae2322fe2f9423d6cbc349b97
+  newTag: b3c30802def411ddfcd99a3e7dbd3d72cbbd1672
 - name: firestore-backup
   newName: gcr.io/vdxl-mgmt-01/firestore-backup
   newTag: v0.1
@@ -179,10 +186,10 @@ images:
   newTag: 58f6e1c702f487db90d1237ce42f73a75dd397e5
 - name: nexus-portal
   newName: gcr.io/vdxl-mgmt-01/nexus-portal
-  newTag: test-4bc516a4610b8dff8f8f86f485cc96d29457746c
+  newTag: test-bb34f5882fb3476214b24d05f13633a318d5ce58
 - name: nexus-service
   newName: gcr.io/vdxl-mgmt-01/nexus-service
-  newTag: 1836c2945d57a6b15c4d1ee7f2251cfb6ac2e725
+  newTag: 069dc1d0f9a4b081377ecc4b7dd59a3892b62e15
 - name: oauth-service
   newName: gcr.io/vdxl-mgmt-01/oauth-service
   newTag: f10d7dca91dba0493d7af6c79f744eac954ec4f8
@@ -203,7 +210,7 @@ images:
   newTag: 8f30ba5048d136ce5dd382c8f4ce3396a8cf25e4
 - name: quality-pictures-service
   newName: gcr.io/vdxl-mgmt-01/quality-pictures-service
-  newTag: 8a2f25189f7114a5f1cbee271c2c692df514c800
+  newTag: ba4956763d15bc93536c0c86f7d286f06fbc851a
 - name: return-self-service
   newName: gcr.io/vdxl-mgmt-01/return-self-service
   newTag: 7a14c70a2a59c15ceeeb9e4c80af3fe844436a34

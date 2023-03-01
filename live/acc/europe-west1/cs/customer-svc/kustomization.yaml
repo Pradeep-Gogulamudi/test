@@ -76,6 +76,10 @@ patches:
   target:
     kind: Deployment
     name: auth-api-service
+- path: patches/memo-api-service.yaml
+  target:
+    kind: Deployment
+    name: memo-api-service
 
 commonLabels:
   domain: customer-svc
@@ -92,6 +96,9 @@ images:
 - name: chatbot-service-test
   newName: gcr.io/vdxl-mgmt-01/chatbot-service-test
   newTag: e3f486693c076e4050b6b54dc3d5e6e9571b344f
+- name: cs-tracking-api-service
+  newName: gcr.io/vdxl-mgmt-01/cs-tracking-api-service
+  newTag: f8e4746b30fcfca7943435dabb6c5751b901a4b1
 - name: es-api-service
   newName: gcr.io/vdxl-mgmt-01/es-api-service
   newTag: c3208a3193ee9822d89964980b3435e2601415bf
@@ -100,7 +107,7 @@ images:
   newTag: v0.1
 - name: fps-order-sync-service
   newName: gcr.io/vdxl-mgmt-01/fps-order-sync-service
-  newTag: 598bed13ca73ce504f94b530fe9f45dc08a79b7c
+  newTag: 2b9e7786201b373642321f68f452eaecf298cc1c
 - name: gdpr-service
   newName: gcr.io/vdxl-mgmt-01/gdpr-service
   newTag: 5da8a389cd919638809d8fd9348f64c13e67fa4b
@@ -115,10 +122,10 @@ images:
   newTag: f8e4746b30fcfca7943435dabb6c5751b901a4b1
 - name: nexus-portal
   newName: gcr.io/vdxl-mgmt-01/nexus-portal
-  newTag: acc-dfd81a7f027fa11b84856b3da5d5a484c16383e7
+  newTag: acc-65d25a610910a897a76f05ad53265b4c64e09cce
 - name: nexus-service
   newName: gcr.io/vdxl-mgmt-01/nexus-service
-  newTag: d2215cfdc205501a846f864527bd4bbb976c57c2
+  newTag: 12ea02d035d04e297046ea98a21a7e7c697e7717
 - name: oauth-service
   newName: gcr.io/vdxl-mgmt-01/oauth-service
   newTag: f10d7dca91dba0493d7af6c79f744eac954ec4f8
@@ -136,7 +143,7 @@ images:
   newTag: c75c6ca4667e87594141ff99f8c3a06680a397a4
 - name: quality-pictures-service
   newName: gcr.io/vdxl-mgmt-01/quality-pictures-service
-  newTag: 702b92ca06eb0645d0504f1affa9f939aab623fa
+  newTag: 3aeccefdcafee9450e79c02e403ca3432b9728dd
 - name: return-self-service
   newName: gcr.io/vdxl-mgmt-01/return-self-service
   newTag: 3595577af8e31dff4abd71e4390b54d4ff5962b4
