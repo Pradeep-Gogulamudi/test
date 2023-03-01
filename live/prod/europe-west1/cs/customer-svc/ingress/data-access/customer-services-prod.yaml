@@ -421,3 +421,54 @@ spec:
     regex: ^/auth-api-service/(.*)
     replacement: /$1
 ---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: memo-api-service-http
+  namespace: customer-svc
+spec:
+  entryPoints:
+    - web
+  routes:
+    - kind: Rule
+      match: Host(`customer-services.vidaxl.org`) && PathPrefix(`/memo-api-service`)
+      middlewares:
+        - name: https-only
+          namespace: default
+        - name: ipwhitelist
+          namespace: default
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: memo-api-service-https
+  namespace: customer-svc
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - kind: Rule
+      match: Host(`customer-services.vidaxl.org`) && PathPrefix(`/memo-api-service`)
+      middlewares:
+        - name: memo-api-service-rewrite
+        - name: ipwhitelist
+          namespace: default
+      namespace: customer-svc
+      services:
+        - name: memo-api-service
+          passHostHeader: true
+          port: 80
+      secretName: customer-services-cert
+      options:
+        name: tls13
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: memo-api-service-rewrite
+  namespace: customer-svc
+spec:
+  replacePathRegex:
+    regex: ^/memo-api-service/(.*)
+    replacement: /$1
+---
