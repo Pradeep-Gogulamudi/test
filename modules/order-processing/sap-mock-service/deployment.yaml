@@ -1,0 +1,46 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels: &labels
+    domain: order-processing
+    app: sap-mock-service
+  name: sap-mock-service
+  namespace: order-processing
+spec:
+  replicas: 1
+  selector:
+    matchLabels: *labels
+  template:
+    metadata:
+      labels: *labels
+    spec:
+      containers:
+        - image: nginx:latest
+          name: sap-mock-service
+          resources:
+            requests:
+              cpu: 150m
+              memory: 256Mi
+          ports:
+            - containerPort: 80
+          livenessProbe:
+            httpGet:
+              port: 80
+              path: /
+            initialDelaySeconds: 30
+            periodSeconds: 30
+            timeoutSeconds: 5
+          readinessProbe:
+            httpGet:
+              port: 80
+              path: /
+            initialDelaySeconds: 15
+            periodSeconds: 30
+            timeoutSeconds: 5
+      nodeSelector:
+        node_pool: op
+      tolerations:
+        - key: "op"
+          operator: "Equal"
+          value: "true"
+          effect: "NoSchedule"

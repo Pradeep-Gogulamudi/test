@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    domain: order-processing
+    app: sap-mock-service
+  name: sap-mock-service
+  namespace: order-processing
+spec:
+  type: NodePort
+  ports:
+    - name: sapmock
+      port: 80
+      targetPort: 80
+  selector:
+    domain: order-processing
+    app: sap-mock-service
