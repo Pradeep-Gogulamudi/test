@@ -10,6 +10,7 @@ resources:
 - secrets
 - config
 - cron
+- cron-02
 - connector
 - listener
 - transformer
