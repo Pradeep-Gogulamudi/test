@@ -12,6 +12,12 @@ configMapGenerator:
       - resource.customizations
     name: argocd-cm
     behavior: replace
+  - files:
+      - resource.customizations
+    literals:
+      - kustomize.buildOptions=--enable-helm
+    name: argocd-cm
+    behavior: replace
 
 generatorOptions:
   disableNameSuffixHash: true
