@@ -127,7 +127,7 @@ images:
   newTag: 99e1e01b4bd25fc07106ba2fd2c11542e0d63206
 - name: nexus-portal
   newName: gcr.io/vdxl-mgmt-01/nexus-portal
-  newTag: prod-9cc6370c972ae5d2c7369fe8b72dbf0253ce2e87
+  newTag: prod-9451612a0af150166e754c0b3a79d78407916c89
 - name: nexus-service
   newName: gcr.io/vdxl-mgmt-01/nexus-service
   newTag: 80344c43d3d3704a5443d9c8046cbe35e9dfa924
