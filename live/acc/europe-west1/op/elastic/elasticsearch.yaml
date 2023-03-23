@@ -28,13 +28,13 @@ spec:
       config:
         node.roles: ["master"]
         node.store.allow_mmap: false
-        xpack.security.enabled: true
+        xpack.security.enabled: false
       podTemplate:
         spec:
           nodeSelector:
-            node_pool: databases
+            node_pool: op
           tolerations:
-            - key: "databases"
+            - key: "op"
               operator: "Equal"
               value: "true"
               effect: "NoSchedule"
@@ -66,13 +66,13 @@ spec:
       config:
         node.roles: ["data"]
         node.store.allow_mmap: false
-        xpack.security.enabled: true
+        xpack.security.enabled: false
       podTemplate:
         spec:
           nodeSelector:
-            node_pool: databases
+            node_pool: op
           tolerations:
-            - key: "databases"
+            - key: "op"
               operator: "Equal"
               value: "true"
               effect: "NoSchedule"
