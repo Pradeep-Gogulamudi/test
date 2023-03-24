@@ -1,0 +1,23 @@
+sfcc: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: sfcc
+  namespace: argocd
+  labels:
+    domain: sfcc
+spec:
+  project: sfcc
+  destination:
+    namespace: sfcc
+  source:
+    path: live/test/europe-west1/ws/sfcc
+
+  # Sync policy automatic for test environment
+  syncPolicy:
+    automated:
+      prune: true
+  ignoreDifferences:
+    - group: apps
+      kind: Deployment
+      jsonPointers:
+        - /spec/replicas
