@@ -89,7 +89,7 @@ commonLabels:
 images:
 - name: auth-api-service
   newName: gcr.io/vdxl-mgmt-01/auth-api-service
-  newTag: 26552276c956f8badef47eac2d6dca535256ca05
+  newTag: d8e812fa62acd89f2796b0baa41a40e0a6b53f54
 - name: chatbot-service
   newName: gcr.io/vdxl-mgmt-01/chatbot-service
   newTag: 177ba154649ae0ca4a17e3d810870e5e18ecd8ef
