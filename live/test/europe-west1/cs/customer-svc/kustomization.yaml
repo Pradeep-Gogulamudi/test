@@ -153,7 +153,7 @@ images:
   newTag: 53a9ebd9f737ac55b4524f2103a055870d3263bb
 - name: elasticsearch-db-service
   newName: gcr.io/vdxl-mgmt-01/elasticsearch-db-service
-  newTag: c3ca2e3132cf96baaf02c414dad05213cb41a9a3
+  newTag: eaea214cc594e6d54e49884caa55f48997852720
 - name: es-api-service
   newName: gcr.io/vdxl-mgmt-01/es-api-service
   newTag: b3c30802def411ddfcd99a3e7dbd3d72cbbd1672
