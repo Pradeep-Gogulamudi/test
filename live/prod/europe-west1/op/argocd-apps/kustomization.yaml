@@ -9,6 +9,8 @@ resources:
   - cert-manager.yaml
   - traefik-internal.yaml
   - external-secrets.yaml
+  - elastic-operator.yaml
+  - elastic.yaml
 
 patches:
   - target:
