@@ -11,6 +11,7 @@ resources:
   - external-secrets.yaml
   - elastic-operator.yaml
   - elastic.yaml
+  - rabbitmq.yaml
 
 patches:
   - target:
