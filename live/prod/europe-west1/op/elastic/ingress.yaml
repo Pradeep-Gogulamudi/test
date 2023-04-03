@@ -50,7 +50,7 @@ metadata:
 spec:
   secretName: elastic-ingress
   issuerRef:
-    name: letsencrypt-staging
+    name: letsencrypt-prod
     kind: ClusterIssuer
   commonName: op-elastic-prod.vidaxl.org
   dnsNames:
