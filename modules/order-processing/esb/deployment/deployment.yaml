@@ -67,9 +67,5 @@ spec:
 #              memory: "2Gi"
 #              cpu: "1Gi"
       nodeSelector:
-        node_pool: op
-      tolerations:
-        - key: "op"
-          operator: "Equal"
-          value: "true"
-          effect: "NoSchedule"
+        node_pool: esb
+
