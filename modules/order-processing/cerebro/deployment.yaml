@@ -23,9 +23,4 @@ spec:
               cpu: 150m
               memory: 256Mi
       nodeSelector:
-        node_pool: op
-      tolerations:
-        - key: "op"
-          operator: "Equal"
-          value: "true"
-          effect: "NoSchedule"
+        node_pool: esb

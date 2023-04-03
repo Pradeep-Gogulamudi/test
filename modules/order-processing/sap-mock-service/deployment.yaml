@@ -38,9 +38,4 @@ spec:
             periodSeconds: 30
             timeoutSeconds: 5
       nodeSelector:
-        node_pool: op
-      tolerations:
-        - key: "op"
-          operator: "Equal"
-          value: "true"
-          effect: "NoSchedule"
+        node_pool: esb
