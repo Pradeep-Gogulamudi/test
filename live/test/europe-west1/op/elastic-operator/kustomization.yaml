@@ -6,3 +6,9 @@ resources:
 commonLabels:
   env: test
   region: europe-west1
+
+patches:
+  - path: patches/statefulset-patch.yaml
+    target:
+      kind: StatefulSet
+      name: elastic-operator
