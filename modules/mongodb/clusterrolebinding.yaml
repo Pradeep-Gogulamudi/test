@@ -5,6 +5,7 @@ metadata:
 subjects:
   - kind: ServiceAccount
     name: mongo-account
+    namespace: mongodb
 roleRef:
   kind: ClusterRole
   name: mongo-role
