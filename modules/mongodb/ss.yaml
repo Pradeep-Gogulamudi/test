@@ -4,7 +4,7 @@ metadata:
   name: mongo
 spec:
   podManagementPolicy: Parallel
-  replicas: 3
+  replicas: 1
   selector:
     matchLabels:
       role: mongo
@@ -19,12 +19,18 @@ spec:
       containers:
         - image: mongo:4.2
           name: mongo
-          command: ["/bin/sh", "-c"]
-          args:
-            [
-              "/home/mongodb/mongo-data-dir-permission.sh && docker-entrypoint.sh mongod --replSet=rs0 --dbpath=/var/lib/mongodb --bind_ip=0.0.0.0 --keyFile=/var/lib/mongoKey/mongo.key",
-            ]
+#          command: ["/bin/sh", "-c"]
+#          args:
+#            [
+#              "/home/mongodb/mongo-data-dir-permission.sh && docker-entrypoint.sh mongod --replSet=rs0 --dbpath=/var/lib/mongodb --bind_ip=0.0.0.0 --keyFile=/var/lib/mongoKey/mongo.key",
+#            ]
           env:
+            -
+              name: "MONGO_INITDB_ROOT_USERNAME"
+              value: "root"
+            -
+              name: "MONGO_INITDB_ROOT_PASSWORD"
+              value: "12345"
             - name: MONGO_ROOT_USERNAME
               value: root
             - name: MONGO_DATA_DIR
@@ -44,37 +50,37 @@ spec:
           volumeMounts:
             - mountPath: /var/lib/mongodb
               name: mongo-data
-            - name: mongoinit
-              mountPath: /docker-entrypoint-initdb.d
+#            - name: mongoinit
+#              mountPath: /docker-entrypoint-initdb.d
             - name: mongopost
               mountPath: /home/mongodb
             - name: mongokey
               mountPath: /var/lib/mongoKeyTemp
-        - name: mongo-sidecar
-          image: cvallance/mongo-k8s-sidecar:latest
-          env:
-            - name: MONGO_SIDECAR_POD_LABELS
-              value: "role=mongo"
-            - name: KUBE_NAMESPACE
-              valueFrom:
-                fieldRef:
-                  fieldPath: metadata.namespace
-            - name: KUBERNETES_MONGO_SERVICE_NAME
-              value: mongo
-            - name: MONGODB_USERNAME
-              value: root
-            - name: MONGODB_DATABASE
-              value: admin
-            - name: MONGODB_PASSWORD
-              valueFrom:
-                secretKeyRef:
-                  name: mongosecret
-                  key: MONGO_ROOT_PASSWORD
+#        - name: mongo-sidecar
+#          image: cvallance/mongo-k8s-sidecar:latest
+#          env:
+#            - name: MONGO_SIDECAR_POD_LABELS
+#              value: "role=mongo"
+#            - name: KUBE_NAMESPACE
+#              valueFrom:
+#                fieldRef:
+#                  fieldPath: metadata.namespace
+#            - name: KUBERNETES_MONGO_SERVICE_NAME
+#              value: mongo
+#            - name: MONGODB_USERNAME
+#              value: root
+#            - name: MONGODB_DATABASE
+#              value: admin
+#            - name: MONGODB_PASSWORD
+#              valueFrom:
+#                secretKeyRef:
+#                  name: mongosecret
+#                  key: MONGO_ROOT_PASSWORD
       volumes:
-        - name: "mongoinit"
-          configMap:
-            name: "mongo-init"
-            defaultMode: 0755
+#        - name: "mongoinit"
+#          configMap:
+#            name: "mongo-init"
+#            defaultMode: 0755
         - name: "mongopost"
           configMap:
             name: "mongo-scripts"
