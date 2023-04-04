@@ -33,7 +33,7 @@ spec:
               valueFrom:
                 secretKeyRef:
                   name: mongosecret
-                  key: MONGO_ROOT_USERNAME
+                  key: MONGO_ROOT_PASSWORD
             - name: MONGO_PASSWORD
               valueFrom:
                 secretKeyRef:
@@ -69,7 +69,7 @@ spec:
               valueFrom:
                 secretKeyRef:
                   name: mongosecret
-                  key: MONGO_ROOT_USERNAME
+                  key: MONGO_ROOT_PASSWORD
       volumes:
         - name: "mongoinit"
           configMap:
