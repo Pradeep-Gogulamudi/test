@@ -12,6 +12,7 @@ resources:
   - rabbitmq.yaml
   - elastic.yaml
   - elastic-operator.yaml
+  - mongodb.yaml
 patches:
   - target:
       kind: Application
