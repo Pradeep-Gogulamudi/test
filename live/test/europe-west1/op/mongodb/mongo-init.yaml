@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+name: mongo-init
+data:
+mongo-user.sh: |
+  mongo admin -u ${MONGO_ROOT_USERNAME} -p ${MONGO_ROOT_PASSWORD} <<EOF
+      use invoice
+      db.createUser({user: "esbtest", pwd: "${MONGO_PASSWORD}", roles: [
+          { role: "readWrite", db: "invoice" }
+      ]});
+  EOF
