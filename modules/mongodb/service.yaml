@@ -3,12 +3,12 @@ kind: Service
 metadata:
   name: mongo
   labels:
-    app: mongo
+    role: mongo
 spec:
   ports:
     - port: 27017
       protocol: TCP
       targetPort: 27017
   selector:
-    app: mongo
+    role: mongo
   clusterIP: None
