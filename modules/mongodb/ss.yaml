@@ -52,10 +52,10 @@ spec:
               name: mongodb-data
 #            - name: mongoinit
 #              mountPath: /docker-entrypoint-initdb.d
-            - name: mongopost
-              mountPath: /home/mongodb
-            - name: mongokey
-              mountPath: /var/lib/mongoKeyTemp
+#            - name: mongopost
+#              mountPath: /home/mongodb
+#            - name: mongokey
+#              mountPath: /var/lib/mongoKeyTemp
 #        - name: mongo-sidecar
 #          image: cvallance/mongo-k8s-sidecar:latest
 #          env:
@@ -81,14 +81,14 @@ spec:
 #          configMap:
 #            name: "mongo-init"
 #            defaultMode: 0755
-        - name: "mongopost"
-          configMap:
-            name: "mongo-scripts"
-            defaultMode: 0755
-        - name: "mongokey"
-          configMap:
-            name: "mongo-key"
-            defaultMode: 0755
+#        - name: "mongopost"
+#          configMap:
+#            name: "mongo-scripts"
+#            defaultMode: 0755
+#        - name: "mongokey"
+#          configMap:
+#            name: "mongo-key"
+#            defaultMode: 0755
 
   volumeClaimTemplates:
     - metadata:
