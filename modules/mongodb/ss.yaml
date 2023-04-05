@@ -48,7 +48,7 @@ spec:
           ports:
             - containerPort: 27017
           volumeMounts:
-            - mountPath: /var/lib/mongodb
+            - mountPath: /data/db
               name: mongo-data
 #            - name: mongoinit
 #              mountPath: /docker-entrypoint-initdb.d
