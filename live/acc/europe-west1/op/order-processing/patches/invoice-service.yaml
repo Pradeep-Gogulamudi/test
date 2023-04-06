@@ -10,7 +10,7 @@ spec:
           volumeMounts:
             - name: config
               mountPath: "/srv/app/.env"
-              subPath: test.php
+              subPath: acc.php
             - mountPath: /var/run/php
               name: php-socket
         - name: caddy-invoice-service
