@@ -3,7 +3,7 @@ kind: Kustomization
 nameSuffix: listener
 
 resources:
-- ../../../../../../modules/order-processing-prod/esb/deployment
+- ../../../../../../modules/order-processing/esb/deployment
 
 commonLabels:
   app: esb-listener
