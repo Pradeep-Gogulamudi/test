@@ -30,7 +30,7 @@ spec:
     - websecure
   routes:
     - kind: Rule
-      match: Host(`op-rabbitmq.vidaxl.org`) && PathPrefix(`/dashboard`)
+      match: Host(`op-rabbitmq.vidaxl.org`) && PathPrefix(`/rabbitmq/dashboard`)
       middlewares:
         - name: ipwhitelist
           namespace: default
@@ -69,5 +69,5 @@ metadata:
   namespace: rabbitmq-system
 spec:
   replacePathRegex:
-    regex: ^/dashboard/(.*)
+    regex: ^/rabbitmq/dashboard/(.*)
     replacement: /$1
