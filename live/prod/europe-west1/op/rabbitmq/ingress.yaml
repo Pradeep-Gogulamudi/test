@@ -58,9 +58,9 @@ spec:
   issuerRef:
     name: letsencrypt-prod
     kind: ClusterIssuer
-  commonName: op-rabbitmq.vidaxl.org
+  commonName: op-services.vidaxl.org
   dnsNames:
-    - op-rabbitmq.vidaxl.org
+    - op-services.vidaxl.org
 ---
 apiVersion: traefik.containo.us/v1alpha1
 kind: Middleware
