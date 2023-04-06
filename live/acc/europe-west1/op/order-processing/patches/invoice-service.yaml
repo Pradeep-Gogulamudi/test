@@ -8,23 +8,17 @@ spec:
       containers:
         - name: php-invoice-service
           volumeMounts:
-          - name: config
-            mountPath: "/srv/app/config/environment/acc.php"
-            subPath: acc.php
-          - name: key
-            mountPath: "/srv/app/config/google_cloud/key_file_acc.json"
-            subPath: key_file_acc.json
-          - mountPath: /var/run/php
-            name: php-socket
+            - name: config
+              mountPath: "/srv/app/.env"
+              subPath: test.php
+            - mountPath: /var/run/php
+              name: php-socket
         - name: caddy-invoice-service
           volumeMounts:
             - mountPath: /var/run/php
               name: php-socket
       volumes:
         - name: config
-          secret:
-            secretName: invoice-service
-        - name: key
           secret:
             secretName: invoice-service
         - name: php-socket
