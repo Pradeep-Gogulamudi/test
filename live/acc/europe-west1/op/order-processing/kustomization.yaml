@@ -2,39 +2,39 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
 resources:
-  - ../../../../../modules/order-processing
-  - ingress
-  - secrets
-  - config
-  - cron
-  - cron-02
-  - connector
-  - listener
-  - listener-02
-  - transformer
-  - transformer-02
+- ../../../../../modules/order-processing
+- ingress
+- secrets
+- config
+- cron
+- cron-02
+- connector
+- listener
+- listener-02
+- transformer
+- transformer-02
 
 patches:
-  - path: patches/sa-patch.yaml
-    target:
-      kind: ServiceAccount
-      name: order-processing
-  - path: patches/invoice-service.yaml
-    target:
-      kind: Deployment
-      name: invoice-service
-  - path: patches/cerebro.yaml
-    target:
-      kind: Deployment
-      name: cerebro
-  - path: patches/sales-offices-service.yaml
-    target:
-      kind: Deployment
-      name: sales-offices-service
-  - path: patches/esb.yaml
-    target:
-      kind: Deployment
-      name: esb
+- path: patches/sa-patch.yaml
+  target:
+    kind: ServiceAccount
+    name: order-processing
+- path: patches/invoice-service.yaml
+  target:
+    kind: Deployment
+    name: invoice-service
+- path: patches/cerebro.yaml
+  target:
+    kind: Deployment
+    name: cerebro
+- path: patches/sales-offices-service.yaml
+  target:
+    kind: Deployment
+    name: sales-offices-service
+- path: patches/esb.yaml
+  target:
+    kind: Deployment
+    name: esb
 
 commonLabels:
   domain: order-processing
