@@ -32,12 +32,7 @@ spec:
       podTemplate:
         spec:
           nodeSelector:
-            node_pool: op
-          tolerations:
-            - key: "op"
-              operator: "Equal"
-              value: "true"
-              effect: "NoSchedule"
+            node_pool: esb
           serviceAccountName: elastic
           containers:
             - name: elasticsearch
@@ -70,12 +65,7 @@ spec:
       podTemplate:
         spec:
           nodeSelector:
-            node_pool: op
-          tolerations:
-            - key: "op"
-              operator: "Equal"
-              value: "true"
-              effect: "NoSchedule"
+            node_pool: esb
           serviceAccountName: elastic
           containers:
             - name: elasticsearch
