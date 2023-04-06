@@ -8,7 +8,7 @@ spec:
     - web
   routes:
     - kind: Rule
-      match: Host(`op-elastic-prod.vidaxl.org`) && PathPrefix(`/`)
+      match: Host(`op-services.vidaxl.org`) && PathPrefix(`/elastic`)
       middlewares:
         - name: https-only
           namespace: default
@@ -29,7 +29,7 @@ spec:
     - websecure
   routes:
     - kind: Rule
-      match: Host(`op-elastic-prod.vidaxl.org`) && PathPrefix(`/`)
+      match: Host(`op-services.vidaxl.org`) && PathPrefix(`/elastic`)
       middlewares:
         - name: ipwhitelist
           namespace: default
@@ -52,6 +52,6 @@ spec:
   issuerRef:
     name: letsencrypt-prod
     kind: ClusterIssuer
-  commonName: op-elastic-prod.vidaxl.org
+  commonName: op-services.vidaxl.org
   dnsNames:
-    - op-elastic-prod.vidaxl.org
+    - op-services.vidaxl.org
