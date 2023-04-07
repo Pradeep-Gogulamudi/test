@@ -10,7 +10,7 @@ spec:
           command: ["/usr/bin/php","/var/www/public/index.php","cron","start","157"]
           env:
             - name: ESB_HOSTNAME
-              value: esb-cron-campadre
+              value: esb-cron
             - $patch: delete
               name: LOGFILE
             - name: STACK_ENV
