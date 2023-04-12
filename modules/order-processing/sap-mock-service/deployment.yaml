@@ -15,7 +15,7 @@ spec:
       labels: *labels
     spec:
       containers:
-        - image: nginx:latest
+        - image: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/test-nginx:latest
           name: sap-mock-service
           resources:
             requests:
