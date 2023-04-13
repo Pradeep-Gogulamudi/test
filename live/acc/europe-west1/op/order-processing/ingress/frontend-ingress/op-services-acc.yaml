@@ -128,4 +128,84 @@ spec:
   dnsNames:
     - op-services-acc.vidaxl.org
 ---
-
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: sales-offices-service-http
+  namespace: order-processing
+spec:
+  entryPoints:
+    - web
+  routes:
+    - kind: Rule
+      match: Host(`op-services-acc.vidaxl.org`) && PathPrefix(`/sales-offices`)
+      middlewares:
+        - name: https-only
+          namespace: default
+        - name: ipwhitelist
+          namespace: default
+    - kind: Rule
+      match: Host(`op-services-acc.vidaxl.org`) && PathPrefix(`/phpmyadminm`)
+      middlewares:
+        - name: https-only
+          namespace: default
+        - name: ipwhitelist
+          namespace: default
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: sales-offices-service-https
+  namespace: order-processing
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - kind: Rule
+      match: Host(`op-services-acc.vidaxl.org`) && PathPrefix(`/sales-offices`)
+      middlewares:
+        - name: sales-offices-service-rewrite
+        - name: ipwhitelist
+          namespace: default
+      namespace: order-processing
+      services:
+        - name: sales-offices-service
+          passHostHeader: true
+          port: 80
+      secretName: op-services-cert
+      options:
+        name: tls13
+    - kind: Rule
+      match: Host(`op-services-acc.vidaxl.org`) && PathPrefix(`/phpmyadmin`)
+      middlewares:
+        - name: phpmyadmin-strip-prefix
+        - name: ipwhitelist
+          namespace: default
+      namespace: order-processing
+      services:
+        - name: sales-offices-service
+          passHostHeader: true
+          port: 8080
+      secretName: op-services-cert
+      options:
+        name: tls13
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: sales-offices-service-rewrite
+  namespace: order-processing
+spec:
+  replacePathRegex:
+    regex: ^/sales-offices/(.*)
+    replacement: /$1
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: phpmyadmin-strip-prefix
+  namespace: order-processing
+spec:
+  stripPrefix:
+    prefixes:
+      - /phpmyadmin
