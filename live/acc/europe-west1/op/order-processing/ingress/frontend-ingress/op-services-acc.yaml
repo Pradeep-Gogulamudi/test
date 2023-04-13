@@ -136,7 +136,7 @@ metadata:
   namespace: order-processing
 spec:
   replacePathRegex:
-    regex: ^/sales-offices/(.*)
+    regex: ^/esb/(.*)
     replacement: /$1
 ---
 apiVersion: traefik.containo.us/v1alpha1
