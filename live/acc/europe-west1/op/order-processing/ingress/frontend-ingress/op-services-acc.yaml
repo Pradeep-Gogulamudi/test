@@ -102,6 +102,7 @@ spec:
     - kind: Rule
       match: Host(`op-services-acc.vidaxl.org`) && PathPrefix(`/esb`)
       middlewares:
+        - name: esb-rewrite
         - name: ipwhitelist
           namespace: default
       services:
@@ -127,6 +128,16 @@ spec:
   commonName: op-services-acc.vidaxl.org
   dnsNames:
     - op-services-acc.vidaxl.org
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: esb-rewrite
+  namespace: order-processing
+spec:
+  replacePathRegex:
+    regex: ^/esb/(.*)
+    replacement: /$1
 ---
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
