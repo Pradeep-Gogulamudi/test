@@ -33,7 +33,8 @@ spec:
         spec:
           nodeSelector:
             node_pool: esb
-          serviceAccountName: elastic
+          serviceAccountName: order-processing
+          automountServiceAccountToken: true
           containers:
             - name: elasticsearch
               env:
@@ -66,7 +67,8 @@ spec:
         spec:
           nodeSelector:
             node_pool: esb
-          serviceAccountName: elastic
+          serviceAccountName: order-processing
+          automountServiceAccountToken: true
           containers:
             - name: elasticsearch
               env:
