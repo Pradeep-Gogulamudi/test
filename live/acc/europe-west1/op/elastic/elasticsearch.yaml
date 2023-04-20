@@ -31,21 +31,30 @@ spec:
         xpack.security.enabled: false
       podTemplate:
         spec:
-          nodeSelector:
-            node_pool: esb
-          serviceAccountName: elastic
-          containers:
-            - name: elasticsearch
-              env:
-                - name: ES_JAVA_OPTS
-                  value: -Xms1g -Xmx1g
-              resources:
-                requests:
-                  cpu: 1
-                  memory: 2Gi
-                limits:
-                  cpu: 1
-                  memory: 4Gi
+          automountServiceAccountToken: true
+          serviceAccountName: gcs-sa
+        initContainers:
+          - name: install-plugins
+            command:
+              - sh
+              - -c
+              - |
+                bin/elasticsearch-plugin install --batch repository-gcs
+            nodeSelector:
+              node_pool: esb
+            serviceAccountName: elastic
+            containers:
+              - name: elasticsearch
+                env:
+                  - name: ES_JAVA_OPTS
+                    value: -Xms1g -Xmx1g
+                resources:
+                  requests:
+                    cpu: 1
+                    memory: 2Gi
+                  limits:
+                    cpu: 1
+                    memory: 4Gi
     - name: acc-data
       count: 2
       volumeClaimTemplates:
