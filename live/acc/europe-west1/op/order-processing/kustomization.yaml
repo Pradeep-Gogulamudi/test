@@ -46,7 +46,7 @@ images:
   newTag: 3fcea433368d854ca422752b3d5ab0c09d991d32
 - name: esb
   newName: gcr.io/vdxl-mgmt-01/esb-op
-  newTag: acc-4
+  newTag: acc-5
 - name: filebeat
   newName: docker.elastic.co/beats/filebeat
   newTag: 7.14.0
