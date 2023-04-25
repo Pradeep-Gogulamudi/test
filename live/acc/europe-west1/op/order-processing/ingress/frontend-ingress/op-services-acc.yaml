@@ -185,7 +185,7 @@ metadata:
   name: esb-mirror-rewrite
   namespace: order-processing
 spec:
-  stripPrefix:
-    prefixes:
-      - /mirror
+  replacePathRegex:
+    regex: ^/mirror/(.*)
+    replacement: /$1
 ---
