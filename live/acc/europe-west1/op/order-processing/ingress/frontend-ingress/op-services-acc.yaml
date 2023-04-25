@@ -158,3 +158,34 @@ spec:
   stripPrefix:
     prefixes:
       - /phpmyadmin
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: esb-mirror-http
+  namespace: order-processing
+spec:
+  entryPoints:
+    - web
+  routes:
+    - kind: Rule
+      match: Host(`op-services-acc.vidaxl.org`) && PathPrefix(`/mirror`)
+      middlewares:
+        - name: esb-mirror-rewrite
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: esb-connector
+          passHostHeader: true
+          port: 80
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: esb-mirror-rewrite
+  namespace: order-processing
+spec:
+  stripPrefix:
+    prefixes:
+      - /mirror
+---
