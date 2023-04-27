@@ -186,6 +186,6 @@ metadata:
   namespace: order-processing
 spec:
   replacePathRegex:
-    regex: ^/mirror/(.*)
-    replacement: /$1
+    regex: ^/mirror/esbconnector/([A-z\-_]*)/(.*)
+    replacement: /$2
 ---
