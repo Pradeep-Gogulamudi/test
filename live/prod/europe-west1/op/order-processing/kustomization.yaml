@@ -38,12 +38,15 @@ images:
 - name: caddy-invoice-service
   newName: gcr.io/vdxl-mgmt-01/caddy-invoice-service
   newTag: 85369b09169958621cc13bd0ab8d42acc9926202
+- name: esb
+  newName: gcr.io/vdxl-mgmt-01/esb-op
+  newTag: prod-1
+- name: gce-proxy
+  newName: gcr.io/cloudsql-docker/gce-proxy
+  newTag: 1.33.2
 - name: php-invoice-service
   newName: gcr.io/vdxl-mgmt-01/php-invoice-service
   newTag: 85369b09169958621cc13bd0ab8d42acc9926202
 - name: sales-offices-service
   newName: gcr.io/vdxl-mgmt-01/sales-offices-service
   newTag: 31ab537219f8e0d8b8d6811260b3c84b550133dc
-- name: gce-proxy
-  newName: gcr.io/cloudsql-docker/gce-proxy
-  newTag: 1.33.2
