@@ -5,7 +5,6 @@ resources:
 - ../../../../../modules/order-processing
 - ingress
 - secrets
-- patches
 - connector
 
 patches:
