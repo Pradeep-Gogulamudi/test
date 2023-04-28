@@ -12,7 +12,7 @@ spec:
             - name: ESB_HOSTNAME
               value: esb-connector
             - name: STACK_ENV
-              value: acc
+              value: prod
           livenessProbe:
             $patch: replace
             httpGet:
