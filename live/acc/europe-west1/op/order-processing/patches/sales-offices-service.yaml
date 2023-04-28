@@ -11,6 +11,10 @@ spec:
             - name: config
               mountPath: "/app/src/config/acc.json"
               subPath: acc.json
+        - name: phpmyadmin
+          env:
+            - name: PMA_ABSOLUTE_URI
+              value: "https://op-services-acc.vidaxl.org/phpmyadmin/"
       volumes:
         - name: config
           secret:
