@@ -6,6 +6,7 @@ resources:
 - ingress
 - secrets
 - connector
+- config
 
 patches:
 - path: patches/sa-patch.yaml
