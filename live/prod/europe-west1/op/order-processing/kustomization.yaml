@@ -2,9 +2,11 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
 resources:
-- ../../../../../modules/order-processing-prod
+- ../../../../../modules/order-processing
 - ingress
 - secrets
+- patches
+- connector
 
 patches:
 - path: patches/sa-patch.yaml
@@ -15,6 +17,18 @@ patches:
   target:
     kind: Deployment
     name: invoice-service
+- path: patches/cerebro.yaml
+  target:
+    kind: Deployment
+    name: cerebro
+- path: patches/sales-offices-service.yaml
+  target:
+    kind: Deployment
+    name: sales-offices-service
+- path: patches/esb.yaml
+  target:
+    kind: Deployment
+    name: esb
 
 commonLabels:
   domain: order-processing
