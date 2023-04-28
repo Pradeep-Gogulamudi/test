@@ -7,6 +7,9 @@ spec:
     spec:
       containers:
         - name: sales-offices-service
+          env:
+            - name: NODE_ENV
+              value: test
           volumeMounts:
             - name: config
               mountPath: "/app/src/config/test.json"
