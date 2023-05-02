@@ -31,7 +31,7 @@ spec:
   roles:
     # A role which provides read-only access to all applications in the project
     - name: product-content-viewer
-      description: Read-only privileges to order-processing
+      description: Read-only privileges to product-content
       policies:
         - p, proj:product-content:read-only, applications, get, product-content/*, allow
       groups:
