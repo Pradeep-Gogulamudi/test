@@ -7,6 +7,9 @@ resources:
 - secrets
 - connector
 - config
+- cron-01
+- listener-01
+- transformer-01
 
 patches:
 - path: patches/sa-patch.yaml
