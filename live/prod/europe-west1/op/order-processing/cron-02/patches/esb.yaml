@@ -10,7 +10,7 @@ spec:
           command: ["/start.sh"]
           env:
             - name: ESB_HOSTNAME
-              value: esb-cron-01
+              value: esb-cron-02
             - $patch: delete
               name: LOGFILE
             - name: STACK_ENV
