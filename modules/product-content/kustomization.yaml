@@ -5,3 +5,12 @@ resources:
   - sa.yaml
   - couchbase-service
   - linked-products-service
+  - product-attributes-service
+  - product-catalog-service
+  - redis-stocks
+  - product-categories-service
+  - product-contents-service
+  - product-documents-service
+  - product-offers-service
+  - product-parent-service
+  - productsup-service  
