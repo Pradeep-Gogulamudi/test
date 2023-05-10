@@ -8,7 +8,7 @@ spec:
     - web
   routes:
     - kind: Rule
-      match: Host(`cerebro-test.vidaxl.org`) && PathPrefix(`/`)
+      match: Host(`op-cerebro-test.vidaxl.org`) && PathPrefix(`/`)
       middlewares:
         - name: https-only
           namespace: default
@@ -29,7 +29,7 @@ spec:
     - websecure
   routes:
     - kind: Rule
-      match: Host(`cerebro-test.vidaxl.org`) && PathPrefix(`/`)
+      match: Host(`op-cerebro-test.vidaxl.org`) && PathPrefix(`/`)
       middlewares:
         - name: ipwhitelist
           namespace: default
@@ -52,6 +52,6 @@ spec:
   issuerRef:
     name: letsencrypt-staging
     kind: ClusterIssuer
-  commonName: cerebro-test.vidaxl.org
+  commonName: op-cerebro-test.vidaxl.org
   dnsNames:
-    - cerebro-test.vidaxl.org
+    - op-cerebro-test.vidaxl.org
