@@ -15,6 +15,10 @@ spec:
   # Only permit applications to deploy to the namespace
   destinations:
     - namespace: product-content
+      server: https://34.77.211.147
+    - namespace: product-content
+      server: https://35.195.138.122
+    - namespace: product-content
       server: https://34.79.200.158
 
   # Deny all cluster-scoped resources from being created, except for Namespace & PV
