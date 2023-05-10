@@ -54,7 +54,7 @@ spec:
   issuerRef:
     name: letsencrypt-prod
     kind: ClusterIssuer
-  commonName: op-esb-acc.vidaxl.org
+  commonName: op-esb.vidaxl.org
   dnsNames:
     - op-esb.vidaxl.org
 ---
