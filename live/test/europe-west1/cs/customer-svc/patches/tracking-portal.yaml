@@ -9,11 +9,10 @@ spec:
         - name: tracking-portal
           volumeMounts:
             - name: config
-              mountPath: "/app/config/test.js"
+              mountPath: "/app/environments/configs/test.js"
               subPath: test.js
       volumes:
         - name: config
           secret: 
             secretName: tracking-portal
-        
         
