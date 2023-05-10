@@ -2,6 +2,76 @@
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
+  name: invoice-service-http
+  namespace: order-processing
+spec:
+  entryPoints:
+    - web
+  routes:
+    - kind: Rule
+      match: Host(`op-services.vidaxl.org`) && PathPrefix(`/invoice-service`)
+      middlewares:
+        - name: https-only
+          namespace: default
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: invoice-service
+          passHostHeader: true
+          port: 80
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: invoice-service-https
+  namespace: order-processing
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - kind: Rule
+      match: Host(`op-services.vidaxl.org`) && PathPrefix(`/invoice-service`)
+      middlewares:
+        - name: invoice-service-rewrite
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: invoice-service
+          passHostHeader: true
+          port: 80
+  tls:
+    secretName: invoice-service-ingress
+    options:
+      name: tls13
+---
+# Certificates for svc
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: invoice-service-ingress
+  namespace: order-processing
+spec:
+  secretName: invoice-service-ingress
+  issuerRef:
+    name: letsencrypt-prod
+    kind: ClusterIssuer
+  commonName: op-services.vidaxl.org
+  dnsNames:
+    - op-services.vidaxl.org
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: invoice-service-rewrite
+  namespace: order-processing
+spec:
+  stripPrefix:
+    prefixes:
+      - /invoice-service
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
   name: sales-offices-service-http
   namespace: order-processing
 spec:
