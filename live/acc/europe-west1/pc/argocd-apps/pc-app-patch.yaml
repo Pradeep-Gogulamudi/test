@@ -1,0 +1,17 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: not-important
+  annotations:
+  #  on-sync-succeeded.recipients.argocd-notifications.argoproj.io: "slack:bt-domain-b2b-deployments"
+  #  on-sync-failed.recipients.argocd-notifications.argoproj.io: "slack:bt-domain-b2b-deployments"
+spec:
+  project: product-content
+  source:
+    repoURL: "ssh://git@github.com/Cloud-Technology-Solutions/vidaxl-k8s.git"
+    targetRevision: master
+  destination:
+    server: https://35.195.138.122
+  syncPolicy:
+    automated:
+      prune: true

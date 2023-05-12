@@ -1,0 +1,14 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: not-important
+spec:
+  project: product-content
+  source:
+    repoURL: "ssh://git@github.com/Cloud-Technology-Solutions/vidaxl-k8s.git"
+    targetRevision: master
+  destination:
+    server: https://34.79.200.158
+  syncPolicy:
+    automated:
+      prune: true
