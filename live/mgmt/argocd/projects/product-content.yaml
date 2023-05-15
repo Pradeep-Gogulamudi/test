@@ -14,7 +14,7 @@ spec:
 
   # Only permit applications to deploy to the namespace
   destinations:
-    - namespace: product-content
+    - namespace: "*"
       server: https://34.77.211.147
     - namespace: product-content
       server: https://35.195.138.122
