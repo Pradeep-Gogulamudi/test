@@ -1,0 +1,38 @@
+{
+    "extends": [
+        "config:base"
+    ],
+    "schedule": [
+        "every weekday"
+    ],
+    "ignorePaths": [
+        ".terraform.lock.hcl"
+    ],
+    "ignoreDeps": [],
+    "packageRules": [
+        {
+            "matchUpdateTypes": [
+                "major"
+            ],
+            "groupName": "major dependencies",
+            "groupSlug": "major",
+            "automerge": false
+        },
+        {
+            "matchUpdateTypes": [
+                "minor",
+                "patch"
+            ],
+            "groupName": "non-major dependencies",
+            "groupSlug": "non-major",
+            "automerge": false
+        }
+    ],
+    "rangeStrategy": "auto",
+    "stabilityDays": 5,
+    "commitMessagePrefix": "chore(deps): ",
+    "labels": [
+        "dependencies",
+        "renovate"
+    ]
+}
