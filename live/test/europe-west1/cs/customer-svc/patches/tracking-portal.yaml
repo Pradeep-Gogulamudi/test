@@ -13,7 +13,7 @@ spec:
               subPath: test.js
           env:
             - name: NODE_ENV
-              value: test
+              value: "test"
       volumes:
         - name: config
           secret: 
