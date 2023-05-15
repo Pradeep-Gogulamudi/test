@@ -11,6 +11,9 @@ spec:
             - name: config
               mountPath: "/app/environments/configs/test.js"
               subPath: test.js
+          env:
+            - name: NODE_ENV
+              value: test
       volumes:
         - name: config
           secret: 
