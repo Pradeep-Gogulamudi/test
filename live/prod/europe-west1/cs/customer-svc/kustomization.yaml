@@ -136,7 +136,7 @@ images:
   newTag: f10d7dca91dba0493d7af6c79f744eac954ec4f8
 - name: order-search-api-service
   newName: gcr.io/vdxl-mgmt-01/order-search-api-service
-  newTag: ba4a51039954d328722427eabd6c6708394593bb
+  newTag: 97540fea4f4134b581effd39deca7fa6e5d3f506
 - name: order-service
   newName: gcr.io/vdxl-mgmt-01/order-service
   newTag: e7c81be3b0848f94e59df1bfaee81484fd79fcde
