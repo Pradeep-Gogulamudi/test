@@ -1,0 +1,13 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: couchbase-service
+  namespace: argocd
+spec:
+  destination:
+    namespace: product-content
+  source:
+    path: live/test/europe-west1/pc/couchbase-service
+  syncPolicy:
+    automated:
+      prune: true
