@@ -1,17 +1,13 @@
 apiVersion: v1
 kind: Service
 metadata:
-  labels:
-    domain: product-content
+  labels: &labels
     app: couchbase-service
   name: couchbase-service
-  namespace: product-content
 spec:
   type: NodePort
   ports:
-    - name: sapmock
+    - name: couchbase-service
       port: 80
       targetPort: 80
-  selector:
-    domain: product-content
-    app: couchbase-service
+  selector: *labels

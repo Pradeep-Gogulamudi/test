@@ -2,10 +2,8 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   labels: &labels
-    domain: product-content
     app: couchbase-service
   name: couchbase-service
-  namespace: product-content
 spec:
   replicas: 1
   selector:
@@ -38,4 +36,4 @@ spec:
             periodSeconds: 30
             timeoutSeconds: 5
       nodeSelector:
-        node_pool: esb
+        node_pool: product-content-default
