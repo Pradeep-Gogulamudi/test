@@ -300,14 +300,14 @@ spec:
         - name: order-status-tracking-service-rewrite
         - name: ipwhitelist
           namespace: default
-      namespace: customer-svc
       services:
         - name: order-status-tracking-service
           passHostHeader: true
           port: 80
-      secretName: customer-services-cert
-      options:
-        name: tls13
+  tls:
+    secretName: customer-services-cert
+    options:
+      name: tls13
 ---
 apiVersion: traefik.containo.us/v1alpha1
 kind: Middleware
@@ -318,3 +318,4 @@ spec:
   replacePathRegex:
     regex: ^/order-status-tracking-service/(.*)
     replacement: /$1
+---
