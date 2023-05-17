@@ -574,3 +574,54 @@ spec:
     regex: ^/memo-api-service/(.*)
     replacement: /$1
 ---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: order-status-tracking-service-http
+  namespace: customer-svc
+spec:
+  entryPoints:
+    - web
+  routes:
+    - kind: Rule
+      match: Host(`customer-services-acc.vidaxl.org`) && PathPrefix(`/order-status-tracking-service`)
+      middlewares:
+        - name: https-only
+          namespace: default
+        - name: ipwhitelist
+          namespace: default
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: order-status-tracking-service-https
+  namespace: customer-svc
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - kind: Rule
+      match: Host(`customer-services-acc.vidaxl.org`) && PathPrefix(`/order-status-tracking-service`)
+      middlewares:
+        - name: order-status-tracking-service-rewrite
+        - name: ipwhitelist
+          namespace: default
+      namespace: customer-svc
+      services:
+        - name: order-status-tracking-service
+          passHostHeader: true
+          port: 80
+      secretName: customer-services-cert
+      options:
+        name: tls13
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: order-status-tracking-service-rewrite
+  namespace: customer-svc
+spec:
+  replacePathRegex:
+    regex: ^/order-status-tracking-service/(.*)
+    replacement: /$1
+---
