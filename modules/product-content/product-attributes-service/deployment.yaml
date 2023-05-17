@@ -24,14 +24,14 @@ spec:
           livenessProbe:
             httpGet:
               port: 3000
-              path: /app
+              path: /v1/product-attributes/status
             initialDelaySeconds: 30
             periodSeconds: 30
             timeoutSeconds: 5
           readinessProbe:
             httpGet:
               port: 3000
-              path: /app
+              path: /v1/product-attributes/status
             initialDelaySeconds: 15
             periodSeconds: 30
             timeoutSeconds: 5
