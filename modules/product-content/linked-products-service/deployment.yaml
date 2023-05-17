@@ -16,7 +16,7 @@ spec:
         - image: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/linked-products-service:latest
           name: linked-products-service
           resources:
-          requests:
+            requests:
               cpu: 150m
               memory: 256Mi
           ports:

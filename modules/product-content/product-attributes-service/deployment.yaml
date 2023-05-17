@@ -16,9 +16,9 @@ spec:
         - image: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-attributes-service:latest
           name: product-attributes-service
           resources:
-          requests:
-            cpu: 150m
-            memory: 256Mi
+            requests:
+              cpu: 150m
+              memory: 256Mi
           ports:
             - containerPort: 3000
           livenessProbe:

@@ -10,5 +10,4 @@ spec:
     - name: product-attributes-service
       port: 80
       targetPort: 80
-  selector:
-    labels: *labels
+  selector: *labels

@@ -17,8 +17,8 @@ spec:
           name: product-categories-service
           resources:
             requests:
-            cpu: 150m
-            memory: 256Mi
+              cpu: 150m
+              memory: 256Mi
           ports:
             - containerPort: 3000
           livenessProbe:
