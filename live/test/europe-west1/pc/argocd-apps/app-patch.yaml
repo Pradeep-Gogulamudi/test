@@ -3,7 +3,7 @@ kind: Application
 metadata:
   name: not-important
 spec:
-  project: product-content
+  project: pc-tooling
   source:
     repoURL: "ssh://git@github.com/Cloud-Technology-Solutions/vidaxl-k8s.git"
     targetRevision: master
