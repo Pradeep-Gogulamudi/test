@@ -17,21 +17,21 @@ spec:
           name: product-documents-service
           resources:
             requests:
-             cpu: 150m
-             memory: 256Mi
+              cpu: 150m
+              memory: 256Mi
           ports:
             - containerPort: 3000
           livenessProbe:
             httpGet:
               port: 3000
-              path: /
+              path: /v1/product-documents/status
             initialDelaySeconds: 30
             periodSeconds: 30
             timeoutSeconds: 5
           readinessProbe:
             httpGet:
               port: 3000
-              path: /
+              path: /v1/product-documents/status
             initialDelaySeconds: 15
             periodSeconds: 30
             timeoutSeconds: 5
