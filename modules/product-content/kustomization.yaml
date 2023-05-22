@@ -46,15 +46,15 @@ images:
     newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/image-api
     newTag: master-12
   - name: product-parent-service
-    NewName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-parent-service
-    NewTag: dev-11
+    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-parent-service
+    newTag: dev-11
   - name: productsup-service
-    NewName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/productsup-service
-    NewTag: dev-8
+    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/productsup-service
+    newTag: dev-8
   - name: redis-stocks
-    NewName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/stocks-service
-    NewTag: dev-22
+    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/stocks-service
+    newTag: dev-22
   - name: product-finder-service
     newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-finder
     newTag: dev-11
-
+    
