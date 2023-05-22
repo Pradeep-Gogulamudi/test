@@ -13,8 +13,9 @@ spec:
       labels: *labels
     spec:
       containers:
-        - image: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/linked-products-service:latest
-          name: linked-products-service
+        - name: linked-products-service
+          image: linked-products-service
+          imagePullPolicy: IfNotPresent
           resources:
             requests:
               cpu: 150m

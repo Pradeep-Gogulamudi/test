@@ -13,8 +13,9 @@ spec:
       labels: *labels
     spec:
       containers:
-        - image: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-documents-service:latest
-          name: product-documents-service
+        - name: product-documents-service
+          image: product-documents-service
+          imagePullPolicy: IfNotPresent
           resources:
             requests:
               cpu: 150m

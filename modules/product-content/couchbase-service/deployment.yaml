@@ -13,8 +13,9 @@ spec:
       labels: *labels
     spec:
       containers:
-        - image: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/couchbase-service:latest
-          name: couchbase-service
+        - name: couchbase-service
+          image: couchbase-service
+          imagePullPolicy: IfNotPresent
           resources:
             requests:
               cpu: 150m

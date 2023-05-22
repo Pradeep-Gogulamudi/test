@@ -11,3 +11,33 @@ resources:
   - product-content-service
   - product-documents-service
   - product-offers-service
+  - image-api
+
+images:
+  - name: couchbase-service
+    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/couchbase-service
+    newTag: dev-22
+  - name: linked-products-service
+    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/linked-products-service
+    newTag: dev-3
+  - name: product-attributes-service
+    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-attributes-service
+    newTag: dev-3
+  - name: product-catalog-service
+    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-catalog-service
+    newTag: dev-28
+  - name: product-categories-service
+    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-categories-service
+    newTag: dev-4
+  - name: product-content-service
+    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-content-service
+    newTag: dev-8
+  - name: product-documents-service
+    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-documents-service
+    newTag: dev-7
+  - name: product-offers-service
+    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-offers-service
+    newTag: dev-30
+  - name: image-api
+    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/image-api
+    newTag: master-12
