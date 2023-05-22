@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  labels: &labels
+    app: product-finder-service
+  name: product-finder-service
+spec:
+  type: NodePort
+  ports:
+    - name: product-finder-service
+      port: 80
+      targetPort: 80
+  selector: *labels

@@ -12,6 +12,7 @@ resources:
   - product-documents-service
   - product-offers-service
   - image-api
+  - product-finder-service
 
 images:
   - name: couchbase-service
@@ -41,3 +42,6 @@ images:
   - name: image-api
     newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/image-api
     newTag: master-12
+  - name: product-finder-service
+    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-finder
+    newTag: dev-11
