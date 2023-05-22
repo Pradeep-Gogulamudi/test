@@ -7,7 +7,7 @@ metadata:
 spec:
   type: NodePort
   ports:
-    - name: sapmock
+    - name: product-offers-service
       port: 80
       targetPort: 80
   selector: *labels

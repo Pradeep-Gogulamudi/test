@@ -7,7 +7,7 @@ metadata:
 spec:
   type: NodePort
   ports:
-    - name: product-documents-service
+    - name: product-parent-service
       port: 80
       targetPort: 80
   selector: *labels
