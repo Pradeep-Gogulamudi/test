@@ -51,10 +51,9 @@ images:
   - name: productsup-service
     newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/productsup-service
     newTag: dev-8
-  - name: redis-stocks
+  - name: stocks-service
     newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/stocks-service
     newTag: dev-22
   - name: product-finder-service
     newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-finder
     newTag: dev-11
-    
