@@ -2,8 +2,8 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   labels: &labels
-    app: product-documents-service
-  name: product-documents-service
+    app: product-parent-service
+  name: product-parent-service
 spec:
   replicas: 1
   selector:
@@ -13,8 +13,8 @@ spec:
       labels: *labels
     spec:
       containers:
-        - name: product-documents-service
-          image: product-documents-service
+        - name: product-parent-service
+          image: product-parent-service
           imagePullPolicy: IfNotPresent
           resources:
             requests:
@@ -25,14 +25,14 @@ spec:
           livenessProbe:
             httpGet:
               port: 3000
-              path: /v1/product-documents/status
+              path: /v1/product-parent/status
             initialDelaySeconds: 30
             periodSeconds: 30
             timeoutSeconds: 5
           readinessProbe:
             httpGet:
               port: 3000
-              path: /v1/product-documents/status
+              path: /v1/product-parent/status
             initialDelaySeconds: 15
             periodSeconds: 30
             timeoutSeconds: 5
