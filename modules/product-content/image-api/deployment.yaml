@@ -21,23 +21,23 @@ spec:
               cpu: 150m
               memory: 256Mi
           ports:
-            - containerPort: 3000
+            - containerPort: 9009
           livenessProbe:
             httpGet:
-              port: 3000
-              path: /v1/image-api/status
+              port: 9009
+              path: /status
             initialDelaySeconds: 30
             periodSeconds: 30
             timeoutSeconds: 5
           readinessProbe:
             httpGet:
-              port: 3000
-              path: /v1/image-api/status
+              port: 9009
+              path: /status
             initialDelaySeconds: 15
             periodSeconds: 30
             timeoutSeconds: 5
           env:
-            - name: NODE_ENV
-              value: sprint
+            - name: NODE_CACHE
+              value: false
       nodeSelector:
         node_pool: product-content-default
