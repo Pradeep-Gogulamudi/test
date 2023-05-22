@@ -14,7 +14,7 @@ resources:
   - image-api
   - product-parent-service
   - productsup-service
-  - redis-stocks
+  - stocks-service
   - product-finder-service
 
 images:
