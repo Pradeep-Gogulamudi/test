@@ -13,7 +13,7 @@ spec:
       selfSignedCertificate:
         disabled: true
   secureSettings:
-    - secretName: s3-creds
+    - secretName: gcs.client.default.credentials_file
   nodeSets:
     - name: acc-master
       count: 1
