@@ -12,6 +12,8 @@ spec:
     tls:
       selfSignedCertificate:
         disabled: true
+  secureSettings:
+    - secretName: s3-creds
   nodeSets:
     - name: acc-master
       count: 1
@@ -54,8 +56,6 @@ spec:
                 - -c
                 - |
                   bin/elasticsearch-plugin install --batch repository-gcs
-    secureSettings:
-    - secretName: s3-creds
     - name: acc-data
       count: 2
       volumeClaimTemplates:
