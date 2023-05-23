@@ -30,6 +30,7 @@ spec:
           type: date
       schema:
         openAPIV3Schema:
+          type: object
           properties:
             spec:
               type: object
@@ -78,12 +79,13 @@ spec:
                         type: string
                       property:
                         description: Property to extract if secret in backend is a JSON object
+                        type: string
                       isBinary:
                         description: >-
                           You must set this to true if configuring an item for a binary file stored in Azure KeyVault.
                           Azure automatically base64 encodes binary files and setting this to true ensures External Secrets
                           does not base64 encode the base64 encoded binary files.
-                      type: boolean
+                        type: boolean
                     required:
                       - name
                       - key
