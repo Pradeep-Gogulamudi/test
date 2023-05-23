@@ -54,6 +54,8 @@ spec:
                 - -c
                 - |
                   bin/elasticsearch-plugin install --batch repository-gcs
+      secureSettings:
+        - secretName: gcs.client.default.credentials_file
     - name: acc-data
       count: 2
       volumeClaimTemplates:
