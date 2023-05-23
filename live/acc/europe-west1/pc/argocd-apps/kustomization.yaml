@@ -4,6 +4,7 @@ nameSuffix: -acc-pc-eu1
 
 resources:
   - cluster.yaml
+  - external-secrets.yaml
 patches:
   - target:
       kind: Application
