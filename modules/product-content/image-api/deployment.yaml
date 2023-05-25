@@ -38,10 +38,18 @@ spec:
             timeoutSeconds: 5
           env:
             - name: NODE_ENV
-              value: test
+              valueFrom:
+                fieldRef:
+                  apiVersion: apps/v1
+                  fieldPath: metadata.labels.env
           volumeMounts:
             - name: config
-              mountPath: /usr/src/app/config/app
+              mountPath: /image-api
+              readOnly: true
+          lifecycle:
+            postStart:
+              exec:
+                command: ["/bin/sh", "-c", "cp /image-api/config*.json /app/config/app/"]
       volumes:
         - name: config
           secret:
