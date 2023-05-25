@@ -31,9 +31,14 @@ spec:
               subPath: filebeat
             - mountPath: /var/www/data/log
               name: varwwwdatalog
+            - name: varlibdockercontainers
+              mountPath: /var/lib/docker/containers
       volumes:
         - name: varwwwdatalog
           emptyDir: {}
+        - name: varlibdockercontainers
+          hostPath:
+            path: /var/lib/docker/containers
         - name: filebeat
           secret:
             secretName: esb
