@@ -42,6 +42,8 @@ spec:
                 fieldRef:
                   apiVersion: v1
                   fieldPath: "metadata.labels['env']"
+            - name: NODE_CACHE
+              value: "true"
           volumeMounts:
             - name: config
               mountPath: /image-api
