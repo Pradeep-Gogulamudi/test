@@ -12,10 +12,18 @@ spec:
     metadata:
       labels: *labels
     spec:
+      volumes:
+        - name: config
+          secret:
+            secretName: product-finder-service
       containers:
         - name: product-finder-service
           image: product-finder-service
           imagePullPolicy: IfNotPresent
+          volumeMounts:
+            - name: config
+              mountPath: "/app/src/config/to_be_replaced_with_patch.json"
+              subPath: config.json
           resources:
             requests:
               cpu: 150m

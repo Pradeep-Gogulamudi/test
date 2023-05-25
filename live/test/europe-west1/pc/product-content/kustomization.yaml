@@ -3,8 +3,15 @@ kind: Kustomization
 
 resources:
   - ../../../../../modules/product-content
+  - secrets
 
 commonLabels:
   domain: product-content
   env: test
   region: europe-west1
+
+patches:
+  - path: patches/product-finder-service.yaml
+    target:
+      kind: Deployment
+      name: product-finder-service
