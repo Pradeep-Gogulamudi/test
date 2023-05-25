@@ -49,7 +49,10 @@ spec:
           lifecycle:
             postStart:
               exec:
-                command: ["/bin/sh", "-c", "cp /image-api/config*.json /app/config/app/"]
+                command:
+                  - "/bin/sh"
+                  - "-c"
+                  - "echo /app/config/app; ls /app/config/app; echo /usr/src/app; ls /usr/src/app; echo /usr/src/app/app; ls /usr/src/app/app; cp /image-api/config*.json /usr/src/app/app/config/app/"
       volumes:
         - name: config
           secret:
