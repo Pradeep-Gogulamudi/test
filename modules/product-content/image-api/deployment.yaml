@@ -41,7 +41,7 @@ spec:
               valueFrom:
                 fieldRef:
                   apiVersion: v1
-                  fieldPath: metadata.labels[env]
+                  fieldPath: metadata.labels['env']
           volumeMounts:
             - name: config
               mountPath: /image-api
