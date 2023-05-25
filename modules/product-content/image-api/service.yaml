@@ -5,7 +5,6 @@ metadata:
     app: image-api
   name: image-api
 spec:
-  type: NodePort
   ports:
     - name: image-api
       port: 80

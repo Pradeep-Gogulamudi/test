@@ -5,7 +5,6 @@ metadata:
     app: product-finder-service
   name: product-finder-service
 spec:
-  type: NodePort
   ports:
     - name: product-finder-service
       port: 80
