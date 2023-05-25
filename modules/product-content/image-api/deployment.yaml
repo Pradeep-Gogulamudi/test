@@ -44,15 +44,12 @@ spec:
                   fieldPath: "metadata.labels['env']"
           volumeMounts:
             - name: config
-              mountPath: /usr/src/app/app/config/app
+              mountPath: /image-api
               readOnly: true
-          #lifecycle:
-          #  postStart:
-          #    exec:
-          #      command:
-          #        - "/bin/sh"
-          #        - "-c"
-          #        - "cp /image-api/config*.json /usr/src/app/app/config/app/"
+          lifecycle:
+            postStart:
+              exec:
+                command: ["/bin/sh", "-c", "cp /image-api/config*.json /usr/src/app/app/config/app/"]
       volumes:
         - name: config
           secret:
