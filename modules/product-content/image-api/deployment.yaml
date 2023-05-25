@@ -41,7 +41,7 @@ spec:
               value: test
           volumeMounts:
             - name: config
-              mountPath: /app/config/app
+              mountPath: /usr/src/config/app
       volumes:
         - name: config
           secret:
