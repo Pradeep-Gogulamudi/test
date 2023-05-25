@@ -40,7 +40,7 @@ spec:
             - name: NODE_ENV
               valueFrom:
                 fieldRef:
-                  apiVersion: apps/v1
+                  apiVersion: v1
                   fieldPath: metadata.labels.env
           volumeMounts:
             - name: config
