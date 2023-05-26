@@ -23,6 +23,7 @@ apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
   name: stripprefix
+  namespace: order-processing
 spec:
   stripPrefix:
     prefixes:
@@ -43,7 +44,7 @@ spec:
         - name: ipwhitelist
           namespace: default
         - name: stripprefix
-          namespace: default
+          namespace: elastic
       services:
         - name: op-elastic-es-http
           passHostHeader: true
@@ -66,12 +67,3 @@ spec:
   commonName: op-services.vidaxl.org
   dnsNames:
     - op-services.vidaxl.org
----
-apiVersion: traefik.io/v1alpha1
-kind: Middleware
-metadata:
-  name: stripprefix
-spec:
-  stripPrefix:
-    prefixes:
-      - /elastic
