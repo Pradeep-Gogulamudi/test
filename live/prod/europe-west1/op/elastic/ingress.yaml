@@ -22,8 +22,8 @@ spec:
 apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
-  name: stripprefix
-  namespace: order-processing
+  name: stripprefix-elastic
+  namespace: elastic
 spec:
   stripPrefix:
     prefixes:
@@ -43,7 +43,8 @@ spec:
       middlewares:
         - name: ipwhitelist
           namespace: default
-        - name: stripprefix
+        - name: stripprefix-elastic
+          namespace: elastic
       services:
         - name: op-elastic-es-http
           passHostHeader: true
