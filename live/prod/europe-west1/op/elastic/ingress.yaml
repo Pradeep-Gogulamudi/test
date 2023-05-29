@@ -41,10 +41,9 @@ spec:
     - kind: Rule
       match: Host(`op-services.vidaxl.org`) && PathPrefix(`/elastic`)
       middlewares:
+        - name: stripprefix-elastic
         - name: ipwhitelist
           namespace: default
-        - name: stripprefix-elastic
-          namespace: elastic
       services:
         - name: op-elastic-es-http
           passHostHeader: true
