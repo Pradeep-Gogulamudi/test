@@ -7,8 +7,7 @@ spec:
     spec:
       containers:
         - name: esb
-          command:  ["/bin/bash", "-c"]
-          args: ["/start.sh; /phinx.sh"]
+          command: ["/start.sh"]
           env:
             - name: ESB_HOSTNAME
               value: esb-listener
