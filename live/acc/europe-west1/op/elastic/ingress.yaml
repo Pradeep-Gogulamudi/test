@@ -8,7 +8,7 @@ spec:
     - web
   routes:
     - kind: Rule
-      match: Host(`op-elastic-acc.vidaxl.org`) && PathPrefix(`/elastic`)
+      match: Host(`op-services-acc.vidaxl.org`) && PathPrefix(`/elastic`)
       middlewares:
         - name: https-only
           namespace: default
@@ -29,7 +29,7 @@ spec:
     - websecure
   routes:
     - kind: Rule
-      match: Host(`op-elastic-acc.vidaxl.org`) && PathPrefix(`/elastic`)
+      match: Host(`op-services-acc.vidaxl.org`) && PathPrefix(`/elastic`)
       middlewares:
         - name: stripprefix-elastic
         - name: ipwhitelist
