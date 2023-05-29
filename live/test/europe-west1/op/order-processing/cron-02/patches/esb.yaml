@@ -7,8 +7,7 @@ spec:
     spec:
       containers:
         - name: esb
-          command:  ["/bin/bash", "-c"]
-          args: ["/phinx.sh; /start.sh"]
+          command: ["/start.sh"]
           env:
             - name: ESB_HOSTNAME
               value: esb-cron-02
