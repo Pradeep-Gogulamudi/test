@@ -8,7 +8,7 @@ spec:
     - web
   routes:
     - kind: Rule
-      match: Host(`op-elastic-test.vidaxl.org`) && PathPrefix(`/`)
+      match: Host(`op-elastic-test.vidaxl.org`) && PathPrefix(`/elastic`)
       middlewares:
         - name: https-only
           namespace: default
@@ -29,8 +29,9 @@ spec:
     - websecure
   routes:
     - kind: Rule
-      match: Host(`op-elastic-test.vidaxl.org`) && PathPrefix(`/`)
+      match: Host(`op-elastic-test.vidaxl.org`) && PathPrefix(`/elastic`)
       middlewares:
+        - name: stripprefix-elastic
         - name: ipwhitelist
           namespace: default
       services:
@@ -55,3 +56,13 @@ spec:
   commonName: op-elastic-test.vidaxl.org
   dnsNames:
     - op-elastic-test.vidaxl.org
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: stripprefix-elastic
+  namespace: elastic
+spec:
+  stripPrefix:
+    prefixes:
+      - /elastic
