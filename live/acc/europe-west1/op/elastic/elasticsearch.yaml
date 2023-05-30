@@ -16,7 +16,6 @@ spec:
     - secretName: elastic-backup
       entries:
         - key: gcs.client.default.credentials_file
-          path: gcs.client.acc_client.credentials_file
   nodeSets:
     - name: acc-master
       count: 1
