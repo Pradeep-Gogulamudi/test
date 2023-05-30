@@ -64,10 +64,6 @@ spec:
         - metadata:
             name: elasticsearch-data # Do not change this name unless you set up a volume mount for the data path.
           spec:
-            secureSettings:
-              - secretName: elastic-backup
-                entries:
-                  - key: gcs.client.default.credentials_file
             accessModes:
               - ReadWriteOnce
             resources:
