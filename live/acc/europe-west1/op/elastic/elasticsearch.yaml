@@ -64,6 +64,10 @@ spec:
         - metadata:
             name: elasticsearch-data # Do not change this name unless you set up a volume mount for the data path.
           spec:
+            secureSettings:
+              - secretName: elastic-backup
+                entries:
+                  - key: gcs.client.default.credentials_file
             accessModes:
               - ReadWriteOnce
             resources:
@@ -92,3 +96,10 @@ spec:
                 limits:
                   cpu: 1
                   memory: 4Gi
+          initContainers:
+            - name: install-plugins
+              command:
+                - sh
+                - -c
+                - |
+                  bin/elasticsearch-plugin install --batch repository-gcs
