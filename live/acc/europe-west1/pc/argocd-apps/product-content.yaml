@@ -1,0 +1,13 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: product-content-svcs
+  namespace: argocd
+spec:
+  destination:
+    namespace: product-content
+  source:
+    path: live/acc/europe-west1/pc/product-content
+  syncPolicy:
+    automated:
+      prune: true

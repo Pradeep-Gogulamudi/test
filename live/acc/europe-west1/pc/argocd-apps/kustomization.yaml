@@ -4,7 +4,10 @@ nameSuffix: -acc-pc-eu1
 
 resources:
   - cluster.yaml
+  - traefik-internal.yaml
+  - cert-manager.yaml
   - external-secrets.yaml
+  - product-content.yaml
 patches:
   - target:
       kind: Application
