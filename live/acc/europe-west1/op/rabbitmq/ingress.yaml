@@ -9,7 +9,7 @@ spec:
     - web
   routes:
     - kind: Rule
-      match: Host(`op-rabbitmq-acc.vidaxl.org`) && PathPrefix(`/dashboard`)
+      match: Host(`op-services-acc.vidaxl.org`) && PathPrefix(`/dashboard`)
       middlewares:
         - name: https-only
           namespace: default
@@ -30,7 +30,7 @@ spec:
     - websecure
   routes:
     - kind: Rule
-      match: Host(`op-rabbitmq-acc.vidaxl.org`) && PathPrefix(`/dashboard`)
+      match: Host(`op-services-acc.vidaxl.org`) && PathPrefix(`/rabbitmq/dashboard`)
       middlewares:
         - name: ipwhitelist
           namespace: default
@@ -58,9 +58,9 @@ spec:
   issuerRef:
     name: letsencrypt-prod
     kind: ClusterIssuer
-  commonName: op-rabbitmq-acc.vidaxl.org
+  commonName: op-services-acc.vidaxl.org
   dnsNames:
-    - op-rabbitmq-acc.vidaxl.org
+    - op-services-acc.vidaxl.org
 ---
 apiVersion: traefik.containo.us/v1alpha1
 kind: Middleware
