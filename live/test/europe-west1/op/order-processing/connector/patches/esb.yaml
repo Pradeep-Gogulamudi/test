@@ -8,7 +8,7 @@ spec:
       containers:
         - name: esb
           command:  ["/bin/bash", "-c"]
-          args: ["/start.sh; /phinx.sh"]
+          args: ["/phinx.sh; /start.sh"]
           env:
             - name: ESB_HOSTNAME
               value: esb-connector
