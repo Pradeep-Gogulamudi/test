@@ -38,6 +38,9 @@ spec:
             timeoutSeconds: 5
           env:
             - name: NODE_ENV
-              value: sprint
+              valueFrom:
+                fieldRef:
+                  apiVersion: v1
+                  fieldPath: "metadata.labels['env']"
       nodeSelector:
         node_pool: product-content-default

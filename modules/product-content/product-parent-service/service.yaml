@@ -5,9 +5,8 @@ metadata:
     app: product-parent-service
   name: product-parent-service
 spec:
-  type: NodePort
   ports:
     - name: product-parent-service
-      port: 80
-      targetPort: 80
+      port: 3000
+      targetPort: 3000
   selector: *labels

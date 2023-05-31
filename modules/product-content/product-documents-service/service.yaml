@@ -5,9 +5,8 @@ metadata:
     app: product-documents-service
   name: product-documents-service
 spec:
-  type: NodePort
   ports:
     - name: product-documents-service
-      port: 80
-      targetPort: 80
+      port: 3000
+      targetPort: 3000
   selector: *labels

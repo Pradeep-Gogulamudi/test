@@ -5,9 +5,8 @@ metadata:
     app: product-categories-service
   name: product-categories-service
 spec:
-  type: NodePort
   ports:
     - name: product-categories-service
-      port: 80
-      targetPort: 80
+      port: 3000
+      targetPort: 3000
   selector: *labels

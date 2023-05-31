@@ -7,6 +7,6 @@ metadata:
 spec:
   ports:
     - name: product-finder-service
-      port: 80
-      targetPort: 80
+      port: 3000
+      targetPort: 3000
   selector: *labels
