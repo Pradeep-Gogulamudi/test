@@ -46,12 +46,12 @@ spec:
               value: "true"
           volumeMounts:
             - name: config
-              mountPath: /config
+              mountPath: /usr/src/app/app/config/app
               readOnly: true
-          lifecycle:
-            postStart:
-              exec:
-                command: ["/bin/sh", "-c", "cp /config/*.json /usr/src/app/app/config/app/"]
+          #lifecycle:
+          #  postStart:
+          #    exec:
+          #      command: ["/bin/sh", "-c", "cp /config/*.json /usr/src/app/app/config/app/"]
       volumes:
         - name: config
           secret:
