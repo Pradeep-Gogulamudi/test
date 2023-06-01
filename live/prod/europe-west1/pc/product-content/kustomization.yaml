@@ -50,3 +50,6 @@ images:
   - name: product-finder-service
     newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-finder
     newTag: dev-11
+  - name: middleman-service
+    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/middleman
+    newTag: master-3
