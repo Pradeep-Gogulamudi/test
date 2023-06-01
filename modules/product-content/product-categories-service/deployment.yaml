@@ -42,5 +42,13 @@ spec:
                 fieldRef:
                   apiVersion: v1
                   fieldPath: "metadata.labels['env']"
+          volumeMounts:
+            - name: config
+              mountPath: /app/src/config
+              readOnly: true
+      volumes:
+        - name: config
+          secret:
+            secretName: product-categories-service-config
       nodeSelector:
         node_pool: product-content-default

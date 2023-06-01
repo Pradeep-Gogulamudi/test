@@ -44,15 +44,11 @@ spec:
                   fieldPath: "metadata.labels['env']"
           volumeMounts:
             - name: config
-              mountPath: /config
+              mountPath: /app/src/config
               readOnly: true
-          lifecycle:
-            postStart:
-              exec:
-                command: ["/bin/sh", "-c", "cp /config/*.json /app/src/config/"]
       volumes:
         - name: config
           secret:
-            secretName: product-finder-config
+            secretName: product-finder-service-config
       nodeSelector:
         node_pool: product-content-default
