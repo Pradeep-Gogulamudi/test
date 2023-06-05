@@ -42,5 +42,12 @@ spec:
                 fieldRef:
                   apiVersion: v1
                   fieldPath: "metadata.labels['env']"
+          volumeMounts:
+            - mountPath: /var/www/html/sites/default/files
+              name: productcmsfiles
+      volumes:
+         - name: productcmsfiles
+           persistentVolumeClaim:
+            claimName: productcmsfiles
       nodeSelector:
         node_pool: product-content-default

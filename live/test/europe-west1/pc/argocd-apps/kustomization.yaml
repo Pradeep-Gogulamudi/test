@@ -6,9 +6,11 @@ resources:
   - cluster.yaml
   - traefik-internal.yaml
   - cert-manager.yaml
+  - traefik.yaml
   - external-secrets.yaml
   - product-content.yaml
-  - traefik.yaml
+  - cms.yaml
+
 patches:
   - target:
       kind: Application

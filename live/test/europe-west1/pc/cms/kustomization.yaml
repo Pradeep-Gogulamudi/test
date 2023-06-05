@@ -1,0 +1,22 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - ../../../../../modules/product-content-cms
+  - pv.yaml
+
+commonLabels:
+  domain: product-content
+  env: test
+  region: europe-west1
+
+images:
+  - name: drupal
+    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/cms
+    newTag: current-production
+  - name: cron
+    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/cms
+    newTag: current-production
+  - name: drupal-external
+    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/cms
+    newTag: current-production
