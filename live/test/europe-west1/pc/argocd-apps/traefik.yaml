@@ -1,0 +1,13 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: traefik
+  namespace: argocd
+spec:
+  destination:
+    namespace: kube-system
+  source:
+    path: live/test/europe-west1/pc/traefik
+  syncPolicy:
+    automated:
+      prune: true
