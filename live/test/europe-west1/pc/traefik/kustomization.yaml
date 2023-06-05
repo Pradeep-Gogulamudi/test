@@ -6,10 +6,10 @@ resources:
   - middleware.yaml
 
 patches:
-  #- path: svc-patch.yaml
-  #  target:
-  #    kind: Service
-  #    name: traefik-ingress-service
+  - path: svc-patch.yaml
+    target:
+      kind: Service
+      name: traefik-ingress-service
   - patch: |-
       - op: replace
         path: /spec/replicas
