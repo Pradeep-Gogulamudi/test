@@ -13,10 +13,10 @@ commonLabels:
 images:
   - name: drupal
     newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/cms
-    newTag: current-production
+    newTag: dev-244
   - name: cron
     newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/cms
-    newTag: current-production
+    newTag: dev-244
   - name: drupal-external
     newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/cms
-    newTag: current-production
+    newTag: dev-244
