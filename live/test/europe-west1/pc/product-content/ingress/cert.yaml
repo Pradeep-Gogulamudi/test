@@ -4,7 +4,7 @@ kind: Certificate
 metadata:
   name: pc-services-ingress-cert
 spec:
-  secretName: pc-services-ingress
+  secretName: pc-services-ingress-cert
   issuerRef:
     name: letsencrypt-prod
     kind: ClusterIssuer
