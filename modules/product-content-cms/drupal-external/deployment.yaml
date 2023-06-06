@@ -25,14 +25,14 @@ spec:
           livenessProbe:
             httpGet:
               port: 80
-              path: /v1/status
+              path: /
             initialDelaySeconds: 30
             periodSeconds: 30
             timeoutSeconds: 5
           readinessProbe:
             httpGet:
               port: 80
-              path: /v1/status
+              path: /
             initialDelaySeconds: 15
             periodSeconds: 30
             timeoutSeconds: 5
