@@ -1,0 +1,158 @@
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: TLSOption
+metadata:
+  name: tls13
+spec:
+  minVersion: VersionTLS13
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: api-cors
+spec:
+  headers:
+    accessControlAllowMethods:
+      - "GET"
+      - "OPTIONS"
+      - "PUT"
+      - "POST"
+      - "PATCH"
+      - "DELETE"
+    accessControlAllowCredentials: true
+    accessControlAllowHeaders:
+      - "Content-Type"
+      - "Authorization"
+      - "Origin"
+      - "prodept"
+      - "X-Request-With"
+    accessControlAllowOriginList:
+      - "*"
+    accessControlMaxAge: 100
+    addVaryHeader: true
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: couchbase-service-rewrite
+spec:
+  replacePathRegex:
+    regex: ^/couchbase-service/(.*)
+    replacement: /$1
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: image-api-rewrite
+spec:
+  replacePathRegex:
+    regex: ^/image-api/(.*)
+    replacement: /$1
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: linked-products-service-rewrite
+spec:
+  replacePathRegex:
+    regex: ^/linked-products-service/(.*)
+    replacement: /$1
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: product-attributes-service-rewrite
+spec:
+  replacePathRegex:
+    regex: ^/product-attributes-service/(.*)
+    replacement: /$1
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: product-catalog-service-rewrite
+spec:
+  replacePathRegex:
+    regex: ^/product-catalog-service/(.*)
+    replacement: /$1
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: product-categories-service-rewrite
+spec:
+  replacePathRegex:
+    regex: ^/product-categories-service/(.*)
+    replacement: /$1
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: product-contents-service-rewrite
+spec:
+  replacePathRegex:
+    regex: ^/product-contents-service/(.*)
+    replacement: /$1
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: product-documents-service-rewrite
+spec:
+  replacePathRegex:
+    regex: ^/product-documents-service/(.*)
+    replacement: /$1
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: product-finder-service-rewrite
+spec:
+  replacePathRegex:
+    regex: ^/product-finder-service/(.*)
+    replacement: /$1
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: product-offers-service-rewrite
+spec:
+  replacePathRegex:
+    regex: ^/product-offers-service/(.*)
+    replacement: /$1
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: product-parent-service-rewrite
+spec:
+  replacePathRegex:
+    regex: ^/product-parent-service/(.*)
+    replacement: /$1
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: productsup-service-rewrite
+spec:
+  replacePathRegex:
+    regex: ^/productsup-service/(.*)
+    replacement: /$1
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: stocks-service-rewrite
+spec:
+  replacePathRegex:
+    regex: ^/stocks-service/(.*)
+    replacement: /$1
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: middleman-rewrite
+spec:
+  replacePathRegex:
+    regex: ^/middleman/(.*)
+    replacement: /$1
