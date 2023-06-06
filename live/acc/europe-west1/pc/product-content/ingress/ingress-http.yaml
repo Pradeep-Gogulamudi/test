@@ -1,0 +1,163 @@
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: pc-services-http
+spec:
+  entryPoints:
+    - web
+  routes:
+    - kind: Rule
+      match: Host(`pc-services-acc.vidaxl.org`) && PathPrefix(`/couchbase-service`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+        - name: https-only
+          namespace: default
+      services:
+        - name: couchbase-service
+          passHostHeader: true
+          port: 3000
+    - kind: Rule
+      match: Host(`pc-services-acc.vidaxl.org`) && PathPrefix(`/image-api`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+        - name: https-only
+          namespace: default
+      services:
+        - name: image-api
+          passHostHeader: true
+          port: 9009
+    - kind: Rule
+      match: Host(`pc-services-acc.vidaxl.org`) && PathPrefix(`/linked-products-service`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+        - name: https-only
+          namespace: product-content
+      services:
+        - name: linked-products-service
+          passHostHeader: true
+          port: 3000
+    - kind: Rule
+      match: Host(`pc-services-acc.vidaxl.org`) && PathPrefix(`/product-attributes-service`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+        - name: https-only
+          namespace: product-content
+      services:
+        - name: product-attributes-service
+          passHostHeader: true
+          port: 3000
+    - kind: Rule
+      match: Host(`pc-services-acc.vidaxl.org`) && PathPrefix(`/product-catalog-service`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+        - name: https-only
+          namespace: product-content
+      services:
+        - name: product-catalog-service
+          passHostHeader: true
+          port: 3000
+    - kind: Rule
+      match: Host(`pc-services-acc.vidaxl.org`) && PathPrefix(`/product-categories-service`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+        - name: https-only
+          namespace: product-content
+      services:
+        - name: product-categories-service
+          passHostHeader: true
+          port: 3000
+    - kind: Rule
+      match: Host(`pc-services-acc.vidaxl.org`) && PathPrefix(`/product-contents-service`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+        - name: https-only
+          namespace: product-content
+      services:
+        - name: product-contents-service
+          passHostHeader: true
+          port: 3000
+    - kind: Rule
+      match: Host(`pc-services-acc.vidaxl.org`) && PathPrefix(`/product-documents-service`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+        - name: https-only
+          namespace: product-content
+      services:
+        - name: product-documents-service
+          passHostHeader: true
+          port: 3000
+    - kind: Rule
+      match: Host(`pc-services-acc.vidaxl.org`) && PathPrefix(`/product-finder-service`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+        - name: https-only
+          namespace: product-content
+      services:
+        - name: product-finder-service
+          passHostHeader: true
+          port: 3000
+    - kind: Rule
+      match: Host(`pc-services-acc.vidaxl.org`) && PathPrefix(`/product-offers-service`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+        - name: https-only
+          namespace: product-content
+      services:
+        - name: product-offers-service
+          passHostHeader: true
+          port: 3000
+    - kind: Rule
+      match: Host(`pc-services-acc.vidaxl.org`) && PathPrefix(`/product-parent-service`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+        - name: https-only
+          namespace: product-content
+      services:
+        - name: product-parent-service
+          passHostHeader: true
+          port: 3000
+    - kind: Rule
+      match: Host(`pc-services-acc.vidaxl.org`) && PathPrefix(`/productsup-service`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+        - name: https-only
+          namespace: product-content
+      services:
+        - name: productsup-service
+          passHostHeader: true
+          port: 3000
+    - kind: Rule
+      match: Host(`pc-services-acc.vidaxl.org`) && PathPrefix(`/stocks-service`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+        - name: https-only
+          namespace: product-content
+      services:
+        - name: stocks-service
+          passHostHeader: true
+          port: 3000
+    - kind: Rule
+      match: Host(`pc-services-acc.vidaxl.org`) && PathPrefix(`/middleman`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+        - name: https-only
+          namespace: product-content
+      services:
+        - name: middleman
+          passHostHeader: true
+          port: 3030
