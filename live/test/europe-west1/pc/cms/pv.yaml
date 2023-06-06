@@ -12,10 +12,10 @@ spec:
   volumeMode: Filesystem
   csi:
     driver: filestore.csi.storage.gke.io
-    volumeHandle: "modeInstance/europe-west1-b/test-product-content-filestore/images"
+    volumeHandle: "modeInstance/europe-west1-b/test-product-content-filestore/test_images"
     volumeAttributes:
       ip: 10.2.9.50
-      volume: images
+      volume: test_images
 ---
 kind: PersistentVolumeClaim
 apiVersion: v1
