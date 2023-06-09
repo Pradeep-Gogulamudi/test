@@ -120,6 +120,10 @@ patches:
   target:
     kind: Deployment
     name: cs-tracking-api-service
+- path: patches/cs-documents-search-service.yaml
+  target:
+    kind: Deployment
+    name: cs-documents-search-service
 
 commonLabels:
   domain: customer-svc
