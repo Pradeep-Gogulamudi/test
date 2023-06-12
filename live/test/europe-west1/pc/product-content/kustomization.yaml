@@ -42,7 +42,7 @@ images:
   newTag: dev-7
 - name: product-finder-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-finder
-  newTag: master-4
+  newTag: master-5
 - name: product-offers-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-offers-service
   newTag: dev-30
