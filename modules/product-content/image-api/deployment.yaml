@@ -25,14 +25,14 @@ spec:
           livenessProbe:
             httpGet:
               port: 9009
-              path: /status
+              path: /monitor
             initialDelaySeconds: 30
             periodSeconds: 30
             timeoutSeconds: 5
           readinessProbe:
             httpGet:
               port: 9009
-              path: /status
+              path: /version
             initialDelaySeconds: 15
             periodSeconds: 30
             timeoutSeconds: 5
