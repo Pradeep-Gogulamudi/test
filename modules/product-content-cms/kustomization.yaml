@@ -3,5 +3,4 @@ kind: Kustomization
 namespace: product-content
 resources:
   - drupal
-  - drupal-external
   - cron
