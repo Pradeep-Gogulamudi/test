@@ -29,8 +29,8 @@ images:
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-attributes-service
   newTag: dev-3
 - name: product-catalog-service
-  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-catalog-service
-  newTag: dev-28
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-finder
+  newTag: dev-31
 - name: product-categories-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-categories-service
   newTag: dev-4
