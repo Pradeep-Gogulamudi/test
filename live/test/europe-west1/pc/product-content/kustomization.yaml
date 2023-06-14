@@ -33,7 +33,7 @@ images:
   newTag: dev-31
 - name: product-categories-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-categories-service
-  newTag: dev-4
+  newTag: dev-5
 - name: product-contents-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-contents-service
   newTag: dev-8
