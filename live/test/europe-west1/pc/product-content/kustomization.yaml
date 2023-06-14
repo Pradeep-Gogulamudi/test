@@ -15,7 +15,7 @@ commonLabels:
 images:
 - name: couchbase-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/couchbase-service
-  newTag: 1626e67006b018020a30b6b20844d0014c6779f8
+  newTag: d2df4e6ccc75eee471acc68706720a2d497ae46e
 - name: image-api
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/image-api
   newTag: master-12
