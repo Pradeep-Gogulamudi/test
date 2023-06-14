@@ -6,7 +6,28 @@ resources:
   - ../../../../../modules/product-content
   - secrets
   - ingress
-  - patches
+
+patches:
+  - path: patches/sa-patch.yaml
+    target:
+      kind: ServiceAccount
+      name: product-content
+  - path: patches/csql-proxy-cms.yaml
+    target:
+      kind: Deployment
+      name: csql-proxy-cms
+  - path: patches/csql-proxy-pfs.yaml
+    target:
+      kind: Deployment
+      name: csql-proxy-pfs
+  - path: patches/csql-proxy-pos.yaml
+    target:
+      kind: Deployment
+      name: csql-proxy-pos
+  - path: patches/csql-proxy-ss.yaml
+    target:
+      kind: Deployment
+      name: csql-proxy-ss
 
 commonLabels:
   domain: product-content
