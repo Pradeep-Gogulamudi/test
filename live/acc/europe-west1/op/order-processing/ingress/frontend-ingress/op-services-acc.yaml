@@ -222,8 +222,6 @@ spec:
     - kind: Rule
       match: Host(`op-services-acc.vidaxl.org`) && PathPrefix(`/connector`)
       middlewares:
-      match: Host(`op-services-acc.vidaxl.org`) && PathPrefix(`/esb`)
-      middlewares:
         - name: esb-connector-rewrite
         - name: ipwhitelist
           namespace: default
@@ -232,17 +230,8 @@ spec:
           passHostHeader: true
           port: 80
   tls:
-    secretName: esb-ingress
+    secretName: esb-connector-ingress
     options:
       name: tls13
 ---
-apiVersion: traefik.containo.us/v1alpha1
-kind: Middleware
-metadata:
-  name: esb-connector-rewrite
-  namespace: order-processing
-spec:
-  stripPrefix:
-    prefixes:
-      - /esb
----
+
