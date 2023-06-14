@@ -3,9 +3,10 @@ kind: Kustomization
 namespace: product-content
 
 resources:
-- ../../../../../modules/product-content
-- secrets
-- ingress
+  - ../../../../../modules/product-content
+  - secrets
+  - ingress
+  - patches
 
 commonLabels:
   domain: product-content
@@ -13,45 +14,48 @@ commonLabels:
   region: europe-west1
 
 images:
-- name: couchbase-service
-  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/couchbase-service
-  newTag: d2df4e6ccc75eee471acc68706720a2d497ae46e
-- name: image-api
-  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/image-api
-  newTag: master-12
-- name: linked-products-service
-  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/linked-products-service
-  newTag: dev-4
-- name: middleman-service
-  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/middleman
-  newTag: dev-5
-- name: product-attributes-service
-  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-attributes-service
-  newTag: dev-4
-- name: product-catalog-service
-  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-catalog-service
-  newTag: dev-31
-- name: product-categories-service
-  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-categories-service
-  newTag: dev-5
-- name: product-contents-service
-  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-contents-service
-  newTag: dev-9
-- name: product-documents-service
-  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-documents-service
-  newTag: dev-8
-- name: product-finder-service
-  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-finder
-  newTag: master-5
-- name: product-offers-service
-  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-offers-service
-  newTag: dev-31
-- name: product-parent-service
-  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-parent-service
-  newTag: dev-12
-- name: productsup-service
-  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/productsup-service
-  newTag: dev-10
-- name: stocks-service
-  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/stocks-service
-  newTag: dev-22
+  - name: couchbase-service
+    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/couchbase-service
+    newTag: d2df4e6ccc75eee471acc68706720a2d497ae46e
+  - name: image-api
+    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/image-api
+    newTag: master-12
+  - name: linked-products-service
+    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/linked-products-service
+    newTag: dev-4
+  - name: middleman-service
+    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/middleman
+    newTag: dev-5
+  - name: product-attributes-service
+    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-attributes-service
+    newTag: dev-4
+  - name: product-catalog-service
+    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-catalog-service
+    newTag: dev-31
+  - name: product-categories-service
+    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-categories-service
+    newTag: dev-5
+  - name: product-contents-service
+    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-contents-service
+    newTag: dev-9
+  - name: product-documents-service
+    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-documents-service
+    newTag: dev-8
+  - name: product-finder-service
+    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-finder
+    newTag: master-5
+  - name: product-offers-service
+    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-offers-service
+    newTag: dev-31
+  - name: product-parent-service
+    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-parent-service
+    newTag: dev-12
+  - name: productsup-service
+    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/productsup-service
+    newTag: dev-10
+  - name: stocks-service
+    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/stocks-service
+    newTag: dev-22
+  - name: gce-proxy
+    newName: gcr.io/cloudsql-docker/gce-proxy
+    newTag: 1.33.7

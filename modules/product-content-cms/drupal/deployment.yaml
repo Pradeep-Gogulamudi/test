@@ -13,6 +13,25 @@ spec:
       labels: *labels
     spec:
       containers:
+        - name: csql-proxy-cms
+          image: gce-proxy
+          imagePullPolicy: IfNotPresent
+          command:
+            [
+              "/cloud_sql_proxy",
+              "-instances=$(CLOUDSQL_PROXY_CONN_STR)=tcp:3306",
+              "-ip_address_types=PRIVATE",
+            ]
+          env:
+            - name: CLOUDSQL_PROXY_CONN_STR
+              valueFrom:
+                secretKeyRef:
+                  name: cms
+                  key: CLOUDSQL_PROXY_CONN_STR
+          resources:
+            requests:
+              cpu: 150m
+              memory: 256Mi
         - name: drupal
           image: drupal
           imagePullPolicy: IfNotPresent
@@ -43,11 +62,11 @@ spec:
                   apiVersion: v1
                   fieldPath: "metadata.labels['env']"
           volumeMounts:
-          - mountPath: /var/www/html/sites/default/files
-            name: productcmsfiles
+            - mountPath: /var/www/html/sites/default/files
+              name: productcmsfiles
       volumes:
-         - name: productcmsfiles
-           persistentVolumeClaim:
+        - name: productcmsfiles
+          persistentVolumeClaim:
             claimName: productcmsfiles
       nodeSelector:
         node_pool: product-content-default
