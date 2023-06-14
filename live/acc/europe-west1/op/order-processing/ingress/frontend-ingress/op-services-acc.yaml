@@ -199,7 +199,7 @@ spec:
     - web
   routes:
     - kind: Rule
-      match: Host(`op-services-acc.vidaxl.org`) && PathPrefix(`/esb`)
+      match: Host(`op-services-acc.vidaxl.org`) && PathPrefix(`/connector`)
       middlewares:
         - name: https-only
           namespace: default
@@ -220,6 +220,8 @@ spec:
     - websecure
   routes:
     - kind: Rule
+      match: Host(`op-services-acc.vidaxl.org`) && PathPrefix(`/connector`)
+      middlewares:
       match: Host(`op-services-acc.vidaxl.org`) && PathPrefix(`/esb`)
       middlewares:
         - name: esb-connector-rewrite
