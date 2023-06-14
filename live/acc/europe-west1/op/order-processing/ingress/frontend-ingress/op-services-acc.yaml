@@ -192,7 +192,7 @@ spec:
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
-  name: esb-http
+  name: esb-connector-http
   namespace: order-processing
 spec:
   entryPoints:
@@ -213,7 +213,7 @@ spec:
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
-  name: esb-https
+  name: esb-connector-https
   namespace: order-processing
 spec:
   entryPoints:
@@ -222,7 +222,7 @@ spec:
     - kind: Rule
       match: Host(`op-services-acc.vidaxl.org`) && PathPrefix(`/esb`)
       middlewares:
-        - name: esb-rewrite
+        - name: esb-connector-rewrite
         - name: ipwhitelist
           namespace: default
       services:
@@ -237,7 +237,7 @@ spec:
 apiVersion: traefik.containo.us/v1alpha1
 kind: Middleware
 metadata:
-  name: esb-rewrite
+  name: esb-connector-rewrite
   namespace: order-processing
 spec:
   stripPrefix:
