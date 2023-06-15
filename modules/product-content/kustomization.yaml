@@ -3,6 +3,7 @@ kind: Kustomization
 namespace: product-content
 resources:
   - ns.yaml
+  - sa.yaml
   - couchbase-service
   - linked-products-service
   - product-attributes-service
