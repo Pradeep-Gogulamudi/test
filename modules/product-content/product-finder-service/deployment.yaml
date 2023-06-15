@@ -12,6 +12,7 @@ spec:
     metadata:
       labels: *labels
     spec:
+      serviceAccountName: product-content
       containers:
         - name: csql-proxy-pfs
           image: gce-proxy

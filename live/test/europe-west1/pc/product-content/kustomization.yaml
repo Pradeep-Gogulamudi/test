@@ -12,10 +12,6 @@ patches:
     target:
       kind: ServiceAccount
       name: product-content
-  - path: patches/csql-proxy-cms.yaml
-    target:
-      kind: Deployment
-      name: csql-proxy-cms
   - path: patches/csql-proxy-pfs.yaml
     target:
       kind: Deployment
