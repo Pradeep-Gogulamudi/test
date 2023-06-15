@@ -27,7 +27,7 @@ spec:
             - name: CLOUDSQL_PROXY_CONN_STR
               valueFrom:
                 secretKeyRef:
-                  name: cms
+                  name: pfs-cms
                   key: CLOUDSQL_PROXY_CONN_STR
           resources:
             requests:
