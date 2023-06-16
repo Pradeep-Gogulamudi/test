@@ -33,7 +33,7 @@ commonLabels:
 images:
 - name: couchbase-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/couchbase-service
-  newTag: ffe5fccb5c82239d42a3ec841e2f3283ffc62a6a
+  newTag: 89bc7069c73ebac7c3054f548341093c1a1060d8
 - name: gce-proxy
   newName: gcr.io/cloudsql-docker/gce-proxy
   newTag: 1.33.7
