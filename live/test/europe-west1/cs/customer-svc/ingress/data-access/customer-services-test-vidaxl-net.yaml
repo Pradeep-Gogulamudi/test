@@ -57,7 +57,7 @@ spec:
 apiVersion: traefik.containo.us/v1alpha1
 kind: Middleware
 metadata:
-  name: auth-api-service-rewrite
+  name: auth-api-service-vidaxl-net-rewrite
   namespace: customer-svc
 spec:
   replacePathRegex:
@@ -108,7 +108,7 @@ spec:
 apiVersion: traefik.containo.us/v1alpha1
 kind: Middleware
 metadata:
-  name: chatbot-service-rewrite
+  name: chatbot-service-vidaxl-net-rewrite
   namespace: customer-svc
 spec:
   replacePathRegex:
@@ -159,7 +159,7 @@ spec:
 apiVersion: traefik.containo.us/v1alpha1
 kind: Middleware
 metadata:
-  name: cs-documents-search-service-rewrite
+  name: cs-documents-search-service-vidaxl-net-rewrite
   namespace: customer-svc
 spec:
   replacePathRegex:
@@ -210,7 +210,7 @@ spec:
 apiVersion: traefik.containo.us/v1alpha1
 kind: Middleware
 metadata:
-  name: cs-tracking-api-service-rewrite
+  name: cs-tracking-api-service-vidaxl-net-rewrite
   namespace: customer-svc
 spec:
   replacePathRegex:
@@ -261,7 +261,7 @@ spec:
 apiVersion: traefik.containo.us/v1alpha1
 kind: Middleware
 metadata:
-  name: elasticsearch-db-service-rewrite
+  name: elasticsearch-db-service-vidaxl-net-rewrite
   namespace: customer-svc
 spec:
   replacePathRegex:
@@ -312,7 +312,7 @@ spec:
 apiVersion: traefik.containo.us/v1alpha1
 kind: Middleware
 metadata:
-  name: es-api-service-rewrite
+  name: es-api-service-vidaxl-net-rewrite
   namespace: customer-svc
 spec:
   replacePathRegex:
@@ -363,7 +363,7 @@ spec:
 apiVersion: traefik.containo.us/v1alpha1
 kind: Middleware
 metadata:
-  name: fps-order-sync-service-rewrite
+  name: fps-order-sync-service-vidaxl-net-rewrite
   namespace: customer-svc
 spec:
   replacePathRegex:
@@ -414,7 +414,7 @@ spec:
 apiVersion: traefik.containo.us/v1alpha1
 kind: Middleware
 metadata:
-  name: memo-api-service-rewrite
+  name: memo-api-service-vidaxl-net-rewrite
   namespace: customer-svc
 spec:
   replacePathRegex:
@@ -465,7 +465,7 @@ spec:
 apiVersion: traefik.containo.us/v1alpha1
 kind: Middleware
 metadata:
-  name: my-account-api-service-rewrite
+  name: my-account-api-service-vidaxl-net-rewrite
   namespace: customer-svc
 spec:
   replacePathRegex:
@@ -516,7 +516,7 @@ spec:
 apiVersion: traefik.containo.us/v1alpha1
 kind: Middleware
 metadata:
-  name: order-search-api-service-rewrite
+  name: order-search-api-service-vidaxl-net-rewrite
   namespace: customer-svc
 spec:
   replacePathRegex:
@@ -567,7 +567,7 @@ spec:
 apiVersion: traefik.containo.us/v1alpha1
 kind: Middleware
 metadata:
-  name: order-service-rewrite
+  name: order-service-vidaxl-net-rewrite
   namespace: customer-svc
 spec:
   replacePathRegex:
@@ -618,7 +618,7 @@ spec:
 apiVersion: traefik.containo.us/v1alpha1
 kind: Middleware
 metadata:
-  name: order-status-tracking-service-rewrite
+  name: order-status-tracking-service-vidaxl-net-rewrite
   namespace: customer-svc
 spec:
   replacePathRegex:
@@ -669,7 +669,7 @@ spec:
 apiVersion: traefik.containo.us/v1alpha1
 kind: Middleware
 metadata:
-  name: quality-pictures-service-rewrite
+  name: quality-pictures-service-vidaxl-net-rewrite
   namespace: customer-svc
 spec:
   replacePathRegex:
@@ -720,7 +720,7 @@ spec:
 apiVersion: traefik.containo.us/v1alpha1
 kind: Middleware
 metadata:
-  name: jira-service-rewrite
+  name: jira-service-vidaxl-net-rewrite
   namespace: customer-svc
 spec:
   replacePathRegex:
@@ -772,7 +772,7 @@ spec:
 apiVersion: traefik.containo.us/v1alpha1
 kind: Middleware
 metadata:
-  name: sap-service-rewrite
+  name: sap-service-vidaxl-net-rewrite
   namespace: customer-svc
 spec:
   replacePathRegex:
@@ -823,7 +823,7 @@ spec:
 apiVersion: traefik.containo.us/v1alpha1
 kind: Middleware
 metadata:
-  name: tracking-service-rewrite
+  name: tracking-service-vidaxl-net-rewrite
   namespace: customer-svc
 spec:
   replacePathRegex:
@@ -874,7 +874,7 @@ spec:
 apiVersion: traefik.containo.us/v1alpha1
 kind: Middleware
 metadata:
-  name: user-data-couchbase-service-rewrite
+  name: user-data-couchbase-service-vidaxl-net-rewrite
   namespace: customer-svc
 spec:
   replacePathRegex:
