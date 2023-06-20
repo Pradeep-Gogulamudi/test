@@ -16,7 +16,7 @@ spec:
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
-  name: auth-api-service-http
+  name: auth-api-service-vidaxl-net-http
   namespace: customer-svc
 spec:
   entryPoints:
@@ -33,7 +33,7 @@ spec:
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
-  name: auth-api-service-https
+  name: auth-api-service-vidaxl-net-https
   namespace: customer-svc
 spec:
   entryPoints:
@@ -67,7 +67,7 @@ spec:
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
-  name: chatbot-service-http
+  name: chatbot-service-vidaxl-net-http
   namespace: customer-svc
 spec:
   entryPoints:
@@ -84,7 +84,7 @@ spec:
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
-  name: chatbot-service-https
+  name: chatbot-service-vidaxl-net-https
   namespace: customer-svc
 spec:
   entryPoints:
@@ -118,7 +118,7 @@ spec:
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
-  name: cs-documents-search-service-http
+  name: cs-documents-search-service-vidaxl-net-http
   namespace: customer-svc
 spec:
   entryPoints:
@@ -135,7 +135,7 @@ spec:
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
-  name: cs-documents-search-service-https
+  name: cs-documents-search-service-vidaxl-net-https
   namespace: customer-svc
 spec:
   entryPoints:
@@ -169,7 +169,7 @@ spec:
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
-  name: cs-tracking-api-service-http
+  name: cs-tracking-api-service-vidaxl-net-http
   namespace: customer-svc
 spec:
   entryPoints:
@@ -186,7 +186,7 @@ spec:
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
-  name: cs-tracking-api-service-https
+  name: cs-tracking-api-service-vidaxl-net-https
   namespace: customer-svc
 spec:
   entryPoints:
@@ -220,7 +220,7 @@ spec:
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
-  name: elasticsearch-db-service-http
+  name: elasticsearch-db-service-vidaxl-net-http
   namespace: customer-svc
 spec:
   entryPoints:
@@ -237,7 +237,7 @@ spec:
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
-  name: elasticsearch-db-service-https
+  name: elasticsearch-db-service-vidaxl-net-https
   namespace: customer-svc
 spec:
   entryPoints:
@@ -271,7 +271,7 @@ spec:
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
-  name: es-api-service-http
+  name: es-api-service-vidaxl-net-http
   namespace: customer-svc
 spec:
   entryPoints:
@@ -288,7 +288,7 @@ spec:
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
-  name: es-api-service-https
+  name: es-api-service-vidaxl-net-https
   namespace: customer-svc
 spec:
   entryPoints:
@@ -322,7 +322,7 @@ spec:
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
-  name: fps-order-sync-service-http
+  name: fps-order-sync-service-vidaxl-net-http
   namespace: customer-svc
 spec:
   entryPoints:
@@ -339,7 +339,7 @@ spec:
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
-  name: fps-order-sync-service-https
+  name: fps-order-sync-service-vidaxl-net-https
   namespace: customer-svc
 spec:
   entryPoints:
@@ -373,7 +373,7 @@ spec:
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
-  name: memo-api-service-http
+  name: memo-api-service-vidaxl-net-http
   namespace: customer-svc
 spec:
   entryPoints:
@@ -390,7 +390,7 @@ spec:
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
-  name: memo-api-service-https
+  name: memo-api-service-vidaxl-net-https
   namespace: customer-svc
 spec:
   entryPoints:
@@ -424,7 +424,7 @@ spec:
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
-  name: my-account-api-service-http
+  name: my-account-api-service-vidaxl-net-http
   namespace: customer-svc
 spec:
   entryPoints:
@@ -441,7 +441,7 @@ spec:
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
-  name: my-account-api-service-https
+  name: my-account-api-service-vidaxl-net-https
   namespace: customer-svc
 spec:
   entryPoints:
@@ -475,7 +475,7 @@ spec:
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
-  name: order-search-api-service-http
+  name: order-search-api-service-vidaxl-net-http
   namespace: customer-svc
 spec:
   entryPoints:
@@ -492,7 +492,7 @@ spec:
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
-  name: order-search-api-service-https
+  name: order-search-api-service-vidaxl-net-https
   namespace: customer-svc
 spec:
   entryPoints:
@@ -526,7 +526,7 @@ spec:
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
-  name: order-service-http
+  name: order-service-vidaxl-net-http
   namespace: customer-svc
 spec:
   entryPoints:
@@ -543,7 +543,7 @@ spec:
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
-  name: order-service-https
+  name: order-service-vidaxl-net-https
   namespace: customer-svc
 spec:
   entryPoints:
@@ -577,7 +577,7 @@ spec:
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
-  name: order-status-tracking-service-http
+  name: order-status-tracking-service-vidaxl-net-http
   namespace: customer-svc
 spec:
   entryPoints:
@@ -594,7 +594,7 @@ spec:
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
-  name: order-status-tracking-service-https
+  name: order-status-tracking-service-vidaxl-net-https
   namespace: customer-svc
 spec:
   entryPoints:
@@ -628,7 +628,7 @@ spec:
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
-  name: quality-pictures-service-http
+  name: quality-pictures-service-vidaxl-net-http
   namespace: customer-svc
 spec:
   entryPoints:
@@ -645,7 +645,7 @@ spec:
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
-  name: quality-pictures-service-https
+  name: quality-pictures-service-vidaxl-net-https
   namespace: customer-svc
 spec:
   entryPoints:
@@ -679,7 +679,7 @@ spec:
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
-  name: jira-service-http
+  name: jira-service-vidaxl-net-http
   namespace: customer-svc
 spec:
   entryPoints:
@@ -696,7 +696,7 @@ spec:
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
-  name: jira-https
+  name: jira-service-vidaxl-net-https
   namespace: customer-svc
 spec:
   entryPoints:
@@ -731,7 +731,7 @@ spec:
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
-  name: sap-service-http
+  name: sap-service-vidaxl-net-http
   namespace: customer-svc
 spec:
   entryPoints:
@@ -748,7 +748,7 @@ spec:
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
-  name: sap-service-https
+  name: sap-service-vidaxl-net-https
   namespace: customer-svc
 spec:
   entryPoints:
@@ -782,7 +782,7 @@ spec:
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
-  name: tracking-service-http
+  name: tracking-service-vidaxl-net-http
   namespace: customer-svc
 spec:
   entryPoints:
@@ -799,7 +799,7 @@ spec:
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
-  name: tracking-service-https
+  name: tracking-service-vidaxl-net-https
   namespace: customer-svc
 spec:
   entryPoints:
@@ -833,7 +833,7 @@ spec:
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
-  name: user-data-couchbase-service-http
+  name: user-data-couchbase-service-vidaxl-net-http
   namespace: customer-svc
 spec:
   entryPoints:
@@ -850,7 +850,7 @@ spec:
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
-  name: user-data-couchbase-service-https
+  name: user-data-couchbase-service-vidaxl-net-https
   namespace: customer-svc
 spec:
   entryPoints:
