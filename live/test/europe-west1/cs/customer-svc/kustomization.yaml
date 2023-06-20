@@ -143,6 +143,9 @@ images:
 - name: cs-couchbase-db-service
   newName: gcr.io/vdxl-mgmt-01/cs-couchbase-db-service
   newTag: v0.1
+- name: cs-documents-search-service
+  newName: gcr.io/vdxl-mgmt-01/cs-documents-search-service
+  newTag: 3c13a44f52119300e6aa62cd32def86ebe0d0cdf
 - name: cs-tools-aqm
   newName: gcr.io/vdxl-mgmt-01/cs-tools-aqm
   newTag: 294aac29c5a87bb6d542f83357968c96891afea0
