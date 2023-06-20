@@ -2,10 +2,10 @@
 apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata:
-  name: customer-services-cert
+  name: customer-services-vidaxl-net-cert
   namespace: customer-svc
 spec:
-  secretName: customer-services-cert
+  secretName: customer-services-vidaxl-net-cert
   issuerRef:
     name: letsencrypt-prod
     kind: ClusterIssuer
@@ -50,7 +50,7 @@ spec:
           passHostHeader: true
           port: 80
   tls:
-    secretName: customer-services-cert
+    secretName: customer-services-vidaxl-net-cert
     options:
       name: tls13
 ---
@@ -101,7 +101,7 @@ spec:
           passHostHeader: true
           port: 80
   tls:
-    secretName: customer-services-cert
+    secretName: customer-services-vidaxl-net-cert
     options:
       name: tls13
 ---
@@ -152,7 +152,7 @@ spec:
           passHostHeader: true
           port: 80
   tls:
-    secretName: customer-services-cert
+    secretName: customer-services-vidaxl-net-cert
     options:
       name: tls13
 ---
@@ -203,7 +203,7 @@ spec:
           passHostHeader: true
           port: 80
   tls:
-    secretName: customer-services-cert
+    secretName: customer-services-vidaxl-net-cert
     options:
       name: tls13
 ---
@@ -254,7 +254,7 @@ spec:
           passHostHeader: true
           port: 80
   tls:
-    secretName: customer-services-cert
+    secretName: customer-services-vidaxl-net-cert
     options:
       name: tls13
 ---
@@ -305,7 +305,7 @@ spec:
           passHostHeader: true
           port: 80
   tls:
-    secretName: customer-services-cert
+    secretName: customer-services-vidaxl-net-cert
     options:
       name: tls13
 ---
@@ -356,7 +356,7 @@ spec:
           passHostHeader: true
           port: 80
   tls:
-    secretName: customer-services-cert
+    secretName: customer-services-vidaxl-net-cert
     options:
       name: tls13
 ---
@@ -407,7 +407,7 @@ spec:
           passHostHeader: true
           port: 80
   tls:
-    secretName: customer-services-cert
+    secretName: customer-services-vidaxl-net-cert
     options:
       name: tls13
 ---
@@ -458,7 +458,7 @@ spec:
           passHostHeader: true
           port: 80
   tls:
-    secretName: customer-services-cert
+    secretName: customer-services-vidaxl-net-cert
     options:
       name: tls13
 ---
@@ -509,7 +509,7 @@ spec:
           passHostHeader: true
           port: 80
   tls:
-    secretName: customer-services-cert
+    secretName: customer-services-vidaxl-net-cert
     options:
       name: tls13
 ---
@@ -560,7 +560,7 @@ spec:
           passHostHeader: true
           port: 80
   tls:
-    secretName: customer-services-cert
+    secretName: customer-services-vidaxl-net-cert
     options:
       name: tls13
 ---
@@ -611,7 +611,7 @@ spec:
           passHostHeader: true
           port: 80
   tls:
-    secretName: customer-services-cert
+    secretName: customer-services-vidaxl-net-cert
     options:
       name: tls13
 ---
@@ -662,7 +662,7 @@ spec:
           passHostHeader: true
           port: 80
   tls:
-    secretName: customer-services-cert
+    secretName: customer-services-vidaxl-net-cert
     options:
       name: tls13
 ---
@@ -713,7 +713,7 @@ spec:
           passHostHeader: true
           port: 80
   tls:
-    secretName: customer-services-cert
+    secretName: customer-services-vidaxl-net-cert
     options:
       name: tls13
 ---
@@ -765,7 +765,7 @@ spec:
           passHostHeader: true
           port: 80
   tls:
-    secretName: customer-services-cert
+    secretName: customer-services-vidaxl-net-cert
     options:
       name: tls13
 ---
@@ -816,7 +816,7 @@ spec:
           passHostHeader: true
           port: 80
   tls:
-    secretName: customer-services-cert
+    secretName: customer-services-vidaxl-net-cert
     options:
       name: tls13
 ---
@@ -867,7 +867,7 @@ spec:
           passHostHeader: true
           port: 80
   tls:
-    secretName: customer-services-cert
+    secretName: customer-services-vidaxl-net-cert
     options:
       name: tls13
 ---
