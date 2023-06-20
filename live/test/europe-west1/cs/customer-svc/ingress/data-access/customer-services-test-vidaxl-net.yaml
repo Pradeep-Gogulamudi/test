@@ -42,7 +42,7 @@ spec:
     - kind: Rule
       match: Host(`customer-services-test.vidaxl.net`) && PathPrefix(`/auth-api-service`)
       middlewares:
-        - name: auth-api-service-rewrite
+        - name: auth-api-service-vidaxl-net-rewrite
         - name: ipwhitelist
           namespace: default
       services:
@@ -93,7 +93,7 @@ spec:
     - kind: Rule
       match: Host(`customer-services-test.vidaxl.net`) && PathPrefix(`/chatbot-service`)
       middlewares:
-        - name: chatbot-service-rewrite
+        - name: chatbot-service-vidaxl-net-rewrite
         - name: ipwhitelist
           namespace: default
       services:
@@ -144,7 +144,7 @@ spec:
     - kind: Rule
       match: Host(`customer-services-test.vidaxl.net`) && PathPrefix(`/cs-documents-search-service`)
       middlewares:
-        - name: cs-documents-search-service-rewrite
+        - name: cs-documents-search-service-vidaxl-net-rewrite
         - name: ipwhitelist
           namespace: default
       services:
@@ -195,7 +195,7 @@ spec:
     - kind: Rule
       match: Host(`customer-services-test.vidaxl.net`) && PathPrefix(`/cs-tracking-api-service`)
       middlewares:
-        - name: cs-tracking-api-service-rewrite
+        - name: cs-tracking-api-service-vidaxl-net-rewrite
         - name: ipwhitelist
           namespace: default
       services:
@@ -246,7 +246,7 @@ spec:
     - kind: Rule
       match: Host(`customer-services-test.vidaxl.net`) && PathPrefix(`/elasticsearch-db-service`)
       middlewares:
-        - name: elasticsearch-db-service-rewrite
+        - name: elasticsearch-db-service-vidaxl-net-rewrite
         - name: ipwhitelist
           namespace: default
       services:
@@ -297,7 +297,7 @@ spec:
     - kind: Rule
       match: Host(`customer-services-test.vidaxl.net`) && PathPrefix(`/es-api-service`)
       middlewares:
-        - name: es-api-service-rewrite
+        - name: es-api-service-vidaxl-net-rewrite
         - name: ipwhitelist
           namespace: default
       services:
@@ -348,7 +348,7 @@ spec:
     - kind: Rule
       match: Host(`customer-services-test.vidaxl.net`) && PathPrefix(`/fps-order-sync-service`)
       middlewares:
-        - name: fps-order-sync-service-rewrite
+        - name: fps-order-sync-service-vidaxl-net-rewrite
         - name: ipwhitelist
           namespace: default
       services:
@@ -399,7 +399,7 @@ spec:
     - kind: Rule
       match: Host(`customer-services-test.vidaxl.net`) && PathPrefix(`/memo-api-service`)
       middlewares:
-        - name: memo-api-service-rewrite
+        - name: memo-api-service-vidaxl-net-rewrite
         - name: ipwhitelist
           namespace: default
       services:
@@ -450,7 +450,7 @@ spec:
     - kind: Rule
       match: Host(`customer-services-test.vidaxl.net`) && PathPrefix(`/my-account-api-service`)
       middlewares:
-        - name: my-account-api-service-rewrite
+        - name: my-account-api-service-vidaxl-net-rewrite
         - name: ipwhitelist
           namespace: default
       services:
@@ -501,7 +501,7 @@ spec:
     - kind: Rule
       match: Host(`customer-services-test.vidaxl.net`) && PathPrefix(`/order-search-api-service`)
       middlewares:
-        - name: order-search-api-service-rewrite
+        - name: order-search-api-service-vidaxl-net-rewrite
         - name: ipwhitelist
           namespace: default
       services:
@@ -552,7 +552,7 @@ spec:
     - kind: Rule
       match: Host(`customer-services-test.vidaxl.net`) && PathPrefix(`/order-service`)
       middlewares:
-        - name: order-service-rewrite
+        - name: order-service-vidaxl-net-rewrite
         - name: ipwhitelist
           namespace: default
       services:
@@ -603,7 +603,7 @@ spec:
     - kind: Rule
       match: Host(`customer-services-test.vidaxl.net`) && PathPrefix(`/order-status-tracking-service`)
       middlewares:
-        - name: order-status-tracking-service-rewrite
+        - name: order-status-tracking-service-vidaxl-net-rewrite
         - name: ipwhitelist
           namespace: default
       services:
@@ -654,7 +654,7 @@ spec:
     - kind: Rule
       match: Host(`customer-services-test.vidaxl.net`) && PathPrefix(`/quality-pictures-service`)
       middlewares:
-        - name: quality-pictures-service-rewrite
+        - name: quality-pictures-service-vidaxl-net-rewrite
         - name: ipwhitelist
           namespace: default
       services:
@@ -705,7 +705,7 @@ spec:
     - kind: Rule
       match: Host(`customer-services-test.vidaxl.net`) && PathPrefix(`/jira-service`)
       middlewares:
-        - name: jira-service-rewrite
+        - name: jira-service-vidaxl-net-rewrite
         - name: ipwhitelist
           namespace: default
       services:
@@ -757,7 +757,7 @@ spec:
     - kind: Rule
       match: Host(`customer-services-test.vidaxl.net`) && PathPrefix(`/sap-service`)
       middlewares:
-        - name: sap-service-rewrite
+        - name: sap-service-vidaxl-net-rewrite
         - name: ipwhitelist
           namespace: default
       services:
@@ -808,7 +808,7 @@ spec:
     - kind: Rule
       match: Host(`customer-services-test.vidaxl.net`) && PathPrefix(`/tracking-service`)
       middlewares:
-        - name: tracking-service-rewrite
+        - name: tracking-service-vidaxl-net-rewrite
         - name: ipwhitelist
           namespace: default
       services:
@@ -859,7 +859,7 @@ spec:
     - kind: Rule
       match: Host(`customer-services-test.vidaxl.net`) && PathPrefix(`/user-data-couchbase-service`)
       middlewares:
-        - name: user-data-couchbase-service-rewrite
+        - name: user-data-couchbase-service-vidaxl-net-rewrite
         - name: ipwhitelist
           namespace: default
       services:
