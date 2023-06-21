@@ -151,3 +151,21 @@ spec:
     prefixes:
       - /phpmyadmin
 ---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: esb-mirror-http
+  namespace: order-processing
+spec:
+  entryPoints:
+    - web
+  routes:
+    - kind: Rule
+      match: Host(`op-services.vidaxl.org`) && PathPrefix(`/mirror`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: esb-connector
+          passHostHeader: true
+          port: 80
