@@ -101,7 +101,7 @@ images:
   newTag: f8e4746b30fcfca7943435dabb6c5751b901a4b1
 - name: es-api-service
   newName: gcr.io/vdxl-mgmt-01/es-api-service
-  newTag: 740a3accf16880038550bacf69dca7eb5ee753c0
+  newTag: 97d17864bead69d8249848b967973a3bc8596cbb
 - name: firestore-backup
   newName: gcr.io/vdxl-mgmt-01/firestore-backup
   newTag: v0.1
