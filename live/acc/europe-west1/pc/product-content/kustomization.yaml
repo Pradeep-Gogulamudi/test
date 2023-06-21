@@ -60,7 +60,7 @@ images:
   newTag: dev-9
 - name: product-documents-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-documents-service
-  newTag: dev-7
+  newTag: dev-8
 - name: product-finder-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-finder
   newTag: dev-11
