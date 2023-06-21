@@ -199,7 +199,7 @@ images:
   newTag: 7da383dc60af2aacdd67d9c107d612f5d7cb327e
 - name: oauth-service
   newName: gcr.io/vdxl-mgmt-01/oauth-service
-  newTag: f10d7dca91dba0493d7af6c79f744eac954ec4f8
+  newTag: 73f0b34fdf7b58ac76b1ca22bc112dea80949227
 - name: old-mirakl-service
   newName: gcr.io/vdxl-mgmt-01/old-mirakl-service
   newTag: a5189b48198f88259fe701762bb50bcd1004953c
