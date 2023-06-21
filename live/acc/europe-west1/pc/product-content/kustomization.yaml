@@ -42,7 +42,7 @@ images:
   newTag: master-12
 - name: linked-products-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/linked-products-service
-  newTag: master-3
+  newTag: dev-4
 - name: middleman-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/middleman
   newTag: master-3
