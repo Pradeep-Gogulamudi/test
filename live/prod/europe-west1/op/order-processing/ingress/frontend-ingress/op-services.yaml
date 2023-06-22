@@ -163,7 +163,49 @@ spec:
     - kind: Rule
       match: Host(`op-services.vidaxl.org`) && PathPrefix(`/mirror`)
       middlewares:
-        - name: esb-mirror-rewrite
+        - name: esb-orderstatus-rewrite
+        - name: esb-invoice-rewrite
+        - name: esb-refund-rewrite
+        - name: esb-cancel-rewrite
+        - name: esb-cancelcheck-rewrite
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: esb-connector
+          passHostHeader: true
+          port: 80
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: esb-connector-http
+  namespace: order-processing
+spec:
+  entryPoints:
+    - web
+  routes:
+    - kind: Rule
+      match: Host(`op-services.vidaxl.org`) && PathPrefix(`/connector`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: esb-connector
+          passHostHeader: true
+          port: 80
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: esb-interfaces-http
+  namespace: order-processing
+spec:
+  entryPoints:
+    - web
+  routes:
+    - kind: Rule
+      match: Host(`op-services.vidaxl.org`) && PathPrefix(`/interfaces`)
+      middlewares:
         - name: ipwhitelist
           namespace: default
       services:
@@ -174,10 +216,51 @@ spec:
 apiVersion: traefik.containo.us/v1alpha1
 kind: Middleware
 metadata:
-  name: esb-mirror-rewrite
+  name: esb-orderstatus-rewrite
   namespace: order-processing
 spec:
   replacePathRegex:
-    regex: ^/mirror/1/e38d4e8d0e396fe0b2210d197fafe43e/orderstatus/sap/sap2esb2(.*)
+    regex: ^/mirror/1/509feae901b5ef520a68a1a203c30cf3/orderstatus/sap/sap(.*)
     replacement: /connector/orderstatus/sap$1
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: esb-invoice-rewrite
+  namespace: order-processing
+spec:
+  replacePathRegex:
+    regex: ^/mirror/1/509feae901b5ef520a68a1a203c30cf3/invoice/sap/sap(.*)
+    replacement: /connector/invoice/sap$1
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: esb-refund-rewrite
+  namespace: order-processing
+spec:
+  replacePathRegex:
+    regex: ^/mirror/1/509feae901b5ef520a68a1a203c30cf3/refund/sap/sap(.*)
+    replacement: /connector/refund/sap$1
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: esb-cancel-rewrite
+  namespace: order-processing
+spec:
+  replacePathRegex:
+    regex: ^/mirror/1/a365118a9a58e156a87b13c372e5c448/sap/sapcancel/orderservice(.*)
+    replacement: /interfaces/sap/sapcancel$1
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: esb-cancelcheck-rewrite
+  namespace: order-processing
+spec:
+  replacePathRegex:
+    regex: ^/mirror/1/a365118a9a58e156a87b13c372e5c448/sap/sapcancelcheck/orderservice(.*)
+    replacement: /interfaces/sap/sapcancelcheck$1
+
 
