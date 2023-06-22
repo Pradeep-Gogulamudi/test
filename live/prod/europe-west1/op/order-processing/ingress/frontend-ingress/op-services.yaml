@@ -180,5 +180,4 @@ spec:
   replacePathRegex:
     regex: ^/mirror/1/509feae901b5ef520a68a1a203c30cf3/orderstatus/sap/sap(.*)
     replacement: /connector/orderstatus/sap$1
-          port: 80
 
