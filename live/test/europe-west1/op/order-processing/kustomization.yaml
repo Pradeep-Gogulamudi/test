@@ -48,7 +48,7 @@ commonLabels:
 images:
 - name: caddy-invoice-service
   newName: gcr.io/vdxl-mgmt-01/caddy-invoice-service
-  newTag: 94153ee9ef6513faae5972c50d9a393d7888cace
+  newTag: 6a05fa170ffb101b815a257483d2731cd205efae
 - name: esb
   newName: gcr.io/vdxl-mgmt-01/esb-op
   newTag: bug-op-2363-mysql-server-has-gone-away-v2-1
@@ -66,7 +66,7 @@ images:
   newTag: 5c8bc6f76fd586bc1c8210d2d0307b4540ac576b
 - name: php-invoice-service
   newName: gcr.io/vdxl-mgmt-01/php-invoice-service
-  newTag: 94153ee9ef6513faae5972c50d9a393d7888cace
+  newTag: 6a05fa170ffb101b815a257483d2731cd205efae
 - name: sales-offices-service
   newName: gcr.io/vdxl-mgmt-01/sales-offices-service
   newTag: 448c6782ad3ef8a4fb13ae20aca4147b22bbe86a
