@@ -45,7 +45,13 @@ spec:
           volumeMounts:
             - mountPath: /var/www/html/sites/default/files
               name: productcmsfiles
+            - name: config
+              mountPath: /environments
+              readOnly: true
       volumes:
+         - name: config
+           secret:
+             secretName: cms-service-config
          - name: productcmsfiles
            persistentVolumeClaim:
             claimName: productcmsfiles
