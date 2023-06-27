@@ -24,10 +24,10 @@ commonLabels:
 images:
 - name: cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/cms
-  newTag: dev-247
+  newTag: cts-dev-1
 - name: drupal
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/cms
-  newTag: dev-247
+  newTag: cts-dev-1
 - name: drupal-external
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/cms
   newTag: dev-247
