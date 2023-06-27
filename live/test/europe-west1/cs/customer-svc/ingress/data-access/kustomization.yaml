@@ -4,4 +4,4 @@ kind: Kustomization
 resources:
 - data-access-ingress.yaml
 - customer-services-test.yaml
-- customer-services-test-vidaxl-net.yaml
+- cs-services-test-vidaxl-net.yaml

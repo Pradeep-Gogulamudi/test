@@ -9,9 +9,9 @@ spec:
   issuerRef:
     name: letsencrypt-prod
     kind: ClusterIssuer
-  commonName: customer-services-test.vidaxl.net
+  commonName: cs-services-test.vidaxl.net
   dnsNames:
-    - customer-services-test.vidaxl.net
+    - cs-services-test.vidaxl.net
 ---
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
@@ -23,7 +23,7 @@ spec:
     - web
   routes:
     - kind: Rule
-      match: Host(`customer-services-test.vidaxl.net`) && PathPrefix(`/auth-api-service`)
+      match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/auth-api-service`)
       middlewares:
         - name: https-only
           namespace: default
@@ -40,7 +40,7 @@ spec:
     - websecure
   routes:
     - kind: Rule
-      match: Host(`customer-services-test.vidaxl.net`) && PathPrefix(`/auth-api-service`)
+      match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/auth-api-service`)
       middlewares:
         - name: auth-api-service-vidaxl-net-rewrite
         - name: ipwhitelist
@@ -74,7 +74,7 @@ spec:
     - web
   routes:
     - kind: Rule
-      match: Host(`customer-services-test.vidaxl.net`) && PathPrefix(`/chatbot-service`)
+      match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/chatbot-service`)
       middlewares:
         - name: https-only
           namespace: default
@@ -91,7 +91,7 @@ spec:
     - websecure
   routes:
     - kind: Rule
-      match: Host(`customer-services-test.vidaxl.net`) && PathPrefix(`/chatbot-service`)
+      match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/chatbot-service`)
       middlewares:
         - name: chatbot-service-vidaxl-net-rewrite
         - name: ipwhitelist
@@ -125,7 +125,7 @@ spec:
     - web
   routes:
     - kind: Rule
-      match: Host(`customer-services-test.vidaxl.net`) && PathPrefix(`/cs-documents-search-service`)
+      match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/cs-documents-search-service`)
       middlewares:
         - name: https-only
           namespace: default
@@ -142,7 +142,7 @@ spec:
     - websecure
   routes:
     - kind: Rule
-      match: Host(`customer-services-test.vidaxl.net`) && PathPrefix(`/cs-documents-search-service`)
+      match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/cs-documents-search-service`)
       middlewares:
         - name: cs-documents-search-service-vidaxl-net-rewrite
         - name: ipwhitelist
@@ -176,7 +176,7 @@ spec:
     - web
   routes:
     - kind: Rule
-      match: Host(`customer-services-test.vidaxl.net`) && PathPrefix(`/cs-tracking-api-service`)
+      match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/cs-tracking-api-service`)
       middlewares:
         - name: https-only
           namespace: default
@@ -193,7 +193,7 @@ spec:
     - websecure
   routes:
     - kind: Rule
-      match: Host(`customer-services-test.vidaxl.net`) && PathPrefix(`/cs-tracking-api-service`)
+      match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/cs-tracking-api-service`)
       middlewares:
         - name: cs-tracking-api-service-vidaxl-net-rewrite
         - name: ipwhitelist
@@ -227,7 +227,7 @@ spec:
     - web
   routes:
     - kind: Rule
-      match: Host(`customer-services-test.vidaxl.net`) && PathPrefix(`/elasticsearch-db-service`)
+      match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/elasticsearch-db-service`)
       middlewares:
         - name: https-only
           namespace: default
@@ -244,7 +244,7 @@ spec:
     - websecure
   routes:
     - kind: Rule
-      match: Host(`customer-services-test.vidaxl.net`) && PathPrefix(`/elasticsearch-db-service`)
+      match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/elasticsearch-db-service`)
       middlewares:
         - name: elasticsearch-db-service-vidaxl-net-rewrite
         - name: ipwhitelist
@@ -278,7 +278,7 @@ spec:
     - web
   routes:
     - kind: Rule
-      match: Host(`customer-services-test.vidaxl.net`) && PathPrefix(`/es-api-service`)
+      match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/es-api-service`)
       middlewares:
         - name: https-only
           namespace: default
@@ -295,7 +295,7 @@ spec:
     - websecure
   routes:
     - kind: Rule
-      match: Host(`customer-services-test.vidaxl.net`) && PathPrefix(`/es-api-service`)
+      match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/es-api-service`)
       middlewares:
         - name: es-api-service-vidaxl-net-rewrite
         - name: ipwhitelist
@@ -329,7 +329,7 @@ spec:
     - web
   routes:
     - kind: Rule
-      match: Host(`customer-services-test.vidaxl.net`) && PathPrefix(`/fps-order-sync-service`)
+      match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/fps-order-sync-service`)
       middlewares:
         - name: https-only
           namespace: default
@@ -346,7 +346,7 @@ spec:
     - websecure
   routes:
     - kind: Rule
-      match: Host(`customer-services-test.vidaxl.net`) && PathPrefix(`/fps-order-sync-service`)
+      match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/fps-order-sync-service`)
       middlewares:
         - name: fps-order-sync-service-vidaxl-net-rewrite
         - name: ipwhitelist
@@ -380,7 +380,7 @@ spec:
     - web
   routes:
     - kind: Rule
-      match: Host(`customer-services-test.vidaxl.net`) && PathPrefix(`/memo-api-service`)
+      match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/memo-api-service`)
       middlewares:
         - name: https-only
           namespace: default
@@ -397,7 +397,7 @@ spec:
     - websecure
   routes:
     - kind: Rule
-      match: Host(`customer-services-test.vidaxl.net`) && PathPrefix(`/memo-api-service`)
+      match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/memo-api-service`)
       middlewares:
         - name: memo-api-service-vidaxl-net-rewrite
         - name: ipwhitelist
@@ -431,7 +431,7 @@ spec:
     - web
   routes:
     - kind: Rule
-      match: Host(`customer-services-test.vidaxl.net`) && PathPrefix(`/my-account-api-service`)
+      match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/my-account-api-service`)
       middlewares:
         - name: https-only
           namespace: default
@@ -448,7 +448,7 @@ spec:
     - websecure
   routes:
     - kind: Rule
-      match: Host(`customer-services-test.vidaxl.net`) && PathPrefix(`/my-account-api-service`)
+      match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/my-account-api-service`)
       middlewares:
         - name: my-account-api-service-vidaxl-net-rewrite
         - name: ipwhitelist
@@ -482,7 +482,7 @@ spec:
     - web
   routes:
     - kind: Rule
-      match: Host(`customer-services-test.vidaxl.net`) && PathPrefix(`/order-search-api-service`)
+      match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/order-search-api-service`)
       middlewares:
         - name: https-only
           namespace: default
@@ -499,7 +499,7 @@ spec:
     - websecure
   routes:
     - kind: Rule
-      match: Host(`customer-services-test.vidaxl.net`) && PathPrefix(`/order-search-api-service`)
+      match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/order-search-api-service`)
       middlewares:
         - name: order-search-api-service-vidaxl-net-rewrite
         - name: ipwhitelist
@@ -533,7 +533,7 @@ spec:
     - web
   routes:
     - kind: Rule
-      match: Host(`customer-services-test.vidaxl.net`) && PathPrefix(`/order-service`)
+      match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/order-service`)
       middlewares:
         - name: https-only
           namespace: default
@@ -550,7 +550,7 @@ spec:
     - websecure
   routes:
     - kind: Rule
-      match: Host(`customer-services-test.vidaxl.net`) && PathPrefix(`/order-service`)
+      match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/order-service`)
       middlewares:
         - name: order-service-vidaxl-net-rewrite
         - name: ipwhitelist
@@ -584,7 +584,7 @@ spec:
     - web
   routes:
     - kind: Rule
-      match: Host(`customer-services-test.vidaxl.net`) && PathPrefix(`/order-status-tracking-service`)
+      match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/order-status-tracking-service`)
       middlewares:
         - name: https-only
           namespace: default
@@ -601,7 +601,7 @@ spec:
     - websecure
   routes:
     - kind: Rule
-      match: Host(`customer-services-test.vidaxl.net`) && PathPrefix(`/order-status-tracking-service`)
+      match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/order-status-tracking-service`)
       middlewares:
         - name: order-status-tracking-service-vidaxl-net-rewrite
         - name: ipwhitelist
@@ -635,7 +635,7 @@ spec:
     - web
   routes:
     - kind: Rule
-      match: Host(`customer-services-test.vidaxl.net`) && PathPrefix(`/quality-pictures-service`)
+      match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/quality-pictures-service`)
       middlewares:
         - name: https-only
           namespace: default
@@ -652,7 +652,7 @@ spec:
     - websecure
   routes:
     - kind: Rule
-      match: Host(`customer-services-test.vidaxl.net`) && PathPrefix(`/quality-pictures-service`)
+      match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/quality-pictures-service`)
       middlewares:
         - name: quality-pictures-service-vidaxl-net-rewrite
         - name: ipwhitelist
@@ -686,7 +686,7 @@ spec:
     - web
   routes:
     - kind: Rule
-      match: Host(`customer-services-test.vidaxl.net`) && PathPrefix(`/jira-service`)
+      match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/jira-service`)
       middlewares:
         - name: https-only
           namespace: default
@@ -703,7 +703,7 @@ spec:
     - websecure
   routes:
     - kind: Rule
-      match: Host(`customer-services-test.vidaxl.net`) && PathPrefix(`/jira-service`)
+      match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/jira-service`)
       middlewares:
         - name: jira-service-vidaxl-net-rewrite
         - name: ipwhitelist
@@ -738,7 +738,7 @@ spec:
     - web
   routes:
     - kind: Rule
-      match: Host(`customer-services-test.vidaxl.net`) && PathPrefix(`/sap-service`)
+      match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/sap-service`)
       middlewares:
         - name: https-only
           namespace: default
@@ -755,7 +755,7 @@ spec:
     - websecure
   routes:
     - kind: Rule
-      match: Host(`customer-services-test.vidaxl.net`) && PathPrefix(`/sap-service`)
+      match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/sap-service`)
       middlewares:
         - name: sap-service-vidaxl-net-rewrite
         - name: ipwhitelist
@@ -789,7 +789,7 @@ spec:
     - web
   routes:
     - kind: Rule
-      match: Host(`customer-services-test.vidaxl.net`) && PathPrefix(`/tracking-service`)
+      match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/tracking-service`)
       middlewares:
         - name: https-only
           namespace: default
@@ -806,7 +806,7 @@ spec:
     - websecure
   routes:
     - kind: Rule
-      match: Host(`customer-services-test.vidaxl.net`) && PathPrefix(`/tracking-service`)
+      match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/tracking-service`)
       middlewares:
         - name: tracking-service-vidaxl-net-rewrite
         - name: ipwhitelist
@@ -840,7 +840,7 @@ spec:
     - web
   routes:
     - kind: Rule
-      match: Host(`customer-services-test.vidaxl.net`) && PathPrefix(`/user-data-couchbase-service`)
+      match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/user-data-couchbase-service`)
       middlewares:
         - name: https-only
           namespace: default
@@ -857,7 +857,7 @@ spec:
     - websecure
   routes:
     - kind: Rule
-      match: Host(`customer-services-test.vidaxl.net`) && PathPrefix(`/user-data-couchbase-service`)
+      match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/user-data-couchbase-service`)
       middlewares:
         - name: user-data-couchbase-service-vidaxl-net-rewrite
         - name: ipwhitelist
