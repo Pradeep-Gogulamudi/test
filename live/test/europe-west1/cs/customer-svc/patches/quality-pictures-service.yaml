@@ -11,9 +11,6 @@ spec:
             - name: config
               mountPath: "/app/config/test.json"
               subPath: test.json
-            - name: gcs-key
-              mountPath: "/app/config/gcs-key.json"
-              subPath: gcs-key.json
       volumes:
         - name: config
           secret: 
