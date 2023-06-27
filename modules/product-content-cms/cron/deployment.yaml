@@ -46,7 +46,7 @@ spec:
             - mountPath: /var/www/html/sites/default/files
               name: productcmsfiles
             - name: config
-              mountPath: /environments
+              mountPath: /var/www/html/sites/default/environments
               readOnly: true
       volumes:
          - name: config
