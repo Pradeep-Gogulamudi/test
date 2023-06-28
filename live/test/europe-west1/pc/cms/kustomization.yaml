@@ -10,7 +10,7 @@ patches:
   - path: patches/sa-patch.yaml
     target:
       kind: ServiceAccount
-      name: product-content-cms
+      name: pc-cms
   - path: patches/csql-proxy-cms.yaml
     target:
       kind: Deployment
