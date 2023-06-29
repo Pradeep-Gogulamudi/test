@@ -55,3 +55,17 @@ spec:
                 secretKeyRef:
                   name: esb
                   key: PHINX_DB_USER
+              volumeMounts:
+                - name: sap-crt
+                  mountPath: "/etc/ssl/certs/sap-cert.pem"
+                  subPath: sap-cert.pem
+                - name: sap-rootcrt
+                  mountPath: "/etc/ssl/certs/sap-rootcert.pem"
+                  subPath: sap-rootcert.pem
+      volumes:
+        - name: sap-crt
+          secret:
+            secretName: sap-crt
+        - name: sap-rootcrt
+          secret:
+            secretName: sap-rootcrt
