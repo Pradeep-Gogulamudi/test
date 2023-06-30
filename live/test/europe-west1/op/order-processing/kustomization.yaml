@@ -39,6 +39,10 @@ patches:
   target:
     kind: Deployment
     name: esb
+- path: patches/esb-gui.yaml
+  target:
+    kind: Deployment
+    name: esb-gui
 
 commonLabels:
   domain: order-processing
