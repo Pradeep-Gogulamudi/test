@@ -9,7 +9,6 @@ resources:
   - traefik.yaml
   - external-secrets.yaml
   - product-content.yaml
-  - cms.yaml
 patches:
   - target:
       kind: Application

@@ -5,7 +5,7 @@ metadata:
     app: cron
   name: cron
 spec:
-  replicas: 1
+  replicas: 4
   selector:
     matchLabels: *labels
   template:
@@ -25,14 +25,14 @@ spec:
           livenessProbe:
             httpGet:
               port: 80
-              path: /user
+              path: /
             initialDelaySeconds: 30
             periodSeconds: 30
             timeoutSeconds: 5
           readinessProbe:
             httpGet:
               port: 80
-              path: /user
+              path: /
             initialDelaySeconds: 15
             periodSeconds: 30
             timeoutSeconds: 5
@@ -45,13 +45,7 @@ spec:
           volumeMounts:
             - mountPath: /var/www/html/sites/default/files
               name: productcmsfiles
-            - name: config
-              mountPath: /var/www/html/sites/default/environments
-              readOnly: true
       volumes:
-         - name: config
-           secret:
-             secretName: cms-service-config
          - name: productcmsfiles
            persistentVolumeClaim:
             claimName: productcmsfiles

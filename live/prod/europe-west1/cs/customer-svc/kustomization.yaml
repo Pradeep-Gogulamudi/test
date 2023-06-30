@@ -127,7 +127,7 @@ images:
   newTag: 99e1e01b4bd25fc07106ba2fd2c11542e0d63206
 - name: nexus-portal
   newName: gcr.io/vdxl-mgmt-01/nexus-portal
-  newTag: prod-6717f6309059f2aa98c5394429590965544c95e8
+  newTag: prod-76affac7c29b761baf5c7d8228a73a61c856c3b7
 - name: nexus-service
   newName: gcr.io/vdxl-mgmt-01/nexus-service
   newTag: 41f7f4e8d069521a5a37052ce036970dc64b7539
@@ -160,7 +160,7 @@ images:
   newTag: ec56970df084cc161c62ae93c2831a7d462a2fe0
 - name: tracking-portal
   newName: gcr.io/vdxl-mgmt-01/tracking-portal
-  newTag: 4238a8468bfbaf7e84cc15cae4a1d1da36a34663
+  newTag: c190a369497a525c06cfca0bcacafd1a27f15608
 - name: user-data-couchbase-service
   newName: gcr.io/vdxl-mgmt-01/user-data-couchbase-service
   newTag: 9913796098be7580a1c3af050a111a62237563d5

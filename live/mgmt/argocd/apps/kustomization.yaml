@@ -7,5 +7,6 @@ resources:
   - traefik-internal.yaml
   - external-secrets.yaml
   - eso-secrets.yaml
+  # - prometheus.yaml
 
 namespace: argocd

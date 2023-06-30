@@ -1,0 +1,67 @@
+groups:
+  - name: cert-manager
+    rules:
+      - alert: CertTooOld
+        expr: (certmanager_certificate_expiration_timestamp_seconds - time() )/ 86400 < 30 or absent(certmanager_certificate_expiration_timestamp_seconds)
+        for: 24h
+        labels:
+          severity: warning
+        annotations:
+          summary: "Cert manager not renewed cert at the right time."
+          description:
+            "The cert {{ $labels.namespace }}/{{ $labels.name }} is {{ $value }} days away from expiry. \
+            This is below 30 and should have been renewed automatically."
+  - name: traefik
+    rules:
+      - alert: TraefikHighHttp5xxErrorRateService
+        expr: sum(rate(traefik_service_requests_total{code=~"5.*"}[3m])) by (service) / sum(rate(traefik_service_requests_total[3m])) by (service) * 100 > 5
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Traefik high HTTP 5xx error rate for {{ $labels.service}}"
+          description: "Traefik service 5xx error rate is above 5%\n  VALUE = {{ $value }}\n  LABELS: {{ $labels }}"
+      - alert: TraefikHighHttp5xxErrorRateService
+        expr: sum(rate(traefik_service_requests_total{code=~"5.*"}[3m])) by (service) / sum(rate(traefik_service_requests_total[3m])) by (service) * 100 > 50
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Traefik high HTTP 5xx error rate for {{ $labels.service}}"
+          description: "Traefik service 5xx error rate is above 50%\n  VALUE = {{ $value }}\n  LABELS: {{ $labels }}"
+      - alert: TraefikDropInRequests
+        expr: sum(rate(traefik_entrypoint_requests_total[5m])) by (service) / sum(rate(traefik_entrypoint_requests_total[1h])) by (service) < 0.5
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Traefik has lost 50% of its requests compared to average"
+          description: "Traefik request total is %0% less than the rolling average of 5m vs 1h. Something is likely seriously broken"
+  - name: solr
+    rules:
+      - alert: SolrJVMFull
+        expr: solr_metrics_jvm_memory_heap_bytes{item="used"} / 1024 / 1024 / 1024 > 11
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Solr JVM has been at 11GB heap (out of 12) for >5m and not cleared"
+          description: "Solr java vm has not done GC for some time - heap size >11gb out of 12gb max"
+  - name: varnish
+    rules:
+      - alert: VarnishUp
+        expr: varnish_up < 1
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Varnish {{ $labels.instance }} is down"
+          description: "Varnish uptime metric for {{ $labels.instance }} is no longer reporting uptime - investigation required."
+      - alert: VarnishCacheLow
+        expr: avg(rate(varnish_main_cache_hit[5m]) / rate(varnish_main_client_req[5m])) < 0.1
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Varnish {{ $labels.instance }} cache is < 10%"
+          description: "Varnish cache for {{ $labels.instance }} is lower than 10% and normally is 30%. Requires investigation."

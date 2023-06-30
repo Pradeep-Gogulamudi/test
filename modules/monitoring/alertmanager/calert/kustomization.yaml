@@ -1,0 +1,21 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - deployment.yaml
+  - svc.yaml
+
+configMapGenerator:
+  - name: am-gchat-config
+    namespace: monitoring
+    behavior: create
+    files:
+      - config.toml
+  - name: am-gchat-tmpl
+    namespace: monitoring
+    behavior: create
+    files:
+      - message.tmpl
+
+generatorOptions:
+  disableNameSuffixHash: true

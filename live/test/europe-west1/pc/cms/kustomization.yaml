@@ -2,19 +2,19 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
 resources:
-- ../../../../../modules/product-content-cms
-- secrets
-- pv.yaml
+  - ../../../../../modules/product-content-cms
+  - secrets
+  - pv.yaml
 
 patches:
-- path: patches/sa-patch.yaml
-  target:
-    kind: ServiceAccount
-    name: pc-cms
-- path: patches/csql-proxy-cms.yaml
-  target:
-    kind: Deployment
-    name: csql-proxy-cms
+  - path: patches/sa-patch.yaml
+    target:
+      kind: ServiceAccount
+      name: product-content
+  - path: patches/csql-proxy-cms.yaml
+    target:
+      kind: Deployment
+      name: csql-proxy-cms
 
 commonLabels:
   domain: product-content
@@ -22,12 +22,15 @@ commonLabels:
   region: europe-west1
 
 images:
-- name: cron
-  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/cms
-  newTag: dev-248
-- name: drupal
-  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/cms
-  newTag: dev-248
-- name: gce-proxy
-  newName: gcr.io/cloudsql-docker/gce-proxy
-  newTag: 1.33.7
+  - name: drupal
+    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/cms
+    newTag: dev-244
+  - name: cron
+    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/cms
+    newTag: dev-244
+  - name: drupal-external
+    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/cms
+    newTag: dev-244
+  - name: gce-proxy
+    newName: gcr.io/cloudsql-docker/gce-proxy
+    newTag: 1.33.7

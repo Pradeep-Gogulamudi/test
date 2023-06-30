@@ -65,3 +65,4 @@ spec:
               memory: 256Mi
       nodeSelector:
         node_pool: esb
+
