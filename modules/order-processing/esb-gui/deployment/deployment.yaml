@@ -64,5 +64,4 @@ spec:
               cpu: 150m
               memory: 256Mi
       nodeSelector:
-        node_pool: esb-gui
-
+        node_pool: esb
