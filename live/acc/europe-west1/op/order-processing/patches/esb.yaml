@@ -65,7 +65,8 @@ spec:
       volumes:
         - name: sap-crt
           secret:
-            secretName: sap-crt
+            secretName: esb
         - name: sap-rootcrt
           secret:
-            secretName: sap-rootcrt
+            secretName: esb
+
