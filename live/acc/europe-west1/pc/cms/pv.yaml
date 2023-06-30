@@ -1,0 +1,31 @@
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: productcmsfiles
+spec:
+  storageClassName: ""
+  capacity:
+    storage: 1Ti
+  accessModes:
+    - ReadWriteMany
+  persistentVolumeReclaimPolicy: Retain
+  volumeMode: Filesystem
+  csi:
+    driver: filestore.csi.storage.gke.io
+    volumeHandle: "modeInstance/europe-west1-b/acc-product-content-filestore/acc_images"
+    volumeAttributes:
+      ip: 10.2.9.50
+      volume: test_images
+---
+kind: PersistentVolumeClaim
+apiVersion: v1
+metadata:
+  name: productcmsfiles
+spec:
+  accessModes:
+    - ReadWriteMany
+  storageClassName: ""
+  volumeName: productcmsfiles
+  resources:
+    requests:
+      storage: 1Ti
