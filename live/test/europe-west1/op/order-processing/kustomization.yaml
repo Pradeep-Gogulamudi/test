@@ -17,6 +17,7 @@ resources:
 - listener-02
 - transformer
 - transformer-02
+- esb-gui
 
 patches:
 - path: patches/sa-patch.yaml
