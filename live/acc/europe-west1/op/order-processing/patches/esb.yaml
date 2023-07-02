@@ -57,12 +57,12 @@ spec:
                   key: PHINX_DB_USER
           volumeMounts:
             - name: sap-crt
-              mountPath: "/usr/local/share/ca-certificates/sapcert.pem"
-              subPath: sapcert.pem
+              mountPath: "/usr/local/share/ca-certificates/sapcert.crt"
+              subPath: sapcert.crt
               readOnly: false
             - name: sap-rootcrt
-              mountPath: "/usr/local/share/ca-certificates/saprootcert.pem"
-              subPath: saprootcert.pem
+              mountPath: "/usr/local/share/ca-certificates/saprootcert.crt"
+              subPath: saprootcert.crt
               readOnly: false
       volumes:
         - name: sap-crt
