@@ -67,10 +67,8 @@ spec:
       volumes:
         - name: sap-crt
           secret:
-            defaultMode: 0777
-            secretName: sap-crt
+            secretName: esb
         - name: sap-rootcrt
           secret:
-            defaultMode: 0777
-            secretName: sap-rootcrt
+            secretName: esb
 
