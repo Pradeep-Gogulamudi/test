@@ -58,11 +58,11 @@ spec:
           volumeMounts:
             - name: sap-crt
               mountPath: "/etc/ssl/certs/sap-cert.pem"
-              subPath: sap-cert.pem
+              #subPath: sap-cert.pem
               readOnly: false
             - name: sap-rootcrt
               mountPath: "/etc/ssl/certs/sap-rootcert.pem"
-              subPath: sap-rootcert.pem
+              #subPath: sap-rootcert.pem
               readOnly: false
       volumes:
         - name: sap-crt
