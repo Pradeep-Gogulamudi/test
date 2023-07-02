@@ -60,15 +60,15 @@ spec:
               mountPath: "/usr/local/share/ca-certificates/sapcert.crt"
               subPath: sapcert.crt
               readOnly: false
-            - name: sap-rootcrt
-              mountPath: "/usr/local/share/ca-certificates/saprootcert.crt"
-              subPath: saprootcert.crt
-              readOnly: false
+            #- name: sap-rootcrt
+            #  mountPath: "/usr/local/share/ca-certificates/saprootcert.crt"
+             # subPath: saprootcert.crt
+             # readOnly: false
       volumes:
         - name: sap-crt
           secret:
             secretName: esb
-        - name: sap-rootcrt
-          secret:
-            secretName: esb
+       # - name: sap-rootcrt
+        #  secret:
+         #   secretName: esb
 
