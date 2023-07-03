@@ -43,7 +43,7 @@ spec:
             - name: elasticsearch
               env:
                 - name: ES_JAVA_OPTS
-                  value: -Xms1g -Xmx1g
+                  value: -Xms1g -Xmx2g
               resources:
                 requests:
                   cpu: 1
@@ -84,7 +84,7 @@ spec:
             - name: elasticsearch
               env:
                 - name: ES_JAVA_OPTS
-                  value: -Xms1g -Xmx1g
+                  value: -Xms1g -Xmx2g
               resources:
                 requests:
                   cpu: 1
