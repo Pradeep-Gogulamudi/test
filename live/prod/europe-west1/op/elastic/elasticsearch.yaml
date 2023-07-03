@@ -38,13 +38,13 @@ spec:
             - name: elasticsearch
               env:
                 - name: ES_JAVA_OPTS
-                  value: -Xms1g -Xmx1g
+                  value: -Xms2g -Xmx2g
               resources:
                 requests:
-                  cpu: 1
-                  memory: 2Gi
+                  cpu: 2
+                  memory: 4Gi
                 limits:
-                  cpu: 1
+                  cpu: 2
                   memory: 4Gi
     - name: prod-data
       count: 2
@@ -71,11 +71,11 @@ spec:
             - name: elasticsearch
               env:
                 - name: ES_JAVA_OPTS
-                  value: -Xms1g -Xmx1g
+                  value: -Xms2g -Xmx2g
               resources:
                 requests:
-                  cpu: 1
-                  memory: 2Gi
+                  cpu: 2
+                  memory: 4Gi
                 limits:
-                  cpu: 1
+                  cpu: 2
                   memory: 4Gi
