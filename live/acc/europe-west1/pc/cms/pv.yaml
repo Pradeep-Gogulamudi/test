@@ -14,8 +14,8 @@ spec:
     driver: filestore.csi.storage.gke.io
     volumeHandle: "modeInstance/europe-west1-b/acc-product-content-filestore/acc_images"
     volumeAttributes:
-      ip: 10.2.9.50
-      volume: test_images
+      ip: 10.2.9.58
+      volume: acc_images
 ---
 kind: PersistentVolumeClaim
 apiVersion: v1
