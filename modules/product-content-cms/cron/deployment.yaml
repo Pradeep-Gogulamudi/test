@@ -22,20 +22,21 @@ spec:
               memory: 256Mi
           ports:
             - containerPort: 80
-          livenessProbe:
-            httpGet:
-              port: 80
-              path: /user
-            initialDelaySeconds: 30
-            periodSeconds: 30
-            timeoutSeconds: 5
-          readinessProbe:
-            httpGet:
-              port: 80
-              path: /user
-            initialDelaySeconds: 15
-            periodSeconds: 30
-            timeoutSeconds: 5
+          # NOTE: All endpoints return 503
+          # livenessProbe:
+          #   httpGet:
+          #     port: 80
+          #     path: /user
+          #   initialDelaySeconds: 30
+          #   periodSeconds: 30
+          #   timeoutSeconds: 5
+          # readinessProbe:
+          #   httpGet:
+          #     port: 80
+          #     path: /user
+          #   initialDelaySeconds: 15
+          #   periodSeconds: 30
+          #   timeoutSeconds: 5
           env:
             - name: STACK_ENV
               valueFrom:
