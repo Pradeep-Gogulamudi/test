@@ -42,21 +42,20 @@ spec:
               memory: 256Mi
           ports:
             - containerPort: 80
-          # NOTE: All endpoints return 503
-          # livenessProbe:
-          #   httpGet:
-          #     port: 80
-          #     path: /user
-          #   initialDelaySeconds: 30
-          #   periodSeconds: 30
-          #   timeoutSeconds: 5
-          # readinessProbe:
-          #   httpGet:
-          #     port: 80
-          #     path: /user
-          #   initialDelaySeconds: 15
-          #   periodSeconds: 30
-          #   timeoutSeconds: 5
+          livenessProbe:
+            httpGet:
+              port: 80
+              path: /woger_import_products/monitor
+            initialDelaySeconds: 30
+            periodSeconds: 30
+            timeoutSeconds: 5
+          readinessProbe:
+            httpGet:
+              port: 80
+              path: /woger_import_products/monitor
+            initialDelaySeconds: 15
+            periodSeconds: 30
+            timeoutSeconds: 5
           env:
             - name: STACK_ENV
               valueFrom:
