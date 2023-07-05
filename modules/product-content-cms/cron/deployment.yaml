@@ -12,6 +12,7 @@ spec:
     metadata:
       labels: *labels
     spec:
+      serviceAccountName: pc-cms
       containers:
         - name: csql-proxy-cms
           image: gce-proxy
