@@ -7,6 +7,6 @@ metadata:
 spec:
   ports:
     - name: image-api
-      port: 80
+      port: 9009
       targetPort: 9009
   selector: *labels
