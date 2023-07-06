@@ -32,7 +32,7 @@ spec:
       services:
         - name: image-api
           passHostHeader: true
-          port: 80
+          port: 9009
     - kind: Rule
       match: Host(`pc-services-acc.vidaxl.org`) && PathPrefix(`/linked-products-service`)
       middlewares:
