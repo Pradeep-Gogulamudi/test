@@ -25,8 +25,6 @@ spec:
       middlewares:
         - name: ipwhitelist
           namespace: default
-        - name: cms-service-rewrite
-          namespace: product-content
         - name: cms-api-cors
           namespace: product-content
       services:
