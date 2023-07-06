@@ -63,6 +63,9 @@ spec:
             requests:
               cpu: 150m
               memory: 256Mi
+            limits:
+              cpu: 1
+              memory: 3Gi
       hostAliases:
         - ip: "10.211.61.11"
           hostnames:
@@ -70,9 +73,6 @@ spec:
         - ip: "10.211.61.12"
           hostnames:
             - "vxl-pop-01.woger.local"
-#            limits:
-#              memory: "2Gi"
-#              cpu: "1Gi"
       nodeSelector:
         node_pool: esb
 

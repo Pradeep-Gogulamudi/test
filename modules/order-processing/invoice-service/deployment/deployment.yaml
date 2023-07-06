@@ -23,6 +23,9 @@ spec:
             requests:
               cpu: 150m
               memory: 256Mi
+            limits:
+              cpu: 1
+              memory: 2Gi
           livenessProbe:
             exec:
               command:
@@ -50,20 +53,9 @@ spec:
             requests:
               cpu: 150m
               memory: 256Mi
-#          livenessProbe:
-#            httpGet:
-#              path: /ping
-#              port: 80
-#            initialDelaySeconds: 30
-#            periodSeconds: 30
-#            timeoutSeconds: 5
-#          readinessProbe:
-#            httpGet:
-#              path: /ping
-#              port: 80
-#            initialDelaySeconds: 15
-#            periodSeconds: 30
-#            timeoutSeconds: 5
+            limits:
+              cpu: 0.5
+              memory: 1Gi
       nodeSelector:
         node_pool: esb
 

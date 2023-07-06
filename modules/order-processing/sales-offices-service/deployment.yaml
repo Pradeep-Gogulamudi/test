@@ -50,14 +50,11 @@ spec:
             requests:
               cpu: 150m
               memory: 256Mi
+            limits:
+              cpu: 0.5
+              memory: 1Gi
           ports:
             - containerPort: 3000
-          # env:
-          #   - name: NODE_ENV
-          #     valueFrom:
-          #       configMapKeyRef:
-          #         name: env-cm
-          #         key: NODE_ENV
           livenessProbe:
             httpGet:
               port: 3000
