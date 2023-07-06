@@ -1,0 +1,20 @@
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: cms-service-http
+spec:
+  entryPoints:
+    - web
+  routes:
+    - kind: Rule
+      match: Host(`pc-services-test.vidaxl.org`) && PathPrefix(`/cms`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+        - name: https-only
+          namespace: default
+      services:
+        - name: drupal
+          passHostHeader: true
+          port: 80
