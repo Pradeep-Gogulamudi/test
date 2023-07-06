@@ -14,7 +14,20 @@ spec:
           namespace: default
         - name: cms-service-rewrite
           namespace: product-content
-        - name: api-cors
+        - name: cms-api-cors
+          namespace: product-content
+      services:
+        - name: drupal
+          passHostHeader: true
+          port: 80
+    - kind: Rule
+      match: Host(`cms.vidaxl.app`) && PathPrefix(`/`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+        - name: cms-service-rewrite
+          namespace: product-content
+        - name: cms-api-cors
           namespace: product-content
       services:
         - name: drupal
@@ -23,7 +36,7 @@ spec:
   tls:
     secretName: cms-service-ingress-cert
     options:
-      name: tls13
+      name: cms-tls13
 ---
 apiVersion: cert-manager.io/v1
 kind: Certificate

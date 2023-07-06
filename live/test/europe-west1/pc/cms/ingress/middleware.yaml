@@ -2,14 +2,14 @@
 apiVersion: traefik.containo.us/v1alpha1
 kind: TLSOption
 metadata:
-  name: tls13
+  name: cms-tls13
 spec:
   minVersion: VersionTLS13
 ---
 apiVersion: traefik.containo.us/v1alpha1
 kind: Middleware
 metadata:
-  name: api-cors
+  name: cms-api-cors
 spec:
   headers:
     accessControlAllowMethods:
