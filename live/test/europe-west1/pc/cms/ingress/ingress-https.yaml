@@ -3,6 +3,7 @@ apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
   name: cms-service-https
+  namespace: product-content
 spec:
   entryPoints:
     - websecure
@@ -38,6 +39,7 @@ apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata:
   name: cms-service-ingress-cert
+  namespace: product-content
 spec:
   secretName: cms-service-ingress-cert
   issuerRef:
