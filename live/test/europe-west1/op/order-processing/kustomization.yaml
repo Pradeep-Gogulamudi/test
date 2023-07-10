@@ -56,7 +56,7 @@ images:
   newTag: 6a05fa170ffb101b815a257483d2731cd205efae
 - name: esb
   newName: gcr.io/vdxl-mgmt-01/esb-op
-  newTag: test-50
+  newTag: test-51
 - name: esb-gui
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-gui
   newTag: 1.0.0.22
