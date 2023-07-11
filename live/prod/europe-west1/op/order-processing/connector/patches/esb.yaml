@@ -3,9 +3,9 @@ kind: Deployment
 metadata:
   name: not-important
 spec:
+  replicas: 5
   template:  
     spec:
-    replicas: 5
       containers:
         - name: esb
           command: ["/start.sh"]
