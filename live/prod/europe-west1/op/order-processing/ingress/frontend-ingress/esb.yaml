@@ -16,9 +16,9 @@ spec:
         - name: ipwhitelist
           namespace: default
       services:
-        - name: esb-connector
+        - name: esb-connector-02
           passHostHeader: true
-          port: 80
+          port: 81
 ---
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
@@ -35,9 +35,9 @@ spec:
         - name: ipwhitelist
           namespace: default
       services:
-        - name: esb-connector
+        - name: esb-connector-02
           passHostHeader: true
-          port: 80
+          port: 81
   tls:
     secretName: esb-ingress
     options:
