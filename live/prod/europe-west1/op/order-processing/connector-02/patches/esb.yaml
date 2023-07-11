@@ -1,7 +1,7 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: not-important
+  name: esbconnector-02
   labels:
     domain: order-processing
     app: esb-connector-02
