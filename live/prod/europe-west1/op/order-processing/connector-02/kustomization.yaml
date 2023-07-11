@@ -4,7 +4,7 @@ nameSuffix: connector-02
 
 resources:
   - ../../../../../../modules/order-processing/esb/deployment
-  - service.yaml
+  - patches/service.yaml
 
 commonLabels:
   app: esb-connector-02
