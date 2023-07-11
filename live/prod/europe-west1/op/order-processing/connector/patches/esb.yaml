@@ -5,6 +5,7 @@ metadata:
 spec:
   template:  
     spec:
+    replicas: 5
       containers:
         - name: esb
           command: ["/start.sh"]
