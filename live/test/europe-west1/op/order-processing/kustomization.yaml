@@ -54,6 +54,8 @@ images:
 - name: caddy-invoice-service
   newName: gcr.io/vdxl-mgmt-01/caddy-invoice-service
   newTag: 6a05fa170ffb101b815a257483d2731cd205efae
+- name: cd-esb-gui
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/cd-esb-gui:${bamboo.inject.versionCD}
 - name: esb
   newName: gcr.io/vdxl-mgmt-01/esb-op
   newTag: test-53
