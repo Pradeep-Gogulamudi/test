@@ -5,6 +5,7 @@ resources:
 - ../../../../../modules/product-content-cms
 - secrets
 - pv.yaml
+- ingress
 
 patches:
 - path: patches/sa-patch.yaml
