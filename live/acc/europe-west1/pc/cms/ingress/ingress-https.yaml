@@ -19,6 +19,17 @@ spec:
         - name: drupal
           passHostHeader: true
           port: 80
+    - kind: Rule
+      match: Host(`cms-acc.vidaxl.app`) && PathPrefix(`/`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+        - name: cms-api-cors
+          namespace: product-content
+      services:
+        - name: drupal
+          passHostHeader: true
+          port: 80
   tls:
     secretName: cms-service-ingress-cert
     options:
