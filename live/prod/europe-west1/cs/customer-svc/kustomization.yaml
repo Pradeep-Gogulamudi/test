@@ -60,6 +60,10 @@ patches:
   target:
     kind: Deployment
     name: tracking-portal
+- path: patches/tracking-service.yaml
+  target:
+    kind: Deployment
+    name: tracking-service
 - path: patches/order-status-tracking-service.yaml
   target:
     kind: Deployment
