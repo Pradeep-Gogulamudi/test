@@ -34,6 +34,6 @@ spec:
   issuerRef:
     name: letsencrypt-prod
     kind: ClusterIssuer
-  commonName: pc-services.vidaxl.org
+  commonName: cms.vidaxl.org
   dnsNames:
     - cms.vidaxl.org
