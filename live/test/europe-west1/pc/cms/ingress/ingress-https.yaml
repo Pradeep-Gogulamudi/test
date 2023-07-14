@@ -20,7 +20,7 @@ spec:
           passHostHeader: true
           port: 80
     - kind: Rule
-      match: Host(`cms.vidaxl.app`) && PathPrefix(`/`)
+      match: Host(`cms-test.vidaxl.org`) && PathPrefix(`/`)
       middlewares:
         - name: ipwhitelist
           namespace: default
@@ -48,4 +48,4 @@ spec:
   commonName: pc-services-test.vidaxl.org
   dnsNames:
     - pc-services-test.vidaxl.org
-    - cms.vidaxl.app
+    - cms-test.vidaxl.org
