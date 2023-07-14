@@ -14,7 +14,7 @@ spec:
     driver: filestore.csi.storage.gke.io
     volumeHandle: "modeInstance/europe-west1-b/prod-product-content-filestore/prod_images"
     volumeAttributes:
-      ip: 10.2.9.58
+      ip: 10.2.9.66
       volume: prod_images
 ---
 kind: PersistentVolumeClaim
