@@ -9,17 +9,6 @@ spec:
     - websecure
   routes:
     - kind: Rule
-      match: Host(`pc-services-acc.vidaxl.org`) && PathPrefix(`/cms`)
-      middlewares:
-        - name: ipwhitelist
-          namespace: default
-        - name: cms-api-cors
-          namespace: product-content
-      services:
-        - name: drupal
-          passHostHeader: true
-          port: 80
-    - kind: Rule
       match: Host(`cms-acc.vidaxl.org`) && PathPrefix(`/`)
       middlewares:
         - name: ipwhitelist
@@ -47,5 +36,4 @@ spec:
     kind: ClusterIssuer
   commonName: pc-services-acc.vidaxl.org
   dnsNames:
-    - pc-services-acc.vidaxl.org
     - cms-acc.vidaxl.org
