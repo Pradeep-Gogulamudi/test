@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: pc-cms
+  namespace: product-content
+  annotations:
+    iam.gke.io/gcp-service-account: pc-cms-europe-west1@vdxl-prod-product-content-01.iam.gserviceaccount.com

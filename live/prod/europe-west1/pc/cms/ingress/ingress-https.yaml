@@ -1,0 +1,51 @@
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: cms-service-https
+  namespace: product-content
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - kind: Rule
+      match: Host(`pc-services.vidaxl.org`) && PathPrefix(`/cms`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+        - name: cms-api-cors
+          namespace: product-content
+      services:
+        - name: drupal
+          passHostHeader: true
+          port: 80
+    - kind: Rule
+      match: Host(`cms.vidaxl.org`) && PathPrefix(`/`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+        - name: cms-api-cors
+          namespace: product-content
+      services:
+        - name: drupal
+          passHostHeader: true
+          port: 80
+  tls:
+    secretName: cms-service-ingress-cert
+    options:
+      name: cms-tls13
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: cms-service-ingress-cert
+  namespace: product-content
+spec:
+  secretName: cms-service-ingress-cert
+  issuerRef:
+    name: letsencrypt-prod
+    kind: ClusterIssuer
+  commonName: pc-services.vidaxl.org
+  dnsNames:
+    - pc-services.vidaxl.org
+    - cms.vidaxl.org
