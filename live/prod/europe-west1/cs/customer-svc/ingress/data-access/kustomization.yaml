@@ -3,3 +3,4 @@ kind: Kustomization
 
 resources:
   - customer-services-prod.yaml
+  - cs-services-vidaxl-net.yaml
