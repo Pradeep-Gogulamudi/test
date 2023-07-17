@@ -4,4 +4,7 @@ metadata:
   name: rabbitmq-instance
   namespace: rabbitmq-system
 spec:
-  replicas: 3
+  replicas: 5
+  resources:
+    limits:
+      memory: 4Gi
