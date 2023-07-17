@@ -6,5 +6,5 @@ metadata:
 spec:
   replicas: 5
   resources:
-  limits:
-    memory: 4Gi
+    limits:
+      memory: 4Gi
