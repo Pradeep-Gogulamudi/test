@@ -8,33 +8,26 @@ spec:
       containers:
         - name: esb-gui
           env:
-            - name: LOGFORMAT
-              value: json
-            - name: RMQ_PASSWORD
+            - name: MESSAGEBUSAPICLIENT_HOST
               valueFrom:
                 secretKeyRef:
                   name: esb-gui
-                  key: RMQ_PASSWORD
-            - name: RMQ_USER
+                  key: MESSAGEBUSAPICLIENT_HOST
+            - name: DB_MMC_DSN
               valueFrom:
                 secretKeyRef:
                   name: esb-gui
-                  key: RMQ_USER
-            - name: RMQ_HOST
+                  key: DB_MMC_DSN
+            - name: DB_MMC_PASSWORD
               valueFrom:
                 secretKeyRef:
                   name: esb-gui
-                  key: RMQ_HOST
-            - name: DB_PASSWORD
+                  key: DB_MMC_PASSWORD
+            - name: DB_MMC_USERNAME
               valueFrom:
                 secretKeyRef:
                   name: esb-gui
-                  key: DB_PASSWORD
-            - name: DB_USER
-              valueFrom:
-                secretKeyRef:
-                  name: esb-gui
-                  key: DB_USER
+                  key: DB_MMC_USERNAME
             - name: ES_HOST
               valueFrom:
                 secretKeyRef:
