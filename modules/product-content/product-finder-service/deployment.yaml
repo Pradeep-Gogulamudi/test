@@ -5,7 +5,6 @@ metadata:
     app: product-finder-service
   name: product-finder-service
 spec:
-  replicas: 1
   selector:
     matchLabels: *labels
   template:

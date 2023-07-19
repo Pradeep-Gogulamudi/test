@@ -5,7 +5,6 @@ metadata:
     app: product-parent-service
   name: product-parent-service
 spec:
-  replicas: 1
   selector:
     matchLabels: *labels
   template:
