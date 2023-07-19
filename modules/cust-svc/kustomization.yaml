@@ -21,6 +21,7 @@ resources:
   - oauth
   - es-api-service
   - zendesk-api-service
+  - order-service
   - order-search-api-service
   - auth-api-service
   - memo-api-service
