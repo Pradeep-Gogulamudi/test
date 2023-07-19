@@ -81,10 +81,13 @@ spec:
     - kind: Rule
       match: Host(`op-services.vidaxl.org`) && PathPrefix(`/sales-offices`)
       middlewares:
-        - name: https-only
-          namespace: default
+        - name: sales-offices-service-rewrite
         - name: ipwhitelist
           namespace: default
+      services:
+      - name: sales-offices-service
+        passHostHeader: true
+        port: 80
     - kind: Rule
       match: Host(`op-services.vidaxl.org`) && PathPrefix(`/phpmyadminm`)
       middlewares:
