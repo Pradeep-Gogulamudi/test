@@ -63,6 +63,7 @@ apiVersion: traefik.containo.us/v1alpha1
 kind: Middleware
 metadata:
   name: add-admin-login
+  namespace: order-processing
 spec:
   addPrefix:
     prefix: /admin/login
