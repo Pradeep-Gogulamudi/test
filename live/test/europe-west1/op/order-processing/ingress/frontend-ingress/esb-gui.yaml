@@ -9,7 +9,7 @@ spec:
     - web
   routes:
     - kind: Rule
-      match: Host(`op-esb-gui-test.vidaxl.org`)
+      match: Host(`op-esb-gui-test.vidaxl.org`) && PathPrefix(`/admin/login`)
       middlewares:
         - name: https-only
           namespace: default
@@ -30,9 +30,8 @@ spec:
     - websecure
   routes:
     - kind: Rule
-      match: Host(`op-esb-gui-test.vidaxl.org`)
+      match: Host(`op-esb-gui-test.vidaxl.org`) && PathPrefix(`/admin/login`)
       middlewares:
-        - name: add-admin-login
         - name: ipwhitelist
           namespace: default
       services:
@@ -59,11 +58,3 @@ spec:
   dnsNames:
     - op-esb-gui-test.vidaxl.org
 ---
-apiVersion: traefik.containo.us/v1alpha1
-kind: Middleware
-metadata:
-  name: add-admin-login
-  namespace: order-processing
-spec:
-  addPrefix:
-    prefix: /admin/login
