@@ -13,6 +13,7 @@ resources:
   - elastic.yaml
   - elastic-operator.yaml
   - mongodb.yaml
+  - metricbeat.yaml
 patches:
   - target:
       kind: Application
