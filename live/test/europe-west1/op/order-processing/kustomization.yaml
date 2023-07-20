@@ -61,7 +61,7 @@ images:
   newTag: test-56
 - name: esb-gui
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-gui
-  newTag: feature-op-2867-dockerfile-cleanup-1.0.0.3
+  newTag: feature-op-2867-dockerfile-cleanup-1.0.0.4
 - name: filebeat
   newName: docker.elastic.co/beats/filebeat
   newTag: 7.14.0
