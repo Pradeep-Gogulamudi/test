@@ -8,6 +8,7 @@ resources:
   - cert-manager.yaml
   - traefik.yaml
   - external-secrets.yaml
+  - prometheus.yaml
   - product-content.yaml
   - cms.yaml
 
