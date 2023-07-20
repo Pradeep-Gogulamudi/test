@@ -7,7 +7,6 @@ spec:
     spec:
       containers:
         - name: esb-gui
-          command: ["/start.sh"]
           env:
             - name: ESB_HOSTNAME
               value: esb-gui
