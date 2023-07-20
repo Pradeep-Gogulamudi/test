@@ -9,7 +9,7 @@ spec:
     - web
   routes:
     - kind: Rule
-      match: Host(`pc-prometheus.vidaxl.app`) && PathPrefix(`/`)
+      match: Host(`pc-prometheus.vidaxl.org`) && PathPrefix(`/`)
       middlewares:
         - name: https-only
           namespace: default
@@ -27,7 +27,7 @@ spec:
     - websecure
   routes:
     - kind: Rule
-      match: Host(`pc-prometheus.vidaxl.app`) && PathPrefix(`/`)
+      match: Host(`pc-prometheus.vidaxl.org`) && PathPrefix(`/`)
       middlewares:
         - name: ipwhitelist
           namespace: default
@@ -47,6 +47,6 @@ spec:
   issuerRef:
     name: letsencrypt-prod
     kind: ClusterIssuer
-  commonName: pc-prometheus.vidaxl.app
+  commonName: pc-prometheus.vidaxl.org
   dnsNames:
-    - pc-prometheus.vidaxl.app
+    - pc-prometheus.vidaxl.org
