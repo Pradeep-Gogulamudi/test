@@ -60,10 +60,6 @@ patches:
   target:
     kind: Deployment
     name: tracking-portal
-- path: patches/customer-portal-v2-vue.yaml
-  target:
-    kind: Deployment
-    name: customer-portal-v2-vue
 - path: patches/oauth.yaml
   target:
     kind: Deployment
@@ -72,10 +68,6 @@ patches:
   target:
     kind: Deployment
     name: jira-service
-- path: patches/customer-portal-proxy-service.yaml
-  target:
-    kind: Deployment
-    name: customer-portal-proxy-service
 - path: patches/quality-pictures-service.yaml
   target:
     kind: Deployment

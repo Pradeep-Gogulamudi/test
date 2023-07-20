@@ -12,7 +12,6 @@ resources:
   - mirakl-service
   - old-mirakl-service
   - nexus-portal
-  - customer-portal-v2-vue
   - nexus-service
   - order-service
   - order-status-tracking-service
@@ -23,7 +22,6 @@ resources:
   - tracking-portal
   - tracking-service
   - oauth
-  - customer-portal-proxy-service
   - elasticsearch-db-service
   - my-account-api-service
   - zendesk-api-service
