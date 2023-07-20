@@ -32,6 +32,7 @@ spec:
     - kind: Rule
       match: Host(`op-esb-gui-test.vidaxl.org`)
       middlewares:
+        - name: add-admin-login
         - name: ipwhitelist
           namespace: default
       services:
@@ -58,3 +59,10 @@ spec:
   dnsNames:
     - op-esb-gui-test.vidaxl.org
 ---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: add-admin-login
+spec:
+  addPrefix:
+    prefix: /admin/login
