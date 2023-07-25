@@ -19,6 +19,17 @@ spec:
         - name: esb-connector
           passHostHeader: true
           port: 80
+    - kind: Rule
+      match: Host(`op-esb-test.vidaxl.org`) && PathPrefix(`/admin/`)
+      middlewares:
+        - name: https-only
+          namespace: default
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: esb-gui
+          passHostHeader: true
+          port: 80
 ---
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
@@ -36,6 +47,15 @@ spec:
           namespace: default
       services:
         - name: esb-connector
+          passHostHeader: true
+          port: 80
+    - kind: Rule
+      match: Host(`op-esb-test.vidaxl.org`) && PathPrefix(`/admin/`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: esb-gui
           passHostHeader: true
           port: 80
   tls:
