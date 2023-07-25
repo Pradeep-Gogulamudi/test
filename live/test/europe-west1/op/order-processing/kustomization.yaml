@@ -18,6 +18,7 @@ resources:
 - transformer
 - transformer-02
 - esb-gui
+- esb-data-scrambler-jobs
 
 patches:
 - path: patches/sa-patch.yaml
@@ -59,6 +60,9 @@ images:
 - name: esb
   newName: gcr.io/vdxl-mgmt-01/esb-op
   newTag: test-60
+- name: esb-data-scrambler
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-data-scrambler
+  newTag: main-4
 - name: esb-gui
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-gui
   newTag: feature-op-2867-dockerfile-cleanup-1.0.0.6

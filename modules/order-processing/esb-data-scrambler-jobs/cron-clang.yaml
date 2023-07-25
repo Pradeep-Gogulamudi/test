@@ -1,0 +1,17 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: esb-data-scrambler-clang-job
+spec:
+  schedule: "* * * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+            - name: esb-data-scrambler-clang
+              image: esb-data-scrambler
+              imagePullPolicy: IfNotPresent
+              command: ["/bin/sh", "-c"]
+              args: ["php dataMoverClang.php"]
+          restartPolicy: OnFailure
