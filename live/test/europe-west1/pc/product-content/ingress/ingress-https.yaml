@@ -34,6 +34,19 @@ spec:
           passHostHeader: true
           port: 9009
     - kind: Rule
+      match: Host(`impi-test.vidaxl.org`) && PathPrefix(`/`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+        - name: image-api-rewrite
+          namespace: product-content
+        - name: api-cors
+          namespace: product-content
+      services:
+        - name: image-api
+          passHostHeader: true
+          port: 9009
+    - kind: Rule
       match: Host(`pc-services-test.vidaxl.org`) && PathPrefix(`/linked-products-service`)
       middlewares:
         - name: ipwhitelist
@@ -206,3 +219,4 @@ spec:
   commonName: pc-services-test.vidaxl.org
   dnsNames:
     - pc-services-test.vidaxl.org
+    - impi-test.vidaxl.org

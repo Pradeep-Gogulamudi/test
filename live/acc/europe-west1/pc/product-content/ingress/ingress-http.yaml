@@ -30,6 +30,17 @@ spec:
           passHostHeader: true
           port: 9009
     - kind: Rule
+      match: Host(`impi-acc.vidaxl.org`) && PathPrefix(`/`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+        - name: https-only
+          namespace: default
+      services:
+        - name: image-api
+          passHostHeader: true
+          port: 9009
+    - kind: Rule
       match: Host(`pc-services-acc.vidaxl.org`) && PathPrefix(`/linked-products-service`)
       middlewares:
         - name: ipwhitelist
