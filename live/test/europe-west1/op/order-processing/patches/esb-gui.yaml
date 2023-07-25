@@ -63,3 +63,8 @@ spec:
                 secretKeyRef:
                   name: esb-gui
                   key: ES_V7_HOST
+            - name: LDAP_HOST
+              valueFrom:
+                secretKeyRef:
+                  name: esb-gui
+                  key: LDAP_HOST
