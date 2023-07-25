@@ -13,6 +13,16 @@ spec:
                 secretKeyRef:
                   name: esb-gui
                   key: MESSAGEBUSAPICLIENT_HOST
+            - name: MESSAGEBUSAPICLIENT_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: esb-gui
+                  key: MESSAGEBUSAPICLIENT_USERNAME
+            - name: MESSAGEBUSAPICLIENT_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: esb-gui
+                  key: MESSAGEBUSAPICLIENT_PASSWORD
             - name: DB_MMC_DSN
               valueFrom:
                 secretKeyRef:
@@ -48,3 +58,8 @@ spec:
                 secretKeyRef:
                   name: esb-gui
                   key: PHINX_DB_USER
+            - name: ES_V7_HOST
+              valueFrom:
+                secretKeyRef:
+                  name: esb-gui
+                  key: ES_V7_HOST
