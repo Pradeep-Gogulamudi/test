@@ -3,7 +3,8 @@ kind: CronJob
 metadata:
   name: esb-data-scrambler-order-job
 spec:
-  schedule: "* * * * *"
+  concurrencyPolicy: Forbid
+  schedule: "*/15 * * * *"
   jobTemplate:
     spec:
       template:
@@ -14,4 +15,60 @@ spec:
               imagePullPolicy: IfNotPresent
               command: ["/bin/sh", "-c"]
               args: ["php dataMoverOrder.php"]
+              env:
+                - name: SOURCE_MYSQL_HOST
+                  valueFrom:
+                    secretKeyRef:
+                      name: esb-data-scrambler
+                      key: SOURCE_MYSQL_HOST
+                - name: SOURCE_MYSQL_ORDER_DATABASE
+                  valueFrom:
+                    secretKeyRef:
+                      name: esb-data-scrambler
+                      key: SOURCE_MYSQL_ORDER_DATABASE
+                - name: SOURCE_MYSQL_CLANG_DATABASE
+                  valueFrom:
+                    secretKeyRef:
+                      name: esb-data-scrambler
+                      key: SOURCE_MYSQL_CLANG_DATABASE
+                - name: SOURCE_MYSQL_USER
+                  valueFrom:
+                    secretKeyRef:
+                      name: esb-data-scrambler
+                      key: SOURCE_MYSQL_USER
+                - name: SOURCE_MYSQL_PASSWORD
+                  valueFrom:
+                    secretKeyRef:
+                      name: esb-data-scrambler
+                      key: SOURCE_MYSQL_PASSWORD
+                - name: DEST_MYSQL_HOST
+                  valueFrom:
+                    secretKeyRef:
+                      name: esb-data-scrambler
+                      key: DEST_MYSQL_HOST
+                - name: DEST_MYSQL_ORDER_DATABASE
+                  valueFrom:
+                    secretKeyRef:
+                      name: esb-data-scrambler
+                      key: DEST_MYSQL_ORDER_DATABASE
+                - name: DEST_MYSQL_CLANG_DATABASE
+                  valueFrom:
+                    secretKeyRef:
+                      name: esb-data-scrambler
+                      key: DEST_MYSQL_CLANG_DATABASE
+                - name: DEST_MYSQL_USER
+                  valueFrom:
+                    secretKeyRef:
+                      name: esb-data-scrambler
+                      key: DEST_MYSQL_USER
+                - name: DEST_MYSQL_PASSWORD
+                  valueFrom:
+                    secretKeyRef:
+                      name: esb-data-scrambler
+                      key: DEST_MYSQL_PASSWORD 
+                - name: SALT_FOR_CRYPT
+                  valueFrom:
+                    secretKeyRef:
+                      name: esb-data-scrambler
+                      key: SALT_FOR_CRYPT 
           restartPolicy: OnFailure
