@@ -13,6 +13,8 @@ spec:
       labels: *labels
     spec:
       serviceAccountName: pc-cms
+      securityContext:
+        fsGroup: 33 # www-data
       containers:
         - name: csql-proxy-cms
           image: gce-proxy
