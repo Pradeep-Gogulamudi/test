@@ -65,6 +65,8 @@ spec:
           volumeMounts:
             - mountPath: /var/www/html/sites/default/files
               name: productcmsfiles
+              securityContext:
+                runAsUser: 33   # www-data
             - name: config
               mountPath: /var/www/html/sites/default/environments
               readOnly: true
