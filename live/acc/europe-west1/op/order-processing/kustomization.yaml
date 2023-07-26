@@ -46,7 +46,7 @@ images:
   newTag: 976f4fa5baec3295791a1e55437cfebf21f1c612
 - name: esb
   newName: gcr.io/vdxl-mgmt-01/esb-op
-  newTag: acc-61
+  newTag: acc-62
 - name: esb-gui
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-gui
   newTag: 1.0.0.1
