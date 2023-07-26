@@ -14,6 +14,7 @@ resources:
   - elastic-operator.yaml
   - mongodb.yaml
   - metricbeat.yaml
+  - prometheus.yaml
 patches:
   - target:
       kind: Application

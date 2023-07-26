@@ -5,9 +5,11 @@ metadata:
   namespace: argocd
 spec:
   destination:
-    namespace: default
+    namespace: monitoring
   source:
     path: live/test/europe-west1/op/prometheus
   syncPolicy:
     automated:
       prune: true
+      allowEmpty: true
+      selfHeal: true
