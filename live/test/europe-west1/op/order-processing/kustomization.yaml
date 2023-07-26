@@ -62,7 +62,7 @@ images:
   newTag: test-61
 - name: esb-data-scrambler
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-data-scrambler
-  newTag: main-4
+  newTag: test-3
 - name: esb-gui
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-gui
   newTag: feature-op-2867-dockerfile-cleanup-1.0.0.6
