@@ -44,14 +44,6 @@ patches:
   target:
     kind: Deployment
     name: permissions-service
-- path: patches/mirakl-service.yaml
-  target:
-    kind: Deployment
-    name: mirakl-service
-- path: patches/old-mirakl-service.yaml
-  target:
-    kind: Deployment
-    name: old-mirakl-service
 - path: patches/order-status-tracking-service.yaml
   target:
     kind: Deployment
