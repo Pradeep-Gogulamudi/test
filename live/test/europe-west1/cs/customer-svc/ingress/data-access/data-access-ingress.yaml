@@ -2,64 +2,6 @@
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
-  name: tracking-service-http
-  namespace: customer-svc
-spec:
-  entryPoints:
-    - web
-  routes:
-    - kind: Rule
-      match: Host(`tracking-service-test.vidaxl.org`) && PathPrefix(`/`)
-      middlewares:
-        - name: https-only
-          namespace: default
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: tracking-service
-          passHostHeader: true
-          port: 80
----
-apiVersion: traefik.containo.us/v1alpha1
-kind: IngressRoute
-metadata:
-  name: tracking-service
-  namespace: customer-svc
-spec:
-  entryPoints:
-    - websecure
-  routes:
-    - kind: Rule
-      match: Host(`tracking-service-test.vidaxl.org`) && PathPrefix(`/`)
-      middlewares:
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: tracking-service
-          passHostHeader: true
-          port: 80
-  tls:
-    secretName: tracking-service-ingress
-    options:
-      name: tls13
----
-apiVersion: cert-manager.io/v1
-kind: Certificate
-metadata:
-  name: customer-svc-reviews-service-ingress
-  namespace: customer-svc
-spec:
-  secretName: tracking-service-ingress
-  issuerRef:
-    name: letsencrypt-staging
-    kind: ClusterIssuer
-  commonName: tracking-service-test.vidaxl.org
-  dnsNames:
-    - tracking-service-test.vidaxl.org
----
-apiVersion: traefik.containo.us/v1alpha1
-kind: IngressRoute
-metadata:
   name: sap-service-http
   namespace: customer-svc
 spec:
