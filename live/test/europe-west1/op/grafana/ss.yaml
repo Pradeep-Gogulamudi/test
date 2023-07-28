@@ -55,18 +55,19 @@ spec:
             - name: grafana
               containerPort: 3000
               protocol: TCP
-          livenessProbe:
-            httpGet:
-              path: /api/health
-              port: 3000
-          readinessProbe:
-            httpGet:
-              path: /api/health
-              port: 3000
-            initialDelaySeconds: 60
-            timeoutSeconds: 30
-            failureThreshold: 10
-            periodSeconds: 10
+
+#          livenessProbe:
+#            httpGet:
+#              path: /api/health
+#              port: 3000
+#          readinessProbe:
+#            httpGet:
+#              path: /api/health
+#              port: 3000
+#            initialDelaySeconds: 60
+#            timeoutSeconds: 30
+#            failureThreshold: 10
+#            periodSeconds: 10
           resources:
             limits:
               cpu: 50m
