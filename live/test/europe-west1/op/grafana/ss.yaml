@@ -74,7 +74,7 @@ spec:
             requests:
               cpu: 50m
               memory: 100Mi
-      volumes:
+#      volumes:
 #        - name: config
 #          configMap:
 #            name: grafana
