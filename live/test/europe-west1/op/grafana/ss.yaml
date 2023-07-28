@@ -20,7 +20,7 @@ spec:
         runAsUser: 472
       containers:
         - name: grafana
-          image: grafana
+          image: grafana/grafana:10.0.3
           imagePullPolicy: IfNotPresent
           env:
             - name: GF_INSTALL_PLUGINS
