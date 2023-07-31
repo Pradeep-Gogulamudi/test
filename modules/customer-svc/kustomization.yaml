@@ -19,7 +19,6 @@ resources:
   - fps-order-sync-service
   - tracking-portal
   - tracking-service
-  - oauth
   - elasticsearch-db-service
   - my-account-api-service
   - zendesk-api-service

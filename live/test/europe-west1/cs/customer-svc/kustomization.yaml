@@ -52,10 +52,6 @@ patches:
   target:
     kind: Deployment
     name: tracking-portal
-- path: patches/oauth.yaml
-  target:
-    kind: Deployment
-    name: oauth
 - path: patches/jira-service.yaml
   target:
     kind: Deployment
