@@ -1,15 +1,15 @@
-apiVersion: "kubernetes-client.io/v1"
-kind: ExternalSecret
-metadata:
-  name: atlantis-config
-  namespace: atlantis
-spec:
-  backendType: vault
-  vaultMountPoint: mgmt/vault
-  vaultRole: mgmt-vault-external-secrets
-  kvVersion: 1
+# apiVersion: "kubernetes-client.io/v1"
+# kind: ExternalSecret
+# metadata:
+#   name: atlantis-config
+#   namespace: atlantis
+# spec:
+#   backendType: vault
+#   vaultMountPoint: mgmt/vault
+#   vaultRole: mgmt-vault-external-secrets
+#   kvVersion: 1
 
-  data:
-    - name: ATLANTIS_GH_TOKEN
-      key: secret/atlantis/config
-      property: ATLANTIS_GH_TOKEN
+#   data:
+#     - name: ATLANTIS_GH_TOKEN
+#       key: secret/atlantis/config
+#       property: ATLANTIS_GH_TOKEN
