@@ -72,10 +72,6 @@ patches:
   target:
     kind: Deployment
     name: my-account-api-service
-- path: patches/zendesk-api-service.yaml
-  target:
-    kind: Deployment
-    name: zendesk-api-service
 - path: patches/zendesk-search-app.yaml
   target:
     kind: Deployment
