@@ -4,7 +4,6 @@ resources:
   - ns.yaml
   - sa.yaml
   - ingest-access.yaml
-  - firestore-backups.yaml
   - chatbot-service
   - user-data-couchbase-service
   - gdpr-service
