@@ -12,6 +12,8 @@ resources:
   - elastic-operator.yaml
   - elastic.yaml
   - rabbitmq.yaml
+  - grafana.yaml
+  - prometheus.yaml
 
 patches:
   - target:
