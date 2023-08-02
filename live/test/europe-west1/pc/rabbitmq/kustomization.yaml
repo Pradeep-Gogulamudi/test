@@ -3,5 +3,6 @@ kind: Kustomization
 resources:
   - ../../../../../modules/rabbitmq
   - rabbit-cluster.yaml
+  - rabbit-user.yaml
   - middleware.yaml
   - ingress.yaml
