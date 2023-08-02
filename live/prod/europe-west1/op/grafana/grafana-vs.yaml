@@ -11,8 +11,8 @@ spec:
 
   data:
     - name: GF_SECURITY_ADMIN_USER
-      key: secret/order-processing/test/grafana
+      key: secret/order-processing/prod/grafana
       property: GF_SECURITY_ADMIN_USER
     - name: GF_SECURITY_ADMIN_PASSWORD
-      key: secret/order-processing/test/grafana
+      key: secret/order-processing/prod/grafana
       property: GF_SECURITY_ADMIN_PASSWORD
