@@ -11,6 +11,8 @@ resources:
   - prometheus.yaml
   - product-content.yaml
   - cms.yaml
+  # - esb.yaml
+  - rabbitmq.yaml
 
 patches:
   - target:
