@@ -42,10 +42,10 @@ spec:
         - name: rabbitmq-instance
           passHostHeader: true
           port: 15672
-tls:
-  secretName: rabbitmq-service-ingress
-  options:
-    name: tls13
+  tls:
+    secretName: rabbitmq-service-ingress
+    options:
+      name: tls13
 ---
 # Certificates for svc
 apiVersion: cert-manager.io/v1
