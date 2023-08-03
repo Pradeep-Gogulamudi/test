@@ -71,5 +71,15 @@ spec:
                   valueFrom:
                     secretKeyRef:
                       name: esb-data-scrambler
-                      key: SALT_FOR_CRYPT     
+                      key: SALT_FOR_CRYPT
+                - name: CRYPT_ITERATIONS
+                  valueFrom:
+                    secretKeyRef:
+                      name: esb-data-scrambler
+                      key: CRYPT_ITERATIONS
+                - name: QUERY_LIMIT
+                  valueFrom:
+                    secretKeyRef:
+                      name: esb-data-scrambler
+                      key: QUERY_LIMIT
           restartPolicy: OnFailure
