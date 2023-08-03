@@ -16,6 +16,10 @@ spec:
               imagePullPolicy: IfNotPresent
               command: ["/bin/sh", "-c"]
               args: ["php dataMoverOrder.php"]
+              volumeMounts:
+              - name: cert-volume
+                mountPath: /app/cert.pem
+                subPath: cert.pem
               env:
                 - name: SOURCE_MYSQL_HOST
                   valueFrom:
@@ -83,3 +87,10 @@ spec:
                       name: esb-data-scrambler
                       key: QUERY_LIMIT
           restartPolicy: OnFailure
+          volumes:
+          - name: cert-volume
+            secret:
+              secretName: esb-data-scrambler
+              items:
+              - key: cert.pem
+                path: cert.pem
