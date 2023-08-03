@@ -9,6 +9,7 @@ spec:
     spec:
       template:
         spec:
+          serviceAccountName: order-processing
           containers:
             - name: esb-data-scrambler-clang
               image: esb-data-scrambler
