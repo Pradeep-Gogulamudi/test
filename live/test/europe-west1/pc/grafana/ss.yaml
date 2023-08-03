@@ -39,7 +39,7 @@ spec:
             # - name: dashboards
             # #   mountPath: "/var/lib/grafana/dashboards"
             - name: datasources
-              mountPath: "/etc/grafana/provisioning/datasources/"
+              mountPath: /usr/share/grafana/conf/provisioning/datasources
             # - name: dashboardyaml
             #   mountPath: "/etc/grafana/provisioning/dashboards/"
             # - name: notifieryaml
