@@ -15,7 +15,7 @@ spec:
               image: esb-data-scrambler
               imagePullPolicy: IfNotPresent
               command: ["/bin/sh", "-c"]
-              args: ["php dataMoverOrder.php"]
+              args: ["sleep 10000"]
               env:
                 - name: SOURCE_MYSQL_HOST
                   valueFrom:
