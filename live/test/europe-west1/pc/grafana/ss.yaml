@@ -72,13 +72,13 @@ spec:
             requests:
               cpu: 50m
               memory: 100Mi
-          volumes:
+  volumes:
 #        - name: config
 #          configMap:
 #            name: grafana
-          - name: datasources
-            configMap:
-              name: datasources
+    - name: datasources
+      configMap:
+        name: datasources
         #   configMap:
         #     name: dashboardyaml
         # - name: notifieryaml
