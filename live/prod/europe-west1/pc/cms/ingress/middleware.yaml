@@ -31,13 +31,3 @@ spec:
       - "*"
     accessControlMaxAge: 100
     addVaryHeader: true
----
-apiVersion: traefik.containo.us/v1alpha1
-kind: Middleware
-metadata:
-  name: cms-service-rewrite
-  namespace: product-content
-spec:
-  replacePathRegex:
-    regex: ^/cms/(.*)
-    replacement: /$1

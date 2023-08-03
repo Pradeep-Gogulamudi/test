@@ -1,0 +1,39 @@
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: grafana-service-https
+  namespace: monitoring
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - kind: Rule
+      match: Host(`pc-monitoring-test.vidaxl.org`) && PathPrefix(`/`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+        - name: grafana-api-cors
+          namespace: monitoring
+      services:
+        - name: grafana
+          passHostHeader: true
+          port: 80
+  tls:
+    secretName: grafana-service-ingress-cert
+    options:
+      name: grafana-tls13
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: grafana-service-ingress-cert
+  namespace: monitoring
+spec:
+  secretName: grafana-service-ingress-cert
+  issuerRef:
+    name: letsencrypt-prod
+    kind: ClusterIssuer
+  commonName: pc-monitoring-test.vidaxl.org
+  dnsNames:
+    - pc-monitoring-test.vidaxl.org

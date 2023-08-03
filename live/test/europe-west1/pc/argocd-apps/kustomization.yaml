@@ -3,16 +3,17 @@ kind: Kustomization
 nameSuffix: -test-pc-eu1
 
 resources:
-  - cluster.yaml
-  - traefik-internal.yaml
   - cert-manager.yaml
-  - traefik.yaml
-  - external-secrets.yaml
-  - prometheus.yaml
-  - product-content.yaml
+  - cluster.yaml
   - cms.yaml
   # - esb.yaml
+  - external-secrets.yaml
+  - grafana.yaml
+  - product-content.yaml
+  - prometheus.yaml
   - rabbitmq.yaml
+  - traefik.yaml
+  - traefik-internal.yaml
 
 patches:
   - target:

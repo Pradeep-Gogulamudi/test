@@ -3,13 +3,14 @@ kind: Kustomization
 nameSuffix: -prod-pc-eu1
 
 resources:
-  - cluster.yaml
-  - traefik-internal.yaml
   - cert-manager.yaml
-  - traefik.yaml
+  - cluster.yaml
+  - cms.yaml
   - external-secrets.yaml
   - product-content.yaml
-  - cms.yaml
+  - traefik.yaml
+  - traefik-internal.yaml
+
 patches:
   - target:
       kind: Application
