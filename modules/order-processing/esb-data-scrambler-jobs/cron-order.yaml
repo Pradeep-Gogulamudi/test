@@ -17,9 +17,15 @@ spec:
               command: ["/bin/sh", "-c"]
               args: ["php dataMoverOrder.php"]
               volumeMounts:
-              - name: cert-volume
-                mountPath: /app/cert.pem
-                subPath: cert.pem
+              - name: server-ca
+                mountPath: /certs/server-ca.pem
+                subPath: server-ca.pem
+              - name: client-cert
+                mountPath: /certs/client-cert.pem
+                subPath: client-cert.pem
+              - name: client-key
+                mountPath: /certs/client-key.pem
+                subPath: client-key.pem
               env:
                 - name: SOURCE_MYSQL_HOST
                   valueFrom:
@@ -88,9 +94,21 @@ spec:
                       key: QUERY_LIMIT
           restartPolicy: OnFailure
           volumes:
-          - name: cert-volume
+          - name: server-ca
             secret:
               secretName: esb-data-scrambler
               items:
-              - key: cert.pem
-                path: cert.pem
+              - key: server-ca.pem
+                path: server-ca.pem
+          - name: client-cert
+            secret:
+              secretName: esb-data-scrambler
+              items:
+                - key: client-cert.pem
+                  path: client-cert.pem
+          - name: client-key
+            secret:
+              secretName: esb-data-scrambler
+              items:
+                - key: client-key.pem
+                  path: client-key.pem
