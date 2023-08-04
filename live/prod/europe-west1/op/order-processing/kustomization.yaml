@@ -18,6 +18,7 @@ resources:
 - transformer-01
 - transformer-02
 - transformer-03
+- esb-data-scrambler-jobs
 
 patches:
 - path: patches/sa-patch.yaml

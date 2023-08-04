@@ -13,6 +13,7 @@ resources:
 - listener-02
 - transformer
 - transformer-02
+- esb-data-scrambler-jobs
 
 patches:
 - path: patches/sa-patch.yaml
