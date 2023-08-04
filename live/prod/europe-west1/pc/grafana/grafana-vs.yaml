@@ -1,0 +1,18 @@
+apiVersion: "kubernetes-client.io/v1"
+kind: ExternalSecret
+metadata:
+  name: grafana-users
+  namespace: monitoring
+spec:
+  backendType: vault
+  vaultMountPoint: prod/pc
+  vaultRole: prod-pc-external-secrets
+  kvVersion: 1
+
+  data:
+    - name: GF_SECURITY_ADMIN_USER
+      key: secret/product-content/prod/grafana
+      property: GF_SECURITY_ADMIN_USER
+    - name: GF_SECURITY_ADMIN_PASSWORD
+      key: secret/product-content/prod/grafana
+      property: GF_SECURITY_ADMIN_PASSWORD
