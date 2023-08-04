@@ -68,3 +68,23 @@ spec:
                 secretKeyRef:
                   name: esb-gui
                   key: LDAP_HOST
+            - name: ELASTIC_APM_SERVICE_NAME
+              valueFrom:
+                secretKeyRef:
+                  name: esb-gui
+                  key: ELASTIC_APM_SERVICE_NAME
+            - name: ELASTIC_APM_SECRET_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: esb-gui
+                  key: ELASTIC_APM_SECRET_TOKEN
+            - name: ELASTIC_APM_SERVER_URL
+              valueFrom:
+                secretKeyRef:
+                  name: esb-gui
+                  key: ELASTIC_APM_SERVER_URL
+            - name: ELASTIC_APM_ENVIRONMENT
+              valueFrom:
+                secretKeyRef:
+                  name: esb-gui
+                  key: ELASTIC_APM_ENVIRONMENT
