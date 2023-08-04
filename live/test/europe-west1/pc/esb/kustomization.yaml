@@ -6,10 +6,14 @@ resources:
 - ingress
 - secrets
 - connector
+- connector-02
 - config
 - cron-01
+- cron-02
 - listener-01
+- listener-02
 - transformer-01
+- transformer-02
 
 patches:
 - path: patches/sa-patch.yaml
@@ -23,12 +27,12 @@ patches:
 
 commonLabels:
   domain: product-content
-  env: prod
+  env: test
   region: europe-west1
 images:
 - name: esb
   newName: gcr.io/vdxl-mgmt-01/esb-op
-  newTag: prod-23
+  newTag: test-68
 - name: filebeat
   newName: docker.elastic.co/beats/filebeat
   newTag: 7.14.0

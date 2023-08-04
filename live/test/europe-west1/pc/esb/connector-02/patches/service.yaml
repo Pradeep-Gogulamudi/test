@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    domain: product-content
+    app: esb-connector-02
+  name: esb-connector-02
+  namespace: esb
+spec:
+  type: NodePort
+  ports:
+    - name: esb
+      port: 81
+      targetPort: 80
+  selector:
+    domain: product-content
+    app: esb-connector-02
