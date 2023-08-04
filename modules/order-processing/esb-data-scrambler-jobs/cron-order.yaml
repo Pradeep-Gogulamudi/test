@@ -15,7 +15,7 @@ spec:
               image: esb-data-scrambler
               imagePullPolicy: IfNotPresent
               command: ["/bin/sh", "-c"]
-              args: ["php dataMoverOrder.php"]
+              args: ["sleep 1000"]
               volumeMounts:
               - name: server-ca
                 mountPath: /certs/server-ca.pem
@@ -112,3 +112,4 @@ spec:
               items:
                 - key: client-key.pem
                   path: client-key.pem
+

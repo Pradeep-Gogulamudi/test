@@ -92,7 +92,6 @@ spec:
                     secretKeyRef:
                       name: esb-data-scrambler
                       key: QUERY_LIMIT
-
           restartPolicy: OnFailure
           volumes:
             - name: server-ca
@@ -113,3 +112,4 @@ spec:
                 items:
                   - key: client-key.pem
                     path: client-key.pem
+
