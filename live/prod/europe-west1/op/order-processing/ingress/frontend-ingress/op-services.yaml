@@ -334,5 +334,29 @@ spec:
   replacePathRegex:
     regex: ^/mirror/1/a365118a9a58e156a87b13c372e5c448/sap/sapcancelcheck/orderservice(.*)
     replacement: /interfaces/sap/sapcancelcheck$1
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: grafana-https
+  namespace: monitoring
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - kind: Rule
+      match: Host(`op-services.vidaxl.org`) && PathPrefix(`/grafana`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+      namespace: order-processing
+      services:
+        - name: grafana
+          passHostHeader: true
+          port: 3000
+      secretName: op-services-cert
+      options:
+        name: tls13
+---
 
 
