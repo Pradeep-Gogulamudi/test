@@ -47,6 +47,7 @@ spec:
         - name: esb-connector
           passHostHeader: true
           port: 80
+  tls:
       secretName: pc-services-test-cert
       options:
         name: tls13
