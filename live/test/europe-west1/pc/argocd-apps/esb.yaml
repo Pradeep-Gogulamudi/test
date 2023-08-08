@@ -8,7 +8,7 @@ metadata:
 spec:
   project: product-content
   destination:
-    namespace: esb
+    namespace: product-content
   source:
     path: live/test/europe-west1/pc/esb
 

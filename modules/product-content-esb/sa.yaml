@@ -2,4 +2,4 @@ apiVersion: v1
 kind: ServiceAccount
 metadata:
   name: product-content
-  namespace: esb
+  namespace: product-content
