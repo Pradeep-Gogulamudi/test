@@ -31,7 +31,7 @@ commonLabels:
   region: europe-west1
 images:
 - name: esb
-  newName: gcr.io/vdxl-mgmt-01/esb-op
+  newName: gcr.io/vdxl-mgmt-01-product-content/esb
   newTag: test-68
 - name: filebeat
   newName: docker.elastic.co/beats/filebeat

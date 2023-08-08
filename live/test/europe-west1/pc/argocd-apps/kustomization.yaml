@@ -6,7 +6,7 @@ resources:
   - cert-manager.yaml
   - cluster.yaml
   - cms.yaml
-  # - esb.yaml
+  - esb.yaml
   - external-secrets.yaml
   - grafana.yaml
   - product-content.yaml
