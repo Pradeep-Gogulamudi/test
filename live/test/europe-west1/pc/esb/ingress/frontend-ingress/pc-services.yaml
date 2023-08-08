@@ -42,7 +42,6 @@ spec:
       middlewares:
         - name: ipwhitelist
           namespace: default
-      namespace: product-content
       services:
         - name: esb-connector
           passHostHeader: true
