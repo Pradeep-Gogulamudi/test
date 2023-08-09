@@ -74,5 +74,5 @@ spec:
           hostnames:
             - "vxl-pop-01.woger.local"
       nodeSelector:
-        node_pool: esb
+        node_pool: product-content
 
