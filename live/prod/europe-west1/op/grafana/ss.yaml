@@ -72,8 +72,8 @@ spec:
         secret:
           secretName: grafana-users
           items:
-            - key: config
-              path: config
+            - key: defaults.ini
+              path: defaults.ini
 #          configMap:
 #            name: grafana
 #        - name: datasources

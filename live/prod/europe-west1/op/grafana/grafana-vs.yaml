@@ -16,6 +16,6 @@ spec:
     - name: GF_SECURITY_ADMIN_PASSWORD
       key: secret/order-processing/prod/grafana
       property: GF_SECURITY_ADMIN_PASSWORD
-    - name: config
+    - name: defaults.ini
       key: secret/order-processing/prod/grafana
-      property: config
+      property: defaults.ini
