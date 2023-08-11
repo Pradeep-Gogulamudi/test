@@ -1,0 +1,75 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: esb-hash2bucket-job
+spec:
+  concurrencyPolicy: Forbid
+  schedule: "*/15 * * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          serviceAccountName: order-processing
+          containers:
+            - name: esb-hash2bucket
+              image: esb-hash-2-bucket
+              imagePullPolicy: IfNotPresent
+              command: ["/bin/sh", "-c"]
+              args: ["./hash2bucket.sh"]
+              volumeMounts:
+                - name: server-ca
+                  mountPath: /certs/server-ca.pem
+                  subPath: server-ca.pem
+                - name: client-cert
+                  mountPath: /certs/client-cert.pem
+                  subPath: client-cert.pem
+                - name: client-key
+                  mountPath: /certs/client-key.pem
+                  subPath: client-key.pem
+              env:
+                - name: DB_HOST
+                  valueFrom:
+                    secretKeyRef:
+                      name: esb-hash2bucket
+                      key: DB_HOST
+                - name: DB_USER
+                  valueFrom:
+                    secretKeyRef:
+                      name: esb-hash2bucket
+                      key: DB_USER
+                - name: DB_PASSWORD
+                  valueFrom:
+                    secretKeyRef:
+                      name: esb-hash2bucket
+                      key: DB_PASSWORD
+                - name: DB_NAME
+                  valueFrom:
+                    secretKeyRef:
+                      name: esb-hash2bucket
+                      key: DB_NAME
+                - name: BUCKET_URL
+                  valueFrom:
+                    secretKeyRef:
+                      name: esb-hash2bucket
+                      key: BUCKET_URL
+          restartPolicy: OnFailure
+          volumes:
+            - name: server-ca
+              secret:
+                secretName: esb-hash2bucket
+                items:
+                  - key: server-ca.pem
+                    path: server-ca.pem
+            - name: client-cert
+              secret:
+                secretName: esb-hash2bucket
+                items:
+                  - key: client-cert.pem
+                    path: client-cert.pem
+            - name: client-key
+              secret:
+                secretName: esb-hash2bucket
+                items:
+                  - key: client-key.pem
+                    path: client-key.pem
+

@@ -19,6 +19,7 @@ resources:
 - transformer-02
 - esb-gui
 - esb-data-scrambler-jobs
+- esb-hash2bucket
 
 patches:
 - path: patches/sa-patch.yaml
