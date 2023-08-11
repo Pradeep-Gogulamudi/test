@@ -5,7 +5,7 @@ metadata:
     domain: product-content
     app: esb-connector-02
   name: esb-connector-02
-  namespace: product-content
+  namespace: esb
 spec:
   type: NodePort
   ports:

@@ -5,7 +5,7 @@ metadata:
     domain: product-content
     app: esb-connector
   name: esb-connector
-  namespace: product-content
+  namespace: esb
 spec:
   type: NodePort
   ports:
@@ -16,5 +16,5 @@ spec:
     port: 3306
     targetPort: 3306
   selector:
-    domain: product-content
+    domain: esb
     app: esb-connector
