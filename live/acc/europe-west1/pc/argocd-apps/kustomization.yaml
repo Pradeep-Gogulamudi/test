@@ -10,6 +10,7 @@ resources:
   - grafana.yaml
   - product-content.yaml
   - prometheus.yaml
+  - rabbitmq.yaml
   - traefik.yaml
   - traefik-internal.yaml
   

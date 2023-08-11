@@ -1,0 +1,30 @@
+apiVersion: rabbitmq.com/v1beta1
+kind: User
+metadata:
+  name: rabbitmq-user
+  namespace: rabbitmq-system
+spec:
+  tags:
+  - administator # available tags are 'management' 'monitoring' 'policymaker' and 'administrator'
+  rabbitmqClusterReference:
+    name: rabbitmq-instance
+  importCredentialsSecret:
+    name: rabbitmq-user # name of the secret
+---
+apiVersion: "kubernetes-client.io/v1"
+kind: ExternalSecret
+metadata:
+  name: rabbitmq-user
+  namespace: rabbitmq-system
+spec:
+  backendType: vault
+  vaultMountPoint: acc/pc
+  vaultRole: acc-pc-external-secrets
+  kvVersion: 1
+  data:
+    - name: username
+      key: secret/product-content/acc/rabbitmq
+      property: username
+    - name: password
+      key: secret/product-content/acc/rabbitmq
+      property: password
