@@ -6,7 +6,6 @@ metadata:
   labels:
     domain: product-content
 spec:
-  project: product-content
   destination:
     namespace: pc-esb
   source:
