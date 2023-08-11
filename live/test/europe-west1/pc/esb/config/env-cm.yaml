@@ -2,7 +2,7 @@ apiVersion: v1
 kind: ConfigMap
 metadata:
   name: env-cm
-  namespace: pc-esb
+  namespace: product-content
   labels:
     app: product-content
 data:

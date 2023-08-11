@@ -2,7 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: esb
-  namespace: pc-esb
+  namespace: product-content
   labels: &Labels
     app: esb
     domain: product-content
