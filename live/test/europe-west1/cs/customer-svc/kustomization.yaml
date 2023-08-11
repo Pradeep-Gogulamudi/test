@@ -126,6 +126,9 @@ images:
 - name: cs-documents-search-service
   newName: gcr.io/vdxl-mgmt-01/cs-documents-search-service
   newTag: 5888a1542e15cd766ab70a918db6116c61e186ce
+- name: cs-documents-service
+  newName: gcr.io/vdxl-mgmt-01/cs-documents-service
+  newTag: 5c8556fe66aaa71b26352f54ca388d5ea8710318
 - name: cs-tools-aqm
   newName: gcr.io/vdxl-mgmt-01/cs-tools-aqm
   newTag: 294aac29c5a87bb6d542f83357968c96891afea0
