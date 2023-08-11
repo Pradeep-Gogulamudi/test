@@ -35,23 +35,23 @@ spec:
                 secretKeyRef:
                   name: esb
                   key: DB_USER
-            - name: ES_HOST
-              valueFrom:
-                secretKeyRef:
-                  name: esb
-                  key: ES_HOST
+            # - name: ES_HOST
+            #   valueFrom:
+            #     secretKeyRef:
+            #       name: esb
+            #       key: ES_HOST
             - name: SALES_OFFICES_HOST
               valueFrom:
                 secretKeyRef:
                   name: esb
                   key: SALES_OFFICES_HOST
-            - name: PHINX_DB_PASSWORD
-              valueFrom:
-                secretKeyRef:
-                  name: esb
-                  key: PHINX_DB_PASSWORD
-            - name: PHINX_DB_USER
-              valueFrom:
-                secretKeyRef:
-                  name: esb
-                  key: PHINX_DB_USER
+            # - name: PHINX_DB_PASSWORD
+            #   valueFrom:
+            #     secretKeyRef:
+            #       name: esb
+            #       key: PHINX_DB_PASSWORD
+            # - name: PHINX_DB_USER
+            #   valueFrom:
+            #     secretKeyRef:
+            #       name: esb
+            #       key: PHINX_DB_USER
