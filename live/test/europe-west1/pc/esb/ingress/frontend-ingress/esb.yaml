@@ -3,7 +3,7 @@ apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
   name: esb-http
-  namespace: esb
+  namespace: pc-esb
 spec:
   entryPoints:
     - web
@@ -24,7 +24,7 @@ apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
   name: esb-https
-  namespace: esb
+  namespace: pc-esb
 spec:
   entryPoints:
     - websecure
@@ -48,7 +48,7 @@ apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata:
   name: esb-ingress
-  namespace: esb
+  namespace: pc-esb
 spec:
   secretName: esb-ingress
   issuerRef:

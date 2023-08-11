@@ -2,7 +2,7 @@ apiVersion: autoscaling/v2beta1
 kind: HorizontalPodAutoscaler
 metadata:
   name: esb
-  namespace: esb
+  namespace: pc-esb
 spec:
   maxReplicas: 5
   minReplicas: 1
