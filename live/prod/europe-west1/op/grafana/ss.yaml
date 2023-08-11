@@ -34,7 +34,7 @@ spec:
                   name: grafana-users
                   key: GF_SECURITY_ADMIN_PASSWORD
             - name: GF_PATHS_CONFIG
-              value: /etc/grafana/defaults.ini
+              value: /usr/share/grafana/conf/defaults.ini
           volumeMounts:
             - name: config
               mountPath: /usr/share/grafana/conf/defaults.ini
