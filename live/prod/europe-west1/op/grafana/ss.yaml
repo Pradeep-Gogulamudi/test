@@ -33,9 +33,11 @@ spec:
                 secretKeyRef:
                   name: grafana-users
                   key: GF_SECURITY_ADMIN_PASSWORD
+            - name: GF_PATHS_CONFIG
+              value: /usr/defaults.ini
           volumeMounts:
             - name: config
-              mountPath: /usr/share/grafana/conf/defaults.ini
+              mountPath: /usr/defaults.ini
               subPath: defaults.ini
             - name: grafana-data
               mountPath: "/var/lib/grafana"
