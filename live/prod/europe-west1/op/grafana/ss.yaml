@@ -37,7 +37,7 @@ spec:
               value: /etc/grafana/defaults.ini
           volumeMounts:
             - name: config
-              mountPath: /etc/grafana/defaults.ini
+              mountPath: /usr/share/grafana/conf/defaults.ini
               subPath: defaults.ini
             - name: grafana-data
               mountPath: "/var/lib/grafana"
