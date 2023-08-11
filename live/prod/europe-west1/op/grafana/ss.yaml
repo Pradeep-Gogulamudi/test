@@ -34,16 +34,9 @@ spec:
                   name: grafana-users
                   key: GF_SECURITY_ADMIN_PASSWORD
           volumeMounts:
-            #- name: config
-            #  mountPath: "/etc/grafana/"
-            # - name: dashboards
-            # #   mountPath: "/var/lib/grafana/dashboards"
-            #- name: datasources
-            #  mountPath: "/etc/grafana/provisioning/datasources/"
-            # - name: dashboardyaml
-            #   mountPath: "/etc/grafana/provisioning/dashboards/"
-            # - name: notifieryaml
-            #   mountPath: "/etc/grafana/provisioning/notifiers"
+            - name: config
+              mountPath: /usr/share/grafana/conf/defaults.ini
+              subPath: defaults.ini
             - name: grafana-data
               mountPath: "/var/lib/grafana"
           ports:
@@ -72,8 +65,13 @@ spec:
             requests:
               cpu: 50m
               memory: 100Mi
-#      volumes:
-#        - name: config
+      volumes:
+      - name: config
+        secret:
+          secretName: grafana-users
+          items:
+            - key: config
+              path: config
 #          configMap:
 #            name: grafana
 #        - name: datasources
@@ -87,6 +85,7 @@ spec:
         # - name: dashboards
         #   configMap:
         #     name: dashboards
+
   volumeClaimTemplates:
     - metadata:
         name: grafana-data
