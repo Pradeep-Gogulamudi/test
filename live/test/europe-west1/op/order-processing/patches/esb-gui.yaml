@@ -88,3 +88,8 @@ spec:
                 secretKeyRef:
                   name: esb-gui
                   key: ELASTIC_APM_ENVIRONMENT
+            - name: APP_URL
+              valueFrom:
+                secretKeyRef:
+                  name: esb-gui
+                  key: APP_URL
