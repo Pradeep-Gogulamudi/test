@@ -9,3 +9,6 @@ patches:
   target:
     kind: CronJob
     name: esb-hash2bucket-job
+  options:    
+    allowNameChange: true
+
