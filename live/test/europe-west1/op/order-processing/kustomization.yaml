@@ -19,7 +19,8 @@ resources:
 - transformer-02
 - esb-gui
 - esb-data-scrambler-jobs
-- esb-hash2bucket
+- esb-hash2bucket-order-daily
+- esb-hash2bucket-order_items-daily
 
 patches:
 - path: patches/sa-patch.yaml

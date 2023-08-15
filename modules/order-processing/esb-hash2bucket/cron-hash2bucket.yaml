@@ -12,7 +12,7 @@ spec:
           serviceAccountName: order-processing
           containers:
             - name: esb-hash2bucket
-              image: esb-hash-2-bucket
+              image: esb-hash2bucket
               imagePullPolicy: IfNotPresent
               command: ["/bin/sh", "-c"]
               args: ["./hash2bucket.sh"]
