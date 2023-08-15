@@ -17,7 +17,7 @@ spec:
           livenessProbe:
             $patch: replace
             httpGet:
-              path: /
+              path: /login
               port: 80
             initialDelaySeconds: 30
             periodSeconds: 30
@@ -25,7 +25,7 @@ spec:
           readinessProbe:
             $patch: replace
             httpGet:
-              path: /
+              path: /login
               port: 80
             initialDelaySeconds: 15
             periodSeconds: 30
