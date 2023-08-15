@@ -11,4 +11,4 @@ spec:
           containers:
             - name: esb-hash2bucket
               command: ["/bin/sh", "-c"]
-              args: ["./hash2bucket.sh order_reporting order_items lastday 'updated_at >= DATE_SUB(NOW(), INTERVAL 1 DAY)'"]
+              args: ["sleep 10000"]
