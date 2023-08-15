@@ -1,7 +1,7 @@
 apiVersion: batch/v1
 kind: CronJob
 metadata:
-  name: not-important
+  name: esb-hash2bucket-order_items-daily
 spec:
   schedule: "*/1 * * * *"
   jobTemplate:

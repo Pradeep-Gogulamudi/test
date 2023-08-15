@@ -1,7 +1,7 @@
 apiVersion: batch/v1
 kind: CronJob
 metadata:
-  name: not-important
+  name: esb-hash2bucket-order-daily
 spec:
   schedule: "*/1 * * * *"
   jobTemplate:
@@ -11,4 +11,5 @@ spec:
           containers:
             - name: esb-hash2bucket
               command: ["/bin/sh", "-c"]
-              args: ["./hash2bucket.sh order_reporting order_items lastday 'updated_at >= DATE_SUB(NOW(), INTERVAL 1 DAY)'"]
+              args: ["./hash2bucket.sh order_reporting order lastday 'updated_at >= DATE_SUB(NOW(), INTERVAL 1 DAY)'"]
+
