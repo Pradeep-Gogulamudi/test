@@ -1,0 +1,15 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: esb-hash2bucket-clang-complete
+spec:
+  schedule: "* * * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+            - name: esb-hash2bucket
+              command: ["/bin/sh", "-c"]
+              args: ['./hash2bucket.sh clang "email_monitor" complete']
+

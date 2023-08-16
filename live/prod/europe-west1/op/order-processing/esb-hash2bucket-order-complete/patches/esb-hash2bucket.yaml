@@ -1,0 +1,15 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: esb-hash2bucket-order-complete
+spec:
+  schedule: "00 45 * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+            - name: esb-hash2bucket
+              command: ["/bin/sh", "-c"]
+              args: ['./hash2bucket.sh order "order order order_items payment_info customer_address shipping_info" complete']
+
