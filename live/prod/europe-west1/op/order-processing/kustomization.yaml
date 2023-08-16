@@ -19,6 +19,14 @@ resources:
 - transformer-02
 - transformer-03
 - esb-data-scrambler-jobs
+- esb-hash2bucket-clang-complete
+- esb-hash2bucket-order-complete
+- esb-hash2bucket-order-lastday
+- esb-hash2bucket-orderitems-bimonthly
+- esb-hash2bucket-orderitems-lastday
+- esb-hash2bucket-orderpaymentinfo-bimonthly
+- esb-hash2bucket-paymentinfo-lastday
+- esb-hash2bucket-shippinginfo-bimonthly
 
 patches:
 - path: patches/sa-patch.yaml

@@ -13,4 +13,3 @@ spec:
               command: ["/bin/sh", "-c"]
               args: ['./hash2bucket.sh order "shipping_info" complete "1"']
 
-

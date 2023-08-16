@@ -3,7 +3,7 @@ kind: CronJob
 metadata:
   name: esb-hash2bucket-clang-complete
 spec:
-  schedule: "00 20 * * *"
+  schedule: "* * * * *"
   jobTemplate:
     spec:
       template:
@@ -11,5 +11,5 @@ spec:
           containers:
             - name: esb-hash2bucket
               command: ["/bin/sh", "-c"]
-              args: ['./hash2bucket.sh clang "email_monitor" complete']
+              args: ['./hash2bucket.sh clang "email_monitor" complete "1"']
 
