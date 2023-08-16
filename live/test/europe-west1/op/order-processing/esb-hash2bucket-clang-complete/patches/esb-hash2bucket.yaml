@@ -13,4 +13,3 @@ spec:
               command: ["/bin/sh", "-c"]
               args: ['./hash2bucket.sh clang "email_monitor" complete "1"']
 
-
