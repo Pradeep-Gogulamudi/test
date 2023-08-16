@@ -73,7 +73,7 @@ images:
   newTag: test-1
 - name: esb-hash2bucket
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-hash2bucket
-  newTag: test-10
+  newTag: test-11
 - name: filebeat
   newName: docker.elastic.co/beats/filebeat
   newTag: 7.14.0
