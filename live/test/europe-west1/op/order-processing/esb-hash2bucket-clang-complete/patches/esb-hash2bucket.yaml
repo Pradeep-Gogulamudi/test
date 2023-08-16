@@ -11,5 +11,6 @@ spec:
           containers:
             - name: esb-hash2bucket
               command: ["/bin/sh", "-c"]
-              args: ['./hash2bucket.sh clang "email_monitor" complete']
+              args: ['./hash2bucket.sh clang "email_monitor" complete "1"']
+
 

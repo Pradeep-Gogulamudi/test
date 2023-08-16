@@ -11,5 +11,5 @@ spec:
           containers:
             - name: esb-hash2bucket
               command: ["/bin/sh", "-c"]
-              args: ['./hash2bucket.sh order "order order order_items payment_info customer_address shipping_info" complete']
+              args: ['./hash2bucket.sh order "order order order_items payment_info customer_address shipping_info" complete "1"']
 
