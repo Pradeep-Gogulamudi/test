@@ -66,7 +66,7 @@ images:
   newTag: prod-3
 - name: esb-hash2bucket
   newName: gcr.io/vdxl-mgmt-01/esb-hash2bucket
-  newTag: 634c429a09791285f76acb1f17b6ebf4729e0fd4
+  newTag: 01310e5fbaacfedd96445aff79b78b5955c7d9bf
 - name: filebeat
   newName: docker.elastic.co/beats/filebeat
   newTag: 7.14.0
