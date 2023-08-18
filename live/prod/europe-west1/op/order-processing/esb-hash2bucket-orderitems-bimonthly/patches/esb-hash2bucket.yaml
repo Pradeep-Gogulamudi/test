@@ -3,7 +3,7 @@ kind: CronJob
 metadata:
   name: esb-hash2bucket-orderitems-bimonthly
 spec:
-  schedule: "05 00 * * *"
+  schedule: "30 00 * * *"
   jobTemplate:
     spec:
       template:
