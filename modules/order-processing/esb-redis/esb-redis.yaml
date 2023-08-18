@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: esb-redis
+  namespace: order-processing
+  labels: &Labels
+    app: esb-redis
+    domain: order-processing
+spec:
+  replicas: 1
+  selector:
+    matchLabels: *Labels
+  template:
+    metadata:
+      labels: *Labels
+    spec:
+      containers:
+      - name: esb-redis
+        image: "docker.io/redis:6.0.5"
+        command:
+          - redis-server
+          - "/redis-master/redis.conf"
+        resources:
+          requests:
+            cpu: 100m
+            memory: 100Mi
+        ports:
+        - containerPort: 6379 
+        volumeMounts:
+        - mountPath: /redis-master-data
+          name: data
+        - mountPath: /redis-master
+          name: config
+      volumes:
+        - name: data
+          emptyDir: {}
+        - name: config
+          configMap:
+            name: esb-redis-config
+            items:
+            - key: redis-config
+              path: redis.conf

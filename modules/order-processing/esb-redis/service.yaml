@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    domain: order-processing
+    app: esb-redis
+  name: esb-redis
+  namespace: order-processing
+spec:
+  type: NodePort
+  ports:
+  - name: esb-redis
+    port: 6379
+    targetPort: 6379
+  selector:
+    domain: order-processing
+    app: esb-redis

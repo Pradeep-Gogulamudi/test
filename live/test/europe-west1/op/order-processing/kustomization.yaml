@@ -27,6 +27,8 @@ resources:
 - esb-hash2bucket-orderpaymentinfo-bimonthly
 - esb-hash2bucket-paymentinfo-lastday
 - esb-hash2bucket-shippinginfo-bimonthly
+- esb-redis
+- esb-redis-cm
 
 patches:
 - path: patches/sa-patch.yaml
