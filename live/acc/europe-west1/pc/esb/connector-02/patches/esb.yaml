@@ -1,0 +1,34 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: esbconnector-02
+  labels:
+    domain: product-content
+    app: esb-connector-02
+spec:
+  template:
+    spec:
+      containers:
+        - name: esb
+          command: ["/start.sh"]
+          env:
+            - name: ESB_HOSTNAME
+              value: esb-connector-02
+            - name: STACK_ENV
+              value: acc
+          livenessProbe:
+            $patch: replace
+            httpGet:
+              path: /login
+              port: 80
+            initialDelaySeconds: 30
+            periodSeconds: 30
+            timeoutSeconds: 5
+          readinessProbe:
+            $patch: replace
+            httpGet:
+              path: /login
+              port: 80
+            initialDelaySeconds: 15
+            periodSeconds: 30
+            timeoutSeconds: 5
