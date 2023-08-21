@@ -69,7 +69,7 @@ images:
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/cd-esb-gui:${bamboo.inject.versionCD}
 - name: esb
   newName: gcr.io/vdxl-mgmt-01/esb-op
-  newTag: feature-op-2785-4
+  newTag: test-78
 - name: esb-data-scrambler
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-data-scrambler
   newTag: test-8
