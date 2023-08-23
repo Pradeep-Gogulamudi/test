@@ -76,6 +76,9 @@ images:
 - name: esb-data-scrambler
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-data-scrambler
   newTag: test-8
+- name: esb-focal
+  newName: gcr.io/vdxl-mgmt-01/esb-op-focal
+  newTag: test-3
 - name: esb-gui
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-gui
   newTag: main-1.0.0.47
