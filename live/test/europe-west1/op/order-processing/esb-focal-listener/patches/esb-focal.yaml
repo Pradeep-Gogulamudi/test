@@ -6,11 +6,11 @@ spec:
   template:  
     spec:
       containers:
-        - name: esb
+        - name: esb-focal
           command: ["/start.sh"]
           env:
             - name: ESB_HOSTNAME
-              value: esb-listener
+              value: esb-focal-listener
             - $patch: delete
               name: LOGFILE
             - name: STACK_ENV
@@ -36,4 +36,4 @@ spec:
           emptyDir: {}
         - name: filebeat
           secret:
-            secretName: esb
+            secretName: esb-focal
