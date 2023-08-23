@@ -42,4 +42,4 @@ spec:
             path: /var/log/containers
         - name: filebeat
           secret:
-            secretName: esb-focal
+            secretName: esb

@@ -36,4 +36,4 @@ spec:
           emptyDir: {}
         - name: filebeat
           secret:
-            secretName: esb-focal
+            secretName: esb
