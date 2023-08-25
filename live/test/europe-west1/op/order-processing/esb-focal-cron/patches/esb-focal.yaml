@@ -8,14 +8,14 @@ spec:
       containers:
         - name: esb-focal
           command:  ["/bin/bash", "-c"]
-          args: ["/phinx.sh; /start.sh"]
+          args: ["/phinx.sh; /start-focal.sh"]
           env:
             - name: ESB_HOSTNAME
               value: esb-focal-cron
             - $patch: delete
               name: LOGFILE
             - name: STACK_ENV
-              value: test
+              value: test-focal
           volumeMounts:
             - mountPath: /var/www/data/log
               name: varwwwdatalog

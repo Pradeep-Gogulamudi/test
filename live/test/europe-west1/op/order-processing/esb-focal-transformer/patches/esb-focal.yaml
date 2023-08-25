@@ -7,14 +7,14 @@ spec:
     spec:
       containers:
         - name: esb-focal
-          command: ["/start.sh"]
+          command: ["/start-focal.sh"]
           env:
             - name: ESB_HOSTNAME
               value: esb-focal-transformer
             - $patch: delete
               name: LOGFILE
             - name: STACK_ENV
-              value: test
+              value: test-focal
           volumeMounts:
             - mountPath: /var/www/data/log
               name: varwwwdatalog
