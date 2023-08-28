@@ -2,6 +2,7 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
 #- esb-data-scrambler-jobs
+#- esb-data-scrambler-jobs
 resources:
 - ../../../../../modules/order-processing
 - ingress
@@ -19,7 +20,6 @@ resources:
 - transformer-01
 - transformer-02
 - transformer-03
-#- esb-data-scrambler-jobs
 - esb-hash2bucket-clang-complete
 - esb-hash2bucket-order-complete
 - esb-hash2bucket-order-lastday
@@ -61,7 +61,7 @@ images:
   newTag: bbc332d6fa755cf961669a87985829554812e567
 - name: esb
   newName: gcr.io/vdxl-mgmt-01/esb-op
-  newTag: prod-27
+  newTag: prod-20
 - name: esb-data-scrambler
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-data-scrambler
   newTag: prod-3
