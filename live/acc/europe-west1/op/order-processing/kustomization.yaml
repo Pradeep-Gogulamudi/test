@@ -14,6 +14,9 @@ resources:
 - transformer
 - transformer-02
 - esb-data-scrambler-jobs
+- esb-focal-cron
+- esb-focal-listener
+- esb-focal-transformer
 
 patches:
 - path: patches/sa-patch.yaml
@@ -36,6 +39,10 @@ patches:
   target:
     kind: Deployment
     name: esb
+- path: patches/esb-focal.yaml
+  target:
+    kind: Deployment
+    name: esb-focal
 
 commonLabels:
   domain: order-processing
