@@ -14,7 +14,7 @@ spec:
             - $patch: delete
               name: LOGFILE
             - name: STACK_ENV
-              value: test-focal
+              value: acc-focal
           volumeMounts:
             - mountPath: /var/www/data/log
               name: varwwwdatalog
