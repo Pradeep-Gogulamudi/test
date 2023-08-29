@@ -72,6 +72,9 @@ images:
 - name: esb-data-scrambler
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-data-scrambler
   newTag: prod-3
+- name: esb-focal
+  newName: gcr.io/vdxl-mgmt-01/esb-op-focal
+  newTag: prod-3
 - name: esb-hash2bucket
   newName: gcr.io/vdxl-mgmt-01/esb-hash2bucket
   newTag: afa7fcc75edde505c625092044db63b22816ac44
