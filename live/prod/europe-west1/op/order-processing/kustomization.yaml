@@ -28,6 +28,9 @@ resources:
 - esb-hash2bucket-orderpaymentinfo-bimonthly
 - esb-hash2bucket-paymentinfo-lastday
 - esb-hash2bucket-shippinginfo-bimonthly
+- esb-focal-cron
+- esb-focal-listener
+- esb-focal-transformer
 
 patches:
 - path: patches/sa-patch.yaml
@@ -50,6 +53,10 @@ patches:
   target:
     kind: Deployment
     name: esb
+- path: patches/esb-focal.yaml
+  target:
+    kind: Deployment
+    name: esb-focal
 
 commonLabels:
   domain: order-processing
