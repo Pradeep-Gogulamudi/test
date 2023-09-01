@@ -7,7 +7,7 @@ spec:
     spec:
       containers:
         - name: esb-focal
-          command:  ["/bin/bash", "-c", "cron -f -L 15"]
+          command:  ["cron -f -L 15", "/bin/bash", "-c"]
           args: ["/start-focal.sh"]
           env:
             - name: ESB_HOSTNAME
