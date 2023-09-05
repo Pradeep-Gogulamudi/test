@@ -4,7 +4,7 @@ kind: Kustomization
 resources:
   - cluster.yaml
   - argocd.yaml
-  - atlantis.yaml
+  # - atlantis.yaml
   - traefik.yaml
   - cert-manager.yaml
   - argocd-notifications.yaml

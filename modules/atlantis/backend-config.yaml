@@ -5,6 +5,6 @@ metadata:
   name: atlantis-backend-secure
 spec:
   securityPolicy:
-     name: "ingress-security-policy"
+    name: "ingress-security-policy"
   cdn:
     enabled: false
