@@ -1,35 +1,35 @@
-# apiVersion: kustomize.config.k8s.io/v1beta1
-# kind: Kustomization
-# resources:
-#   - ../../../modules/atlantis
-#   - ingress.yaml
-#   - atlantis-config-vs.yaml
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../../modules/atlantis
+  - ingress.yaml
+  - atlantis-config-vs.yaml
 
-# configMapGenerator:
-#   - name: atlantis-cm
-#     namespace: atlantis
-#     literals:
-#       - ATLANTIS_REPO_WHITELIST="github.com/Cloud-Technology-Solutions/*"
-#       - ATLANTIS_LOG_LEVEL=info
-#       - ATLANTIS_PORT="4141"
-#       - ATLANTIS_ATLANTIS_URL="https://atlantis.vidaxl.beer/"
-#       - ATLANTIS_GH_USER=vdxl-cts-atlantis-bot
-#   - name: atlantis-repos-cm
-#     namespace: atlantis
-#     files:
-#       - repos.json
+configMapGenerator:
+  - name: atlantis-cm
+    namespace: atlantis
+    literals:
+      - ATLANTIS_REPO_WHITELIST="github.com/Cloud-Technology-Solutions/*"
+      - ATLANTIS_LOG_LEVEL=info
+      - ATLANTIS_PORT="4141"
+      - ATLANTIS_ATLANTIS_URL="https://atlantis.vidaxl.beer/"
+      - ATLANTIS_GH_USER=vdxl-cts-atlantis-bot
+  - name: atlantis-repos-cm
+    namespace: atlantis
+    files:
+      - repos.json
 
-# generatorOptions:
-#   disableNameSuffixHash: true
+generatorOptions:
+  disableNameSuffixHash: true
 
-# images:
-#   - name: atlantis
-#     newName: gcr.io/vdxl-mgmt-01/atlantis-tg
-#     # newTag: v0.17.0-0.28.24
-#     newTag: v0.19.7-1.2.5-0.38.6
+images:
+  - name: atlantis
+    newName: gcr.io/vdxl-mgmt-01/atlantis-tg
+    # newTag: v0.17.0-0.28.24
+    newTag: v0.19.7-1.2.5-0.38.6
 
-# patches:
-#   - path: serviceaccount-patch.yaml
-#     target:
-#       kind: ServiceAccount
-#       name: atlantis
+patches:
+  - path: serviceaccount-patch.yaml
+    target:
+      kind: ServiceAccount
+      name: atlantis
