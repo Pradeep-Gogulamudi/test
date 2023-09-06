@@ -1,0 +1,68 @@
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: elastic-http
+  namespace: elastic
+spec:
+  entryPoints:
+    - web
+  routes:
+    - kind: Rule
+      match: Host(`pc-services.vidaxl.org`) && PathPrefix(`/elastic`)
+      middlewares:
+        - name: https-only
+          namespace: default
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: pc-elastic-es-http
+          passHostHeader: true
+          port: 9200
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: elastic-https
+  namespace: elastic
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - kind: Rule
+      match: Host(`pc-services.vidaxl.org`) && PathPrefix(`/elastic`)
+      middlewares:
+        - name: stripprefix-elastic
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: pc-elastic-es-http
+          passHostHeader: true
+          port: 9200
+  tls:
+    secretName: elastic-ingress
+    options:
+      name: tls13
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: elastic-ingress
+  namespace: elastic
+spec:
+  secretName: elastic-ingress
+  issuerRef:
+    name: letsencrypt-prod
+    kind: ClusterIssuer
+  commonName: pc-services-test.vidaxl.org
+  dnsNames:
+    - pc-services-test.vidaxl.org
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: stripprefix-elastic
+  namespace: elastic
+spec:
+  stripPrefix:
+    prefixes:
+      - /elastic
