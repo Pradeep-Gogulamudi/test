@@ -76,6 +76,7 @@ spec:
     - metadata:
         name: atlantis-data
       spec:
+        storageClassName: standard-rwo
         accessModes:
           - ReadWriteOnce
         resources:
