@@ -76,9 +76,8 @@ spec:
     - metadata:
         name: atlantis-data
       spec:
-        storageClassName: standard
         accessModes:
           - ReadWriteOnce
         resources:
           requests:
-            storage: "2.5Gi"
+            storage: 2.5Gi
