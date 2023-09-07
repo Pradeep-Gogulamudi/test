@@ -6,6 +6,8 @@ resources:
   - cert-manager.yaml
   - cluster.yaml
   - cms.yaml
+  - elastic.yaml
+  - elastic-operator.yaml
   - esb.yaml
   - external-secrets.yaml
   - grafana.yaml
