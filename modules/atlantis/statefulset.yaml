@@ -49,7 +49,7 @@ spec:
             - name: ATLANTIS_DEFAULT_TF_VERSION
               value: v1.2.5
             - name: ATLANTIS_WRITE_GIT_CREDS
-              value: "true"
+              value: true
             - name: ATLANTIS_REPO_CONFIG_JSON
               valueFrom:
                 configMapKeyRef:
@@ -65,6 +65,12 @@ spec:
                 secretKeyRef:
                   name: atlantis-config
                   key: ATLANTIS_GH_TOKEN
+            - name: ATLANTIS_ENABLE_DIFF_MARKDOWN_FORMAT
+              value: true
+            - name: ATLANTIS_HIDE_PREV_PLAN_COMMENTS
+              value: true
+            - name: ATLANTIS_DISABLE_APPLY_ALL
+              value: true
           envFrom:
             - configMapRef:
                 name: atlantis-cm
