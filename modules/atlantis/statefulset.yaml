@@ -66,11 +66,11 @@ spec:
                   name: atlantis-config
                   key: ATLANTIS_GH_TOKEN
             - name: ATLANTIS_ENABLE_DIFF_MARKDOWN_FORMAT
-              value: true
+              value: "true"
             - name: ATLANTIS_HIDE_PREV_PLAN_COMMENTS
-              value: true
+              value: "true"
             - name: ATLANTIS_DISABLE_APPLY_ALL
-              value: true
+              value: "true"
           envFrom:
             - configMapRef:
                 name: atlantis-cm
