@@ -40,8 +40,8 @@ spec:
           imagePullPolicy: IfNotPresent
           resources:
             requests:
-              cpu: 150m
-              memory: 256Mi
+              cpu: 300m
+              memory: 512Mi
           ports:
             - containerPort: 80
           livenessProbe:
