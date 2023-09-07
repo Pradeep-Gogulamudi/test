@@ -71,6 +71,8 @@ spec:
               value: "true"
             - name: ATLANTIS_DISABLE_APPLY_ALL
               value: "true"
+            - name: ATLANTIS_GH_ALLOW_MERGEABLE_BYPASS_APPLY
+              value: "true"
           envFrom:
             - configMapRef:
                 name: atlantis-cm
