@@ -73,6 +73,10 @@ spec:
               value: "true"
             - name: ATLANTIS_GH_ALLOW_MERGEABLE_BYPASS_APPLY
               value: "true"
+            - name: ATLANTIS_DISABLE_MARKDOWN_FOLDER
+              value: "true"
+            - name: ATLANTIS_EMOJI_REACTION
+              value: "rocket"
           envFrom:
             - configMapRef:
                 name: atlantis-cm
