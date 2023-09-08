@@ -32,7 +32,7 @@ spec:
       podTemplate:
         spec:
           nodeSelector:
-            node_pool: esb
+            node_pool: product-content-default
           serviceAccountName: elastic
           containers:
             - name: elasticsearch
@@ -65,7 +65,7 @@ spec:
       podTemplate:
         spec:
           nodeSelector:
-            node_pool: esb
+            node_pool: product-content-default
           serviceAccountName: elastic
           containers:
             - name: elasticsearch
