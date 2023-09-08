@@ -14,6 +14,17 @@ configMapGenerator:
       - ATLANTIS_PORT="4141"
       - ATLANTIS_ATLANTIS_URL="https://atlantis.vidaxl.beer/"
       - ATLANTIS_GH_USER=vdxl-atlantis-bot
+      - ATLANTIS_DEFAULT_TF_VERSION=v1.2.5
+      - ATLANTIS_WRITE_GIT_CREDS="true"
+      - ATLANTIS_ENABLE_DIFF_MARKDOWN_FORMAT="true"
+      - ATLANTIS_HIDE_PREV_PLAN_COMMENTS="true"
+      - ATLANTIS_DISABLE_APPLY_ALL="true"
+      - ATLANTIS_GH_ALLOW_MERGEABLE_BYPASS_APPLY="true"
+      - ATLANTIS_DISABLE_MARKDOWN_FOLDER="true"
+      - ATLANTIS_EMOJI_REACTION="rocket"
+      - ATLANTIS_AUTOMERGE="true"
+      - ATLANTIS_PARALLEL_PLAN="false"
+      - ATLANTIS_PARALLEL_APPLY="false"
   - name: atlantis-repos-cm
     namespace: atlantis
     files:

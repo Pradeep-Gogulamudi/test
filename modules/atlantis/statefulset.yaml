@@ -46,10 +46,6 @@ spec:
               cpu: 2000m
               memory: 4Gi
           env:
-            - name: ATLANTIS_DEFAULT_TF_VERSION
-              value: v1.2.5
-            - name: ATLANTIS_WRITE_GIT_CREDS
-              value: "true"
             - name: ATLANTIS_REPO_CONFIG_JSON
               valueFrom:
                 configMapKeyRef:
@@ -65,18 +61,6 @@ spec:
                 secretKeyRef:
                   name: atlantis-config
                   key: ATLANTIS_GH_TOKEN
-            - name: ATLANTIS_ENABLE_DIFF_MARKDOWN_FORMAT
-              value: "true"
-            - name: ATLANTIS_HIDE_PREV_PLAN_COMMENTS
-              value: "true"
-            - name: ATLANTIS_DISABLE_APPLY_ALL
-              value: "true"
-            - name: ATLANTIS_GH_ALLOW_MERGEABLE_BYPASS_APPLY
-              value: "true"
-            - name: ATLANTIS_DISABLE_MARKDOWN_FOLDER
-              value: "true"
-            - name: ATLANTIS_EMOJI_REACTION
-              value: "rocket"
           envFrom:
             - configMapRef:
                 name: atlantis-cm
