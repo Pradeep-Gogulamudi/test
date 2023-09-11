@@ -35,11 +35,11 @@ spec:
                 secretKeyRef:
                   name: esb
                   key: DB_USER
-            # - name: ES_HOST
-            #   valueFrom:
-            #     secretKeyRef:
-            #       name: esb
-            #       key: ES_HOST
+            - name: ES_HOST
+              valueFrom:
+                secretKeyRef:
+                  name: esb
+                  key: ES_HOST
             - name: SALES_OFFICES_HOST
               valueFrom:
                 secretKeyRef:
