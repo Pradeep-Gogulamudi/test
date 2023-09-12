@@ -1,0 +1,81 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels: &labels
+    app: drupal
+  name: drupal
+spec:
+  replicas: 1
+  selector:
+    matchLabels: *labels
+  template:
+    metadata:
+      labels: *labels
+    spec:
+      serviceAccountName: pc-cms
+      securityContext:
+        fsGroup: 33 # www-data
+      containers:
+        - name: csql-proxy-cms
+          image: gce-proxy
+          imagePullPolicy: IfNotPresent
+          command:
+            [
+              "/cloud_sql_proxy",
+              "-instances=$(CLOUDSQL_PROXY_CONN_STR)=tcp:3306",
+              "-ip_address_types=PRIVATE",
+            ]
+          env:
+            - name: CLOUDSQL_PROXY_CONN_STR
+              valueFrom:
+                secretKeyRef:
+                  name: cms
+                  key: CLOUDSQL_PROXY_CONN_STR
+          resources:
+            requests:
+              cpu: 150m
+              memory: 256Mi
+        - name: drupal
+          image: drupal
+          imagePullPolicy: IfNotPresent
+          resources:
+            requests:
+              cpu: 300m
+              memory: 512Mi
+          ports:
+            - containerPort: 80
+          livenessProbe:
+            httpGet:
+              port: 80
+              path: /user
+            initialDelaySeconds: 30
+            periodSeconds: 30
+            timeoutSeconds: 5
+          readinessProbe:
+            httpGet:
+              port: 80
+              path: /user
+            initialDelaySeconds: 15
+            periodSeconds: 30
+            timeoutSeconds: 5
+          env:
+            - name: STACK_ENV
+              valueFrom:
+                fieldRef:
+                  apiVersion: v1
+                  fieldPath: "metadata.labels['env']"
+          volumeMounts:
+            - mountPath: /var/www/html/sites/default/files
+              name: productcmsfiles
+            - name: config
+              mountPath: /var/www/html/sites/default/environments
+              readOnly: true
+      volumes:
+        - name: config
+          secret:
+            secretName: cms-service-config
+        - name: productcmsfiles
+          persistentVolumeClaim:
+            claimName: productcmsfiles
+      nodeSelector:
+        node_pool: product-content-default
