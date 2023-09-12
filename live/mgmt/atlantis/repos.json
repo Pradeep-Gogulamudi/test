@@ -7,10 +7,13 @@
             ],
             "workflow": "default",
             "allowed_overrides": [
-                "apply_requirements",
                 "workflow"
             ],
-            "allow_custom_workflows": true
+            "pre_workflow_hooks": [
+                {
+                    "run": "./bin/generate-atlantis-yaml.sh"
+                }
+            ]
         }
     ],
     "workflows": {

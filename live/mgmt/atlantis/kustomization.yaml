@@ -14,16 +14,16 @@ configMapGenerator:
       - ATLANTIS_PORT="4141"
       - ATLANTIS_ATLANTIS_URL="https://atlantis.vidaxl.beer/"
       - ATLANTIS_GH_USER=vdxl-atlantis-bot
-      - ATLANTIS_DEFAULT_TF_VERSION=v1.2.5
+      - ATLANTIS_DEFAULT_TF_VERSION=v1.5.6
       - ATLANTIS_WRITE_GIT_CREDS="true"
       - ATLANTIS_ENABLE_DIFF_MARKDOWN_FORMAT="true"
-      - ATLANTIS_HIDE_PREV_PLAN_COMMENTS="true"
-      - ATLANTIS_GH_ALLOW_MERGEABLE_BYPASS_APPLY="true"
-      - ATLANTIS_DISABLE_MARKDOWN_FOLDER="true"
+      - ATLANTIS_HIDE_PREV_PLAN_COMMENTS="true" # Only when using GitHub App currently
+      - ATLANTIS_GH_ALLOW_MERGEABLE_BYPASS_APPLY="true" # Currently broken
       - ATLANTIS_EMOJI_REACTION="rocket"
       - ATLANTIS_AUTOMERGE="true"
       - ATLANTIS_PARALLEL_PLAN="false"
       - ATLANTIS_PARALLEL_APPLY="false"
+      - ATLANTIS_FAIL_ON_PRE_WORKFLOW_HOOK_ERROR=true
   - name: atlantis-repos-cm
     namespace: atlantis
     files:
@@ -35,7 +35,7 @@ generatorOptions:
 images:
   - name: atlantis
     newName: gcr.io/vdxl-mgmt-01/atlantis-tg
-    newTag: v0.25.0-1.2.5-0.50.12
+    newTag: v0.25.0-0.50.12
 
 patches:
   - path: serviceaccount-patch.yaml
