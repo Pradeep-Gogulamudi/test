@@ -12,7 +12,8 @@
             "allow_custom_workflows": true,
             "pre_workflow_hooks": [
                 {
-                    "run": "./bin/generate-atlantis-yaml.sh"
+                    "run": "./bin/generate-atlantis-yaml.sh",
+                    "description": "Generating atlantis.yaml"
                 }
             ]
         }
