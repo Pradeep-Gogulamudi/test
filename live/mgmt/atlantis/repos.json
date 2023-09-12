@@ -11,7 +11,7 @@
             ],
             "pre_workflow_hooks": [
                 {
-                    "run": "./bin/generate-atlantis-yaml.sh"
+                    "run": "./bin/generate-atlantis-yaml.sh && head -n 20 atlantis.yaml"
                 }
             ]
         }
