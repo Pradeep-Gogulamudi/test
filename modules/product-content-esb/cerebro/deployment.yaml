@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cerebro
+  namespace: elastic
+  labels: &Labels
+    app: cerebro
+    domain: product-content
+spec:
+  replicas: 1
+  selector:
+    matchLabels: *Labels
+  template:
+    metadata:
+      labels: *Labels
+    spec:
+      containers:
+        - name: cerebro
+          image: polinux/cerebro
+          imagePullPolicy: IfNotPresent
+          resources:
+            requests:
+              cpu: 150m
+              memory: 256Mi
+      nodeSelector:
+        node_pool: product-content-default
