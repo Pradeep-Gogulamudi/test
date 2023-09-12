@@ -9,9 +9,10 @@
             "allowed_overrides": [
                 "workflow"
             ],
+            "allow_custom_workflows": true,
             "pre_workflow_hooks": [
                 {
-                    "run": "./bin/generate-atlantis-yaml.sh && head -n 20 atlantis.yaml"
+                    "run": "./bin/generate-atlantis-yaml.sh"
                 }
             ]
         }
