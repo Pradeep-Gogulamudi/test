@@ -4,7 +4,7 @@ metadata:
   name: firestore-backup
   namespace: customer-svc
 spec:
-  schedule: "0 * * * *"
+  schedule: "50 23 * * *"
   startingDeadlineSeconds: 180
   jobTemplate:
     spec:
@@ -28,6 +28,6 @@ spec:
             - name: firestore-backup
               imagePullPolicy: Always
               envFrom:
-              - configMapRef:
-                  name: firestore-backups-cm
+                - configMapRef:
+                    name: firestore-backups-cm
               image: firestore-backup
