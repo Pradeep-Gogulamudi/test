@@ -14,7 +14,7 @@ spec:
         - name: ipwhitelist
           namespace: default
         - name: cms-api-cors
-          namespace: product-content
+          namespace: cms
       services:
         - name: drupal
           passHostHeader: true
@@ -28,7 +28,7 @@ apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata:
   name: cms-service-ingress-cert
-  namespace: product-content
+  namespace: cms
 spec:
   secretName: cms-service-ingress-cert
   issuerRef:
