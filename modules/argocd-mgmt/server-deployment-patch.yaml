@@ -1,6 +1,7 @@
 - op: add
   path: /spec/template/spec/containers/0/command
   value:
+    - argocd-server
     - --insecure
     - --redis
     - argocd-redis-ha-haproxy:6379
