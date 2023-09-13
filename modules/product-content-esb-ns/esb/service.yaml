@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    domain: product-content
+    app: esb-connector
+  name: esb-connector
+  namespace: esb
+spec:
+  type: NodePort
+  ports:
+  - name: esb
+    port: 80
+    targetPort: 80
+  - name: proxy
+    port: 3306
+    targetPort: 3306
+  selector:
+    domain: esb
+    app: esb-connector

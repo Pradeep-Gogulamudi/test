@@ -3,7 +3,7 @@ kind: Kustomization
 nameSuffix: cron-02
 
 resources:
-  - ../../../../../../modules/product-content-esb/esb/deployment
+  - ../../../../../../modules/product-content-esb-ns/esb/deployment
 
 commonLabels:
   app: esb-cron
