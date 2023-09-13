@@ -6,7 +6,8 @@ metadata:
 spec:
   replicas: 5
   rabbitmq:
-    memoryWatermarkHighAbsolute: "1G"
+    additionalConfig: |
+      vm_memory_high_watermark.absolute = 1GB
   resources:
     limits:
       memory: 2Gi
