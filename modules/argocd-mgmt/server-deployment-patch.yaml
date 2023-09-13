@@ -1,9 +1,5 @@
 - op: add
-  path: /spec/template/spec/containers/command
-  value:
-    - argocd-sever
-- op: add
-  path: /spec/template/spec/containers/args
+  path: /spec/template/spec/containers/0/args
   value:
     - --insecure
     # - -redis
