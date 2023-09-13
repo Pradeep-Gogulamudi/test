@@ -1,11 +1,8 @@
-# - op: add
-#   path: /spec/template/spec/containers/0/command
-#   value:
-#     - argocd-server
+- op: add
+  path: /spec/template/spec/containers/0/command
+  value:
+    - argocd-server
 - op: add
   path: /spec/template/spec/containers/0/args
   value:
-    - /usr/local/bin/argocd-server
     - --insecure
-    # - -redis
-    # argocd-redis-ha-haproxy:6379
