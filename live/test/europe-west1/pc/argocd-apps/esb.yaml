@@ -3,7 +3,10 @@ kind: Application
 metadata:
   name: product-content-esb
   namespace: argocd
+  labels:
+    domain: product-content
 spec:
+  project: product-content
   destination:
     namespace: esb
   source:
