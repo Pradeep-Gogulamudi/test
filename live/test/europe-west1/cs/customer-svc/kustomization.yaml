@@ -157,8 +157,8 @@ images:
   newName: gcr.io/cloudsql-docker/gce-proxy
   newTag: 1.18.0
 - name: gdpr-service
-  newName: gcr.io/vdxl-mgmt-01/gdpr-service
-  newTag: cd9b4876edf2b0b5239b1cc340b887a48f193b05
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/gdpr-service
+  newTag: f62a3c1ecf57bb1244933b568b34226ac34898de
 - name: jira-service
   newName: gcr.io/vdxl-mgmt-01/jira-service
   newTag: 014566c4c1362c9f077c971ed6342ca09e20ebd5
