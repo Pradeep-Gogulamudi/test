@@ -26,6 +26,18 @@ spec:
       server: https://35.195.138.122
     - namespace: "esb"
       server: https://34.79.200.158
+    - namespace: "elastic"
+      server: https://34.77.211.147
+    - namespace: "elastic"
+      server: https://35.195.138.122
+    - namespace: "elastic"
+      server: https://34.79.200.158
+    - namespace: "cms"
+      server: https://34.77.211.147
+    - namespace: "cms"
+      server: https://35.195.138.122
+    - namespace: "cms"
+      server: https://34.79.200.158
 
   # Deny all cluster-scoped resources from being created, except for Namespace & PV
   clusterResourceWhitelist:
