@@ -5,6 +5,8 @@ metadata:
   namespace: rabbitmq-system
 spec:
   replicas: 5
+  rabbitmq:
+    memoryWatermarkHighAbsolute: "1G"
   resources:
     limits:
       memory: 2Gi
