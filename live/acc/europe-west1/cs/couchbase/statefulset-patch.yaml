@@ -6,15 +6,8 @@ metadata:
 spec:
   template:
     spec:
-      affinity:
-        nodeAffinity:
-          requiredDuringSchedulingIgnoredDuringExecution:
-            nodeSelectorTerms:
-              - matchExpressions:
-                  - key: topology.kubernetes.io/zone
-                    operator: In
-                    values:
-                      - europe-west1-c
+      nodeSelector:
+        topology.kubernetes.io/zone: "europe-west1-c"
   volumeClaimTemplates:
     - metadata:
         name: couchbase-db-data
