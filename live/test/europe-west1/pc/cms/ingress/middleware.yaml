@@ -3,7 +3,7 @@ apiVersion: traefik.containo.us/v1alpha1
 kind: TLSOption
 metadata:
   name: cms-tls13
-  namespace: cms
+  namespace: product-content
 spec:
   minVersion: VersionTLS13
 ---

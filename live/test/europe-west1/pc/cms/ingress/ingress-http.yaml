@@ -3,7 +3,7 @@ apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
   name: cms-service-http
-  namespace: cms
+  namespace: product-content
 spec:
   entryPoints:
     - web

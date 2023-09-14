@@ -3,7 +3,7 @@ apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
   name: cms-service-https
-  namespace: cms
+  namespace: product-content
 spec:
   entryPoints:
     - websecure
@@ -14,7 +14,7 @@ spec:
         - name: ipwhitelist
           namespace: default
         - name: cms-api-cors
-          namespace: cms
+          namespace: product-content
       services:
         - name: drupal
           passHostHeader: true
@@ -28,7 +28,7 @@ apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata:
   name: cms-service-ingress-cert
-  namespace: cms
+  namespace: product-content
 spec:
   secretName: cms-service-ingress-cert
   issuerRef:
