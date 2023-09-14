@@ -24,10 +24,6 @@ patches:
   target:
     kind: Deployment
     name: esb
-- path: patches/cerebro.yaml
-  target:
-    kind: Deployment
-    name: cerebro
 
 commonLabels:
   domain: product-content
