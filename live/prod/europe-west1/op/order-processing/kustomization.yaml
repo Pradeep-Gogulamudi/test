@@ -68,7 +68,7 @@ images:
   newTag: bbc332d6fa755cf961669a87985829554812e567
 - name: esb
   newName: gcr.io/vdxl-mgmt-01/esb-op
-  newTag: prod-30
+  newTag: prod-31
 - name: esb-data-scrambler
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-data-scrambler
   newTag: prod-3
