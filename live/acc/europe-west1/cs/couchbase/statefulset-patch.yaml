@@ -4,6 +4,10 @@ kind: StatefulSet
 metadata:
   name: couchbase-db
 spec:
+  template:
+    spec:
+      nodeSelector:
+        topology.kubernetes.io/region: "europe-west1"
   volumeClaimTemplates:
     - metadata:
         name: couchbase-db-data
