@@ -5,7 +5,7 @@ metadata:
   namespace: argocd
 spec:
   destination:
-    namespace: cms
+    namespace: product-content
   source:
     path: live/test/europe-west1/pc/cms
   syncPolicy:
