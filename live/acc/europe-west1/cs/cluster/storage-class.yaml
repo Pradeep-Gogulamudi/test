@@ -16,9 +16,8 @@ parameters:
   replication-type: regional-pd
 volumeBindingMode: WaitForFirstConsumer
 allowedTopologies:
-- matchLabelExpressions:
-  - key: failure-domain.beta.kubernetes.io/zone
-    values:
-    - europe-west1-b
-    - europe-west1-c
-...
+  - matchLabelExpressions:
+      - key: topology.kubernetes.io/zone
+        values:
+          - europe-west1-b
+          - europe-west1-c
