@@ -85,7 +85,7 @@ images:
   newTag: test-31
 - name: esb-gui
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-gui
-  newTag: feature-op-2976-1.0.0.3
+  newTag: main-1.0.0.48
 - name: esb-hash-2-bucket
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-hash-2-bucket
   newTag: test-1
