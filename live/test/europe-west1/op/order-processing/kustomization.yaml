@@ -82,7 +82,7 @@ images:
   newTag: test-8
 - name: esb-focal
   newName: gcr.io/vdxl-mgmt-01/esb-op-focal
-  newTag: test-30
+  newTag: test-31
 - name: esb-gui
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-gui
   newTag: feature-op-2976-1.0.0.3
