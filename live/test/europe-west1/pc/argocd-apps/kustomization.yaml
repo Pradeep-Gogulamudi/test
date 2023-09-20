@@ -10,9 +10,7 @@ resources:
   - elastic-operator.yaml
   - esb.yaml
   - external-secrets.yaml
-  - grafana.yaml
   - product-content.yaml
-  - prometheus.yaml
   - rabbitmq.yaml
   - traefik.yaml
   - traefik-internal.yaml
