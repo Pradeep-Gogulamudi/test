@@ -17,7 +17,7 @@ data:
     ca-cert-rotate-before: 24h
     cert-validity: 8760h
     cert-rotate-before: 24h
-    exposed-node-labels: [topology.kubernetes.io/.*,failure-domain.beta.kubernetes.io/.*]
+    exposed-node-labels: [topology.kubernetes.io/.*]
     set-default-security-context: auto-detect
     kube-client-timeout: 60s
     elasticsearch-client-timeout: 180s
