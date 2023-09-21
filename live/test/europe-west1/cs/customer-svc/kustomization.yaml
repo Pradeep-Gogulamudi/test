@@ -175,7 +175,7 @@ images:
   newName: gcr.io/vdxl-mgmt-01/my-account-api-service
   newTag: 58f6e1c702f487db90d1237ce42f73a75dd397e5
 - name: nexus-portal
-  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/nexus-portal
+  newName: gcr.io/vdxl-mgmt-01/nexus-portal
   newTag: test-d2adb64e76994f3214b86f32d4a03742c28c2747
 - name: nexus-service
   newName: gcr.io/vdxl-mgmt-01/nexus-service
