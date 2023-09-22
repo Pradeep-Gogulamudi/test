@@ -10,13 +10,11 @@ resources:
   - elastic.yaml
   - elastic-operator.yaml
   - external-secrets.yaml
-  - grafana.yaml
   - product-content.yaml
-  - prometheus.yaml
   - rabbitmq.yaml
   - traefik.yaml
   - traefik-internal.yaml
-  
+
 patches:
   - target:
       kind: Application
