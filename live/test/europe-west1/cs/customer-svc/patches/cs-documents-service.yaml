@@ -11,6 +11,9 @@ spec:
             - name: config
               mountPath: "/app/config/test.json"
               subPath: test.json
+            - name: configenv
+              mountPath: "/app/.env"
+              subPath: .env
             - name: server-ca
               mountPath: "/certs/server-ca.pem"
               subPath: server-ca.pem
@@ -22,6 +25,9 @@ spec:
               subPath: client-key.pem
       volumes:
         - name: config
+          secret:
+            secretName: cs-documents-service
+        - name: configenv
           secret:
             secretName: cs-documents-service
         - name: server-ca
