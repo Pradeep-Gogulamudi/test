@@ -14,6 +14,7 @@ resources:
 - listener-02
 - transformer-01
 - transformer-02
+- pv.yaml
 
 patches:
 - path: patches/sa-patch.yaml

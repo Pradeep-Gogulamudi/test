@@ -66,6 +66,9 @@ spec:
             limits:
               cpu: 1
               memory: 3Gi
+          volumeMounts:
+            - mountPath: /var/www/data/fileupload
+              name: esbfilemanager
       hostAliases:
         - ip: "10.211.61.11"
           hostnames:
@@ -73,6 +76,10 @@ spec:
         - ip: "10.211.61.12"
           hostnames:
             - "vxl-pop-01.woger.local"
+      volumes:
+        - name: esbfilemanager
+          persistentVolumeClaim:
+            claimName: esbfilemanager
       nodeSelector:
         node_pool: product-content-default
 
