@@ -7,9 +7,7 @@ resources:
   - cluster.yaml
   - cms.yaml
   - external-secrets.yaml
-  - grafana.yaml
   - product-content.yaml
-  - prometheus.yaml
   - traefik.yaml
   - traefik-internal.yaml
 
