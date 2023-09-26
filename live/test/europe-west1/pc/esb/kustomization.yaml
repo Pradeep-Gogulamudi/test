@@ -11,7 +11,7 @@ resources:
 - cron-02
 - listener-01
 - listener-02
-- gui
+- esb-gui
 - transformer-01
 - transformer-02
 - pv.yaml
