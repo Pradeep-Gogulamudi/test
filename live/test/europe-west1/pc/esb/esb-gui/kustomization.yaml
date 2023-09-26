@@ -6,7 +6,7 @@ resources:
   - patches/service.yaml
 
 commonLabels:
-  app: esb-connector-02
+  app: esb-gui
 
 patches:
   - path: patches/esb.yaml

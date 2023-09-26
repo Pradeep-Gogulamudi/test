@@ -4,7 +4,7 @@ metadata:
   name: esbconnector-02
   labels:
     domain: product-content
-    app: esb-connector-02
+    app: esb-gui
 spec:
   template:
     spec:
@@ -13,7 +13,7 @@ spec:
           command: ["/start.sh"]
           env:
             - name: ESB_HOSTNAME
-              value: esb-connector-02
+              value: esb-gui
             - name: STACK_ENV
               value: test
           livenessProbe:
