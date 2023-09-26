@@ -28,6 +28,7 @@ resources:
 - esb-hash2bucket-orderpaymentinfo-bimonthly
 - esb-hash2bucket-paymentinfo-lastday
 - esb-hash2bucket-shippinginfo-bimonthly
+- esb-hash2bucket-banktransfer_information-lastday
 - esb-focal-cron
 - esb-focal-listener
 - esb-focal-transformer
