@@ -1,7 +1,7 @@
 apiVersion: batch/v1
 kind: CronJob
 metadata:
-  name: esb-hash2bucket-banktransfer_information-lastday
+  name: esb-hash2bucket-banktransferinformation-lastday
 spec:
   schedule: "55 * * * *"
   jobTemplate:
