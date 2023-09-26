@@ -1,4 +1,4 @@
-apiVersion: batch/v1beta1
+apiVersion: batch/v1
 kind: CronJob
 metadata:
   name: firestore-backup
@@ -28,6 +28,6 @@ spec:
             - name: firestore-backup
               imagePullPolicy: Always
               envFrom:
-              - configMapRef:
-                  name: firestore-backups-cm
+                - configMapRef:
+                    name: firestore-backups-cm
               image: firestore-backup

@@ -1,4 +1,4 @@
-apiVersion: batch/v1beta1
+apiVersion: batch/v1
 kind: CronJob
 metadata:
   name: couchbase-bkup
@@ -17,9 +17,9 @@ spec:
             - name: couchbase-bkup
               image: gcr.io/vdxl-mgmt-01/couchbasebkup:6.5.0
               imagePullPolicy: Always
-              volumeMounts: 
-              - name: couchbase-data
-                mountPath: "/backups"
+              volumeMounts:
+                - name: couchbase-data
+                  mountPath: "/backups"
               env:
                 - name: "USER"
                   value: "Administrator"
@@ -36,9 +36,9 @@ spec:
               args:
                 [
                   "-c",
-                  "/opt/couchbase/bin/cbbackup http://couchbase-db-discovery.b2b-couchbase.svc.cluster.local:8091 ~/backups -u ${USER} -p ${CB_REST_PASSWORD} && gsutil cp -r ~/backups gs://${ENV}-b2b-couchbase-bkups/"
+                  "/opt/couchbase/bin/cbbackup http://couchbase-db-discovery.b2b-couchbase.svc.cluster.local:8091 ~/backups -u ${USER} -p ${CB_REST_PASSWORD} && gsutil cp -r ~/backups gs://${ENV}-b2b-couchbase-bkups/",
                 ]
           restartPolicy: OnFailure
           volumes:
-          - name: couchbase-data
-            emptyDir: {}
+            - name: couchbase-data
+              emptyDir: {}

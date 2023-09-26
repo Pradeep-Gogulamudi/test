@@ -1,4 +1,4 @@
-apiVersion: batch/v1beta1
+apiVersion: batch/v1
 kind: CronJob
 metadata:
   name: solr-backup
@@ -32,7 +32,7 @@ spec:
                     name: solr-backups-cm
               image: solr-backup
 ---
-apiVersion: batch/v1beta1
+apiVersion: batch/v1
 kind: CronJob
 metadata:
   name: solr-collections-deleter

@@ -1,4 +1,4 @@
-apiVersion: batch/v1beta1
+apiVersion: batch/v1
 kind: CronJob
 metadata:
   name: git-mirror-infra-live
@@ -19,7 +19,7 @@ spec:
                     name: git-mirror-secret-infra-live
           restartPolicy: OnFailure
 ---
-apiVersion: batch/v1beta1
+apiVersion: batch/v1
 kind: CronJob
 metadata:
   name: git-mirror-infra-modules
@@ -40,7 +40,7 @@ spec:
                     name: git-mirror-secret-infra-modules
           restartPolicy: OnFailure
 ---
-apiVersion: batch/v1beta1
+apiVersion: batch/v1
 kind: CronJob
 metadata:
   name: git-mirror-k8s
