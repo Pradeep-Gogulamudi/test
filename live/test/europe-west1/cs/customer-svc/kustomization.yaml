@@ -190,8 +190,8 @@ images:
   newName: gcr.io/vdxl-mgmt-01/order-search-api-service
   newTag: 0eaeb1bf6c0aad3939f6e1824a8311a3e6809fe2
 - name: order-service
-  newName: gcr.io/vdxl-mgmt-01/order-service
-  newTag: fefaf92ce6db32bc330ba820ca94035da5b6e81c
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/order-service
+  newTag: a585004f63d167b1599009e1972a62d7ece1f8b3
 - name: order-status-tracking-service
   newName: gcr.io/vdxl-mgmt-01/order-status-tracking-service
   newTag: 509eee6b8fd1f780f32654542276427d7cae2158
