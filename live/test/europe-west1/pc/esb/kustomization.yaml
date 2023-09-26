@@ -6,12 +6,12 @@ resources:
 - ingress
 - secrets
 - connector
+- connector-02
 - config
 - cron-01
 - cron-02
 - listener-01
 - listener-02
-- gui
 - transformer-01
 - transformer-02
 - pv.yaml

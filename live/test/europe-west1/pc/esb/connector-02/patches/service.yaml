@@ -3,8 +3,8 @@ kind: Service
 metadata:
   labels:
     domain: product-content
-    app: esb-gui
-  name: esb-gui
+    app: esb-connector-02
+  name: esb-connector-02
   namespace: product-content
 spec:
   type: NodePort
@@ -14,4 +14,4 @@ spec:
       targetPort: 80
   selector:
     domain: product-content
-    app: esb-gui
+    app: esb-connector-02
