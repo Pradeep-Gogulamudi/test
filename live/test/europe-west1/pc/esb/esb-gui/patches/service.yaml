@@ -4,7 +4,6 @@ metadata:
   labels:
     domain: product-content
     app: esb-gui
-  name: esb-gui
   namespace: product-content
 spec:
   type: NodePort
