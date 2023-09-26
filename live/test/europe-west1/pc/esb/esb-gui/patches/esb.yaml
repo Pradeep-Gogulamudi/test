@@ -1,7 +1,7 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: esbconnector-02
+  name: esb-gui
   labels:
     domain: product-content
     app: esb-gui
