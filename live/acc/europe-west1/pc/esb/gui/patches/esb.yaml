@@ -1,10 +1,10 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: esbconnector-02
+  name: esb-gui
   labels:
     domain: product-content
-    app: esb-connector-02
+    app: esb-gui
 spec:
   template:
     spec:
@@ -13,7 +13,7 @@ spec:
           command: ["/start.sh"]
           env:
             - name: ESB_HOSTNAME
-              value: esb-connector-02
+              value: esb-gui
             - name: STACK_ENV
               value: acc
           livenessProbe:

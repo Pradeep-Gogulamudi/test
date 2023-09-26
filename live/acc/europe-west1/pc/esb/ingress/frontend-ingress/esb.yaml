@@ -16,7 +16,7 @@ spec:
         - name: ipwhitelist
           namespace: default
       services:
-        - name: esb-connector-02
+        - name: esb-gui
           passHostHeader: true
           port: 81
 ---
@@ -35,7 +35,7 @@ spec:
         - name: ipwhitelist
           namespace: default
       services:
-        - name: esb-connector-02
+        - name: esb-gui
           passHostHeader: true
           port: 81
   tls:
