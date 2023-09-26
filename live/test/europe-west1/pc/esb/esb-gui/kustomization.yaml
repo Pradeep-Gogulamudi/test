@@ -12,4 +12,4 @@ patches:
   - path: patches/esb.yaml
     target:
       kind: Deployment
-      name: esb
+      name: esb-gui
