@@ -125,7 +125,7 @@ images:
   newTag: v0.1
 - name: cs-documents-search-service
   newName: gcr.io/vdxl-mgmt-01/cs-documents-search-service
-  newTag: 9ab3c328b2177cd89730d17fb0a2556d9ab368b7
+  newTag: ad2ca6f7d7a3f25f797554e7a3b3c1c0c230b8a5
 - name: cs-documents-service
   newName: gcr.io/vdxl-mgmt-01/cs-documents-service
   newTag: 721b2fd2d1f9c5d7480a3bd183e5d83379a8b352
