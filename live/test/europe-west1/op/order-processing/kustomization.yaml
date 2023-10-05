@@ -4,21 +4,7 @@ kind: Kustomization
 #- listener-193
 #- listener-407
 #- listener-618
-resources:
-- ../../../../../modules/order-processing
-- ingress
-- secrets
-- config
-- cron
-- cron-02
 #- cron-campadre
-- connector
-- listener
-- listener-02
-- transformer
-- transformer-02
-- esb-gui
-- esb-data-scrambler-jobs
 #- esb-hash2bucket-clang-complete
 #- esb-hash2bucket-order-complete
 #- esb-hash2bucket-order-lastday
@@ -27,6 +13,20 @@ resources:
 #- esb-hash2bucket-orderpaymentinfo-bimonthly
 #- esb-hash2bucket-paymentinfo-lastday
 #- esb-hash2bucket-shippinginfo-bimonthly
+resources:
+- ../../../../../modules/order-processing
+- ingress
+- secrets
+- config
+- cron
+- cron-02
+- connector
+- listener
+- listener-02
+- transformer
+- transformer-02
+- esb-gui
+- esb-data-scrambler-jobs
 - esb-redis
 - esb-redis-cm
 - esb-focal-cron
@@ -79,7 +79,7 @@ images:
   newTag: test-114
 - name: esb-data-scrambler
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-data-scrambler
-  newTag: test-8
+  newTag: test-2
 - name: esb-focal
   newName: gcr.io/vdxl-mgmt-01/esb-op-focal
   newTag: test-40
