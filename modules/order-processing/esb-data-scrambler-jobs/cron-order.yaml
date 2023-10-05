@@ -26,6 +26,15 @@ spec:
               - name: client-key
                 mountPath: /certs/client-key.pem
                 subPath: client-key.pem
+              - name: serverdest-ca
+                mountPath: /certs/serverdest-ca.pem
+                subPath: serverdest-ca.pem
+              - name: clientdest-cert
+                mountPath: /certs/clientdest-cert.pem
+                subPath: clientdest-cert.pem
+              - name: clientdest-key
+                mountPath: /certs/clientdest-key.pem
+                subPath: clientdest-key.pem
               env:
                 - name: SOURCE_MYSQL_HOST
                   valueFrom:
@@ -112,4 +121,22 @@ spec:
               items:
                 - key: client-key.pem
                   path: client-key.pem
+          - name: serverdest-ca
+            secret:
+              secretName: esb-data-scrambler
+              items:
+                - key: serverdest-ca.pem
+                  path: serverdest-ca.pem
+          - name: clientdest-cert
+            secret:
+              secretName: esb-data-scrambler
+              items:
+                - key: clientdest-cert.pem
+                  path: clientdest-cert.pem
+          - name: clientdest-key
+            secret:
+              secretName: esb-data-scrambler
+              items:
+                - key: clientdest-key.pem
+                  path: clientdest-key.pem
 
