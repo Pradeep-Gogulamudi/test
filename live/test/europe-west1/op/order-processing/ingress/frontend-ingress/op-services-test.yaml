@@ -159,3 +159,46 @@ spec:
     prefixes:
       - /phpmyadmin
 ---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: esb-connector-https
+  namespace: order-processing
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - kind: Rule
+      match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/connector`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+      namespace: order-processing
+      services:
+        - name: esb-connector
+          passHostHeader: true
+          port: 80
+      secretName: op-services-cert
+      options:
+        name: tls13
+---
+
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: esb-connector-http
+  namespace: order-processing
+spec:
+  entryPoints:
+    - web
+  routes:
+    - kind: Rule
+      match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/connector`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: esb-connector
+          passHostHeader: true
+          port: 80
+---
