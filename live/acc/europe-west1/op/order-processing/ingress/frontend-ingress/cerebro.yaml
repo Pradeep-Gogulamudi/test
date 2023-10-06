@@ -2,7 +2,7 @@ apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
   name: cerebro-http
-  namespace: elastic
+  namespace: order-processing
 spec:
   entryPoints:
     - web
@@ -23,7 +23,7 @@ apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
   name: cerebro
-  namespace: elastic
+  namespace: order-processing
 spec:
   entryPoints:
     - websecure
@@ -46,7 +46,7 @@ apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata:
   name: cerebro-ingress
-  namespace: elastic
+  namespace: order-processing
 spec:
   secretName: cerebro-ingress
   issuerRef:
