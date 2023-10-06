@@ -47,6 +47,8 @@ spec:
           ports:
             - containerPort: 80
           env:
+            - name: PMA_ABSOLUTE_URI
+              value: "https://op-services-test.vidaxl.org/phpmyadmin-reporting/"
             - name: PMA_HOST
               value: 127.0.0.1
             - name: PMA_PORT
