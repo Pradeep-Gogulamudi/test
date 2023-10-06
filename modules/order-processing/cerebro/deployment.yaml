@@ -22,5 +22,33 @@ spec:
             requests:
               cpu: 150m
               memory: 256Mi
+        - name: cloudsql-proxy-reporting
+          image: gce-proxy
+          imagePullPolicy: IfNotPresent
+          command:
+            [
+              "/cloud_sql_proxy",
+              "-instances=$(CLOUDSQL_PROXY_CONN_STR_REPORTING)=tcp:3306",
+              "-ip_address_types=PRIVATE",
+            ]
+          env:
+            - name: CLOUDSQL_PROXY_CONN_STR_REPORTING
+              valueFrom:
+                secretKeyRef:
+                  name: csql
+                  key: CLOUDSQL_PROXY_CONN_STR_REPORTING
+          resources:
+            requests:
+              cpu: 150m
+              memory: 256Mi
+        - name: phpmyadmin
+          image: phpmyadmin/phpmyadmin
+          ports:
+            - containerPort: 80
+          env:
+            - name: PMA_HOST
+              value: 127.0.0.1
+            - name: PMA_PORT
+              value: "3306"
       nodeSelector:
         node_pool: esb

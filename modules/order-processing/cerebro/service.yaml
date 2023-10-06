@@ -9,8 +9,12 @@ metadata:
 spec:
   type: NodePort
   ports:
-    - port: 80
+    - name: cerebro
+      port: 80
       targetPort: 9000
+    - name: phpmyadmin
+      port: 8080
+      targetPort: 80
   selector:
     domain: order-processing
     app: cerebro
