@@ -2,7 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: cerebro
-  namespace: elastic
+  namespace: order-processing
   labels: &Labels
     app: cerebro
     domain: order-processing
