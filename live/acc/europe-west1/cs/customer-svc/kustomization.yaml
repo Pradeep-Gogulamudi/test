@@ -6,6 +6,7 @@ resources:
 - config
 - secrets
 - ingress
+- cs-api-automation
 
 patches:
 - path: patches/sa-patch.yaml
