@@ -10,9 +10,9 @@ spec:
         spec:
           serviceAccountName: customer-svc
           containers:
-          restartPolicy: OnFailure
             - name: cs-api-automation
               image: cs-api-automation
               imagePullPolicy: IfNotPresent
               command: ["/bin/sh", "-c"]
               args: ["npm run test"]
+          restartPolicy: OnFailure
