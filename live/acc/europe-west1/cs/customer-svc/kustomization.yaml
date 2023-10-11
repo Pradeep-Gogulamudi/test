@@ -91,7 +91,7 @@ patches:
 - path: patches/cs-api-automation.yaml
   target:
     kind: CronJob
-    name: cs-api-automation-cron
+    name: cs-api-automation-cron.yaml
 
 commonLabels:
   domain: customer-svc
