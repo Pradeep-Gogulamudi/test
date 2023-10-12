@@ -64,8 +64,8 @@ spec:
                   fieldPath: "metadata.labels['env']"
           volumeMounts:
            - name: config
-             mountPath: "/var/www/html/application/configs"
-             subPath: app.ini
+             mountPath: /var/www/html/application/configs/application.ini
+             subPath: application.ini
       volumes:
        - name: config
          secret:
