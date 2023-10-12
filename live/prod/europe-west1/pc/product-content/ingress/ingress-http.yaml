@@ -169,6 +169,6 @@ spec:
         - name: https-only
           namespace: product-content
       services:
-        - name: middleman
+        - name: middleman-service
           passHostHeader: true
           port: 3030
