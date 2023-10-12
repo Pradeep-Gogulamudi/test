@@ -24,6 +24,10 @@ patches:
   target:
     kind: Deployment
     name: csql-proxy-ss
+- path: patches/csql-proxy-ms.yaml
+  target:
+    kind: Deployment
+    name: csql-proxy-ms
 
 commonLabels:
   domain: product-content
