@@ -171,4 +171,4 @@ spec:
       services:
         - name: middleman
           passHostHeader: true
-          port: 3030
+          port: 80

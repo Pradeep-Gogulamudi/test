@@ -201,7 +201,7 @@ spec:
       services:
         - name: middleman
           passHostHeader: true
-          port: 3030
+          port: 80
   tls:
     secretName: pc-services-ingress-cert
     options:
