@@ -65,7 +65,7 @@ spec:
           volumeMounts:
            - name: config
              mountPath: "/var/www/html/application/configs"
-             subPath: application.ini
+             subPath: _application.ini
              readOnly: true
       volumes:
        - name: config
