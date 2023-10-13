@@ -31,7 +31,7 @@ spec:
                 secretKeyRef:
                   name: csql
                   key: CLOUDSQL_PROXY_CONN_STR
-            - name: CLOUDSQL_PROXY_CONN_STR
+            - name: CLOUDSQL_PROXY_CONN_STR_MIDDLEMAN
               valueFrom:
                 secretKeyRef:
                   name: csql
