@@ -22,7 +22,7 @@ spec:
           command:
             [
               "/cloud_sql_proxy",
-              "-instances=$(CLOUDSQL_PROXY_CONN_STR)=tcp:3306",
+              "-instances=$(CLOUDSQL_PROXY_CONN_STR)=tcp:3306,$(CLOUDSQL_PROXY_CONN_STR_MIDDLEMAN)=tcp:3307",
               "-ip_address_types=PRIVATE",
             ]
           env:
@@ -31,6 +31,11 @@ spec:
                 secretKeyRef:
                   name: csql
                   key: CLOUDSQL_PROXY_CONN_STR
+            - name: CLOUDSQL_PROXY_CONN_STR
+              valueFrom:
+                secretKeyRef:
+                  name: csql
+                  key: CLOUDSQL_PROXY_CONN_STR_MIDDLEMAN
           resources:
             requests:
               cpu: 150m
