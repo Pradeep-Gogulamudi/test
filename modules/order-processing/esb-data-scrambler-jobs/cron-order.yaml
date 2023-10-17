@@ -96,6 +96,10 @@ spec:
                     secretKeyRef:
                       name: esb-data-scrambler
                       key: QUERY_LIMIT
+                - name: USE_SOURCE_CERTS
+                  value: "true"
+                - name: USE_DEST_CERTS
+                  value: "true"
           restartPolicy: OnFailure
           volumes:
           - name: server-ca
