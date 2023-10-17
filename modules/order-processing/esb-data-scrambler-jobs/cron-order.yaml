@@ -15,7 +15,7 @@ spec:
               image: esb-data-scrambler
               imagePullPolicy: IfNotPresent
               command: ["/bin/sh", "-c"]
-              args: ["php dataMoverClang.php"]
+              args: ["php transfer.php"]
               volumeMounts:
               - name: server-ca
                 mountPath: /certs/server-ca.pem
