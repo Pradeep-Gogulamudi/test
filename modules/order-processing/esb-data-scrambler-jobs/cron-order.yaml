@@ -41,16 +41,16 @@ spec:
                     secretKeyRef:
                       name: esb-data-scrambler
                       key: SOURCE_MYSQL_HOST
-                - name: SOURCE_MYSQL_ORDER_DATABASE
+                - name: SOURCE_MYSQL_DATABASE
                   valueFrom:
                     secretKeyRef:
                       name: esb-data-scrambler
                       key: SOURCE_MYSQL_ORDER_DATABASE
-                - name: SOURCE_MYSQL_CLANG_DATABASE
+                - name: SOURCE_DATABASE
                   valueFrom:
                     secretKeyRef:
                       name: esb-data-scrambler
-                      key: SOURCE_MYSQL_CLANG_DATABASE
+                      key: SOURCE_MYSQL_ORDER_DATABASE
                 - name: SOURCE_MYSQL_USER
                   valueFrom:
                     secretKeyRef:
@@ -66,16 +66,11 @@ spec:
                     secretKeyRef:
                       name: esb-data-scrambler
                       key: DEST_MYSQL_HOST
-                - name: DEST_MYSQL_ORDER_DATABASE
+                - name: DEST_MYSQL_DATABASE
                   valueFrom:
                     secretKeyRef:
                       name: esb-data-scrambler
                       key: DEST_MYSQL_ORDER_DATABASE
-                - name: DEST_MYSQL_CLANG_DATABASE
-                  valueFrom:
-                    secretKeyRef:
-                      name: esb-data-scrambler
-                      key: DEST_MYSQL_CLANG_DATABASE
                 - name: DEST_MYSQL_USER
                   valueFrom:
                     secretKeyRef:
