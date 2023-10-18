@@ -92,6 +92,14 @@ patches:
   target:
     kind: CronJob
     name: cs-api-automation-cron.yaml
+- path: patches/cs-documents-search-service.yaml
+  target:
+    kind: Deployment
+    name: cs-documents-search-service
+- path: patches/cs-documents-service.yaml
+  target:
+    kind: Deployment
+    name: cs-documents-service
 
 commonLabels:
   domain: customer-svc

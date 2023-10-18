@@ -96,6 +96,14 @@ patches:
   target:
     kind: Deployment
     name: memo-api-service
+- path: patches/cs-documents-search-service.yaml
+  target:
+    kind: Deployment
+    name: cs-documents-search-service
+- path: patches/cs-documents-service.yaml
+  target:
+    kind: Deployment
+    name: cs-documents-service
 
 commonLabels:
   domain: customer-svc
