@@ -120,6 +120,9 @@ images:
 - name: chatbot-service-test
   newName: gcr.io/vdxl-mgmt-01/chatbot-service-test
   newTag: e3f486693c076e4050b6b54dc3d5e6e9571b344f
+- name: cs-documents-service
+  newName: gcr.io/vdxl-mgmt-01/cs-documents-service
+  newTag: c1f3244bef411157ce96d45c4278afc25c205e68
 - name: es-api-service
   newName: gcr.io/vdxl-mgmt-01/es-api-service
   newTag: dc4e9a27d3c61f100a51066b1fe3de37d9dc19c2
