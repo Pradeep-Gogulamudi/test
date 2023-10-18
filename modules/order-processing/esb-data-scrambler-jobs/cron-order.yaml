@@ -4,7 +4,7 @@ metadata:
   name: esb-data-scrambler-order-job
 spec:
   concurrencyPolicy: Forbid
-  schedule: "*/15 * * * *"
+  schedule: "*/1 * * * *"
   jobTemplate:
     spec:
       template:

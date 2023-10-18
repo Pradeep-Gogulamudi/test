@@ -32,6 +32,7 @@ resources:
 - esb-focal-cron
 - esb-focal-listener
 - esb-focal-transformer
+- esb-data-scrambler-jobs
 
 patches:
 - path: patches/sa-patch.yaml

@@ -358,5 +358,39 @@ spec:
       options:
         name: tls13
 ---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: phpmyadmin-reporting-https
+  namespace: order-processing
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - kind: Rule
+      match: Host(`op-services.vidaxl.org`) && PathPrefix(`/phpmyadmin-reporting`)
+      middlewares:
+        - name: phpmyadmin-reporting-strip-prefix
+        - name: ipwhitelist
+          namespace: default
+      namespace: order-processing
+      services:
+        - name: cerebro
+          passHostHeader: true
+          port: 8080
+      secretName: op-services-cert
+      options:
+        name: tls13
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: phpmyadmin-reporting-strip-prefix
+  namespace: order-processing
+spec:
+  stripPrefix:
+    prefixes:
+      - /phpmyadmin-reporting
+---
 
 
