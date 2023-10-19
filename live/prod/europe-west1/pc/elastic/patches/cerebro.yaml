@@ -1,0 +1,18 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: not-important
+  namespace: elastic
+spec:
+  template:
+    spec:
+      containers:
+        - name: cerebro
+          volumeMounts:
+            - name: config
+              mountPath: "/opt/cerebro/conf/application.conf"
+              subPath: application.conf
+      volumes:
+        - name: config
+          secret:
+            secretName: cerebro

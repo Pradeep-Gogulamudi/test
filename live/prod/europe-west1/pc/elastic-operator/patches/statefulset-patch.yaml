@@ -1,0 +1,16 @@
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: elastic-operator
+spec:
+  template:
+    spec:
+      nodeSelector:
+        domain: product-content
+      tolerations:
+        - key: "pc"
+          operator: "Equal"
+          value: "true"
+          effect: "NoSchedule"
+

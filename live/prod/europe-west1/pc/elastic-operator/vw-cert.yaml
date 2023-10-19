@@ -1,0 +1,21 @@
+apiVersion: cert-manager.io/v1
+kind: Issuer
+metadata:
+  name: selfsigned-issuer
+spec:
+  selfSigned: {}
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: pc-elastic-es-cert
+spec:
+  isCA: true
+  dnsNames:
+    - pc-elastic-es-http
+    - pc-elastic-es-http.default.svc
+    - pc-elastic-es-http.default.svc.cluster.local
+  issuerRef:
+    kind: Issuer
+    name: selfsigned-issuer
+  secretName: pc-elastic-es-cert
