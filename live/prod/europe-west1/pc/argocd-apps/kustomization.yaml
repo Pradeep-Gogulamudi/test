@@ -8,6 +8,7 @@ resources:
   - cms.yaml
   - external-secrets.yaml
   - product-content.yaml
+  - rabbitmq.yaml
   - traefik.yaml
   - traefik-internal.yaml
 
