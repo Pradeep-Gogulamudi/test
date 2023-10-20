@@ -1,0 +1,42 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+- ../../../../../modules/product-content-esb
+- ingress
+- secrets
+- connector
+- connector-02
+- config
+- cron-01
+- cron-02
+- listener-01
+- listener-02
+- transformer-01
+- transformer-02
+- pv.yaml
+
+patches:
+- path: patches/sa-patch.yaml
+  target:
+    kind: ServiceAccount
+    name: product-content
+- path: patches/esb.yaml
+  target:
+    kind: Deployment
+    name: esb
+
+commonLabels:
+  domain: product-content
+  env: prod
+  region: europe-west1
+images:
+- name: esb
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/pc-esb
+  newTag: acc-7
+- name: filebeat
+  newName: docker.elastic.co/beats/filebeat
+  newTag: 7.14.0
+- name: gce-proxy
+  newName: gcr.io/cloudsql-docker/gce-proxy
+  newTag: 1.33.2

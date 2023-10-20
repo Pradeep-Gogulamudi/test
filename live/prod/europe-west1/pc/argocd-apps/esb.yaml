@@ -1,0 +1,24 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: product-content-esb
+  namespace: argocd
+  labels:
+    domain: product-content
+spec:
+  project: product-content
+  destination:
+    namespace: product-content
+  source:
+    path: live/prod/europe-west1/pc/esb
+
+  # Sync policy automatic for test environment
+  syncPolicy:
+    automated:
+      prune: true
+  ignoreDifferences:
+    - group: apps
+      kind: Deployment
+      jsonPointers:
+        - /spec/replicas
+
