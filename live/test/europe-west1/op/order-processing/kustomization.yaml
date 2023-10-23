@@ -101,6 +101,9 @@ images:
 - name: invoice-service
   newName: gcr.io/vdxl-mgmt-01/invoice-service
   newTag: 5c8bc6f76fd586bc1c8210d2d0307b4540ac576b
+- name: monitoring-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/monitoring-service
+  newTag: main-2
 - name: php-invoice-service
   newName: gcr.io/vdxl-mgmt-01/php-invoice-service
   newTag: 1c01b7ad5d2003ea48200c4992ca47fc24b78df6
