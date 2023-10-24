@@ -392,5 +392,28 @@ spec:
     prefixes:
       - /phpmyadmin-reporting
 ---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: monitoring-service-https
+  namespace: order-processing
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - kind: Rule
+      match: Host(`op-services.vidaxl.org`) && PathPrefix(`/api`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+      namespace: order-processing
+      services:
+        - name: monitoring-service
+          passHostHeader: true
+          port: 80
+      secretName: op-services-cert
+      options:
+        name: tls13
+---
 
 

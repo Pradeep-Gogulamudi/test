@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: not-important
+spec:
+  template:
+    spec:
+      containers:
+        - name: monitoring-service
+          env:
+            - name: NODE_ENV
+              value: prod
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: esb
+                  key: DB_PASSWORD
+            - name: DB_USER
+              valueFrom:
+                secretKeyRef:
+                  name: esb
+                  key: DB_USER
+            - name: TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: esb
+                  key: TOKEN

@@ -59,6 +59,10 @@ patches:
   target:
     kind: Deployment
     name: esb-focal
+- path: patches/monitoring-service.yaml
+  target:
+    kind: Deployment
+    name: monitoring-service
 
 commonLabels:
   domain: order-processing
