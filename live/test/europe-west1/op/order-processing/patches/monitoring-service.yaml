@@ -8,6 +8,8 @@ spec:
       containers:
         - name: monitoring-service
           env:
+            - name: NODE_ENV
+              value: test
             - name: DB_PASSWORD
               valueFrom:
                 secretKeyRef:
