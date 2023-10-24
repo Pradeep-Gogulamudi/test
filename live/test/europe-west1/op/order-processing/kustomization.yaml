@@ -63,6 +63,10 @@ patches:
   target:
     kind: Deployment
     name: esb-gui
+- path: patches/monitoring-service.yaml
+  target:
+    kind: Deployment
+    name: monitoring-service
 
 commonLabels:
   domain: order-processing
