@@ -5,5 +5,5 @@ metadata:
   name: productsup-download-rewrite
 spec:
   replacePathRegex:
-    regex: ^/productsup-public/download/(.*)
+    regex: ^/filemanager/download/productsuppublic/(.*)
     replacement: /interfaces/filemanager/download/$1
