@@ -1,0 +1,9 @@
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: productsup-download-rewrite
+spec:
+  replacePathRegex:
+    regex: ^/productsup-public/download/(.*)
+    replacement: /interfaces/filemanager/download/$1
