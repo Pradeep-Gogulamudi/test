@@ -73,7 +73,7 @@ spec:
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
-  name: productsup-public-https
+  name: pc-productsup-public-https
   namespace: product-content
 spec:
   entryPoints:
@@ -98,7 +98,7 @@ spec:
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
-  name: productsup-public-http
+  name: pc-productsup-public-http
   namespace: product-content
 spec:
   entryPoints:
