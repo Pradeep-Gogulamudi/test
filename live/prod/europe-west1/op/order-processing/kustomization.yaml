@@ -93,7 +93,7 @@ images:
   newTag: 1.33.2
 - name: monitoring-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/monitoring-service
-  newTag: main-3
+  newTag: main-4
 - name: php-invoice-service
   newName: gcr.io/vdxl-mgmt-01/php-invoice-service
   newTag: ce91659e8588ef3948eca12464a5720d18ffe3ab
