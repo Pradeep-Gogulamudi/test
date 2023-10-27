@@ -33,6 +33,7 @@ spec:
         volumeMounts:
         - name: config
           mountPath: /etc/filebeat.yml
+          subPath: filebeat
         - name: data
           mountPath: /var/lib/filebeat
       volumes:
