@@ -39,6 +39,5 @@ spec:
       - name: config
         secret:
           secretName: filebeat-config
-        defaultMode: 0755
       - name: data
         emptyDir: {}
