@@ -32,8 +32,8 @@ spec:
         #   value: "5601"
         volumeMounts:
         - name: config
-          mountPath: /usr/share/filebeat
-          # subPath: filebeat
+          mountPath: /usr/share/filebeat/filebeat.yml
+          subPath: filebeat.yml
         - name: data
           mountPath: /var/lib/filebeat
       volumes:
