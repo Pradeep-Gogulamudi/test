@@ -16,7 +16,10 @@ spec:
       containers:
       - name: filebeat
         image: docker.elastic.co/beats/filebeat:7.14.0
-        command: ["filebeat","-e"]
+        args: [
+          "-c", "/etc/filebeat.yml",
+          "-e",
+        ]
         # env:
         # - name: ELASTICSEARCH_HOST
         #   value: "elasticsearch-product-content"
@@ -28,12 +31,14 @@ spec:
         #   value: "5601"
         volumeMounts:
         - name: config
-          mountPath: "/usr/share/filebeat/filebeat.yml"
+          mountPath: /etc/filebeat.yml
+          subPath: filebeat.yaml
         - name: data
           mountPath: /var/lib/filebeat
       volumes:
       - name: config
         secret:
           secretName: filebeat-config
+          defaultMode: 755
       - name: data
         emptyDir: {}
