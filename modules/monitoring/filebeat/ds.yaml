@@ -17,7 +17,7 @@ spec:
       - name: filebeat
         image: docker.elastic.co/beats/filebeat:8.10.0
         args: [
-          "-c", "/etc/filebeat.yml",
+          #"-c", "/etc/filebeat.yml",
           "-e",
           "--strict.perms=false",
         ]
@@ -32,7 +32,7 @@ spec:
         #   value: "5601"
         volumeMounts:
         - name: config
-          mountPath: /etc/filebeat.yml
+          mountPath: "/usr/share/filebeat/filebeat.yml"
           subPath: filebeat
         - name: data
           mountPath: /var/lib/filebeat
