@@ -76,7 +76,7 @@ commonLabels:
 images:
 - name: caddy-invoice-service
   newName: gcr.io/vdxl-mgmt-01/caddy-invoice-service
-  newTag: 1c01b7ad5d2003ea48200c4992ca47fc24b78df6
+  newTag: 251141d64f267255c6e6918adda2105bc7dda250
 - name: cd-esb-gui
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/cd-esb-gui:${bamboo.inject.versionCD}
 - name: esb
@@ -111,7 +111,7 @@ images:
   newTag: main-3
 - name: php-invoice-service
   newName: gcr.io/vdxl-mgmt-01/php-invoice-service
-  newTag: 1c01b7ad5d2003ea48200c4992ca47fc24b78df6
+  newTag: 251141d64f267255c6e6918adda2105bc7dda250
 - name: sales-offices-service
   newName: gcr.io/vdxl-mgmt-01/sales-offices-service
   newTag: 2313040c1401c37fc3b693103f08f62f31c407f3
