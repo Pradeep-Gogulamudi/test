@@ -201,7 +201,20 @@ spec:
       services:
         - name: middleman-service
           passHostHeader: true
-          port: 3030
+          # port: 3030
+          port: 80
+    - kind: Rule
+      match: Host(`pc-middleman.vidaxl.org`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+        - name: api-cors
+          namespace: product-content
+      services:
+        - name: middleman-service
+          passHostHeader: true
+          # port: 3030
+          port: 80
   tls:
     secretName: pc-services-ingress-cert
     options:
