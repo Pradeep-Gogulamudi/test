@@ -72,7 +72,7 @@ commonLabels:
 images:
 - name: caddy-invoice-service
   newName: gcr.io/vdxl-mgmt-01/caddy-invoice-service
-  newTag: 9124ed0389472734e04739dcb3f5e3f41a93e01b
+  newTag: ce91659e8588ef3948eca12464a5720d18ffe3ab
 - name: esb
   newName: gcr.io/vdxl-mgmt-01/esb-op
   newTag: prod-38
@@ -96,7 +96,7 @@ images:
   newTag: main-4
 - name: php-invoice-service
   newName: gcr.io/vdxl-mgmt-01/php-invoice-service
-  newTag: 9124ed0389472734e04739dcb3f5e3f41a93e01b
+  newTag: ce91659e8588ef3948eca12464a5720d18ffe3ab
 - name: sales-offices-service
   newName: gcr.io/vdxl-mgmt-01/sales-offices-service
   newTag: c8d8212cef2c74949f356bddca1c55e22346dde3
