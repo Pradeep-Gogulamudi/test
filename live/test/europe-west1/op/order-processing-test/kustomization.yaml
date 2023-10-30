@@ -1,0 +1,94 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+- ../../../../../modules/order-processing
+#- ingress
+- secrets
+- config
+- cron
+- connector
+- listener
+- transformer
+
+patches:
+- path: patches/sa-patch.yaml
+  target:
+    kind: ServiceAccount
+    name: order-processing
+- path: patches/invoice-service.yaml
+  target:
+    kind: Deployment
+    name: invoice-service
+- path: patches/cerebro.yaml
+  target:
+    kind: Deployment
+    name: cerebro
+- path: patches/sales-offices-service.yaml
+  target:
+    kind: Deployment
+    name: sales-offices-service
+- path: patches/esb.yaml
+  target:
+    kind: Deployment
+    name: esb
+- path: patches/esb-focal.yaml
+  target:
+    kind: Deployment
+    name: esb-focal
+- path: patches/esb-gui.yaml
+  target:
+    kind: Deployment
+    name: esb-gui
+- path: patches/monitoring-service.yaml
+  target:
+    kind: Deployment
+    name: monitoring-service
+
+commonLabels:
+  domain: order-processing
+  env: test
+  region: europe-west1
+
+images:
+- name: caddy-invoice-service
+  newName: gcr.io/vdxl-mgmt-01/caddy-invoice-service
+  newTag: 251141d64f267255c6e6918adda2105bc7dda250
+- name: cd-esb-gui
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/cd-esb-gui:${bamboo.inject.versionCD}
+- name: esb
+  newName: gcr.io/vdxl-mgmt-01/esb-op
+  newTag: test-124
+- name: esb-data-scrambler
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-data-scrambler
+  newTag: test-6
+- name: esb-focal
+  newName: gcr.io/vdxl-mgmt-01/esb-op-focal
+  newTag: test-40
+- name: esb-gui
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-gui
+  newTag: main-1.0.0.48
+- name: esb-hash-2-bucket
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-hash-2-bucket
+  newTag: test-1
+- name: esb-hash2bucket
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-hash2bucket
+  newTag: test-13
+- name: filebeat
+  newName: docker.elastic.co/beats/filebeat
+  newTag: 7.14.0
+- name: gce-proxy
+  newName: gcr.io/cloudsql-docker/gce-proxy
+  newTag: 1.33.2
+- name: invoice-service
+  newName: gcr.io/vdxl-mgmt-01/invoice-service
+  newTag: 5c8bc6f76fd586bc1c8210d2d0307b4540ac576b
+- name: monitoring-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/monitoring-service
+  newTag: main-3
+- name: php-invoice-service
+  newName: gcr.io/vdxl-mgmt-01/php-invoice-service
+  newTag: 251141d64f267255c6e6918adda2105bc7dda250
+- name: sales-offices-service
+  newName: gcr.io/vdxl-mgmt-01/sales-offices-service
+  newTag: 2313040c1401c37fc3b693103f08f62f31c407f3
