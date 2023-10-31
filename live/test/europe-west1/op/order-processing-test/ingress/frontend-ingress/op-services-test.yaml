@@ -11,9 +11,10 @@ spec:
     - kind: Rule
       match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/esb/connector`)
       middlewares:
+        - name: esb-test-rewrite
         - name: ipwhitelist
           namespace: default
-      namespace: order-processing
+      namespace: order-processing-test
       services:
         - name: esb-connector
           passHostHeader: true
@@ -41,3 +42,14 @@ spec:
         - name: esb-connector
           passHostHeader: true
           port: 80
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: esb-test-rewrite
+  namespace: order-processing-test
+spec:
+  replacePathRegex:
+    regex: ^/esb/connector/(.*)
+    replacement: /$1
+
