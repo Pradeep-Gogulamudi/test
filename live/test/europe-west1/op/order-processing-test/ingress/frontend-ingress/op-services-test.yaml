@@ -23,7 +23,6 @@ spec:
       options:
         name: tls13
 ---
-
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
@@ -49,7 +48,7 @@ metadata:
   name: esb-test-rewrite
   namespace: order-processing-test
 spec:
-  replacePathRegex:
-    regex: ^/esb/connector/(.*)
-    replacement: /$1
+  stripPrefix:
+    prefixes:
+      - /esb/connector
 
