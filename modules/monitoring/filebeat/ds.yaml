@@ -21,7 +21,11 @@ spec:
           "-e",
           "--strict.perms=false",
         ]
-        # env:
+        env:
+          - name: NODE_NAME
+            valueFrom:
+              fieldRef:
+                fieldPath: spec.nodeName
         # - name: ELASTICSEARCH_HOST
         #   value: "elasticsearch-product-content"
         # - name: ELASTICSEARCH_PORT
@@ -40,6 +44,7 @@ spec:
           mountPath: /var/log/containers
         - name: varlogspods
           mountPath: /var/log/pods
+
       volumes:
       - name: config
         secret:
