@@ -162,17 +162,6 @@ spec:
           passHostHeader: true
           port: 3000
     - kind: Rule
-      match: Host(`pc-services-test.vidaxl.org`) && PathPrefix(`/middleman`)
-      middlewares:
-        - name: ipwhitelist
-          namespace: default
-        - name: https-only
-          namespace: product-content
-      services:
-        - name: middleman-service
-          passHostHeader: true
-          port: 80
-    - kind: Rule
       match: Host(`pc-middleman-test.vidaxl.org`)
       middlewares:
         - name: ipwhitelist
