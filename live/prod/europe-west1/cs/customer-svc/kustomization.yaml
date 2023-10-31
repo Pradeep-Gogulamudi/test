@@ -76,10 +76,6 @@ patches:
   target:
     kind: Deployment
     name: es-api-service
-- path: patches/zendesk-api-service.yaml
-  target:
-    kind: Deployment
-    name: zendesk-api-service
 - path: patches/order-service.yaml
   target:
     kind: Deployment

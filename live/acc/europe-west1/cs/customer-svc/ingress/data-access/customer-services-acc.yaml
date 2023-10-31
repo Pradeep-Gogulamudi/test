@@ -373,57 +373,6 @@ spec:
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
-  name: zendesk-api-service-http
-  namespace: customer-svc
-spec:
-  entryPoints:
-    - web
-  routes:
-    - kind: Rule
-      match: Host(`customer-services-acc.vidaxl.org`) && PathPrefix(`/zendesk-api-service`)
-      middlewares:
-        - name: https-only
-          namespace: default
-        - name: ipwhitelist
-          namespace: default
----
-apiVersion: traefik.containo.us/v1alpha1
-kind: IngressRoute
-metadata:
-  name: zendesk-api-service-https
-  namespace: customer-svc
-spec:
-  entryPoints:
-    - websecure
-  routes:
-    - kind: Rule
-      match: Host(`customer-services-acc.vidaxl.org`) && PathPrefix(`/zendesk-api-service`)
-      middlewares:
-        - name: zendesk-api-service-rewrite
-        - name: ipwhitelist
-          namespace: default
-      namespace: customer-svc
-      services:
-        - name: zendesk-api-service
-          passHostHeader: true
-          port: 80
-      secretName: customer-services-cert
-      options:
-        name: tls13
----
-apiVersion: traefik.containo.us/v1alpha1
-kind: Middleware
-metadata:
-  name: zendesk-api-service-rewrite
-  namespace: customer-svc
-spec:
-  replacePathRegex:
-    regex: ^/zendesk-api-service/(.*)
-    replacement: /$1
----
-apiVersion: traefik.containo.us/v1alpha1
-kind: IngressRoute
-metadata:
   name: order-search-api-service-http
   namespace: customer-svc
 spec:
