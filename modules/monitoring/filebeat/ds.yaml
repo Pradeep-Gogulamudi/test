@@ -38,6 +38,8 @@ spec:
           mountPath: /var/lib/filebeat
         - name: varlogcontainers
           mountPath: /var/log/containers
+        - name: varlogspods
+          mountPath: /var/log/pods
       volumes:
       - name: config
         secret:
@@ -47,3 +49,6 @@ spec:
       - name: varlogcontainers
         hostPath:
           path: /var/log/containers
+      - name: varlogspods
+        hostPath:
+          path: /var/log/pods
