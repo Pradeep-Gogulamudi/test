@@ -15,7 +15,7 @@ patches:
 - path: patches/sa-patch.yaml
   target:
     kind: ServiceAccount
-    name: order-processing
+    name: order-processing-test
 - path: patches/esb.yaml
   target:
     kind: Deployment
