@@ -45,6 +45,11 @@ spec:
                 secretKeyRef:
                   name: esb
                   key: SALES_OFFICES_HOST
+            - name: IMAGE_DOMAIN
+              valueFrom:
+                secretKeyRef:
+                  name: esb
+                  key: IMAGE_DOMAIN
             # - name: PHINX_DB_PASSWORD
             #   valueFrom:
             #     secretKeyRef:
