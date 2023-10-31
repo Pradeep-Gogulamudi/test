@@ -36,9 +36,14 @@ spec:
           subPath: filebeat.yml
         - name: data
           mountPath: /var/lib/filebeat
+        - name: varlogcontainers
+          mountPath: /var/log/containers
       volumes:
       - name: config
         secret:
           secretName: filebeat-config
       - name: data
         emptyDir: {}
+      - name: varlogcontainers
+        hostPath:
+          path: /var/log/containers
