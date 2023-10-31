@@ -4,6 +4,7 @@ kind: Kustomization
 #- ingress
 resources:
 - ../../../../../modules/order-processing-test
+- ingress
 - secrets
 - config
 - cron
