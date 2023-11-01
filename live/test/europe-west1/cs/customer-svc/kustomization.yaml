@@ -149,8 +149,8 @@ images:
   newName: gcr.io/vdxl-mgmt-01/customer-portal-v2-vue
   newTag: 53a9ebd9f737ac55b4524f2103a055870d3263bb
 - name: elasticsearch-db-service
-  newName: gcr.io/vdxl-mgmt-01/elasticsearch-db-service
-  newTag: 79edce79d4f4f09ac2b31d7ca7d0e9a2ef839895
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/elasticsearch-db-service
+  newTag: 26aaf48a55ab2cb521f10f2f8b00d745a72507f0
 - name: es-api-service
   newName: gcr.io/vdxl-mgmt-01/es-api-service
   newTag: 82ac09081f338eaaf609df7b3d1835f1ac18ab8d
