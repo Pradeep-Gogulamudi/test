@@ -15,7 +15,7 @@ spec:
             - $patch: delete
               name: LOGFILE
             - name: STACK_ENV
-              value: test
+              value: testing
           volumeMounts:
             - mountPath: /var/www/data/log
               name: varwwwdatalog
