@@ -74,6 +74,9 @@ spec:
           volumeMounts:
             - mountPath: /var/www/data/fileupload
               name: esbfilemanager
+            - name: esb-config
+              mountPath: /var/www/config/autoload
+              readOnly: true
       hostAliases:
         - ip: "10.211.61.11"
           hostnames:
@@ -85,6 +88,9 @@ spec:
         - name: esbfilemanager
           persistentVolumeClaim:
             claimName: esbfilemanager
+        - name: esb-config
+          secret:
+            secretName: esb
       nodeSelector:
         node_pool: product-content-default
 
