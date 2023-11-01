@@ -119,7 +119,7 @@ images:
   newName: gcr.io/vdxl-mgmt-01/agent-monitoring-flask
   newTag: 294aac29c5a87bb6d542f83357968c96891afea0
 - name: auth-api-service
-  newName: gcr.io/vdxl-mgmt-01/auth-api-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/auth-api-service
   newTag: c1e51ee0ca12497d6f4d518d3c9e65a050941cb3
 - name: chatbot-service
   newName: gcr.io/vdxl-mgmt-01/chatbot-service
