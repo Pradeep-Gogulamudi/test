@@ -152,7 +152,7 @@ images:
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/elasticsearch-db-service
   newTag: 26aaf48a55ab2cb521f10f2f8b00d745a72507f0
 - name: es-api-service
-  newName: gcr.io/vdxl-mgmt-01/es-api-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/es-api-service
   newTag: 82ac09081f338eaaf609df7b3d1835f1ac18ab8d
 - name: firestore-backup
   newName: gcr.io/vdxl-mgmt-01/firestore-backup
