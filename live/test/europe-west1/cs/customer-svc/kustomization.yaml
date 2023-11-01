@@ -194,7 +194,7 @@ images:
   newName: gcr.io/vdxl-mgmt-01/old-mirakl-service
   newTag: a5189b48198f88259fe701762bb50bcd1004953c
 - name: order-search-api-service
-  newName: gcr.io/vdxl-mgmt-01/order-search-api-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/order-search-api-service
   newTag: 0eaeb1bf6c0aad3939f6e1824a8311a3e6809fe2
 - name: order-service
   newName: gcr.io/vdxl-mgmt-01/order-service
