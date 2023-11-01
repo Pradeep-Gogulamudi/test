@@ -75,7 +75,8 @@ spec:
             - mountPath: /var/www/data/fileupload
               name: esbfilemanager
             - name: esb-config
-              mountPath: /var/www/config/autoload
+              mountPath: /var/www/config/autoload/local.php
+              subPath: local.php
               readOnly: true
       hostAliases:
         - ip: "10.211.61.11"
