@@ -134,7 +134,7 @@ images:
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-documents-search-service
   newTag: c0980ad8c9f1293df88b76af0bd3248c1b62ecf9
 - name: cs-documents-service
-  newName: gcr.io/vdxl-mgmt-01/cs-documents-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-documents-service
   newTag: f27f6f99680255cbace789c655c08a65ef8eed88
 - name: cs-tools-aqm
   newName: gcr.io/vdxl-mgmt-01/cs-tools-aqm
