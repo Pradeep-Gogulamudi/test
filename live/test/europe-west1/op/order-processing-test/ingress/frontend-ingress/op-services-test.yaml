@@ -48,7 +48,7 @@ metadata:
   name: esb-test-rewrite
   namespace: order-processing-test
 spec:
-  stripPrefix:
-    prefixes:
-      - /esb/connector
+  replacePathRegex:
+    regex: ^/esb/connector/(.*)
+    replacement: /$1
 
