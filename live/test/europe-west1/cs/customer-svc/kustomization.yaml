@@ -158,7 +158,7 @@ images:
   newName: gcr.io/vdxl-mgmt-01/firestore-backup
   newTag: v0.1
 - name: fps-order-sync-service
-  newName: gcr.io/vdxl-mgmt-01/fps-order-sync-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/fps-order-sync-service
   newTag: ff6cbebe3a6faa7ed895722c0bacbd88bd6cec86
 - name: gce-proxy
   newName: gcr.io/cloudsql-docker/gce-proxy
