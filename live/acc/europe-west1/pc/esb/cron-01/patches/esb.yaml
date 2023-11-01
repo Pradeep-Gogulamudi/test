@@ -19,19 +19,19 @@ spec:
           volumeMounts:
             - mountPath: /var/www/data/log
               name: varwwwdatalog
-        - name: filebeat
-          command: ["filebeat","-e"]
-          image: filebeat
-          resources:
-            requests:
-              cpu: 150m
-              memory: 256Mi
-          volumeMounts:
-            - name: filebeat
-              mountPath: "/usr/share/filebeat/filebeat.yml"
-              subPath: filebeat
-            - mountPath: /var/www/data/log
-              name: varwwwdatalog
+        # - name: filebeat
+        #   command: ["filebeat","-e"]
+        #   image: filebeat
+        #   resources:
+        #     requests:
+        #       cpu: 150m
+        #       memory: 256Mi
+        #   volumeMounts:
+        #     - name: filebeat
+        #       mountPath: "/usr/share/filebeat/filebeat.yml"
+        #       subPath: filebeat
+        #     - mountPath: /var/www/data/log
+        #       name: varwwwdatalog
       volumes:
         - name: varwwwdatalog
           emptyDir: {}
