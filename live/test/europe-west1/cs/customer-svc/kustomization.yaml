@@ -206,7 +206,7 @@ images:
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/permissions-service
   newTag: 8f30ba5048d136ce5dd382c8f4ce3396a8cf25e4
 - name: quality-pictures-service
-  newName: gcr.io/vdxl-mgmt-01/quality-pictures-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/quality-pictures-service
   newTag: 73247f633fe854e3c6324345b397ade18cf74afe
 - name: return-self-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/return-self-service
