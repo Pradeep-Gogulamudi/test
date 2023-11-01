@@ -137,7 +137,7 @@ images:
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-documents-service
   newTag: f27f6f99680255cbace789c655c08a65ef8eed88
 - name: cs-tools-aqm
-  newName: gcr.io/vdxl-mgmt-01/cs-tools-aqm
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-tools-aqm
   newTag: 294aac29c5a87bb6d542f83357968c96891afea0
 - name: cs-tracking-api-service
   newName: gcr.io/vdxl-mgmt-01/cs-tracking-api-service
