@@ -212,8 +212,8 @@ images:
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/return-self-service
   newTag: 7a14c70a2a59c15ceeeb9e4c80af3fe844436a34
 - name: sap-service
-  newName: gcr.io/vdxl-mgmt-01/sap-service
-  newTag: 89a42bd18f1b0d9f8833848a50b91dad604ad9f4
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/sap-service
+  newTag: 158532dc1e640fe8bf01c9608ed9152b0741f568
 - name: tracking-portal
   newName: gcr.io/vdxl-mgmt-01/tracking-portal
   newTag: 3b835f70843f5021fa5cb8e213d15bd5346016cd
