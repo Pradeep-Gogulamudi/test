@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: not-important
+spec:
+  template:  
+    spec:
+      containers:
+        - name: esb
+          command: ["/start.sh"]
+          env:
+            - name: ESB_HOSTNAME
+              value: esb-transformer-test-2
+            - $patch: delete
+              name: LOGFILE
+            - name: STACK_ENV
+              value: testing-2
+          volumeMounts:
+            - mountPath: /var/www/data/log
+              name: varwwwdatalog
+        - name: filebeat
+          command: ["filebeat","-e"]
+          image: filebeat
+          resources:
+            requests:
+              cpu: 150m
+              memory: 256Mi
+          volumeMounts:
+            - name: filebeat
+              mountPath: "/usr/share/filebeat/filebeat.yml"
+              subPath: filebeat
+            - mountPath: /var/www/data/log
+              name: varwwwdatalog
+      volumes:
+        - name: varwwwdatalog
+          emptyDir: {}
+        - name: filebeat
+          secret:
+            secretName: esb
