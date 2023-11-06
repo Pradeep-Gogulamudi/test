@@ -34,7 +34,7 @@ spec:
           passHostHeader: true
           port: 9009
     - kind: Rule
-      match: Host(`impi.vidaxl.org` && PathPrefix(`/`)
+      match: Host(`impi.vidaxl.org`) && PathPrefix(`/`)
       middlewares:
         - name: ipwhitelist
           namespace: default
