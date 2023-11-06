@@ -131,7 +131,7 @@ images:
   newName: gcr.io/vdxl-mgmt-01/firestore-backup
   newTag: v0.1
 - name: fps-order-sync-service
-  newName: gcr.io/vdxl-mgmt-01/fps-order-sync-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/fps-order-sync-service
   newTag: 3010c24f5402025327d7d054d93716dcfbf23b7c
 - name: gdpr-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/gdpr-service
