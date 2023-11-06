@@ -116,7 +116,7 @@ images:
   newName: gcr.io/vdxl-mgmt-01/cs-api-automation
   newTag: 4968f1286ae2857e14c45cbe10b35998afce292d
 - name: cs-documents-search-service
-  newName: gcr.io/vdxl-mgmt-01/cs-documents-search-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-documents-search-service
   newTag: 1482a4b83b05745e0102550f4b40e7d58d85fe07
 - name: cs-documents-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-documents-service
