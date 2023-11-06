@@ -104,7 +104,7 @@ commonLabels:
 
 images:
 - name: auth-api-service
-  newName: gcr.io/vdxl-mgmt-01/auth-api-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/auth-api-service
   newTag: f01fef2800946efe928095f2a2ee6da740bc6151
 - name: chatbot-service
   newName: gcr.io/vdxl-mgmt-01/chatbot-service
