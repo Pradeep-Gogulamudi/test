@@ -125,7 +125,7 @@ images:
   newName: gcr.io/vdxl-mgmt-01/cs-tracking-api-service
   newTag: 9939024934c43cf86e39854b328668213c842fd7
 - name: es-api-service
-  newName: gcr.io/vdxl-mgmt-01/es-api-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/es-api-service
   newTag: bf1fba7c423834af5c13e310fa8bb67eaca10515
 - name: firestore-backup
   newName: gcr.io/vdxl-mgmt-01/firestore-backup
