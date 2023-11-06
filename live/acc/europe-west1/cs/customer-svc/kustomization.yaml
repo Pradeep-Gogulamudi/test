@@ -170,7 +170,7 @@ images:
   newName: gcr.io/vdxl-mgmt-01/quality-pictures-service
   newTag: fe3acf76edfd5ef7695070642abc46efea353596
 - name: return-self-service
-  newName: gcr.io/vdxl-mgmt-01/return-self-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/return-self-service
   newTag: 3595577af8e31dff4abd71e4390b54d4ff5962b4
 - name: sap-service
   newName: gcr.io/vdxl-mgmt-01/sap-service
