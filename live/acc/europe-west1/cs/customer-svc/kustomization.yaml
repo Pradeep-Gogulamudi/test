@@ -140,7 +140,7 @@ images:
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/jira-service
   newTag: bdd0c92a12e6b9e42654c923f50501c4cd28be51
 - name: memo-api-service
-  newName: gcr.io/vdxl-mgmt-01/memo-api-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/memo-api-service
   newTag: 74c83135da8e174d3506da4930d64e11fc605e0e
 - name: my-account-api-service
   newName: gcr.io/vdxl-mgmt-01/my-account-api-service
