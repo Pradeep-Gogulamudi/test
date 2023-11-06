@@ -8,6 +8,9 @@ resources:
   - order-processing.yaml
   - order-processing-test.yaml
   - order-processing-test-2.yaml
+  - order-processing-test-3.yaml
+  - order-processing-test-4.yaml
+  - order-processing-test-5.yaml
   - cert-manager.yaml
   - traefik-internal.yaml
   - external-secrets.yaml
