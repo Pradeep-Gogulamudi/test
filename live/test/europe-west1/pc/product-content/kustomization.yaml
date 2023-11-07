@@ -4,7 +4,7 @@ namespace: product-content
 
 resources:
 - ../../../../../modules/product-content
-- ../../../../../modules/monitoring/filebeat
+# - ../../../../../modules/monitoring/filebeat
 - secrets
 - ingress
 
