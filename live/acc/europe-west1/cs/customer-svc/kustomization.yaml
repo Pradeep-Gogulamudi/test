@@ -164,7 +164,7 @@ images:
   newName: gcr.io/vdxl-mgmt-01/order-status-tracking-service
   newTag: 60962b89925a2df5cb3a9862da73ef98d0cbe136
 - name: permissions-service
-  newName: gcr.io/vdxl-mgmt-01/permissions-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/permissions-service
   newTag: c75c6ca4667e87594141ff99f8c3a06680a397a4
 - name: quality-pictures-service
   newName: gcr.io/vdxl-mgmt-01/quality-pictures-service
