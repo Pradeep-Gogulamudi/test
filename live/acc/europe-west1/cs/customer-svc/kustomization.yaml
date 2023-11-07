@@ -116,40 +116,40 @@ images:
   newName: gcr.io/vdxl-mgmt-01/cs-api-automation
   newTag: 4968f1286ae2857e14c45cbe10b35998afce292d
 - name: cs-documents-search-service
-  newName: gcr.io/vdxl-mgmt-01/cs-documents-search-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-documents-search-service
   newTag: 1482a4b83b05745e0102550f4b40e7d58d85fe07
 - name: cs-documents-service
-  newName: gcr.io/vdxl-mgmt-01/cs-documents-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-documents-service
   newTag: 4c0a622e8243674f7dcb0714ea512054aa535f90
 - name: cs-tracking-api-service
   newName: gcr.io/vdxl-mgmt-01/cs-tracking-api-service
   newTag: 9939024934c43cf86e39854b328668213c842fd7
 - name: es-api-service
-  newName: gcr.io/vdxl-mgmt-01/es-api-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/es-api-service
   newTag: bf1fba7c423834af5c13e310fa8bb67eaca10515
 - name: firestore-backup
   newName: gcr.io/vdxl-mgmt-01/firestore-backup
   newTag: v0.1
 - name: fps-order-sync-service
-  newName: gcr.io/vdxl-mgmt-01/fps-order-sync-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/fps-order-sync-service
   newTag: 3010c24f5402025327d7d054d93716dcfbf23b7c
 - name: gdpr-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/gdpr-service
   newTag: 5da8a389cd919638809d8fd9348f64c13e67fa4b
 - name: jira-service
-  newName: gcr.io/vdxl-mgmt-01/jira-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/jira-service
   newTag: bdd0c92a12e6b9e42654c923f50501c4cd28be51
 - name: memo-api-service
-  newName: gcr.io/vdxl-mgmt-01/memo-api-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/memo-api-service
   newTag: 74c83135da8e174d3506da4930d64e11fc605e0e
 - name: my-account-api-service
-  newName: gcr.io/vdxl-mgmt-01/my-account-api-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/my-account-api-service
   newTag: 4d0d4f3909fb163c384da672d52f0b78c2cd76f2
 - name: nexus-portal
-  newName: gcr.io/vdxl-mgmt-01/nexus-portal
-  newTag: acc-c358e182276ddf00ccb796a08451d66218f85ae6
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/nexus-portal
+  newTag: acc-74a85bfec488761ade2629acf686c2927bd00563
 - name: nexus-service
-  newName: gcr.io/vdxl-mgmt-01/nexus-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/nexus-service
   newTag: 5c19b9b2423d09c12f52168bf503524152e34558
 - name: oauth-service
   newName: gcr.io/vdxl-mgmt-01/oauth-service
@@ -164,13 +164,13 @@ images:
   newName: gcr.io/vdxl-mgmt-01/order-status-tracking-service
   newTag: 60962b89925a2df5cb3a9862da73ef98d0cbe136
 - name: permissions-service
-  newName: gcr.io/vdxl-mgmt-01/permissions-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/permissions-service
   newTag: c75c6ca4667e87594141ff99f8c3a06680a397a4
 - name: quality-pictures-service
-  newName: gcr.io/vdxl-mgmt-01/quality-pictures-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/quality-pictures-service
   newTag: fe3acf76edfd5ef7695070642abc46efea353596
 - name: return-self-service
-  newName: gcr.io/vdxl-mgmt-01/return-self-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/return-self-service
   newTag: 3595577af8e31dff4abd71e4390b54d4ff5962b4
 - name: sap-service
   newName: gcr.io/vdxl-mgmt-01/sap-service
