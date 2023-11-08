@@ -10,10 +10,10 @@ configMapGenerator:
     namespace: atlantis
     literals:
       - ATLANTIS_REPO_WHITELIST="github.com/Cloud-Technology-Solutions/*"
-      - ATLANTIS_LOG_LEVEL=info
+      - ATLANTIS_LOG_LEVEL="info"
       - ATLANTIS_PORT="4141"
       - ATLANTIS_ATLANTIS_URL="https://atlantis.vidaxl.beer/"
-      - ATLANTIS_GH_USER=vdxl-atlantis-bot
+      - ATLANTIS_GH_USER="vdxl-atlantis-bot"
       - ATLANTIS_DEFAULT_TF_VERSION="v1.5.7"
       - ATLANTIS_WRITE_GIT_CREDS="true"
       - ATLANTIS_ENABLE_DIFF_MARKDOWN_FORMAT="true"
@@ -23,9 +23,9 @@ configMapGenerator:
       - ATLANTIS_AUTOMERGE="true"
       - ATLANTIS_PARALLEL_PLAN="false"
       - ATLANTIS_PARALLEL_APPLY="false"
-      - ATLANTIS_FAIL_ON_PRE_WORKFLOW_HOOK_ERROR=true
-      - ATLANTIS_ENABLE_POLICY_CHECKS=false
-      - ATLANTIS_DISABLE_APPLY_ALL=true # Whilst it's bugged
+      - ATLANTIS_FAIL_ON_PRE_WORKFLOW_HOOK_ERROR="true"
+      - ATLANTIS_ENABLE_POLICY_CHECKS="false"
+      - ATLANTIS_DISABLE_APPLY_ALL="true" # Whilst it's bugged
   - name: atlantis-repos-cm
     namespace: atlantis
     files:
