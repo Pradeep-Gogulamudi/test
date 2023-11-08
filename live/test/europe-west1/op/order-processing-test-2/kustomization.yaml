@@ -3,7 +3,7 @@ kind: Kustomization
 
 resources:
 - ../../../../../modules/order-processing-test-2
-#- ingress
+- ingress
 - secrets
 - config
 - cron
