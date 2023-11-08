@@ -14,7 +14,7 @@ configMapGenerator:
       - ATLANTIS_PORT="4141"
       - ATLANTIS_ATLANTIS_URL="https://atlantis.vidaxl.beer/"
       - ATLANTIS_GH_USER=vdxl-atlantis-bot
-      - ATLANTIS_DEFAULT_TF_VERSION=v1.5.7
+      - ATLANTIS_DEFAULT_TF_VERSION="v1.5.7"
       - ATLANTIS_WRITE_GIT_CREDS="true"
       - ATLANTIS_ENABLE_DIFF_MARKDOWN_FORMAT="true"
       - ATLANTIS_HIDE_PREV_PLAN_COMMENTS="true" # Only when using GitHub App currently
