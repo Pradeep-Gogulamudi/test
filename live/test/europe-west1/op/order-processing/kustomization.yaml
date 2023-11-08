@@ -33,6 +33,7 @@ resources:
 - esb-focal-listener
 - esb-focal-transformer
 - monitoring-service
+- cancellation-service
 
 patches:
 - path: patches/sa-patch.yaml
