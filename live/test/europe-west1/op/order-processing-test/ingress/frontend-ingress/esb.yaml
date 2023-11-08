@@ -3,13 +3,13 @@ apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
   name: esb-http
-  namespace: order-processing
+  namespace: order-processing-test
 spec:
   entryPoints:
     - web
   routes:
     - kind: Rule
-      match: Host(`op-esb-test.vidaxl.org`)
+      match: Host(`op-esb-test-1.vidaxl.org`)
       middlewares:
         - name: https-only
           namespace: default
@@ -17,17 +17,6 @@ spec:
           namespace: default
       services:
         - name: esb-connector
-          passHostHeader: true
-          port: 80
-    - kind: Rule
-      match: Host(`op-esb-test.vidaxl.org`) && PathPrefix(`/admin/`)
-      middlewares:
-        - name: https-only
-          namespace: default
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: esb-gui
           passHostHeader: true
           port: 80
 ---
@@ -35,27 +24,18 @@ apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
   name: esb-https
-  namespace: order-processing
+  namespace: order-processing-test
 spec:
   entryPoints:
     - websecure
   routes:
     - kind: Rule
-      match: Host(`op-esb-test.vidaxl.org`)
+      match: Host(`op-esb-test-1.vidaxl.org`)
       middlewares:
         - name: ipwhitelist
           namespace: default
       services:
         - name: esb-connector
-          passHostHeader: true
-          port: 80
-    - kind: Rule
-      match: Host(`op-esb-test.vidaxl.org`) && PathPrefix(`/admin/`)
-      middlewares:
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: esb-gui
           passHostHeader: true
           port: 80
   tls:
@@ -68,14 +48,14 @@ apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata:
   name: esb-ingress
-  namespace: order-processing
+  namespace: order-processing-1
 spec:
   secretName: esb-ingress
   issuerRef:
     name: letsencrypt-prod
     kind: ClusterIssuer
-  commonName: op-esb-test.vidaxl.org
+  commonName: op-esb-test-1.vidaxl.org
   dnsNames:
-    - op-esb-test.vidaxl.org
+    - op-esb-test-1.vidaxl.org
 ---
 
