@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    domain: order-processing
+    app: cancellation-service
+  name: cancellation-service
+  namespace: order-processing
+spec:
+  type: NodePort
+  ports:
+    - name: cancellation-service
+      port: 80
+      targetPort: 80
+  selector:
+    domain: order-processing
+    app: cancellation-service

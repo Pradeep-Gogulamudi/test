@@ -67,6 +67,10 @@ patches:
   target:
     kind: Deployment
     name: monitoring-service
+- path: patches/cancellation-service.yaml
+  target:
+    kind: Deployment
+    name: cancellation-service
 
 commonLabels:
   domain: order-processing
