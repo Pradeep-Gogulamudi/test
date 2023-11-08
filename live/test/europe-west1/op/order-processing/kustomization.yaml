@@ -77,6 +77,9 @@ images:
 - name: caddy-invoice-service
   newName: gcr.io/vdxl-mgmt-01/caddy-invoice-service
   newTag: 251141d64f267255c6e6918adda2105bc7dda250
+- name: cancellation-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/cancellation-service
+  newTag: test-2
 - name: cd-esb-gui
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/cd-esb-gui:${bamboo.inject.versionCD}
 - name: esb
