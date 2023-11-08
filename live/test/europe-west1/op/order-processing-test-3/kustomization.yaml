@@ -30,7 +30,7 @@ commonLabels:
 images:
 - name: esb
   newName: gcr.io/vdxl-mgmt-01/esb-op
-  newTag: test-130
+  newTag: testing-3-1
 - name: filebeat
   newName: docker.elastic.co/beats/filebeat
   newTag: 7.14.0
