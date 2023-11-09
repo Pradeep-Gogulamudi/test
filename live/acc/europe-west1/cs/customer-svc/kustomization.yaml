@@ -179,7 +179,7 @@ images:
   newName: gcr.io/vdxl-mgmt-01/tracking-portal
   newTag: 67f6aadca407a113a922eeab179e72534d36e114
 - name: tracking-service
-  newName: gcr.io/vdxl-mgmt-01/tracking-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/tracking-service
   newTag: 81df11d9ab8e4b148957f8150772b284270e670c
 - name: user-data-couchbase-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/user-data-couchbase-service
