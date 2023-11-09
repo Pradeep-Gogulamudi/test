@@ -87,6 +87,9 @@ images:
   newTag: test-2
 - name: cd-esb-gui
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/cd-esb-gui:${bamboo.inject.versionCD}
+- name: error-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/error-service
+  newTag: feature-op-3192-2
 - name: esb
   newName: gcr.io/vdxl-mgmt-01/esb-op
   newTag: test-130
