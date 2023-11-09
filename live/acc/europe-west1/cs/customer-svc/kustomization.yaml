@@ -176,7 +176,7 @@ images:
   newName: gcr.io/vdxl-mgmt-01/sap-service
   newTag: 0ea8aa45a344e01fa5270b33d2aa322359fb01f4
 - name: tracking-portal
-  newName: gcr.io/vdxl-mgmt-01/tracking-portal
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/tracking-portal
   newTag: 67f6aadca407a113a922eeab179e72534d36e114
 - name: tracking-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/tracking-service
