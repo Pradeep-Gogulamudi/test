@@ -73,6 +73,10 @@ patches:
   target:
     kind: Deployment
     name: cancellation-service
+- path: patches/error-service.yaml
+  target:
+    kind: Deployment
+    name: error-service
 
 commonLabels:
   domain: order-processing
