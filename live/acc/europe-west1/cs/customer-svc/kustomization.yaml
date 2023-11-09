@@ -153,7 +153,7 @@ images:
   newTag: b93886f1a6c622c080d1a1d9aae0a98ee2ddffd7
 - name: oauth-service
   newName: gcr.io/vdxl-mgmt-01/oauth-service
-  newTag: f301082863242d0c24e079e5405067a1bfd4ae9e
+  newTag: 63c0c4b46b164a11bc889a4eee39ad4e8fcc2152
 - name: order-search-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/order-search-api-service
   newTag: dec5de6480d1b8ae185191117e4ef2b1e040f12d
