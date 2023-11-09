@@ -34,6 +34,7 @@ resources:
 - esb-focal-transformer
 - monitoring-service
 - cancellation-service
+- error-service
 
 patches:
 - path: patches/sa-patch.yaml

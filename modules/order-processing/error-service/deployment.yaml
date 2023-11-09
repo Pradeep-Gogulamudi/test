@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels: &labels
+    domain: order-processing
+    app: error-service
+  name: error-service
+  namespace: order-processing
+spec:
+  replicas: 1
+  selector:
+    matchLabels: *labels
+  template:
+    metadata:
+      labels: *labels
+    spec:
+      serviceAccountName: order-processing
+      containers:
+        - image: error-service
+          name: error-service
+          resources:
+            requests:
+              cpu: 150m
+              memory: 256Mi
+            limits:
+              cpu: 0.5
+              memory: 1Gi
+          ports:
+            - containerPort: 80
+      #          livenessProbe:
+      #            httpGet:
+      #              port: 3000
+      #              path: /v1/status
+      #            initialDelaySeconds: 30
+      #            periodSeconds: 30
+      #            timeoutSeconds: 5
+      #          readinessProbe:
+      #            httpGet:
+      #              port: 3000
+      #              path: /v1/status
+      #            initialDelaySeconds: 15
+      #            periodSeconds: 30
+      #            timeoutSeconds: 5
+      nodeSelector:
+        node_pool: esb
