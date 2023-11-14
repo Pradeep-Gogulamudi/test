@@ -61,6 +61,8 @@ spec:
                 secretKeyRef:
                   name: atlantis-config
                   key: ATLANTIS_GH_TOKEN
+            - name: TERRAGRUNT_TFPATH
+              value: "/home/atlantis/.atlantis/bin"
           envFrom:
             - configMapRef:
                 name: atlantis-cm
