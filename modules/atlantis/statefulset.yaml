@@ -62,7 +62,7 @@ spec:
                   name: atlantis-config
                   key: ATLANTIS_GH_TOKEN
             - name: TERRAGRUNT_TFPATH
-              value: "/home/atlantis/.atlantis/bin"
+              value: "/home/atlantis/.atlantis/bin/terraform${ATLANTIS_DEFAULT_TF_VERSION}"
           envFrom:
             - configMapRef:
                 name: atlantis-cm
