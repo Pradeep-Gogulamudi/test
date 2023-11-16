@@ -49,11 +49,8 @@ spec:
         - image: mailing-service-web
           name: mailing-service-web
           env:
-            - name: FPM_HOST
-              value: 127.0.0.1:9000
-            - containerPort: 3030
-        - image: mailing-service-web
-          name: mailing-service-web
+          - name: FPM_HOST
+            value: 127.0.0.1:9000
           resources:
             requests:
               cpu: 150m
