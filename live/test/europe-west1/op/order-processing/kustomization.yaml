@@ -35,6 +35,8 @@ resources:
 - monitoring-service
 - cancellation-service
 - error-service
+- mailing-service
+
 
 patches:
 - path: patches/sa-patch.yaml
@@ -77,6 +79,10 @@ patches:
   target:
     kind: Deployment
     name: error-service
+- path: patches/mailing-service.yaml
+  target:
+    kind: Deployment
+    name: mailing-service
 
 commonLabels:
   domain: order-processing
