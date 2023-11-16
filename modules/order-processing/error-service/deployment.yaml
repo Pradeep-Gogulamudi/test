@@ -30,8 +30,8 @@ spec:
         - image: error-service-web
           name: error-service-web
           env:
-            - name: FPM_HOST
-              value: 127.0.0.1:9000
+          - name: FPM_HOST
+            value: 127.0.0.1:9000
           resources:
             requests:
               cpu: 150m

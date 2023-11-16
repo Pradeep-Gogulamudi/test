@@ -49,8 +49,8 @@ spec:
         - image: cancellation-service-web
           name: cancellation-service-web
           env:
-            - name: FPM_HOST
-              value: 127.0.0.1:9000
+          - name: FPM_HOST
+            value: 127.0.0.1:9000
           resources:
             requests:
               cpu: 150m
