@@ -35,8 +35,11 @@ spec:
             requests:
               cpu: 150m
               memory: 256Mi
-        - image: cancellation-service
-          name: cancellation-service
+        - image: cancellation-service-web
+          name: cancellation-service-web
+          env:
+            - name: FPM_HOST
+              value: 127.0.0.1:9000
           resources:
             requests:
               cpu: 150m
@@ -46,6 +49,17 @@ spec:
               memory: 1Gi
           ports:
             - containerPort: 80
+        - image: cancellation-service-fpm
+          name: cancellation-service-fpm
+          resources:
+            requests:
+              cpu: 150m
+              memory: 256Mi
+            limits:
+              cpu: 0.5
+              memory: 1Gi
+          ports:
+            - containerPort: 9000
       #          livenessProbe:
       #            httpGet:
       #              port: 3000
