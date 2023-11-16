@@ -16,31 +16,31 @@ spec:
     spec:
       serviceAccountName: order-processing
       containers:
-        - image: error-service-fpm
-          name: error-service-fpm
-          resources:
-            requests:
-              cpu: 150m
-              memory: 256Mi
-            limits:
-              cpu: 0.5
-              memory: 1Gi
-          ports:
-            - containerPort: 9000
-        - image: error-service-web
-          name: error-service-web
-          env:
-          - name: FPM_HOST
-            value: 127.0.0.1:9000
-          resources:
-            requests:
-              cpu: 150m
-              memory: 256Mi
-            limits:
-              cpu: 0.5
-              memory: 1Gi
-          ports:
-            - containerPort: 80
+      - image: error-service-fpm
+        name: error-service-fpm
+        resources:
+          requests:
+            cpu: 150m
+            memory: 256Mi
+          limits:
+            cpu: 0.5
+            memory: 1Gi
+        ports:
+          - containerPort: 9000
+      - image: error-service-web
+        name: error-service-web
+        env:
+        - name: FPM_HOST
+          value: 127.0.0.1:9000
+        resources:
+          requests:
+            cpu: 150m
+            memory: 256Mi
+          limits:
+            cpu: 0.5
+            memory: 1Gi
+        ports:
+          - containerPort: 80
       #          livenessProbe:
       #            httpGet:
       #              port: 3000

@@ -16,50 +16,50 @@ spec:
     spec:
       serviceAccountName: order-processing
       containers:
-        - name: cloudsql-proxy
-          image: gce-proxy
-          imagePullPolicy: IfNotPresent
-          command:
-            [
-              "/cloud_sql_proxy",
-              "-instances=$(CLOUDSQL_PROXY_CONN_STR)=tcp:3306",
-              "-ip_address_types=PRIVATE",
-            ]
-          env:
-            - name: CLOUDSQL_PROXY_CONN_STR
-              valueFrom:
-                secretKeyRef:
-                  name: csql
-                  key: CLOUDSQL_PROXY_CONN_STR
-          resources:
-            requests:
-              cpu: 150m
-              memory: 256Mi
-        - image: cancellation-service-fpm
-          name: cancellation-service-fpm
-          resources:
-            requests:
-              cpu: 150m
-              memory: 256Mi
-            limits:
-              cpu: 0.5
-              memory: 1Gi
-          ports:
-            - containerPort: 9000
-        - image: cancellation-service-web
-          name: cancellation-service-web
-          env:
-          - name: FPM_HOST
-            value: 127.0.0.1:9000
-          resources:
-            requests:
-              cpu: 150m
-              memory: 256Mi
-            limits:
-              cpu: 0.5
-              memory: 1Gi
-          ports:
-            - containerPort: 80
+      - name: cloudsql-proxy
+        image: gce-proxy
+        imagePullPolicy: IfNotPresent
+        command:
+          [
+            "/cloud_sql_proxy",
+            "-instances=$(CLOUDSQL_PROXY_CONN_STR)=tcp:3306",
+            "-ip_address_types=PRIVATE",
+          ]
+        env:
+          - name: CLOUDSQL_PROXY_CONN_STR
+            valueFrom:
+              secretKeyRef:
+                name: csql
+                key: CLOUDSQL_PROXY_CONN_STR
+        resources:
+          requests:
+            cpu: 150m
+            memory: 256Mi
+      - image: cancellation-service-fpm
+        name: cancellation-service-fpm
+        resources:
+          requests:
+            cpu: 150m
+            memory: 256Mi
+          limits:
+            cpu: 0.5
+            memory: 1Gi
+        ports:
+          - containerPort: 9000
+      - image: cancellation-service-web
+        name: cancellation-service-web
+        env:
+        - name: FPM_HOST
+          value: 127.0.0.1:9000
+        resources:
+          requests:
+            cpu: 150m
+            memory: 256Mi
+          limits:
+            cpu: 0.5
+            memory: 1Gi
+        ports:
+          - containerPort: 80
 #          livenessProbe:
 #            httpGet:
 #              port: 3000
