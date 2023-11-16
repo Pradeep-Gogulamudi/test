@@ -6,12 +6,20 @@ spec:
   template:
     spec:
       containers:
-        - name: cancellation-service
+        - name: cancellation-service-fpm
           volumeMounts:
             - name: config
               mountPath: "/var/www/.env"
               subPath: test.php
       volumes:
+        - name: varwwwdatalog
+          emptyDir: {}
+        - name: varlogcontainers
+          hostPath:
+            path: /var/log/containers
+        - name: filebeat
+          secret:
+            secretName: cancellation-service
         - name: config
           secret:
             secretName: cancellation-service
