@@ -3,8 +3,8 @@ kind: Deployment
 metadata:
   labels: &labels
     domain: order-processing
-    app: mailing-service
-  name: mailing-service
+    app: cancellation-service
+  name: cancellation-service
   namespace: order-processing
 spec:
   replicas: 1
