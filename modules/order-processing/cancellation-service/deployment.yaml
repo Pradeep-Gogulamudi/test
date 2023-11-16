@@ -3,8 +3,8 @@ kind: Deployment
 metadata:
   labels: &labels
     domain: order-processing
-    app: cancellation-service
-  name: cancellation-service
+    app: mailing-service
+  name: mailing-service
   namespace: order-processing
 spec:
   replicas: 1
@@ -60,19 +60,19 @@ spec:
               memory: 1Gi
           ports:
             - containerPort: 80
-      #          livenessProbe:
-      #            httpGet:
-      #              port: 3000
-      #              path: /v1/status
-      #            initialDelaySeconds: 30
-      #            periodSeconds: 30
-      #            timeoutSeconds: 5
-      #          readinessProbe:
-      #            httpGet:
-      #              port: 3000
-      #              path: /v1/status
-      #            initialDelaySeconds: 15
-      #            periodSeconds: 30
-      #            timeoutSeconds: 5
+#          livenessProbe:
+#            httpGet:
+#              port: 3000
+#              path: /v1/status
+#            initialDelaySeconds: 30
+#            periodSeconds: 30
+#            timeoutSeconds: 5
+#          readinessProbe:
+#            httpGet:
+#              port: 3000
+#              path: /v1/status
+#            initialDelaySeconds: 15
+#            periodSeconds: 30
+#            timeoutSeconds: 5
       nodeSelector:
         node_pool: esb
