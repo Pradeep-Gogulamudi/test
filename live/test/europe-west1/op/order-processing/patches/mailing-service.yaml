@@ -9,7 +9,7 @@ spec:
         - name: mailing-service-fpm
           volumeMounts:
             - name: config
-              mountPath: "/var/www/.env"
+              mountPath: "/opt/apps/mailing-service/.env"
               subPath: test.php
         - name: filebeat
           command: ["filebeat","-e"]

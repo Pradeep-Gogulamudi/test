@@ -9,7 +9,7 @@ spec:
         - name: error-service-fpm
           volumeMounts:
             - name: config
-              mountPath: "/var/www/.env"
+              mountPath: "/opt/apps/error-service/.env"
               subPath: test.php
         - name: filebeat
           command: ["filebeat","-e"]

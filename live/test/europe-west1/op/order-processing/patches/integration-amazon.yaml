@@ -9,7 +9,7 @@ spec:
         - name: integration-amazon-fpm
           volumeMounts:
             - name: config
-              mountPath: "/var/www/.env"
+              mountPath: "/opt/apps/integration-amazon/.env"
               subPath: test.php
       volumes:
         - name: varwwwdatalog
