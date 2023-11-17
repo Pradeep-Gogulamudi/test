@@ -11,6 +11,21 @@ spec:
             - name: config
               mountPath: "/opt/apps/integration-amazon/.env"
               subPath: test.php
+        - name: filebeat
+          command: ["filebeat","-e"]
+          image: filebeat
+          resources:
+            requests:
+              cpu: 150m
+              memory: 256Mi
+          volumeMounts:
+            - name: filebeat
+              mountPath: "/usr/share/filebeat/filebeat.yml"
+              subPath: filebeat
+            - mountPath: /opt/apps/integration-amazon/storage/logs
+              name: varwwwdatalog
+            - name: varlogcontainers
+              mountPath: /var/log/containers
       volumes:
         - name: varwwwdatalog
           emptyDir: {}
@@ -23,4 +38,3 @@ spec:
         - name: config
           secret:
             secretName: integration-amazon
-

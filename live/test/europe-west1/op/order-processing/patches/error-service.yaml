@@ -22,7 +22,7 @@ spec:
             - name: filebeat
               mountPath: "/usr/share/filebeat/filebeat.yml"
               subPath: filebeat
-            - mountPath: /var/www/storage/logs
+            - mountPath: /opt/apps/error-service/storage/logs
               name: varwwwdatalog
             - name: varlogcontainers
               mountPath: /var/log/containers

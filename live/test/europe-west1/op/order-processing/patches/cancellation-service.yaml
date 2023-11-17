@@ -21,6 +21,11 @@ spec:
           volumeMounts:
             - name: filebeat
               mountPath: "/usr/share/filebeat/filebeat.yml"
+              subPath: filebeat
+            - mountPath: /opt/apps/cancellation-service/storage/logs
+              name: varwwwdatalog
+            - name: varlogcontainers
+              mountPath: /var/log/containers
       volumes:
         - name: varwwwdatalog
           emptyDir: {}
