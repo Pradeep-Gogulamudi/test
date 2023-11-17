@@ -9,7 +9,7 @@ spec:
         - name: cancellation-service-fpm
           volumeMounts:
             - name: config
-              mountPath: "/var/www/.env"
+              mountPath: "/opt/apps/cancellation-service/.env"
               subPath: test.php
       volumes:
         - name: varwwwdatalog
