@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: not-important
+spec:
+  template:
+    spec:
+      containers:
+        - name: integration-amazon-fpm
+          volumeMounts:
+            - name: config
+              mountPath: "/var/www/.env"
+              subPath: test.php
+      volumes:
+        - name: varwwwdatalog
+          emptyDir: {}
+        - name: varlogcontainers
+          hostPath:
+            path: /var/log/containers
+        - name: filebeat
+          secret:
+            secretName: integration-amazon
+        - name: config
+          secret:
+            secretName: integration-amazon
+

@@ -83,6 +83,10 @@ patches:
   target:
     kind: Deployment
     name: mailing-service
+- path: patches/integration-amazon.yaml
+  target:
+    kind: Deployment
+    name: integration-amazon
 
 commonLabels:
   domain: order-processing
