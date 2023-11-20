@@ -4,5 +4,17 @@ kind: Kustomization
 resources:
   - ../../../../../modules/datadog
   - secrets.yaml
-  - sa-patch.yaml
-  - datadog-operator-patch.yaml
+
+commonLabels:
+  env: test
+  region: europe-west1
+
+patches:
+  - path: patches/sa-patch.yaml
+    target:
+      kind: ServiceAccount
+      name: datadog
+  - path: patches/datadog-operator-patch.yaml
+    target:
+      kind: Deployment
+      name: datadog-operator
