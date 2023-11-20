@@ -3,9 +3,9 @@ kind: Kustomization
 
 resources:
   - ns.yaml
+  - sa.yaml
   - deployment.yaml
   - configmap.yaml
-  - sa.yaml
 
 helmCharts:
   - name: datadog

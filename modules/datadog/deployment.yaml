@@ -14,7 +14,7 @@ spec:
         app: datadog-operator
     spec:
       image: datadog/datadog-operator:latest
-      serviceAccountName: datadog-operator-sa
+      serviceAccountName: datadog
       containers:
         - name: datadog-operator
           image: datadog/datadog-operator:latest

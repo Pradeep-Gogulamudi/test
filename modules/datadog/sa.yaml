@@ -1,8 +1,7 @@
----
 apiVersion: v1
 kind: ServiceAccount
 metadata:
   namespace: datadog
-  name: datadog-operator
+  name: datadog
   labels:
     name: datadog
