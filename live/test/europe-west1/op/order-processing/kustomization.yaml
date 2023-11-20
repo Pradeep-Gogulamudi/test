@@ -36,6 +36,7 @@ resources:
 - cancellation-service
 - error-service
 - mailing-service
+- integration-amazon
 
 
 patches:
