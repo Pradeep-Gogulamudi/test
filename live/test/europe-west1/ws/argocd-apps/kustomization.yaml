@@ -11,6 +11,7 @@ resources:
   - external-secrets.yaml
   - salesforce.yaml
   - sfcc.yaml
+  - datadog-operator.yaml
 
 patches:
   - target:
