@@ -6,5 +6,5 @@ resources:
   - clusterIssuer.yaml
 
 commonLabels:
-  env: prod 
+  env: prod
   region: europe-west1

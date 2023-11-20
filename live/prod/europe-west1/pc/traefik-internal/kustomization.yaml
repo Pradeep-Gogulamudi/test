@@ -14,6 +14,6 @@ patches:
       name: traefik-internal-ingress-controller
 
 commonLabels:
-  env: prod 
+  env: prod
   region: europe-west1
   domain: shared

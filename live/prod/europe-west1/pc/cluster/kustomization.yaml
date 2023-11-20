@@ -5,4 +5,5 @@ resources:
 
 commonLabels:
   env: prod
+  node_env: production
   region: europe-west1
