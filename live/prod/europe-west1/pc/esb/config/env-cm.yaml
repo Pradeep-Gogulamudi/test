@@ -6,5 +6,5 @@ metadata:
   labels:
     app: product-content
 data:
-  NODE_ENV: production
+  NODE_ENV: prod
   CONFIG: prod

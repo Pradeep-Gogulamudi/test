@@ -24,7 +24,6 @@ patches:
 commonLabels:
   domain: product-content
   env: prod
-  node_env: production
   region: europe-west1
 
 images:

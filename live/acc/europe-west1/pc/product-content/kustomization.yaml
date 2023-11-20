@@ -33,7 +33,6 @@ patches:
 commonLabels:
   domain: product-content
   env: acc
-  node_env: development
   region: europe-west1
 
 images:
