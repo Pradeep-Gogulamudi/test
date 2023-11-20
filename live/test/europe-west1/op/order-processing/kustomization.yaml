@@ -142,6 +142,9 @@ images:
 - name: gce-proxy
   newName: gcr.io/cloudsql-docker/gce-proxy
   newTag: 1.33.2
+- name: integration-amazon
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/integration-amazon
+  newTag: feature-op-3227-11
 - name: invoice-service
   newName: gcr.io/vdxl-mgmt-01/invoice-service
   newTag: 5c8bc6f76fd586bc1c8210d2d0307b4540ac576b
