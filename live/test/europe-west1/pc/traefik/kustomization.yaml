@@ -20,4 +20,5 @@ patches:
       namespace: kube-system
 commonLabels:
   env: test
+  node_env: development
   region: europe-west1
