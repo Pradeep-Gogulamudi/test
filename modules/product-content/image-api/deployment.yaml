@@ -40,7 +40,7 @@ spec:
               valueFrom:
                 fieldRef:
                   apiVersion: v1
-                  fieldPath: "metadata.labels['node_env']"
+                  fieldPath: "metadata.labels['env']"
             - name: NODE_CACHE
               value: "true"
             - name: REDIS_LOCAL

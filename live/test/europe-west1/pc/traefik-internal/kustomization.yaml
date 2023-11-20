@@ -15,6 +15,5 @@ patches:
 
 commonLabels:
   env: test
-  node_env: development
   region: europe-west1
   domain: shared

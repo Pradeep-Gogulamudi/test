@@ -6,5 +6,5 @@ metadata:
   labels:
     app: product-content
 data:
-  NODE_ENV: development
+  NODE_ENV: test
   CONFIG: test

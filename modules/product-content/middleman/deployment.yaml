@@ -61,7 +61,7 @@ spec:
               valueFrom:
                 fieldRef:
                   apiVersion: v1
-                  fieldPath: "metadata.labels['node_env']"
+                  fieldPath: "metadata.labels['env']"
           volumeMounts:
            - name: config
              mountPath: /var/www/html/application/configs/application.ini
