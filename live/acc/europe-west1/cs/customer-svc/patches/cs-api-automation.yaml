@@ -14,5 +14,5 @@ spec:
               image: cs-api-automation
               imagePullPolicy: IfNotPresent
               command: ["/bin/sh", "-c"]
-              args: ["npm run test"]
+              args: ["npx cypress run; npm run test"]
           restartPolicy: OnFailure
