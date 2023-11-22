@@ -147,7 +147,7 @@ images:
   newTag: 4d0d4f3909fb163c384da672d52f0b78c2cd76f2
 - name: nexus-portal
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/nexus-portal
-  newTag: acc-a6541ec9258b68d3e360ffffadada2c4d8e91e37
+  newTag: acc-a56739a931e5db24e306a8422345c549cd4601c9
 - name: nexus-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/nexus-service
   newTag: 511f420fdb27d0d2cda86115619cf84cfd1eab03
