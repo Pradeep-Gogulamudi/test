@@ -13,7 +13,7 @@ spec:
         spec:
           containers:
             - name: gcloud
-              image: gcr.io/vdxl-mgmt-01/git-mirror:1.0.0
+              image: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-tooling/git-mirror:1.0.0
               envFrom:
                 - secretRef:
                     name: git-mirror-secret-infra-live
