@@ -1,43 +1,43 @@
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: datadog-operator
-  namespace: datadog
-spec:
-  replicas: 2
-  selector:
-    matchLabels:
-      app: datadog-operator
-  template:
-    metadata:
-      labels:
-        app: datadog-operator
-    spec:
-      image: datadog/datadog-operator:latest
-      serviceAccountName: datadog
-      containers:
-        - name: datadog-operator
-          image: datadog/datadog-operator:latest
-          env:
-            - name: DATADOG_API_KEY
-              valueFrom:
-                secretRef:
-                  name: datadog-secret
-                  key: DD_API_KEY
-            - name: DATADOG_APP_KEY
-              valueFrom:
-                secretRef:
-                  name: datadog-secret
-                  key: DD_APP_KEY
-          ports:
-            - containerPort: 9090
-          tolerations:
-            - effect: NoSchedule
-              operator: "Exists"
-          volumeMounts:
-            - name: datadog-config
-              mountPath: /etc/datadog
-          volumes:
-            - name: datadog-config
-              configMap:
-                name: datadog-config
+# apiVersion: apps/v1
+# kind: Deployment
+# metadata:
+#   name: datadog-operator
+#   namespace: datadog
+# spec:
+#   replicas: 2
+#   selector:
+#     matchLabels:
+#       app: datadog-operator
+#   template:
+#     metadata:
+#       labels:
+#         app: datadog-operator
+#     spec:
+#       image: datadog/datadog-operator:latest
+#       serviceAccountName: datadog
+#       containers:
+#         - name: datadog-operator
+#           image: datadog/datadog-operator:latest
+#           env:
+#             - name: DATADOG_API_KEY
+#               valueFrom:
+#                 secretRef:
+#                   name: datadog-secret
+#                   key: DD_API_KEY
+#             - name: DATADOG_APP_KEY
+#               valueFrom:
+#                 secretRef:
+#                   name: datadog-secret
+#                   key: DD_APP_KEY
+#           ports:
+#             - containerPort: 9090
+#           tolerations:
+#             - effect: NoSchedule
+#               operator: "Exists"
+#           volumeMounts:
+#             - name: datadog-config
+#               mountPath: /etc/datadog
+#           volumes:
+#             - name: datadog-config
+#               configMap:
+#                 name: datadog-config

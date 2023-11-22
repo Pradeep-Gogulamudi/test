@@ -12,3 +12,10 @@ spec:
               "/opt/datadog-operator/bin/datadog-operator",
               "--install-agent=true",
             ]
+          envFrom:
+            - secretRef:
+                name: datadog-operator-secret
+                key: api-key
+            - secretRef:
+                name: datadog-operator-secret
+                key: app-key

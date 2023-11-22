@@ -4,8 +4,6 @@ kind: Kustomization
 resources:
   - ../../../../../modules/datadog
   - secrets.yaml
-  - datadog-operator-cm.yaml
-  - datadog-agent-config.yaml
 
 commonLabels:
   env: test
