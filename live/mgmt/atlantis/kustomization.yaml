@@ -37,7 +37,7 @@ generatorOptions:
 
 images:
   - name: atlantis
-    newName: gcr.io/vdxl-mgmt-01/atlantis-tg
+    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-tooling/atlantis-tg
     newTag: v0.25.0-0.50.12
 
 patches:
