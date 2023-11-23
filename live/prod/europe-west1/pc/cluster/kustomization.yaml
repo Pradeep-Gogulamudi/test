@@ -4,5 +4,5 @@ resources:
   - ../../../../../modules/cluster
 
 commonLabels:
-  env: prod
+  env: production
   region: europe-west1

@@ -4,7 +4,7 @@ resources:
   - ../../../../../modules/elastic
 
 commonLabels:
-  env: prod
+  env: production
   region: europe-west1
 
 patches:
