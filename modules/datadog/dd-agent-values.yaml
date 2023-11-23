@@ -863,7 +863,7 @@ datadog:
 ## ref: https://docs.datadoghq.com/agent/kubernetes/cluster/
 clusterAgent:
   # clusterAgent.enabled -- Set this to false to disable Datadog Cluster Agent
-  enabled: true
+  enabled: false
 
   # clusterAgent.shareProcessNamespace -- Set the process namespace sharing on the Datadog Cluster Agent
   shareProcessNamespace: false
@@ -1117,18 +1117,18 @@ clusterAgent:
   # clusterAgent.livenessProbe -- Override default Cluster Agent liveness probe settings
   # @default -- Every 15s / 6 KO / 1 OK
   livenessProbe:
-    initialDelaySeconds: 30
+    initialDelaySeconds: 15
     periodSeconds: 15
-    timeoutSeconds: 15
+    timeoutSeconds: 5
     successThreshold: 1
     failureThreshold: 6
 
   # clusterAgent.readinessProbe -- Override default Cluster Agent readiness probe settings
   # @default -- Every 15s / 6 KO / 1 OK
   readinessProbe:
-    initialDelaySeconds: 30
+    initialDelaySeconds: 15
     periodSeconds: 15
-    timeoutSeconds: 15
+    timeoutSeconds: 5
     successThreshold: 1
     failureThreshold: 6
 
@@ -1455,18 +1455,18 @@ agents:
       # agents.containers.agent.livenessProbe -- Override default agent liveness probe settings
       # @default -- Every 15s / 6 KO / 1 OK
       livenessProbe:
-        initialDelaySeconds: 30
+        initialDelaySeconds: 15
         periodSeconds: 15
-        timeoutSeconds: 15
+        timeoutSeconds: 5
         successThreshold: 1
         failureThreshold: 6
 
       # agents.containers.agent.readinessProbe -- Override default agent readiness probe settings
       # @default -- Every 15s / 6 KO / 1 OK
       readinessProbe:
-        initialDelaySeconds: 30
+        initialDelaySeconds: 15
         periodSeconds: 15
-        timeoutSeconds: 15
+        timeoutSeconds: 5
         successThreshold: 1
         failureThreshold: 6
 
@@ -1902,9 +1902,9 @@ clusterChecksRunner:
   #     command: ["/bin/true"]
   #
   livenessProbe:
-    initialDelaySeconds: 30
+    initialDelaySeconds: 15
     periodSeconds: 15
-    timeoutSeconds: 15
+    timeoutSeconds: 5
     successThreshold: 1
     failureThreshold: 6
 
@@ -1919,9 +1919,9 @@ clusterChecksRunner:
   #     command: ["/bin/true"]
   #
   readinessProbe:
-    initialDelaySeconds: 30
+    initialDelaySeconds: 15
     periodSeconds: 15
-    timeoutSeconds: 15
+    timeoutSeconds: 5
     successThreshold: 1
     failureThreshold: 6
 
