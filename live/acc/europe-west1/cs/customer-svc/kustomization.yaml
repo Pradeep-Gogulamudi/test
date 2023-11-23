@@ -183,7 +183,7 @@ images:
   newTag: 81df11d9ab8e4b148957f8150772b284270e670c
 - name: user-data-couchbase-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/user-data-couchbase-service
-  newTag: 7f4cda4f3c65e4bc3ae0ac524f75f0ec3acd72bc
+  newTag: debd8e5d920135bbc2fd6412c76d16d1d9e40da5
 - name: zendesk-api-service
   newName: gcr.io/vdxl-mgmt-01/zendesk-api-service
   newTag: 794bede4ad3fe539c7febbbe8b9d86bb0820587d
