@@ -125,8 +125,8 @@ images:
   newName: gcr.io/vdxl-mgmt-01/chatbot-service
   newTag: 040df1b69c4572f737cb6e94cacf9a286025ae72
 - name: cs-api-automation
-  newName: gcr.io/vdxl-mgmt-01/cs-api-automation
-  newTag: 68f48bbcb3a3747f5c392f64210bab9eaaad0e3e
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-api-automation
+  newTag: fc99bc4098d53fd4c15f4688c1a703343352e055
 - name: cs-couchbase-db-service
   newName: gcr.io/vdxl-mgmt-01/cs-couchbase-db-service
   newTag: v0.1
