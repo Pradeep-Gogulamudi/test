@@ -113,8 +113,8 @@ images:
   newName: gcr.io/vdxl-mgmt-01/chatbot-service-test
   newTag: e3f486693c076e4050b6b54dc3d5e6e9571b344f
 - name: cs-api-automation
-  newName: gcr.io/vdxl-mgmt-01/cs-api-automation
-  newTag: fc99bc4098d53fd4c15f4688c1a703343352e055
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-api-automation
+  newTag: 3660b9bcf5432f1ab67bd04934147d211771a33d
 - name: cs-documents-search-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-documents-search-service
   newTag: 1482a4b83b05745e0102550f4b40e7d58d85fe07
