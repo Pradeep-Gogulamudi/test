@@ -49,7 +49,7 @@ image:
 # imagePullSecrets -- Datadog Operator repository pullSecret (ex: specify docker registry credentials)
 imagePullSecrets: []
 # nameOverride -- Override name of app
-nameOverride: "dd"
+nameOverride: ""
 # fullNameOverride -- Override the full qualified app name
 fullnameOverride: ""
 # logLevel -- Set Datadog Operator log level (debug, info, error, panic, fatal)
