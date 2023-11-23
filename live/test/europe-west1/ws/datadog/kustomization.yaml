@@ -14,7 +14,11 @@ patches:
     target:
       kind: ServiceAccount
       name: datadog
-  - path: patches/datadog-operator-patch.yaml
-    target:
-      kind: Deployment
-      name: datadog-operator
+# - path: patches/datadog-operator-patch.yaml
+#   target:
+#     kind: Deployment
+#     name: datadog-operator
+# - path: patches/datadog-agent-patch.yaml
+#   target:
+#     kind: Deployment
+#     name: datadog-operator
