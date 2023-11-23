@@ -126,7 +126,7 @@ images:
   newTag: 040df1b69c4572f737cb6e94cacf9a286025ae72
 - name: cs-api-automation
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-api-automation
-  newTag: fc99bc4098d53fd4c15f4688c1a703343352e055
+  newTag: 3660b9bcf5432f1ab67bd04934147d211771a33d
 - name: cs-couchbase-db-service
   newName: gcr.io/vdxl-mgmt-01/cs-couchbase-db-service
   newTag: v0.1
