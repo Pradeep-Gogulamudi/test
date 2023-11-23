@@ -6,7 +6,7 @@
 ## ONLY SET THE VALUES YOU WANT TO OVERRIDE IN YOUR values.yaml.
 
 # nameOverride -- Override name of app
-nameOverride: # ""
+nameOverride: "dd"
 
 # fullnameOverride -- Override the full qualified app name
 fullnameOverride: # ""
@@ -26,7 +26,7 @@ commonLabels: {}
 ## GCR Asia - use asia.gcr.io/datadoghq
 ## AWS - use public.ecr.aws/datadog
 ## DockerHub - use docker.io/datadog
-registry: # gcr.io/datadoghq
+registry: eu.gcr.io/datadoghq
 
 datadog:
   # datadog.apiKey -- Your Datadog API key
@@ -113,7 +113,7 @@ datadog:
   ## Set to 'us5.datadoghq.com' to send data to the US5 site.
   ## Set to 'ddog-gov.com' to send data to the US1-FED site.
   ## Set to 'ap1.datadoghq.com' to send data to the AP1 site.
-  site: # datadoghq.com
+  site: datadoghq.eu
 
   # datadog.dd_url -- The host of the Datadog intake server to send Agent data to, only set this option if you need the Agent to send data to a custom URL
 

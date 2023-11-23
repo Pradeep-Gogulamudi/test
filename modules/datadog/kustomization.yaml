@@ -4,16 +4,15 @@ kind: Kustomization
 resources:
   - ns.yaml
   - sa.yaml
-  #- deployment.yaml
 
 helmCharts:
-  # - name: datadog
-  #   includeCRDs: true
-  #   repo: https://helm.datadoghq.com
-  #   version: 3.49.0
-  #   namespace: datadog
-  #   releaseName: dd-agent
-  #   valuesFile: dd-agent-values.yaml
+  - name: datadog
+    includeCRDs: true
+    repo: https://helm.datadoghq.com
+    version: 3.49.0
+    namespace: datadog
+    releaseName: dd-agent
+    valuesFile: dd-agent-values.yaml
 
   - name: datadog-operator
     includeCRDs: true
