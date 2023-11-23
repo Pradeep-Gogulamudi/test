@@ -20,9 +20,7 @@ resources:
   - tracking-service
   - elasticsearch-db-service
   - my-account-api-service
-  - zendesk-search-app
   - es-api-service
-  - cs-tools-aqm
   - auth-api-service
   - memo-api-service
   - order-search-api-service

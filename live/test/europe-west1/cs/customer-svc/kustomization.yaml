@@ -72,10 +72,6 @@ patches:
   target:
     kind: Deployment
     name: my-account-api-service
-- path: patches/zendesk-search-app.yaml
-  target:
-    kind: Deployment
-    name: zendesk-search-app
 - path: patches/es-api-service.yaml
   target:
     kind: Deployment
@@ -115,15 +111,9 @@ commonLabels:
   region: europe-west1
 
 images:
-- name: agent-monitoring-flask
-  newName: gcr.io/vdxl-mgmt-01/agent-monitoring-flask
-  newTag: 294aac29c5a87bb6d542f83357968c96891afea0
 - name: auth-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/auth-api-service
   newTag: c1e51ee0ca12497d6f4d518d3c9e65a050941cb3
-- name: chatbot-service
-  newName: gcr.io/vdxl-mgmt-01/chatbot-service
-  newTag: 040df1b69c4572f737cb6e94cacf9a286025ae72
 - name: cs-api-automation
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-api-automation
   newTag: 3660b9bcf5432f1ab67bd04934147d211771a33d
@@ -136,18 +126,9 @@ images:
 - name: cs-documents-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-documents-service
   newTag: f27f6f99680255cbace789c655c08a65ef8eed88
-- name: cs-tools-aqm
-  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-tools-aqm
-  newTag: 294aac29c5a87bb6d542f83357968c96891afea0
 - name: cs-tracking-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-tracking-api-service
   newTag: b656653705b45b7260267e850505cb57d98125bc
-- name: customer-portal-proxy-service
-  newName: gcr.io/vdxl-mgmt-01/customer-portal-proxy-service
-  newTag: 1c737df11ecb105008ce069fda03f5e6af9e453e
-- name: customer-portal-v2-vue
-  newName: gcr.io/vdxl-mgmt-01/customer-portal-v2-vue
-  newTag: 53a9ebd9f737ac55b4524f2103a055870d3263bb
 - name: elasticsearch-db-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/elasticsearch-db-service
   newTag: 26aaf48a55ab2cb521f10f2f8b00d745a72507f0
@@ -172,12 +153,6 @@ images:
 - name: memo-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/memo-api-service
   newTag: c1f534c340d9adc874c53f73eec9508a4d11e384
-- name: miraki-service
-  newName: gcr.io/vdxl-mgmt-01/miraki-service
-  newTag: v0.1
-- name: mirakl-service
-  newName: gcr.io/vdxl-mgmt-01/mirakl-service
-  newTag: e5c059abde8f084b1b3ca9af52deea4b5090ec24
 - name: my-account-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/my-account-api-service
   newTag: 58f6e1c702f487db90d1237ce42f73a75dd397e5
@@ -187,12 +162,6 @@ images:
 - name: nexus-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/nexus-service
   newTag: cc054fc5f00f1573c50ed92d801d5ef5f3bb4edf
-- name: oauth-service
-  newName: gcr.io/vdxl-mgmt-01/oauth-service
-  newTag: 77a5b3014766bbdbe2ac1522d8acb88449a4227e
-- name: old-mirakl-service
-  newName: gcr.io/vdxl-mgmt-01/old-mirakl-service
-  newTag: a5189b48198f88259fe701762bb50bcd1004953c
 - name: order-search-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/order-search-api-service
   newTag: 0eaeb1bf6c0aad3939f6e1824a8311a3e6809fe2
@@ -223,12 +192,3 @@ images:
 - name: user-data-couchbase-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/user-data-couchbase-service
   newTag: 1ea9bda23203f10f30be3eefc7fca6e0a715cba6
-- name: zendesk-api-service
-  newName: gcr.io/vdxl-mgmt-01/zendesk-api-service
-  newTag: b520e32ef8d3af2d09c4203208f051dcfdb87725
-- name: zendesk-search-app
-  newName: gcr.io/vdxl-mgmt-01/zendesk-search-app
-  newTag: f7fbd22e1f9b3507c85cffbfcf8af02d04d4ac95
-- name: zendesk-service
-  newName: gcr.io/vdxl-mgmt-01/zendesk-service
-  newTag: c92f330d2539e746b57db16cce487126c67c0766
