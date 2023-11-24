@@ -32,7 +32,8 @@ patches:
 
 commonLabels:
   domain: product-content
-  env: production
+  env: prod
+  node_env: production # Used to set the NodeJS environment variable
   region: europe-west1
 
 images:

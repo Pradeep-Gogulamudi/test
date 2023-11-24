@@ -19,5 +19,5 @@ patches:
       name: traefik-ingress-controller
       namespace: kube-system
 commonLabels:
-  env: production
+  env: prod
   region: europe-west1

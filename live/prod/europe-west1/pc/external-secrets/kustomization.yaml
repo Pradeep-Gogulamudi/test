@@ -10,5 +10,5 @@ images:
     newTag: "8.5.5"
 
 commonLabels:
-  env: production
+  env: prod
   region: europe-west1
