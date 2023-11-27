@@ -15,7 +15,7 @@ spec:
           serviceAccountName: couchbase
           containers:
             - name: couchbase-bkup
-              image: gcr.io/vdxl-mgmt-01/couchbasebkup:6.5.0
+              image: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/couchbasebackup:6.5.0:6.5.0
               imagePullPolicy: Always
               volumeMounts:
                 - name: couchbase-data
