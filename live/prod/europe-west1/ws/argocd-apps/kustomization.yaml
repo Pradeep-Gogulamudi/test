@@ -10,6 +10,7 @@ resources:
   - traefik-internal.yaml
   - external-secrets.yaml
   - salesforce.yaml
+  - datadog-operator.yaml
 
 patches:
   - target:

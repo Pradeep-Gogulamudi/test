@@ -6,7 +6,7 @@ resources:
   - secrets.yaml
 
 commonLabels:
-  env: test
+  env: prod
   region: europe-west1
 
 patches:
