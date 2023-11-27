@@ -103,10 +103,10 @@ images:
   newTag: test-2
 - name: cancellation-service-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/cancellation-service-fpm
-  newTag: test-6
+  newTag: test-7
 - name: cancellation-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/cancellation-service-web
-  newTag: test-6
+  newTag: test-7
 - name: cd-esb-gui
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/cd-esb-gui:${bamboo.inject.versionCD}
 - name: error-service
