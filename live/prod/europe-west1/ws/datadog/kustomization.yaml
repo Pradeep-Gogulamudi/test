@@ -8,3 +8,9 @@ resources:
 commonLabels:
   env: test
   region: europe-west1
+
+patches:
+  - path: patches/sa-patch.yaml
+    target:
+      kind: ServiceAccount
+      name: datadog
