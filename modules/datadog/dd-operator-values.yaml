@@ -11,7 +11,7 @@ apiKey: # <DATADOG_API_KEY>
 # apiKeyExistingSecret -- Use existing Secret which stores API key instead of creating a new one
 
 ## If set, this parameter takes precedence over "apiKey".
-apiKeyExistingSecret: datadog-operator-secret # <DATADOG_API_KEY_SECRET>
+apiKeyExistingSecret: datadog-secret # <DATADOG_API_KEY_SECRET>
 
 # appKey -- Your Datadog APP key
 appKey: # <DATADOG_APP_KEY>
@@ -37,7 +37,7 @@ env: []
 # appKeyExistingSecret -- Use existing Secret which stores APP key instead of creating a new one
 
 ## If set, this parameter takes precedence over "appKey".
-appKeyExistingSecret: datadog-operator-secret # <DATADOG_APP_KEY_SECRET>
+appKeyExistingSecret: datadog-secret # <DATADOG_APP_KEY_SECRET>
 
 image:
   # image.repository -- Repository to use for Datadog Operator image
