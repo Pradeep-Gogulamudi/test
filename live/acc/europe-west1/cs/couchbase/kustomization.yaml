@@ -22,5 +22,5 @@ patches:
 
 images:
   - name: cs-couchbase
-    newName: gcr.io/vdxl-mgmt-01/cs-couchbase
+    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-couchbase
     newTag: "6.6.0"
