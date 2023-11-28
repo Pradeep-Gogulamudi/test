@@ -30,7 +30,10 @@ spec:
         node.store.allow_mmap: false
         xpack.security.enabled: false
         discovery.seed_providers: k8s
-        xpack.snapshot.repository.url: "/backups"
+        repositories:
+          my_backup:
+            type: fs
+            location: /backups
       podTemplate:
         spec:
           nodeSelector:
@@ -65,7 +68,10 @@ spec:
         node.store.allow_mmap: false
         xpack.security.enabled: false
         discovery.seed_providers: k8s
-        xpack.snapshot.repository.url: "/backups"
+        repositories:
+          my_backup:
+            type: fs
+            location: /backups
       podTemplate:
         spec:
           nodeSelector:
