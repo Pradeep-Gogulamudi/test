@@ -6,7 +6,7 @@ resources:
 
 images:
   - name: external-secrets
-    newName: gcr.io/vdxl-mgmt-01/external-secrets
+    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-ws-sf/external-secrets
     newTag: "8.5.5"
 
 commonLabels:

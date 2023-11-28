@@ -7,12 +7,13 @@ resources:
   - ingress
   - secrets
 
+#Images need to be created and pushed to Artifact Registry.
 images:
   - name: cctail
-    newName: gcr.io/vdxl-mgmt-01/cctail
+    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-ws-sf/cctail
     newTag: cctail
   - name: fluentd
-    newName: gcr.io/vdxl-mgmt-01/fluentd
+    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-ws-sf/fluentd
     newTag: fluentd
 
 patches:
