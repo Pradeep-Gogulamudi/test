@@ -138,8 +138,8 @@ images:
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/gdpr-service
   newTag: 49b0d7c39175a00233af58fec35cbe4e9f25851a
 - name: jira-service
-  newName: gcr.io/vdxl-mgmt-01/jira-service
-  newTag: 9c11ad91ef6c33eb53378c6329bd75b5d098df65
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/jira-service
+  newTag: bf88c35570feaf42c1799fe5be1f37d192cc8765
 - name: memo-api-service
   newName: gcr.io/vdxl-mgmt-01/memo-api-service
   newTag: 9a8b52b06537e3558f4bc6fa96ec7f157de2d4a3
