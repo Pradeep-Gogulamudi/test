@@ -18,6 +18,8 @@ spec:
       volumeClaimTemplates:
         - metadata:
             name: elasticsearch-data # Do not change this name unless you set up a volume mount for the data path.
+          annotations:
+              elasticsearch.k8s.elastic.co/snapshot: "true"
           spec:
             accessModes:
               - ReadWriteOnce
@@ -56,6 +58,8 @@ spec:
       volumeClaimTemplates:
         - metadata:
             name: elasticsearch-data # Do not change this name unless you set up a volume mount for the data path.
+            annotations:
+              elasticsearch.k8s.elastic.co/snapshot: "true"
           spec:
             accessModes:
               - ReadWriteOnce
