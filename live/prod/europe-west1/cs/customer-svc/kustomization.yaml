@@ -171,7 +171,7 @@ images:
   newName: gcr.io/vdxl-mgmt-01/quality-pictures-service
   newTag: b8a3e92dfe22b92b0f7a6a2c3c5bf38d3034f93b
 - name: return-self-service
-  newName: gcr.io/vdxl-mgmt-01/return-self-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/return-self-service
   newTag: fa29634ad5c3a94733272cca552254ea9b15450c
 - name: s4hana-service
   newName: gcr.io/vdxl-mgmt-01/s4hana-service
