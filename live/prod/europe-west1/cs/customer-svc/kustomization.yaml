@@ -135,7 +135,7 @@ images:
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/fps-order-sync-service
   newTag: ebc44b2e8c5655c86d87bdf6563b09cf9eea0502
 - name: gdpr-service
-  newName: gcr.io/vdxl-mgmt-01/gdpr-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/gdpr-service
   newTag: 49b0d7c39175a00233af58fec35cbe4e9f25851a
 - name: jira-service
   newName: gcr.io/vdxl-mgmt-01/jira-service
