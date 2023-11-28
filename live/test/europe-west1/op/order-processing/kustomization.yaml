@@ -120,7 +120,7 @@ images:
   newTag: test-3
 - name: esb
   newName: gcr.io/vdxl-mgmt-01/esb-op
-  newTag: test-139
+  newTag: test-140
 - name: esb-data-scrambler
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-data-scrambler
   newTag: test-6
