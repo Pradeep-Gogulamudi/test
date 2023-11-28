@@ -33,7 +33,7 @@ spec:
         xpack.security.enabled: false
         discovery.seed_providers: k8s
         repositories:
-          my_backup:
+          fs:
             type: fs
             location: /backups
       podTemplate:
@@ -73,7 +73,7 @@ spec:
         xpack.security.enabled: false
         discovery.seed_providers: k8s
         repositories:
-          my_backup:
+          fs:
             type: fs
             location: /backups
       podTemplate:
