@@ -441,7 +441,7 @@ spec:
     - kind: Rule
       match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/mailing-service`)
       middlewares:
-        - name: integration-amazon-rewrite
+        - name: mailing-service-rewrite
         - name: ipwhitelist
           namespace: default
       namespace: order-processing
@@ -463,3 +463,53 @@ spec:
     regex: ^/mailing-service/(.*)
     replacement: /$1
 ---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: auth-service-http
+  namespace: order-processing
+spec:
+  entryPoints:
+    - web
+  routes:
+    - kind: Rule
+      match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`auth-service`)
+      middlewares:
+        - name: https-only
+          namespace: default
+        - name: ipwhitelist
+          namespace: default
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: auth-service-https
+  namespace: order-processing
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - kind: Rule
+      match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/auth-service`)
+      middlewares:
+        - name: auth-service-rewrite
+        - name: ipwhitelist
+          namespace: default
+      namespace: order-processing
+      services:
+        - name: auth-service
+          passHostHeader: true
+          port: 80
+      secretName: op-services-cert
+      options:
+        name: tls13
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: auth-service-rewrite
+  namespace: order-processing
+spec:
+  replacePathRegex:
+    regex: ^/auth-service/(.*)
+    replacement: /$1

@@ -37,6 +37,7 @@ resources:
 - error-service
 - mailing-service
 - integration-amazon
+- auth-service
 
 
 patches:
@@ -88,6 +89,10 @@ patches:
   target:
     kind: Deployment
     name: integration-amazon
+- path: patches/auth-service.yaml
+  target:
+    kind: Deployment
+    name: auth-service
 
 commonLabels:
   domain: order-processing
