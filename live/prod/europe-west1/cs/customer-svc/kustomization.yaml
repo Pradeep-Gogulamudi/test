@@ -186,8 +186,8 @@ images:
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/tracking-service
   newTag: 392c6d9cad16bd2c41ee1a2e7fde70f0dc3c81af
 - name: user-data-couchbase-service
-  newName: gcr.io/vdxl-mgmt-01/user-data-couchbase-service
-  newTag: 9913796098be7580a1c3af050a111a62237563d5
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/user-data-couchbase-service
+  newTag: 83a8ad53f919f0a936e366421ee5f0c02322bd74
 - name: zendesk-api-service
   newName: gcr.io/vdxl-mgmt-01/zendesk-api-service
   newTag: 7228b6f61f0456613f9c9ad2eb8615ec2e226c38
