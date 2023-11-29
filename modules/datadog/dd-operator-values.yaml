@@ -132,15 +132,15 @@ podLabels: {}
 collectOperatorMetrics: true
 
 # watchNamespaces -- Restricts the Operator to watch its managed resources on specific namespaces
-watchNamespaces: []
-# example: watch only two namespaces:
-# watchNamespaces:
-# - "default"
-# - "datadog"
-#
-# to watch all namespaces
-# watchNamespaces:
-# - ""
+watchNamespaces: #[]
+  # example: watch only two namespaces:
+  # watchNamespaces:
+  # - "default"
+  # - "datadog"
+  #
+  # to watch all namespaces
+  # watchNamespaces:
+  - ""
 
 # containerSecurityContext -- A security context defines privileges and access control settings for a container.
 containerSecurityContext: {}

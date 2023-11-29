@@ -9,6 +9,15 @@ commonLabels:
   env: test
   region: europe-west1
 
+helmCharts:
+  - name: datadog
+    includeCRDs: true
+    repo: https://helm.datadoghq.com
+    version: 3.49.0
+    namespace: datadog
+    releaseName: dd-agent
+    valuesFile: dd-agent-values.yaml
+
 patches:
   - path: patches/sa-patch.yaml
     target:
