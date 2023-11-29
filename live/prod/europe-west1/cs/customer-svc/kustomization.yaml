@@ -156,7 +156,7 @@ images:
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/oauth-service
   newTag: 01f4422c95382d97847fdbdd0eb1890e6cf28f2d
 - name: order-search-api-service
-  newName: gcr.io/vdxl-mgmt-01/order-search-api-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/order-search-api-service
   newTag: 97540fea4f4134b581effd39deca7fa6e5d3f506
 - name: order-service
   newName: gcr.io/vdxl-mgmt-01/order-service
