@@ -225,7 +225,7 @@ datadog:
     # datadog.clusterChecks.enabled -- Enable the Cluster Checks feature on both the cluster-agents and the daemonset
     enabled: true
     # datadog.clusterChecks.shareProcessNamespace -- Set the process namespace sharing on the cluster checks agent
-    shareProcessNamespace: false
+    shareProcessNamespace: true
 
   # datadog.nodeLabelsAsTags -- Provide a mapping of Kubernetes Node Labels to Datadog Tags
   nodeLabelsAsTags: {}
@@ -960,7 +960,7 @@ clusterAgent:
     enabled: true
 
     # clusterAgent.metricsProvider.registerAPIService -- Set this to false to disable external metrics registration as an APIService
-    registerAPIService: true
+    registerAPIService: false
 
     # clusterAgent.metricsProvider.wpaController -- Enable informer and controller of the watermark pod autoscaler
 
