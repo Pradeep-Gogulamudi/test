@@ -103,6 +103,12 @@ images:
 - name: auth-service
   newName: gcr.io/vdxl-mgmt-01/auth-service
   newTag: test-2
+- name: auth-service-fpm
+  newName: gcr.io/vdxl-mgmt-01/auth-service-fpm
+  newTag: test-2
+- name: auth-service-web
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/auth-service-web
+  newTag: test-2
 - name: caddy-invoice-service
   newName: gcr.io/vdxl-mgmt-01/caddy-invoice-service
   newTag: 251141d64f267255c6e6918adda2105bc7dda250
