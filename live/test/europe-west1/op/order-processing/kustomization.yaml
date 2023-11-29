@@ -95,6 +95,9 @@ commonLabels:
   region: europe-west1
 
 images:
+- name: auth-service
+  newName: gcr.io/vdxl-mgmt-01/auth-service
+  newTag: test-2
 - name: caddy-invoice-service
   newName: gcr.io/vdxl-mgmt-01/caddy-invoice-service
   newTag: 251141d64f267255c6e6918adda2105bc7dda250
