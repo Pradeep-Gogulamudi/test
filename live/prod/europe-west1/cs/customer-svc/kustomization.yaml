@@ -183,8 +183,8 @@ images:
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/tracking-portal
   newTag: 6e77e4fc1ead09da7ed1afa25b1b924b573d1a9d
 - name: tracking-service
-  newName: gcr.io/vdxl-mgmt-01/tracking-service
-  newTag: 4272651abdf528edbf56220495a8d840685d6b2d
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/tracking-service
+  newTag: 392c6d9cad16bd2c41ee1a2e7fde70f0dc3c81af
 - name: user-data-couchbase-service
   newName: gcr.io/vdxl-mgmt-01/user-data-couchbase-service
   newTag: 9913796098be7580a1c3af050a111a62237563d5
