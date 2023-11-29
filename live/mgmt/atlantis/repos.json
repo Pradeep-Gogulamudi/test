@@ -3,7 +3,7 @@
         {
             "id": "/.*/",
             "apply_requirements": [
-                "mergeable"
+                "approved"
             ],
             "workflow": "default",
             "allowed_overrides": [
