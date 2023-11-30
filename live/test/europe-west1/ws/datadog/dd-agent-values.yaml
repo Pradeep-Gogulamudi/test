@@ -225,7 +225,7 @@ datadog:
     # datadog.clusterChecks.enabled -- Enable the Cluster Checks feature on both the cluster-agents and the daemonset
     enabled: true
     # datadog.clusterChecks.shareProcessNamespace -- Set the process namespace sharing on the cluster checks agent
-    shareProcessNamespace: true
+    shareProcessNamespace: false
 
   # datadog.nodeLabelsAsTags -- Provide a mapping of Kubernetes Node Labels to Datadog Tags
   nodeLabelsAsTags: {}
@@ -828,7 +828,7 @@ datadog:
   # datadog.containerExclude -- Exclude containers from Agent Autodiscovery, as a space-separated list
 
   ## ref: https://docs.datadoghq.com/agent/guide/autodiscovery-management/?tab=containerizedagent#exclude-containers
-  containerExclude: "image:gcr.io/vdxl-mgmt-01/firestore-backup:0.1 image:gcr.io/vdxl-mgmt-01/solr-backup:0.4 image:gcr.io/vdxl-mgmt-01/solr-colls-handler:0.1" # "image:datadog/agent"
+  containerExclude: #"image:gcr.io/vdxl-mgmt-01/firestore-backup:0.1 image:gcr.io/vdxl-mgmt-01/solr-backup:0.4 image:gcr.io/vdxl-mgmt-01/solr-colls-handler:0.1" # "image:datadog/agent"
 
   # datadog.containerInclude -- Include containers in Agent Autodiscovery, as a space-separated list.
   # If a container matches an include rule, it’s always included in Autodiscovery
@@ -1097,7 +1097,15 @@ clusterAgent:
   # clusterAgent.tolerations -- Allow the Cluster Agent Deployment to schedule on tainted nodes ((requires Kubernetes >= 1.6))
 
   ## Ref: https://kubernetes.io/docs/concepts/configuration/taint-and-toleration/
-  tolerations: []
+  tolerations: #[]
+    - key: "salesforce"
+      operator: "Equal"
+      value: "true"
+      effect: "NoSchedule"
+    - key: "sfcc"
+      operator: "Equal"
+      value: "true"
+      effect: "NoSchedule"
 
   # clusterAgent.affinity -- Allow the Cluster Agent Deployment to schedule using affinity rules
 
@@ -1684,7 +1692,15 @@ agents:
   #   key: "value"
 
   # agents.tolerations -- Allow the DaemonSet to schedule on tainted nodes (requires Kubernetes >= 1.6)
-  tolerations: []
+  tolerations: #[]
+    - key: "salesforce"
+      operator: "Equal"
+      value: "true"
+      effect: "NoSchedule"
+    - key: "sfcc"
+      operator: "Equal"
+      value: "true"
+      effect: "NoSchedule"
 
   # agents.nodeSelector -- Allow the DaemonSet to schedule on selected nodes
 
@@ -1886,7 +1902,15 @@ clusterChecksRunner:
   # clusterChecksRunner.tolerations -- Tolerations for pod assignment
 
   ## Ref: https://kubernetes.io/docs/concepts/configuration/taint-and-toleration/
-  tolerations: []
+  tolerations: #[]
+    - key: "salesforce"
+      operator: "Equal"
+      value: "true"
+      effect: "NoSchedule"
+    - key: "sfcc"
+      operator: "Equal"
+      value: "true"
+      effect: "NoSchedule"
 
   # clusterChecksRunner.healthPort -- Port number to use in the Cluster Checks Runner for the healthz endpoint
   healthPort: 5557
