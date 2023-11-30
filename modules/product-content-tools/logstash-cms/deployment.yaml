@@ -1,0 +1,82 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: logstash-cms
+  namespace: product-content
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: logstash-cms
+  template:
+    metadata:
+      labels:
+        app: logstash-cms
+    spec:
+      serviceAccountName: pc-cms
+      containers:
+      - name: logstash-cms
+        image: logstash
+        env:
+        - name: DB_HOST
+          valueFrom:
+            secretKeyRef:
+              name: logstash-cms-secret
+              key: DB_HOST
+        - name: DB_PORT
+          valueFrom:
+            secretKeyRef:
+              name: logstash-cms-secret
+              key: DB_PORT
+        - name: DB_NAME
+          valueFrom:
+            secretKeyRef:
+              name: logstash-cms-secret
+              key: DB_NAME
+        - name: DB_USER
+          valueFrom:
+            secretKeyRef:
+              name: logstash-cms-secret
+              key: DB_USER
+        - name: DB_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: logstash-cms-secret
+              key: DB_PASSWORD
+        - name: ELASTIC_HOST
+          valueFrom:
+                secretKeyRef:
+                  name: logstash-cms-secret
+                  key: ELASTIC_HOST
+        - name: ELASTIC_USER
+          valueFrom:
+                secretKeyRef:
+                  name: logstash-cms-secret
+                  key: ELASTIC_USER
+        - name: ELASTIC_PASSWORD
+          valueFrom:
+                secretKeyRef:
+                  name: logstash-cms-secret
+                  key: ELASTIC_PASSWORD
+        command:
+        - "--path.settings"
+        - "/usr/share/logstash/pipeline_configs/cms-cts"
+      - name: csql-proxy-logstash
+        image: gce-proxy
+        imagePullPolicy: IfNotPresent
+        command:
+          [
+            "/cloud_sql_proxy",
+            "-instances=$(CLOUDSQL_PROXY_CONN_STR)=tcp:3306",
+            "-ip_address_types=PRIVATE",
+          ]
+        env:
+          - name: CLOUDSQL_PROXY_CONN_STR
+            valueFrom:
+              secretKeyRef:
+                name: cms
+                key: CLOUDSQL_PROXY_CONN_STR
+        resources:
+          requests:
+            cpu: 150m
+            memory: 256Mi
