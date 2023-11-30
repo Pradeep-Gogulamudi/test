@@ -110,12 +110,6 @@ images:
 - name: auth-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/auth-api-service
   newTag: 6e38fbaec1e29c225d0f3154e9823b7b5082bed3
-- name: chatbot-service
-  newName: gcr.io/vdxl-mgmt-01/chatbot-service
-  newTag: 49fd7818b60f5a2503591103a22eb9e8dde7f699
-- name: chatbot-service-test
-  newName: gcr.io/vdxl-mgmt-01/chatbot-service-test
-  newTag: e3f486693c076e4050b6b54dc3d5e6e9571b344f
 - name: cs-api-automation
   newName: gcr.io/vdxl-mgmt-01/cs-api-automation
   newTag: 6820b31f6608b947ab27b3c3243ac00d23ecca77
@@ -173,9 +167,6 @@ images:
 - name: return-self-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/return-self-service
   newTag: fa29634ad5c3a94733272cca552254ea9b15450c
-- name: s4hana-service
-  newName: gcr.io/vdxl-mgmt-01/s4hana-service
-  newTag: 644446c53d1a5de08df20c3f2b7b5e31817e0d58
 - name: sap-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/sap-service
   newTag: fe3a32fbf37c8c66175a8d11bcef90e7e1ca5354
@@ -188,6 +179,3 @@ images:
 - name: user-data-couchbase-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/user-data-couchbase-service
   newTag: 83a8ad53f919f0a936e366421ee5f0c02322bd74
-- name: zendesk-api-service
-  newName: gcr.io/vdxl-mgmt-01/zendesk-api-service
-  newTag: 7228b6f61f0456613f9c9ad2eb8615ec2e226c38

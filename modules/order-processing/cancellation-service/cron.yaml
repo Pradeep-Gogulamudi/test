@@ -11,7 +11,7 @@ spec:
         spec:
           containers:
             - name: cron
-              image: cancellation-service-fpm
+              image: cancellation-service-cron
           resources:
             requests:
               cpu: 150m
