@@ -3,6 +3,7 @@ kind: Kustomization
 
 resources:
 - ../../../../../modules/product-content-cms
+- ../../../../../modules/product-content-tools/logstash-cms
 - secrets
 - pv.yaml
 - ingress
@@ -20,6 +21,10 @@ patches:
   target:
     kind: Deployment
     name: csql-proxy-cron
+- path: patches/csql-proxy-logstash.yaml
+  target:
+    kind: Deployment
+    name: csql-proxy-logstash
 
 commonLabels:
   domain: product-content
@@ -36,3 +41,6 @@ images:
 - name: gce-proxy
   newName: gcr.io/cloudsql-docker/gce-proxy
   newTag: 1.33.7
+- name: logstash
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/logstash-sync-jobs
+  newTag: dev-9
