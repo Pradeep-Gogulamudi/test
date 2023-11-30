@@ -14,6 +14,7 @@ resources:
   - rabbitmq.yaml
   - grafana.yaml
   - prometheus.yaml
+  - datadog.yaml
 
 patches:
   - target:
