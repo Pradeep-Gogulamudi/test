@@ -440,7 +440,7 @@ datadog:
     # datadog.apm.portEnabled -- Enable APM over TCP communication (hostPort 8126 by default)
 
     ## ref: https://docs.datadoghq.com/agent/kubernetes/apm/
-    portEnabled: false
+    portEnabled: true
 
     # datadog.apm.enabled -- Enable this to enable APM and tracing, on port 8126
     # DEPRECATED. Use datadog.apm.portEnabled instead
@@ -960,7 +960,7 @@ clusterAgent:
     enabled: true
 
     # clusterAgent.metricsProvider.registerAPIService -- Set this to false to disable external metrics registration as an APIService
-    registerAPIService: true
+    registerAPIService: false
 
     # clusterAgent.metricsProvider.wpaController -- Enable informer and controller of the watermark pod autoscaler
 
@@ -1097,7 +1097,11 @@ clusterAgent:
   # clusterAgent.tolerations -- Allow the Cluster Agent Deployment to schedule on tainted nodes ((requires Kubernetes >= 1.6))
 
   ## Ref: https://kubernetes.io/docs/concepts/configuration/taint-and-toleration/
-  tolerations: []
+  tolerations: #[]
+    - key: "salesforce"
+      operator: "Equal"
+      value: "true"
+      effect: "NoSchedule"
 
   # clusterAgent.affinity -- Allow the Cluster Agent Deployment to schedule using affinity rules
 
@@ -1684,7 +1688,11 @@ agents:
   #   key: "value"
 
   # agents.tolerations -- Allow the DaemonSet to schedule on tainted nodes (requires Kubernetes >= 1.6)
-  tolerations: []
+  tolerations: #[]
+    - key: "salesforce"
+      operator: "Equal"
+      value: "true"
+      effect: "NoSchedule"
 
   # agents.nodeSelector -- Allow the DaemonSet to schedule on selected nodes
 
@@ -1886,7 +1894,11 @@ clusterChecksRunner:
   # clusterChecksRunner.tolerations -- Tolerations for pod assignment
 
   ## Ref: https://kubernetes.io/docs/concepts/configuration/taint-and-toleration/
-  tolerations: []
+  tolerations: #[]
+    - key: "salesforce"
+      operator: "Equal"
+      value: "true"
+      effect: "NoSchedule"
 
   # clusterChecksRunner.healthPort -- Port number to use in the Cluster Checks Runner for the healthz endpoint
   healthPort: 5557
