@@ -49,6 +49,9 @@ images:
 - name: linked-products-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/linked-products-service
   newTag: dev-7
+- name: logstash
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/logstash-sync-jobs
+  newTag: dev-10
 - name: middleman-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/middleman
   newTag: master-3
