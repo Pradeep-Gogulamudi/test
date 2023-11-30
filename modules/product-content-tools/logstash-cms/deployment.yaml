@@ -59,6 +59,7 @@ spec:
                   name: logstash-cms-secret
                   key: ELASTIC_PASSWORD
         command:
+        - "/usr/share/logstash/bin/logstash"
         - "--path.settings"
         - "/usr/share/logstash/pipeline_configs/cms-cts"
       - name: csql-proxy-logstash
