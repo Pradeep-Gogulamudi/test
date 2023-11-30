@@ -10,16 +10,16 @@ spec:
       template:
         spec:
           containers:
-            - name: cron
-              image: cancellation-service-cron
-          resources:
-            requests:
-              cpu: 150m
-              memory: 256Mi
+          - name: cron
+            image: cancellation-service-cron
+            resources:
+              requests:
+                cpu: 150m
+                memory: 256Mi
             limits:
               cpu: 0.5
               memory: 1Gi
-          volumeMounts:
+            volumeMounts:
             - name: config
               mountPath: "/opt/apps/cancellation-service/.env"
               subPath: test.php
@@ -29,7 +29,7 @@ spec:
                 - artisan
                 - schedule:run
           restartPolicy: OnFailure
-      volumes:
+          volumes:
           - name: config
             secret:
               secretName: cancellation-service
