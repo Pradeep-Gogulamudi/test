@@ -17,6 +17,10 @@ spec:
       containers:
       - name: logstash-cms
         image: logstash
+        resources:
+            requests:
+              cpu: 1
+              memory: 2Gi
         env:
         - name: DB_HOST
           valueFrom:
@@ -58,6 +62,8 @@ spec:
                 secretKeyRef:
                   name: logstash-cms-secret
                   key: ELASTIC_PASSWORD
+        - name: LS_JAVA_OPTS
+          value: "-Dlog.level=debug"
         command:
         - "/usr/share/logstash/bin/logstash"
         - "--path.settings"
