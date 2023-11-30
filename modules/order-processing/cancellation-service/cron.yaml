@@ -12,6 +12,8 @@ spec:
           containers:
           - name: cron
             image: cancellation-service-cron
+            command: ["php", "artisan", "schedule:run"]
+            imagePullPolicy: Always
             resources:
               requests:
                 cpu: 150m
@@ -23,11 +25,6 @@ spec:
             - name: config
               mountPath: "/opt/apps/cancellation-service/.env"
               subPath: test.php
-              command:
-                - php
-              args:
-                - artisan
-                - schedule:run
           restartPolicy: OnFailure
           volumes:
           - name: config
