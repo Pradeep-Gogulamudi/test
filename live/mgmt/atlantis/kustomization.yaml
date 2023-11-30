@@ -26,6 +26,7 @@ configMapGenerator:
       - ATLANTIS_FAIL_ON_PRE_WORKFLOW_HOOK_ERROR="true"
       - ATLANTIS_ENABLE_POLICY_CHECKS="false"
       - ATLANTIS_DISABLE_APPLY_ALL="true" # Whilst it's bugged
+      - ATLANTIS_GH_ALLOW_MERGEABLE_BYPASS_APPLY="true"
   - name: atlantis-repos-cm
     namespace: atlantis
     files:

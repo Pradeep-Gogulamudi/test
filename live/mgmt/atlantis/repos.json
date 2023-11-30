@@ -3,9 +3,8 @@
         {
             "id": "/.*/",
             "apply_requirements": [
-                "approved"
+                "mergeable"
             ],
-            "workflow": "default",
             "allowed_overrides": [
                 "workflow"
             ],
@@ -17,23 +16,5 @@
                 }
             ]
         }
-    ],
-    "workflows": {
-        "default": {
-            "plan": {
-                "steps": [
-                    {
-                        "run": "terragrunt run-all plan --terragrunt-non-interactive -no-color -out ./.tg_planfile"
-                    }
-                ]
-            },
-            "apply": {
-                "steps": [
-                    {
-                        "run": "terragrunt run-all apply --terragrunt-non-interactive -no-color ./.tg_planfile"
-                    }
-                ]
-            }
-        }
-    }
+    ]
 }
