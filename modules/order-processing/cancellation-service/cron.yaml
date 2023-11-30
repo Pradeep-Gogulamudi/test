@@ -12,7 +12,8 @@ spec:
           containers:
           - name: cron
             image: cancellation-service-cron
-            command: ["php", "artisan", "schedule:run"]
+            command: ["sleep", "1000"]
+            #command: ["php", "artisan", "schedule:run"]
             imagePullPolicy: Always
             resources:
               requests:
