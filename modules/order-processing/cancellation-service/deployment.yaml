@@ -62,7 +62,7 @@ spec:
             - containerPort: 9000
         - image: cancellation-service-cron
           name: cancellation-service-queue
-          command: ["php", "artisan", "queue:work --queue=order-cancellation"]
+          command: ["php", "artisan", "queue:work", "--queue=order-cancellation"]
           resources:
             requests:
               cpu: 150m
