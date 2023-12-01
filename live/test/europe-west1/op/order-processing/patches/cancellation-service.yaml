@@ -11,6 +11,11 @@ spec:
             - name: config
               mountPath: "/opt/apps/cancellation-service/.env"
               subPath: test.php
+        - name: cancellation-service-queue
+          volumeMounts:
+            - name: config
+              mountPath: "/opt/apps/cancellation-service/.env"
+              subPath: test.php
         - name: filebeat
           command: ["filebeat","-e"]
           image: filebeat
