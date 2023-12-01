@@ -10,6 +10,7 @@ resources:
   - cert-manager.yaml
   - traefik-internal.yaml
   - customer-svc.yaml
+  - datadog.yaml
 
 patches:
   - target:
