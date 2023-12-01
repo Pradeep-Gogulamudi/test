@@ -6,6 +6,7 @@ resources:
   - cert-manager.yaml
   - cluster.yaml
   - cms.yaml
+  - datadog.yaml
   - esb.yaml
   - elastic.yaml
   - elastic-operator.yaml

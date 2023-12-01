@@ -6,6 +6,7 @@ resources:
   - secrets.yaml
 
 commonLabels:
+  domain: order-processing
   env: prod
   region: europe-west1
 
