@@ -43,6 +43,10 @@ spec:
                 configMapKeyRef:
                   name: env-cm
                   key: NODE_ENV
+            - name: DD_AGENT_HOST
+              valueFrom:
+                fieldRef:
+                  fieldPath: status.hostIP
           livenessProbe:
             httpGet:
               port: 3000
