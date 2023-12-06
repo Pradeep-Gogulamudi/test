@@ -5,9 +5,8 @@ metadata:
   namespace: rabbitmq-system
 spec:
   replicas: 3
-  rabbitmq:
-    additionalConfig: |
-      vm_memory_high_watermark.absolute = 2GB
   resources:
     limits:
+      memory: 2Gi
+    highWatermark:
       memory: 2Gi
