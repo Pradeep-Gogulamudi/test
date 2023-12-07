@@ -131,10 +131,10 @@ images:
   newTag: feature-op-3192-2
 - name: error-service-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/error-service-fpm
-  newTag: test-5
+  newTag: test-6
 - name: error-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/error-service-web
-  newTag: test-5
+  newTag: test-6
 - name: esb
   newName: gcr.io/vdxl-mgmt-01/esb-op
   newTag: test-140
