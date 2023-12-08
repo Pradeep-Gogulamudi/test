@@ -8,24 +8,24 @@ spec:
   entryPoints:
     - websecure
   routes:
+    # - kind: Rule
+    #   match: Host(`cms-test.vidaxl.org`) && PathPrefix(`/`)
+    #   middlewares:
+    #     - name: ipwhitelist
+    #       namespace: default
+    #     - name: cms-api-cors
+    #       namespace: product-content
+    #   services:
+    #     - name: drupal
+    #       passHostHeader: true
+    #       port: 80
     - kind: Rule
-      match: Host(`cms-test.vidaxl.org`) && PathPrefix(`/`)
+      match: Host(`cms-test.vidaxl.org`) #&& PathPrefix(`/cms-csql-service`)
       middlewares:
         - name: ipwhitelist
           namespace: default
-        - name: cms-api-cors
-          namespace: product-content
-      services:
-        - name: drupal
-          passHostHeader: true
-          port: 80
-    - kind: Rule
-      match: Host(`cms-test.vidaxl.org`) && PathPrefix(`/cms-csql-service`)
-      middlewares:
-        - name: ipwhitelist
-          namespace: default
-        - name: cms-api-cors
-          namespace: product-content
+        # - name: cms-api-cors
+        #   namespace: product-content
       services:
         - name: cms-csql-service
           passHostHeader: true
