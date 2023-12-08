@@ -527,7 +527,6 @@ datadog:
   ## Each key becomes a file in /conf.d
   ## ref: https://github.com/DataDog/datadog-agent/tree/main/Dockerfiles/agent#optional-volumes
   ## ref: https://docs.datadoghq.com/agent/autodiscovery/
-
   confd:
     #   redisdb.yaml: |-
     #     init_config:
@@ -545,7 +544,7 @@ datadog:
         - rabbitmq
       init_config:
       instances:
-        - prometheus_plugin_url: http://%%host%%:15692
+        - rabbitmq_api_url: http://rabbitmq-instance.rabbitmq-system.cluster.local:15672/api/
 
   # datadog.checksd -- Provide additional custom checks as python code
 
