@@ -527,7 +527,8 @@ datadog:
   ## Each key becomes a file in /conf.d
   ## ref: https://github.com/DataDog/datadog-agent/tree/main/Dockerfiles/agent#optional-volumes
   ## ref: https://docs.datadoghq.com/agent/autodiscovery/
-  confd: {
+
+  confd:
     #   redisdb.yaml: |-
     #     init_config:
     #     instances:
@@ -545,7 +546,7 @@ datadog:
       init_config:
       instances:
         - prometheus_plugin_url: http://%%host%%:15692
-  }
+
   # datadog.checksd -- Provide additional custom checks as python code
 
   ## Each key becomes a file in /checks.d
