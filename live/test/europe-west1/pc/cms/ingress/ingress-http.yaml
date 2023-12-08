@@ -8,19 +8,19 @@ spec:
   entryPoints:
     - web
   routes:
-    # - kind: Rule
-    #   match: Host(`cms-test.vidaxl.org`) && PathPrefix(`/`)
-    #   middlewares:
-    #     - name: https-only
-    #       namespace: default
-    #     - name: ipwhitelist
-    #       namespace: default
-    #   services:
-    #     - name: drupal
-    #       passHostHeader: true
-    #       port: 80
     - kind: Rule
-      match: Host(`cms-test.vidaxl.org`) #&& PathPrefix(`/cms-csql-service`)
+      match: Host(`cms-test.vidaxl.org`) && PathPrefix(`/`)
+      middlewares:
+        - name: https-only
+          namespace: default
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: drupal
+          passHostHeader: true
+          port: 80
+    - kind: Rule
+      match: Host(`cms-test.vidaxl.org`) && PathPrefix(`/cms-csql-service`)
       middlewares:
         - name: https-only
           namespace: default
