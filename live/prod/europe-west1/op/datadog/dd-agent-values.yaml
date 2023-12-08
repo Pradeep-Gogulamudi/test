@@ -527,19 +527,25 @@ datadog:
   ## Each key becomes a file in /conf.d
   ## ref: https://github.com/DataDog/datadog-agent/tree/main/Dockerfiles/agent#optional-volumes
   ## ref: https://docs.datadoghq.com/agent/autodiscovery/
-  confd: {}
-  #   redisdb.yaml: |-
-  #     init_config:
-  #     instances:
-  #       - host: "name"
-  #         port: "6379"
-  #   kubernetes_state.yaml: |-
-  #     ad_identifiers:
-  #       - kube-state-metrics
-  #     init_config:
-  #     instances:
-  #       - kube_state_url: http://%%host%%:8080/metrics
-
+  confd: {
+    #   redisdb.yaml: |-
+    #     init_config:
+    #     instances:
+    #       - host: "name"
+    #         port: "6379"
+    #   kubernetes_state.yaml: |-
+    #     ad_identifiers:
+    #       - kube-state-metrics
+    #     init_config:
+    #     instances:
+    #       - kube_state_url: http://%%host%%:8080/metrics
+    rabbitmq.yaml: |-
+      ad_identifiers:
+        - rabbitmq
+      init_config:
+      instances:
+        - prometheus_plugin_url: http://%%host%%:15692
+  }
   # datadog.checksd -- Provide additional custom checks as python code
 
   ## Each key becomes a file in /checks.d
