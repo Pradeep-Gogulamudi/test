@@ -20,7 +20,7 @@ spec:
     #       passHostHeader: true
     #       port: 80
     - kind: Rule
-      # match: Host(`cms-test.vidaxl.org`) && PathPrefix(`/cms-csql-service`)
+      match: Host(`cms-test.vidaxl.org`) #&& PathPrefix(`/cms-csql-service`)
       middlewares:
         - name: https-only
           namespace: default
