@@ -1,0 +1,13 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: not-important
+spec:
+  template:
+    spec:
+      containers:
+        - name: cms-csql-service
+          envFrom:
+            - secretRef:
+                name: cms
+                key: CLOUDSQL_PROXY_CONN_ST

@@ -4,6 +4,7 @@ kind: Kustomization
 resources:
 - ../../../../../modules/product-content-cms
 - ../../../../../modules/product-content-tools/logstash-cms
+- ../../../../../modules/product-content-tools/cms-csql-service
 - secrets
 - pv.yaml
 - ingress
@@ -25,6 +26,10 @@ patches:
   target:
     kind: Deployment
     name: csql-proxy-logstash
+- path: patches/cms-csql-service.yaml
+  target:
+    kind: Deployment
+    name: cms-csql-service
 
 commonLabels:
   domain: product-content

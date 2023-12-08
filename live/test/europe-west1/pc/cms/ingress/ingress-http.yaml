@@ -19,3 +19,14 @@ spec:
         - name: drupal
           passHostHeader: true
           port: 80
+    - kind: Rule
+      match: Host(`cms-test.vidaxl.org`) && PathPrefix(`/cms-csql-service/`)
+      middlewares:
+        - name: https-only
+          namespace: default
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: cms-csql-service
+          passHostHeader: true
+          port: 3306
