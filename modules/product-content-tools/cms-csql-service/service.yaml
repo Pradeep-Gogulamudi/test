@@ -10,5 +10,5 @@ spec:
       port: 3306
       targetPort: 3306
   externalIPs:
-    - [34.38.181.174]
+    - 34.38.181.174
   selector: *labels
