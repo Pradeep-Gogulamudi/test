@@ -544,7 +544,9 @@ datadog:
         - rabbitmq
       init_config:
       instances:
-        - rabbitmq_api_url: http://rabbitmq-instance.rabbitmq-system.cluster.local:15672/api/
+        - rabbitmq_api_url: http://rabbitmq-instance.rabbitmq-system.svc.cluster.local:15672/api/
+          rabbitmq_user: op-prod-rabbitmq
+          rabbitmq_pass: Acgljka89Yxxlpo
 
   # datadog.checksd -- Provide additional custom checks as python code
 
