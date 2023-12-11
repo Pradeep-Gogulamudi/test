@@ -547,6 +547,10 @@ datadog:
         - rabbitmq_api_url: http://rabbitmq-instance.rabbitmq-system.svc.cluster.local:15672/api/
           rabbitmq_user: op-prod-rabbitmq
           rabbitmq_pass: Acgljka89Yxxlpo
+          queues:
+            - Tracking_Elasticsearch
+           queues_regexes:
+            - *Sap*
 
   # datadog.checksd -- Provide additional custom checks as python code
 
