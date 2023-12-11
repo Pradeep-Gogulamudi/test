@@ -548,9 +548,9 @@ datadog:
           rabbitmq_user: op-prod-rabbitmq
           rabbitmq_pass: Acgljka89Yxxlpo
           queues:
-            - Tracking_Elasticsearch
+            - tracking_elasticsearch
            queues_regexes:
-            - *Sap*
+            - *sap*
 
   # datadog.checksd -- Provide additional custom checks as python code
 
