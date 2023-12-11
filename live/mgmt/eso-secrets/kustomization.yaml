@@ -3,3 +3,5 @@ kind: Kustomization
 
 resources:
   - ../../../modules/eso/
+  - sa.yaml
+  - secretstore.yaml
