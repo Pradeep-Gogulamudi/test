@@ -3,7 +3,7 @@ kind: Kustomization
 resources:
   - ../../../modules/atlantis
   - ingress.yaml
-  - atlantis-config-vs.yaml
+  - atlantis-config-eso.yaml
 
 configMapGenerator:
   - name: atlantis-cm
