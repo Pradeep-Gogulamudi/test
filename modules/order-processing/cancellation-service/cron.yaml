@@ -12,8 +12,8 @@ spec:
           containers:
           - name: cron
             image: cancellation-service-cron
-            command: ["sleep", "1000"]
-            #command: ["php", "artisan", "schedule:run"]
+#            command: ["sleep", "1000"]
+            command: ["php", "artisan", "schedule:run"]
             imagePullPolicy: Always
             resources:
               requests:
@@ -23,11 +23,38 @@ spec:
               cpu: 0.5
               memory: 1Gi
             volumeMounts:
+            - name: server-ca
+              mountPath: /certs/server-ca.pem
+              subPath: server-ca.pem
+            - name: client-cert
+              mountPath: /certs/client-cert.pem
+              subPath: client-cert.pem
+            - name: client-key
+              mountPath: /certs/client-key.pem
+              subPath: client-key.pem
             - name: config
               mountPath: "/opt/apps/cancellation-service/.env"
               subPath: test.php
           restartPolicy: OnFailure
           volumes:
-          - name: config
-            secret:
-              secretName: cancellation-service
+            - name: server-ca
+              secret:
+                secretName: cancellation-service
+                items:
+                  - key: server-ca.pem
+                    path: server-ca.pem
+            - name: client-cert
+              secret:
+                secretName: cancellation-service
+                items:
+                  - key: client-cert.pem
+                    path: client-cert.pem
+            - name: client-key
+              secret:
+                secretName: cancellation-service
+                items:
+                  - key: client-key.pem
+                    path: client-key.pem
+            - name: config
+              secret:
+                secretName: cancellation-service
