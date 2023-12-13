@@ -545,9 +545,9 @@ datadog:
       init_config:
       instances:
         - prometheus_plugin:
-          url: http://rabbitmq-instance.rabbitmq-system.svc.cluster.local:15692/metrics
-          include_aggregated_endpoint: true
-          unaggregated_endpoint: detailed?family=queue_coarse_metrics
+            url: http://rabbitmq-instance.rabbitmq-system.svc.cluster.local:15692
+            include_aggregated_endpoint: true
+            unaggregated_endpoint: detailed?family=queue_coarse_metrics
 
 
   # datadog.checksd -- Provide additional custom checks as python code
