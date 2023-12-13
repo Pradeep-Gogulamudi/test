@@ -545,10 +545,8 @@ datadog:
       init_config:
       instances:
         - prometheus_plugin:
-          url: http://rabbitmq-instance.rabbitmq-system.svc.cluster.local:15692
-          unaggregated_endpoint: detailed?familiy=queue_coarse_metrics
-          rabbitmq_user: op-prod-rabbitmq
-          rabbitmq_pass: Acgljka89Yxxlpo
+            url: http://rabbitmq-instance.rabbitmq-system.svc.cluster.local:15692
+
 
 
   # datadog.checksd -- Provide additional custom checks as python code
