@@ -17,7 +17,6 @@ spec:
       - name: filebeat
         image: docker.elastic.co/beats/filebeat:7.17.0
         args: [
-          #"-c", "/etc/filebeat.yml",
           "-e",
           "--strict.perms=false",
         ]
@@ -26,14 +25,6 @@ spec:
             valueFrom:
               fieldRef:
                 fieldPath: spec.nodeName
-        # - name: ELASTICSEARCH_HOST
-        #   value: "elasticsearch-product-content"
-        # - name: ELASTICSEARCH_PORT
-        #   value: "9200"
-        # - name: KIBANA_HOST
-        #   value: "kibana-product-content"
-        # - name: KIBANA_PORT
-        #   value: "5601"
         volumeMounts:
         - name: config
           mountPath: /usr/share/filebeat/filebeat.yml
