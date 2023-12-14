@@ -5,7 +5,7 @@ metadata:
   name: filebeat-cluster-role
 rules:
 - apiGroups: [""]
-  resources: ["nodes", "namespaces"]
+  resources: ["nodes", "namespaces", "pods"]
   verbs: ["get", "list"]
 
 ---
