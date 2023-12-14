@@ -169,6 +169,57 @@ spec:
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
+  name: cs-documents-service-vidaxl-net-http
+  namespace: customer-svc
+spec:
+  entryPoints:
+    - web
+  routes:
+    - kind: Rule
+      match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/cs-documents-service`)
+      middlewares:
+        - name: https-only
+          namespace: default
+        - name: ipwhitelist
+          namespace: default
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: cs-documents-service-vidaxl-net-https
+  namespace: customer-svc
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - kind: Rule
+      match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/cs-documents-service`)
+      middlewares:
+        - name: cs-documents-service-vidaxl-net-rewrite
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: cs-documents-service
+          passHostHeader: true
+          port: 80
+  tls:
+    secretName: customer-services-vidaxl-net-cert
+    options:
+      name: tls13
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: cs-documents-service-vidaxl-net-rewrite
+  namespace: customer-svc
+spec:
+  replacePathRegex:
+    regex: ^/cs-documents-service/(.*)
+    replacement: /$1
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
   name: cs-tracking-api-service-vidaxl-net-http
   namespace: customer-svc
 spec:
