@@ -8,11 +8,29 @@ spec:
       containers:
         - name: cancellation-service-fpm
           volumeMounts:
+            - name: server-ca
+              mountPath: /certs/server-ca.pem
+              subPath: server-ca.pem
+            - name: client-cert
+              mountPath: /certs/client-cert.pem
+              subPath: client-cert.pem
+            - name: client-key
+              mountPath: /certs/client-key.pem
+              subPath: client-key.pem
             - name: config
               mountPath: "/opt/apps/cancellation-service/.env"
               subPath: test.php
         - name: cancellation-service-queue
           volumeMounts:
+            - name: server-ca
+              mountPath: /certs/server-ca.pem
+              subPath: server-ca.pem
+            - name: client-cert
+              mountPath: /certs/client-cert.pem
+              subPath: client-cert.pem
+            - name: client-key
+              mountPath: /certs/client-key.pem
+              subPath: client-key.pem
             - name: config
               mountPath: "/opt/apps/cancellation-service/.env"
               subPath: test.php
@@ -32,6 +50,24 @@ spec:
             - name: varlogcontainers
               mountPath: /var/log/containers
       volumes:
+        - name: server-ca
+          secret:
+            secretName: cancellation-service
+            items:
+              - key: server-ca.pem
+                path: server-ca.pem
+        - name: client-cert
+          secret:
+            secretName: cancellation-service
+            items:
+              - key: client-cert.pem
+                path: client-cert.pem
+        - name: client-key
+          secret:
+            secretName: cancellation-service
+            items:
+              - key: client-key.pem
+                path: client-key.pem
         - name: varwwwdatalog
           emptyDir: {}
         - name: varlogcontainers
