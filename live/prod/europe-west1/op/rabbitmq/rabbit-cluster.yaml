@@ -5,6 +5,8 @@ metadata:
   namespace: rabbitmq-system
 spec:
   replicas: 5
+  persistence:
+    storage: "30Gi"
   resources:
     limits:
       memory: 8Gi
