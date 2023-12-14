@@ -5,6 +5,8 @@ metadata:
   namespace: rabbitmq-system
 spec:
   replicas: 3
+  persistence:
+    storage: "12Gi"
 #  rabbitmq:
 #    memoryHighWatermark:
 #      enabled: true
