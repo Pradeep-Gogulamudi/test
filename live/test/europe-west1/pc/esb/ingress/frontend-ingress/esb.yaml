@@ -57,6 +57,8 @@ spec:
       middlewares:
         - name: ipwhitelist
           namespace: default
+        - name: https-only
+          namespace: default
         - name: productsup-download-rewrite
           namespace: product-content
       services:
