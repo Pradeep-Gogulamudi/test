@@ -111,6 +111,8 @@ spec:
           namespace: default
         - name: productsup-download-rewrite
           namespace: product-content
+        - name: https-only
+          namespace: default
       services:
         - name: esb-connector
           passHostHeader: true
