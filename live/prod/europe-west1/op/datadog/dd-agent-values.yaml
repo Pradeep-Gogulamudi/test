@@ -548,9 +548,9 @@ datadog:
             url: http://rabbitmq-instance.rabbitmq-system.svc.cluster.local:15692
             include_aggregated_endpoint: true
             unaggregated_endpoint: detailed?family=queue_coarse_metrics
-    elasticsearch.yaml: |-
+    elastic.yaml: |-
       ad_identifiers:
-        - elasticsearch
+        - elastic
       init_config:
       instances:
         - url: http://op-elastic-es-http.elastic.svc.cluster.local:9200
