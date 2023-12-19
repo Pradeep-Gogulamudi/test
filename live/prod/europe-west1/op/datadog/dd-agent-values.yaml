@@ -555,6 +555,7 @@ datadog:
       instances:
         - url: http://op-elastic-es-http.elastic.svc.cluster.local:9200
           cluster_stats: true
+          detailed_index_stats: true
 
 
   # datadog.checksd -- Provide additional custom checks as python code
