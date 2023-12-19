@@ -548,6 +548,13 @@ datadog:
             url: http://rabbitmq-instance.rabbitmq-system.svc.cluster.local:15692
             include_aggregated_endpoint: true
             unaggregated_endpoint: detailed?family=queue_coarse_metrics
+    elasticsearch.yaml: |-
+      ad_identifiers:
+        - elasticsearch
+      init_config:
+      instances:
+        - url: http://op-elastic-es-http.elastic.svc.cluster.local:9200
+          cluster_stats: true
 
 
   # datadog.checksd -- Provide additional custom checks as python code
