@@ -550,7 +550,7 @@ datadog:
             unaggregated_endpoint: detailed?family=queue_coarse_metrics
     elastic.yaml: |-
       ad_identifiers:
-        - elastic
+        - elasticsearch
       init_config:
       instances:
         - url: http://op-elastic-es-http.elastic.svc.cluster.local:9200
@@ -558,6 +558,9 @@ datadog:
           detailed_index_stats: true
           index_stats: true
           pshard_stats: true
+          tags:
+            - environment:op-production
+            - app:op-elasticsearch
 
   # datadog.checksd -- Provide additional custom checks as python code
 
