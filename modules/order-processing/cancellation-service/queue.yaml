@@ -39,7 +39,7 @@ spec:
             - name: config
               mountPath: "/opt/apps/cancellation-service/.env"
               subPath: config
-            - mountPath: /opt/apps/cancelation-service/storage/logs
+            - mountPath: /opt/apps/cancellation-service/storage/logs
               name: datalog
         - name: filebeat
           command: ["filebeat","-e"]
@@ -52,7 +52,7 @@ spec:
             - name: filebeat
               mountPath: "/usr/share/filebeat/filebeat.yml"
               subPath: filebeat
-            - mountPath: /opt/apps/cancelation-service/storage/logs
+            - mountPath: /opt/apps/cancellation-service/storage/logs
               name: datalog
       volumes:
         - name: datalog
