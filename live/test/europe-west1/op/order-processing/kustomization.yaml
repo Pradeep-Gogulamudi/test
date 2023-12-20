@@ -73,10 +73,6 @@ patches:
   target:
     kind: Deployment
     name: monitoring-service
-- path: patches/cancellation-service.yaml
-  target:
-    kind: Deployment
-    name: cancellation-service
 - path: patches/error-service.yaml
   target:
     kind: Deployment

@@ -58,18 +58,17 @@ spec:
             limits:
               cpu: 0.5
               memory: 1Gi
+            volumeMounts:
+              - name: config
+                mountPath: "/opt/apps/cancellation-service/.env"
+                subPath: config
           ports:
             - containerPort: 9000
-        - image: cancellation-service-cron
-          name: cancellation-service-queue
-          command: ["php", "artisan", "queue:work", "--queue=order-cancellation"]
-          resources:
-            requests:
-              cpu: 150m
-              memory: 256Mi
-            limits:
-              cpu: 0.5
-              memory: 1Gi
+          volumes:
+            - name: config
+              secret:
+                secretName: cancellation-service
+
       #          livenessProbe:
       #            httpGet:
       #              port: 3000

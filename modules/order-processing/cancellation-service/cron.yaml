@@ -4,7 +4,7 @@ metadata:
   name: cancellation-service-cron
   namespace: order-processing
 spec:
-  schedule: "0 * * * *"
+  schedule: "*/5 * * * *"
   jobTemplate:
     spec:
       template:
@@ -12,8 +12,7 @@ spec:
           containers:
           - name: cron
             image: cancellation-service-cron
-            command: ["sleep", "10000"]
-#            command: ["php", "artisan", "schedule:run"]
+            command: ["php", "artisan", "schedule:run"]
             imagePullPolicy: Always
             resources:
               requests:
@@ -34,7 +33,7 @@ spec:
               subPath: client-key.pem
             - name: config
               mountPath: "/opt/apps/cancellation-service/.env"
-              subPath: test.php
+              subPath: config
           restartPolicy: OnFailure
           volumes:
             - name: server-ca
