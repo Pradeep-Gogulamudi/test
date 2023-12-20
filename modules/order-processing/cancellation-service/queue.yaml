@@ -39,6 +39,8 @@ spec:
             - name: config
               mountPath: "/opt/apps/cancellation-service/.env"
               subPath: config
+            - mountPath: /opt/apps/cancelation-service/storage/logs
+              name: datalog
         - name: filebeat
           command: ["filebeat","-e"]
           image: filebeat

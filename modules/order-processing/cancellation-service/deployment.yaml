@@ -62,6 +62,8 @@ spec:
             - name: config
               mountPath: "/opt/apps/cancellation-service/.env"
               subPath: config
+            - mountPath: /opt/apps/cancelation-service/storage/logs
+              name: datalog
           ports:
             - containerPort: 9000
         - name: filebeat
