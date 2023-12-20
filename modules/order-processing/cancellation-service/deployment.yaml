@@ -51,6 +51,9 @@ spec:
             - containerPort: 80
         - image: cancellation-service-fpm
           name: cancellation-service-fpm
+          env:
+            - name: LOGFORMAT
+              value: json
           resources:
             requests:
               cpu: 150m
