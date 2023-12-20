@@ -17,8 +17,33 @@ spec:
       serviceAccountName: order-processing
       containers:
         - image: cancellation-service-cron
-          name: cancellation-service-queue
+          name: cancellation-service-queue-order-cancellation
           command: ["php", "artisan", "queue:work", "--queue=order-cancellation"]
+          resources:
+            requests:
+              cpu: 150m
+              memory: 256Mi
+            limits:
+              cpu: 0.5
+              memory: 1Gi
+          volumeMounts:
+            - name: server-ca
+              mountPath: /certs/server-ca.pem
+              subPath: server-ca.pem
+            - name: client-cert
+              mountPath: /certs/client-cert.pem
+              subPath: client-cert.pem
+            - name: client-key
+              mountPath: /certs/client-key.pem
+              subPath: client-key.pem
+            - name: config
+              mountPath: "/opt/apps/cancellation-service/.env"
+              subPath: config
+            - mountPath: /opt/apps/cancellation-service/storage/logs
+              name: datalog
+        - image: cancellation-service-cron
+          name: cancellation-service-queue-send-error
+          command: ["php", "artisan", "queue:work", "--queue=send-error"]
           resources:
             requests:
               cpu: 150m
