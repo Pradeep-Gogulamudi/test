@@ -67,6 +67,15 @@ spec:
               subPath: config
             - mountPath: /opt/apps/cancellation-service/storage/logs
               name: datalog
+            - name: server-ca
+              mountPath: /certs/server-ca.pem
+              subPath: server-ca.pem
+            - name: client-cert
+              mountPath: /certs/client-cert.pem
+              subPath: client-cert.pem
+            - name: client-key
+              mountPath: /certs/client-key.pem
+              subPath: client-key.pem
           ports:
             - containerPort: 9000
         - name: filebeat
@@ -91,6 +100,24 @@ spec:
         - name: config
           secret:
             secretName: cancellation-service
+        - name: server-ca
+          secret:
+            secretName: cancellation-service
+            items:
+              - key: server-ca.pem
+                path: server-ca.pem
+        - name: client-cert
+          secret:
+            secretName: cancellation-service
+            items:
+              - key: client-cert.pem
+                path: client-cert.pem
+        - name: client-key
+          secret:
+            secretName: cancellation-service
+            items:
+              - key: client-key.pem
+                path: client-key.pem
 
       #          livenessProbe:
       #            httpGet:
