@@ -298,4 +298,106 @@ spec:
       options:
         name: tls13
 ---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: cancellation-service-http
+  namespace: order-processing
+spec:
+  entryPoints:
+    - web
+  routes:
+    - kind: Rule
+      match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/cancellation-service`)
+      middlewares:
+        - name: https-only
+          namespace: default
+        - name: ipwhitelist
+          namespace: default
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: cancellation-service-https
+  namespace: order-processing
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - kind: Rule
+      match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/cancellation-service`)
+      middlewares:
+        - name: cancellation-service-rewrite
+        - name: ipwhitelist
+          namespace: default
+      namespace: order-processing
+      services:
+        - name: cancellation-service
+          passHostHeader: true
+          port: 80
+      secretName: op-services-cert
+      options:
+        name: tls13
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: cancellation-service-rewrite
+  namespace: order-processing
+spec:
+  replacePathRegex:
+    regex: ^/cancellation-service/(.*)
+    replacement: /$1
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: error-service-http
+  namespace: order-processing
+spec:
+  entryPoints:
+    - web
+  routes:
+    - kind: Rule
+      match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`error-service`)
+      middlewares:
+        - name: https-only
+          namespace: default
+        - name: ipwhitelist
+          namespace: default
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: error-service-https
+  namespace: order-processing
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - kind: Rule
+      match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/error-service`)
+      middlewares:
+        - name: error-service-rewrite
+        - name: ipwhitelist
+          namespace: default
+      namespace: order-processing
+      services:
+        - name: error-service
+          passHostHeader: true
+          port: 80
+      secretName: op-services-cert
+      options:
+        name: tls13
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: error-service-rewrite
+  namespace: order-processing
+spec:
+  replacePathRegex:
+    regex: ^/error-service/(.*)
+    replacement: /$1
+---
 
