@@ -18,6 +18,7 @@ resources:
 - esb-focal-listener
 - esb-focal-transformer
 - cancellation-service
+- error-service
 
 patches:
 - path: patches/sa-patch.yaml
