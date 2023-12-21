@@ -73,10 +73,6 @@ patches:
   target:
     kind: Deployment
     name: monitoring-service
-- path: patches/error-service.yaml
-  target:
-    kind: Deployment
-    name: error-service
 - path: patches/mailing-service.yaml
   target:
     kind: Deployment

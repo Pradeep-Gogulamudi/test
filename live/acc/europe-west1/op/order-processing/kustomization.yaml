@@ -17,7 +17,7 @@ resources:
 - esb-focal-cron
 - esb-focal-listener
 - esb-focal-transformer
-#- cancellation-service
+- cancellation-service
 
 patches:
 - path: patches/sa-patch.yaml

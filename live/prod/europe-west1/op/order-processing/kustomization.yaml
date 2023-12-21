@@ -35,6 +35,7 @@ resources:
 - esb-data-scrambler-jobs
 - monitoring-service
 #- cancellation-service
+#- error-service
 
 patches:
 - path: patches/sa-patch.yaml
