@@ -37,6 +37,7 @@ spec:
               memory: 256Mi
         - image: error-service-fpm
           name: error-service-fpm
+          command: [ "php", "artisan", "migrate" ]
           volumeMounts:
             - name: config
               mountPath: "/opt/apps/error-service/.env"
