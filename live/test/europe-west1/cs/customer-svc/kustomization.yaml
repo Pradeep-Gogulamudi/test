@@ -104,6 +104,10 @@ patches:
   target:
     kind: CronJob
     name: cs-api-automation-cron.yaml
+- path: patches/cs-firestore-db-service.yaml
+  target:
+    kind: Deployment
+    name: cs-firestore-db-service
 
 commonLabels:
   domain: customer-svc
