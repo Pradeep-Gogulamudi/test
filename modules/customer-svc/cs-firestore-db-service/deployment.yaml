@@ -32,12 +32,12 @@ spec:
             - name: APM_SECRET_TOKEN
               valueFrom:
                 secretKeyRef:
-                  name: APM_SECRET_TOKEN
+                  name: cs-firestore-db-service
                   key: APM_SECRET_TOKEN
             - name: APM_SERVER_URL
               valueFrom:
                 secretKeyRef:
-                  name: APM_SERVER_URL
+                  name: cs-firestore-db-service
                   key: APM_SERVER_URL
           livenessProbe:
             httpGet:
