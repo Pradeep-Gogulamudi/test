@@ -3,7 +3,7 @@ kind: Deployment
 metadata:
   labels: &labels
     domain: order-processing
-    app: cancellation-service
+    app: cancellation-service-fpm
   name: cancellation-service
   namespace: order-processing
 spec:

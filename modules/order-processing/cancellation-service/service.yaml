@@ -17,4 +17,4 @@ spec:
       targetPort: 3306
   selector:
     domain: order-processing
-    app: cancellation-service
+    app: cancellation-service-fpm
