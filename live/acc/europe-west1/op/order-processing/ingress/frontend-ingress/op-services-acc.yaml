@@ -308,7 +308,7 @@ spec:
     - web
   routes:
     - kind: Rule
-      match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/cancellation-service`)
+      match: Host(`op-services-acc.vidaxl.org`) && PathPrefix(`/cancellation-service`)
       middlewares:
         - name: https-only
           namespace: default
@@ -325,7 +325,7 @@ spec:
     - websecure
   routes:
     - kind: Rule
-      match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/cancellation-service`)
+      match: Host(`op-services-acc.vidaxl.org`) && PathPrefix(`/cancellation-service`)
       middlewares:
         - name: cancellation-service-rewrite
         - name: ipwhitelist
@@ -359,7 +359,7 @@ spec:
     - web
   routes:
     - kind: Rule
-      match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`error-service`)
+      match: Host(`op-services-acc.vidaxl.org`) && PathPrefix(`error-service`)
       middlewares:
         - name: https-only
           namespace: default
@@ -376,7 +376,7 @@ spec:
     - websecure
   routes:
     - kind: Rule
-      match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/error-service`)
+      match: Host(`op-services-acc.vidaxl.org`) && PathPrefix(`/error-service`)
       middlewares:
         - name: error-service-rewrite
         - name: ipwhitelist
