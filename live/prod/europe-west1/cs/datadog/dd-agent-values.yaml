@@ -127,7 +127,7 @@ datadog:
 
   ## ref: https://github.com/kubernetes/kube-state-metrics/tree/kube-state-metrics-helm-chart-2.13.2/charts/kube-state-metrics
   # The kubeStateMetricsEnabled option will be removed in the 4.0 version of the Datadog Agent chart.
-  kubeStateMetricsEnabled: true
+  kubeStateMetricsEnabled: false
 
   kubeStateMetricsNetworkPolicy:
     # datadog.kubeStateMetricsNetworkPolicy.create -- If true, create a NetworkPolicy for kube state metrics
@@ -2011,36 +2011,36 @@ datadog-crds:
     # datadog-crds.crds.datadogMetrics -- Set to true to deploy the DatadogMetrics CRD
     datadogMetrics: true
 
-kube-state-metrics:
-  # kube-state-metrics.image.repository -- Default kube-state-metrics image repository.
-  image:
-    repository: registry.k8s.io/kube-state-metrics/kube-state-metrics
+# kube-state-metrics:
+#   # kube-state-metrics.image.repository -- Default kube-state-metrics image repository.
+#   image:
+#     repository: registry.k8s.io/kube-state-metrics/kube-state-metrics
 
-  rbac:
-    # kube-state-metrics.rbac.create -- If true, create & use RBAC resources
-    create: true
+#   rbac:
+#     # kube-state-metrics.rbac.create -- If true, create & use RBAC resources
+#     create: true
 
-  serviceAccount:
-    # kube-state-metrics.serviceAccount.create -- If true, create ServiceAccount, require rbac kube-state-metrics.rbac.create true
-    create: true
+#   serviceAccount:
+#     # kube-state-metrics.serviceAccount.create -- If true, create ServiceAccount, require rbac kube-state-metrics.rbac.create true
+#     create: true
 
-    # kube-state-metrics.serviceAccount.name -- The name of the ServiceAccount to use.
+#     # kube-state-metrics.serviceAccount.name -- The name of the ServiceAccount to use.
 
-    ## If not set and create is true, a name is generated using the fullname template
-    name:
+#     ## If not set and create is true, a name is generated using the fullname template
+#     name:
 
-  # kube-state-metrics.resources -- Resource requests and limits for the kube-state-metrics container.
-  resources: {}
-  #   requests:
-  #     cpu: 200m
-  #     memory: 256Mi
-  #   limits:
-  #     cpu: 200m
-  #     memory: 256Mi
+#   # kube-state-metrics.resources -- Resource requests and limits for the kube-state-metrics container.
+#   resources: {}
+#   #   requests:
+#   #     cpu: 200m
+#   #     memory: 256Mi
+#   #   limits:
+#   #     cpu: 200m
+#   #     memory: 256Mi
 
-  # kube-state-metrics.nodeSelector -- Node selector for KSM. KSM only supports Linux.
-  nodeSelector:
-    kubernetes.io/os: linux
+#   # kube-state-metrics.nodeSelector -- Node selector for KSM. KSM only supports Linux.
+#   nodeSelector:
+#     kubernetes.io/os: linux
 
 providers:
   gke:
