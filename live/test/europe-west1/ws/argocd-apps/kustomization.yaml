@@ -12,6 +12,7 @@ resources:
   - salesforce.yaml
   - sfcc.yaml
   - datadog.yaml
+  - eso-secrets.yaml
 
 patches:
   - target:
