@@ -114,7 +114,7 @@ images:
   newTag: 8cd2dd28f42ce6b1a99ec5982f0b22a2af515be3
 - name: cs-documents-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-documents-service
-  newTag: 4c0a622e8243674f7dcb0714ea512054aa535f90
+  newTag: 28000e965feb4546e8ecc77613946ecaab7136c1
 - name: es-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/es-api-service
   newTag: 5a9349c6f7ceeacadd73733532db25a6be10fc67
