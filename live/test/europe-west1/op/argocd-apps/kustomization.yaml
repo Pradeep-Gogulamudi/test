@@ -18,6 +18,7 @@ resources:
   - elastic.yaml
   - elastic-operator.yaml
   - mongodb.yaml
+  - eso-secrets.yaml
 
 patches:
   - target:
