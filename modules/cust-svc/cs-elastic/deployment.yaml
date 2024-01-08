@@ -60,5 +60,5 @@ spec:
         accessModes:
         - ReadWriteOnce
         resources:
-            requests:
+          requests:
             storage: 10Gi
