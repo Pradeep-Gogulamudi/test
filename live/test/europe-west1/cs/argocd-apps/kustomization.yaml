@@ -10,6 +10,7 @@ resources:
   - traefik-internal.yaml
   - customer-svc.yaml
   - couchbase.yaml
+  - eso-secrets.yaml
 
 patches:
   - target:
