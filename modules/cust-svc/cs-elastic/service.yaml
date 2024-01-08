@@ -10,8 +10,10 @@ spec:
   type: NodePort
   ports:
     - port: 9200
+      name: http
       targetPort: 9200
     - port: 9300
+      name: transport
       targetPort: 9300
   selector:
     domain: customer-svc
