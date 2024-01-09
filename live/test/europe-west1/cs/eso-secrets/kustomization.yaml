@@ -10,7 +10,7 @@ patches:
   - patch: |-
       - op: add
         path: /metadata/annotations/iam.gke.io~1gcp-service-account
-        value: external-secrets-europe-west1@vdxl-mgmt-01.iam.gserviceaccount.com
+        value: external-secrets-europe-west1@vdxl-test-shared-cs-01.iam.gserviceaccount.com
     target:
       kind: ServiceAccount
       name: external-secrets
