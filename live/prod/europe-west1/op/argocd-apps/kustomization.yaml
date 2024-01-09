@@ -13,7 +13,6 @@ resources:
   - elastic.yaml
   - rabbitmq.yaml
   - grafana.yaml
-  - prometheus.yaml
   - datadog.yaml
 
 patches:
