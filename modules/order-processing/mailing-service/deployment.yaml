@@ -46,6 +46,12 @@ spec:
               memory: 1Gi
           ports:
             - containerPort: 9000
+          volumeMounts:
+            - name: config
+              mountPath: "/opt/apps/mailing-service/.env"
+              subPath: config
+            - mountPath: /opt/apps/mailing-service/storage/logs
+              name: varwwwdatalog
         - image: mailing-service-web
           name: mailing-service-web
           env:
@@ -60,6 +66,28 @@ spec:
               memory: 1Gi
           ports:
             - containerPort: 80
+        - name: filebeat
+          command: ["filebeat","-e"]
+          image: filebeat
+          resources:
+            requests:
+              cpu: 150m
+              memory: 256Mi
+          volumeMounts:
+            - name: filebeat
+              mountPath: "/usr/share/filebeat/filebeat.yml"
+              subPath: filebeat
+            - mountPath: /opt/apps/mailing-service/storage/logs
+              name: varwwwdatalog
+      volumes:
+        - name: varwwwdatalog
+          emptyDir: {}
+        - name: filebeat
+          secret:
+            secretName: mailing-service
+        - name: config
+          secret:
+            secretName: mailing-service
 #          livenessProbe:
 #            httpGet:
 #              port: 3000
