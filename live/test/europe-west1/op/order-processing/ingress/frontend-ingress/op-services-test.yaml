@@ -339,7 +339,7 @@ spec:
     - kind: Rule
       match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/error-service`)
       middlewares:
-        - name: error-service-rewrite
+#        - name: error-service-rewrite
         - name: ipwhitelist
           namespace: default
       namespace: order-processing
