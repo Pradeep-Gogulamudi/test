@@ -18,7 +18,8 @@ spec:
       containers:
         - image: mailing-service-cron
           name: mailing-full-replacement
-          command: ["php", "artisan", "queue:work", "--queue=full-replacement"]
+          command: [ "sleep" ]
+          args: [ "infinity" ]
           env:
             - name: LOGFORMAT
               value: json
