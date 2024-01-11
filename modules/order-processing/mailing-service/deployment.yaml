@@ -52,6 +52,15 @@ spec:
               subPath: config
             - mountPath: /opt/apps/mailing-service/storage/logs
               name: varwwwdatalog
+            - name: server-ca
+              mountPath: /certs/server-ca.pem
+              subPath: server-ca.pem
+            - name: client-cert
+              mountPath: /certs/client-cert.pem
+              subPath: client-cert.pem
+            - name: client-key
+              mountPath: /certs/client-key.pem
+              subPath: client-key.pem
         - image: mailing-service-web
           name: mailing-service-web
           env:
@@ -88,19 +97,23 @@ spec:
         - name: config
           secret:
             secretName: mailing-service
-#          livenessProbe:
-#            httpGet:
-#              port: 3000
-#              path: /v1/status
-#            initialDelaySeconds: 30
-#            periodSeconds: 30
-#            timeoutSeconds: 5
-#          readinessProbe:
-#            httpGet:
-#              port: 3000
-#              path: /v1/status
-#            initialDelaySeconds: 15
-#            periodSeconds: 30
-#            timeoutSeconds: 5
+        - name: server-ca
+          secret:
+            secretName: cancellation-service
+            items:
+              - key: server-ca.pem
+                path: server-ca.pem
+        - name: client-cert
+          secret:
+            secretName: cancellation-service
+            items:
+              - key: client-cert.pem
+                path: client-cert.pem
+        - name: client-key
+          secret:
+            secretName: cancellation-service
+            items:
+              - key: client-key.pem
+                path: client-key.pem
       nodeSelector:
         node_pool: esb
