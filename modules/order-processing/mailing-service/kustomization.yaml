@@ -4,3 +4,11 @@ resources:
   - deployment.yaml
   - service.yaml
   - order-confirmation.yaml
+  - error-notification.yaml
+  - full-replacment.yaml
+  - invoice.yaml
+  - partial-replacment.yaml
+  - payment-instructions.yaml
+  - refund-confirmation.yaml
+  - shipping-confirmation.yaml
+

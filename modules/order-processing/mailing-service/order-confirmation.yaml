@@ -40,6 +40,9 @@ spec:
               mountPath: /certs/client-key.pem
               subPath: client-key.pem
             - name: config
+              mountPath: "/opt/apps/mailing-service/.env"
+              subPath: config
+            - mountPath: /opt/apps/mailing-service/storage/logs
               mountPath: "/opt/apps/cancellation-service/.env"
               subPath: config
             - mountPath: /opt/apps/cancellation-service/storage/logs
@@ -55,7 +58,7 @@ spec:
             - name: filebeat
               mountPath: "/usr/share/filebeat/filebeat.yml"
               subPath: filebeat
-            - mountPath: /opt/apps/cancellation-service/storage/logs
+            - mountPath: /opt/apps/mailing-service/storage/logs
               name: datalog
       volumes:
         - name: datalog
