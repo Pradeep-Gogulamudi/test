@@ -10,8 +10,7 @@ spec:
           volumeMounts:
             - name: config
               mountPath: "/app/config/test.json"
-              subPath: test.json
       volumes:
         - name: config
           secret:
-            secretName: auth-api-service
+            secretName: auth-api-service-eso

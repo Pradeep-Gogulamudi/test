@@ -6,6 +6,7 @@ resources:
 - config
 - secrets
 - ingress
+- eso-secrets
 
 patches:
 - path: patches/sa-patch.yaml
