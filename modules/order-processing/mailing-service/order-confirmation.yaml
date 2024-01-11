@@ -43,9 +43,6 @@ spec:
               mountPath: "/opt/apps/mailing-service/.env"
               subPath: config
             - mountPath: /opt/apps/mailing-service/storage/logs
-              mountPath: "/opt/apps/cancellation-service/.env"
-              subPath: config
-            - mountPath: /opt/apps/cancellation-service/storage/logs
               name: datalog
         - name: filebeat
           command: ["filebeat","-e"]
