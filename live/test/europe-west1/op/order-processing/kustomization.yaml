@@ -162,6 +162,9 @@ images:
 - name: mailing-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/monitoring-service
   newTag: test-1
+- name: mailing-service-cron
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/mailing-service-cron
+  newTag: test-5
 - name: mailing-service-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/mailing-service-fpm
   newTag: test-5
