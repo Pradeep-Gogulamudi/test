@@ -5,10 +5,11 @@ resources:
   - service.yaml
   - order-confirmation.yaml
   - error-notification.yaml
-  - full-replacment.yaml
+  - full-replacement.yaml
   - invoice.yaml
   - partial-replacment.yaml
   - payment-instructions.yaml
   - refund-confirmation.yaml
+  - shipping-confirmation.yaml
   - shipping-confirmation.yaml
 
