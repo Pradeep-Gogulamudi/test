@@ -62,6 +62,8 @@ spec:
                 fieldRef:
                   apiVersion: v1
                   fieldPath: "metadata.labels['env']"
+            - name: TZ
+              value: "Europe/Amsterdam"
           volumeMounts:
            - name: config
              mountPath: /var/www/html/application/configs/application.ini

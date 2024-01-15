@@ -45,6 +45,8 @@ spec:
           env:
             - name: LOGFILE
               value: php://stdout
+            - name: TZ
+              value: "Europe/Amsterdam"
           image: esb
           livenessProbe:
             exec:

@@ -26,6 +26,8 @@ spec:
             valueFrom:
               fieldRef:
                 fieldPath: spec.nodeName
+          - name: TZ
+            value: "Europe/Amsterdam"
         volumeMounts:
         - name: config
           mountPath: /usr/share/filebeat/filebeat.yml
