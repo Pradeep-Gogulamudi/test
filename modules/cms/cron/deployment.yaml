@@ -64,6 +64,8 @@ spec:
                 fieldRef:
                   apiVersion: v1
                   fieldPath: "metadata.labels['env']"
+            - name: TIME_ZONE
+              value: "Europe/Amsterdam"
           volumeMounts:
             - mountPath: /var/www/html/sites/default/files
               name: productcmsfiles
