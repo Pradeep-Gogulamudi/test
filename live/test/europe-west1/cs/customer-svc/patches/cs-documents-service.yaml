@@ -23,22 +23,22 @@ spec:
       volumes:
         - name: config
           secret:
-            secretName: cs-documents-service
+            secretName: cs-documents-service-eso
         - name: server-ca
           secret:
-            secretName: cs-documents-service
+            secretName: cs-documents-service-eso
             items:
               - key: server-ca.pem
                 path: server-ca.pem
         - name: client-cert
           secret:
-            secretName: cs-documents-service
+            secretName: cs-documents-service-eso
             items:
               - key: client-cert.pem
                 path: client-cert.pem
         - name: client-key
           secret:
-            secretName: cs-documents-service
+            secretName: cs-documents-service-eso
             items:
               - key: client-key.pem
                 path: client-key.pem
