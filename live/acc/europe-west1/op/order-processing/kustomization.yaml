@@ -71,7 +71,7 @@ images:
   newTag: acc-1
 - name: esb
   newName: gcr.io/vdxl-mgmt-01/esb-op
-  newTag: acc-104
+  newTag: acc-105
 - name: esb-data-scrambler
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-data-scrambler
   newTag: acc-3
