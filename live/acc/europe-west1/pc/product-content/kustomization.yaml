@@ -35,7 +35,6 @@ commonLabels:
   env: acc
   node_env: development
   region: europe-west1
-  time_zone: Europe/Amsterdam
 
 images:
 - name: couchbase-service
