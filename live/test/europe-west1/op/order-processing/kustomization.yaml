@@ -31,15 +31,15 @@ resources:
 - mailing-service
 - integration-amazon
 - auth-service
-- esb-hash2bucket-clang-complete
-- esb-hash2bucket-order-complete
-- esb-hash2bucket-order-lastday
-- esb-hash2bucket-orderitems-bimonthly
-- esb-hash2bucket-orderitems-lastday
-- esb-hash2bucket-orderpaymentinfo-bimonthly
-- esb-hash2bucket-paymentinfo-lastday
-- esb-hash2bucket-shippinginfo-bimonthly
-- esb-hash2bucket-banktransfer_information-lastday
+#- esb-hash2bucket-clang-complete
+#- esb-hash2bucket-order-complete
+#- esb-hash2bucket-order-lastday
+#- esb-hash2bucket-orderitems-bimonthly
+#- esb-hash2bucket-orderitems-lastday
+#- esb-hash2bucket-orderpaymentinfo-bimonthly
+#- esb-hash2bucket-paymentinfo-lastday
+#- esb-hash2bucket-shippinginfo-bimonthly
+#- esb-hash2bucket-banktransfer_information-lastday
 
 
 patches:
