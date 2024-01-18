@@ -14,4 +14,4 @@ spec:
       volumes:
         - name: config
           secret: 
-            secretName: user-data-couchbase-service
+            secretName: user-data-couchbase-service-eso
