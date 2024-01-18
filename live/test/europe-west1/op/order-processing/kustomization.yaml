@@ -132,8 +132,8 @@ images:
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-data-scrambler
   newTag: main-16
 - name: esb-focal
-  newName: gcr.io/vdxl-mgmt-01/esb-op-focal
-  newTag: test-40
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-op-focal
+  newTag: test-11
 - name: esb-gui
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-gui
   newTag: main-1.0.0.48
