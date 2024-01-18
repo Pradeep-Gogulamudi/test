@@ -191,13 +191,13 @@ datadog:
     ##   <resource2>:
     ##     <label3>: <tag3>
     ##
-    labelsAsTags: {
+    labelsAsTags:
       pod:
         app: service
         #  node:
         #    zone: zone
         #    team: team
-    }
+
     # datadog.kubeStateMetricsCore.annotationsAsTags -- Extra annotations to collect from resources and to turn into datadog tag.
 
     ## It has the following structure:
