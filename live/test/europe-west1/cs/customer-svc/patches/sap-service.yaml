@@ -14,6 +14,6 @@ spec:
       volumes:
         - name: config
           secret: 
-            secretName: sap-service
+            secretName: sap-service-eso
         
         
