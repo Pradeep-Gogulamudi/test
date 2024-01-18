@@ -14,6 +14,6 @@ spec:
       volumes:
         - name: config
           secret: 
-            secretName: tracking-service
+            secretName: tracking-service-eso
         
         
