@@ -14,4 +14,4 @@ spec:
       volumes:
         - name: config
           secret:
-            secretName: elasticsearch-db-service
+            secretName: elasticsearch-db-service-eso
