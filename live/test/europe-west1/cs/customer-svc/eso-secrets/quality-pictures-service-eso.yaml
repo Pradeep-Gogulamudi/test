@@ -17,7 +17,7 @@ spec:
       remoteRef:
         key: quality-pictures-service
         version: "1"
-    - secretKey: gcs-key
+    - secretKey: gcs-key.json
       remoteRef:
         key: quality-pictures-gcs-key
         version: "1"
