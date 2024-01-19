@@ -10,6 +10,7 @@ spec:
           volumeMounts:
             - name: config
               mountPath: "/app/src/config"
+              subPath: test.json
       volumes:
         - name: config
           secret:
