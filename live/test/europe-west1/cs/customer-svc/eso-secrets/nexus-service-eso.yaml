@@ -15,5 +15,5 @@ spec:
   data:
     - secretKey: test.json
       remoteRef:
-        key: auth-api-service
+        key: nexus-service
         version: "1"
