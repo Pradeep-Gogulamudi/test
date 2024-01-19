@@ -1102,10 +1102,6 @@ clusterAgent:
       operator: "Equal"
       value: "true"
       effect: "NoSchedule"
-    - key: "sfcc"
-      operator: "Equal"
-      value: "true"
-      effect: "NoSchedule"
 
   # clusterAgent.affinity -- Allow the Cluster Agent Deployment to schedule using affinity rules
 
@@ -1697,10 +1693,6 @@ agents:
       operator: "Equal"
       value: "true"
       effect: "NoSchedule"
-    - key: "sfcc"
-      operator: "Equal"
-      value: "true"
-      effect: "NoSchedule"
 
   # agents.nodeSelector -- Allow the DaemonSet to schedule on selected nodes
 
@@ -1904,10 +1896,6 @@ clusterChecksRunner:
   ## Ref: https://kubernetes.io/docs/concepts/configuration/taint-and-toleration/
   tolerations: #[]
     - key: "salesforce"
-      operator: "Equal"
-      value: "true"
-      effect: "NoSchedule"
-    - key: "sfcc"
       operator: "Equal"
       value: "true"
       effect: "NoSchedule"
