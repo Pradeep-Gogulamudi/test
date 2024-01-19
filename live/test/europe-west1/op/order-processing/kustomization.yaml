@@ -126,8 +126,8 @@ images:
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/error-service-web
   newTag: test-12
 - name: esb
-  newName: gcr.io/vdxl-mgmt-01/esb-op
-  newTag: test-158
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-op
+  newTag: test-59
 - name: esb-data-scrambler
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-data-scrambler
   newTag: main-16
