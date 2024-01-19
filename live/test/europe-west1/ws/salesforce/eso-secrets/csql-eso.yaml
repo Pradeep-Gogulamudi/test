@@ -9,7 +9,7 @@ spec:
     kind: ClusterSecretStore
     name: ws-secretstore
   target:
-    name: csql-proxy-conn-str
+    name: csql-eso
     creationPolicy: Owner
   data:
     - secretKey: CLOUDSQL_PROXY_CONN_STR
