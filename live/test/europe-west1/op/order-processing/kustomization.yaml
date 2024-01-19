@@ -100,7 +100,7 @@ images:
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/auth-service-web
   newTag: test-7
 - name: caddy-invoice-service
-  newName: gcr.io/vdxl-mgmt-01/caddy-invoice-service:{bamboo.planRepository.revision}
+  newName: gcr.io/vdxl-mgmt-01/caddy-invoice-service
 - name: cancellation-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/cancellation-service
   newTag: test-2
