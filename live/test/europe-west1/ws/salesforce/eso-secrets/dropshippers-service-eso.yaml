@@ -9,7 +9,7 @@ spec:
     kind: ClusterSecretStore
     name: ws-secretstore
   target:
-    name: dropshippers-service-eso
+    name: dropshippers-service-config
     creationPolicy: Owner
   data:
     - secretKey: dropshippers-service-config

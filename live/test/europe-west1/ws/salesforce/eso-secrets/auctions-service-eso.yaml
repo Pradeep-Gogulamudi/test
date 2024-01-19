@@ -9,7 +9,7 @@ spec:
     kind: ClusterSecretStore
     name: ws-secretstore
   target:
-    name: auctions-service-eso
+    name: auctions-service-config
     creationPolicy: Owner
   data:
     - secretKey: auctions-service-config
