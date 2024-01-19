@@ -12,6 +12,6 @@ spec:
     name: dropshippers-service-config
     creationPolicy: Owner
   data:
-    - secretKey: test.json
+    - secretKey: dropshippers-service-config
       remoteRef:
         key: dropshippers-service-config

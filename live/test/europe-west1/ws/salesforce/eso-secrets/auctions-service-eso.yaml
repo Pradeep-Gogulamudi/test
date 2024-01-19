@@ -12,6 +12,6 @@ spec:
     name: auctions-service-config
     creationPolicy: Owner
   data:
-    - secretKey: test.json
+    - secretKey: auctions-service-config
       remoteRef:
         key: auctions-service-config
