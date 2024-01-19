@@ -100,7 +100,8 @@ images:
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/auth-service-web
   newTag: test-7
 - name: caddy-invoice-service
-  newName: gcr.io/vdxl-mgmt-01/caddy-invoice-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/caddy-invoice-service
+  newTag: b3fd9047d42a594c070733ec13ab0979ab984b21
 - name: cancellation-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/cancellation-service
   newTag: test-2
