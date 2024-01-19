@@ -7,7 +7,9 @@ spec:
     spec:
       containers:
         - name: cloudsql-proxy
-          envFrom:
-            - secretRef:
-                name: csql-proxy-conn-str
-                key: CLOUDSQL_PROXY_CONN_STR
+          env:
+            - name: CLOUDSQL_PROXY_CONN_STR
+              valueFrom:
+                secretKeyRef:
+                  name: csql-proxy-conn-str
+                  key: CLOUDSQL_PROXY_CONN_STR
