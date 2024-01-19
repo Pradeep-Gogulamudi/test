@@ -53,7 +53,7 @@ commonLabels:
 images:
 - name: caddy-invoice-service
   newName: gcr.io/vdxl-mgmt-01/caddy-invoice-service
-  newTag: 5b2a09286321dbe1d5c0b973c9b37f721b3afad9
+  newTag: 67f1771a48841c9f259750db2f3fba8312bff149
 - name: cancellation-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/cancellation-service-cron
   newTag: acc-2
@@ -89,7 +89,7 @@ images:
   newTag: 1.33.2
 - name: php-invoice-service
   newName: gcr.io/vdxl-mgmt-01/php-invoice-service
-  newTag: 5b2a09286321dbe1d5c0b973c9b37f721b3afad9
+  newTag: 67f1771a48841c9f259750db2f3fba8312bff149
 - name: sales-offices-service
   newName: gcr.io/vdxl-mgmt-01/sales-offices-service
   newTag: c97cad6836b1ced0b5585c56d8baad693e137380
