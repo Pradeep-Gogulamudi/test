@@ -16,4 +16,4 @@ spec:
     - secretKey: test.js
       remoteRef:
         key: order-service
-        version : "1"
+        version: "1"

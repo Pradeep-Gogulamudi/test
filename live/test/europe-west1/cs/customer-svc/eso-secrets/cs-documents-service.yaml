@@ -16,7 +16,7 @@ spec:
     - secretKey: test.json
       remoteRef:
         key: cs-documents-service
-        version : "1"
+        version: "1"
     - secretKey: server-ca.pem
       remoteRef:
         key: cs-doc-svc-server-ca-pem

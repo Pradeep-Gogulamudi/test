@@ -1,0 +1,20 @@
+apiVersion: external-secrets.io/v1beta1
+kind: ExternalSecret
+metadata:
+  name: csql-eso
+  namespace: customer-svc
+spec:
+  refreshInterval: 1h # rate SecretManager pulls GCPSM
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: cs-secretstore
+    # namespace: external-secrets
+  target:
+    name: csql-eso # name of the k8s Secret to be created
+    creationPolicy: Owner
+  data:
+    - secretKey: CLOUDSQL_PROXY_CONN_STR
+      remoteRef:
+        key: CLOUDSQL_PROXY_CONN_STR
+        version: "1"
+     

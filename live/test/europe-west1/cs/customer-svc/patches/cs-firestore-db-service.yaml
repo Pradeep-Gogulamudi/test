@@ -11,34 +11,9 @@ spec:
             - name: config
               mountPath: "/app/config/test.json"
               subPath: test.json
-            - name: server-ca
-              mountPath: "/app/certs/server-ca.pem"
-              subPath: server-ca.pem
-            - name: client-cert
-              mountPath: "/app/certs/client-cert.pem"
-              subPath: client-cert.pem
-            - name: client-key
-              mountPath: "/app/certs/client-key.pem"
-              subPath: client-key.pem
+            
       volumes:
         - name: config
           secret:
-            secretName: cs-firestore-db-service
-        - name: server-ca
-          secret:
-            secretName: cs-firestore-db-service
-            items:
-              - key: server-ca.pem
-                path: server-ca.pem
-        - name: client-cert
-          secret:
-            secretName: cs-firestore-db-service
-            items:
-              - key: client-cert.pem
-                path: client-cert.pem
-        - name: client-key
-          secret:
-            secretName: cs-firestore-db-service
-            items:
-              - key: client-key.pem
-                path: client-key.pem
+            secretName: cs-firestore-db-service-eso
+        

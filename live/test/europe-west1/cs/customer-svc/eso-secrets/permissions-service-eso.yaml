@@ -16,4 +16,4 @@ spec:
     - secretKey: test.json
       remoteRef:
         key: permissions-service
-        version : "1"
+        version: "1"

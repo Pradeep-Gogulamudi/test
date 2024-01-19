@@ -16,4 +16,4 @@ spec:
     - secretKey: test.json
       remoteRef:
         key: cs-documents-search-service
-        version : "1"
+        version: "1"

@@ -14,4 +14,4 @@ spec:
       volumes:
         - name: config
           secret: 
-            secretName: jira-service
+            secretName: jira-service-eso

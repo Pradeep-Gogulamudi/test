@@ -17,7 +17,13 @@ spec:
       volumes:
         - name: config
           secret: 
-            secretName: quality-pictures-service
+            secretName: quality-pictures-service-eso
+            items:
+              key: test.json
+              path: test.json
         - name: gcs-key
           secret:
-            secretName: quality-pictures-service
+            secretName: quality-pictures-service-eso
+            items:
+              key: gcs-key.json
+              path: gcs-key.json

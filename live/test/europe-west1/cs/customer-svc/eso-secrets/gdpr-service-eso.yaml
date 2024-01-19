@@ -16,4 +16,4 @@ spec:
     - secretKey: test.json
       remoteRef:
         key: gdpr-service
-        version : "1"
+        version: "1"
