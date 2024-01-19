@@ -9,7 +9,8 @@ spec:
         - name: auctions-service
           volumeMounts:
             - name: config
-              mountPath: "/app/src/config"
+              mountPath: "/app/src/config/test.json"
+              subPath: test.json
       volumes:
         - name: config
           secret:
