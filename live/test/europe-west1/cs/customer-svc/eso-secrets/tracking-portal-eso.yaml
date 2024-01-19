@@ -13,7 +13,7 @@ spec:
     name: tracking-portal-eso # name of the k8s Secret to be created
     creationPolicy: Owner
   data:
-    - secretKey: test.json
+    - secretKey: test.js
       remoteRef:
         key: tracking-portal
         version: "1"
