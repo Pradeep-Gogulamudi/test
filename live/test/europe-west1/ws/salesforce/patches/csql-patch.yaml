@@ -9,5 +9,5 @@ spec:
         - name: cloudsql-proxy
           envFrom:
             - secretRef:
-                name: csql
-                key: CLOUDSQL_PROXY_CONN_ST
+                name: csql-eso
+                key: CLOUDSQL_PROXY_CONN_STR

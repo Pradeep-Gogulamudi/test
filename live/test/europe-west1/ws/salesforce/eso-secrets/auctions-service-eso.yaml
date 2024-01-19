@@ -1,0 +1,17 @@
+apiVersion: external-secrets.io/v1beta1
+kind: ExternalSecret
+metadata:
+  name: auctions-service
+  namespace: salesforce
+spec:
+  refreshInterval: 10m
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: ws-secretstore
+  target:
+    name: auctions-service-eso
+    creationPolicy: Owner
+  data:
+    - secretKey: test.json
+      remoteRef:
+        key: auctions-service-config

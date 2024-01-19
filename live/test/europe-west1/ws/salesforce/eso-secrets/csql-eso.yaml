@@ -1,0 +1,17 @@
+apiVersion: external-secrets.io/v1beta1
+kind: ExternalSecret
+metadata:
+  name: csql
+  namespace: salesforce
+spec:
+  refreshInterval: 10m
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: ws-secretstore
+  target:
+    name: csql-eso
+    creationPolicy: Owner
+  data:
+    - secretKey: CLOUDSQL_PROXY_CONN_STR
+      remoteRef:
+        key: csql-proxy-conn-str
