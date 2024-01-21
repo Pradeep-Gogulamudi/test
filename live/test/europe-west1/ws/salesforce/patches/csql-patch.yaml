@@ -11,5 +11,5 @@ spec:
             - name: CLOUDSQL_PROXY_CONN_STR
               valueFrom:
                 secretKeyRef:
-                  name: csql-proxy-conn-str
+                  name: csql
                   key: CLOUDSQL_PROXY_CONN_STR

@@ -9,9 +9,21 @@ spec:
     kind: ClusterSecretStore
     name: ws-secretstore
   target:
-    name: csql-proxy-conn-str
+    name: csql
     creationPolicy: Owner
   data:
     - secretKey: CLOUDSQL_PROXY_CONN_STR
       remoteRef:
         key: csql-proxy-conn-str
+    - secretKey: INSTANCE_NAME
+      remoteRef:
+        key: csql-instance-name
+    - secretKey: DB_NAME
+      remoteRef:
+        key: csql-db-name
+    - secretKey: GCP_SQL_PROJECT
+      remoteRef:
+        key: csql-project-name
+    - secretKey: BUCKET_NAME
+      remoteRef:
+        key: csql-bucket-name
