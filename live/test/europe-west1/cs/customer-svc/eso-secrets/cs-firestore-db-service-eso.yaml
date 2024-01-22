@@ -15,3 +15,9 @@ spec:
     - secretKey: test.json
       remoteRef:
         key: cs-firestore-db-service
+    - secretKey: APM_SECRET_TOKEN
+      remoteRef:
+        key: cs-firestore-db-svc-APM_SECRET_TOKEN
+    - secretKey: APM_SERVER_URL
+      remoteRef:
+        key: cs-firestore-db-svc-APM_SERVER_URL
