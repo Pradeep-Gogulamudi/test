@@ -4,20 +4,17 @@ metadata:
   name: quality-pictures-service-eso
   namespace: customer-svc
 spec:
-  refreshInterval: 1h # rate SecretManager pulls GCPSM
+  refreshInterval: 10m
   secretStoreRef:
     kind: ClusterSecretStore
     name: cs-secretstore
-    # namespace: external-secrets
   target:
-    name: quality-pictures-service-eso # name of the k8s Secret to be created
+    name: quality-pictures-service-config
     creationPolicy: Owner
   data:
     - secretKey: test.json
       remoteRef:
         key: quality-pictures-service
-        version: "1"
     - secretKey: gcs-key.json
       remoteRef:
         key: quality-pictures-gcs-key
-        version: "1"
