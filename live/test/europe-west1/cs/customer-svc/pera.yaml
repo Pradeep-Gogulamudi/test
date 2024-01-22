@@ -1,0 +1,5763 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+    vault-injection-enabled: "true"
+  name: customer-svc
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  annotations:
+    iam.gke.io/gcp-service-account: customer-svc-europe-west1@vdxl-test-shared-cs-01.iam.gserviceaccount.com
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: customer-svc
+  namespace: customer-svc
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: ingest-access
+  namespace: customer-svc
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: allow-exec-di
+  namespace: customer-svc
+rules:
+- apiGroups:
+  - ""
+  resources:
+  - pods
+  verbs:
+  - get
+  - list
+- apiGroups:
+  - ""
+  resources:
+  - pods/exec
+  verbs:
+  - create
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: allow-exec-di
+  namespace: customer-svc
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: allow-exec-di
+subjects:
+- kind: ServiceAccount
+  name: ingest-access
+  namespace: customer-svc
+---
+apiVersion: v1
+data:
+  CONFIG: test
+  NODE_ENV: test
+kind: ConfigMap
+metadata:
+  labels:
+    app: customer-svc
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: env-cm
+  namespace: customer-svc
+---
+apiVersion: v1
+data:
+  BUCKET: gs://test-cs-firestore-backup/
+  COLLECTION_IDS: qpsReferences
+  PROJECT: vdxl-test-cs-customer-svc-01
+kind: ConfigMap
+metadata:
+  labels:
+    app: firestore
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: firestore-backups-cm
+  namespace: customer-svc
+---
+apiVersion: v1
+data:
+  elasticsearch.yml: |-
+    cluster.name: cs-elastic
+    node.name: ${HOSTNAME}
+    network.host: 0.0.0.0
+    bootstrap.mlockall: true
+kind: ConfigMap
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: elasticsearch-config
+---
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: auth-api-service
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: auth-api-service
+  namespace: customer-svc
+spec:
+  ports:
+  - port: 80
+    targetPort: 3000
+  selector:
+    app: auth-api-service
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  type: NodePort
+---
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: chatbot-service
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: chatbot-service
+  namespace: customer-svc
+spec:
+  ports:
+  - port: 80
+    targetPort: 3000
+  selector:
+    app: chatbot-service
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  type: NodePort
+---
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: cs-convo-service
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: cs-convo-service
+  namespace: customer-svc
+spec:
+  ports:
+  - port: 80
+    targetPort: 3000
+  selector:
+    app: cs-convo-service
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  type: NodePort
+---
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: cs-documents-search-service
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: cs-documents-search-service
+  namespace: customer-svc
+spec:
+  ports:
+  - port: 80
+    targetPort: 3000
+  selector:
+    app: cs-documents-search-service
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  type: NodePort
+---
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: cs-documents-service
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: cs-documents-service
+  namespace: customer-svc
+spec:
+  ports:
+  - port: 80
+    targetPort: 3000
+  selector:
+    app: cs-documents-service
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  type: NodePort
+---
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: cs-firestore-db-service
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: cs-firestore-db-service
+  namespace: customer-svc
+spec:
+  ports:
+  - port: 80
+    targetPort: 3000
+  selector:
+    app: cs-firestore-db-service
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  type: NodePort
+---
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: cs-tracking-api-service
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: cs-tracking-api-service
+  namespace: customer-svc
+spec:
+  ports:
+  - port: 80
+    targetPort: 3000
+  selector:
+    app: cs-tracking-api-service
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  type: NodePort
+---
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: elasticsearch-db-service
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: elasticsearch-db-service
+  namespace: customer-svc
+spec:
+  ports:
+  - port: 80
+    targetPort: 3000
+  selector:
+    app: elasticsearch-db-service
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  type: NodePort
+---
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: es-api-service
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: es-api-service
+  namespace: customer-svc
+spec:
+  ports:
+  - port: 80
+    targetPort: 3000
+  selector:
+    app: es-api-service
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  type: NodePort
+---
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: fps-order-sync-service
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: fps-order-sync-service
+  namespace: customer-svc
+spec:
+  ports:
+  - port: 80
+    targetPort: 3000
+  selector:
+    app: fps-order-sync-service
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  type: NodePort
+---
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: gdpr-service
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: gdpr-service
+  namespace: customer-svc
+spec:
+  ports:
+  - port: 80
+    targetPort: 3000
+  selector:
+    app: gdpr-service
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  type: NodePort
+---
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: jira-service
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: jira-service
+  namespace: customer-svc
+spec:
+  ports:
+  - port: 80
+    targetPort: 3000
+  selector:
+    app: jira-service
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  type: NodePort
+---
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: memo-api-service
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: memo-api-service
+  namespace: customer-svc
+spec:
+  ports:
+  - port: 80
+    targetPort: 3000
+  selector:
+    app: memo-api-service
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  type: NodePort
+---
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: my-account-api-service
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: my-account-api-service
+  namespace: customer-svc
+spec:
+  ports:
+  - port: 80
+    targetPort: 3000
+  selector:
+    app: my-account-api-service
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  type: NodePort
+---
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: nexus-portal
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: nexus-portal
+  namespace: customer-svc
+spec:
+  ports:
+  - name: http
+    port: 80
+  - name: websocket
+    port: 9001
+  selector:
+    app: nexus-portal
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  type: NodePort
+---
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: nexus-service
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: nexus-service
+  namespace: customer-svc
+spec:
+  ports:
+  - port: 80
+    targetPort: 3000
+  selector:
+    app: nexus-service
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  type: NodePort
+---
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: order-search-api-service
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: order-search-api-service
+  namespace: customer-svc
+spec:
+  ports:
+  - port: 80
+    targetPort: 3000
+  selector:
+    app: order-search-api-service
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  type: NodePort
+---
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: order-service
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: order-service
+  namespace: customer-svc
+spec:
+  ports:
+  - port: 80
+    targetPort: 3000
+  selector:
+    app: order-service
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  type: NodePort
+---
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: order-status-tracking-service
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: order-status-tracking-service
+  namespace: customer-svc
+spec:
+  ports:
+  - port: 80
+    targetPort: 3000
+  selector:
+    app: order-status-tracking-service
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  type: NodePort
+---
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: permissions-service
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: permissions-service
+  namespace: customer-svc
+spec:
+  ports:
+  - port: 80
+    targetPort: 3000
+  selector:
+    app: permissions-service
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  type: NodePort
+---
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: quality-pictures-service
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: quality-pictures-service
+  namespace: customer-svc
+spec:
+  ports:
+  - port: 80
+    targetPort: 3000
+  selector:
+    app: quality-pictures-service
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  type: NodePort
+---
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: sap-service
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: sap-service
+  namespace: customer-svc
+spec:
+  ports:
+  - port: 80
+    targetPort: 3000
+  selector:
+    app: sap-service
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  type: NodePort
+---
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: tracking-portal
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: tracking-portal
+  namespace: customer-svc
+spec:
+  ports:
+  - port: 80
+    targetPort: 3000
+  selector:
+    app: tracking-portal
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  type: NodePort
+---
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: tracking-service
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: tracking-service
+  namespace: customer-svc
+spec:
+  ports:
+  - port: 80
+    targetPort: 3000
+  selector:
+    app: tracking-service
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  type: NodePort
+---
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: user-data-couchbase-service
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: user-data-couchbase-service
+  namespace: customer-svc
+spec:
+  ports:
+  - port: 80
+    targetPort: 3000
+  selector:
+    app: user-data-couchbase-service
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  type: NodePort
+---
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: elasticsearch
+spec:
+  ports:
+  - port: 9200
+    protocol: TCP
+    targetPort: 9200
+  selector:
+    app: elasticsearch
+    domain: customer-svc
+    env: test
+    region: europe-west1
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: elasticsearch-pv
+spec:
+  accessModes:
+  - ReadWriteOnce
+  capacity:
+    storage: 10Gi
+  claimRef:
+    name: elasticsearch-pvc
+    namespace: default
+  hostPath:
+    path: /usr/share/elasticsearch/data
+  persistentVolumeReclaimPolicy: Retain
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: elasticsearch-pvc
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: auth-api-service
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: auth-api-service
+  namespace: customer-svc
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: auth-api-service
+      domain: customer-svc
+      env: test
+      region: europe-west1
+  template:
+    metadata:
+      labels:
+        app: auth-api-service
+        domain: customer-svc
+        env: test
+        region: europe-west1
+    spec:
+      containers:
+      - env:
+        - name: NODE_ENV
+          valueFrom:
+            configMapKeyRef:
+              key: NODE_ENV
+              name: env-cm
+        image: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/auth-api-service:c1e51ee0ca12497d6f4d518d3c9e65a050941cb3
+        livenessProbe:
+          httpGet:
+            path: /v1/auth-api-service/status
+            port: 3000
+          initialDelaySeconds: 30
+          periodSeconds: 30
+          timeoutSeconds: 5
+        name: auth-api-service
+        ports:
+        - containerPort: 3000
+        readinessProbe:
+          httpGet:
+            path: /v1/auth-api-service/status
+            port: 3000
+          initialDelaySeconds: 15
+          periodSeconds: 30
+          timeoutSeconds: 5
+        resources:
+          requests:
+            cpu: 150m
+            memory: 256Mi
+        volumeMounts:
+        - mountPath: /app/config/test.json
+          name: config
+          subPath: test.json
+      nodeSelector:
+        domain: customer-svc
+      tolerations:
+      - effect: NoSchedule
+        key: customer-svc
+        operator: Equal
+        value: "true"
+      volumes:
+      - name: config
+        secret:
+          secretName: auth-api-service-config
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: chatbot-service
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: chatbot-service
+  namespace: customer-svc
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: chatbot-service
+      domain: customer-svc
+      env: test
+      region: europe-west1
+  template:
+    metadata:
+      labels:
+        app: chatbot-service
+        domain: customer-svc
+        env: test
+        region: europe-west1
+    spec:
+      containers:
+      - env:
+        - name: NODE_ENV
+          valueFrom:
+            configMapKeyRef:
+              key: NODE_ENV
+              name: env-cm
+        image: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/return-self-service:7a14c70a2a59c15ceeeb9e4c80af3fe844436a34
+        livenessProbe:
+          httpGet:
+            path: /v1/chatbot/status
+            port: 3000
+          initialDelaySeconds: 30
+          periodSeconds: 30
+          timeoutSeconds: 5
+        name: chatbot-service
+        ports:
+        - containerPort: 3000
+        readinessProbe:
+          httpGet:
+            path: /v1/chatbot/status
+            port: 3000
+          initialDelaySeconds: 15
+          periodSeconds: 30
+          timeoutSeconds: 5
+        resources:
+          requests:
+            cpu: 150m
+            memory: 256Mi
+        volumeMounts:
+        - mountPath: /app/config/test.json
+          name: config
+          subPath: test.json
+      nodeSelector:
+        domain: customer-svc
+      tolerations:
+      - effect: NoSchedule
+        key: customer-svc
+        operator: Equal
+        value: "true"
+      volumes:
+      - name: config
+        secret:
+          secretName: chatbot-service-eso
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: cs-convo-service
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: cs-convo-service
+  namespace: customer-svc
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cs-convo-service
+      domain: customer-svc
+      env: test
+      region: europe-west1
+  template:
+    metadata:
+      labels:
+        app: cs-convo-service
+        domain: customer-svc
+        env: test
+        region: europe-west1
+    spec:
+      containers:
+      - env:
+        - name: NODE_ENV
+          valueFrom:
+            configMapKeyRef:
+              key: NODE_ENV
+              name: env-cm
+        image: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-convo-service:e0819e8bb253bf737bef2c43bb2b061bddc661da
+        livenessProbe:
+          httpGet:
+            path: /v1/status
+            port: 3000
+          initialDelaySeconds: 30
+          periodSeconds: 30
+          timeoutSeconds: 5
+        name: cs-convo-service
+        ports:
+        - containerPort: 3000
+        readinessProbe:
+          httpGet:
+            path: /v1/status
+            port: 3000
+          initialDelaySeconds: 15
+          periodSeconds: 30
+          timeoutSeconds: 5
+        resources:
+          requests:
+            cpu: 150m
+            memory: 256Mi
+        volumeMounts:
+        - mountPath: /app/config/test.json
+          name: config
+          subPath: test.json
+      nodeSelector:
+        domain: customer-svc
+      tolerations:
+      - effect: NoSchedule
+        key: customer-svc
+        operator: Equal
+        value: "true"
+      volumes:
+      - name: config
+        secret:
+          secretName: cs-convo-service-eso
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: cs-documents-search-service
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: cs-documents-search-service
+  namespace: customer-svc
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cs-documents-search-service
+      domain: customer-svc
+      env: test
+      region: europe-west1
+  template:
+    metadata:
+      labels:
+        app: cs-documents-search-service
+        domain: customer-svc
+        env: test
+        region: europe-west1
+    spec:
+      containers:
+      - env:
+        - name: NODE_ENV
+          valueFrom:
+            configMapKeyRef:
+              key: NODE_ENV
+              name: env-cm
+        image: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-documents-search-service:f96c8356245bfab673b0e23bca4aa829ac6e8143
+        livenessProbe:
+          httpGet:
+            path: /v1/cdss/status
+            port: 3000
+          initialDelaySeconds: 30
+          periodSeconds: 30
+          timeoutSeconds: 5
+        name: cs-documents-search-service
+        ports:
+        - containerPort: 3000
+        readinessProbe:
+          httpGet:
+            path: /v1/cdss/status
+            port: 3000
+          initialDelaySeconds: 15
+          periodSeconds: 30
+          timeoutSeconds: 5
+        resources:
+          requests:
+            cpu: 150m
+            memory: 256Mi
+        volumeMounts:
+        - mountPath: /app/config/test.json
+          name: config
+          subPath: test.json
+      nodeSelector:
+        domain: customer-svc
+      tolerations:
+      - effect: NoSchedule
+        key: customer-svc
+        operator: Equal
+        value: "true"
+      volumes:
+      - name: config
+        secret:
+          secretName: cs-documents-search-service-eso
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: cs-documents-service
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: cs-documents-service
+  namespace: customer-svc
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cs-documents-service
+      domain: customer-svc
+      env: test
+      region: europe-west1
+  template:
+    metadata:
+      labels:
+        app: cs-documents-service
+        domain: customer-svc
+        env: test
+        region: europe-west1
+    spec:
+      containers:
+      - env:
+        - name: DB_PASSWORD_KUBER
+          valueFrom:
+            secretKeyRef:
+              key: db-password
+              name: db-password
+        - name: NODE_ENV
+          valueFrom:
+            configMapKeyRef:
+              key: NODE_ENV
+              name: env-cm
+        image: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-documents-service:f78bc3e2e48a9d3703d0fd408a41a2473b784a25
+        livenessProbe:
+          httpGet:
+            path: /v1/documents-service/status
+            port: 3000
+          initialDelaySeconds: 30
+          periodSeconds: 30
+          timeoutSeconds: 5
+        name: cs-documents-service
+        ports:
+        - containerPort: 3000
+        readinessProbe:
+          httpGet:
+            path: /v1/documents-service/status
+            port: 3000
+          initialDelaySeconds: 15
+          periodSeconds: 30
+          timeoutSeconds: 5
+        resources:
+          requests:
+            cpu: 150m
+            memory: 256Mi
+        volumeMounts:
+        - mountPath: /app/config/test.json
+          name: config
+          subPath: test.json
+        - mountPath: /app/certs/server-ca.pem
+          name: server-ca
+          subPath: server-ca.pem
+        - mountPath: /app/certs/client-cert.pem
+          name: client-cert
+          subPath: client-cert.pem
+        - mountPath: /app/certs/client-key.pem
+          name: client-key
+          subPath: client-key.pem
+      nodeSelector:
+        domain: customer-svc
+      tolerations:
+      - effect: NoSchedule
+        key: customer-svc
+        operator: Equal
+        value: "true"
+      volumes:
+      - name: config
+        secret:
+          secretName: cs-documents-service-eso
+      - name: server-ca
+        secret:
+          items:
+          - key: server-ca.pem
+            path: server-ca.pem
+          secretName: cs-documents-service-eso
+      - name: client-cert
+        secret:
+          items:
+          - key: client-cert.pem
+            path: client-cert.pem
+          secretName: cs-documents-service-eso
+      - name: client-key
+        secret:
+          items:
+          - key: client-key.pem
+            path: client-key.pem
+          secretName: cs-documents-service-eso
+      - name: db-password
+        secret:
+          items:
+          - key: db-password
+            path: db-password
+          secretName: cs-documents-service-eso
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: cs-firestore-db-service
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: cs-firestore-db-service
+  namespace: customer-svc
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cs-firestore-db-service
+      domain: customer-svc
+      env: test
+      region: europe-west1
+  template:
+    metadata:
+      labels:
+        app: cs-firestore-db-service
+        domain: customer-svc
+        env: test
+        region: europe-west1
+    spec:
+      containers:
+      - env:
+        - name: APM_SECRET_TOKEN
+          valueFrom:
+            secretKeyRef:
+              key: APM_SECRET_TOKEN
+              name: cs-firestore-db-service-config
+        - name: APM_SERVER_URL
+          valueFrom:
+            secretKeyRef:
+              key: APM_SERVER_URL
+              name: cs-firestore-db-service-config
+        - name: NODE_ENV
+          valueFrom:
+            configMapKeyRef:
+              key: NODE_ENV
+              name: env-cm
+        image: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-firestore-db-service:af5a99f9a47f083271e9103677c701fed55a4842
+        livenessProbe:
+          httpGet:
+            path: /v1/cs-firestore-db-service/status
+            port: 3000
+          initialDelaySeconds: 30
+          periodSeconds: 30
+          timeoutSeconds: 5
+        name: cs-firestore-db-service
+        ports:
+        - containerPort: 3000
+        readinessProbe:
+          httpGet:
+            path: /v1/cs-firestore-db-service/status
+            port: 3000
+          initialDelaySeconds: 15
+          periodSeconds: 30
+          timeoutSeconds: 5
+        resources:
+          requests:
+            cpu: 150m
+            memory: 256Mi
+        volumeMounts:
+        - mountPath: /app/config/test.json
+          name: config
+          subPath: test.json
+      nodeSelector:
+        domain: customer-svc
+      tolerations:
+      - effect: NoSchedule
+        key: customer-svc
+        operator: Equal
+        value: "true"
+      volumes:
+      - name: config
+        secret:
+          secretName: cs-firestore-db-service-config
+      - name: secret-volume
+        secret:
+          secretName: cs-firestore-db-service
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: cs-tracking-api-service
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: cs-tracking-api-service
+  namespace: customer-svc
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cs-tracking-api-service
+      domain: customer-svc
+      env: test
+      region: europe-west1
+  template:
+    metadata:
+      labels:
+        app: cs-tracking-api-service
+        domain: customer-svc
+        env: test
+        region: europe-west1
+    spec:
+      containers:
+      - env:
+        - name: NODE_ENV
+          valueFrom:
+            configMapKeyRef:
+              key: NODE_ENV
+              name: env-cm
+        image: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-tracking-api-service:b656653705b45b7260267e850505cb57d98125bc
+        livenessProbe:
+          httpGet:
+            path: /v1/cs-tracking-api/status
+            port: 3000
+          initialDelaySeconds: 30
+          periodSeconds: 30
+          timeoutSeconds: 5
+        name: cs-tracking-api-service
+        ports:
+        - containerPort: 3000
+        readinessProbe:
+          httpGet:
+            path: /v1/cs-tracking-api/status
+            port: 3000
+          initialDelaySeconds: 15
+          periodSeconds: 30
+          timeoutSeconds: 5
+        resources:
+          requests:
+            cpu: 150m
+            memory: 256Mi
+        volumeMounts:
+        - mountPath: /app/config/test.json
+          name: config
+          subPath: test.json
+      nodeSelector:
+        domain: customer-svc
+      tolerations:
+      - effect: NoSchedule
+        key: customer-svc
+        operator: Equal
+        value: "true"
+      volumes:
+      - name: config
+        secret:
+          secretName: cs-tracking-api-service-eso
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: elasticsearch-db-service
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: elasticsearch-db-service
+  namespace: customer-svc
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: elasticsearch-db-service
+      domain: customer-svc
+      env: test
+      region: europe-west1
+  template:
+    metadata:
+      labels:
+        app: elasticsearch-db-service
+        domain: customer-svc
+        env: test
+        region: europe-west1
+    spec:
+      containers:
+      - env:
+        - name: NODE_ENV
+          valueFrom:
+            configMapKeyRef:
+              key: NODE_ENV
+              name: env-cm
+        image: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/elasticsearch-db-service:26aaf48a55ab2cb521f10f2f8b00d745a72507f0
+        livenessProbe:
+          httpGet:
+            path: /api/status
+            port: 3000
+          initialDelaySeconds: 30
+          periodSeconds: 30
+          timeoutSeconds: 5
+        name: elasticsearch-db-service
+        ports:
+        - containerPort: 3000
+        readinessProbe:
+          httpGet:
+            path: /api/status
+            port: 3000
+          initialDelaySeconds: 15
+          periodSeconds: 30
+          timeoutSeconds: 5
+        resources:
+          requests:
+            cpu: 150m
+            memory: 256Mi
+        volumeMounts:
+        - mountPath: /app/config/test.json
+          name: config
+          subPath: test.json
+      nodeSelector:
+        domain: customer-svc
+      tolerations:
+      - effect: NoSchedule
+        key: customer-svc
+        operator: Equal
+        value: "true"
+      volumes:
+      - name: config
+        secret:
+          secretName: elastic-search-db-service-eso
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: es-api-service
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: es-api-service
+  namespace: customer-svc
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: es-api-service
+      domain: customer-svc
+      env: test
+      region: europe-west1
+  template:
+    metadata:
+      labels:
+        app: es-api-service
+        domain: customer-svc
+        env: test
+        region: europe-west1
+    spec:
+      containers:
+      - env:
+        - name: NODE_ENV
+          valueFrom:
+            configMapKeyRef:
+              key: NODE_ENV
+              name: env-cm
+        image: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/es-api-service:5f91301b67450208980fda743043e270a0a40918
+        livenessProbe:
+          httpGet:
+            path: /v1/ceas/status
+            port: 3000
+          initialDelaySeconds: 30
+          periodSeconds: 30
+          timeoutSeconds: 5
+        name: es-api-service
+        ports:
+        - containerPort: 3000
+        readinessProbe:
+          httpGet:
+            path: /v1/ceas/status
+            port: 3000
+          initialDelaySeconds: 15
+          periodSeconds: 30
+          timeoutSeconds: 5
+        resources:
+          requests:
+            cpu: 150m
+            memory: 256Mi
+        volumeMounts:
+        - mountPath: /app/config/test.json
+          name: config
+          subPath: test.json
+      nodeSelector:
+        domain: customer-svc
+      serviceAccountName: customer-svc
+      tolerations:
+      - effect: NoSchedule
+        key: customer-svc
+        operator: Equal
+        value: "true"
+      volumes:
+      - name: config
+        secret:
+          secretName: es-api-service-eso
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: fps-order-sync-service
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: fps-order-sync-service
+  namespace: customer-svc
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: fps-order-sync-service
+      domain: customer-svc
+      env: test
+      region: europe-west1
+  template:
+    metadata:
+      labels:
+        app: fps-order-sync-service
+        domain: customer-svc
+        env: test
+        region: europe-west1
+    spec:
+      containers:
+      - env:
+        - name: NODE_ENV
+          valueFrom:
+            configMapKeyRef:
+              key: NODE_ENV
+              name: env-cm
+        image: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/fps-order-sync-service:ff6cbebe3a6faa7ed895722c0bacbd88bd6cec86
+        livenessProbe:
+          httpGet:
+            path: /v1/fps-order-sync/status
+            port: 3000
+          initialDelaySeconds: 30
+          periodSeconds: 30
+          timeoutSeconds: 5
+        name: fps-order-sync-service
+        ports:
+        - containerPort: 3000
+        readinessProbe:
+          httpGet:
+            path: /v1/fps-order-sync/status
+            port: 3000
+          initialDelaySeconds: 15
+          periodSeconds: 30
+          timeoutSeconds: 5
+        resources:
+          requests:
+            cpu: 150m
+            memory: 256Mi
+        volumeMounts:
+        - mountPath: /app/config/test.json
+          name: config
+          subPath: test.json
+      nodeSelector:
+        domain: customer-svc
+      serviceAccountName: customer-svc
+      tolerations:
+      - effect: NoSchedule
+        key: customer-svc
+        operator: Equal
+        value: "true"
+      volumes:
+      - name: config
+        secret:
+          secretName: fps-order-sync-service
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: gdpr-service
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: gdpr-service
+  namespace: customer-svc
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: gdpr-service
+      domain: customer-svc
+      env: test
+      region: europe-west1
+  template:
+    metadata:
+      labels:
+        app: gdpr-service
+        domain: customer-svc
+        env: test
+        region: europe-west1
+    spec:
+      containers:
+      - env:
+        - name: NODE_ENV
+          valueFrom:
+            configMapKeyRef:
+              key: NODE_ENV
+              name: env-cm
+        image: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/gdpr-service:55530d46ce8964c593269c4b290d4eb4bbf4a46e
+        livenessProbe:
+          httpGet:
+            path: /v1/status
+            port: 3000
+          initialDelaySeconds: 30
+          periodSeconds: 30
+          timeoutSeconds: 5
+        name: gdpr-service
+        ports:
+        - containerPort: 3000
+        readinessProbe:
+          httpGet:
+            path: /v1/status
+            port: 3000
+          initialDelaySeconds: 15
+          periodSeconds: 30
+          timeoutSeconds: 5
+        resources:
+          requests:
+            cpu: 150m
+            memory: 256Mi
+        volumeMounts:
+        - mountPath: /app/config/test.json
+          name: config
+          subPath: test.json
+      nodeSelector:
+        domain: customer-svc
+      tolerations:
+      - effect: NoSchedule
+        key: customer-svc
+        operator: Equal
+        value: "true"
+      volumes:
+      - name: config
+        secret:
+          secretName: gdpr-service-eso
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: jira-service
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: jira-service
+  namespace: customer-svc
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: jira-service
+      domain: customer-svc
+      env: test
+      region: europe-west1
+  template:
+    metadata:
+      labels:
+        app: jira-service
+        domain: customer-svc
+        env: test
+        region: europe-west1
+    spec:
+      containers:
+      - env:
+        - name: NODE_ENV
+          valueFrom:
+            configMapKeyRef:
+              key: NODE_ENV
+              name: env-cm
+        image: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/jira-service:014566c4c1362c9f077c971ed6342ca09e20ebd5
+        livenessProbe:
+          httpGet:
+            path: /v1/jira/status
+            port: 3000
+          initialDelaySeconds: 30
+          periodSeconds: 30
+          timeoutSeconds: 5
+        name: jira-service
+        ports:
+        - containerPort: 3000
+        readinessProbe:
+          httpGet:
+            path: /v1/jira/status
+            port: 3000
+          initialDelaySeconds: 15
+          periodSeconds: 30
+          timeoutSeconds: 5
+        resources:
+          requests:
+            cpu: 150m
+            memory: 256Mi
+        volumeMounts:
+        - mountPath: /app/src/config/test.json
+          name: config
+          subPath: test.json
+      nodeSelector:
+        domain: customer-svc
+      tolerations:
+      - effect: NoSchedule
+        key: customer-svc
+        operator: Equal
+        value: "true"
+      volumes:
+      - name: config
+        secret:
+          secretName: jira-service-eso
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: memo-api-service
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: memo-api-service
+  namespace: customer-svc
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: memo-api-service
+      domain: customer-svc
+      env: test
+      region: europe-west1
+  template:
+    metadata:
+      labels:
+        app: memo-api-service
+        domain: customer-svc
+        env: test
+        region: europe-west1
+    spec:
+      containers:
+      - env:
+        - name: NODE_ENV
+          valueFrom:
+            configMapKeyRef:
+              key: NODE_ENV
+              name: env-cm
+        image: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/memo-api-service:2495c61846b303ec232bb6986585f499d3f5dad0
+        livenessProbe:
+          httpGet:
+            path: /v1/memo-api-service/status
+            port: 3000
+          initialDelaySeconds: 30
+          periodSeconds: 30
+          timeoutSeconds: 5
+        name: memo-api-service
+        ports:
+        - containerPort: 3000
+        readinessProbe:
+          httpGet:
+            path: /v1/memo-api-service/status
+            port: 3000
+          initialDelaySeconds: 15
+          periodSeconds: 30
+          timeoutSeconds: 5
+        resources:
+          requests:
+            cpu: 150m
+            memory: 256Mi
+        volumeMounts:
+        - mountPath: /app/config/test.json
+          name: config
+          subPath: test.json
+      nodeSelector:
+        domain: customer-svc
+      tolerations:
+      - effect: NoSchedule
+        key: customer-svc
+        operator: Equal
+        value: "true"
+      volumes:
+      - name: config
+        secret:
+          secretName: memo-api-service-eso
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: my-account-api-service
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: my-account-api-service
+  namespace: customer-svc
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: my-account-api-service
+      domain: customer-svc
+      env: test
+      region: europe-west1
+  template:
+    metadata:
+      labels:
+        app: my-account-api-service
+        domain: customer-svc
+        env: test
+        region: europe-west1
+    spec:
+      containers:
+      - env:
+        - name: NODE_ENV
+          valueFrom:
+            configMapKeyRef:
+              key: NODE_ENV
+              name: env-cm
+        image: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/my-account-api-service:58f6e1c702f487db90d1237ce42f73a75dd397e5
+        livenessProbe:
+          httpGet:
+            path: /v1/maapi/status
+            port: 3000
+          initialDelaySeconds: 30
+          periodSeconds: 30
+          timeoutSeconds: 5
+        name: my-account-api-service
+        ports:
+        - containerPort: 3000
+        readinessProbe:
+          httpGet:
+            path: /v1/maapi/status
+            port: 3000
+          initialDelaySeconds: 15
+          periodSeconds: 30
+          timeoutSeconds: 5
+        resources:
+          requests:
+            cpu: 150m
+            memory: 256Mi
+        volumeMounts:
+        - mountPath: /app/config/test.json
+          name: config
+          subPath: test.json
+      nodeSelector:
+        domain: customer-svc
+      tolerations:
+      - effect: NoSchedule
+        key: customer-svc
+        operator: Equal
+        value: "true"
+      volumes:
+      - name: config
+        secret:
+          secretName: my-account-api-service-eso
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: nexus-portal
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: nexus-portal
+  namespace: customer-svc
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: nexus-portal
+      domain: customer-svc
+      env: test
+      region: europe-west1
+  template:
+    metadata:
+      labels:
+        app: nexus-portal
+        domain: customer-svc
+        env: test
+        region: europe-west1
+    spec:
+      containers:
+      - env:
+        - name: NODE_ENV
+          valueFrom:
+            configMapKeyRef:
+              key: NODE_ENV
+              name: env-cm
+        image: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/nexus-portal:test-64b624dbdf8284af18432eba2098ac99b47c4fa3
+        name: nexus-portal
+        ports:
+        - containerPort: 80
+          name: http
+        - containerPort: 9001
+          name: websocket
+        resources:
+          requests:
+            cpu: 150m
+            memory: 256Mi
+      nodeSelector:
+        domain: customer-svc
+      tolerations:
+      - effect: NoSchedule
+        key: customer-svc
+        operator: Equal
+        value: "true"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: nexus-service
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: nexus-service
+  namespace: customer-svc
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: nexus-service
+      domain: customer-svc
+      env: test
+      region: europe-west1
+  template:
+    metadata:
+      labels:
+        app: nexus-service
+        domain: customer-svc
+        env: test
+        region: europe-west1
+    spec:
+      containers:
+      - env:
+        - name: NODE_ENV
+          valueFrom:
+            configMapKeyRef:
+              key: NODE_ENV
+              name: env-cm
+        image: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/nexus-service:235cbfd21d92604436aec558b9c7ee626aac27c5
+        livenessProbe:
+          httpGet:
+            path: v1/nexus/status
+            port: 3000
+          initialDelaySeconds: 30
+          periodSeconds: 30
+          timeoutSeconds: 5
+        name: nexus-service
+        ports:
+        - containerPort: 3000
+        readinessProbe:
+          httpGet:
+            path: v1/nexus/status
+            port: 3000
+          initialDelaySeconds: 15
+          periodSeconds: 30
+          timeoutSeconds: 5
+        resources:
+          requests:
+            cpu: 150m
+            memory: 256Mi
+        volumeMounts:
+        - mountPath: /app/config/test.json
+          name: config
+          subPath: test.json
+      nodeSelector:
+        domain: customer-svc
+      tolerations:
+      - effect: NoSchedule
+        key: customer-svc
+        operator: Equal
+        value: "true"
+      volumes:
+      - name: config
+        secret:
+          secretName: nexus-service-eso
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: order-search-api-service
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: order-search-api-service
+  namespace: customer-svc
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: order-search-api-service
+      domain: customer-svc
+      env: test
+      region: europe-west1
+  template:
+    metadata:
+      labels:
+        app: order-search-api-service
+        domain: customer-svc
+        env: test
+        region: europe-west1
+    spec:
+      containers:
+      - env:
+        - name: NODE_ENV
+          valueFrom:
+            configMapKeyRef:
+              key: NODE_ENV
+              name: env-cm
+        image: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/order-search-api-service:0eaeb1bf6c0aad3939f6e1824a8311a3e6809fe2
+        livenessProbe:
+          httpGet:
+            path: /v1/order-search-api/status
+            port: 3000
+          initialDelaySeconds: 30
+          periodSeconds: 30
+          timeoutSeconds: 5
+        name: order-search-api-service
+        ports:
+        - containerPort: 3000
+        readinessProbe:
+          httpGet:
+            path: /v1/order-search-api/status
+            port: 3000
+          initialDelaySeconds: 15
+          periodSeconds: 30
+          timeoutSeconds: 5
+        resources:
+          requests:
+            cpu: 150m
+            memory: 256Mi
+        volumeMounts:
+        - mountPath: /app/config/test.json
+          name: config
+          subPath: test.json
+      nodeSelector:
+        domain: customer-svc
+      tolerations:
+      - effect: NoSchedule
+        key: customer-svc
+        operator: Equal
+        value: "true"
+      volumes:
+      - name: config
+        secret:
+          secretName: order-search-api-service-eso
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: order-service
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: order-service
+  namespace: customer-svc
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: order-service
+      domain: customer-svc
+      env: test
+      region: europe-west1
+  template:
+    metadata:
+      labels:
+        app: order-service
+        domain: customer-svc
+        env: test
+        region: europe-west1
+    spec:
+      containers:
+      - env:
+        - name: NODE_ENV
+          valueFrom:
+            configMapKeyRef:
+              key: NODE_ENV
+              name: env-cm
+        image: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/order-service:a585004f63d167b1599009e1972a62d7ece1f8b3
+        livenessProbe:
+          httpGet:
+            path: /api/status
+            port: 3000
+          initialDelaySeconds: 30
+          periodSeconds: 30
+          timeoutSeconds: 5
+        name: order-service
+        ports:
+        - containerPort: 3000
+        readinessProbe:
+          httpGet:
+            path: /api/status
+            port: 3000
+          initialDelaySeconds: 15
+          periodSeconds: 30
+          timeoutSeconds: 5
+        resources:
+          requests:
+            cpu: 150m
+            memory: 256Mi
+        volumeMounts:
+        - mountPath: /app/config/test.js
+          name: config
+          subPath: test.js
+      nodeSelector:
+        domain: customer-svc
+      tolerations:
+      - effect: NoSchedule
+        key: customer-svc
+        operator: Equal
+        value: "true"
+      volumes:
+      - name: config
+        secret:
+          secretName: order-service-eso
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: order-status-tracking-service
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: order-status-tracking-service
+  namespace: customer-svc
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: order-status-tracking-service
+      domain: customer-svc
+      env: test
+      region: europe-west1
+  template:
+    metadata:
+      labels:
+        app: order-status-tracking-service
+        domain: customer-svc
+        env: test
+        region: europe-west1
+    spec:
+      containers:
+      - env:
+        - name: NODE_ENV
+          valueFrom:
+            configMapKeyRef:
+              key: NODE_ENV
+              name: env-cm
+        image: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/order-status-tracking-service:b870d1a6951438a784ca4732f7aebd0a865a0f87
+        livenessProbe:
+          httpGet:
+            path: /api/status
+            port: 3000
+          initialDelaySeconds: 30
+          periodSeconds: 30
+          timeoutSeconds: 5
+        name: order-status-tracking-service
+        ports:
+        - containerPort: 3000
+        readinessProbe:
+          httpGet:
+            path: /api/status
+            port: 3000
+          initialDelaySeconds: 15
+          periodSeconds: 30
+          timeoutSeconds: 5
+        resources:
+          requests:
+            cpu: 150m
+            memory: 256Mi
+        volumeMounts:
+        - mountPath: /app/config/test.json
+          name: config
+          subPath: test.json
+      nodeSelector:
+        domain: customer-svc
+      tolerations:
+      - effect: NoSchedule
+        key: customer-svc
+        operator: Equal
+        value: "true"
+      volumes:
+      - name: config
+        secret:
+          secretName: order-status-tracking-service-eso
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: permissions-service
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: permissions-service
+  namespace: customer-svc
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: permissions-service
+      domain: customer-svc
+      env: test
+      region: europe-west1
+  template:
+    metadata:
+      labels:
+        app: permissions-service
+        domain: customer-svc
+        env: test
+        region: europe-west1
+    spec:
+      containers:
+      - env:
+        - name: NODE_ENV
+          valueFrom:
+            configMapKeyRef:
+              key: NODE_ENV
+              name: env-cm
+        image: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/permissions-service:8f30ba5048d136ce5dd382c8f4ce3396a8cf25e4
+        livenessProbe:
+          httpGet:
+            path: /v1/permission/status
+            port: 3000
+          initialDelaySeconds: 30
+          periodSeconds: 30
+          timeoutSeconds: 5
+        name: permissions-service
+        ports:
+        - containerPort: 3000
+        readinessProbe:
+          httpGet:
+            path: /v1/permission/status
+            port: 3000
+          initialDelaySeconds: 15
+          periodSeconds: 30
+          timeoutSeconds: 5
+        resources:
+          requests:
+            cpu: 150m
+            memory: 256Mi
+        volumeMounts:
+        - mountPath: /app/config/test.json
+          name: config
+          subPath: test.json
+      nodeSelector:
+        domain: customer-svc
+      tolerations:
+      - effect: NoSchedule
+        key: customer-svc
+        operator: Equal
+        value: "true"
+      volumes:
+      - name: config
+        secret:
+          secretName: permissions-service-eso
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: quality-pictures-service
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: quality-pictures-service
+  namespace: customer-svc
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: quality-pictures-service
+      domain: customer-svc
+      env: test
+      region: europe-west1
+  template:
+    metadata:
+      labels:
+        app: quality-pictures-service
+        domain: customer-svc
+        env: test
+        region: europe-west1
+    spec:
+      containers:
+      - env:
+        - name: NODE_ENV
+          valueFrom:
+            configMapKeyRef:
+              key: NODE_ENV
+              name: env-cm
+        image: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/quality-pictures-service:73247f633fe854e3c6324345b397ade18cf74afe
+        livenessProbe:
+          httpGet:
+            path: /api/status
+            port: 3000
+          initialDelaySeconds: 30
+          periodSeconds: 30
+          timeoutSeconds: 5
+        name: quality-pictures-service
+        ports:
+        - containerPort: 3000
+        readinessProbe:
+          httpGet:
+            path: /api/status
+            port: 3000
+          initialDelaySeconds: 15
+          periodSeconds: 30
+          timeoutSeconds: 5
+        resources:
+          requests:
+            cpu: 150m
+            memory: 256Mi
+        volumeMounts:
+        - mountPath: /app/config/test.json
+          name: config
+          subPath: test.json
+        - mountPath: /app/config/gcs-key.json
+          name: config
+          subPath: gcs-key.json
+      nodeSelector:
+        domain: customer-svc
+      serviceAccountName: customer-svc
+      tolerations:
+      - effect: NoSchedule
+        key: customer-svc
+        operator: Equal
+        value: "true"
+      volumes:
+      - name: config
+        secret:
+          secretName: quality-pictures-service-config
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: sap-service
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: sap-service
+  namespace: customer-svc
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: sap-service
+      domain: customer-svc
+      env: test
+      region: europe-west1
+  template:
+    metadata:
+      labels:
+        app: sap-service
+        domain: customer-svc
+        env: test
+        region: europe-west1
+    spec:
+      containers:
+      - env:
+        - name: NODE_ENV
+          valueFrom:
+            configMapKeyRef:
+              key: NODE_ENV
+              name: env-cm
+        image: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/sap-service:158532dc1e640fe8bf01c9608ed9152b0741f568
+        livenessProbe:
+          httpGet:
+            path: /v1/sap/status
+            port: 3000
+          initialDelaySeconds: 30
+          periodSeconds: 30
+          timeoutSeconds: 5
+        name: sap-service
+        ports:
+        - containerPort: 3000
+        readinessProbe:
+          httpGet:
+            path: /v1/sap/status
+            port: 3000
+          initialDelaySeconds: 15
+          periodSeconds: 30
+          timeoutSeconds: 5
+        resources:
+          requests:
+            cpu: 150m
+            memory: 256Mi
+        volumeMounts:
+        - mountPath: /app/config/test.json
+          name: config
+          subPath: test.json
+      nodeSelector:
+        domain: customer-svc
+      tolerations:
+      - effect: NoSchedule
+        key: customer-svc
+        operator: Equal
+        value: "true"
+      volumes:
+      - name: config
+        secret:
+          secretName: sap-service-eso
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: tracking-portal
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: tracking-portal
+  namespace: customer-svc
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: tracking-portal
+      domain: customer-svc
+      env: test
+      region: europe-west1
+  template:
+    metadata:
+      labels:
+        app: tracking-portal
+        domain: customer-svc
+        env: test
+        region: europe-west1
+    spec:
+      containers:
+      - env:
+        - name: NODE_ENV
+          valueFrom:
+            configMapKeyRef:
+              key: NODE_ENV
+              name: env-cm
+        image: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/tracking-portal:470367062b9e5cd4684c934e5eb8b1dcc907f489
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 3000
+          initialDelaySeconds: 30
+          periodSeconds: 30
+          timeoutSeconds: 5
+        name: tracking-portal
+        ports:
+        - containerPort: 3000
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: 3000
+          initialDelaySeconds: 15
+          periodSeconds: 30
+          timeoutSeconds: 5
+        resources:
+          requests:
+            cpu: 150m
+            memory: 256Mi
+        volumeMounts:
+        - mountPath: /app/environments/configs/test.js
+          name: config
+          subPath: test.js
+      nodeSelector:
+        domain: customer-svc
+      tolerations:
+      - effect: NoSchedule
+        key: customer-svc
+        operator: Equal
+        value: "true"
+      volumes:
+      - name: config
+        secret:
+          secretName: tracking-portal-config
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: tracking-service
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: tracking-service
+  namespace: customer-svc
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: tracking-service
+      domain: customer-svc
+      env: test
+      region: europe-west1
+  template:
+    metadata:
+      labels:
+        app: tracking-service
+        domain: customer-svc
+        env: test
+        region: europe-west1
+    spec:
+      containers:
+      - env:
+        - name: NODE_ENV
+          valueFrom:
+            configMapKeyRef:
+              key: NODE_ENV
+              name: env-cm
+        image: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/tracking-service:f0428786a729177efa5fd5d05661f7b5934e1692
+        livenessProbe:
+          httpGet:
+            path: /api/status
+            port: 3000
+          initialDelaySeconds: 30
+          periodSeconds: 30
+          timeoutSeconds: 5
+        name: tracking-service
+        ports:
+        - containerPort: 3000
+        readinessProbe:
+          httpGet:
+            path: /api/status
+            port: 3000
+          initialDelaySeconds: 15
+          periodSeconds: 30
+          timeoutSeconds: 5
+        resources:
+          requests:
+            cpu: 150m
+            memory: 256Mi
+        volumeMounts:
+        - mountPath: /app/config/test.js
+          name: config
+          subPath: test.js
+      nodeSelector:
+        domain: customer-svc
+      tolerations:
+      - effect: NoSchedule
+        key: customer-svc
+        operator: Equal
+        value: "true"
+      volumes:
+      - name: config
+        secret:
+          secretName: tracking-service-eso
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: user-data-couchbase-service
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: user-data-couchbase-service
+  namespace: customer-svc
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: user-data-couchbase-service
+      domain: customer-svc
+      env: test
+      region: europe-west1
+  template:
+    metadata:
+      labels:
+        app: user-data-couchbase-service
+        domain: customer-svc
+        env: test
+        region: europe-west1
+    spec:
+      containers:
+      - env:
+        - name: NODE_ENV
+          valueFrom:
+            configMapKeyRef:
+              key: NODE_ENV
+              name: env-cm
+        image: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/user-data-couchbase-service:a8971077d894e27efbf29bc2d9447a00e5df10c6
+        livenessProbe:
+          httpGet:
+            path: /api/status
+            port: 3000
+          initialDelaySeconds: 30
+          periodSeconds: 30
+          timeoutSeconds: 5
+        name: user-data-couchbase-service
+        ports:
+        - containerPort: 3000
+        readinessProbe:
+          httpGet:
+            path: /api/status
+            port: 3000
+          initialDelaySeconds: 15
+          periodSeconds: 30
+          timeoutSeconds: 5
+        resources:
+          requests:
+            cpu: 150m
+            memory: 256Mi
+        volumeMounts:
+        - mountPath: /app/config/test.json
+          name: config
+          subPath: test.json
+      nodeSelector:
+        domain: customer-svc
+      tolerations:
+      - effect: NoSchedule
+        key: customer-svc
+        operator: Equal
+        value: "true"
+      volumes:
+      - name: config
+        secret:
+          secretName: user-data-couchbase-service-eso
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: elasticsearch
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: elasticsearch
+      domain: customer-svc
+      env: test
+      region: europe-west1
+  template:
+    metadata:
+      labels:
+        app: elasticsearch
+        domain: customer-svc
+        env: test
+        region: europe-west1
+    spec:
+      containers:
+      - env:
+        - name: ES_JAVA_OPTS
+          value: -Xms512m -Xmx512m
+        image: elasticsearch:2.4.1
+        name: elasticsearch
+        ports:
+        - containerPort: 9200
+        volumeMounts:
+        - mountPath: /usr/share/elasticsearch/data
+          name: elasticsearch-storage
+      volumes:
+      - name: elasticsearch-storage
+        persistentVolumeClaim:
+          claimName: elasticsearch-pvc
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: cs-api-automation-cron
+spec:
+  jobTemplate:
+    metadata:
+      labels:
+        domain: customer-svc
+        env: test
+        region: europe-west1
+    spec:
+      template:
+        metadata:
+          labels:
+            domain: customer-svc
+            env: test
+            region: europe-west1
+        spec:
+          containers:
+          - args:
+            - npx cypress run; npm run test
+            command:
+            - /bin/sh
+            - -c
+            image: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-api-automation:3660b9bcf5432f1ab67bd04934147d211771a33d
+            imagePullPolicy: IfNotPresent
+            name: cs-api-automation
+          restartPolicy: OnFailure
+          serviceAccountName: customer-svc
+  schedule: 0 * * * *
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: auth-api-service-ingress
+  namespace: customer-svc
+spec:
+  commonName: auth-api-service-test.vidaxl.org
+  dnsNames:
+  - auth-api-service-test.vidaxl.org
+  issuerRef:
+    kind: ClusterIssuer
+    name: letsencrypt-staging
+  secretName: auth-api-service-ingress
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: cs-docsingress
+  namespace: customer-svc
+spec:
+  commonName: cs-docs-test.vidaxl.net
+  dnsNames:
+  - cs-docs-test.vidaxl.net
+  issuerRef:
+    kind: ClusterIssuer
+    name: letsencrypt-prod
+  secretName: cs-docs-ingress
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: customer-services-cert
+  namespace: customer-svc
+spec:
+  commonName: customer-services-test.vidaxl.org
+  dnsNames:
+  - customer-services-test.vidaxl.org
+  issuerRef:
+    kind: ClusterIssuer
+    name: letsencrypt-prod
+  secretName: customer-services-cert
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: customer-services-vidaxl-net-cert
+  namespace: customer-svc
+spec:
+  commonName: cs-services-test.vidaxl.net
+  dnsNames:
+  - cs-services-test.vidaxl.net
+  issuerRef:
+    kind: ClusterIssuer
+    name: letsencrypt-prod
+  secretName: customer-services-vidaxl-net-cert
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: elasticsearch-db-service-ingress
+  namespace: customer-svc
+spec:
+  commonName: elasticsearch-db-service-test.vidaxl.org
+  dnsNames:
+  - elasticsearch-db-service-test.vidaxl.org
+  issuerRef:
+    kind: ClusterIssuer
+    name: letsencrypt-staging
+  secretName: elasticsearch-db-service-ingress
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: memo-api-service-ingress
+  namespace: customer-svc
+spec:
+  commonName: memo-api-service-test.vidaxl.org
+  dnsNames:
+  - memo-api-service-test.vidaxl.org
+  issuerRef:
+    kind: ClusterIssuer
+    name: letsencrypt-staging
+  secretName: memo-api-service-ingress
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: my-account-api-service-ingress
+  namespace: customer-svc
+spec:
+  commonName: my-account-api-service-test.vidaxl.org
+  dnsNames:
+  - my-account-api-service-test.vidaxl.org
+  issuerRef:
+    kind: ClusterIssuer
+    name: letsencrypt-staging
+  secretName: my-account-api-service-ingress
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: nexusingress
+  namespace: customer-svc
+spec:
+  commonName: nexus-test.vidaxl.org
+  dnsNames:
+  - nexus-test.vidaxl.org
+  issuerRef:
+    kind: ClusterIssuer
+    name: letsencrypt-prod
+  secretName: nexus-ingress
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: oauth-ingress
+  namespace: customer-svc
+spec:
+  commonName: oauth-service-test.vidaxl.org
+  dnsNames:
+  - oauth-service-test.vidaxl.org
+  issuerRef:
+    kind: ClusterIssuer
+    name: letsencrypt-staging
+  secretName: oauth-ingress
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: order-search-api-service-ingress
+  namespace: customer-svc
+spec:
+  commonName: order-search-api-service-test.vidaxl.org
+  dnsNames:
+  - order-search-api-service-test.vidaxl.org
+  issuerRef:
+    kind: ClusterIssuer
+    name: letsencrypt-staging
+  secretName: order-search-api-service-ingress
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: order-service-ingress
+  namespace: customer-svc
+spec:
+  commonName: order-service-test.vidaxl.org
+  dnsNames:
+  - order-service-test.vidaxl.org
+  issuerRef:
+    kind: ClusterIssuer
+    name: letsencrypt-staging
+  secretName: order-service-ingress
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: sap-service-ingress
+  namespace: customer-svc
+spec:
+  commonName: sap-service-test.vidaxl.org
+  dnsNames:
+  - sap-service-test.vidaxl.org
+  issuerRef:
+    kind: ClusterIssuer
+    name: letsencrypt-staging
+  secretName: sap-service-ingress
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: trackingingress
+  namespace: customer-svc
+spec:
+  commonName: tracking-test.vidaxl.org
+  dnsNames:
+  - tracking-test.vidaxl.org
+  issuerRef:
+    kind: ClusterIssuer
+    name: letsencrypt-prod
+  secretName: tracking-ingress
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: user-data-couchbase-service-ingress
+  namespace: customer-svc
+spec:
+  commonName: user-data-couchbase-service-test.vidaxl.org
+  dnsNames:
+  - user-data-couchbase-service-test.vidaxl.org
+  issuerRef:
+    kind: ClusterIssuer
+    name: letsencrypt-staging
+  secretName: user-data-couchbase-service-ingress
+---
+apiVersion: external-secrets.io/v1beta1
+kind: ExternalSecret
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: auth-api-service-eso
+  namespace: customer-svc
+spec:
+  data:
+  - remoteRef:
+      key: auth-api-service
+    secretKey: test.json
+  refreshInterval: 10m
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: cs-secretstore
+  target:
+    creationPolicy: Owner
+    name: auth-api-service-config
+---
+apiVersion: external-secrets.io/v1beta1
+kind: ExternalSecret
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: chatbot-service-eso
+  namespace: customer-svc
+spec:
+  data:
+  - remoteRef:
+      key: chatbot-service
+      version: "1"
+    secretKey: test.json
+  refreshInterval: 1h
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: cs-secretstore
+  target:
+    creationPolicy: Owner
+    name: chatbot-service-eso
+---
+apiVersion: external-secrets.io/v1beta1
+kind: ExternalSecret
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: cs-convo-service-eso
+  namespace: customer-svc
+spec:
+  data:
+  - remoteRef:
+      key: cs-convo-service
+      version: "1"
+    secretKey: test.json
+  refreshInterval: 1h
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: cs-secretstore
+  target:
+    creationPolicy: Owner
+    name: cs-convo-service-eso
+---
+apiVersion: external-secrets.io/v1beta1
+kind: ExternalSecret
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: cs-documents-search-service-eso
+  namespace: customer-svc
+spec:
+  data:
+  - remoteRef:
+      key: cs-documents-search-service
+      version: "1"
+    secretKey: test.json
+  refreshInterval: 1h
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: cs-secretstore
+  target:
+    creationPolicy: Owner
+    name: cs-documents-search-service-eso
+---
+apiVersion: external-secrets.io/v1beta1
+kind: ExternalSecret
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: cs-documents-service-eso
+  namespace: customer-svc
+spec:
+  data:
+  - remoteRef:
+      key: cs-documents-service
+      version: "1"
+    secretKey: test.json
+  - remoteRef:
+      key: cs-doc-svc-server-ca-pem
+      version: "1"
+    secretKey: server-ca.pem
+  - remoteRef:
+      key: cs-doc-svc-client-cert-pem
+      version: "1"
+    secretKey: client-cert.pem
+  - remoteRef:
+      key: cs-doc-svc-server-key-pem
+      version: "1"
+    secretKey: client-key.pem
+  refreshInterval: 1h
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: cs-secretstore
+  target:
+    creationPolicy: Owner
+    name: cs-documents-service-eso
+---
+apiVersion: external-secrets.io/v1beta1
+kind: ExternalSecret
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: cs-firestore-db-service-eso
+  namespace: customer-svc
+spec:
+  data:
+  - remoteRef:
+      key: cs-firestore-db-service
+    secretKey: test.json
+  - remoteRef:
+      key: cs-firestore-db-svc-APM_SECRET_TOKEN
+    secretKey: APM_SECRET_TOKEN
+  - remoteRef:
+      key: cs-firestore-db-svc-APM_SERVER_URL
+    secretKey: APM_SERVER_URL
+  refreshInterval: 10m
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: cs-secretstore
+  target:
+    creationPolicy: Owner
+    name: cs-firestore-db-service-config
+---
+apiVersion: external-secrets.io/v1beta1
+kind: ExternalSecret
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: cs-tracking-api-service-eso
+  namespace: customer-svc
+spec:
+  data:
+  - remoteRef:
+      key: cs-tracking-api-service
+      version: "1"
+    secretKey: test.json
+  refreshInterval: 1h
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: cs-secretstore
+  target:
+    creationPolicy: Owner
+    name: cs-tracking-api-service-eso
+---
+apiVersion: external-secrets.io/v1beta1
+kind: ExternalSecret
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: csql-eso
+  namespace: customer-svc
+spec:
+  data:
+  - remoteRef:
+      key: CLOUDSQL_PROXY_CONN_STR
+      version: "1"
+    secretKey: CLOUDSQL_PROXY_CONN_STR
+  refreshInterval: 1h
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: cs-secretstore
+  target:
+    creationPolicy: Owner
+    name: csql-eso
+---
+apiVersion: external-secrets.io/v1beta1
+kind: ExternalSecret
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: elastic-search-db-service-eso
+  namespace: customer-svc
+spec:
+  data:
+  - remoteRef:
+      key: elastic-search-db-service
+      version: "1"
+    secretKey: test.json
+  refreshInterval: 1h
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: cs-secretstore
+  target:
+    creationPolicy: Owner
+    name: elastic-search-db-service-eso
+---
+apiVersion: external-secrets.io/v1beta1
+kind: ExternalSecret
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: es-api-service-eso
+  namespace: customer-svc
+spec:
+  data:
+  - remoteRef:
+      key: es-api-service
+      version: "1"
+    secretKey: test.json
+  refreshInterval: 1h
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: cs-secretstore
+  target:
+    creationPolicy: Owner
+    name: es-api-service-eso
+---
+apiVersion: external-secrets.io/v1beta1
+kind: ExternalSecret
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: fps-order-sync-service-eso
+  namespace: customer-svc
+spec:
+  data:
+  - remoteRef:
+      key: fps-order-sync-service
+      version: "1"
+    secretKey: test.json
+  refreshInterval: 1h
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: cs-secretstore
+  target:
+    creationPolicy: Owner
+    name: fps-order-sync-service-eso
+---
+apiVersion: external-secrets.io/v1beta1
+kind: ExternalSecret
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: gdpr-service-eso
+  namespace: customer-svc
+spec:
+  data:
+  - remoteRef:
+      key: gdpr-service
+      version: "1"
+    secretKey: test.json
+  refreshInterval: 1h
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: cs-secretstore
+  target:
+    creationPolicy: Owner
+    name: gdpr-service-eso
+---
+apiVersion: external-secrets.io/v1beta1
+kind: ExternalSecret
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: jira-service-eso
+  namespace: customer-svc
+spec:
+  data:
+  - remoteRef:
+      key: jira-service
+      version: "1"
+    secretKey: test.json
+  refreshInterval: 1h
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: cs-secretstore
+  target:
+    creationPolicy: Owner
+    name: jira-service-eso
+---
+apiVersion: external-secrets.io/v1beta1
+kind: ExternalSecret
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: memo-api-service-eso
+  namespace: customer-svc
+spec:
+  data:
+  - remoteRef:
+      key: memo-api-service
+      version: "1"
+    secretKey: test.json
+  refreshInterval: 1h
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: cs-secretstore
+  target:
+    creationPolicy: Owner
+    name: memo-api-service-eso
+---
+apiVersion: external-secrets.io/v1beta1
+kind: ExternalSecret
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: my-account-api-service-eso
+  namespace: customer-svc
+spec:
+  data:
+  - remoteRef:
+      key: my-account-api-service
+      version: "1"
+    secretKey: test.json
+  refreshInterval: 1h
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: cs-secretstore
+  target:
+    creationPolicy: Owner
+    name: my-account-api-service-eso
+---
+apiVersion: external-secrets.io/v1beta1
+kind: ExternalSecret
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: nexus-service-eso
+  namespace: customer-svc
+spec:
+  data:
+  - remoteRef:
+      key: nexus-service
+      version: "1"
+    secretKey: test.json
+  refreshInterval: 1h
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: cs-secretstore
+  target:
+    creationPolicy: Owner
+    name: nexus-service-eso
+---
+apiVersion: external-secrets.io/v1beta1
+kind: ExternalSecret
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: order-search-api-service-eso
+  namespace: customer-svc
+spec:
+  data:
+  - remoteRef:
+      key: order-search-api-service
+      version: "1"
+    secretKey: test.json
+  refreshInterval: 1h
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: cs-secretstore
+  target:
+    creationPolicy: Owner
+    name: order-search-api-service-eso
+---
+apiVersion: external-secrets.io/v1beta1
+kind: ExternalSecret
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: order-service-eso
+  namespace: customer-svc
+spec:
+  data:
+  - remoteRef:
+      key: order-service
+      version: "1"
+    secretKey: test.js
+  refreshInterval: 1h
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: cs-secretstore
+  target:
+    creationPolicy: Owner
+    name: order-service-eso
+---
+apiVersion: external-secrets.io/v1beta1
+kind: ExternalSecret
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: order-status-tracking-service-eso
+  namespace: customer-svc
+spec:
+  data:
+  - remoteRef:
+      key: order-status-tracking-service
+      version: "1"
+    secretKey: test.json
+  refreshInterval: 1h
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: cs-secretstore
+  target:
+    creationPolicy: Owner
+    name: order-status-tracking-service-eso
+---
+apiVersion: external-secrets.io/v1beta1
+kind: ExternalSecret
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: permissions-service-eso
+  namespace: customer-svc
+spec:
+  data:
+  - remoteRef:
+      key: permissions-service
+      version: "1"
+    secretKey: test.json
+  refreshInterval: 1h
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: cs-secretstore
+  target:
+    creationPolicy: Owner
+    name: permissions-service-eso
+---
+apiVersion: external-secrets.io/v1beta1
+kind: ExternalSecret
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: quality-pictures-service-eso
+  namespace: customer-svc
+spec:
+  data:
+  - remoteRef:
+      key: quality-pictures-service
+    secretKey: test.json
+  - remoteRef:
+      key: quality-pictures-gcs-key
+    secretKey: gcs-key.json
+  refreshInterval: 10m
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: cs-secretstore
+  target:
+    creationPolicy: Owner
+    name: quality-pictures-service-config
+---
+apiVersion: external-secrets.io/v1beta1
+kind: ExternalSecret
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: sap-service-eso
+  namespace: customer-svc
+spec:
+  data:
+  - remoteRef:
+      key: sap-service
+      version: "1"
+    secretKey: test.json
+  refreshInterval: 1h
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: cs-secretstore
+  target:
+    creationPolicy: Owner
+    name: sap-service-eso
+---
+apiVersion: external-secrets.io/v1beta1
+kind: ExternalSecret
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: tracking-portal
+  namespace: customer-svc
+spec:
+  data:
+  - remoteRef:
+      key: tracking-portal
+    secretKey: test.js
+  refreshInterval: 10m
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: cs-secretstore
+  target:
+    creationPolicy: Owner
+    name: tracking-portal-config
+---
+apiVersion: external-secrets.io/v1beta1
+kind: ExternalSecret
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: tracking-service-eso
+  namespace: customer-svc
+spec:
+  data:
+  - remoteRef:
+      key: tracking-service
+      version: "1"
+    secretKey: test.js
+  refreshInterval: 1h
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: cs-secretstore
+  target:
+    creationPolicy: Owner
+    name: tracking-service-eso
+---
+apiVersion: external-secrets.io/v1beta1
+kind: ExternalSecret
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: user-data-couchbase-service-eso
+  namespace: customer-svc
+spec:
+  data:
+  - remoteRef:
+      key: user-data-couchbase-service
+      version: "1"
+    secretKey: test.json
+  refreshInterval: 1h
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: cs-secretstore
+  target:
+    creationPolicy: Owner
+    name: user-data-couchbase-service-eso
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: auth-api-service
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - websecure
+  routes:
+  - kind: Rule
+    match: Host(`auth-api-service-test.vidaxl.org`) && PathPrefix(`/`)
+    middlewares:
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: auth-api-service
+      passHostHeader: true
+      port: 80
+  tls:
+    options:
+      name: tls13
+    secretName: auth-api-service-ingress
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: auth-api-service-http
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - web
+  routes:
+  - kind: Rule
+    match: Host(`auth-api-service-test.vidaxl.org`) && PathPrefix(`/`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: auth-api-service
+      passHostHeader: true
+      port: 80
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: auth-api-service-vidaxl-net-http
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - web
+  routes:
+  - kind: Rule
+    match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/auth-api-service`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: auth-api-service-vidaxl-net-https
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - websecure
+  routes:
+  - kind: Rule
+    match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/auth-api-service`)
+    middlewares:
+    - name: auth-api-service-vidaxl-net-rewrite
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: auth-api-service
+      passHostHeader: true
+      port: 80
+  tls:
+    options:
+      name: tls13
+    secretName: customer-services-vidaxl-net-cert
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: chatbot-service-http
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - web
+  routes:
+  - kind: Rule
+    match: Host(`customer-services-test.vidaxl.org`) && PathPrefix(`/chatbot-service`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: chatbot-service-https
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - websecure
+  routes:
+  - kind: Rule
+    match: Host(`customer-services-test.vidaxl.org`) && PathPrefix(`/chatbot-service`)
+    middlewares:
+    - name: chatbot-service-rewrite
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: chatbot-service
+      passHostHeader: true
+      port: 80
+  tls:
+    options:
+      name: tls13
+    secretName: customer-services-cert
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: chatbot-service-vidaxl-net-http
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - web
+  routes:
+  - kind: Rule
+    match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/chatbot-service`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: chatbot-service-vidaxl-net-https
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - websecure
+  routes:
+  - kind: Rule
+    match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/chatbot-service`)
+    middlewares:
+    - name: chatbot-service-vidaxl-net-rewrite
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: chatbot-service
+      passHostHeader: true
+      port: 80
+  tls:
+    options:
+      name: tls13
+    secretName: customer-services-vidaxl-net-cert
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: cs-convo-service-vidaxl-net-http
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - web
+  routes:
+  - kind: Rule
+    match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/cs-convo-service`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: cs-convo-service-vidaxl-net-https
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - websecure
+  routes:
+  - kind: Rule
+    match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/cs-convo-service`)
+    middlewares:
+    - name: cs-convo-service-vidaxl-net-rewrite
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: cs-convo-service
+      passHostHeader: true
+      port: 80
+  tls:
+    options:
+      name: tls13
+    secretName: customer-services-vidaxl-net-cert
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: cs-docs
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - websecure
+  routes:
+  - kind: Rule
+    match: Host(`cs-docs-test.vidaxl.net`) && PathPrefix(`/`)
+    middlewares:
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: cs-documents-service
+      passHostHeader: true
+      port: 80
+  tls:
+    options:
+      name: tls13
+    secretName: cs-docs-ingress
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: cs-docs-http
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - web
+  routes:
+  - kind: Rule
+    match: Host(`cs-docs-test.vidaxl.net`) && PathPrefix(`/`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: cs-documents-service
+      passHostHeader: true
+      port: 80
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: cs-documents-search-service-vidaxl-net-http
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - web
+  routes:
+  - kind: Rule
+    match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/cs-documents-search-service`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: cs-documents-search-service-vidaxl-net-https
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - websecure
+  routes:
+  - kind: Rule
+    match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/cs-documents-search-service`)
+    middlewares:
+    - name: cs-documents-search-service-vidaxl-net-rewrite
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: cs-documents-search-service
+      passHostHeader: true
+      port: 80
+  tls:
+    options:
+      name: tls13
+    secretName: customer-services-vidaxl-net-cert
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: cs-documents-service-vidaxl-net-http
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - web
+  routes:
+  - kind: Rule
+    match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/cs-documents-service`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: cs-documents-service-vidaxl-net-https
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - websecure
+  routes:
+  - kind: Rule
+    match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/cs-documents-service`)
+    middlewares:
+    - name: cs-documents-service-vidaxl-net-rewrite
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: cs-documents-service
+      passHostHeader: true
+      port: 80
+  tls:
+    options:
+      name: tls13
+    secretName: customer-services-vidaxl-net-cert
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: cs-firestore-db-service-vidaxl-net-http
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - web
+  routes:
+  - kind: Rule
+    match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/cs-firestore-db-service`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: cs-firestore-db-service-vidaxl-net-https
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - websecure
+  routes:
+  - kind: Rule
+    match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/cs-firestore-db-service`)
+    middlewares:
+    - name: cs-firestore-db-service-vidaxl-net-rewrite
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: cs-firestore-db-service
+      passHostHeader: true
+      port: 80
+  tls:
+    options:
+      name: tls13
+    secretName: customer-services-vidaxl-net-cert
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: cs-tracking-api-service
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - websecure
+  routes:
+  - kind: Rule
+    match: Host(`cs-tracking-api-service-test.vidaxl.org`) && PathPrefix(`/`)
+    middlewares:
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: cs-tracking-api-service
+      passHostHeader: true
+      port: 80
+  tls:
+    options:
+      name: tls13
+    secretName: cs-tracking-api-service-ingress
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: cs-tracking-api-service-http
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - web
+  routes:
+  - kind: Rule
+    match: Host(`cs-tracking-api-service-test.vidaxl.org`) && PathPrefix(`/`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: cs-tracking-api-service
+      passHostHeader: true
+      port: 80
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: cs-tracking-api-service-vidaxl-net-http
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - web
+  routes:
+  - kind: Rule
+    match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/cs-tracking-api-service`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: cs-tracking-api-service-vidaxl-net-https
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - websecure
+  routes:
+  - kind: Rule
+    match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/cs-tracking-api-service`)
+    middlewares:
+    - name: cs-tracking-api-service-vidaxl-net-rewrite
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: cs-tracking-api-service
+      passHostHeader: true
+      port: 80
+  tls:
+    options:
+      name: tls13
+    secretName: customer-services-vidaxl-net-cert
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: elasticsearch-db-service
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - websecure
+  routes:
+  - kind: Rule
+    match: Host(`elasticsearch-db-service-test.vidaxl.org`) && PathPrefix(`/`)
+    middlewares:
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: elasticsearch-db-service
+      passHostHeader: true
+      port: 80
+  tls:
+    options:
+      name: tls13
+    secretName: elasticsearch-db-service-ingress
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: elasticsearch-db-service-http
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - web
+  routes:
+  - kind: Rule
+    match: Host(`elasticsearch-db-service-test.vidaxl.org`) && PathPrefix(`/`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: elasticsearch-db-service
+      passHostHeader: true
+      port: 80
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: elasticsearch-db-service-vidaxl-net-http
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - web
+  routes:
+  - kind: Rule
+    match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/elasticsearch-db-service`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: elasticsearch-db-service-vidaxl-net-https
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - websecure
+  routes:
+  - kind: Rule
+    match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/elasticsearch-db-service`)
+    middlewares:
+    - name: elasticsearch-db-service-vidaxl-net-rewrite
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: elasticsearch-db-service
+      passHostHeader: true
+      port: 80
+  tls:
+    options:
+      name: tls13
+    secretName: customer-services-vidaxl-net-cert
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: es-api-https
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - websecure
+  routes:
+  - kind: Rule
+    match: Host(`customer-services-test.vidaxl.org`) && PathPrefix(`/es-api-service`)
+    middlewares:
+    - name: es-api-service-rewrite
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: es-api-service
+      passHostHeader: true
+      port: 80
+  tls:
+    options:
+      name: tls13
+    secretName: customer-services-cert
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: es-api-service-http
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - web
+  routes:
+  - kind: Rule
+    match: Host(`customer-services-test.vidaxl.org`) && PathPrefix(`/es-api-service`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: es-api-service-vidaxl-net-http
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - web
+  routes:
+  - kind: Rule
+    match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/es-api-service`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: es-api-service-vidaxl-net-https
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - websecure
+  routes:
+  - kind: Rule
+    match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/es-api-service`)
+    middlewares:
+    - name: es-api-service-vidaxl-net-rewrite
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: es-api-service
+      passHostHeader: true
+      port: 80
+  tls:
+    options:
+      name: tls13
+    secretName: customer-services-vidaxl-net-cert
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: fps-order-sync-service-http
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - web
+  routes:
+  - kind: Rule
+    match: Host(`customer-services-test.vidaxl.org`) && PathPrefix(`/fps-order-sync-service`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: fps-order-sync-service-https
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - websecure
+  routes:
+  - kind: Rule
+    match: Host(`customer-services-test.vidaxl.org`) && PathPrefix(`/fps-order-sync-service`)
+    middlewares:
+    - name: fps-order-sync-service-rewrite
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: fps-order-sync-service
+      passHostHeader: true
+      port: 80
+  tls:
+    options:
+      name: tls13
+    secretName: customer-services-cert
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: fps-order-sync-service-vidaxl-net-http
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - web
+  routes:
+  - kind: Rule
+    match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/fps-order-sync-service`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: fps-order-sync-service-vidaxl-net-https
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - websecure
+  routes:
+  - kind: Rule
+    match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/fps-order-sync-service`)
+    middlewares:
+    - name: fps-order-sync-service-vidaxl-net-rewrite
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: fps-order-sync-service
+      passHostHeader: true
+      port: 80
+  tls:
+    options:
+      name: tls13
+    secretName: customer-services-vidaxl-net-cert
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: jira-https
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - websecure
+  routes:
+  - kind: Rule
+    match: Host(`customer-services-test.vidaxl.org`) && PathPrefix(`/jira-service`)
+    middlewares:
+    - name: jira-service-rewrite
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: jira-service
+      passHostHeader: true
+      port: 80
+  tls:
+    options:
+      name: tls13
+    secretName: customer-services-cert
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: jira-service-http
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - web
+  routes:
+  - kind: Rule
+    match: Host(`customer-services-test.vidaxl.org`) && PathPrefix(`/jira-service`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: jira-service-vidaxl-net-http
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - web
+  routes:
+  - kind: Rule
+    match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/jira-service`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: jira-service-vidaxl-net-https
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - websecure
+  routes:
+  - kind: Rule
+    match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/jira-service`)
+    middlewares:
+    - name: jira-service-vidaxl-net-rewrite
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: jira-service
+      passHostHeader: true
+      port: 80
+  tls:
+    options:
+      name: tls13
+    secretName: customer-services-vidaxl-net-cert
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: memo-api-service
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - websecure
+  routes:
+  - kind: Rule
+    match: Host(`memo-api-service-test.vidaxl.org`) && PathPrefix(`/`)
+    middlewares:
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: memo-api-service
+      passHostHeader: true
+      port: 80
+  tls:
+    options:
+      name: tls13
+    secretName: memo-api-service-ingress
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: memo-api-service-http
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - web
+  routes:
+  - kind: Rule
+    match: Host(`memo-api-service-test.vidaxl.org`) && PathPrefix(`/`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: memo-api-service
+      passHostHeader: true
+      port: 80
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: memo-api-service-vidaxl-net-http
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - web
+  routes:
+  - kind: Rule
+    match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/memo-api-service`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: memo-api-service-vidaxl-net-https
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - websecure
+  routes:
+  - kind: Rule
+    match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/memo-api-service`)
+    middlewares:
+    - name: memo-api-service-vidaxl-net-rewrite
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: memo-api-service
+      passHostHeader: true
+      port: 80
+  tls:
+    options:
+      name: tls13
+    secretName: customer-services-vidaxl-net-cert
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: my-account-api-service
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - websecure
+  routes:
+  - kind: Rule
+    match: Host(`my-account-api-service-test.vidaxl.org`) && PathPrefix(`/`)
+    middlewares:
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: my-account-api-service
+      passHostHeader: true
+      port: 80
+  tls:
+    options:
+      name: tls13
+    secretName: my-account-api-service-ingress
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: my-account-api-service-http
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - web
+  routes:
+  - kind: Rule
+    match: Host(`my-account-api-service-test.vidaxl.org`) && PathPrefix(`/`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: my-account-api-service
+      passHostHeader: true
+      port: 80
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: my-account-api-service-vidaxl-net-http
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - web
+  routes:
+  - kind: Rule
+    match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/my-account-api-service`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: my-account-api-service-vidaxl-net-https
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - websecure
+  routes:
+  - kind: Rule
+    match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/my-account-api-service`)
+    middlewares:
+    - name: my-account-api-service-vidaxl-net-rewrite
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: my-account-api-service
+      passHostHeader: true
+      port: 80
+  tls:
+    options:
+      name: tls13
+    secretName: customer-services-vidaxl-net-cert
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: nexus
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - websecure
+  routes:
+  - kind: Rule
+    match: Host(`nexus-test.vidaxl.org`) && PathPrefix(`/`)
+    middlewares:
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: nexus-portal
+      passHostHeader: true
+      port: 80
+  - kind: Rule
+    match: Host(`nexus-test.vidaxl.org`) && PathPrefix (`/v1`)
+    middlewares:
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: nexus-service
+      passHostHeader: true
+      port: 80
+  tls:
+    options:
+      name: tls13
+    secretName: nexus-ingress
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: nexus-http
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - web
+  routes:
+  - kind: Rule
+    match: Host(`nexus-test.vidaxl.org`) && PathPrefix(`/`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: nexus-portal
+      passHostHeader: true
+      port: 80
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: oauth
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - websecure
+  routes:
+  - kind: Rule
+    match: Host(`oauth-service-test.vidaxl.org`) && PathPrefix(`/`)
+    middlewares:
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: oauth
+      passHostHeader: true
+      port: 80
+  tls:
+    options:
+      name: tls13
+    secretName: oauth-ingress
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: oauth-http
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - web
+  routes:
+  - kind: Rule
+    match: Host(`oauth-service-test.vidaxl.org`) && PathPrefix(`/`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: oauth
+      passHostHeader: true
+      port: 80
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: order-search-api-service
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - websecure
+  routes:
+  - kind: Rule
+    match: Host(`order-search-api-service-test.vidaxl.org`) && PathPrefix(`/`)
+    middlewares:
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: order-search-api-service
+      passHostHeader: true
+      port: 80
+  tls:
+    options:
+      name: tls13
+    secretName: order-search-api-service-ingress
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: order-search-api-service-http
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - web
+  routes:
+  - kind: Rule
+    match: Host(`order-search-api-service-test.vidaxl.org`) && PathPrefix(`/`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: order-search-api-service
+      passHostHeader: true
+      port: 80
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: order-search-api-service-vidaxl-net-http
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - web
+  routes:
+  - kind: Rule
+    match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/order-search-api-service`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: order-search-api-service-vidaxl-net-https
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - websecure
+  routes:
+  - kind: Rule
+    match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/order-search-api-service`)
+    middlewares:
+    - name: order-search-api-service-vidaxl-net-rewrite
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: order-search-api-service
+      passHostHeader: true
+      port: 80
+  tls:
+    options:
+      name: tls13
+    secretName: customer-services-vidaxl-net-cert
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: order-service
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - websecure
+  routes:
+  - kind: Rule
+    match: Host(`order-service-test.vidaxl.org`) && PathPrefix(`/`)
+    middlewares:
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: order-service
+      passHostHeader: true
+      port: 80
+  tls:
+    options:
+      name: tls13
+    secretName: order-service-ingress
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: order-service-http
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - web
+  routes:
+  - kind: Rule
+    match: Host(`order-service-test.vidaxl.org`) && PathPrefix(`/`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: order-service
+      passHostHeader: true
+      port: 80
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: order-service-vidaxl-net-http
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - web
+  routes:
+  - kind: Rule
+    match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/order-service`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: order-service-vidaxl-net-https
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - websecure
+  routes:
+  - kind: Rule
+    match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/order-service`)
+    middlewares:
+    - name: order-service-vidaxl-net-rewrite
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: order-service
+      passHostHeader: true
+      port: 80
+  tls:
+    options:
+      name: tls13
+    secretName: customer-services-vidaxl-net-cert
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: order-status-tracking-service-http
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - web
+  routes:
+  - kind: Rule
+    match: Host(`customer-services-test.vidaxl.org`) && PathPrefix(`/order-status-tracking-service`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: order-status-tracking-service-https
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - websecure
+  routes:
+  - kind: Rule
+    match: Host(`customer-services-test.vidaxl.org`) && PathPrefix(`/order-status-tracking-service`)
+    middlewares:
+    - name: order-status-tracking-service-rewrite
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: order-status-tracking-service
+      passHostHeader: true
+      port: 80
+  tls:
+    options:
+      name: tls13
+    secretName: customer-services-cert
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: order-status-tracking-service-vidaxl-net-http
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - web
+  routes:
+  - kind: Rule
+    match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/order-status-tracking-service`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: order-status-tracking-service-vidaxl-net-https
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - websecure
+  routes:
+  - kind: Rule
+    match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/order-status-tracking-service`)
+    middlewares:
+    - name: order-status-tracking-service-vidaxl-net-rewrite
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: order-status-tracking-service
+      passHostHeader: true
+      port: 80
+  tls:
+    options:
+      name: tls13
+    secretName: customer-services-vidaxl-net-cert
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: quality-pictures-service-http
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - web
+  routes:
+  - kind: Rule
+    match: Host(`customer-services-test.vidaxl.org`) && PathPrefix(`/quality-pictures-service`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: quality-pictures-service-https
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - websecure
+  routes:
+  - kind: Rule
+    match: Host(`customer-services-test.vidaxl.org`) && PathPrefix(`/quality-pictures-service`)
+    middlewares:
+    - name: quality-pictures-service-rewrite
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: quality-pictures-service
+      passHostHeader: true
+      port: 80
+  tls:
+    options:
+      name: tls13
+    secretName: customer-services-cert
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: quality-pictures-service-vidaxl-net-http
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - web
+  routes:
+  - kind: Rule
+    match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/quality-pictures-service`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: quality-pictures-service-vidaxl-net-https
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - websecure
+  routes:
+  - kind: Rule
+    match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/quality-pictures-service`)
+    middlewares:
+    - name: quality-pictures-service-vidaxl-net-rewrite
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: quality-pictures-service
+      passHostHeader: true
+      port: 80
+  tls:
+    options:
+      name: tls13
+    secretName: customer-services-vidaxl-net-cert
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: sap-service
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - websecure
+  routes:
+  - kind: Rule
+    match: Host(`sap-service-test.vidaxl.org`) && PathPrefix(`/`)
+    middlewares:
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: sap-service
+      passHostHeader: true
+      port: 80
+  tls:
+    options:
+      name: tls13
+    secretName: sap-service-ingress
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: sap-service-http
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - web
+  routes:
+  - kind: Rule
+    match: Host(`sap-service-test.vidaxl.org`) && PathPrefix(`/`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: sap-service
+      passHostHeader: true
+      port: 80
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: sap-service-vidaxl-net-http
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - web
+  routes:
+  - kind: Rule
+    match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/sap-service`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: sap-service-vidaxl-net-https
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - websecure
+  routes:
+  - kind: Rule
+    match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/sap-service`)
+    middlewares:
+    - name: sap-service-vidaxl-net-rewrite
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: sap-service
+      passHostHeader: true
+      port: 80
+  tls:
+    options:
+      name: tls13
+    secretName: customer-services-vidaxl-net-cert
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: tracking
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - websecure
+  routes:
+  - kind: Rule
+    match: Host(`tracking-test.vidaxl.org`) && PathPrefix(`/`)
+    middlewares:
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: tracking-portal
+      passHostHeader: true
+      port: 80
+  - kind: Rule
+    match: Host(`tracking-test.vidaxl.org`) && PathPrefix (`/v1`)
+    middlewares:
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: tracking-service
+      passHostHeader: true
+      port: 80
+  tls:
+    options:
+      name: tls13
+    secretName: tracking-ingress
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: tracking-http
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - web
+  routes:
+  - kind: Rule
+    match: Host(`tracking-test.vidaxl.org`) && PathPrefix(`/`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: tracking-portal
+      passHostHeader: true
+      port: 80
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: tracking-service-vidaxl-net-http
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - web
+  routes:
+  - kind: Rule
+    match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/tracking-service`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: tracking-service-vidaxl-net-https
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - websecure
+  routes:
+  - kind: Rule
+    match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/tracking-service`)
+    middlewares:
+    - name: tracking-service-vidaxl-net-rewrite
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: tracking-service
+      passHostHeader: true
+      port: 80
+  tls:
+    options:
+      name: tls13
+    secretName: customer-services-vidaxl-net-cert
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: user-data-couchbase-service
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - websecure
+  routes:
+  - kind: Rule
+    match: Host(`user-data-couchbase-service-test.vidaxl.org`) && PathPrefix(`/`)
+    middlewares:
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: user-data-couchbase-service
+      passHostHeader: true
+      port: 80
+  tls:
+    options:
+      name: tls13
+    secretName: user-data-couchbase-service-ingress
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: user-data-couchbase-service-http
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - web
+  routes:
+  - kind: Rule
+    match: Host(`user-data-couchbase-service-test.vidaxl.org`) && PathPrefix(`/`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: user-data-couchbase-service
+      passHostHeader: true
+      port: 80
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: user-data-couchbase-service-vidaxl-net-http
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - web
+  routes:
+  - kind: Rule
+    match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/user-data-couchbase-service`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: user-data-couchbase-service-vidaxl-net-https
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - websecure
+  routes:
+  - kind: Rule
+    match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/user-data-couchbase-service`)
+    middlewares:
+    - name: user-data-couchbase-service-vidaxl-net-rewrite
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: user-data-couchbase-service
+      passHostHeader: true
+      port: 80
+  tls:
+    options:
+      name: tls13
+    secretName: customer-services-vidaxl-net-cert
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: auth-api-service-vidaxl-net-rewrite
+  namespace: customer-svc
+spec:
+  replacePathRegex:
+    regex: ^/auth-api-service/(.*)
+    replacement: /$1
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: chatbot-service-rewrite
+  namespace: customer-svc
+spec:
+  replacePathRegex:
+    regex: ^/chatbot-service/(.*)
+    replacement: /$1
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: chatbot-service-vidaxl-net-rewrite
+  namespace: customer-svc
+spec:
+  replacePathRegex:
+    regex: ^/chatbot-service/(.*)
+    replacement: /$1
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: cs-convo-service-vidaxl-net-rewrite
+  namespace: customer-svc
+spec:
+  replacePathRegex:
+    regex: ^/cs-convo-service/(.*)
+    replacement: /$1
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: cs-documents-search-service-vidaxl-net-rewrite
+  namespace: customer-svc
+spec:
+  replacePathRegex:
+    regex: ^/cs-documents-search-service/(.*)
+    replacement: /$1
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: cs-documents-service-vidaxl-net-rewrite
+  namespace: customer-svc
+spec:
+  replacePathRegex:
+    regex: ^/cs-documents-service/(.*)
+    replacement: /$1
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: cs-firestore-db-service-vidaxl-net-rewrite
+  namespace: customer-svc
+spec:
+  replacePathRegex:
+    regex: ^/cs-firestore-db-service/(.*)
+    replacement: /$1
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: cs-tracking-api-service-vidaxl-net-rewrite
+  namespace: customer-svc
+spec:
+  replacePathRegex:
+    regex: ^/cs-tracking-api-service/(.*)
+    replacement: /$1
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: elasticsearch-db-service-vidaxl-net-rewrite
+  namespace: customer-svc
+spec:
+  replacePathRegex:
+    regex: ^/elasticsearch-db-service/(.*)
+    replacement: /$1
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: es-api-service-rewrite
+  namespace: customer-svc
+spec:
+  replacePathRegex:
+    regex: ^/es-api-service/(.*)
+    replacement: /$1
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: es-api-service-vidaxl-net-rewrite
+  namespace: customer-svc
+spec:
+  replacePathRegex:
+    regex: ^/es-api-service/(.*)
+    replacement: /$1
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: fps-order-sync-service-rewrite
+  namespace: customer-svc
+spec:
+  replacePathRegex:
+    regex: ^/fps-order-sync-service/(.*)
+    replacement: /$1
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: fps-order-sync-service-vidaxl-net-rewrite
+  namespace: customer-svc
+spec:
+  replacePathRegex:
+    regex: ^/fps-order-sync-service/(.*)
+    replacement: /$1
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: jira-service-rewrite
+  namespace: customer-svc
+spec:
+  replacePathRegex:
+    regex: ^/jira-service/(.*)
+    replacement: /$1
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: jira-service-vidaxl-net-rewrite
+  namespace: customer-svc
+spec:
+  replacePathRegex:
+    regex: ^/jira-service/(.*)
+    replacement: /$1
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: memo-api-service-vidaxl-net-rewrite
+  namespace: customer-svc
+spec:
+  replacePathRegex:
+    regex: ^/memo-api-service/(.*)
+    replacement: /$1
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: my-account-api-service-vidaxl-net-rewrite
+  namespace: customer-svc
+spec:
+  replacePathRegex:
+    regex: ^/my-account-api-service/(.*)
+    replacement: /$1
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: order-search-api-service-vidaxl-net-rewrite
+  namespace: customer-svc
+spec:
+  replacePathRegex:
+    regex: ^/order-search-api-service/(.*)
+    replacement: /$1
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: order-service-vidaxl-net-rewrite
+  namespace: customer-svc
+spec:
+  replacePathRegex:
+    regex: ^/order-service/(.*)
+    replacement: /$1
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: order-status-tracking-service-rewrite
+  namespace: customer-svc
+spec:
+  replacePathRegex:
+    regex: ^/order-status-tracking-service/(.*)
+    replacement: /$1
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: order-status-tracking-service-vidaxl-net-rewrite
+  namespace: customer-svc
+spec:
+  replacePathRegex:
+    regex: ^/order-status-tracking-service/(.*)
+    replacement: /$1
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: quality-pictures-service-rewrite
+  namespace: customer-svc
+spec:
+  replacePathRegex:
+    regex: ^/quality-pictures-service/(.*)
+    replacement: /$1
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: quality-pictures-service-vidaxl-net-rewrite
+  namespace: customer-svc
+spec:
+  replacePathRegex:
+    regex: ^/quality-pictures-service/(.*)
+    replacement: /$1
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: sap-service-vidaxl-net-rewrite
+  namespace: customer-svc
+spec:
+  replacePathRegex:
+    regex: ^/sap-service/(.*)
+    replacement: /$1
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: tracking-service-vidaxl-net-rewrite
+  namespace: customer-svc
+spec:
+  replacePathRegex:
+    regex: ^/tracking-service/(.*)
+    replacement: /$1
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  labels:
+    domain: customer-svc
+    env: test
+    region: europe-west1
+  name: user-data-couchbase-service-vidaxl-net-rewrite
+  namespace: customer-svc
+spec:
+  replacePathRegex:
+    regex: ^/user-data-couchbase-service/(.*)
+    replacement: /$1
