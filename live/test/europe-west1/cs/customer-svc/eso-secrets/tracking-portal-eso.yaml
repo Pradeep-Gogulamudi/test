@@ -4,16 +4,14 @@ metadata:
   name: tracking-portal
   namespace: customer-svc
 spec:
-  refreshInterval: 1h # rate SecretManager pulls GCPSM
+  refreshInterval: 10m
   secretStoreRef:
     kind: ClusterSecretStore
     name: cs-secretstore
-    # namespace: external-secrets
   target:
-    name: tracking-portal-eso # name of the k8s Secret to be created
+    name: tracking-portal-config
     creationPolicy: Owner
   data:
     - secretKey: test.js
       remoteRef:
         key: tracking-portal
-        version: "1"

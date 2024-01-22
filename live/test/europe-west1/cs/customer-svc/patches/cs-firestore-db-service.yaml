@@ -11,9 +11,8 @@ spec:
             - name: config
               mountPath: "/app/config/test.json"
               subPath: test.json
-            
+
       volumes:
         - name: config
           secret:
-            secretName: cs-firestore-db-service-eso
-        
+            secretName: cs-firestore-db-service-config
