@@ -1,19 +1,17 @@
 apiVersion: external-secrets.io/v1beta1
 kind: ExternalSecret
 metadata:
-  name: auth-api-service
+  name: auth-api-service-eso
   namespace: customer-svc
 spec:
-  refreshInterval: 1h # rate SecretManager pulls GCPSM
+  refreshInterval: 10m
   secretStoreRef:
     kind: ClusterSecretStore
     name: cs-secretstore
-    # namespace: external-secrets
   target:
-    name: auth-api-service-eso # name of the k8s Secret to be created
+    name: auth-api-service-config
     creationPolicy: Owner
   data:
     - secretKey: test.json
       remoteRef:
         key: auth-api-service
-        version: "1"

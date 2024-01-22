@@ -13,6 +13,5 @@ spec:
               subPath: test.js
       volumes:
         - name: config
-          secret: 
-            secretName: tracking-portal-eso
-        
+          secret:
+            secretName: tracking-portal-config

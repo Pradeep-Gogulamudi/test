@@ -4,17 +4,14 @@ metadata:
   name: cs-firestore-db-service-eso
   namespace: customer-svc
 spec:
-  refreshInterval: 1h # rate SecretManager pulls GCPSM
+  refreshInterval: 10m
   secretStoreRef:
     kind: ClusterSecretStore
     name: cs-secretstore
-    # namespace: external-secrets
   target:
-    name: cs-firestore-db-service-eso # name of the k8s Secret to be created
+    name: cs-firestore-db-service-config
     creationPolicy: Owner
   data:
     - secretKey: test.json
       remoteRef:
-        key: cs-firestore-db-service-eso
-        version: "1"
-     
+        key: cs-firestore-db-service
