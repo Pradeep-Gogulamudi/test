@@ -17,6 +17,10 @@ spec:
       remoteRef:
         key: cs-documents-service
         version: "1"
+    - secretKey: db-password
+      remoteRef:
+        key: cs-documents-service
+        version: "1"
     - secretKey: server-ca.pem
       remoteRef:
         key: cs-doc-svc-server-ca-pem

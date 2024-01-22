@@ -26,9 +26,9 @@ spec:
             - name: client-key
               mountPath: "/app/certs/client-key.pem"
               subPath: client-key.pem
-            - name: client-key
-              mountPath: "/app/certs/client-key.pem"
-              subPath: client-key.pem
+            - name: db-password
+              mountPath: "/app/config/db-password"
+              subPath: db-password
       volumes:
         - name: config
           secret:
