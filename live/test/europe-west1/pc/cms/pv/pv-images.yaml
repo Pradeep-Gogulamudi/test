@@ -10,12 +10,18 @@ spec:
     - ReadOnlyMany
   persistentVolumeReclaimPolicy: Retain
   volumeMode: Filesystem
+  # csi:
+  #   driver: filestore.csi.storage.gke.io
+  #   volumeHandle: "modeInstance/europe-west1-b/images/images"
+  #   volumeAttributes:
+  #     ip: 10.210.185.154
+  #     volume: images
   csi:
-    driver: filestore.csi.storage.gke.io
-    volumeHandle: "modeInstance/europe-west1-b/images/images"
-    volumeAttributes:
-      ip: 10.210.185.154
-      volume: images
+      driver: filestore.csi.storage.gke.io
+      volumeHandle: "modeInstance/europe-west1-b/pc-test-fs/test_fs"
+      volumeAttributes:
+        ip:  10.236.16.26
+        volume:  test_fs   
 ---
 kind: PersistentVolumeClaim
 apiVersion: v1
@@ -24,8 +30,16 @@ metadata:
 spec:
   accessModes:
     - ReadOnlyMany
+  # storageClassName: ""
   storageClassName: ""
   volumeName: productcmsimages
   resources:
     requests:
       storage: 1Ti
+# ---
+# apiVersion: storage.k8s.io/v1
+# kind: StorageClass
+# metadata:
+#   name: standard
+# provisioner: filestore.csi.storage.gke.io
+# volumeBindingMode: Immediate
