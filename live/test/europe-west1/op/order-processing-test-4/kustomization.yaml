@@ -28,8 +28,8 @@ commonLabels:
 
 images:
 - name: esb
-  newName: gcr.io/vdxl-mgmt-01/esb-op
-  newTag: testing-4-17
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-op
+  newTag: testing-4-18
 - name: filebeat
   newName: docker.elastic.co/beats/filebeat
   newTag: 7.14.0
