@@ -38,6 +38,10 @@ patches:
 #   target:
 #     kind: Deployment
 #     name: cron
+- path: patches/pv-testfs-patch.yaml
+  target:
+    kind: Deployment
+    name: cron
 
 commonLabels:
   domain: product-content
