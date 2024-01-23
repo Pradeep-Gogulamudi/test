@@ -1,0 +1,20 @@
+apiVersion: external-secrets.io/v1beta1
+kind: ExternalSecret
+metadata:
+  name: git-mirror-infra-modules-eso
+spec:
+  refreshInterval: 1h # rate SecretManager pulls GCPSM
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: mgmt-secretstore
+    namespace: external-secrets # name of the SecretStore (or kind specified)
+  target:
+    name: git-mirror-infra-modules # name of the k8s Secret to be created
+    creationPolicy: Owner
+  data:
+    - secretKey: infra-modules-config # name of the GCPSM secret key
+      remoteRef:
+        key: MIRROR_SRC
+    - secretKey: infra-modules-config # name of the GCPSM secret key
+      remoteRef:
+        key: MIRROR_DST
