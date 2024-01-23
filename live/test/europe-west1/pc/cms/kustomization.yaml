@@ -6,7 +6,7 @@ resources:
 - ../../../../../modules/product-content-tools/logstash-cms
 - ../../../../../modules/product-content-tools/cms-csql-service
 - secrets
-- pv.yaml
+- pv
 - ingress
 
 patches:
@@ -30,6 +30,10 @@ patches:
   target:
     kind: Deployment
     name: cms-csql-service
+- path: patches/pv-images-patch.yaml
+  target:
+    kind: Deployment
+    name: drupal
 
 commonLabels:
   domain: product-content

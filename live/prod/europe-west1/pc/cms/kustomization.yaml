@@ -5,6 +5,7 @@ resources:
 - ../../../../../modules/product-content-cms
 - secrets
 - pv.yaml
+# - pv-images.yaml
 - ingress
 
 patches:
@@ -20,6 +21,10 @@ patches:
   target:
     kind: Deployment
     name: csql-proxy-cron
+# - path: patches/pv-images.yaml
+#   target:
+#     kind: Deployment
+#     name: drupal
 
 commonLabels:
   domain: product-content
