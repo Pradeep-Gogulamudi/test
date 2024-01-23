@@ -23,7 +23,7 @@ spec:
                 - name: MIRROR_SRC
                   valueFrom:
                     secretKeyRef:
-                      name: infra-live-config
+                      name: git-mirror-infra-live
                       key: MIRROR_SRC
                 - name: GIT_MIRROR_BB_TOKEN
                   valueFrom:
@@ -33,7 +33,7 @@ spec:
                 - name: MIRROR_DST
                   valueFrom:
                     secretKeyRef:
-                      name: infra-live-config
+                      name: git-mirror-infra-live
                       key: MIRROR_DST
           restartPolicy: OnFailure
 ---
