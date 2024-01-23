@@ -5,3 +5,5 @@ resources:
   - git-mirrors-gh-token-eso.yaml
   - git-mirrors-bb-token-eso.yaml
   - git-mirror-infra-live-eso.yaml
+  - git-mirror-infra-modules-eso.yaml
+  - git-mirror-k8s-eso.yaml

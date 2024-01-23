@@ -37,44 +37,80 @@ spec:
                       key: MIRROR_DST
           restartPolicy: OnFailure
 ---
-# apiVersion: batch/v1
-# kind: CronJob
-# metadata:
-#   name: git-mirror-infra-modules
-# spec:
-#   schedule: "0 */2 * * *"
-#   concurrencyPolicy: Forbid
-#   successfulJobsHistoryLimit: 1
-#   jobTemplate:
-#     spec:
-#       ttlSecondsAfterFinished: 0
-#       template:
-#         spec:
-#           containers:
-#             - name: gcloud
-#               image: gcr.io/vdxl-mgmt-01/git-mirror:1.0.0
-#               envFrom:
-#                 - secretRef:
-#                     name: git-mirror-secret-infra-modules
-#           restartPolicy: OnFailure
-# ---
-# apiVersion: batch/v1
-# kind: CronJob
-# metadata:
-#   name: git-mirror-k8s
-# spec:
-#   schedule: "30 */1 * * *"
-#   concurrencyPolicy: Forbid
-#   successfulJobsHistoryLimit: 1
-#   jobTemplate:
-#     spec:
-#       ttlSecondsAfterFinished: 0
-#       template:
-#         spec:
-#           containers:
-#             - name: gcloud
-#               image: gcr.io/vdxl-mgmt-01/git-mirror:1.0.0
-#               envFrom:
-#                 - secretRef:
-#                     name: git-mirror-secret-k8s
-#           restartPolicy: OnFailure
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: git-mirror-infra-modules
+spec:
+  schedule: "0 */2 * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  jobTemplate:
+    spec:
+      ttlSecondsAfterFinished: 0
+      template:
+        spec:
+          containers:
+            - name: gcloud
+              image: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-tooling/git-mirror:2.1.0
+              env:
+                - name: GIT_MIRROR_GH_TOKEN
+                  valueFrom:
+                    secretKeyRef:
+                      name: git-mirror-gh-token
+                      key: GIT_MIRROR_GH_TOKEN
+                - name: MIRROR_SRC
+                  valueFrom:
+                    secretKeyRef:
+                      name: git-mirror-infra-modules
+                      key: MIRROR_SRC
+                - name: GIT_MIRROR_BB_TOKEN
+                  valueFrom:
+                    secretKeyRef:
+                      name: git-mirror-bb-token
+                      key: GIT_MIRROR_BB_TOKEN
+                - name: MIRROR_DST
+                  valueFrom:
+                    secretKeyRef:
+                      name: git-mirror-infra-modules
+                      key: MIRROR_DST
+          restartPolicy: OnFailure
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: git-mirror-k8s
+spec:
+  schedule: "30 * * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  jobTemplate:
+    spec:
+      ttlSecondsAfterFinished: 0
+      template:
+        spec:
+          containers:
+            - name: gcloud
+              image: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-tooling/git-mirror:2.1.0
+              env:
+                - name: GIT_MIRROR_GH_TOKEN
+                  valueFrom:
+                    secretKeyRef:
+                      name: git-mirror-gh-token
+                      key: GIT_MIRROR_GH_TOKEN
+                - name: MIRROR_SRC
+                  valueFrom:
+                    secretKeyRef:
+                      name: git-mirror-k8s
+                      key: MIRROR_SRC
+                - name: GIT_MIRROR_BB_TOKEN
+                  valueFrom:
+                    secretKeyRef:
+                      name: git-mirror-bb-token
+                      key: GIT_MIRROR_BB_TOKEN
+                - name: MIRROR_DST
+                  valueFrom:
+                    secretKeyRef:
+                      name: git-mirror-k8s
+                      key: MIRROR_DST
+          restartPolicy: OnFailure
