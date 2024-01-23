@@ -1,22 +1,3 @@
----
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: not-important
-spec:
-  template:
-    spec:
-      containers:
-        - name: drupal
-          volumeMounts:
-            - mountPath: /var/www/html/sites/default/images
-              name: productcmsimages
-      securityContext:
-        fsGroupChangePolicy: "OnRootMismatch"
-      volumes:
-        - name: productcmsimages
-          persistentVolumeClaim:
-            claimName: productcmsimages
 ---            
 apiVersion: apps/v1
 kind: Deployment
