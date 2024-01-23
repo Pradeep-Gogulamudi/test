@@ -9,5 +9,5 @@ spec:
         - name: csql-proxy-pfs
           envFrom:
             - secretRef:
-                name: cms
-                key: CLOUDSQL_PROXY_CONN_ST
+                name: pfs-cms-config
+                key: CLOUDSQL_PROXY_CONN_STR

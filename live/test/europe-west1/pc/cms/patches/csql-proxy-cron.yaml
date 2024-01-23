@@ -9,5 +9,5 @@ spec:
         - name: csql-proxy-cron
           envFrom:
             - secretRef:
-                name: cms
-                key: CLOUDSQL_PROXY_CONN_ST
+                name: csql-cms-config
+                key: CLOUDSQL_PROXY_CONN_STR
