@@ -14,9 +14,27 @@ spec:
           containers:
             - name: gcloud
               image: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-tooling/git-mirror:2.0.0
-              envFrom:
-                - secretRef:
-                    name: git-mirror-infra-live
+              env:
+                - name: GIT_MIRROR_GH_TOKEN
+                  valueFrom:
+                    secretKeyRef:
+                      name: git-mirror-gh-token
+                      key: GIT_MIRROR_GH_TOKEN
+                - name: MIRROR_SRC
+                  valueFrom:
+                    secretKeyRef:
+                      name: infra-live-config
+                      key: MIRROR_SRC
+                - name: GIT_MIRROR_BB_TOKEN
+                  valueFrom:
+                    secretKeyRef:
+                      name: git-mirror-bb-token
+                      key: GIT_MIRROR_BB_TOKEN
+                - name: MIRROR_DST
+                  valueFrom:
+                    secretKeyRef:
+                      name: infra-live-config
+                      key: MIRROR_DST
           restartPolicy: OnFailure
 ---
 # apiVersion: batch/v1

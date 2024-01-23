@@ -2,5 +2,6 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
   - cronjob.yaml
-  - git-mirrors-eso.yaml
+  - git-mirrors-gh-token-eso.yaml
+  - git-mirrors-bb-token-eso.yaml
   - git-mirror-infra-live-eso.yaml
