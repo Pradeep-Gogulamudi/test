@@ -10,6 +10,7 @@ spec:
           volumeMounts:
             - mountPath: /var/www/html/sites/default/images
               name: productcmsimages
+              readOnly: true
       volumes:
         - name: productcmsimages
           persistentVolumeClaim:
