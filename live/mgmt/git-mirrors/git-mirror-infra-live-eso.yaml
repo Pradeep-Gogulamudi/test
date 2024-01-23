@@ -11,10 +11,6 @@ spec:
   target:
     name: git-mirror-infra-live # name of the k8s Secret to be created
     creationPolicy: Owner
-  data:
-    - secretKey: infra-live-config # name of the GCPSM secret key
-      remoteRef:
-        key: MIRROR_SRC
-    - secretKey: infra-live-config # name of the GCPSM secret key
-      remoteRef:
-        key: MIRROR_DST
+  dataFrom:
+    - extract:
+        key: infra-live-config
