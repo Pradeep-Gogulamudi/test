@@ -7,7 +7,7 @@ spec:
   capacity:
     storage: 1Ti
   accessModes:
-    - ReadOnlyMany
+    - ReadWriteMany
   persistentVolumeReclaimPolicy: Retain
   volumeMode: Filesystem
   csi:
@@ -23,8 +23,7 @@ metadata:
   name: productcmsimages
 spec:
   accessModes:
-    - ReadOnlyMany
-  # storageClassName: ""
+    - ReadWriteMany
   storageClassName: ""
   volumeName: productcmsimages
   resources:

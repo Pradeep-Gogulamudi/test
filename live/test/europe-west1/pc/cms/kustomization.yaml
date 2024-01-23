@@ -30,14 +30,15 @@ patches:
   target:
     kind: Deployment
     name: cms-csql-service
-# - path: patches/pv-images-patch-drupal.yaml
-#   target:
-#     kind: Deployment
-#     name: drupal
+- path: patches/pv-images-patch-drupal.yaml
+  target:
+    kind: Deployment
+    name: drupal
 # - path: patches/pv-images-patch-cron.yaml
 #   target:
 #     kind: Deployment
 #     name: cron
+# NOTE: Deploying with different NFS to see if that works
 - path: patches/pv-testfs-patch.yaml
   target:
     kind: Deployment

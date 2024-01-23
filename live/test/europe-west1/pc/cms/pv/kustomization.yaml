@@ -3,5 +3,5 @@ kind: Kustomization
 
 resources:
   - pv.yaml
-  # - pv-images.yaml
+  - pv-images.yaml
   - pv-test-fs.yaml
