@@ -4,32 +4,26 @@ metadata:
   name: cs-documents-service-eso
   namespace: customer-svc
 spec:
-  refreshInterval: 1h # rate SecretManager pulls GCPSM
+  refreshInterval: 10m
   secretStoreRef:
     kind: ClusterSecretStore
     name: cs-secretstore
-    # namespace: external-secrets
   target:
-    name: cs-documents-service-eso # name of the k8s Secret to be created
+    name: cs-documents-service-eso
     creationPolicy: Owner
   data:
     - secretKey: test.json
       remoteRef:
         key: cs-documents-service
-        version: "1"
     - secretKey: db-password
       remoteRef:
         key: db-password
-        version: "1"
     - secretKey: server-ca.pem
       remoteRef:
         key: cs-doc-svc-server-ca-pem
-        version: "1"
     - secretKey: client-cert.pem
       remoteRef:
         key: cs-doc-svc-client-cert-pem
-        version: "1"
     - secretKey: client-key.pem
       remoteRef:
         key: cs-doc-svc-server-key-pem
-        version: "1"
