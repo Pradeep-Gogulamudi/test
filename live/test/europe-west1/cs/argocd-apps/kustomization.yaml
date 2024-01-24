@@ -3,7 +3,6 @@ kind: Kustomization
 nameSuffix: -test-cs-eu1
 
 resources:
-  - external-secrets.yaml
   - cluster.yaml
   - traefik.yaml
   - cert-manager.yaml
