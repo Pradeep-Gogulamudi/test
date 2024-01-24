@@ -3,4 +3,4 @@ kind: Kustomization
 
 resources:
   - pv.yaml
-  - pv-images.yaml
+  # - pv-images.yaml
