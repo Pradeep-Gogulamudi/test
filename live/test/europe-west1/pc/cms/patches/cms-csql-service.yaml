@@ -7,7 +7,9 @@ spec:
     spec:
       containers:
         - name: cms-csql-service
-          envFrom:
-            - secretRef:
-                name: csql-cms-config
-                key: CLOUDSQL_PROXY_CONN_STR
+          env:
+            - name: CLOUDSQL_PROXY_CONN_STR
+              valueFrom:
+                secretKeyRef:
+                  name: csql-cms-config
+                  key: CLOUDSQL_PROXY_CONN_STR
