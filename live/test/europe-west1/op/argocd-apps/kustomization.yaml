@@ -13,7 +13,6 @@ resources:
   - order-processing-test-5.yaml
   - cert-manager.yaml
   - traefik-internal.yaml
-  - external-secrets.yaml
   - rabbitmq.yaml
   - elastic.yaml
   - elastic-operator.yaml
