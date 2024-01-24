@@ -10,5 +10,4 @@ spec:
           envFrom:
             - secretRef:
                 name: csql
-                namespace: order-processing
                 key: CLOUDSQL_PROXY_CONN_ST

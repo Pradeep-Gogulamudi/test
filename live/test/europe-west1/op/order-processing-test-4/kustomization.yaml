@@ -9,6 +9,7 @@ resources:
   - connector
   - listener
   - transformer
+  - secrets
 
 patches:
   - path: patches/sa-patch.yaml
