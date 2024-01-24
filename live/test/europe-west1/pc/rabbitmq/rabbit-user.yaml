@@ -5,26 +5,29 @@ metadata:
   namespace: rabbitmq-system
 spec:
   tags:
-  - administator # available tags are 'management' 'monitoring' 'policymaker' and 'administrator'
+    - administator # available tags are 'management' 'monitoring' 'policymaker' and 'administrator'
   rabbitmqClusterReference:
     name: rabbitmq-instance
   importCredentialsSecret:
     name: rabbitmq-user # name of the secret
 ---
-apiVersion: "kubernetes-client.io/v1"
+apiVersion: external-secrets.io/v1beta1
 kind: ExternalSecret
 metadata:
-  name: rabbitmq-user
+  name: rabbitmq-user-eso
   namespace: rabbitmq-system
 spec:
-  backendType: vault
-  vaultMountPoint: test/pc
-  vaultRole: test-pc-external-secrets
-  kvVersion: 1
+  refreshInterval: 10m
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: pc-secretstore
+  target:
+    name: rabbitmq-user
+    creationPolicy: Owner
   data:
-    - name: username
-      key: secret/product-content/test/rabbitmq
-      property: username
-    - name: password
-      key: secret/product-content/test/rabbitmq
-      property: password
+    - secretKey: username
+      remoteRef:
+        key: rabbitmq-username
+    - secretKey: password
+      remoteRef:
+        key: rabbitmq-password

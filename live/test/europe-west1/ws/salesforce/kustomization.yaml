@@ -7,7 +7,7 @@ resources:
   - vidaxl-testing
   - config
   - ingress
-  - eso-secrets
+  - secrets
 
 commonLabels:
   domain: salesforce
