@@ -4,7 +4,7 @@ metadata:
  name: elasticsearch-pv
 spec:
  capacity:
-   storage: 25Gi
+   storage: 45Gi
  claimRef:
      namespace: default
      name: elasticsearch-pvc
@@ -23,4 +23,4 @@ spec:
     - ReadWriteOnce
   resources:
     requests:
-      storage: 25Gi
+      storage: 45Gi
