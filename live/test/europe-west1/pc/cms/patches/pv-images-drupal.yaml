@@ -9,7 +9,7 @@ spec:
       containers:
         - name: drupal
           volumeMounts:
-            - mountPath: /var/www/html/sites/default/images
+            - mountPath: /mnt
               name: productcmsimages
               # readOnly: true
       # securityContext:
