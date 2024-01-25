@@ -1,4 +1,4 @@
----            
+---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -11,9 +11,6 @@ spec:
           volumeMounts:
             - mountPath: /var/www/html/sites/default/images
               name: productcmsimages
-              readOnly: true
-      securityContext:
-        fsGroupChangePolicy: "OnRootMismatch"
       volumes:
         - name: productcmsimages
           persistentVolumeClaim:
