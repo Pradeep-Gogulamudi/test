@@ -4,12 +4,12 @@ kind: Kustomization
 resources:
 - ../../../../../modules/order-processing-test-5
 - ingress
-- secrets
 - config
 - cron
 - connector
 - listener
 - transformer
+- secrets
 
 patches:
 - path: patches/sa-patch.yaml
@@ -29,7 +29,7 @@ commonLabels:
 images:
 - name: esb
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-op
-  newTag: testing-5-30
+  newTag: testing-5-31
 - name: filebeat
   newName: docker.elastic.co/beats/filebeat
   newTag: 7.14.0

@@ -4,16 +4,14 @@ metadata:
   name: nexus-service-eso
   namespace: customer-svc
 spec:
-  refreshInterval: 1h # rate SecretManager pulls GCPSM
+  refreshInterval: 10m
   secretStoreRef:
     kind: ClusterSecretStore
     name: cs-secretstore
-    # namespace: external-secrets
   target:
-    name: nexus-service-eso # name of the k8s Secret to be created
+    name: nexus-service-eso
     creationPolicy: Owner
   data:
     - secretKey: test.json
       remoteRef:
         key: nexus-service
-        version: "1"
