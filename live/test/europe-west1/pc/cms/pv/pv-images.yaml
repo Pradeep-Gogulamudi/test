@@ -3,11 +3,11 @@ kind: PersistentVolume
 metadata:
   name: productcmsimages
 spec:
-  storageClassName: productcmsimages
+  storageClassName: ""
   capacity:
-    storage: 1Ti
+    storage: 14.5Ti
   accessModes:
-    - ReadWriteMany
+    - ReadOnlyMany
   persistentVolumeReclaimPolicy: Retain
   volumeMode: Filesystem
   csi:
@@ -17,27 +17,15 @@ spec:
       ip: 10.210.185.154
       volume: images
 ---
-kind: PersistentVolumeClaim
 apiVersion: v1
+kind: PersistentVolumeClaim
 metadata:
   name: productcmsimages
 spec:
   accessModes:
-    - ReadWriteMany
-  storageClassName: productcmsimages
+    - ReadOnlyMany
+  storageClassName: ""
   volumeName: productcmsimages
   resources:
     requests:
-      storage: 1Ti
----
-apiVersion: storage.k8s.io/v1
-kind: StorageClass
-metadata:
-  name: productcmsimages
-provisioner: filestore.csi.storage.gke.io
-volumeBindingMode: Immediate
-allowVolumeExpansion: false
-parameters:
-  tier: standard
-  network: "/projects/vdxl-bt-cloud/global/networks/default"
-  connect-mode: PRIVATE_SERVICE_ACCESS
+      storage: 14.5Ti
