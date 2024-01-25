@@ -16,19 +16,19 @@ spec:
     volumeAttributes:
       ip: 10.210.185.154
       volume: images
----
-kind: PersistentVolumeClaim
-apiVersion: v1
-metadata:
-  name: productcmsimages
-spec:
-  accessModes:
-    - ReadOnlyMany
-  storageClassName: ""
-  volumeName: productcmsimages
-  resources:
-    requests:
-      storage: 1Ti
+# ---
+# kind: PersistentVolumeClaim
+# apiVersion: v1
+# metadata:
+#   name: productcmsimages
+# spec:
+#   accessModes:
+#     - ReadOnlyMany
+#   storageClassName: ""
+#   volumeName: productcmsimages
+#   resources:
+#     requests:
+#       storage: 1Ti
 # ---
 # apiVersion: storage.k8s.io/v1
 # kind: StorageClass
