@@ -13,12 +13,6 @@ spec:
   nfs:
     server: 10.210.185.154
     path: "/images"
-  # csi:
-  #   driver: filestore.csi.storage.gke.io
-  #   volumeHandle: "modeInstance/europe-west1-b/images/images"
-  #   volumeAttributes:
-  #     ip: 10.210.185.154
-  #     volume: images
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim

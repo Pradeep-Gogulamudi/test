@@ -9,10 +9,9 @@ spec:
       containers:
         - name: drupal
           volumeMounts:
-            - mountPath: /mnt
+            - mountPath: /var/www/html/sites/default/images
               name: productcmsimages
-      securityContext:
-        fsGroupChangePolicy: "OnRootMismatch"
+              readOnly: true
       volumes:
         - name: productcmsimages
           persistentVolumeClaim:
