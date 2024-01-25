@@ -24,15 +24,26 @@ metadata:
 spec:
   accessModes:
     - ReadOnlyMany
-  storageClassName: ""
+  storageClassName: standard
   volumeName: productcmsimages
   resources:
     requests:
       storage: 1Ti
+---
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: standard
+provisioner: filestore.csi.storage.gke.io
+volumeBindingMode: Immediate
 # ---
 # apiVersion: storage.k8s.io/v1
 # kind: StorageClass
 # metadata:
-#   name: standard
+#   name: filestore-example
 # provisioner: filestore.csi.storage.gke.io
 # volumeBindingMode: Immediate
+# allowVolumeExpansion: true
+# parameters:
+#   tier: standard
+#   network: default
