@@ -12,8 +12,8 @@ spec:
             - mountPath: /var/www/html/sites/default/images
               name: productcmsimages
               readOnly: true
-      securityContext:
-        fsGroupChangePolicy: "OnRootMismatch"
+      # securityContext:
+      #   fsGroupChangePolicy: "OnRootMismatch"
       volumes:
         - name: productcmsimages
           persistentVolumeClaim:
