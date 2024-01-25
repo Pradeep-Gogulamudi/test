@@ -17,33 +17,26 @@ spec:
       ip: 10.210.185.154
       volume: images
 ---
-kind: PersistentVolumeClaim
-apiVersion: v1
-metadata:
-  name: productcmsimages
-spec:
-  accessModes:
-    - ReadOnlyMany
-  storageClassName: productcmsimages
-  volumeName: productcmsimages
-  resources:
-    requests:
-      storage: 1Ti
+# kind: PersistentVolumeClaim
+# apiVersion: v1
+# metadata:
+#   name: productcmsimages
+# spec:
+#   accessModes:
+#     - ReadOnlyMany
+#   storageClassName: productcmsimages
+#   volumeName: productcmsimages
+#   resources:
+#     requests:
+#       storage: 1Ti
 # ---
 # apiVersion: storage.k8s.io/v1
 # kind: StorageClass
 # metadata:
-#   name: standard
+#   name: productcmsimages
 # provisioner: filestore.csi.storage.gke.io
 # volumeBindingMode: Immediate
----
-apiVersion: storage.k8s.io/v1
-kind: StorageClass
-metadata:
-  name: productcmsimages
-provisioner: filestore.csi.storage.gke.io
-volumeBindingMode: Immediate
-allowVolumeExpansion: false
-parameters:
-  tier: standard
-  network: "/projects/vdxl-bt-cloud/global/networks/default"
+# allowVolumeExpansion: false
+# parameters:
+#   tier: standard
+#   network: "/projects/vdxl-bt-cloud/global/networks/default"
