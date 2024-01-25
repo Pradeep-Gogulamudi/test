@@ -11,6 +11,8 @@ spec:
           volumeMounts:
             - mountPath: /mnt
               name: productcmsimages
+      securityContext:
+        fsGroupChangePolicy: "OnRootMismatch"
       volumes:
         - name: productcmsimages
           persistentVolumeClaim:
