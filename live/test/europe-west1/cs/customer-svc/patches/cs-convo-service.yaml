@@ -7,6 +7,9 @@ spec:
     spec:
       containers:
         - name: cs-convo-service
+          securityContext:
+            runAsUser: 0
+            runAsGroup: 0
           volumeMounts:
             - name: config
               mountPath: "/app/config/test.json"
