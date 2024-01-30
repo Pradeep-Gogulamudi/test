@@ -1,7 +1,7 @@
 apiVersion: batch/v1
 kind: CronJob
 metadata:
-  name: daily-amazon-orders-fe
+  name: amazon-daily-orders-fe
   namespace: order-processing
 spec:
   schedule: "0 0 * * *"
@@ -10,7 +10,7 @@ spec:
       template:
         spec:
           containers:
-            - name: daily-amazon-orders-fe
+            - name: amazon-daily-orders-fe
               image: integration-amazon-cron
               command: ["php", "artisan", "amz:orders", "fe"]
               imagePullPolicy: Always
