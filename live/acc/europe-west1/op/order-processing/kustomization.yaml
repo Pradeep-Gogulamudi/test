@@ -19,6 +19,7 @@ resources:
 - esb-focal-transformer
 - cancellation-service
 - error-service
+- mailing-service
 
 patches:
 - path: patches/sa-patch.yaml
