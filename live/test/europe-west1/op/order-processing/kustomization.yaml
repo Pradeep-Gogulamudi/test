@@ -29,7 +29,6 @@ resources:
 - cancellation-service
 - error-service
 - mailing-service
-- integration-amazon
 - auth-service
 #- esb-hash2bucket-clang-complete
 #- esb-hash2bucket-order-complete
@@ -75,10 +74,6 @@ patches:
   target:
     kind: Deployment
     name: monitoring-service
-- path: patches/integration-amazon.yaml
-  target:
-    kind: Deployment
-    name: integration-amazon
 - path: patches/auth-service.yaml
   target:
     kind: Deployment
