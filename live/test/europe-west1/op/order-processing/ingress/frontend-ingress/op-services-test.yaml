@@ -364,23 +364,6 @@ spec:
 apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
-  name: integration-amazon-http
-  namespace: order-processing
-spec:
-  entryPoints:
-    - web
-  routes:
-    - kind: Rule
-      match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/integration-amazon`)
-      middlewares:
-        - name: https-only
-          namespace: default
-        - name: ipwhitelist
-          namespace: default
----
-apiVersion: traefik.containo.us/v1alpha1
-kind: IngressRoute
-metadata:
   name: integration-amazon-https
   namespace: order-processing
 spec:
