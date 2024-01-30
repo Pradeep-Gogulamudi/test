@@ -1,0 +1,88 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels: &labels
+    domain: order-processing
+    app: amazon-order-consumer
+  name: amazon-order-consumer
+  namespace: order-processing
+spec:
+  replicas: 1
+  selector:
+    matchLabels: *labels
+  template:
+    metadata:
+      labels: *labels
+    spec:
+      serviceAccountName: order-processing
+      containers:
+        - image: integration-amazon-cron
+          name: amazon-order-consumer
+          command: ["php", "artisan", "queue:work", "--queue=order-consumer"]
+          env:
+            - name: LOGFORMAT
+              value: json
+          resources:
+            requests:
+              cpu: 150m
+              memory: 256Mi
+            limits:
+              cpu: 0.5
+              memory: 1Gi
+          volumeMounts:
+            - name: server-ca
+              mountPath: /certs/server-ca.pem
+              subPath: server-ca.pem
+            - name: client-cert
+              mountPath: /certs/client-cert.pem
+              subPath: client-cert.pem
+            - name: client-key
+              mountPath: /certs/client-key.pem
+              subPath: client-key.pem
+            - name: config
+              mountPath: "/opt/apps/integration-amazon/.env"
+              subPath: config
+            - mountPath: /opt/apps/integration-amazon/storage/logs
+              name: datalog
+        - name: filebeat
+          command: ["filebeat","-e"]
+          image: filebeat
+          resources:
+            requests:
+              cpu: 150m
+              memory: 256Mi
+          volumeMounts:
+            - name: filebeat
+              mountPath: "/usr/share/filebeat/filebeat.yml"
+              subPath: filebeat
+            - mountPath: /opt/apps/integration-amazon/storage/logs
+              name: datalog
+      volumes:
+        - name: datalog
+          emptyDir: {}
+        - name: filebeat
+          secret:
+            secretName: integration-amazon
+        - name: server-ca
+          secret:
+            secretName: cancellation-service
+            items:
+              - key: server-ca.pem
+                path: server-ca.pem
+        - name: client-cert
+          secret:
+            secretName: cancellation-service
+            items:
+              - key: client-cert.pem
+                path: client-cert.pem
+        - name: client-key
+          secret:
+            secretName: cancellation-service
+            items:
+              - key: client-key.pem
+                path: client-key.pem
+        - name: config
+          secret:
+            secretName: integration-amazon
+      nodeSelector:
+        node_pool: esb

@@ -60,6 +60,61 @@ spec:
               memory: 1Gi
           ports:
             - containerPort: 9000
+          volumeMounts:
+            - name: config
+              mountPath: "/opt/apps/integration-amazon/.env"
+              subPath: config
+            - mountPath: /opt/apps/integration-amazon/storage/logs
+              name: varwwwdatalog
+            - name: server-ca
+              mountPath: /certs/server-ca.pem
+              subPath: server-ca.pem
+            - name: client-cert
+              mountPath: /certs/client-cert.pem
+              subPath: client-cert.pem
+            - name: client-key
+              mountPath: /certs/client-key.pem
+              subPath: client-key.pem
+        - name: filebeat
+          command: ["filebeat","-e"]
+          image: filebeat
+          resources:
+            requests:
+              cpu: 150m
+              memory: 256Mi
+          volumeMounts:
+            - name: filebeat
+              mountPath: "/usr/share/filebeat/filebeat.yml"
+              subPath: filebeat
+            - mountPath: /opt/apps/mailing-service/storage/logs
+              name: varwwwdatalog
+      volumes:
+        - name: varwwwdatalog
+          emptyDir: {}
+        - name: filebeat
+          secret:
+            secretName: integration-amazon
+        - name: config
+          secret:
+            secretName: integration-amazon
+        - name: server-ca
+          secret:
+            secretName: cancellation-service
+            items:
+              - key: server-ca.pem
+                path: server-ca.pem
+        - name: client-cert
+          secret:
+            secretName: cancellation-service
+            items:
+              - key: client-cert.pem
+                path: client-cert.pem
+        - name: client-key
+          secret:
+            secretName: cancellation-service
+            items:
+              - key: client-key.pem
+                path: client-key.pem
       #          livenessProbe:
       #            httpGet:
       #              port: 3000
