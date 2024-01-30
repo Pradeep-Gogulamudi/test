@@ -3,7 +3,7 @@ kind: Deployment
 metadata:
   labels: &labels
     domain: order-processing
-    app: integration-amazon
+    app: integration-amazon-fpm
   name: integration-amazon
   namespace: order-processing
 spec:

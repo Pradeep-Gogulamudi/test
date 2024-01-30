@@ -14,4 +14,4 @@ spec:
       targetPort: 80
   selector:
     domain: order-processing
-    app: integration-amazon
+    app: integration-amazon-fpm
