@@ -1,7 +1,7 @@
 apiVersion: batch/v1
 kind: CronJob
 metadata:
-  name: amazon-items
+  name: amazon-customers
   namespace: order-processing
 spec:
   schedule: "*/10 * * * *"
