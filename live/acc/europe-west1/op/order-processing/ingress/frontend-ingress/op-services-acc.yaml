@@ -451,3 +451,37 @@ spec:
     regex: ^/mailing-service/(.*)
     replacement: /$1
 ---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: integration-amazon-https
+  namespace: order-processing
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - kind: Rule
+      match: Host(`op-services-acc.vidaxl.org`) && PathPrefix(`/amazon`)
+      middlewares:
+        - name: integration-amazon-rewrite
+        - name: ipwhitelist
+          namespace: default
+      namespace: order-processing
+      services:
+        - name: integration-amazon
+          passHostHeader: true
+          port: 80
+      secretName: op-services-cert
+      options:
+        name: tls13
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: integration-amazon-rewrite
+  namespace: order-processing
+spec:
+  replacePathRegex:
+    regex: ^/amazon/(.*)
+    replacement: /$1
+---

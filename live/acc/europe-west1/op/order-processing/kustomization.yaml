@@ -20,6 +20,7 @@ resources:
 - cancellation-service
 - error-service
 - mailing-service
+- integration-amazon
 
 patches:
 - path: patches/sa-patch.yaml
