@@ -91,7 +91,7 @@ spec:
         spec:
           containers:
             - name: gcloud
-              image: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-tooling/git-mirror:2.2.0
+              image: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-tooling/git-mirror:2.3.0
               env:
                 - name: GIT_MIRROR_GH_TOKEN
                   valueFrom:
