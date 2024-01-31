@@ -3,7 +3,7 @@ kind: Kustomization
 nameSuffix: -acc-cs-eu1
 
 resources:
-  - external-secrets.yaml
+  - eso-secrets.yaml
   - cluster.yaml
   - traefik.yaml
   - cert-manager.yaml
