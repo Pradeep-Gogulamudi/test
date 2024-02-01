@@ -1,0 +1,13 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: not-important
+spec:
+  template:
+    spec:
+      containers:
+        - name: product-attributes-service
+          resources:
+            requests:
+              cpu: 300m
+              memory: 512Mi
