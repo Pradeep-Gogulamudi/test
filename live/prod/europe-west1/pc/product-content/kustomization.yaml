@@ -37,7 +37,7 @@ patches:
   target:
     kind: Deployment
     name: product-attributes-service
-- path: patches/products-service.yaml
+- path: patches/productsup-service.yaml
   target:
     kind: Deployment
     name: productsup-service
