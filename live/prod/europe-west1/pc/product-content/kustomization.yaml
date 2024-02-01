@@ -29,6 +29,18 @@ patches:
   target:
     kind: Deployment
     name: csql-proxy-ms
+- path: patches/couchbase-service.yaml
+  target:
+    kind: Deployment
+    name: couchbase-service
+- path: patches/product-attributes-service.yaml
+  target:
+    kind: Deployment
+    name: product-attributes-service
+- path: patches/products-service.yaml
+  target:
+    kind: Deployment
+    name: productsup-service
 
 commonLabels:
   domain: product-content
