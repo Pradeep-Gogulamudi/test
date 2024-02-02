@@ -33,7 +33,7 @@ patches:
   target:
     kind: Deployment
     name: couchbase-service
-- path: patches/couchbase-service.yaml
+- path: patches/couchbase-service-hpa.yaml
   target:
     kind: HorizontalPodAutoscaler
     name: couchbase-service
