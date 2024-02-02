@@ -881,3 +881,54 @@ spec:
     regex: ^/user-data-couchbase-service/(.*)
     replacement: /$1
 ---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: elasticsearch-vidaxl-net-http
+  namespace: customer-svc
+spec:
+  entryPoints:
+    - web
+  routes:
+    - kind: Rule
+      match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/elasticsearch`)
+      middlewares:
+        - name: https-only
+          namespace: default
+        - name: ipwhitelist
+          namespace: default
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: elasticsearch-vidaxl-net-https
+  namespace: customer-svc
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - kind: Rule
+      match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/elasticsearch`)
+      middlewares:
+        - name: elasticsearch-vidaxl-net-rewrite
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: elasticsearch
+          passHostHeader: true
+          port: 9200
+  tls:
+    secretName: customer-services-vidaxl-net-cert
+    options:
+      name: tls13
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: elasticsearch-vidaxl-net-rewrite
+  namespace: customer-svc
+spec:
+  replacePathRegex:
+    regex: ^/elasticsearch/(.*)
+    replacement: /$1
+---
