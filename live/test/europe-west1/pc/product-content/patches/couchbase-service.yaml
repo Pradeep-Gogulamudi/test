@@ -12,11 +12,3 @@ spec:
             requests:
               cpu: 700m
               memory: 4Gi
----
-apiVersion: autoscaling/v2
-kind: HorizontalPodAutoscaler
-metadata:
-  name: not-important
-spec:
-  maxReplicas: 24
-  minReplicas: 5
