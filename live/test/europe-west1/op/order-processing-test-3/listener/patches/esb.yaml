@@ -21,6 +21,9 @@ spec:
         - name: filebeat
           command: ["filebeat","-e"]
           image: filebeat
+          env:
+            - name: HOSTNAME
+              value: test-3
           resources:
             requests:
               cpu: 150m
