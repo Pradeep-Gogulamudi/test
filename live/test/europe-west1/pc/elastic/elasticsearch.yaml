@@ -71,11 +71,11 @@ spec:
             - name: elasticsearch
               env:
                 - name: ES_JAVA_OPTS
-                  value: -Xms2g -Xmx8g
+                  value: -Xms6g -Xmx6g
               resources:
                 requests:
                   cpu: 2
                   memory: 4Gi
                 limits:
                   cpu: 2
-                  memory: 4Gi
+                  memory: 6Gi
