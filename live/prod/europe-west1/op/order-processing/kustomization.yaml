@@ -74,8 +74,8 @@ commonLabels:
   region: europe-west1
 images:
 - name: caddy-invoice-service
-  newName: gcr.io/vdxl-mgmt-01/caddy-invoice-service
-  newTag: ce91659e8588ef3948eca12464a5720d18ffe3ab
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/caddy-invoice-service
+  newTag: 67f1771a48841c9f259750db2f3fba8312bff149
 - name: esb
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-op
   newTag: prod-49
@@ -99,7 +99,7 @@ images:
   newTag: main-4
 - name: php-invoice-service
   newName: gcr.io/vdxl-mgmt-01/php-invoice-service
-  newTag: ce91659e8588ef3948eca12464a5720d18ffe3ab
+  newTag: 67f1771a48841c9f259750db2f3fba8312bff149
 - name: sales-offices-service
   newName: gcr.io/vdxl-mgmt-01/sales-offices-service
   newTag: c8d8212cef2c74949f356bddca1c55e22346dde3
