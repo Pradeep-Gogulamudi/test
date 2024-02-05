@@ -77,8 +77,8 @@ images:
   newName: gcr.io/vdxl-mgmt-01/caddy-invoice-service
   newTag: ce91659e8588ef3948eca12464a5720d18ffe3ab
 - name: esb
-  newName: gcr.io/vdxl-mgmt-01/esb-op
-  newTag: prod-47
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-op
+  newTag: prod-49
 - name: esb-data-scrambler
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-data-scrambler
   newTag: main-16
