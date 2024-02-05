@@ -47,7 +47,7 @@ spec:
                   cpu: 2
                   memory: 4Gi
     - name: prod-data
-      count: 3
+      count: 4
       volumeClaimTemplates:
         - metadata:
             name: elasticsearch-data # Do not change this name unless you set up a volume mount for the data path.
