@@ -22,6 +22,9 @@ spec:
         - name: filebeat
           command: ["filebeat","-e"]
           image: filebeat
+          env:
+            - name: HOSTNAME
+              value: cron-test-5
           resources:
             requests:
               cpu: 150m
