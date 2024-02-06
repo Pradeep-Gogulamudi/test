@@ -127,10 +127,10 @@ images:
   newTag: 3660b9bcf5432f1ab67bd04934147d211771a33d
 - name: cs-convo-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-convo-service
-  newTag: 0a2dcefd548e6558870057be270357ed6164a0b4
+  newTag: ffe2f1a775254f79bf22868124f1ac7c13442b27
 - name: cs-documents-search-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-documents-search-service
-  newTag: f96c8356245bfab673b0e23bca4aa829ac6e8143
+  newTag: 4255e134966fc5572da57cd52dd1f716f9d2f985
 - name: cs-documents-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-documents-service
   newTag: f78bc3e2e48a9d3703d0fd408a41a2473b784a25
@@ -151,7 +151,7 @@ images:
   newTag: v0.1
 - name: fps-order-sync-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/fps-order-sync-service
-  newTag: ff6cbebe3a6faa7ed895722c0bacbd88bd6cec86
+  newTag: dea79255328d776a7b4244afb42dfbe83e614eaf
 - name: gce-proxy
   newName: gcr.io/cloudsql-docker/gce-proxy
   newTag: 1.18.0
@@ -172,7 +172,7 @@ images:
   newTag: test-64b624dbdf8284af18432eba2098ac99b47c4fa3
 - name: nexus-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/nexus-service
-  newTag: 235cbfd21d92604436aec558b9c7ee626aac27c5
+  newTag: 77da0cde408e7eb69cd179b3c6fe4d69fe101735
 - name: order-search-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/order-search-api-service
   newTag: 0eaeb1bf6c0aad3939f6e1824a8311a3e6809fe2
