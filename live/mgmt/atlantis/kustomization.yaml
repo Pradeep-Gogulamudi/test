@@ -10,7 +10,7 @@ configMapGenerator:
   - name: atlantis-cm
     namespace: atlantis
     literals:
-      - ATLANTIS_REPO_WHITELIST="github.com/Cloud-Technology-Solutions/*"
+      - ATLANTIS_REPO_ALLOWLIST="github.com/Cloud-Technology-Solutions/*"
       - ATLANTIS_LOG_LEVEL="info"
       - ATLANTIS_PORT="4141"
       - ATLANTIS_ATLANTIS_URL="https://atlantis.vidaxl.beer/"
