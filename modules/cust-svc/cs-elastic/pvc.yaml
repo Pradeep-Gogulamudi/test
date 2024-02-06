@@ -9,7 +9,7 @@ spec:
      namespace: default
      name: elasticsearch-pvc
  accessModes:
-   - ReadWriteMany
+   - ReadWriteOnce
  persistentVolumeReclaimPolicy: Retain
  hostPath:
    path: /usr/share/elasticsearch/data
@@ -20,7 +20,7 @@ metadata:
   name: elasticsearch-pvc
 spec:
   accessModes:
-    - ReadWriteMany
+    - ReadWriteOnce
   resources:
     requests:
       storage: 15Gi
