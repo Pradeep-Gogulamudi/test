@@ -6,6 +6,7 @@ resources:
   - elasticsearch.yaml
   - secrets
   - ingress.yaml
+  - kibana.yaml
 
 commonLabels:
   domain: order-processing

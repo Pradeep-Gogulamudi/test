@@ -12,6 +12,7 @@ resources:
   - rabbitmq.yaml
   - elastic-operator.yaml
   - elastic.yaml
+  - fluentd.yaml
 
 patches:
   - target:
