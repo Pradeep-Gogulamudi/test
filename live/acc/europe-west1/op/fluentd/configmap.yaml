@@ -53,7 +53,7 @@ data:
 #       @type regexp
 #       expression ^(?<time>\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}.[^Z]*Z)\s(?<stream>[^\s]+)\s(?<character>[^\s])\s(?<message>.*)$
 #      </parse>
-#    </source>
+    </source>
 #
 #    <filter kubernetes.**>
 #      @type kubernetes_metadata
