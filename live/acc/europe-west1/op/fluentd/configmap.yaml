@@ -43,9 +43,9 @@ data:
       @type tail
       read_from_head true
       tag kubernetes.*
-      path /var/log/containers/*.log
+      path /var/log/pods/*.log
       pos_file /var/log/fluentd-containers.log.pos
-      exclude_path ["/var/log/containers/fluent*"]
+      exclude_path ["/var/log/pods/fluent*"]
       <parse>
         @type kubernetes
         @type "#{ENV['FLUENT_CONTAINER_TAIL_PARSER_TYPE'] || 'json'}"
