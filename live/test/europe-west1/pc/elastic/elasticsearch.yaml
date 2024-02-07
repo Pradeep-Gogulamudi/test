@@ -47,7 +47,7 @@ spec:
                   cpu: 2
                   memory: 4Gi
     - name: test-data
-      count: 3
+      count: 2
       volumeClaimTemplates:
         - metadata:
             name: elasticsearch-data # Do not change this name unless you set up a volume mount for the data path.
@@ -71,11 +71,11 @@ spec:
             - name: elasticsearch
               env:
                 - name: ES_JAVA_OPTS
-                  value: -Xms4g -Xmx4g
+                  value: -Xms2g -Xmx2g
               resources:
                 requests:
-                  cpu: 2
+                  cpu: 1
                   memory: 4Gi
                 limits:
                   cpu: 2
-                  memory: 6Gi
+                  memory: 4Gi
