@@ -4,6 +4,7 @@ metadata:
   name: amazon-make-ready
   namespace: order-processing
 spec:
+  concurrencyPolicy: Forbid
   schedule: "*/1 * * * *"
   jobTemplate:
     spec:
