@@ -4,6 +4,7 @@ metadata:
   name: amazon-customers
   namespace: order-processing
 spec:
+  concurrencyPolicy: Forbid
   schedule: "*/10 * * * *"
   jobTemplate:
     spec:
