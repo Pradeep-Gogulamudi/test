@@ -44,15 +44,6 @@ data:
       path /var/log/pods/order-processing*/*/*.log
       pos_file /var/log/fluentd-containers.log.pos
       exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/order-processing*/filebeat*"]
-#      <parse>
-#        @type kubernetes
-#        @type "#{ENV['FLUENT_CONTAINER_TAIL_PARSER_TYPE'] || 'json'}"
-#        time_format "%Y-%m-%dT%H:%M:%S.%NZ"
-#      </parse>
-#      <parse>
-#       @type regexp
-#       expression ^(?<time>\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}.[^Z]*Z)\s(?<stream>[^\s]+)\s(?<character>[^\s])\s(?<message>.*)$
-#      </parse>
     </source>
 #
 #    <filter kubernetes.**>
@@ -79,4 +70,5 @@ data:
       index_name acc-logs
       type_name fluentd
       include_timestamp true
+<<<<<<< HEAD
     </match>
