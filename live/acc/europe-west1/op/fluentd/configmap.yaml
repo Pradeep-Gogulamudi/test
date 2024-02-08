@@ -70,8 +70,8 @@ data:
   elastic-fluent.conf: |-
     <match **>
       @type elasticsearch
-      host "{ENV['FLUENT_ELASTICSEARCH_HOST'] || 'elasticsearch.elastic-kibana'}"
-      port "{ENV['FLUENT_ELASTICSEARCH_PORT'] || '9200'}"
+      host op-elastic-es-http.elastic.svc.cluster.local
+      port 9200
       index_name amazon-logs
       type_name fluentd
       include_timestamp true
