@@ -21,6 +21,7 @@ resources:
 - error-service
 - mailing-service
 - integration-amazon
+- pvc.yaml
 
 patches:
 - path: patches/sa-patch.yaml
