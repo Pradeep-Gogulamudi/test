@@ -6,6 +6,7 @@ resources:
   - ingest-access.yaml
   - firestore-backups.yaml
   - chatbot-service
+  - elasticsearch-db-service
   - gdpr-service
   - jira-service
   - nexus-portal

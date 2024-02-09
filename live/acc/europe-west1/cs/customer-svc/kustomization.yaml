@@ -96,6 +96,10 @@ patches:
   target:
     kind: Deployment
     name: cs-documents-service
+- path: patches/elasticsearch-db-service.yaml
+  target:
+    kind: Deployment
+    name: elasticsearch-db-service
 
 commonLabels:
   domain: customer-svc
