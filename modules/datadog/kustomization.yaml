@@ -9,7 +9,7 @@ helmCharts:
   - name: datadog-operator
     includeCRDs: true
     repo: https://helm.datadoghq.com
-    version: 1.3.0
+    version: 1.4.1
     namespace: datadog
     releaseName: dd-operator
     valuesFile: dd-operator-values.yaml
