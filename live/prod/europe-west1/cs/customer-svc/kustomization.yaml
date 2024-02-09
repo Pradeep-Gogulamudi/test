@@ -126,6 +126,9 @@ images:
 - name: cs-tracking-api-service
   newName: gcr.io/vdxl-mgmt-01/cs-tracking-api-service
   newTag: 91f3f53f78f180bf434bd7cfcd17ca4a45a670de
+- name: elasticsearch-db-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/elasticsearch-db-service
+  newTag: 28e6acb51fdaf573b76bb4971cd0f54f993f2c93
 - name: es-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/es-api-service
   newTag: 48a58b0771a9483c1dcf3b943bb6f5155944ce95
