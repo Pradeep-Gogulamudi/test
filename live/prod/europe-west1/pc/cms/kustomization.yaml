@@ -5,7 +5,6 @@ resources:
 - ../../../../../modules/product-content-cms
 # - ../../../../../modules/product-content-tools/logstash-cms
 - secrets
-- pv.yaml
 - ingress
 
 patches:
