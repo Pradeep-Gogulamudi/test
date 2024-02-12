@@ -45,6 +45,10 @@ patches:
   target:
     kind: Deployment
     name: productsup-service
+- path: patches/image-api.yaml
+  target:
+    kind: Deployment
+    name: image-api
 
 commonLabels:
   domain: product-content
