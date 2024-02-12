@@ -10,9 +10,9 @@ spec:
         - name: cron
           volumeMounts:
             - mountPath: /var/www/html/sites/default/files
-              name: productcmsimages
+              name: productcmsfiles
               readOnly: true
       volumes:
-        - name: productcmsimages
+        - name: productcmsfiles
           persistentVolumeClaim:
-            claimName: productcmsimages
+            claimName: productcmsfiles
