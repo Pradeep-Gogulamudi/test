@@ -4,8 +4,9 @@ kind: Kustomization
 resources:
 - ../../../../../modules/product-content-cms
 # - ../../../../../modules/product-content-tools/logstash-cms
-- secrets
 - ingress
+- pv
+- secrets
 
 patches:
 - path: patches/sa-patch.yaml
@@ -20,10 +21,18 @@ patches:
   target:
     kind: Deployment
     name: csql-proxy-cron
-- path: patches/logstash-cms.yaml
+# - path: patches/logstash-cms.yaml
+#   target:
+#     kind: Deployment
+#     name: logstash-cms
+- path: patches/pv-images-drupal.yaml
   target:
     kind: Deployment
-    name: logstash-cms
+    name: drupal
+- path: patches/pv-images-cron.yaml
+  target:
+    kind: Deployment
+    name: cron
 
 commonLabels:
   domain: product-content
