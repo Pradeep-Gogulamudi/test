@@ -9,5 +9,5 @@ spec:
         - name: image-api
           resources:
             requests:
-              cpu: 300m
+              cpu: 350m
               memory: 512Mi
