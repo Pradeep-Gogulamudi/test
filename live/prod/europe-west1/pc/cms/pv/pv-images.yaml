@@ -8,7 +8,7 @@ spec:
   capacity:
     storage: 14.5Ti
   accessModes:
-    - ReadOnlyMany
+    - ReadWriteMany
   persistentVolumeReclaimPolicy: Retain
   volumeMode: Filesystem
   nfs:
@@ -21,7 +21,7 @@ metadata:
   name: productcmsfiles
 spec:
   accessModes:
-    - ReadOnlyMany
+    - ReadWriteMany
   storageClassName: ""
   volumeName: productcmsfiles
   resources:
