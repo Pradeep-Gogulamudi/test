@@ -49,6 +49,10 @@ patches:
   target:
     kind: Deployment
     name: image-api
+- path: patches/middleman-service.yaml
+  target:
+    kind: Deployment
+    name: middleman-service
 
 commonLabels:
   domain: product-content
