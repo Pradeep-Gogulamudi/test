@@ -5,7 +5,7 @@ resources:
 - ../../../../../modules/product-content-cms
 - ../../../../../modules/product-content-tools/logstash-cms
 - ingress
-- pv
+# - pv
 - secrets
 
 patches:
@@ -25,14 +25,14 @@ patches:
   target:
     kind: Deployment
     name: logstash-cms
-- path: patches/pv-images-drupal.yaml
-  target:
-    kind: Deployment
-    name: drupal
-- path: patches/pv-images-cron.yaml
-  target:
-    kind: Deployment
-    name: cron
+# - path: patches/pv-images-drupal.yaml
+#   target:
+#     kind: Deployment
+#     name: drupal
+# - path: patches/pv-images-cron.yaml
+#   target:
+#     kind: Deployment
+#     name: cron
 
 commonLabels:
   domain: product-content
