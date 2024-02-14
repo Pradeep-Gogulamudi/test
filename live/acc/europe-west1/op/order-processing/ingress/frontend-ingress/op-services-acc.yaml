@@ -485,3 +485,37 @@ spec:
     regex: ^/amazon/(.*)
     replacement: /$1
 ---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: kibana-https
+  namespace: elastic
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - kind: Rule
+      match: Host(`op-services-acc.vidaxl.org`) && PathPrefix(`/kibana`)
+      middlewares:
+        - name: kibana-rewrite
+        - name: ipwhitelist
+          namespace: default
+      namespace: order-processing
+      services:
+        - name: kibana
+          passHostHeader: true
+          port: 5601
+      secretName: op-services-cert
+      options:
+        name: tls13
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: kibana-rewrite
+  namespace: elastic
+spec:
+  replacePathRegex:
+    regex: ^/kibana/(.*)
+    replacement: /$1
+---
