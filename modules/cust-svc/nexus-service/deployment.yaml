@@ -4,6 +4,10 @@ metadata:
   labels: &labels
     domain: customer-svc
     app: nexus-service
+    tags.datadoghq.com/env: prod
+    tags.datadoghq.com/service: nexus-service
+    tags.datadoghq.com/version: 1.0.0
+    tags.datadoghq.com/url: http://10.249.166.70:8126
   name: nexus-service
   namespace: customer-svc
 spec:
@@ -29,6 +33,22 @@ spec:
                 configMapKeyRef:
                   name: env-cm
                   key: NODE_ENV
+            - name: DD_ENV
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.labels['tags.datadoghq.com/env']
+            - name: DD_SERVICE
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.labels['tags.datadoghq.com/service']
+            - name: DD_VERSION
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.labels['tags.datadoghq.com/version']
+            - name: DD_URL
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.labels['tags.datadoghq.com/url']
           livenessProbe:
             httpGet:
               port: 3000
