@@ -118,13 +118,13 @@ images:
   newTag: fc4225361fa9ce21242dfb019c8aa0426d73593e
 - name: cs-documents-search-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-documents-search-service
-  newTag: 95b3b7b7168e27fec84228ca5a1efcb2a50a46ff
+  newTag: 1d7a0529121f638fe48088a50fd9bebde39ac16c
 - name: cs-documents-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-documents-service
   newTag: 8b54e0134c6f42f8c554756ff551ea0e2ca64c7e
 - name: elasticsearch-db-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/elasticsearch-db-service
-  newTag: 797e2006f4ed47d81fd50a3a466e15225f56f022
+  newTag: 49e97caffce55d93c38732cdcf8c1151c3c09ef8
 - name: es-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/es-api-service
   newTag: 5a9349c6f7ceeacadd73733532db25a6be10fc67

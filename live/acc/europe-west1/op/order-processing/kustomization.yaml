@@ -21,7 +21,6 @@ resources:
 - error-service
 - mailing-service
 - integration-amazon
-- pvc.yaml
 
 patches:
 - path: patches/sa-patch.yaml
@@ -74,7 +73,7 @@ images:
   newTag: acc-1
 - name: esb
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-op
-  newTag: acc-113
+  newTag: acc-115
 - name: esb-data-scrambler
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-data-scrambler
   newTag: acc-3
