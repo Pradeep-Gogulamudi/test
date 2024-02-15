@@ -10,6 +10,7 @@ resources:
   - customer-svc.yaml
   - couchbase.yaml
   - eso-secrets.yaml
+  - datadog.yaml
 
 patches:
   - target:
