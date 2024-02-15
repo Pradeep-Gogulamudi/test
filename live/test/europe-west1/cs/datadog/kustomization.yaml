@@ -6,7 +6,7 @@ resources:
   - secrets.yaml
 
 commonLabels:
-  env: prod
+  env: test
   region: europe-west1
 
 helmCharts:
