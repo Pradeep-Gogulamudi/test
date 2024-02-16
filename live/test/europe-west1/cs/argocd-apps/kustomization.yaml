@@ -6,7 +6,6 @@ resources:
   - cluster.yaml
   - traefik.yaml
   - cert-manager.yaml
-  - traefik-internal.yaml
   - customer-svc.yaml
   - couchbase.yaml
   - eso-secrets.yaml
