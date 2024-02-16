@@ -13,7 +13,6 @@ resources:
   - product-content.yaml
   - rabbitmq.yaml
   - traefik.yaml
-  - traefik-internal.yaml
 
 patches:
   - target:
