@@ -14,6 +14,7 @@ resources:
 - listener-02
 - transformer-01
 - transformer-02
+- phinx
 - pv.yaml
 
 patches:
