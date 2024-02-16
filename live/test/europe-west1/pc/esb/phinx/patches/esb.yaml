@@ -16,6 +16,17 @@ spec:
               name: LOGFILE
             - name: STACK_ENV
               value: test
+            - name: PHINX_DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: esb-env-config
+                  key: PHINX_DB_PASSWORD
+            - name: PHINX_DB_USER
+              valueFrom:
+                secretKeyRef:
+                  name: esb-env-config
+                  key: PHINX_DB_USER
+
           volumeMounts:
             - mountPath: /var/www/data/log
               name: varwwwdatalog
