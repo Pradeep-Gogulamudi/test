@@ -13,10 +13,10 @@ spec:
             - name: DB_PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: esb-env-config
+                  name: esb-env-eso
                   key: PHINX_DB_PASSWORD
             - name: DB_USER
               valueFrom:
                 secretKeyRef:
-                  name: esb-env-config
+                  name: esb-env-eso
                   key: PHINX_DB_USER
