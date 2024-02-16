@@ -10,12 +10,12 @@ spec:
           env:
             - name: LOGFORMAT
               value: json
-            - name: PHINX_DB_PASSWORD
+            - name: DB_PASSWORD
               valueFrom:
                 secretKeyRef:
                   name: esb-env-config
                   key: PHINX_DB_PASSWORD
-            - name: PHINX_DB_USER
+            - name: DB_USER
               valueFrom:
                 secretKeyRef:
                   name: esb-env-config
