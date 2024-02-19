@@ -1,5 +1,5 @@
 apiVersion: apps/v1
-kind: Deployment
+kind: Job
 metadata:
   name: not-important
 spec:
@@ -26,6 +26,14 @@ spec:
                 secretKeyRef:
                   name: esb-env-config
                   key: PHINX_DB_USER
+          # Temp fix until we move all load to the connectors
+          resources:
+            requests:
+              cpu: 300m
+              memory: 1Gi
+            limits:
+              cpu: 2
+              memory: 2Gi
           volumeMounts:
             - mountPath: /var/www/data/log
               name: varwwwdatalog

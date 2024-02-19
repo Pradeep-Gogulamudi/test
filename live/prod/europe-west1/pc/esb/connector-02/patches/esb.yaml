@@ -16,6 +16,13 @@ spec:
               value: esb-connector-02
             - name: STACK_ENV
               value: prod
+          resources:
+            requests:
+              cpu: 300m
+              memory: 512Mi
+            limits:
+              cpu: 2
+              memory: 8Gi
           livenessProbe:
             $patch: replace
             httpGet:
