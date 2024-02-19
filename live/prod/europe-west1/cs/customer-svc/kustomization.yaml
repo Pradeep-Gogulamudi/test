@@ -140,7 +140,7 @@ images:
   newTag: ebc44b2e8c5655c86d87bdf6563b09cf9eea0502
 - name: gdpr-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/gdpr-service
-  newTag: 49b0d7c39175a00233af58fec35cbe4e9f25851a
+  newTag: 34e5648e1281cc846944557f7d6186ec5053adde
 - name: jira-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/jira-service
   newTag: bf88c35570feaf42c1799fe5be1f37d192cc8765
