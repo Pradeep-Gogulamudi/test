@@ -32,7 +32,7 @@ spec:
               configMapKeyRef:
                 name: env-cm
                 key: NODE_ENV
-	  - name: DD_ENV
+	        - name: DD_ENV
             valueFrom:
               fieldRef:
                 fieldPath: metadata.labels['tags.datadoghq.com/env']
