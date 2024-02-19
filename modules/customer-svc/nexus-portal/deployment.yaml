@@ -4,6 +4,9 @@ metadata:
   labels: &labels
     domain: customer-svc
     app: nexus-portal
+    tags.datadoghq.com/env: test
+    tags.datadoghq.com/service: nexus-portal
+    tags.datadoghq.com/version: 1.0.0
   name: nexus-portal
   namespace: customer-svc
 spec:
@@ -32,6 +35,22 @@ spec:
                 configMapKeyRef:
                   name: env-cm
                   key: NODE_ENV
+            - name: DD_ENV
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.labels['tags.datadoghq.com/env']
+            - name: DD_SERVICE
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.labels['tags.datadoghq.com/service']
+            - name: DD_VERSION
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.labels['tags.datadoghq.com/version']
+            - name: DD_AGENT_HOST
+              valueFrom:
+                fieldRef:
+                  fieldPath: status.hostIP
       nodeSelector:
         domain: customer-svc
       tolerations:
