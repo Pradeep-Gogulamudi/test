@@ -6,7 +6,7 @@ metadata:
     app: jira-service
     tags.datadoghq.com/env: prod
     tags.datadoghq.com/service: jira-service
-    tags.datadoghq.com/version: 1.0.0
+    tags.datadoghq.com/version: "1.0.0"
   name: jira-service
   namespace: customer-svc
 spec:
