@@ -21,6 +21,7 @@ resources:
 - error-service
 - mailing-service
 - integration-amazon
+- satis
 
 patches:
 - path: patches/sa-patch.yaml
