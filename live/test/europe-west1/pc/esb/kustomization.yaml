@@ -6,7 +6,7 @@ resources:
 - ingress
 - secrets
 - connector
-- esb-gui
+- gui
 - config
 - cron-01
 - cron-02
