@@ -107,15 +107,15 @@ deployment:
 
 # -- Pod disruption budget
 podDisruptionBudget:
-  enabled: true
-  maxUnavailable: 1
+  enabled: false
+  # maxUnavailable: 1
   # maxUnavailable: 33%
   # minAvailable: 0
   # minAvailable: 25%
 
 # -- Create a default IngressClass for Traefik
 ingressClass:
-  enabled: true
+  enabled: false
   isDefaultClass: true
   # name: my-custom-class
 
@@ -151,23 +151,19 @@ experimental:
 ingressRoute:
   dashboard:
     # -- Create an IngressRoute for the dashboard
-    enabled: true
+    enabled: false
     # -- Additional ingressRoute annotations (e.g. for kubernetes.io/ingress.class)
     annotations: {}
     # -- Additional ingressRoute labels (e.g. for filtering IngressRoute by custom labels)
     labels: {}
     # -- The router match rule used for the dashboard ingressRoute
-    matchRule: Host(`traefik-ws-test.vidaxl.beer`) && PathPrefix(`/`)
+    matchRule: {}
     # -- Specify the allowed entrypoints to use for the dashboard ingress route, (e.g. traefik, web, websecure).
     # By default, it's using traefik entrypoint, which is not exposed.
     # /!\ Do not expose your dashboard without any protection over the internet /!\
-    entryPoints: ["web"]
+    entryPoints: []
     # -- Additional ingressRoute middlewares (e.g. for authentication)
-    middlewares:
-      - name: traefik-dash-auth
-        namespace: kube-system
-      - name: https-only
-        namespace: default
+    middlewares: []
     # -- TLS options (e.g. secret containing certificate)
     tls: {}
   healthcheck:
