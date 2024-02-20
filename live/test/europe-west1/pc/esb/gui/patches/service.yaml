@@ -9,7 +9,7 @@ metadata:
 spec:
   type: NodePort
   ports:
-    - name: esb
+    - name: esb-gui
       port: 81
       targetPort: 80
   selector:
