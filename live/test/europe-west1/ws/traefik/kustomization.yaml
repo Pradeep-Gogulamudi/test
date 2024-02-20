@@ -12,20 +12,20 @@ helmCharts:
     repo: https://traefik.github.io/charts
     version: 26.0.0
     namespace: kube-system
-    releaseName: traefik
+    releaseName: traefik-ingress-controller
     valuesFile: traefik-values.yaml
 
 patches:
-  - path: svc-patch.yaml
-    target:
-      kind: Service
-      name: traefik
   - path: deployment-patch.yaml
     target:
       group: apps
       kind: Deployment
-      name: traefik
+      name: traefik-ingress-controller
       version: v1
+  - path: svc-patch.yaml
+    target:
+      kind: Service
+      name: traefik-ingress-controller
 
 commonLabels:
   env: test
