@@ -22,6 +22,7 @@ resources:
 - mailing-service
 - integration-amazon
 - satis
+- auth-service
 
 patches:
 - path: patches/sa-patch.yaml
@@ -48,6 +49,10 @@ patches:
   target:
     kind: Deployment
     name: esb-focal
+- path: patches/auth-service.yaml
+  target:
+    kind: Deployment
+    name: auth-service
 
 commonLabels:
   domain: order-processing
