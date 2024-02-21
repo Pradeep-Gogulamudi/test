@@ -56,6 +56,8 @@ images:
 - name: middleman-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/middleman
   newTag: master-3
+- name: pc-data-export
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/pc-data-export:${bamboo.inject.branchName}-5
 - name: product-attributes-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-attributes-service
   newTag: dev-7
@@ -86,6 +88,3 @@ images:
 - name: stocks-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/stocks-service
   newTag: dev-24
-- name: pc-data-export
-  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/pc-data-export
-  newTag: dev-4
