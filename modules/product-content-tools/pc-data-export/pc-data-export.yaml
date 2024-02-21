@@ -34,9 +34,9 @@ spec:
                       name: pc-data-export
                       key: DB_PASSWORD
               - name: DB_CMS_PORT
-                value: 3306
+                value: "3306"
               - name: DB_MIDDLEMAN_PORT
-                value: 3307
+                value: "3307"
               - name: GOOGLE_APPLICATION_CREDENTIALS
                 value: /tmp/sa-gcp.json
               - name: BI_CMS_BUCKET
