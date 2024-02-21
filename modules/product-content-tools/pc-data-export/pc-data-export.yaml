@@ -52,10 +52,10 @@ spec:
                 secretKeyRef:
                   name: pc-data-export
                   key: BI_MIDDLEMAN_BUCKET
-        volumeMounts:
-        - name: google-cloud-key
-          mountPath: /tmp/sa-gcp.json
-          subPath: sa-gcp.json
+        # volumeMounts:
+        # - name: google-cloud-key
+        #   mountPath: /tmp/sa-gcp.json
+        #   subPath: sa-gcp.json
           
         # CSQL Proxy
       - name: csql-proxy-pc-data-export
@@ -82,7 +82,7 @@ spec:
           requests:
             cpu: 150m
             memory: 256Mi
-      volumes:
-      - name: google-cloud-key
-        secret:
-          secretName: pc-data-export-gcp-key
+      # volumes:
+      # - name: google-cloud-key
+      #   secret:
+      #     secretName: pc-data-export-gcp-key
