@@ -5,7 +5,7 @@ metadata:
   labels:
     app: pc-data-export
 spec:
-  schedule: "*/5 * * * *"
+  schedule: "*/3 * * * *"
   jobTemplate:
     spec:
       template:
@@ -15,8 +15,9 @@ spec:
             image: pc-data-export
             command: ["/bin/sh", "-c"]
             args:
-              - cat ./export-cms.sh
-              - cat ./export-middleman.sh
+              # - cat ./export-cms.sh
+              # - cat ./export-middleman.sh
+              - echo "container is running"
               - sleep 900
               # - ./export-cms.sh
               # - ./export-middleman.sh
