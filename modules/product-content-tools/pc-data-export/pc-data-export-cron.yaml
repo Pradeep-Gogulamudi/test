@@ -5,7 +5,7 @@ metadata:
   labels:
     app: pc-data-export
 spec:
-  schedule: "35 17 * * *"
+  schedule: "*/5 * * * *"
   jobTemplate:
     spec:
       template:
@@ -46,7 +46,9 @@ spec:
                 valueFrom:
                     secretKeyRef:
                       name: pc-data-export
-                      key: BI_MIDDLEMAN_BUCKET         
+                      key: BI_MIDDLEMAN_BUCKET    
+              - name: TZ
+                value: "Europe/Amsterdam"     
             
             # CSQL Proxy
           - name: csql-proxy-pc-data-export
