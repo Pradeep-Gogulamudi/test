@@ -19,9 +19,9 @@ spec:
       - name: pc-data-export
         image: pc-data-export
         command: ["/bin/sh", "-c"]
-        # args:
-        #   - echo "Container is running. Press CTRL+C to exit."
-        #   - tail -f /dev/null   # This keeps the container running indefinitely
+        args:
+          - echo "Container is running. Press CTRL+C to exit."
+          - tail -f /dev/null   # This keeps the container running indefinitely
         env:
           - name: DB_HOST
             valueFrom:
