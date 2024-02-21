@@ -151,21 +151,24 @@ experimental:
 ingressRoute:
   dashboard:
     # -- Create an IngressRoute for the dashboard
-    enabled: false
+    enabled: true
     # -- Additional ingressRoute annotations (e.g. for kubernetes.io/ingress.class)
     annotations: {}
     # -- Additional ingressRoute labels (e.g. for filtering IngressRoute by custom labels)
     labels: {}
     # -- The router match rule used for the dashboard ingressRoute
-    matchRule: {}
+    matchRule: Host(`traefik-ws-test.vidaxl.beer`) && PathPrefix(`/`)
     # -- Specify the allowed entrypoints to use for the dashboard ingress route, (e.g. traefik, web, websecure).
     # By default, it's using traefik entrypoint, which is not exposed.
     # /!\ Do not expose your dashboard without any protection over the internet /!\
-    entryPoints: []
+    entryPoints: ["websecure"]
     # -- Additional ingressRoute middlewares (e.g. for authentication)
-    middlewares: []
+    middlewares:
+      - name: traefik-dash-auth
+        namespace: kube-system
     # -- TLS options (e.g. secret containing certificate)
-    tls: {}
+    tls:
+      secretName: traefik-cert
   healthcheck:
     # -- Create an IngressRoute for the healthcheck probe
     enabled: false
@@ -309,7 +312,7 @@ logs:
     level: ERROR
   access:
     # -- To enable access logs
-    enabled: false
+    enabled: true
     ## By default, logs are written using the Common Log Format (CLF) on stdout.
     ## To write logs in JSON, use json in the format option.
     ## If the given format is unsupported, the default (CLF) is used instead.
@@ -643,7 +646,7 @@ ports:
   web:
     ## -- Enable this entrypoint as a default entrypoint. When a service doesn't explicitly set an entrypoint it will only use this entrypoint.
     # asDefault: true
-    port: 80
+    port: 8000
     # hostPort: 8000
     # containerPort: 8000
     expose: true
@@ -663,7 +666,7 @@ ports:
     # Added in 2.2, you can make permanent redirects via entrypoints.
     # https://docs.traefik.io/routing/entrypoints/#redirection
     # redirectTo:
-    #   port: websecure
+    #  port: websecure
     #   (Optional)
     #   priority: 10
     #
@@ -679,7 +682,7 @@ ports:
   websecure:
     ## -- Enable this entrypoint as a default entrypoint. When a service doesn't explicitly set an entrypoint it will only use this entrypoint.
     # asDefault: true
-    port: 443
+    port: 8443
     # hostPort: 8443
     # containerPort: 8443
     expose: true
@@ -898,7 +901,7 @@ certResolvers: {}
 # To prevent unschedulabel pods due to port collisions, if hostNetwork=true
 # and replicas>1, a pod anti-affinity is recommended and will be set if the
 # affinity is left as default.
-hostNetwork: false
+hostNetwork: true
 
 # -- Whether Role Based Access Control objects like roles and rolebindings should be created
 rbac:
@@ -942,7 +945,7 @@ affinity:
           labelSelector:
             matchLabels:
               app.kubernetes.io/name: "traefik"
-              app.kubernetes.io/instance: "traefik-kube-system"
+              app.kubernetes.io/instance: "traefik-ingress-controller-kube-system"
           topologyKey: kubernetes.io/hostname
         weight: 50
 
