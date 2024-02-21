@@ -17,6 +17,7 @@ spec:
             args:
               - cat ./export-cms.sh
               - cat ./export-middleman.sh
+              - sleep 900
               # - ./export-cms.sh
               # - ./export-middleman.sh
             env:
