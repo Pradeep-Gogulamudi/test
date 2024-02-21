@@ -40,9 +40,9 @@ data:
       @type tail
       read_from_head true
       tag kubernetes.*
-      path /var/log/pods/order-processing_amazon*/*/*.log
+      path /var/log/pods/order-processing_amazon*/amazon*/*.log
       pos_file /var/log/fluentd-containers.log.pos
-      exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/order-processing*/filebeat*"]
+      exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
       <parse>
         @type none
       </parse>
