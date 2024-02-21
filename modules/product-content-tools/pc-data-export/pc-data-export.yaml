@@ -10,6 +10,7 @@ spec:
     spec:
       template:
         spec:
+          serviceAccountName: product-content
           containers:
           - name: pc-data-export
             image: pc-data-export
