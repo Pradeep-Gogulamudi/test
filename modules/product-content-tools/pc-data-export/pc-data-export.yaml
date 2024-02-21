@@ -18,10 +18,10 @@ spec:
       containers:
       - name: pc-data-export
         image: pc-data-export
-        command: ["/bin/sh"]
-        # args:
-        #   - echo "Container is running. Press CTRL+C to exit."
-        #   - tail -f /dev/null   # This keeps the container running indefinitely
+        command: ["/bin/sh", "-c"]
+        args:
+          - ls -l /scripts
+          - /scripts/export-middleman.sh
         env:
           - name: DB_HOST
             valueFrom:
