@@ -42,7 +42,7 @@ data:
       tag kubernetes.*
       path /var/log/pods/order-processing_amazon*/*/*.log
       pos_file /var/log/fluentd-containers.log.pos
-      exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/order-processing*/filebeat*"]
+      exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
       <parse>
         @type none
       </parse>
