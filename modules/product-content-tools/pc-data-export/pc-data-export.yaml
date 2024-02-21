@@ -19,7 +19,7 @@ spec:
       - name: pc-data-export
         image: pc-data-export
         command: ["/bin/sh", "-c"]
-        args: ["gcloud auth list && ls -l /scripts && /scripts/export-middleman.sh"]
+        args: ["gcloud auth list && ls -l /scripts && which gsutil"]
         env:
           - name: DB_HOST
             valueFrom:
