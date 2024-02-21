@@ -5,7 +5,7 @@ metadata:
   labels:
     app: pc-data-export
 spec:
-  schedule: "32 17 * * *"
+  schedule: "35 17 * * *"
   jobTemplate:
     spec:
       template:
