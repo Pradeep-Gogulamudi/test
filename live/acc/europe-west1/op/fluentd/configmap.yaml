@@ -44,7 +44,7 @@ data:
       pos_file /var/log/fluentd-containers.log.pos
       exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/order-processing*/filebeat*"]
       <parse>
-        @type json
+        @type none
       </parse>
     </source>
 #
