@@ -83,7 +83,8 @@ spec:
           
           volumes:
             - name: google-cloud-key
-              secret: pc-data-export-gcp-key
+              secret:
+                secretName: pc-data-export-gcp-key
 
 
           restartPolicy: OnFailure
