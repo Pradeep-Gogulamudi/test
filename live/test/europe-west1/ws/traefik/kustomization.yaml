@@ -3,8 +3,8 @@ kind: Kustomization
 resources:
   - ../../../../../modules/traefik-helm/
   - secret.yaml
-  - ingress.yaml
   - middleware.yaml
+  - ingress.yaml
 
 helmCharts:
   - name: traefik
