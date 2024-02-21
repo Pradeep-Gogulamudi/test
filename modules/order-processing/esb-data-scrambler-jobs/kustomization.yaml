@@ -3,3 +3,4 @@ kind: Kustomization
 resources:
   - cron-clang.yaml
   - cron-order.yaml
+  - cron-order-sapid.yaml
