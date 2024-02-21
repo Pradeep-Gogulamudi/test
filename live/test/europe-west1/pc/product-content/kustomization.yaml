@@ -85,6 +85,6 @@ images:
 - name: stocks-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/stocks-service
   newTag: dev-24
-- name: esb-hash2bucket
-  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-hash2bucket
-  newTag: c5b63c676ddade1dc6783e78d77755e3f992deb7
+- name: pc-data-export
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/pc-data-export
+  newTag: dev-2
