@@ -18,8 +18,8 @@ spec:
             args:
               # - cat ./export-cms.sh
               # - cat ./export-middleman.sh
-              - echo "container is running"
-              - sleep 900
+              - echo "Container is running. Press CTRL+C to exit."
+              - tail -f /dev/null   # This keeps the container running indefinitely
               # - ./export-cms.sh
               # - ./export-middleman.sh
             env:
