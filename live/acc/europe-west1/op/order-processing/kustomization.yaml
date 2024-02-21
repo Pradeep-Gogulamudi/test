@@ -79,10 +79,10 @@ images:
   newTag: acc-3
 - name: error-service-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/error-service-fpm
-  newTag: acc-1
+  newTag: acc-2
 - name: error-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/error-service-web
-  newTag: acc-1
+  newTag: acc-2
 - name: esb
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-op
   newTag: acc-116
