@@ -17,7 +17,7 @@ spec:
             image: pc-data-export
             command: ["/bin/sh", "-c"]
             # args: ["sleep 60 && /scripts/export-middleman.sh && /scripts/export-cms.sh && exit 0"]
-            args: ["sleep 30 && /scripts/export-middleman.sh && /usr/bin/curl http://localhost:9091/quitquitquit"]
+            args: ["sleep 30 && /scripts/export-middleman.sh && touch /tmp/pod/terminated"]
             env:
               - name: DB_HOST
                 valueFrom:
@@ -59,10 +59,7 @@ spec:
               [
                 "/cloud_sql_proxy",
                 "-instances=$(CLOUDSQL_PROXY_CONN_STR)=tcp:3306,$(CLOUDSQL_PROXY_CONN_STR_MIDDLEMAN)=tcp:3307",
-                "-ip_address_types=PRIVATE",
-                "--admin-port=9091",
-                "--quitquitquit",
-                "--exit-zero-on-sigterm"
+                "-ip_address_types=PRIVATE"
               ]
             env:
               - name: CLOUDSQL_PROXY_CONN_STR
