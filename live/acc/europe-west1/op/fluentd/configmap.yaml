@@ -9,6 +9,7 @@ data:
     # This source gets all logs from local docker host
     #@include pods-kind-fluent.conf
     @include pods-amazon.conf
+    @include pods-cancellation.conf
     #@include file-fluent.conf
     @include elastic-fluent.conf
   pods-amazon.conf: |-
@@ -28,6 +29,25 @@ data:
       @type record_transformer
       <record>
       service amazon
+      </record>
+    </filter>
+  pods-cancellation.conf: |-
+    <source>
+      @type tail
+      read_from_head true
+      tag cancellation.*
+      path /var/log/pods/order-processing_cancellation*/cancellation*/*.log
+      pos_file /var/log/fluentd-containers.log.pos
+      exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
+      <parse>
+        @type none
+      </parse>
+    </source>
+    
+    <filter cancellation.**>
+      @type record_transformer
+      <record>
+      service cancellation
       </record>
     </filter>
   pods-fluent.conf: |-
