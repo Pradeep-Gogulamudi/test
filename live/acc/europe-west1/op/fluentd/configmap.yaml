@@ -36,25 +36,6 @@ data:
       @type tail
       read_from_head true
       tag cancellation.*
-      path /var/log/pods/order-processing_cancellation*/cancellation*/*.log
-      pos_file /var/log/fluentd-containers.log.pos
-      exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
-      <parse>
-        @type none
-      </parse>
-    </source>
-    
-    <filter cancellation.**>
-      @type record_transformer
-      <record>
-      service cancellation
-      </record>
-    </filter>
-  pods-cancellation.conf: |-
-    <source>
-      @type tail
-      read_from_head true
-      tag cancellation.*
       path /var/log/pods/order-processing_cancellation*/*/*.log
       pos_file /var/log/fluentd-cancellation.log.pos
       exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
