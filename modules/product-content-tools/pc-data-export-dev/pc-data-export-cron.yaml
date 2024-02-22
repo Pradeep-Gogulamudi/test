@@ -17,7 +17,7 @@ spec:
             image: pc-data-export
             command: ["/bin/sh", "-c"]
             # args: ["sleep 60 && /scripts/export-middleman.sh && /scripts/export-cms.sh && exit 0"]
-            args: ["sleep 30 && /scripts/export-middleman.sh && touch /tmp/pod/terminated"]
+            args: ["sleep 30 && /scripts/export-middleman.sh && mkdir /tmp/pod && touch /tmp/pod/terminated"]
             env:
               - name: DB_HOST
                 valueFrom:
