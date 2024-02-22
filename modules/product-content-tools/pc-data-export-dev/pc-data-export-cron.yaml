@@ -6,6 +6,7 @@ metadata:
     app: pc-data-export
 spec:
   schedule: "10 00 * * *"
+  concurrencyPolicy: Replace
   jobTemplate:
     spec:
       template:
