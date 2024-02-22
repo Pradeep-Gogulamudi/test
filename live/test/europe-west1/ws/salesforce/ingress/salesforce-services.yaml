@@ -1,5 +1,5 @@
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   name: shops-services-http
@@ -31,7 +31,7 @@ spec:
           passHostHeader: true
           port: 80
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   name: shops-services-https
@@ -86,7 +86,7 @@ spec:
   dnsNames:
     - shops-services-test.vidaxl.org
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
   name: auctions-service-rewrite
@@ -96,7 +96,7 @@ spec:
     regex: ^/auctions-service/(.*)
     replacement: /$1
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
   name: dropshippers-service-rewrite

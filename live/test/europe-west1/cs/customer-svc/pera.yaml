@@ -3406,7 +3406,7 @@ spec:
     creationPolicy: Owner
     name: user-data-couchbase-service-eso
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   labels:
@@ -3433,7 +3433,7 @@ spec:
       name: tls13
     secretName: auth-api-service-ingress
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   labels:
@@ -3458,7 +3458,7 @@ spec:
           passHostHeader: true
           port: 80
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   labels:
@@ -3479,7 +3479,7 @@ spec:
         - name: ipwhitelist
           namespace: default
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   labels:
@@ -3507,7 +3507,7 @@ spec:
       name: tls13
     secretName: customer-services-vidaxl-net-cert
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   labels:
@@ -3528,7 +3528,7 @@ spec:
         - name: ipwhitelist
           namespace: default
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   labels:
@@ -3556,7 +3556,7 @@ spec:
       name: tls13
     secretName: customer-services-cert
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   labels:
@@ -3577,7 +3577,7 @@ spec:
         - name: ipwhitelist
           namespace: default
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   labels:
@@ -3605,7 +3605,7 @@ spec:
       name: tls13
     secretName: customer-services-vidaxl-net-cert
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   labels:
@@ -3626,7 +3626,7 @@ spec:
         - name: ipwhitelist
           namespace: default
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   labels:
@@ -3654,7 +3654,7 @@ spec:
       name: tls13
     secretName: customer-services-vidaxl-net-cert
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   labels:
@@ -3681,7 +3681,7 @@ spec:
       name: tls13
     secretName: cs-docs-ingress
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   labels:
@@ -3706,7 +3706,7 @@ spec:
           passHostHeader: true
           port: 80
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   labels:
@@ -3727,7 +3727,7 @@ spec:
         - name: ipwhitelist
           namespace: default
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   labels:
@@ -3755,7 +3755,7 @@ spec:
       name: tls13
     secretName: customer-services-vidaxl-net-cert
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   labels:
@@ -3776,7 +3776,7 @@ spec:
         - name: ipwhitelist
           namespace: default
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   labels:
@@ -3804,7 +3804,7 @@ spec:
       name: tls13
     secretName: customer-services-vidaxl-net-cert
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   labels:
@@ -3825,7 +3825,7 @@ spec:
         - name: ipwhitelist
           namespace: default
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   labels:
@@ -3853,7 +3853,7 @@ spec:
       name: tls13
     secretName: customer-services-vidaxl-net-cert
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   labels:
@@ -3880,7 +3880,7 @@ spec:
       name: tls13
     secretName: cs-tracking-api-service-ingress
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   labels:
@@ -3905,7 +3905,7 @@ spec:
           passHostHeader: true
           port: 80
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   labels:
@@ -3926,7 +3926,7 @@ spec:
         - name: ipwhitelist
           namespace: default
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   labels:
@@ -3954,7 +3954,7 @@ spec:
       name: tls13
     secretName: customer-services-vidaxl-net-cert
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   labels:
@@ -3981,7 +3981,7 @@ spec:
       name: tls13
     secretName: elasticsearch-db-service-ingress
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   labels:
@@ -4006,7 +4006,7 @@ spec:
           passHostHeader: true
           port: 80
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   labels:
@@ -4027,7 +4027,7 @@ spec:
         - name: ipwhitelist
           namespace: default
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   labels:
@@ -4055,7 +4055,7 @@ spec:
       name: tls13
     secretName: customer-services-vidaxl-net-cert
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   labels:
@@ -4083,7 +4083,7 @@ spec:
       name: tls13
     secretName: customer-services-cert
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   labels:
@@ -4104,7 +4104,7 @@ spec:
         - name: ipwhitelist
           namespace: default
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   labels:
@@ -4125,7 +4125,7 @@ spec:
         - name: ipwhitelist
           namespace: default
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   labels:
@@ -4153,7 +4153,7 @@ spec:
       name: tls13
     secretName: customer-services-vidaxl-net-cert
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   labels:
@@ -4174,7 +4174,7 @@ spec:
         - name: ipwhitelist
           namespace: default
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   labels:
@@ -4202,7 +4202,7 @@ spec:
       name: tls13
     secretName: customer-services-cert
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   labels:
@@ -4223,7 +4223,7 @@ spec:
         - name: ipwhitelist
           namespace: default
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   labels:
@@ -4251,7 +4251,7 @@ spec:
       name: tls13
     secretName: customer-services-vidaxl-net-cert
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   labels:
@@ -4279,7 +4279,7 @@ spec:
       name: tls13
     secretName: customer-services-cert
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   labels:
@@ -4300,7 +4300,7 @@ spec:
         - name: ipwhitelist
           namespace: default
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   labels:
@@ -4321,7 +4321,7 @@ spec:
         - name: ipwhitelist
           namespace: default
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   labels:
@@ -4349,7 +4349,7 @@ spec:
       name: tls13
     secretName: customer-services-vidaxl-net-cert
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   labels:
@@ -4376,7 +4376,7 @@ spec:
       name: tls13
     secretName: memo-api-service-ingress
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   labels:
@@ -4401,7 +4401,7 @@ spec:
           passHostHeader: true
           port: 80
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   labels:
@@ -4422,7 +4422,7 @@ spec:
         - name: ipwhitelist
           namespace: default
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   labels:
@@ -4450,7 +4450,7 @@ spec:
       name: tls13
     secretName: customer-services-vidaxl-net-cert
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   labels:
@@ -4477,7 +4477,7 @@ spec:
       name: tls13
     secretName: my-account-api-service-ingress
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   labels:
@@ -4502,7 +4502,7 @@ spec:
           passHostHeader: true
           port: 80
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   labels:
@@ -4523,7 +4523,7 @@ spec:
         - name: ipwhitelist
           namespace: default
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   labels:
@@ -4551,7 +4551,7 @@ spec:
       name: tls13
     secretName: customer-services-vidaxl-net-cert
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   labels:
@@ -4587,7 +4587,7 @@ spec:
       name: tls13
     secretName: nexus-ingress
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   labels:
@@ -4612,7 +4612,7 @@ spec:
           passHostHeader: true
           port: 80
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   labels:
@@ -4639,7 +4639,7 @@ spec:
       name: tls13
     secretName: oauth-ingress
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   labels:
@@ -4664,7 +4664,7 @@ spec:
           passHostHeader: true
           port: 80
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   labels:
@@ -4691,7 +4691,7 @@ spec:
       name: tls13
     secretName: order-search-api-service-ingress
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   labels:
@@ -4716,7 +4716,7 @@ spec:
           passHostHeader: true
           port: 80
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   labels:
@@ -4737,7 +4737,7 @@ spec:
         - name: ipwhitelist
           namespace: default
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   labels:
@@ -4765,7 +4765,7 @@ spec:
       name: tls13
     secretName: customer-services-vidaxl-net-cert
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   labels:
@@ -4792,7 +4792,7 @@ spec:
       name: tls13
     secretName: order-service-ingress
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   labels:
@@ -4817,7 +4817,7 @@ spec:
           passHostHeader: true
           port: 80
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   labels:
@@ -4838,7 +4838,7 @@ spec:
         - name: ipwhitelist
           namespace: default
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   labels:
@@ -4866,7 +4866,7 @@ spec:
       name: tls13
     secretName: customer-services-vidaxl-net-cert
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   labels:
@@ -4887,7 +4887,7 @@ spec:
         - name: ipwhitelist
           namespace: default
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   labels:
@@ -4915,7 +4915,7 @@ spec:
       name: tls13
     secretName: customer-services-cert
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   labels:
@@ -4936,7 +4936,7 @@ spec:
         - name: ipwhitelist
           namespace: default
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   labels:
@@ -4964,7 +4964,7 @@ spec:
       name: tls13
     secretName: customer-services-vidaxl-net-cert
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   labels:
@@ -4985,7 +4985,7 @@ spec:
         - name: ipwhitelist
           namespace: default
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   labels:
@@ -5013,7 +5013,7 @@ spec:
       name: tls13
     secretName: customer-services-cert
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   labels:
@@ -5034,7 +5034,7 @@ spec:
         - name: ipwhitelist
           namespace: default
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   labels:
@@ -5062,7 +5062,7 @@ spec:
       name: tls13
     secretName: customer-services-vidaxl-net-cert
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   labels:
@@ -5089,7 +5089,7 @@ spec:
       name: tls13
     secretName: sap-service-ingress
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   labels:
@@ -5114,7 +5114,7 @@ spec:
           passHostHeader: true
           port: 80
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   labels:
@@ -5135,7 +5135,7 @@ spec:
         - name: ipwhitelist
           namespace: default
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   labels:
@@ -5163,7 +5163,7 @@ spec:
       name: tls13
     secretName: customer-services-vidaxl-net-cert
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   labels:
@@ -5199,7 +5199,7 @@ spec:
       name: tls13
     secretName: tracking-ingress
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   labels:
@@ -5224,7 +5224,7 @@ spec:
           passHostHeader: true
           port: 80
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   labels:
@@ -5245,7 +5245,7 @@ spec:
         - name: ipwhitelist
           namespace: default
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   labels:
@@ -5273,7 +5273,7 @@ spec:
       name: tls13
     secretName: customer-services-vidaxl-net-cert
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   labels:
@@ -5300,7 +5300,7 @@ spec:
       name: tls13
     secretName: user-data-couchbase-service-ingress
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   labels:
@@ -5325,7 +5325,7 @@ spec:
           passHostHeader: true
           port: 80
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   labels:
@@ -5346,7 +5346,7 @@ spec:
         - name: ipwhitelist
           namespace: default
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   labels:
@@ -5374,7 +5374,7 @@ spec:
       name: tls13
     secretName: customer-services-vidaxl-net-cert
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
   labels:
@@ -5388,7 +5388,7 @@ spec:
     regex: ^/auth-api-service/(.*)
     replacement: /$1
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
   labels:
@@ -5402,7 +5402,7 @@ spec:
     regex: ^/chatbot-service/(.*)
     replacement: /$1
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
   labels:
@@ -5416,7 +5416,7 @@ spec:
     regex: ^/chatbot-service/(.*)
     replacement: /$1
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
   labels:
@@ -5430,7 +5430,7 @@ spec:
     regex: ^/cs-convo-service/(.*)
     replacement: /$1
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
   labels:
@@ -5444,7 +5444,7 @@ spec:
     regex: ^/cs-documents-search-service/(.*)
     replacement: /$1
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
   labels:
@@ -5458,7 +5458,7 @@ spec:
     regex: ^/cs-documents-service/(.*)
     replacement: /$1
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
   labels:
@@ -5472,7 +5472,7 @@ spec:
     regex: ^/cs-firestore-db-service/(.*)
     replacement: /$1
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
   labels:
@@ -5486,7 +5486,7 @@ spec:
     regex: ^/cs-tracking-api-service/(.*)
     replacement: /$1
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
   labels:
@@ -5500,7 +5500,7 @@ spec:
     regex: ^/elasticsearch-db-service/(.*)
     replacement: /$1
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
   labels:
@@ -5514,7 +5514,7 @@ spec:
     regex: ^/es-api-service/(.*)
     replacement: /$1
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
   labels:
@@ -5528,7 +5528,7 @@ spec:
     regex: ^/es-api-service/(.*)
     replacement: /$1
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
   labels:
@@ -5542,7 +5542,7 @@ spec:
     regex: ^/fps-order-sync-service/(.*)
     replacement: /$1
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
   labels:
@@ -5556,7 +5556,7 @@ spec:
     regex: ^/fps-order-sync-service/(.*)
     replacement: /$1
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
   labels:
@@ -5570,7 +5570,7 @@ spec:
     regex: ^/jira-service/(.*)
     replacement: /$1
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
   labels:
@@ -5584,7 +5584,7 @@ spec:
     regex: ^/jira-service/(.*)
     replacement: /$1
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
   labels:
@@ -5598,7 +5598,7 @@ spec:
     regex: ^/memo-api-service/(.*)
     replacement: /$1
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
   labels:
@@ -5612,7 +5612,7 @@ spec:
     regex: ^/my-account-api-service/(.*)
     replacement: /$1
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
   labels:
@@ -5626,7 +5626,7 @@ spec:
     regex: ^/order-search-api-service/(.*)
     replacement: /$1
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
   labels:
@@ -5640,7 +5640,7 @@ spec:
     regex: ^/order-service/(.*)
     replacement: /$1
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
   labels:
@@ -5654,7 +5654,7 @@ spec:
     regex: ^/order-status-tracking-service/(.*)
     replacement: /$1
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
   labels:
@@ -5668,7 +5668,7 @@ spec:
     regex: ^/order-status-tracking-service/(.*)
     replacement: /$1
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
   labels:
@@ -5682,7 +5682,7 @@ spec:
     regex: ^/quality-pictures-service/(.*)
     replacement: /$1
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
   labels:
@@ -5696,7 +5696,7 @@ spec:
     regex: ^/quality-pictures-service/(.*)
     replacement: /$1
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
   labels:
@@ -5710,7 +5710,7 @@ spec:
     regex: ^/sap-service/(.*)
     replacement: /$1
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
   labels:
@@ -5724,7 +5724,7 @@ spec:
     regex: ^/tracking-service/(.*)
     replacement: /$1
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
   labels:

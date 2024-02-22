@@ -1,5 +1,5 @@
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   name: esb-http
@@ -20,7 +20,7 @@ spec:
           passHostHeader: true
           port: 81
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   name: esb-https
@@ -43,7 +43,7 @@ spec:
     options:
       name: tls13
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   name: esb-productsup-public-https
@@ -66,11 +66,11 @@ spec:
           passHostHeader: true
           port: 80
   tls:
-      secretName: esb-ingress
-      options:
-        name: tls13
+    secretName: esb-ingress
+    options:
+      name: tls13
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   name: esb-productsup-public-http

@@ -1,5 +1,5 @@
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
   name: phpmyadmin-strip-prefix
@@ -9,7 +9,7 @@ spec:
     prefixes:
       - /phpmyadmin
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   name: esb-connector-https
@@ -28,11 +28,11 @@ spec:
           passHostHeader: true
           port: 80
   tls:
-      secretName: pc-services-test-cert
-      options:
-        name: tls13
+    secretName: pc-services-test-cert
+    options:
+      name: tls13
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   name: esb-connector-http
