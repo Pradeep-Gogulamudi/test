@@ -17,7 +17,7 @@ spec:
             image: pc-data-export
             command: ["/bin/sh", "-c"]
             # args: ["sleep 60 && /scripts/export-middleman.sh && /scripts/export-cms.sh && exit 0"]
-            args: ["sleep 30 && /scripts/export-middleman.sh && mkdir /tmp/pod && touch /tmp/pod/terminated"]
+            args: ["sleep 30 && /scripts/export-middleman.sh"]
             env:
               - name: DB_HOST
                 valueFrom:
@@ -59,7 +59,8 @@ spec:
               [
                 "/cloud_sql_proxy",
                 "-instances=$(CLOUDSQL_PROXY_CONN_STR)=tcp:3306,$(CLOUDSQL_PROXY_CONN_STR_MIDDLEMAN)=tcp:3307",
-                "-ip_address_types=PRIVATE"
+                "-ip_address_types=PRIVATE",
+                "--term_timeout=60s"
               ]
             env:
               - name: CLOUDSQL_PROXY_CONN_STR
