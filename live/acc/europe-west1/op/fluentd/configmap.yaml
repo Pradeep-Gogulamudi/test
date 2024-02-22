@@ -18,7 +18,7 @@ data:
       read_from_head true
       tag kubernetes.*
       path /var/log/pods/order-processing_amazon*/amazon*/*.log
-      pos_file /var/log/fluentd-containers.log.pos
+      pos_file /var/log/fluentd-amazon.log.pos
       exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
       <parse>
         @type none
@@ -50,18 +50,26 @@ data:
       service cancellation
       </record>
     </filter>
-  pods-fluent.conf: |-
+  pods-cancellation.conf: |-
     <source>
       @type tail
       read_from_head true
-      tag kubernetes.*
-      path /var/log/pods/order-processing_amazon*/amazon*/*.log
-      pos_file /var/log/fluentd-containers.log.pos
+      tag cancellation.*
+      path /var/log/pods/order-processing_cancellation*/*/*.log
+      pos_file /var/log/fluentd-cancellation.log.pos
       exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
       <parse>
         @type none
       </parse>
     </source>
+    
+    <filter cancellation.**>
+      @type record_transformer
+      <record>
+      service cancellation
+      </record>
+    </filter>
+
 #
 #    <filter kubernetes.**>
 #      @type kubernetes_metadata
@@ -74,11 +82,7 @@ data:
 #      skip_master_url "#{ENV['FLUENT_KUBERNETES_METADATA_SKIP_MASTER_URL'] || 'false'}"
 #      skip_namespace_metadata "#{ENV['FLUENT_KUBERNETES_METADATA_SKIP_NAMESPACE_METADATA'] || 'false'}"
 #    </filter>
-  file-fluent.conf: |-
-    <match **>
-      @type file
-      path /tmp/file-test.log
-    </match>
+
   elastic-fluent.conf: |-
     <match **>
       @type elasticsearch
