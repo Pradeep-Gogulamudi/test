@@ -29,6 +29,7 @@ data:
       @type record_transformer
       <record>
       service amazon
+      hostname ${hostname}
       </record>
     </filter>
   pods-cancellation.conf: |-
@@ -48,6 +49,7 @@ data:
       @type record_transformer
       <record>
       service cancellation
+      hostname ${hostname}
       </record>
     </filter>
 
