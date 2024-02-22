@@ -65,12 +65,12 @@ spec:
             - name: TZ
               value: "Europe/Amsterdam"
           volumeMounts:
-           - name: config
-             mountPath: /var/www/html/application/configs/application.ini
-             subPath: application.ini
+            - name: config
+              mountPath: /var/www/html/application/configs/application.ini
+              subPath: application.ini
       volumes:
-       - name: config
-         secret:
-           secretName: middleman-service-config
+        - name: config
+          secret:
+            secretName: middleman-service-config
       nodeSelector:
         node_pool: product-content-default
