@@ -17,7 +17,7 @@ spec:
             image: pc-data-export
             command: ["/bin/sh", "-c"]
             # args: ["sleep 60 && /scripts/export-middleman.sh && /scripts/export-cms.sh && exit 0"]
-            args: ["sleep 30 && /scripts/export-middleman.sh"]
+            args: ["sleep 30; /scripts/export-middleman.sh;  sql_proxy_pid=$(pgrep cloud_sql_proxy) && kill -INT $sql_proxy_pid; exit 0;"]
             env:
               - name: DB_HOST
                 valueFrom:
@@ -77,3 +77,6 @@ spec:
               requests:
                 cpu: 150m
                 memory: 256Mi
+          volumes:
+
+    
