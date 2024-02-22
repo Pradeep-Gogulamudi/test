@@ -62,6 +62,8 @@ spec:
               - "--quitquitquit"
               # Tell the proxy to exit gracefully if it receives a SIGTERM
               - "--exit-zero-on-sigterm"
+              # Set private IP
+              - "--private-ip"
               # Replace DB_PORT with the port the proxy should listen on
               - "--port=3307"
               - "vdxl-acc-product-content-01:europe-west1:acc-product-content-middleman-mysql"
