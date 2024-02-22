@@ -1,0 +1,78 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: pc-data-export-middleman
+  labels:
+    app: pc-data-export-middleman
+spec:
+  schedule: "10 00 * * *"
+  concurrencyPolicy: Replace
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 2
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          serviceAccountName: product-content
+          restartPolicy: OnFailure
+          containers:
+          - name: pc-data-export
+            image: pc-data-export
+            command: ["/bin/sh", "-c"]
+            args: ["sleep 10; /scripts/export-middleman.sh; curl http://localhost:9091/quitquitquit;"]
+            env:
+              - name: DB_HOST
+                valueFrom:
+                    secretKeyRef:
+                      name: pc-data-export
+                      key: DB_HOST
+              - name: DB_USER
+                valueFrom:
+                    secretKeyRef:
+                      name: pc-data-export
+                      key: DB_USER
+              - name: DB_PASSWORD
+                valueFrom:
+                    secretKeyRef:
+                      name: pc-data-export
+                      key: DB_PASSWORD
+              - name: DB_PORT
+                valueFrom:
+                    secretKeyRef:
+                      name: pc-data-export
+                      key: DB_PORT
+              - name: BI_BUCKET
+                valueFrom:
+                    secretKeyRef:
+                      name: pc-data-export
+                      key: BI_MIDDLEMAN_BUCKET    
+              - name: TZ
+                value: "Europe/Amsterdam"     
+            
+            # CSQL Proxy
+          - name: csql-proxy-pc-data-export
+            image: gce-proxy-2
+            imagePullPolicy: IfNotPresent
+            args:
+              - "--admin-port=9091"
+              - "--quitquitquit"
+              - "--exit-zero-on-sigterm"
+              - "--private-ip"
+              - "--port=$(DB_PORT)"
+              - "$(CLOUDSQL_PROXY_CONN_STR)"
+            env:
+              - name: CLOUDSQL_PROXY_CONN_STR
+                valueFrom:
+                  secretKeyRef:
+                    name: pc-data-export
+                    key: CLOUDSQL_PROXY_CONN_STR_MIDDLEMAN
+              - name: DB_PORT
+                valueFrom:
+                  secretKeyRef:
+                    name: pc-data-export
+                    key: DB_PORT
+            resources:
+              requests:
+                cpu: 150m
+                memory: 256Mi
+    

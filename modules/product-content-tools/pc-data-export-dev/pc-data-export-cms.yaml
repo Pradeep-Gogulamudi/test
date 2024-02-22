@@ -1,14 +1,14 @@
 apiVersion: batch/v1
 kind: CronJob
 metadata:
-  name: pc-data-export
+  name: pc-data-export-cms
   labels:
-    app: pc-data-export
+    app: pc-data-export-cms
 spec:
   schedule: "10 00 * * *"
   concurrencyPolicy: Replace
-  successfulJobsHistoryLimit: 1 # Retain only 1 successful job
-  failedJobsHistoryLimit: 2 # Retain only 1 failed job
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 2
   jobTemplate:
     spec:
       template:
@@ -19,8 +19,7 @@ spec:
           - name: pc-data-export
             image: pc-data-export
             command: ["/bin/sh", "-c"]
-            # args: ["sleep 60 && /scripts/export-middleman.sh && /scripts/export-cms.sh && exit 0"]
-            args: ["sleep 10; /scripts/export-middleman.sh;  curl http://localhost:9091/quitquitquit;"]
+            args: ["sleep 10; /scripts/export-cms.sh; curl http://localhost:9091/quitquitquit;"]
             env:
               - name: DB_HOST
                 valueFrom:
@@ -37,50 +36,41 @@ spec:
                     secretKeyRef:
                       name: pc-data-export
                       key: DB_PASSWORD
-              - name: DB_CMS_PORT
-                value: "3306"
-              - name: DB_MIDDLEMAN_PORT
-                value: "3307"
-              - name: BI_CMS_BUCKET
+              - name: DB_PORT
                 valueFrom:
                     secretKeyRef:
                       name: pc-data-export
-                      key: BI_CMS_BUCKET
-              - name: BI_MIDDLEMAN_BUCKET
+                      key: DB_PORT
+              - name: BI_BUCKET
                 valueFrom:
                     secretKeyRef:
                       name: pc-data-export
-                      key: BI_MIDDLEMAN_BUCKET    
+                      key: BI_CMS_BUCKET   
               - name: TZ
                 value: "Europe/Amsterdam"     
             
             # CSQL Proxy
           - name: csql-proxy-pc-data-export
-            image: gcr.io/cloud-sql-connectors/cloud-sql-proxy:2.8.0
+            image: gce-proxy-2
             imagePullPolicy: IfNotPresent
             args:
-              # Enable the admin api server on port 9091
               - "--admin-port=9091"
-              # Enable the /quitquitquit admin api endpoint
               - "--quitquitquit"
-              # Tell the proxy to exit gracefully if it receives a SIGTERM
               - "--exit-zero-on-sigterm"
-              # Set private IP
               - "--private-ip"
-              # Replace DB_PORT with the port the proxy should listen on
-              - "--port=3307"
-              - "vdxl-acc-product-content-01:europe-west1:acc-product-content-middleman-mysql"
+              - "--port=$(DB_PORT)"
+              - "$(CLOUDSQL_PROXY_CONN_STR)"
             env:
               - name: CLOUDSQL_PROXY_CONN_STR
                 valueFrom:
                   secretKeyRef:
-                    name: cms
-                    key: CLOUDSQL_PROXY_CONN_STR
-              - name: CLOUDSQL_PROXY_CONN_STR_MIDDLEMAN
+                    name: pc-data-export
+                    key: CLOUDSQL_PROXY_CONN_STR_CMS
+              - name: DB_PORT
                 valueFrom:
                   secretKeyRef:
-                    name: csql
-                    key: CLOUDSQL_PROXY_CONN_STR_MIDDLEMAN
+                    name: pc-data-export
+                    key: DB_PORT
             resources:
               requests:
                 cpu: 150m
