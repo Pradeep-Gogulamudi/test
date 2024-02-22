@@ -10,6 +10,9 @@ data:
     #@include pods-kind-fluent.conf
     @include pods-amazon.conf
     @include pods-cancellation.conf
+    @include pods-mailing.conf
+    @include pods-error.conf
+    @include pods-auth.conf
     #@include file-fluent.conf
     @include elastic-fluent.conf
   pods-amazon.conf: |-
@@ -29,7 +32,6 @@ data:
       @type record_transformer
       <record>
       service amazon
-      hostname ${hostname}
       </record>
     </filter>
   pods-cancellation.conf: |-
@@ -49,10 +51,65 @@ data:
       @type record_transformer
       <record>
       service cancellation
-      hostname ${hostname}
       </record>
     </filter>
-
+  pods-mailing.conf: |-
+    <source>
+      @type tail
+      read_from_head true
+      tag mailing.*
+      path /var/log/pods/order-processing_mailing*/*/*.log
+      pos_file /var/log/fluentd-mailing.log.pos
+      exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
+      <parse>
+        @type none
+      </parse>
+    </source>
+    
+    <filter mailing.**>
+      @type record_transformer
+      <record>
+      service mailing
+      </record>
+    </filter>
+  pods-error.conf: |-
+    <source>
+      @type tail
+      read_from_head true
+      tag error.*
+      path /var/log/pods/order-processing_error*/*/*.log
+      pos_file /var/log/fluentd-error.log.pos
+      exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
+      <parse>
+        @type none
+      </parse>
+    </source>
+    
+    <filter error.**>
+      @type record_transformer
+      <record>
+      service error
+      </record>
+    </filter>
+  pods-auth.conf: |-
+    <source>
+      @type tail
+      read_from_head true
+      tag auth.*
+      path /var/log/pods/order-processing_auth*/*/*.log
+      pos_file /var/log/fluentd-auth.log.pos
+      exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
+      <parse>
+        @type none
+      </parse>
+    </source>
+    
+    <filter auth.**>
+      @type record_transformer
+      <record>
+      service auth
+      </record>
+    </filter>
 #
 #    <filter kubernetes.**>
 #      @type kubernetes_metadata
