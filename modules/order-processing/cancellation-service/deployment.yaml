@@ -16,25 +16,6 @@ spec:
     spec:
       serviceAccountName: order-processing
       containers:
-        - name: cloudsql-proxy
-          image: gce-proxy
-          imagePullPolicy: IfNotPresent
-          command:
-            [
-              "/cloud_sql_proxy",
-              "-instances=$(CLOUDSQL_PROXY_CONN_STR)=tcp:3306",
-              "-ip_address_types=PRIVATE",
-            ]
-          env:
-            - name: CLOUDSQL_PROXY_CONN_STR
-              valueFrom:
-                secretKeyRef:
-                  name: csql
-                  key: CLOUDSQL_PROXY_CONN_STR
-          resources:
-            requests:
-              cpu: 150m
-              memory: 256Mi
         - image: cancellation-service-web
           name: cancellation-service-web
           env:
@@ -65,8 +46,6 @@ spec:
             - name: config
               mountPath: "/opt/apps/cancellation-service/.env"
               subPath: config
-            - mountPath: /opt/apps/cancellation-service/storage/logs
-              name: datalog
             - name: server-ca
               mountPath: /certs/server-ca.pem
               subPath: server-ca.pem
@@ -78,25 +57,7 @@ spec:
               subPath: client-key.pem
           ports:
             - containerPort: 9000
-        - name: filebeat
-          command: ["filebeat","-e"]
-          image: filebeat
-          resources:
-            requests:
-              cpu: 150m
-              memory: 256Mi
-          volumeMounts:
-            - name: filebeat
-              mountPath: "/usr/share/filebeat/filebeat.yml"
-              subPath: filebeat
-            - mountPath: /opt/apps/cancellation-service/storage/logs
-              name: datalog
       volumes:
-        - name: datalog
-          emptyDir: {}
-        - name: filebeat
-          secret:
-            secretName: cancellation-service
         - name: config
           secret:
             secretName: cancellation-service

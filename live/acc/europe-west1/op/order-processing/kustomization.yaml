@@ -49,10 +49,6 @@ patches:
   target:
     kind: Deployment
     name: esb-focal
-- path: patches/auth-service.yaml
-  target:
-    kind: Deployment
-    name: auth-service
 
 commonLabels:
   domain: order-processing

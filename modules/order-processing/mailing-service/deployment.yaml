@@ -16,25 +16,6 @@ spec:
     spec:
       serviceAccountName: order-processing
       containers:
-        - name: cloudsql-proxy
-          image: gce-proxy
-          imagePullPolicy: IfNotPresent
-          command:
-            [
-              "/cloud_sql_proxy",
-              "-instances=$(CLOUDSQL_PROXY_CONN_STR)=tcp:3306",
-              "-ip_address_types=PRIVATE",
-            ]
-          env:
-            - name: CLOUDSQL_PROXY_CONN_STR
-              valueFrom:
-                secretKeyRef:
-                  name: csql
-                  key: CLOUDSQL_PROXY_CONN_STR
-          resources:
-            requests:
-              cpu: 150m
-              memory: 256Mi
         - image: mailing-service-fpm
           name: mailing-service-fpm
           resources:
@@ -50,8 +31,6 @@ spec:
             - name: config
               mountPath: "/opt/apps/mailing-service/.env"
               subPath: config
-            - mountPath: /opt/apps/mailing-service/storage/logs
-              name: varwwwdatalog
             - name: server-ca
               mountPath: /certs/server-ca.pem
               subPath: server-ca.pem
@@ -75,25 +54,7 @@ spec:
               memory: 1Gi
           ports:
             - containerPort: 80
-        - name: filebeat
-          command: ["filebeat","-e"]
-          image: filebeat
-          resources:
-            requests:
-              cpu: 150m
-              memory: 256Mi
-          volumeMounts:
-            - name: filebeat
-              mountPath: "/usr/share/filebeat/filebeat.yml"
-              subPath: filebeat
-            - mountPath: /opt/apps/mailing-service/storage/logs
-              name: varwwwdatalog
       volumes:
-        - name: varwwwdatalog
-          emptyDir: {}
-        - name: filebeat
-          secret:
-            secretName: mailing-service
         - name: config
           secret:
             secretName: mailing-service

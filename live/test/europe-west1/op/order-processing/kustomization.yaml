@@ -75,10 +75,6 @@ patches:
   target:
     kind: Deployment
     name: monitoring-service
-- path: patches/auth-service.yaml
-  target:
-    kind: Deployment
-    name: auth-service
 
 commonLabels:
   domain: order-processing

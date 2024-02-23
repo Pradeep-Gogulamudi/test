@@ -42,8 +42,6 @@ spec:
             - name: config
               mountPath: "/opt/apps/cancellation-service/.env"
               subPath: config
-            - mountPath: /opt/apps/cancellation-service/storage/logs
-              name: datalog
         - image: cancellation-service-cron
           name: cancellation-service-queue-send-error
           command: ["php", "artisan", "queue:work", "--queue=send-error"]
@@ -70,27 +68,7 @@ spec:
             - name: config
               mountPath: "/opt/apps/cancellation-service/.env"
               subPath: config
-            - mountPath: /opt/apps/cancellation-service/storage/logs
-              name: datalog
-        - name: filebeat
-          command: ["filebeat","-e"]
-          image: filebeat
-          resources:
-            requests:
-              cpu: 150m
-              memory: 256Mi
-          volumeMounts:
-            - name: filebeat
-              mountPath: "/usr/share/filebeat/filebeat.yml"
-              subPath: filebeat
-            - mountPath: /opt/apps/cancellation-service/storage/logs
-              name: datalog
       volumes:
-        - name: datalog
-          emptyDir: {}
-        - name: filebeat
-          secret:
-            secretName: cancellation-service
         - name: server-ca
           secret:
             secretName: cancellation-service

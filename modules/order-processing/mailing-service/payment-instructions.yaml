@@ -42,27 +42,7 @@ spec:
             - name: config
               mountPath: "/opt/apps/mailing-service/.env"
               subPath: config
-            - mountPath: /opt/apps/mailing-service/storage/logs
-              name: datalog
-        - name: filebeat
-          command: ["filebeat","-e"]
-          image: filebeat
-          resources:
-            requests:
-              cpu: 150m
-              memory: 256Mi
-          volumeMounts:
-            - name: filebeat
-              mountPath: "/usr/share/filebeat/filebeat.yml"
-              subPath: filebeat
-            - mountPath: /opt/apps/mailing-service/storage/logs
-              name: datalog
       volumes:
-        - name: datalog
-          emptyDir: {}
-        - name: filebeat
-          secret:
-            secretName: mailing-service
         - name: server-ca
           secret:
             secretName: cancellation-service

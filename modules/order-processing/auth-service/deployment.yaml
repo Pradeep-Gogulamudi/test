@@ -16,25 +16,6 @@ spec:
     spec:
       serviceAccountName: order-processing
       containers:
-        - name: cloudsql-proxy
-          image: gce-proxy
-          imagePullPolicy: IfNotPresent
-          command:
-            [
-              "/cloud_sql_proxy",
-              "-instances=$(CLOUDSQL_PROXY_CONN_STR)=tcp:3306",
-              "-ip_address_types=PRIVATE",
-            ]
-          env:
-            - name: CLOUDSQL_PROXY_CONN_STR
-              valueFrom:
-                secretKeyRef:
-                  name: csql
-                  key: CLOUDSQL_PROXY_CONN_STR
-          resources:
-            requests:
-              cpu: 150m
-              memory: 256Mi
         - image: auth-service-web
           name: auth-service-web
           env:
@@ -60,6 +41,14 @@ spec:
               memory: 1Gi
           ports:
             - containerPort: 9000
+          volumeMounts:
+            - name: config
+              mountPath: "/opt/apps/auth-service/.env"
+              subPath: config
+      volumes:
+        - name: config
+          secret:
+            secretName: auth-service
       #          livenessProbe:
       #            httpGet:
       #              port: 3000
