@@ -18,7 +18,7 @@ spec:
       containers:
         - image: mailing-service-cron
           name: mailing-error-notification
-          command: ["php", "artisan", "queue:work", "--queue=error-notification"]
+          command: ["php", "artisan", "queue:work", "--queue=error-service-consumer"]
           env:
             - name: LOGFORMAT
               value: json
