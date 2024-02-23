@@ -9,5 +9,5 @@ spec:
         - name: csql-proxy-ss
           envFrom:
             - secretRef:
-                name: middleman-connection-config
+                name: middleman
                 key: CLOUDSQL_PROXY_CONN_STR
