@@ -5,7 +5,8 @@ namespace: product-content
 resources:
 - ../../../../../modules/product-content
 - ../../../../../modules/product-content-tools/filebeat
-- ../../../../../modules/product-content-tools/pc-data-export-dev
+# NOTE: Disabled since we don't need to export the data to ACC everyday
+# - ../../../../../modules/product-content-tools/pc-data-export-dev
 - secrets
 - ingress
 
