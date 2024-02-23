@@ -8,6 +8,10 @@ spec:
     spec:
       containers:
         - name: drupal
+          resources:
+            requests:
+              cpu: 500m
+              memory: 8Gi
           volumeMounts:
             - mountPath: /var/www/html/sites/default/files
               name: productcmsfiles

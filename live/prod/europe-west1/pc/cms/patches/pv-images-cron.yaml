@@ -8,6 +8,10 @@ spec:
     spec:
       containers:
         - name: cron
+          resources:
+            requests:
+              cpu: 300m
+              memory: 4Gi
           volumeMounts:
             - mountPath: /var/www/html/sites/default/files
               name: productcmsfiles
