@@ -22,8 +22,6 @@ spec:
             - name: config
               mountPath: "/opt/apps/error-service/.env"
               subPath: config
-            - mountPath: /opt/apps/error-service/storage/logs
-              name: varwwwdatalog
           resources:
             requests:
               cpu: 150m
