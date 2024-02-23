@@ -9,5 +9,5 @@ spec:
         - name: csql-proxy-pos
           envFrom:
             - secretRef:
-                name: pos-esb-config
+                name: pos-esb
                 key: CLOUDSQL_PROXY_CONN_STR
