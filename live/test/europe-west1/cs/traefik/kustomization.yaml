@@ -19,7 +19,15 @@ patches:
   - path: svc-patch.yaml
     target:
       kind: Service
-      name: traefik-ingress-service
+      name: traefik-ingress-
+  - patch: |-
+      - op: replace
+        path: /spec/replicas
+        value: 1
+    target:
+      kind: Deployment
+      name: traefik-ingress-controller
+      namespace: kube-system
 
 images:
   - name: traefik
