@@ -157,18 +157,15 @@ ingressRoute:
     # -- Additional ingressRoute labels (e.g. for filtering IngressRoute by custom labels)
     labels: {}
     # -- The router match rule used for the dashboard ingressRoute
-    matchRule: Host(`traefik-cs-test.vidaxl.beer`) && PathPrefix(`/`)
+    matchRule: {}
     # -- Specify the allowed entrypoints to use for the dashboard ingress route, (e.g. traefik, web, websecure).
     # By default, it's using traefik entrypoint, which is not exposed.
     # /!\ Do not expose your dashboard without any protection over the internet /!\
-    entryPoints: ["websecure"]
+    entryPoints: []
     # -- Additional ingressRoute middlewares (e.g. for authentication)
-    middlewares:
-      - name: traefik-dash-auth
-        namespace: kube-system
+    middlewares: []
     # -- TLS options (e.g. secret containing certificate)
-    tls:
-      secretName: traefik-cert
+    tls: []
   healthcheck:
     # -- Create an IngressRoute for the healthcheck probe
     enabled: false
@@ -582,8 +579,7 @@ globalArguments:
 ## Use curly braces to pass values: `helm install --set="additionalArguments={--providers.kubernetesingress.ingressclass=traefik-internal,--log.level=DEBUG}"`
 additionalArguments:
   #  - "--providers.kubernetesingress.ingressclass=traefik-internal"
-  #  - "--log.level=DEBUG"
-  - --entryPoints.sftp.address=:2022
+  - "--log.level=DEBUG"
   - --serversTransport.insecureSkipVerify=true
 
 # -- Environment variables to be passed to Traefik's binary
@@ -722,7 +718,7 @@ ports:
     ## Set TLS at the entrypoint
     ## https://doc.traefik.io/traefik/routing/entrypoints/#tls
     tls:
-      enabled: false
+      enabled: true
       # this is the name of a TLSOption definition
       options: ""
       certResolver: ""
