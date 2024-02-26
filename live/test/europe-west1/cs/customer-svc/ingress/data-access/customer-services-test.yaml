@@ -1,5 +1,5 @@
 ---
-apiVersion: traefik.io/v1alpha1
+apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
   name: chatbot-service-http
@@ -16,7 +16,7 @@ spec:
         - name: ipwhitelist
           namespace: default
 ---
-apiVersion: traefik.io/v1alpha1
+apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
   name: chatbot-service-https
@@ -54,7 +54,7 @@ spec:
   dnsNames:
     - customer-services-test.vidaxl.org
 ---
-apiVersion: traefik.io/v1alpha1
+apiVersion: traefik.containo.us/v1alpha1
 kind: Middleware
 metadata:
   name: chatbot-service-rewrite
@@ -64,7 +64,7 @@ spec:
     regex: ^/chatbot-service/(.*)
     replacement: /$1
 ---
-apiVersion: traefik.io/v1alpha1
+apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
   name: fps-order-sync-service-http
@@ -81,7 +81,7 @@ spec:
         - name: ipwhitelist
           namespace: default
 ---
-apiVersion: traefik.io/v1alpha1
+apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
   name: fps-order-sync-service-https
@@ -105,7 +105,7 @@ spec:
     options:
       name: tls13
 ---
-apiVersion: traefik.io/v1alpha1
+apiVersion: traefik.containo.us/v1alpha1
 kind: Middleware
 metadata:
   name: fps-order-sync-service-rewrite
@@ -115,7 +115,7 @@ spec:
     regex: ^/fps-order-sync-service/(.*)
     replacement: /$1
 ---
-apiVersion: traefik.io/v1alpha1
+apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
   name: quality-pictures-service-http
@@ -132,7 +132,7 @@ spec:
         - name: ipwhitelist
           namespace: default
 ---
-apiVersion: traefik.io/v1alpha1
+apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
   name: quality-pictures-service-https
@@ -156,7 +156,7 @@ spec:
     options:
       name: tls13
 ---
-apiVersion: traefik.io/v1alpha1
+apiVersion: traefik.containo.us/v1alpha1
 kind: Middleware
 metadata:
   name: quality-pictures-service-rewrite
@@ -166,7 +166,7 @@ spec:
     regex: ^/quality-pictures-service/(.*)
     replacement: /$1
 ---
-apiVersion: traefik.io/v1alpha1
+apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
   name: jira-service-http
@@ -183,7 +183,7 @@ spec:
         - name: ipwhitelist
           namespace: default
 ---
-apiVersion: traefik.io/v1alpha1
+apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
   name: jira-https
@@ -207,7 +207,7 @@ spec:
     options:
       name: tls13
 ---
-apiVersion: traefik.io/v1alpha1
+apiVersion: traefik.containo.us/v1alpha1
 kind: Middleware
 metadata:
   name: jira-service-rewrite
@@ -217,7 +217,7 @@ spec:
     regex: ^/jira-service/(.*)
     replacement: /$1
 ---
-apiVersion: traefik.io/v1alpha1
+apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
   name: es-api-service-http
@@ -234,7 +234,7 @@ spec:
         - name: ipwhitelist
           namespace: default
 ---
-apiVersion: traefik.io/v1alpha1
+apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
   name: es-api-https
@@ -258,7 +258,7 @@ spec:
     options:
       name: tls13
 ---
-apiVersion: traefik.io/v1alpha1
+apiVersion: traefik.containo.us/v1alpha1
 kind: Middleware
 metadata:
   name: es-api-service-rewrite
@@ -268,7 +268,7 @@ spec:
     regex: ^/es-api-service/(.*)
     replacement: /$1
 ---
-apiVersion: traefik.io/v1alpha1
+apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
   name: order-status-tracking-service-http
@@ -285,7 +285,7 @@ spec:
         - name: ipwhitelist
           namespace: default
 ---
-apiVersion: traefik.io/v1alpha1
+apiVersion: traefik.containo.us/v1alpha1
 kind: IngressRoute
 metadata:
   name: order-status-tracking-service-https
@@ -309,7 +309,7 @@ spec:
     options:
       name: tls13
 ---
-apiVersion: traefik.io/v1alpha1
+apiVersion: traefik.containo.us/v1alpha1
 kind: Middleware
 metadata:
   name: order-status-tracking-service-rewrite
@@ -319,3 +319,4 @@ spec:
     regex: ^/order-status-tracking-service/(.*)
     replacement: /$1
 ---
+
