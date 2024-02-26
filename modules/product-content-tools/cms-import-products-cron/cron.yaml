@@ -1,0 +1,27 @@
+apiVersion: batch/v1beta1
+kind: CronJob
+metadata:
+  name: cms-import-products-cron
+spec:
+  schedule: "*/5 * * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+          - name: cms-import-products-cron
+            image: curlimages/curl:8.6.0
+            command: 
+            - "/bin/sh"
+            - "-c"
+            - >
+              echo "Starting import products cron"
+              http_code=$(curl -sS -o /dev/null -w "%{http_code}" http://drupal/woger_import_products/import/cron);
+              if [ "$http_code" -eq 200 ]; then
+                echo "CMS Products Import finished with status code: $http_code";
+                exit;
+              else
+                echo "CMS products import failed. Received status code: $http_code";
+                exit 1;
+              fi
+          restartPolicy: OnFailure

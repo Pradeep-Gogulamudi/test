@@ -4,6 +4,7 @@ kind: Kustomization
 resources:
 - ../../../../../modules/product-content-cms
 - ../../../../../modules/product-content-tools/logstash-cms
+- ../../../../../modules/product-content-tools/cms-import-products-cron
 - secrets
 - pv.yaml
 - ingress
