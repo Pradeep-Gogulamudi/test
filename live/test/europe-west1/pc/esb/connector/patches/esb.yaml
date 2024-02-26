@@ -3,7 +3,7 @@ kind: Deployment
 metadata:
   name: not-important
 spec:
-  replicas: 2
+  replicas: 1
   template:  
     spec:
       containers:
@@ -17,7 +17,7 @@ spec:
           livenessProbe:
             $patch: replace
             httpGet:
-              path: /login
+              path: /
               port: 80
             initialDelaySeconds: 30
             periodSeconds: 30
@@ -25,7 +25,7 @@ spec:
           readinessProbe:
             $patch: replace
             httpGet:
-              path: /login
+              path: /
               port: 80
             initialDelaySeconds: 15
             periodSeconds: 30

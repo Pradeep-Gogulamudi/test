@@ -3,7 +3,7 @@ kind: Deployment
 metadata:
   name: not-important
 spec:
-  replicas: 3
+  replicas: 5
   template:  
     spec:
       containers:
@@ -14,17 +14,10 @@ spec:
               value: esb-connector
             - name: STACK_ENV
               value: prod
-          resources:
-            requests:
-              cpu: 300m
-              memory: 512Mi
-            limits:
-              cpu: 2
-              memory: 8Gi
           livenessProbe:
             $patch: replace
             httpGet:
-              path: /login
+              path: /
               port: 80
             initialDelaySeconds: 30
             periodSeconds: 30
@@ -32,7 +25,7 @@ spec:
           readinessProbe:
             $patch: replace
             httpGet:
-              path: /login
+              path: /
               port: 80
             initialDelaySeconds: 15
             periodSeconds: 30
