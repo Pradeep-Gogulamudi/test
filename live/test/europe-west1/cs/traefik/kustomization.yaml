@@ -4,7 +4,7 @@ resources:
   - ../../../../../modules/traefik
   - secret.yaml
   - middleware.yaml
-  # - ingress.yaml
+  - ingress.yaml
 
 # helmCharts:
 #   - name: traefik
@@ -20,6 +20,12 @@ patches:
     target:
       kind: Service
       name: traefik-ingress-service
+
+images:
+  - name: traefik
+    newName: traefik
+    newTag: v2.10.7
+
 commonLabels:
   env: test
   region: europe-west1
