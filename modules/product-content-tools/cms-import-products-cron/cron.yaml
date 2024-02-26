@@ -15,8 +15,9 @@ spec:
             - "/bin/sh"
             - "-c"
             - >
-              echo "Starting import products cron"
+              echo "Starting import products cron";
               http_code=$(curl -sS -o /dev/null -w "%{http_code}" http://drupal/woger_import_products/import/cron);
+              echo "HTTP status code received: $http_code";
               if [ "$http_code" -eq 200 ]; then
                 echo "CMS Products Import finished with status code: $http_code";
                 exit;
@@ -24,4 +25,5 @@ spec:
                 echo "CMS products import failed. Received status code: $http_code";
                 exit 1;
               fi
+
           restartPolicy: OnFailure
