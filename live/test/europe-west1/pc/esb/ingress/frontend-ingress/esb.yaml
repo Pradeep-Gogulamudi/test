@@ -110,7 +110,7 @@ spec:
           passHostHeader: true
           port: 80
   tls:
-      secretName: pc-services-acc-cert
+      secretName: pc-services-test-cert
       options:
         name: tls13
 ---

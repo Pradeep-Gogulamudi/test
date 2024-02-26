@@ -91,6 +91,48 @@ spec:
           passHostHeader: true
           port: 80
 
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: pc-esb-connector-https
+  namespace: product-content
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - kind: Rule
+      match: Host(`pc-esb.vidaxl.org`) && PathPrefix(`/connector`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: esb-connector
+          passHostHeader: true
+          port: 80
+  tls:
+      secretName: pc-services-cert
+      options:
+        name: tls13
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: pc-esb-connector-http
+  namespace: product-content
+spec:
+  entryPoints:
+    - web
+  routes:
+    - kind: Rule
+      match: Host(`pc-esb.vidaxl.org`) && PathPrefix(`/connector`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: esb-connector
+          passHostHeader: true
+          port: 80
 
 ---
 # Certificates for svc
