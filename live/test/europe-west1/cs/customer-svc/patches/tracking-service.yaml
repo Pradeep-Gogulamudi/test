@@ -13,7 +13,5 @@ spec:
               subPath: test.js
       volumes:
         - name: config
-          secret: 
-            secretName: tracking-service-eso
-        
-        
+          secret:
+            secretName: tracking-service

@@ -15,14 +15,14 @@ spec:
             - name: APM_SECRET_TOKEN
               valueFrom:
                 secretKeyRef:
-                  name: cs-firestore-db-service-config
+                  name: cs-firestore-db-service
                   key: APM_SECRET_TOKEN
             - name: APM_SERVER_URL
               valueFrom:
                 secretKeyRef:
-                  name: cs-firestore-db-service-config
+                  name: cs-firestore-db-service
                   key: APM_SERVER_URL
       volumes:
         - name: config
           secret:
-            secretName: cs-firestore-db-service-config
+            secretName: cs-firestore-db-service

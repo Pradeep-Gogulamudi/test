@@ -13,5 +13,5 @@ spec:
               subPath: test.json
       volumes:
         - name: config
-          secret: 
-            secretName: jira-service-eso
+          secret:
+            secretName: jira-service

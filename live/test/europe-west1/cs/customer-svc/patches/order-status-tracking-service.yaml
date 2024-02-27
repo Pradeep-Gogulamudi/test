@@ -13,7 +13,5 @@ spec:
               subPath: test.json
       volumes:
         - name: config
-          secret: 
-            secretName: order-status-tracking-service-eso
-        
-        
+          secret:
+            secretName: order-status-tracking-service

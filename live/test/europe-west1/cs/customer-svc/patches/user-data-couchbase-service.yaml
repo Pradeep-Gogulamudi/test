@@ -13,5 +13,5 @@ spec:
               subPath: test.json
       volumes:
         - name: config
-          secret: 
-            secretName: user-data-couchbase-service-eso
+          secret:
+            secretName: user-data-couchbase-service

@@ -11,7 +11,7 @@ spec:
             - name: DB_PASSWORD_KUBER
               valueFrom:
                 secretKeyRef:
-                  name: cs-documents-service-eso
+                  name: cs-documents-service
                   key: db-password
           volumeMounts:
             - name: config
@@ -32,28 +32,28 @@ spec:
       volumes:
         - name: config
           secret:
-            secretName: cs-documents-service-eso
+            secretName: cs-documents-service
         - name: server-ca
           secret:
-            secretName: cs-documents-service-eso
+            secretName: cs-documents-service
             items:
               - key: server-ca.pem
                 path: server-ca.pem
         - name: client-cert
           secret:
-            secretName: cs-documents-service-eso
+            secretName: cs-documents-service
             items:
               - key: client-cert.pem
                 path: client-cert.pem
         - name: client-key
           secret:
-            secretName: cs-documents-service-eso
+            secretName: cs-documents-service
             items:
               - key: client-key.pem
                 path: client-key.pem
         - name: db-password
           secret:
-            secretName: cs-documents-service-eso
+            secretName: cs-documents-service
             items:
               - key: db-password
                 path: db-password

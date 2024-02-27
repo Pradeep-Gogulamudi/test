@@ -14,4 +14,4 @@ spec:
       volumes:
         - name: config
           secret:
-            secretName: my-account-api-service-eso
+            secretName: my-account-api-service

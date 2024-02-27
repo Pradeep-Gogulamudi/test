@@ -13,5 +13,5 @@ spec:
               subPath: test.json
       volumes:
         - name: config
-          secret: 
-            secretName: permissions-service-eso
+          secret:
+            secretName: permissions-service

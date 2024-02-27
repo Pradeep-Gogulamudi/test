@@ -14,4 +14,4 @@ spec:
       volumes:
         - name: config
           secret:
-            secretName: cs-documents-search-service-eso
+            secretName: cs-documents-search-service
