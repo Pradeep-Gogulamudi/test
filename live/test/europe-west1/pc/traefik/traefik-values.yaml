@@ -115,7 +115,7 @@ podDisruptionBudget:
 
 # -- Create a default IngressClass for Traefik
 ingressClass:
-  enabled: false
+  enabled: true
   isDefaultClass: true
   # name: my-custom-class
 
@@ -582,8 +582,7 @@ globalArguments:
 ## Use curly braces to pass values: `helm install --set="additionalArguments={--providers.kubernetesingress.ingressclass=traefik-internal,--log.level=DEBUG}"`
 additionalArguments:
   #  - "--providers.kubernetesingress.ingressclass=traefik-internal"
-  #  - "--log.level=DEBUG"
-  - --entryPoints.sftp.address=:2022
+  - "--log.level=DEBUG"
   - --serversTransport.insecureSkipVerify=true
 
 # -- Environment variables to be passed to Traefik's binary
