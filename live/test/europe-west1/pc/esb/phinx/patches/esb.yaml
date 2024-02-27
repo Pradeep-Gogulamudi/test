@@ -7,7 +7,7 @@ spec:
     spec:
       containers:
         - name: esb
-          command:  ["/bin/bash", "-c"]
+          command: ["/bin/bash", "-c"]
           args: ["/var/www/phinx.sh && exit"]
           env:
             - name: ESB_HOSTNAME
@@ -19,12 +19,12 @@ spec:
             - name: PHINX_DB_PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: esb-env-config
+                  name: esb-env
                   key: PHINX_DB_PASSWORD
             - name: PHINX_DB_USER
               valueFrom:
                 secretKeyRef:
-                  name: esb-env-config
+                  name: esb-env
                   key: PHINX_DB_USER
           # Temp fix until we move all load to the connectors
           resources:
