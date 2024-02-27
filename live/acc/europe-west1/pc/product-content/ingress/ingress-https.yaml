@@ -47,6 +47,19 @@ spec:
           passHostHeader: true
           port: 9009
     - kind: Rule
+      match: Host(`vdxl-acc.im`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+        - name: image-api-rewrite
+          namespace: product-content
+        - name: api-cors
+          namespace: product-content
+      services:
+        - name: image-api
+          passHostHeader: true
+          port: 9009
+    - kind: Rule
       match: Host(`pc-services-acc.vidaxl.org`) && PathPrefix(`/linked-products-service`)
       middlewares:
         - name: ipwhitelist
@@ -218,3 +231,4 @@ spec:
   dnsNames:
     - pc-services-acc.vidaxl.org
     - impi-acc.vidaxl.org
+    - vdxl-acc.im
