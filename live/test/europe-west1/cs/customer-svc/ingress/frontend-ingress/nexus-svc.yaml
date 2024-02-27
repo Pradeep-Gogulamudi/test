@@ -54,6 +54,7 @@ spec:
     secretName: nexus-ingress
     options:
       name: tls13
+      namespace: customer-svc
 ---
 # Certificates for svc
 apiVersion: cert-manager.io/v1

@@ -115,7 +115,7 @@ podDisruptionBudget:
 
 # -- Create a default IngressClass for Traefik
 ingressClass:
-  enabled: false
+  enabled: true
   isDefaultClass: true
   # name: my-custom-class
 
@@ -739,7 +739,9 @@ ports:
     # middlewares:
     #   - namespace-name1@kubernetescrd
     #   - namespace-name2@kubernetescrd
-    middlewares: []
+    middlewares: #[]
+      - default-ipwhitelist@kubernetescrd
+      - default-https-only@kubernetescrd
   metrics:
     # -- When using hostNetwork, use another port to avoid conflict with node exporter:
     # https://github.com/prometheus/prometheus/wiki/Default-port-allocations
