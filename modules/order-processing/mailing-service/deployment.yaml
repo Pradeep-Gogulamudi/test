@@ -68,12 +68,6 @@ spec:
             initialDelaySeconds: 15
             periodSeconds: 30
             timeoutSeconds: 5
-            initialDelaySeconds: 15
-            periodSeconds: 30
-            timeoutSeconds: 5
-            initialDelaySeconds: 15
-            periodSeconds: 30
-            timeoutSeconds: 5
       initContainers:
         - image: mailing-service-fpm
           name: mailing-service-migrations
