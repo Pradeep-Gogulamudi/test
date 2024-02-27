@@ -3,8 +3,7 @@ kind: CronJob
 metadata:
   name: cms-import-products-cron
 spec:
-  schedule: "*/3 * * * *"
-  ttlSecondsAfterFinished: 100
+  schedule: "*/1 * * * *"
   jobTemplate:
     spec:
       template:
