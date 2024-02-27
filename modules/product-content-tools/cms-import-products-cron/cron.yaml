@@ -4,6 +4,7 @@ metadata:
   name: cms-import-products-cron
 spec:
   schedule: "*/1 * * * *"
+  concurrencyPolicy: Forbid
   jobTemplate:
     spec:
       template:
