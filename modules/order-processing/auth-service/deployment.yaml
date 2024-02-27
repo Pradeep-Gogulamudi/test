@@ -30,20 +30,20 @@ spec:
               memory: 1Gi
           ports:
             - containerPort: 80
-          livenessProbe:
-            httpGet:
-              port: 80
-              path: /api/v1/healthcheck
-            initialDelaySeconds: 30
-            periodSeconds: 30
-            timeoutSeconds: 5
-          readinessProbe:
-            httpGet:
-              port: 80
-              path: /api/v1/healthcheck
-            initialDelaySeconds: 15
-            periodSeconds: 30
-            timeoutSeconds: 5
+          # livenessProbe:
+          #   httpGet:
+          #     port: 80
+          #     path: /api/v1/healthcheck
+          #   initialDelaySeconds: 30
+          #   periodSeconds: 30
+          #   timeoutSeconds: 5
+          # readinessProbe:
+          #   httpGet:
+          #     port: 80
+          #     path: /api/v1/healthcheck
+          #   initialDelaySeconds: 15
+          #   periodSeconds: 30
+          #   timeoutSeconds: 5
         - image: auth-service-fpm
           name: auth-service-fpm
           resources:
