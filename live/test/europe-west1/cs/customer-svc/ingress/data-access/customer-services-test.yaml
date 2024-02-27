@@ -15,6 +15,10 @@ spec:
           namespace: default
         - name: ipwhitelist
           namespace: default
+      services:
+        - name: chatbot-service
+          passHostHeader: true
+          port: 80
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
@@ -80,6 +84,10 @@ spec:
           namespace: default
         - name: ipwhitelist
           namespace: default
+      services:
+        - name: fps-order-sync-service
+          passHostHeader: true
+          port: 80
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
@@ -131,6 +139,10 @@ spec:
           namespace: default
         - name: ipwhitelist
           namespace: default
+      services:
+        - name: quality-pictures-service
+          passHostHeader: true
+          port: 80
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
@@ -182,6 +194,10 @@ spec:
           namespace: default
         - name: ipwhitelist
           namespace: default
+      services:
+        - name: jira-service
+          passHostHeader: true
+          port: 80
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
@@ -233,6 +249,10 @@ spec:
           namespace: default
         - name: ipwhitelist
           namespace: default
+      services:
+        - name: es-api-service
+          passHostHeader: true
+          port: 80
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
@@ -284,6 +304,10 @@ spec:
           namespace: default
         - name: ipwhitelist
           namespace: default
+      services:
+        - name: order-status-tracking-service
+          passHostHeader: true
+          port: 80
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute

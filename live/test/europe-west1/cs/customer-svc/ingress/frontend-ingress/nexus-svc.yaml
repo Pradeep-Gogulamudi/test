@@ -19,7 +19,6 @@ spec:
         - name: nexus-portal
           passHostHeader: true
           port: 80
-          namespace: customer-svc
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
@@ -39,7 +38,6 @@ spec:
         - name: nexus-portal
           passHostHeader: true
           port: 80
-          namespace: customer-svc
     - kind: Rule
       match: Host(`nexus-test.vidaxl.org`) && PathPrefix (`/v1`)
       middlewares:
@@ -49,12 +47,10 @@ spec:
         - name: nexus-service
           passHostHeader: true
           port: 80
-          namespace: customer-svc
   tls:
     secretName: nexus-ingress
     options:
       name: tls13
-      namespace: customer-svc
 ---
 # Certificates for svc
 apiVersion: cert-manager.io/v1
