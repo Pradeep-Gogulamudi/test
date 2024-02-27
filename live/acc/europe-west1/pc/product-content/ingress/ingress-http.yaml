@@ -41,7 +41,7 @@ spec:
           passHostHeader: true
           port: 9009
     - kind: Rule
-      match: Host(`vdxl-acc.im`)
+      match: Host(`acc.vdxl.im`)
       middlewares:
         - name: ipwhitelist
           namespace: default
