@@ -4,9 +4,6 @@ metadata:
   name: traefik-ingress-controller
   namespace: kube-system
 spec:
-  # type: LoadBalancer
-  # loadBalancerIP: "34.78.57.177"
-  # externalTrafficPolicy: Local
   ports:
     - protocol: TCP
       port: 8080

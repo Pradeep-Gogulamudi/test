@@ -5,7 +5,7 @@ metadata:
   name: ipwhitelist
   namespace: default
 spec:
-  ipWhiteList:
+  ipAllowList:
     sourceRange:
       - 127.0.0.1/32
       - 194.168.230.96/29 # cts office

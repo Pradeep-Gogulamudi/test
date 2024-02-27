@@ -20,35 +20,6 @@ patches:
     target:
       kind: Service
       name: traefik-ingress-controller
-  # - patch: |-
-  #     - op: replace
-  #       path: /spec/replicas
-  #       value: 1
-  #     - op: replace
-  #       path: /spec/template/spec/containers/0/ports/0/containerPort
-  #       value: 8000
-  #     - op: replace
-  #       path: /spec/template/spec/containers/0/ports/1/containerPort
-  #       value: 8443
-  #     - op: replace
-  #       path: /spec/template/spec/containers/0/args/5
-  #       value: --entrypoints.web.address=:8000
-  #     - op: replace
-  #       path: /spec/template/spec/containers/0/args/6
-  #       value: --entrypoints.websecure.address=:8443
-  #     # - op: add
-  #     #   path: "/spec/template/spec/hostNetwork"
-  #     #   value: true
-
-  # target:
-  #   kind: Deployment
-  #   name: traefik-ingress-controller
-  #   namespace: kube-system
-
-# images:
-#   - name: traefik
-#     newName: traefik
-#     newTag: v2.10.7
 
 commonLabels:
   env: test

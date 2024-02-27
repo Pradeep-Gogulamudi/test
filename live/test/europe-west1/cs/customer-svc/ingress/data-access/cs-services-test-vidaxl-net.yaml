@@ -358,7 +358,7 @@ spec:
         - name: https-only
           namespace: default
         - name: ipwhitelist
-          namespace:
+          namespace: default
       services:
         - name: es-api-service
           passHostHeader: true
@@ -688,7 +688,7 @@ spec:
         - name: https-only
           namespace: default
         - name: ipwhitelist
-          namespace:
+          namespace: default
       services:
         - name: order-status-tracking-service
           passHostHeader: true
@@ -855,7 +855,7 @@ spec:
         - name: https-only
           namespace: default
         - name: ipwhitelist
-          namespace:
+          namespace: default
       services:
         - name: sap-service
           passHostHeader: true

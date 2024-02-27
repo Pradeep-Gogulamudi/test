@@ -281,7 +281,7 @@ spec:
         - name: https-only
           namespace: default
         - name: ipwhitelist
-          namespace:
+          namespace: default
       services:
         - name: cancellation-service
           passHostHeader: true
