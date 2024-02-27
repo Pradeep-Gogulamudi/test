@@ -14,4 +14,4 @@ spec:
       volumes:
         - name: config
           secret:
-            secretName: memo-api-service-eso
+            secretName: memo-api-service

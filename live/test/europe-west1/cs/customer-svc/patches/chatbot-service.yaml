@@ -13,5 +13,5 @@ spec:
               subPath: test.json
       volumes:
         - name: config
-          secret: 
-            secretName: chatbot-service-eso
+          secret:
+            secretName: chatbot-service

@@ -13,7 +13,5 @@ spec:
               subPath: test.json
       volumes:
         - name: config
-          secret: 
-            secretName: gdpr-service-eso
-        
-        
+          secret:
+            secretName: gdpr-service
