@@ -60,14 +60,6 @@ spec:
     - op-services-test.vidaxl.org
 ---
 apiVersion: traefik.io/v1alpha1
-kind: TLSOption
-metadata:
-  name: tls13
-  namespace: order-processing
-spec:
-  minVersion: VersionTLS13
----
-apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
   name: invoice-service-rewrite
