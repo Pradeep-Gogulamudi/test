@@ -29,16 +29,6 @@ spec:
                 configMapKeyRef:
                   name: env-cm
                   key: NODE_ENV
-            - name: APM_SECRET_TOKEN
-              valueFrom:
-                secretKeyRef:
-                  name: cs-firestore-db-service
-                  key: APM_SECRET_TOKEN
-            - name: APM_SERVER_URL
-              valueFrom:
-                secretKeyRef:
-                  name: cs-firestore-db-service
-                  key: APM_SERVER_URL
           livenessProbe:
             httpGet:
               port: 3000
@@ -53,10 +43,6 @@ spec:
             initialDelaySeconds: 15
             periodSeconds: 30
             timeoutSeconds: 5
-      volumes:
-        - name: secret-volume
-          secret:
-            secretName: cs-firestore-db-service
       nodeSelector:
         domain: customer-svc
       tolerations:
