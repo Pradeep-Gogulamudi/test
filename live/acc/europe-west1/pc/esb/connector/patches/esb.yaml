@@ -14,19 +14,26 @@ spec:
               value: esb-connector
             - name: STACK_ENV
               value: acc
-          livenessProbe:
-            $patch: replace
-            httpGet:
-              path: /
-              port: 80
-            initialDelaySeconds: 30
-            periodSeconds: 30
-            timeoutSeconds: 5
-          readinessProbe:
-            $patch: replace
-            httpGet:
-              path: /
-              port: 80
-            initialDelaySeconds: 15
-            periodSeconds: 30
-            timeoutSeconds: 5
+          volumeMounts:
+            - mountPath: /var/www/data/log
+              name: varwwwdatalog
+        - name: filebeat
+          command: ["filebeat","-e"]
+          image: filebeat
+          resources:
+            requests:
+              cpu: 150m
+              memory: 256Mi
+          volumeMounts:
+            - name: filebeat
+              mountPath: "/usr/share/filebeat/filebeat.yml"
+              subPath: filebeat
+            - mountPath: /var/www/data/log
+              name: varwwwdatalog
+      volumes:
+        - name: varwwwdatalog
+          emptyDir: {}
+        - name: filebeat
+          secret:
+            secretName: esb
+
