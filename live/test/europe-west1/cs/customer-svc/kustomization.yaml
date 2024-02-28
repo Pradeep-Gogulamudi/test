@@ -2,116 +2,116 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
 resources:
-  - ../../../../../modules/customer-svc
-  - config
-  - ingress
-  - secrets
+- ../../../../../modules/customer-svc
+- config
+- ingress
+- secrets
 
 patches:
-  - path: patches/sa-patch.yaml
-    target:
-      kind: ServiceAccount
-      name: customer-svc
-  - path: patches/user-data-couchbase-service.yaml
-    target:
-      kind: Deployment
-      name: user-data-couchbase-service
-  - path: patches/sap-service.yaml
-    target:
-      kind: Deployment
-      name: sap-service
-  - path: patches/tracking-service.yaml
-    target:
-      kind: Deployment
-      name: tracking-service
-  - path: patches/order-service.yaml
-    target:
-      kind: Deployment
-      name: order-service
-  - path: patches/chatbot-service.yaml
-    target:
-      kind: Deployment
-      name: chatbot-service
-  - path: patches/gdpr-service.yaml
-    target:
-      kind: Deployment
-      name: gdpr-service
-  - path: patches/nexus-service.yaml
-    target:
-      kind: Deployment
-      name: nexus-service
-  - path: patches/permissions-service.yaml
-    target:
-      kind: Deployment
-      name: permissions-service
-  - path: patches/order-status-tracking-service.yaml
-    target:
-      kind: Deployment
-      name: order-status-tracking-service
-  - path: patches/tracking-portal.yaml
-    target:
-      kind: Deployment
-      name: tracking-portal
-  - path: patches/jira-service.yaml
-    target:
-      kind: Deployment
-      name: jira-service
-  - path: patches/quality-pictures-service.yaml
-    target:
-      kind: Deployment
-      name: quality-pictures-service
-  - path: patches/elasticsearch-db-service.yaml
-    target:
-      kind: Deployment
-      name: elasticsearch-db-service
-  - path: patches/fps-order-sync-service.yaml
-    target:
-      kind: Deployment
-      name: fps-order-sync-service
-  - path: patches/my-account-api-service.yaml
-    target:
-      kind: Deployment
-      name: my-account-api-service
-  - path: patches/es-api-service.yaml
-    target:
-      kind: Deployment
-      name: es-api-service
-  - path: patches/auth-api-service.yaml
-    target:
-      kind: Deployment
-      name: auth-api-service
-  - path: patches/memo-api-service.yaml
-    target:
-      kind: Deployment
-      name: memo-api-service
-  - path: patches/order-search-api-service.yaml
-    target:
-      kind: Deployment
-      name: order-search-api-service
-  - path: patches/cs-tracking-api-service.yaml
-    target:
-      kind: Deployment
-      name: cs-tracking-api-service
-  - path: patches/cs-documents-search-service.yaml
-    target:
-      kind: Deployment
-      name: cs-documents-search-service
-  - path: patches/cs-documents-service.yaml
-    target:
-      kind: Deployment
-      name: cs-documents-service
-  - path: patches/cs-api-automation.yaml
-    target:
-      kind: CronJob
-      name: cs-api-automation-cron.yaml
-  - path: patches/cs-firestore-db-service.yaml
-    target:
-      kind: Deployment
-      name: cs-firestore-db-service
-  - path: patches/cs-convo-service.yaml
-    target:
-      kind: Deployment
-      name: cs-convo-service
+- path: patches/sa-patch.yaml
+  target:
+    kind: ServiceAccount
+    name: customer-svc
+- path: patches/user-data-couchbase-service.yaml
+  target:
+    kind: Deployment
+    name: user-data-couchbase-service
+- path: patches/sap-service.yaml
+  target:
+    kind: Deployment
+    name: sap-service
+- path: patches/tracking-service.yaml
+  target:
+    kind: Deployment
+    name: tracking-service
+- path: patches/order-service.yaml
+  target:
+    kind: Deployment
+    name: order-service
+- path: patches/chatbot-service.yaml
+  target:
+    kind: Deployment
+    name: chatbot-service
+- path: patches/gdpr-service.yaml
+  target:
+    kind: Deployment
+    name: gdpr-service
+- path: patches/nexus-service.yaml
+  target:
+    kind: Deployment
+    name: nexus-service
+- path: patches/permissions-service.yaml
+  target:
+    kind: Deployment
+    name: permissions-service
+- path: patches/order-status-tracking-service.yaml
+  target:
+    kind: Deployment
+    name: order-status-tracking-service
+- path: patches/tracking-portal.yaml
+  target:
+    kind: Deployment
+    name: tracking-portal
+- path: patches/jira-service.yaml
+  target:
+    kind: Deployment
+    name: jira-service
+- path: patches/quality-pictures-service.yaml
+  target:
+    kind: Deployment
+    name: quality-pictures-service
+- path: patches/elasticsearch-db-service.yaml
+  target:
+    kind: Deployment
+    name: elasticsearch-db-service
+- path: patches/fps-order-sync-service.yaml
+  target:
+    kind: Deployment
+    name: fps-order-sync-service
+- path: patches/my-account-api-service.yaml
+  target:
+    kind: Deployment
+    name: my-account-api-service
+- path: patches/es-api-service.yaml
+  target:
+    kind: Deployment
+    name: es-api-service
+- path: patches/auth-api-service.yaml
+  target:
+    kind: Deployment
+    name: auth-api-service
+- path: patches/memo-api-service.yaml
+  target:
+    kind: Deployment
+    name: memo-api-service
+- path: patches/order-search-api-service.yaml
+  target:
+    kind: Deployment
+    name: order-search-api-service
+- path: patches/cs-tracking-api-service.yaml
+  target:
+    kind: Deployment
+    name: cs-tracking-api-service
+- path: patches/cs-documents-search-service.yaml
+  target:
+    kind: Deployment
+    name: cs-documents-search-service
+- path: patches/cs-documents-service.yaml
+  target:
+    kind: Deployment
+    name: cs-documents-service
+- path: patches/cs-api-automation.yaml
+  target:
+    kind: CronJob
+    name: cs-api-automation-cron.yaml
+- path: patches/cs-firestore-db-service.yaml
+  target:
+    kind: Deployment
+    name: cs-firestore-db-service
+- path: patches/cs-convo-service.yaml
+  target:
+    kind: Deployment
+    name: cs-convo-service
 
 commonLabels:
   domain: customer-svc
@@ -119,87 +119,87 @@ commonLabels:
   region: europe-west1
 
 images:
-  - name: auth-api-service
-    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/auth-api-service
-    newTag: c1e51ee0ca12497d6f4d518d3c9e65a050941cb3
-  - name: cs-api-automation
-    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-api-automation
-    newTag: 3660b9bcf5432f1ab67bd04934147d211771a33d
-  - name: cs-convo-service
-    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-convo-service
-    newTag: 3244d7f3814ac4b71395bc768a5ae766cbd6e7b4
-  - name: cs-documents-search-service
-    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-documents-search-service
-    newTag: 26849b4b3953a800368dac36b17b268f0daeeb90
-  - name: cs-documents-service
-    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-documents-service
-    newTag: f78bc3e2e48a9d3703d0fd408a41a2473b784a25
-  - name: cs-firestore-db-service
-    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-firestore-db-service
-    newTag: bff7c28b691c1408b8704084bfa45829c5c9ec06
-  - name: cs-tracking-api-service
-    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-tracking-api-service
-    newTag: b656653705b45b7260267e850505cb57d98125bc
-  - name: elasticsearch-db-service
-    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/elasticsearch-db-service
-    newTag: 26aaf48a55ab2cb521f10f2f8b00d745a72507f0
-  - name: es-api-service
-    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/es-api-service
-    newTag: 5f91301b67450208980fda743043e270a0a40918
-  - name: firestore-backup
-    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/firestore-backup
-    newTag: v0.1
-  - name: fps-order-sync-service
-    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/fps-order-sync-service
-    newTag: 6cb1cc15b82d64037f6e1141ba9d4b8e3c2e3a32
-  - name: gce-proxy
-    newName: gcr.io/cloudsql-docker/gce-proxy
-    newTag: 1.18.0
-  - name: gdpr-service
-    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/gdpr-service
-    newTag: 9d7aa79f483b142a4f7fc3de6d7de282d42cd60d
-  - name: jira-service
-    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/jira-service
-    newTag: 4df1d179e34dbd9847ae4e3c9d9f7157d763bfbf
-  - name: memo-api-service
-    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/memo-api-service
-    newTag: 2495c61846b303ec232bb6986585f499d3f5dad0
-  - name: my-account-api-service
-    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/my-account-api-service
-    newTag: 58f6e1c702f487db90d1237ce42f73a75dd397e5
-  - name: nexus-portal
-    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/nexus-portal
-    newTag: test-74af7df09cf0d3d2d84c8dcfda39f404e4ae21c9
-  - name: nexus-service
-    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/nexus-service
-    newTag: 786834385bf6808b36f091ae7b163f836e1d7a6f
-  - name: order-search-api-service
-    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/order-search-api-service
-    newTag: 0eaeb1bf6c0aad3939f6e1824a8311a3e6809fe2
-  - name: order-service
-    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/order-service
-    newTag: 2bc298ba8fa482f67fe14a3cc47fa9fd004e40d0
-  - name: order-status-tracking-service
-    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/order-status-tracking-service
-    newTag: b870d1a6951438a784ca4732f7aebd0a865a0f87
-  - name: permissions-service
-    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/permissions-service
-    newTag: 8f30ba5048d136ce5dd382c8f4ce3396a8cf25e4
-  - name: quality-pictures-service
-    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/quality-pictures-service
-    newTag: 8f108277e7081ec853ed8548152778953a29ae7a
-  - name: return-self-service
-    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/return-self-service
-    newTag: 7a14c70a2a59c15ceeeb9e4c80af3fe844436a34
-  - name: sap-service
-    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/sap-service
-    newTag: 21be6cbcaa1b5e2a9eb175621f627c196f2df35a
-  - name: tracking-portal
-    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/tracking-portal
-    newTag: 470367062b9e5cd4684c934e5eb8b1dcc907f489
-  - name: tracking-service
-    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/tracking-service
-    newTag: 8046498a4a19daace097e2ffc542afc5c6d37817
-  - name: user-data-couchbase-service
-    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/user-data-couchbase-service
-    newTag: a8971077d894e27efbf29bc2d9447a00e5df10c6
+- name: auth-api-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/auth-api-service
+  newTag: c1e51ee0ca12497d6f4d518d3c9e65a050941cb3
+- name: cs-api-automation
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-api-automation
+  newTag: 3660b9bcf5432f1ab67bd04934147d211771a33d
+- name: cs-convo-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-convo-service
+  newTag: 3244d7f3814ac4b71395bc768a5ae766cbd6e7b4
+- name: cs-documents-search-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-documents-search-service
+  newTag: 048a01d910540211ab7c7cf72ff0a97b4db71b06
+- name: cs-documents-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-documents-service
+  newTag: f78bc3e2e48a9d3703d0fd408a41a2473b784a25
+- name: cs-firestore-db-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-firestore-db-service
+  newTag: bff7c28b691c1408b8704084bfa45829c5c9ec06
+- name: cs-tracking-api-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-tracking-api-service
+  newTag: b656653705b45b7260267e850505cb57d98125bc
+- name: elasticsearch-db-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/elasticsearch-db-service
+  newTag: 26aaf48a55ab2cb521f10f2f8b00d745a72507f0
+- name: es-api-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/es-api-service
+  newTag: 5f91301b67450208980fda743043e270a0a40918
+- name: firestore-backup
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/firestore-backup
+  newTag: v0.1
+- name: fps-order-sync-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/fps-order-sync-service
+  newTag: 6cb1cc15b82d64037f6e1141ba9d4b8e3c2e3a32
+- name: gce-proxy
+  newName: gcr.io/cloudsql-docker/gce-proxy
+  newTag: 1.18.0
+- name: gdpr-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/gdpr-service
+  newTag: 9d7aa79f483b142a4f7fc3de6d7de282d42cd60d
+- name: jira-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/jira-service
+  newTag: 4df1d179e34dbd9847ae4e3c9d9f7157d763bfbf
+- name: memo-api-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/memo-api-service
+  newTag: 2495c61846b303ec232bb6986585f499d3f5dad0
+- name: my-account-api-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/my-account-api-service
+  newTag: 58f6e1c702f487db90d1237ce42f73a75dd397e5
+- name: nexus-portal
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/nexus-portal
+  newTag: test-74af7df09cf0d3d2d84c8dcfda39f404e4ae21c9
+- name: nexus-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/nexus-service
+  newTag: 786834385bf6808b36f091ae7b163f836e1d7a6f
+- name: order-search-api-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/order-search-api-service
+  newTag: 0eaeb1bf6c0aad3939f6e1824a8311a3e6809fe2
+- name: order-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/order-service
+  newTag: 2bc298ba8fa482f67fe14a3cc47fa9fd004e40d0
+- name: order-status-tracking-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/order-status-tracking-service
+  newTag: b870d1a6951438a784ca4732f7aebd0a865a0f87
+- name: permissions-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/permissions-service
+  newTag: 8f30ba5048d136ce5dd382c8f4ce3396a8cf25e4
+- name: quality-pictures-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/quality-pictures-service
+  newTag: 8f108277e7081ec853ed8548152778953a29ae7a
+- name: return-self-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/return-self-service
+  newTag: 7a14c70a2a59c15ceeeb9e4c80af3fe844436a34
+- name: sap-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/sap-service
+  newTag: 21be6cbcaa1b5e2a9eb175621f627c196f2df35a
+- name: tracking-portal
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/tracking-portal
+  newTag: 470367062b9e5cd4684c934e5eb8b1dcc907f489
+- name: tracking-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/tracking-service
+  newTag: 8046498a4a19daace097e2ffc542afc5c6d37817
+- name: user-data-couchbase-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/user-data-couchbase-service
+  newTag: a8971077d894e27efbf29bc2d9447a00e5df10c6
