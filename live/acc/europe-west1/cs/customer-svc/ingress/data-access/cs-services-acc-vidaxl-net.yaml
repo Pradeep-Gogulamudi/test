@@ -932,3 +932,54 @@ spec:
     regex: ^/elasticsearch/(.*)
     replacement: /$1
 ---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: cs-firestore-db-service-vidaxl-net-http
+  namespace: customer-svc
+spec:
+  entryPoints:
+    - web
+  routes:
+    - kind: Rule
+      match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/cs-firestore-db-service`)
+      middlewares:
+        - name: https-only
+          namespace: default
+        - name: ipwhitelist
+          namespace: default
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: cs-firestore-db-service-vidaxl-net-https
+  namespace: customer-svc
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - kind: Rule
+      match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/cs-firestore-db-service`)
+      middlewares:
+        - name: cs-firestore-db-service-vidaxl-net-rewrite
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: cs-firestore-db-service
+          passHostHeader: true
+          port: 80
+  tls:
+    secretName: customer-services-vidaxl-net-cert
+    options:
+      name: tls13
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: cs-firestore-db-service-vidaxl-net-rewrite
+  namespace: customer-svc
+spec:
+  replacePathRegex:
+    regex: ^/cs-firestore-db-service/(.*)
+    replacement: /$1
+---
