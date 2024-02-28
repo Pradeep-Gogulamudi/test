@@ -4,6 +4,7 @@ resources:
   - ../../../../../modules/traefik
   - secret.yaml
   - middleware.yaml
+  - ingress.yaml
 
 patches:
   - path: svc-patch.yaml
@@ -19,5 +20,5 @@ patches:
       name: traefik-ingress-controller
       namespace: kube-system
 commonLabels:
-  env: acc 
+  env: acc
   region: europe-west1
