@@ -37,6 +37,9 @@ spec:
           passHostHeader: true
   tls:
     secretName: cs-couchbase-cert
+    options:
+      name: tls13
+      namespace: customer-svc
 ---
 apiVersion: cert-manager.io/v1
 kind: Certificate
