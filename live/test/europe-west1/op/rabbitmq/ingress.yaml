@@ -46,6 +46,7 @@ tls:
   secretName: rabbitmq-service-ingress
   options:
     name: tls13
+    namespace: order-processing
 ---
 # Certificates for svc
 apiVersion: cert-manager.io/v1
