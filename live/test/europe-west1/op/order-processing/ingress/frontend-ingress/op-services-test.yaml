@@ -116,7 +116,6 @@ spec:
         - name: sales-offices-service-rewrite
         - name: ipwhitelist
           namespace: default
-      namespace: order-processing
       services:
         - name: sales-offices-service
           passHostHeader: true
@@ -127,7 +126,6 @@ spec:
         - name: phpmyadmin-strip-prefix
         - name: ipwhitelist
           namespace: default
-      namespace: order-processing
       services:
         - name: sales-offices-service
           passHostHeader: true
@@ -171,7 +169,6 @@ spec:
       middlewares:
         - name: ipwhitelist
           namespace: default
-      namespace: order-processing
       services:
         - name: esb-connector
           passHostHeader: true
@@ -215,7 +212,6 @@ spec:
         - name: phpmyadmin-reporting-strip-prefix
         - name: ipwhitelist
           namespace: default
-      namespace: order-processing
       services:
         - name: cerebro
           passHostHeader: true
@@ -249,7 +245,6 @@ spec:
       middlewares:
         - name: ipwhitelist
           namespace: default
-      namespace: order-processing
       services:
         - name: monitoring-service
           passHostHeader: true
@@ -295,7 +290,6 @@ spec:
         - name: cancellation-service-rewrite
         - name: ipwhitelist
           namespace: default
-      namespace: order-processing
       services:
         - name: cancellation-service
           passHostHeader: true
@@ -351,7 +345,6 @@ spec:
         - name: error-service-rewrite
         - name: ipwhitelist
           namespace: default
-      namespace: order-processing
       services:
         - name: error-service
           passHostHeader: true
@@ -386,7 +379,6 @@ spec:
         - name: integration-amazon-rewrite
         - name: ipwhitelist
           namespace: default
-      namespace: order-processing
       services:
         - name: integration-amazon
           passHostHeader: true
@@ -442,7 +434,6 @@ spec:
         - name: mailing-service-rewrite
         - name: ipwhitelist
           namespace: default
-      namespace: order-processing
       services:
         - name: mailing-service
           passHostHeader: true
@@ -498,7 +489,6 @@ spec:
         - name: auth-service-rewrite
         - name: ipwhitelist
           namespace: default
-      namespace: order-processing
       services:
         - name: auth-service
           passHostHeader: true
