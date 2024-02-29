@@ -11,7 +11,7 @@ image:
 
 # -- Add additional label to all resources
 commonLabels:
-  env: test
+  env: mgmt
   region: europe-west1
 
 #
