@@ -57,10 +57,10 @@ commonLabels:
 images:
 - name: auth-service-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/auth-service-fpm
-  newTag: acc-3
+  newTag: acc-4
 - name: auth-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/auth-service-web
-  newTag: acc-3
+  newTag: acc-4
 - name: caddy-invoice-service
   newName: gcr.io/vdxl-mgmt-01/caddy-invoice-service
   newTag: 67f1771a48841c9f259750db2f3fba8312bff149
