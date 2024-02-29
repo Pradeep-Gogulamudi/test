@@ -11,7 +11,7 @@ helmCharts:
   - name: traefik
     includeCRDs: true
     repo: https://traefik.github.io/charts
-    version: 26.0.0
+    version: 26.1.0
     namespace: kube-system
     releaseName: traefik-ingress-controller
     valuesFile: traefik-values.yaml
@@ -21,3 +21,7 @@ patches:
     target:
       kind: Service
       name: traefik-ingress-controller
+
+commonLabels:
+  env: mgmt
+  region: europe-west1
