@@ -11,5 +11,5 @@ spec:
           containers:
             - name: esb-hash2bucket
               command: ["/bin/sh", "-c"]
-              args: ['./hash2bucket.sh order "banktransfer_information" last62days "event_date >= DATE_SUB(NOW(), INTERVAL 62 DAY)"']
+              args: ['./hash2bucket.sh order_reporting "banktransfer_information" last62days "event_date >= DATE_SUB(NOW(), INTERVAL 62 DAY)"']
 
