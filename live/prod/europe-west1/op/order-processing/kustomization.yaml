@@ -37,6 +37,7 @@ resources:
 - esb-data-scrambler-jobs
 - monitoring-service
 - error-service
+- mailing-service
 
 patches:
 - path: patches/sa-patch.yaml
