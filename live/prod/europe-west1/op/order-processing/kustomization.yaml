@@ -3,6 +3,7 @@ kind: Kustomization
 
 #- esb-data-scrambler-jobs
 #- esb-data-scrambler-jobs
+#- cancellation-service
 resources:
 - ../../../../../modules/order-processing
 - ingress
@@ -35,7 +36,6 @@ resources:
 - esb-focal-transformer
 - esb-data-scrambler-jobs
 - monitoring-service
-#- cancellation-service
 - error-service
 
 patches:
@@ -76,6 +76,12 @@ images:
 - name: caddy-invoice-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/caddy-invoice-service
   newTag: 67f1771a48841c9f259750db2f3fba8312bff149
+- name: error-service-fpm
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/error-service-fpm
+  newTag: prod-1
+- name: error-service-web
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/error-service-web
+  newTag: prod-1
 - name: esb
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-op
   newTag: prod-53
