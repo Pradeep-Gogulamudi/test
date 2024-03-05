@@ -11,7 +11,7 @@ spec:
       containers:
         - name: esb
           command: ["/bin/bash", "-c"]
-          args: ["/var/www/phinx.sh && /start.sh"]
+          args: ["sleep 5; /var/www/phinx.sh && /start.sh"]
           env:
             - name: ESB_HOSTNAME
               value: esb-connector-02
