@@ -38,6 +38,7 @@ resources:
 - monitoring-service
 - error-service
 - mailing-service
+- auth-service
 
 patches:
 - path: patches/sa-patch.yaml
