@@ -7,8 +7,7 @@ spec:
     spec:
       containers:
         - name: esb
-          command: ["/bin/bash", "-c"]
-          args: ["/var/www/phinx.sh && /start.sh"]
+          command: ["/start.sh"]
           env:
             - name: ESB_HOSTNAME
               value: esb-cron-02
@@ -16,16 +15,6 @@ spec:
               name: LOGFILE
             - name: STACK_ENV
               value: test
-            - name: PHINX_DB_PASSWORD
-              valueFrom:
-                secretKeyRef:
-                  name: esb-env
-                  key: PHINX_DB_PASSWORD
-            - name: PHINX_DB_USER
-              valueFrom:
-                secretKeyRef:
-                  name: esb-env
-                  key: PHINX_DB_USER
           volumeMounts:
             - mountPath: /var/www/data/log
               name: varwwwdatalog
