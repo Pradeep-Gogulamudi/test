@@ -318,7 +318,6 @@ spec:
         - name: cancellation-service-rewrite
         - name: ipwhitelist
           namespace: default
-      namespace: order-processing
       services:
         - name: cancellation-service
           passHostHeader: true
@@ -370,7 +369,6 @@ spec:
         - name: error-service-rewrite
         - name: ipwhitelist
           namespace: default
-      namespace: order-processing
       services:
         - name: error-service
           passHostHeader: true
@@ -498,6 +496,7 @@ spec:
     secretName: op-services-cert
     options:
       name: tls13
+      namespace: order-processing
 ---
 apiVersion: traefik.io/v1alpha1
 kind: Middleware
@@ -524,7 +523,6 @@ spec:
         - name: stripprefix-satis
         - name: ipwhitelist
           namespace: default
-      namespace: order-processing
       services:
         - name: satis
           passHostHeader: true
@@ -576,7 +574,6 @@ spec:
         - name: auth-service-rewrite
         - name: ipwhitelist
           namespace: default
-      namespace: order-processing
       services:
         - name: auth-service
           passHostHeader: true
