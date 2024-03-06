@@ -41,7 +41,7 @@ spec:
             httpGet:
               port: 80
               path: /api/healthcheck
-            initialDelaySeconds: 15
+            initialDelaySeconds: 40
             periodSeconds: 30
             timeoutSeconds: 25
         - image: auth-service-fpm
