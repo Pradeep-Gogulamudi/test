@@ -7,7 +7,7 @@ resources:
 
 commonLabels:
   domain: product-content
-  env: prod
+  env: acc
   region: europe-west1
 
 helmCharts:
