@@ -53,6 +53,10 @@ patches:
   target:
     kind: Deployment
     name: middleman-service
+- path: patches/product-contents-service.yaml
+  target:
+    kind: Deployment
+    name: product-contents-service
 
 commonLabels:
   domain: product-content
