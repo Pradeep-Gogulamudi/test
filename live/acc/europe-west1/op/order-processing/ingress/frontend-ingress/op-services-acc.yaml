@@ -1,5 +1,5 @@
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   name: invoice-service-http
@@ -20,7 +20,7 @@ spec:
           passHostHeader: true
           port: 80
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   name: invoice-service-https
@@ -59,15 +59,7 @@ spec:
   dnsNames:
     - op-services-acc.vidaxl.org
 ---
-apiVersion: traefik.containo.us/v1alpha1
-kind: TLSOption
-metadata:
-  name: tls13
-  namespace: order-processing
-spec:
-  minVersion: VersionTLS13
----
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
   name: invoice-service-rewrite
@@ -77,7 +69,7 @@ spec:
     prefixes:
       - /invoice-service
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   name: sales-offices-service-http
@@ -93,6 +85,10 @@ spec:
           namespace: default
         - name: ipwhitelist
           namespace: default
+      services:
+        - name: sales-offices-service
+          passHostHeader: true
+          port: 80
     - kind: Rule
       match: Host(`op-services-acc.vidaxl.org`) && PathPrefix(`/phpmyadminm`)
       middlewares:
@@ -100,8 +96,12 @@ spec:
           namespace: default
         - name: ipwhitelist
           namespace: default
+      services:
+        - name: sales-offices-service
+          passHostHeader: true
+          port: 8080
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   name: sales-offices-service-https
@@ -116,30 +116,26 @@ spec:
         - name: sales-offices-service-rewrite
         - name: ipwhitelist
           namespace: default
-      namespace: order-processing
       services:
         - name: sales-offices-service
           passHostHeader: true
           port: 80
-      secretName: op-services-cert
-      options:
-        name: tls13
     - kind: Rule
       match: Host(`op-services-acc.vidaxl.org`) && PathPrefix(`/phpmyadmin`)
       middlewares:
         - name: phpmyadmin-strip-prefix
         - name: ipwhitelist
           namespace: default
-      namespace: order-processing
       services:
         - name: sales-offices-service
           passHostHeader: true
           port: 8080
-      secretName: op-services-cert
-      options:
-        name: tls13
+  tls:
+    secretName: op-services-cert
+    options:
+      name: tls13
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
   name: sales-offices-service-rewrite
@@ -149,7 +145,7 @@ spec:
     regex: ^/sales-offices/(.*)
     replacement: /$1
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
   name: phpmyadmin-strip-prefix
@@ -159,7 +155,7 @@ spec:
     prefixes:
       - /phpmyadmin
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   name: esb-mirror-http
@@ -179,7 +175,7 @@ spec:
           passHostHeader: true
           port: 80
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
   name: esb-mirror-rewrite
@@ -189,7 +185,7 @@ spec:
     regex: ^/mirror/esbconnector/([A-z\-_]*)/(.*)
     replacement: /$2
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   name: esb-connector-https
@@ -203,17 +199,16 @@ spec:
       middlewares:
         - name: ipwhitelist
           namespace: default
-      namespace: order-processing
       services:
         - name: esb-connector
           passHostHeader: true
           port: 80
-      secretName: op-services-cert
-      options:
-        name: tls13
+  tls:
+    secretName: op-services-cert
+    options:
+      name: tls13
 ---
-
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   name: esb-connector-http
@@ -232,7 +227,7 @@ spec:
           passHostHeader: true
           port: 80
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   name: esb-interface-https
@@ -251,12 +246,12 @@ spec:
         - name: esb-connector
           passHostHeader: true
           port: 80
-      secretName: op-services-cert
-      options:
-        name: tls13
+  tls:
+    secretName: op-services-cert
+    options:
+      name: tls13
 ---
-
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   name: esb-interface-http
@@ -275,7 +270,7 @@ spec:
           passHostHeader: true
           port: 80
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   name: esb-sap-https
@@ -294,11 +289,12 @@ spec:
         - name: esb-connector
           passHostHeader: true
           port: 80
-      secretName: op-services-cert
-      options:
-        name: tls13
+  tls:
+    secretName: op-services-cert
+    options:
+      name: tls13
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   name: cancellation-service-http
@@ -314,8 +310,12 @@ spec:
           namespace: default
         - name: ipwhitelist
           namespace: default
+      services:
+        - name: cancellation-service
+          passHostHeader: true
+          port: 80
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   name: cancellation-service-https
@@ -330,16 +330,16 @@ spec:
         - name: cancellation-service-rewrite
         - name: ipwhitelist
           namespace: default
-      namespace: order-processing
       services:
         - name: cancellation-service
           passHostHeader: true
           port: 80
-      secretName: op-services-cert
-      options:
-        name: tls13
+  tls:
+    secretName: op-services-cert
+    options:
+      name: tls13
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
   name: cancellation-service-rewrite
@@ -349,7 +349,7 @@ spec:
     regex: ^/cancellation-service/(.*)
     replacement: /$1
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   name: error-service-http
@@ -359,14 +359,18 @@ spec:
     - web
   routes:
     - kind: Rule
-      match: Host(`op-services-acc.vidaxl.org`) && PathPrefix(`error-service`)
+      match: Host(`op-services-acc.vidaxl.org`) && PathPrefix(`/error-service`)
       middlewares:
         - name: https-only
           namespace: default
         - name: ipwhitelist
           namespace: default
+      services:
+        - name: error-service
+          passHostHeader: true
+          port: 80
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   name: error-service-https
@@ -381,16 +385,16 @@ spec:
         - name: error-service-rewrite
         - name: ipwhitelist
           namespace: default
-      namespace: order-processing
       services:
         - name: error-service
           passHostHeader: true
           port: 80
-      secretName: op-services-cert
-      options:
-        name: tls13
+  tls:
+    secretName: op-services-cert
+    options:
+      name: tls13
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
   name: error-service-rewrite
@@ -400,7 +404,7 @@ spec:
     regex: ^/error-service/(.*)
     replacement: /$1
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   name: mailing-service-http
@@ -416,8 +420,12 @@ spec:
           namespace: default
         - name: ipwhitelist
           namespace: default
+      services:
+        - name: mailing-service
+          passHostHeader: true
+          port: 80
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   name: mailing-service-https
@@ -432,16 +440,16 @@ spec:
         - name: mailing-service-rewrite
         - name: ipwhitelist
           namespace: default
-      namespace: order-processing
       services:
         - name: mailing-service
           passHostHeader: true
           port: 80
-      secretName: op-services-cert
-      options:
-        name: tls13
+  tls:
+    secretName: op-services-cert
+    options:
+      name: tls13
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
   name: mailing-service-rewrite
@@ -451,7 +459,7 @@ spec:
     regex: ^/mailing-service/(.*)
     replacement: /$1
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   name: integration-amazon-https
@@ -466,16 +474,16 @@ spec:
         - name: integration-amazon-rewrite
         - name: ipwhitelist
           namespace: default
-      namespace: order-processing
       services:
         - name: integration-amazon
           passHostHeader: true
           port: 80
-      secretName: op-services-cert
-      options:
-        name: tls13
+  tls:
+    secretName: op-services-cert
+    options:
+      name: tls13
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
   name: integration-amazon-rewrite
@@ -485,7 +493,7 @@ spec:
     regex: ^/amazon/(.*)
     replacement: /$1
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   name: kibana-https
@@ -500,16 +508,17 @@ spec:
         - name: stripprefix-kibana
         - name: ipwhitelist
           namespace: default
-      namespace: order-processing
       services:
         - name: kibana
           passHostHeader: true
           port: 5601
-      secretName: op-services-cert
-      options:
-        name: tls13
+  tls:
+    secretName: op-services-cert
+    options:
+      name: tls13
+      namespace: order-processing
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
   name: stripprefix-kibana
@@ -519,7 +528,7 @@ spec:
     prefixes:
       - /kibana
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   name: satis-https
@@ -534,16 +543,16 @@ spec:
         - name: stripprefix-satis
         - name: ipwhitelist
           namespace: default
-      namespace: order-processing
       services:
         - name: satis
           passHostHeader: true
           port: 80
-      secretName: op-services-cert
-      options:
-        name: tls13
+  tls:
+    secretName: op-services-cert
+    options:
+      name: tls13
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
   name: stripprefix-satis
@@ -553,7 +562,7 @@ spec:
     prefixes:
       - /satis
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   name: auth-service-http
@@ -569,8 +578,12 @@ spec:
           namespace: default
         - name: ipwhitelist
           namespace: default
+      services:
+        - name: auth-service
+          passHostHeader: true
+          port: 80
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   name: auth-service-https
@@ -585,16 +598,16 @@ spec:
         - name: auth-service-rewrite
         - name: ipwhitelist
           namespace: default
-      namespace: order-processing
       services:
         - name: auth-service
           passHostHeader: true
           port: 80
-      secretName: op-services-cert
-      options:
-        name: tls13
+  tls:
+    secretName: op-services-cert
+    options:
+      name: tls13
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
   name: auth-service-rewrite

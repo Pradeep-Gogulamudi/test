@@ -1189,7 +1189,7 @@ spec:
       services:
         - name: cs-suggestions-api-service
           passHostHeader: true
-          port: 9200
+          port: 80
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
@@ -1209,7 +1209,7 @@ spec:
       services:
         - name: cs-suggestions-api-service
           passHostHeader: true
-          port: 9200
+          port: 80
   tls:
     secretName: customer-services-vidaxl-net-cert
     options:

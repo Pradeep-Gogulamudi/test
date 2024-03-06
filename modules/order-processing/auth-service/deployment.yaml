@@ -34,16 +34,16 @@ spec:
             httpGet:
               port: 80
               path: /api/healthcheck
-            initialDelaySeconds: 30
+            initialDelaySeconds: 40
             periodSeconds: 30
             timeoutSeconds: 5
           readinessProbe:
             httpGet:
               port: 80
               path: /api/healthcheck
-            initialDelaySeconds: 15
+            initialDelaySeconds: 35
             periodSeconds: 30
-            timeoutSeconds: 5
+            timeoutSeconds: 25
         - image: auth-service-fpm
           name: auth-service-fpm
           resources:
@@ -71,7 +71,7 @@ spec:
       initContainers:
         - image: auth-service-fpm
           name: auth-service-migrations
-          command: ["php", "artisan", "migrate"]
+          command: ["php", "artisan", "migrate", "--force"]
           env:
             - name: LOGFORMAT
               value: json

@@ -1,5 +1,12 @@
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
+kind: TLSOption
+metadata:
+  name: tls13
+spec:
+  minVersion: VersionTLS13
+---
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   name: esb-http
@@ -20,7 +27,7 @@ spec:
           passHostHeader: true
           port: 80
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   name: esb-https
@@ -57,5 +64,3 @@ spec:
   commonName: op-esb-acc.vidaxl.org
   dnsNames:
     - op-esb-acc.vidaxl.org
----
-
