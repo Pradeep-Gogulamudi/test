@@ -359,7 +359,7 @@ spec:
     - web
   routes:
     - kind: Rule
-      match: Host(`op-services-acc.vidaxl.org`) && PathPrefix(`error-service`)
+      match: Host(`op-services-acc.vidaxl.org`) && PathPrefix(`/error-service`)
       middlewares:
         - name: https-only
           namespace: default
