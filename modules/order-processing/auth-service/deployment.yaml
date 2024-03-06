@@ -71,7 +71,7 @@ spec:
       initContainers:
         - image: auth-service-fpm
           name: auth-service-migrations
-          command: ["php", "artisan", "migrate"]
+          command: ["php", "artisan", "migrate", "--force"]
           env:
             - name: LOGFORMAT
               value: json
