@@ -43,7 +43,7 @@ spec:
               path: /api/healthcheck
             initialDelaySeconds: 15
             periodSeconds: 30
-            timeoutSeconds: 15
+            timeoutSeconds: 25
         - image: auth-service-fpm
           name: auth-service-fpm
           resources:
