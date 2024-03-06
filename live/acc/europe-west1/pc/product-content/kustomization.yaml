@@ -6,7 +6,6 @@ namespace: product-content
 # - ../../../../../modules/product-content-tools/pc-data-export-dev
 resources:
 - ../../../../../modules/product-content
-- ../../../../../modules/product-content-tools/filebeat
 - secrets
 - ingress
 
