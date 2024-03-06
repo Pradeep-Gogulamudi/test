@@ -34,14 +34,14 @@ spec:
             httpGet:
               port: 80
               path: /api/healthcheck
-            initialDelaySeconds: 40
+            initialDelaySeconds: 45
             periodSeconds: 30
             timeoutSeconds: 5
           readinessProbe:
             httpGet:
               port: 80
               path: /api/healthcheck
-            initialDelaySeconds: 40
+            initialDelaySeconds: 25
             periodSeconds: 30
             timeoutSeconds: 25
         - image: auth-service-fpm
