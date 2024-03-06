@@ -60,14 +60,6 @@ spec:
     - op-services-acc.vidaxl.org
 ---
 apiVersion: traefik.io/v1alpha1
-kind: TLSOption
-metadata:
-  name: tls13
-  namespace: order-processing
-spec:
-  minVersion: VersionTLS13
----
-apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
   name: invoice-service-rewrite
@@ -116,28 +108,24 @@ spec:
         - name: sales-offices-service-rewrite
         - name: ipwhitelist
           namespace: default
-      namespace: order-processing
       services:
         - name: sales-offices-service
           passHostHeader: true
           port: 80
-      secretName: op-services-cert
-      options:
-        name: tls13
     - kind: Rule
       match: Host(`op-services-acc.vidaxl.org`) && PathPrefix(`/phpmyadmin`)
       middlewares:
         - name: phpmyadmin-strip-prefix
         - name: ipwhitelist
           namespace: default
-      namespace: order-processing
       services:
         - name: sales-offices-service
           passHostHeader: true
           port: 8080
-      secretName: op-services-cert
-      options:
-        name: tls13
+  tls:
+    secretName: op-services-cert
+    options:
+      name: tls13
 ---
 apiVersion: traefik.io/v1alpha1
 kind: Middleware
@@ -203,14 +191,14 @@ spec:
       middlewares:
         - name: ipwhitelist
           namespace: default
-      namespace: order-processing
       services:
         - name: esb-connector
           passHostHeader: true
           port: 80
-      secretName: op-services-cert
-      options:
-        name: tls13
+  tls:
+    secretName: op-services-cert
+    options:
+      name: tls13
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
@@ -250,9 +238,10 @@ spec:
         - name: esb-connector
           passHostHeader: true
           port: 80
-      secretName: op-services-cert
-      options:
-        name: tls13
+  tls:
+    secretName: op-services-cert
+    options:
+      name: tls13
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
@@ -292,9 +281,10 @@ spec:
         - name: esb-connector
           passHostHeader: true
           port: 80
-      secretName: op-services-cert
-      options:
-        name: tls13
+  tls:
+    secretName: op-services-cert
+    options:
+      name: tls13
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
@@ -333,9 +323,10 @@ spec:
         - name: cancellation-service
           passHostHeader: true
           port: 80
-      secretName: op-services-cert
-      options:
-        name: tls13
+  tls:
+    secretName: op-services-cert
+    options:
+      name: tls13
 ---
 apiVersion: traefik.io/v1alpha1
 kind: Middleware
@@ -384,9 +375,10 @@ spec:
         - name: error-service
           passHostHeader: true
           port: 80
-      secretName: op-services-cert
-      options:
-        name: tls13
+  tls:
+    secretName: op-services-cert
+    options:
+      name: tls13
 ---
 apiVersion: traefik.io/v1alpha1
 kind: Middleware
@@ -430,14 +422,14 @@ spec:
         - name: mailing-service-rewrite
         - name: ipwhitelist
           namespace: default
-      namespace: order-processing
       services:
         - name: mailing-service
           passHostHeader: true
           port: 80
-      secretName: op-services-cert
-      options:
-        name: tls13
+  tls:
+    secretName: op-services-cert
+    options:
+      name: tls13
 ---
 apiVersion: traefik.io/v1alpha1
 kind: Middleware
@@ -464,14 +456,14 @@ spec:
         - name: integration-amazon-rewrite
         - name: ipwhitelist
           namespace: default
-      namespace: order-processing
       services:
         - name: integration-amazon
           passHostHeader: true
           port: 80
-      secretName: op-services-cert
-      options:
-        name: tls13
+  tls:
+    secretName: op-services-cert
+    options:
+      name: tls13
 ---
 apiVersion: traefik.io/v1alpha1
 kind: Middleware
@@ -498,14 +490,14 @@ spec:
         - name: stripprefix-kibana
         - name: ipwhitelist
           namespace: default
-      namespace: order-processing
       services:
         - name: kibana
           passHostHeader: true
           port: 5601
-      secretName: op-services-cert
-      options:
-        name: tls13
+  tls:
+    secretName: op-services-cert
+    options:
+      name: tls13
 ---
 apiVersion: traefik.io/v1alpha1
 kind: Middleware
@@ -537,9 +529,10 @@ spec:
         - name: satis
           passHostHeader: true
           port: 80
-      secretName: op-services-cert
-      options:
-        name: tls13
+  tls:
+    secretName: op-services-cert
+    options:
+      name: tls13
 ---
 apiVersion: traefik.io/v1alpha1
 kind: Middleware
@@ -588,9 +581,10 @@ spec:
         - name: auth-service
           passHostHeader: true
           port: 80
-      secretName: op-services-cert
-      options:
-        name: tls13
+  tls:
+    secretName: op-services-cert
+    options:
+      name: tls13
 ---
 apiVersion: traefik.io/v1alpha1
 kind: Middleware
