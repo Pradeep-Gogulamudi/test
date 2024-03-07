@@ -41,7 +41,8 @@ spec:
   tls:
     secretName: elastic-ingress
     options:
-      name: elastic-tls13
+      name: tls13
+      namespace: product-content
 ---
 apiVersion: cert-manager.io/v1
 kind: Certificate

@@ -2,7 +2,7 @@
 apiVersion: traefik.io/v1alpha1
 kind: TLSOption
 metadata:
-  name: elastic-tls13
+  name: tls13
   namespace: elastic
 spec:
   minVersion: VersionTLS13
