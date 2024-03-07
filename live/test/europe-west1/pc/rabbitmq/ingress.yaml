@@ -45,7 +45,7 @@ spec:
   tls:
     secretName: rabbitmq-service-ingress
     options:
-      name: tls13
+      name: rmq-tls13
 ---
 # Certificates for svc
 apiVersion: cert-manager.io/v1

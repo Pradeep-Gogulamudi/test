@@ -41,7 +41,7 @@ spec:
   tls:
     secretName: cerebro-ingress
     options:
-      name: tls13
+      name: elastic-tls13
 ---
 apiVersion: cert-manager.io/v1
 kind: Certificate
