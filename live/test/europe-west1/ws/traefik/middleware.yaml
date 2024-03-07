@@ -15,4 +15,4 @@ metadata:
   namespace: kube-system
 spec:
   basicAuth:
-    secret: traefik-dash-password
+    secret: traefik-secret
