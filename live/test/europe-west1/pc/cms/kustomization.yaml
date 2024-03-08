@@ -4,7 +4,7 @@ kind: Kustomization
 resources:
 - ../../../../../modules/product-content-cms
 - ../../../../../modules/product-content-tools/logstash-cms
-- ../../../../../modules/product-content-tools/cms-csql-service
+# - ../../../../../modules/product-content-tools/cms-csql-service
 - secrets
 - pv
 - ingress
