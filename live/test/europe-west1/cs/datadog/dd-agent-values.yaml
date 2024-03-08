@@ -282,7 +282,7 @@ datadog:
     podLogsPath:
 
   # datadog.expvarPort -- Specify the port to expose pprof and expvar to not interfere with the agent metrics port from the cluster-agent, which defaults to 5000
-  expvarPort: 6000
+  expvarPort: 6001 
 
   ## dogstatsd configuration
 
