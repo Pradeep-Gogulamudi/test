@@ -131,7 +131,7 @@ images:
   newTag: 1c42921119cb8b64bff3d21770d88a4d6bfe0628
 - name: elasticsearch-db-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/elasticsearch-db-service
-  newTag: 49e97caffce55d93c38732cdcf8c1151c3c09ef8
+  newTag: 7df193c3db8d496ef3d0c4a4c1f5dde8d035f9fe
 - name: es-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/es-api-service
   newTag: 5a9349c6f7ceeacadd73733532db25a6be10fc67
@@ -182,7 +182,7 @@ images:
   newTag: 3595577af8e31dff4abd71e4390b54d4ff5962b4
 - name: sap-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/sap-service
-  newTag: af3220f7b5ceecc80c762bc5d8b8d4028596fb00
+  newTag: e1f9a059ef888054cc1732eef93e838bcc4e05db
 - name: tracking-portal
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/tracking-portal
   newTag: cb7b396874cf9cd01904b159a4c0e14840ddd303
