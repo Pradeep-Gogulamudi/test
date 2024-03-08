@@ -9,6 +9,17 @@ spec:
     spec:
       containers:
         - name: drupal
+          env:
+            - name: PHINX_DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: cms-secret
+                  key: DB_PASSWORD
+            - name: PHINX_DB_USER
+              valueFrom:
+                secretKeyRef:
+                  name: cms-secret
+                  key: DB_USER
           volumeMounts:
             - mountPath: /var/www/html/sites/default/images
               name: productcmsimages
