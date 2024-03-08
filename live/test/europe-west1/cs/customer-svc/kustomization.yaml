@@ -131,7 +131,7 @@ images:
   newTag: 3660b9bcf5432f1ab67bd04934147d211771a33d
 - name: cs-convo-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-convo-service
-  newTag: e8165955455bf5c49e27163788cbc0505f10eabd
+  newTag: 48b71b60a93c6ce10b16728ef3f8987ee631a878
 - name: cs-documents-search-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-documents-search-service
   newTag: 048a01d910540211ab7c7cf72ff0a97b4db71b06
@@ -149,7 +149,7 @@ images:
   newTag: b656653705b45b7260267e850505cb57d98125bc
 - name: elasticsearch-db-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/elasticsearch-db-service
-  newTag: 5f4487f8db9b84bd27c9d159e4b1d699b1b2caa0
+  newTag: 49a1e3e8914c847ef5ebe803abc27185635ae812
 - name: es-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/es-api-service
   newTag: 5f91301b67450208980fda743043e270a0a40918

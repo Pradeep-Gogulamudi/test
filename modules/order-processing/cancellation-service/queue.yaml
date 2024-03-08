@@ -44,7 +44,7 @@ spec:
               subPath: config
         - image: cancellation-service-cron
           name: cancellation-service-queue-send-error
-          command: ["php", "artisan", "queue:work", "--queue=send-error"]
+          command: ["php", "artisan", "queue:work", "--queue=error-service-consumer"]
           env:
             - name: LOGFORMAT
               value: json
