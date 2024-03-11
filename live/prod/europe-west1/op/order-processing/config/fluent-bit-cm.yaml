@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: fluent-bit-configmap
+data:
+  fluent-bit.conf: |
+    [SERVICE]
+        Flush        1
+        Daemon       off
+        Log_Level    info
+
+    [INPUT]
+        Name             tail
+        Path             /var/www/data/log/*.log
+        Parser           json
+        Tag              esb
+
+    [OUTPUT]
+        Name             stdout
+        Match            *
