@@ -12,13 +12,13 @@ data:
     [INPUT]
         Name             tail
         Path             /var/www/data/log/*.log
-        Parser           json
+        Parser           docker
         Tag              op-esb
 
     [OUTPUT]
         Name              datadog
         Match             *
-        api_key           ${DD_API_KEY}
+        apikey           ${DD_API_KEY}
         log_level         info
         dd_service        op-esb
         dd_source         fluentbit
