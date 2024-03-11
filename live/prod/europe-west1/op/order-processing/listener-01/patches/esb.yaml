@@ -33,6 +33,12 @@ spec:
               name: varwwwdatalog
         - name: fluentbit
           image: fluent/fluent-bit:latest
+          env:
+            - name: DD_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: datadog
+                  key: api-key
           resources:
             limits:
               memory: 200Mi
