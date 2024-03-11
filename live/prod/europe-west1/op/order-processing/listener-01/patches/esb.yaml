@@ -50,6 +50,6 @@ spec:
         - name: filebeat
           secret:
             secretName: esb
-        - name: fluent-bit-config
+        - name: fluentbit-config
           configMap:
             name: fluentbit-configmap
