@@ -1,7 +1,7 @@
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: fluent-bit-configmap
+  name: fluentbit-configmap
 data:
   fluent-bit.conf: |
     [SERVICE]
