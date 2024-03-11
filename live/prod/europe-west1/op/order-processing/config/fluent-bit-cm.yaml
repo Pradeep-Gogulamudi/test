@@ -18,7 +18,8 @@ data:
     [OUTPUT]
         Name              datadog
         Match             *
-        apikey           ${DD_API_KEY}
+        Host              http://app.datadoghq.eu/
+        apikey            ${DD_API_KEY}
         log_level         info
         dd_service        op-esb
         dd_source         fluentbit
