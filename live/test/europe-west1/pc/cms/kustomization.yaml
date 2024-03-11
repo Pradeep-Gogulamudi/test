@@ -30,11 +30,7 @@ patches:
   target:
     kind: Deployment
     name: cms-csql-service
-- path: patches/pv-images-drupal.yaml
-  target:
-    kind: Deployment
-    name: drupal
-- path: patches/pv-images-cron.yaml
+- path: patches/cms-cron.yaml
   target:
     kind: Deployment
     name: cron

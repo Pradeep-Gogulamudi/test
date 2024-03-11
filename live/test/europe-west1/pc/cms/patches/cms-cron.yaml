@@ -4,11 +4,13 @@ kind: Deployment
 metadata:
   name: not-important
 spec:
-  replicas: 2
   template:
     spec:
       containers:
-        - name: drupal
+        - name: cron
+          command: ["sh", "-c"]
+          args: 
+            - "sleep 5; /var/www/html/phinx.sh && sleep infinity"
           env:
             - name: PHINX_DB_PASSWORD
               valueFrom:
@@ -20,11 +22,3 @@ spec:
                 secretKeyRef:
                   name: cms-secret
                   key: DB_USER
-          volumeMounts:
-            - mountPath: /var/www/html/sites/default/images
-              name: productcmsimages
-              readOnly: true
-      volumes:
-        - name: productcmsimages
-          persistentVolumeClaim:
-            claimName: productcmsimages
