@@ -35,9 +35,21 @@ spec:
                   name: cms-secret
                   key: DB_USER
         - name: init-cms-csql-service
+          image: gce-proxy
+          imagePullPolicy: IfNotPresent
+          command:
+            [
+              "/cloud_sql_proxy",
+              "-instances=$(CLOUDSQL_PROXY_CONN_STR)=tcp:3306",
+              "-ip_address_types=PRIVATE",
+            ]
           env:
             - name: CLOUDSQL_PROXY_CONN_STR
               valueFrom:
                 secretKeyRef:
                   name: cms
                   key: CLOUDSQL_PROXY_CONN_STR
+          resources:
+            requests:
+              cpu: 150m
+              memory: 256Mi
