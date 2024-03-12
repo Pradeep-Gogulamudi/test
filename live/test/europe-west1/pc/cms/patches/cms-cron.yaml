@@ -23,3 +23,14 @@ spec:
         - name: init-phinx
           image: cron
           command: ["/bin/sh", "-c", "/var/www/html/phinx.sh"]
+          env:
+            - name: PHINX_DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: cms-secret
+                  key: DB_PASSWORD
+            - name: PHINX_DB_USER
+              valueFrom:
+                secretKeyRef:
+                  name: cms-secret
+                  key: DB_USER
