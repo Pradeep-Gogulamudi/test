@@ -104,6 +104,10 @@ patches:
   target:
     kind: Deployment
     name: cs-firestore-db-service
+- path: patches/cs-convo-service.yaml
+  target:
+    kind: Deployment
+    name: cs-convo-service
 
 commonLabels:
   domain: customer-svc

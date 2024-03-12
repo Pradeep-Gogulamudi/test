@@ -472,3 +472,53 @@ spec:
     regex: ^/cs-documents-service/(.*)
     replacement: /$1
 ---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: cs-convo-service-vidaxl-net-http
+  namespace: customer-svc
+spec:
+  entryPoints:
+    - web
+  routes:
+    - kind: Rule
+      match: Host(`cs-services.vidaxl.net`) && PathPrefix(`/cs-convo-service`)
+      middlewares:
+        - name: https-only
+          namespace: default
+        - name: ipwhitelist
+          namespace: default
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: cs-convo-service-vidaxl-net-https
+  namespace: customer-svc
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - kind: Rule
+      match: Host(`cs-services.vidaxl.net`) && PathPrefix(`/cs-convo-service`)
+      middlewares:
+        - name: cs-convo-service-vidaxl-net-rewrite
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: cs-convo-service
+          passHostHeader: true
+          port: 80
+  tls:
+    secretName: customer-services-vidaxl-net-cert
+    options:
+      name: tls13
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: cs-convo-service-vidaxl-net-rewrite
+  namespace: customer-svc
+spec:
+  replacePathRegex:
+    regex: ^/cs-convo-service/(.*)
+    replacement: /$1
