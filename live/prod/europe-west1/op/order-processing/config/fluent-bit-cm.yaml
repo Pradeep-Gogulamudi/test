@@ -23,3 +23,4 @@ data:
         log_level         info
         dd_service        op-esb
         dd_source         fluentbit
+        dd_tags           env:prod, service:op-esb
