@@ -8,10 +8,6 @@ spec:
     spec:
       containers:
         - name: cron
-          lifecycle:
-            postStart:
-              exec:
-                command: ["/bin/sh", "-c", "/var/www/html/phinx.sh"]
           env:
             - name: PHINX_DB_PASSWORD
               valueFrom:
@@ -23,3 +19,7 @@ spec:
                 secretKeyRef:
                   name: cms-secret
                   key: DB_USER
+      initContainers:
+        - name: init-phinx
+          image: cron
+          command: ["/bin/sh", "-c", "/var/www/html/phinx.sh"]
