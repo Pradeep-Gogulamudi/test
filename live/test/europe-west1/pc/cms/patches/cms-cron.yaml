@@ -34,3 +34,10 @@ spec:
                 secretKeyRef:
                   name: cms-secret
                   key: DB_USER
+        - name: init-cms-csql-service
+          env:
+            - name: CLOUDSQL_PROXY_CONN_STR
+              valueFrom:
+                secretKeyRef:
+                  name: cms
+                  key: CLOUDSQL_PROXY_CONN_STR
