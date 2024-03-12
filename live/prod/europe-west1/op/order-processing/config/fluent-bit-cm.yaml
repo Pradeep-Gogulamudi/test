@@ -12,9 +12,14 @@ data:
     [INPUT]
         Name             tail
         Path             /var/www/data/log/*.log
-        Parser           json
-        Tag              esb
+        Parser           docker
+        Tag              op-esb
 
     [OUTPUT]
-        Name             stdout
-        Match            *
+        Name              datadog
+        Match             *
+        Host              http-intake.logs.datadoghq.eu
+        apikey            ${DD_API_KEY}
+        log_level         info
+        dd_service        op-esb
+        dd_source         fluentbit
