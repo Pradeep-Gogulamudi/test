@@ -4,6 +4,7 @@ metadata:
   labels: &labels
     domain: order-processing
     app: cancellation-service-fpm
+    tags.datadoghq.com/service: "cancellation-service"
   name: cancellation-service
   namespace: order-processing
 spec:
