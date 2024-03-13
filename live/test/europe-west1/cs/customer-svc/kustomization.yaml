@@ -179,7 +179,7 @@ images:
   newTag: test-4d3c3f0c99947074bf8c609fc9a21c5187a90787
 - name: nexus-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/nexus-service
-  newTag: 53a71498342938c873dc9d99ce2582e986807340
+  newTag: e873e38b3d10a8f416438be445dd25333e3ce562
 - name: order-search-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/order-search-api-service
   newTag: 0eaeb1bf6c0aad3939f6e1824a8311a3e6809fe2
