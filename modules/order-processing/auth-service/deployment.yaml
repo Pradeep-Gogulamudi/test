@@ -4,6 +4,7 @@ metadata:
   labels: &labels
     domain: order-processing
     app: auth-service
+    tags.datadoghq.com/service: "auth-service"
   name: auth-service
   namespace: order-processing
 spec:
