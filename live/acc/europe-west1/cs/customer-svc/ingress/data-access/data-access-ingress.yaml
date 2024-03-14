@@ -1,5 +1,5 @@
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   name: tracking-service-http
@@ -20,7 +20,7 @@ spec:
           passHostHeader: true
           port: 80
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   name: tracking-service
@@ -57,7 +57,7 @@ spec:
   dnsNames:
     - tracking-service-acc.vidaxl.org
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   name: sap-service-http
@@ -78,7 +78,7 @@ spec:
           passHostHeader: true
           port: 80
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   name: sap-service
@@ -115,7 +115,7 @@ spec:
   dnsNames:
     - sap-service-acc.vidaxl.org
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   name: elasticsearch-db-service-http
@@ -136,7 +136,7 @@ spec:
           passHostHeader: true
           port: 80
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   name: elasticsearch-db-service
@@ -173,7 +173,7 @@ spec:
   dnsNames:
     - elasticsearch-db-service-acc.vidaxl.org
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   name: user-data-couchbase-service-http
@@ -194,7 +194,7 @@ spec:
           passHostHeader: true
           port: 80
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   name: user-data-couchbase-service
@@ -231,7 +231,7 @@ spec:
   dnsNames:
     - user-data-couchbase-service-acc.vidaxl.org
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   name: order-service-http
@@ -252,7 +252,7 @@ spec:
           passHostHeader: true
           port: 80
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   name: order-service
