@@ -8,7 +8,7 @@ spec:
     spec:
       containers:
         - name: cron
-          command: ["/bin/sh", "-c", "/var/www/html/phinx.sh;", "/bin/bash"]
+          command: ["/bin/sh", "-c", "/var/www/html/phinx.sh; tail -f /dev/null"]
           env:
             - name: PHINX_DB_PASSWORD
               valueFrom:
