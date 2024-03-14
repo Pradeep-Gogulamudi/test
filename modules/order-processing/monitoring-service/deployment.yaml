@@ -4,6 +4,7 @@ metadata:
   labels: &labels
     domain: order-processing
     app: monitoring-service
+    tags.datadoghq.com/service: "monitoring-service"
   name: monitoring-service
   namespace: order-processing
 spec:

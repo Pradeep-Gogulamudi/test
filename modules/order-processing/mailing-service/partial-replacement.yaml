@@ -4,6 +4,7 @@ metadata:
   labels: &labels
     domain: order-processing
     app: mailing-partial-replacement
+    tags.datadoghq.com/service: "mailing-partial-replacement"
   name: mailing-partial-replacement
   namespace: order-processing
 spec:

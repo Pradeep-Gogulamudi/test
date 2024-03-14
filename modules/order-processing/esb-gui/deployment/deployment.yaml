@@ -6,6 +6,7 @@ metadata:
   labels: &Labels
     app: esb-gui
     domain: order-processing
+    tags.datadoghq.com/service: "esb-gui"
 spec:
   replicas: 1
   selector:
