@@ -123,7 +123,7 @@ images:
   newTag: 3660b9bcf5432f1ab67bd04934147d211771a33d
 - name: cs-convo-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-convo-service
-  newTag: fc4225361fa9ce21242dfb019c8aa0426d73593e
+  newTag: 3782991daae70068d964943d5f0c410f277d9a8f
 - name: cs-documents-search-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-documents-search-service
   newTag: 38855b37110df8567392f4a2dc98473be202b7fa
@@ -165,7 +165,7 @@ images:
   newTag: acc-000e5f2aa18ac949e8958b25d4db6751d67981ea
 - name: nexus-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/nexus-service
-  newTag: cba37d28dd719a917056a41643cf5c95f67f15bc
+  newTag: 50720127cfc0a1f77e7b8316625ca1a56ffbbfab
 - name: oauth-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/oauth-service
   newTag: 63c0c4b46b164a11bc889a4eee39ad4e8fcc2152

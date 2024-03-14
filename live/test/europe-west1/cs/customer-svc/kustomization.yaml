@@ -131,7 +131,7 @@ images:
   newTag: 3660b9bcf5432f1ab67bd04934147d211771a33d
 - name: cs-convo-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-convo-service
-  newTag: 48b71b60a93c6ce10b16728ef3f8987ee631a878
+  newTag: 27be3649b09927af42e9e3b5b9f0a91951af8078
 - name: cs-documents-search-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-documents-search-service
   newTag: 048a01d910540211ab7c7cf72ff0a97b4db71b06
@@ -176,10 +176,10 @@ images:
   newTag: 58f6e1c702f487db90d1237ce42f73a75dd397e5
 - name: nexus-portal
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/nexus-portal
-  newTag: test-137491a900d5de9ac7cdac09b834b4fecbb0420d
+  newTag: test-4d3c3f0c99947074bf8c609fc9a21c5187a90787
 - name: nexus-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/nexus-service
-  newTag: 67a9d0a088e5ef269a6f84b4edac78e5d53233f3
+  newTag: e873e38b3d10a8f416438be445dd25333e3ce562
 - name: order-search-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/order-search-api-service
   newTag: 0eaeb1bf6c0aad3939f6e1824a8311a3e6809fe2

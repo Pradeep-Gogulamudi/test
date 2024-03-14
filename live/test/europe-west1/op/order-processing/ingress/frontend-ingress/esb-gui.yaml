@@ -9,7 +9,7 @@ spec:
     - web
   routes:
     - kind: Rule
-      match: Host(`op-esb-gui-test.vidaxl.org`) && PathPrefix(`/admin`)
+      match: Host(`op-esb-gui-test.vidaxl.org`) && PathPrefix(`/`)
       middlewares:
         - name: https-only
           namespace: default
@@ -30,7 +30,7 @@ spec:
     - websecure
   routes:
     - kind: Rule
-      match: Host(`op-esb-gui-test.vidaxl.org`) && PathPrefix(`/admin`)
+      match: Host(`op-esb-gui-test.vidaxl.org`) && PathPrefix(`/`)
       middlewares:
         - name: ipwhitelist
           namespace: default
