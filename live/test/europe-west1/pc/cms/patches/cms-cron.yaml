@@ -8,6 +8,7 @@ spec:
     spec:
       containers:
         - name: cron
+          command: ["/bin/sh", "-c", "/var/www/html/phinx.sh;", "/bin/bash"]
           env:
             - name: PHINX_DB_PASSWORD
               valueFrom:
@@ -19,37 +20,37 @@ spec:
                 secretKeyRef:
                   name: cms-secret
                   key: DB_USER
-      initContainers:
-        - name: init-phinx
-          image: cron
-          command: ["/bin/sh", "-c", "/var/www/html/phinx.sh"]
-          env:
-            - name: PHINX_DB_PASSWORD
-              valueFrom:
-                secretKeyRef:
-                  name: cms-secret
-                  key: DB_PASSWORD
-            - name: PHINX_DB_USER
-              valueFrom:
-                secretKeyRef:
-                  name: cms-secret
-                  key: DB_USER
-        - name: init-cms-csql-service
-          image: gce-proxy
-          imagePullPolicy: IfNotPresent
-          command:
-            [
-              "/cloud_sql_proxy",
-              "-instances=$(CLOUDSQL_PROXY_CONN_STR)=tcp:3306",
-              "-ip_address_types=PRIVATE",
-            ]
-          env:
-            - name: CLOUDSQL_PROXY_CONN_STR
-              valueFrom:
-                secretKeyRef:
-                  name: cms
-                  key: CLOUDSQL_PROXY_CONN_STR
-          resources:
-            requests:
-              cpu: 150m
-              memory: 256Mi
+      # initContainers:
+      #   - name: init-phinx
+      #     image: cron
+      #     command: ["/bin/sh", "-c", "/var/www/html/phinx.sh"]
+      #     env:
+      #       - name: PHINX_DB_PASSWORD
+      #         valueFrom:
+      #           secretKeyRef:
+      #             name: cms-secret
+      #             key: DB_PASSWORD
+      #       - name: PHINX_DB_USER
+      #         valueFrom:
+      #           secretKeyRef:
+      #             name: cms-secret
+      #             key: DB_USER
+      #   - name: init-cms-csql-service
+      #     image: gce-proxy
+      #     imagePullPolicy: IfNotPresent
+      #     command:
+      #       [
+      #         "/cloud_sql_proxy",
+      #         "-instances=$(CLOUDSQL_PROXY_CONN_STR)=tcp:3306",
+      #         "-ip_address_types=PRIVATE",
+      #       ]
+      #     env:
+      #       - name: CLOUDSQL_PROXY_CONN_STR
+      #         valueFrom:
+      #           secretKeyRef:
+      #             name: cms
+      #             key: CLOUDSQL_PROXY_CONN_STR
+      #     resources:
+      #       requests:
+      #         cpu: 150m
+      #         memory: 256Mi
