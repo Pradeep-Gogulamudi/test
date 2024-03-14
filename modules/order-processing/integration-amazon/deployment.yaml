@@ -4,6 +4,7 @@ metadata:
   labels: &labels
     domain: order-processing
     app: integration-amazon-fpm
+    tags.datadoghq.com/service: "amazon-integration"
   name: integration-amazon
   namespace: order-processing
 spec:

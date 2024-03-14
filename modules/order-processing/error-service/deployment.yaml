@@ -4,6 +4,7 @@ metadata:
   labels: &labels
     domain: order-processing
     app: error-service
+    tags.datadoghq.com/service: "error-service"
   name: error-service
   namespace: order-processing
 spec:

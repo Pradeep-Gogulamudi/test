@@ -4,6 +4,7 @@ metadata:
   labels: &labels
     domain: order-processing
     app: mailing-refund-confirmation
+    tags.datadoghq.com/service: "mailing-refund-confirmation"
   name: mailing-refund-confirmation
   namespace: order-processing
 spec:

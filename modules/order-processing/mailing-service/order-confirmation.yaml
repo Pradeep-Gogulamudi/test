@@ -4,6 +4,7 @@ metadata:
   labels: &labels
     domain: order-processing
     app: mailing-order-confirmation
+    tags.datadoghq.com/service: "mailing-order-confirmation"
   name: mailing-order-confirmation
   namespace: order-processing
 spec:

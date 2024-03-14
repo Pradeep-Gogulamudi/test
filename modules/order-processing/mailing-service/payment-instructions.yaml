@@ -4,6 +4,7 @@ metadata:
   labels: &labels
     domain: order-processing
     app: mailing-payment-instructions
+    tags.datadoghq.com/service: "mailing-instructions"
   name: mailing-payment-instructions
   namespace: order-processing
 spec:

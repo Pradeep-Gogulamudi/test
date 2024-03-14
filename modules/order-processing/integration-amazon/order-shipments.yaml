@@ -4,6 +4,7 @@ metadata:
   labels: &labels
     domain: order-processing
     app: amazon-order-shipments
+    tags.datadoghq.com/service: "amazon-order-shipments"
   name: amazon-order-shipments
   namespace: order-processing
 spec:

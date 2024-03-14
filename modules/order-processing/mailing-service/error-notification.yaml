@@ -4,6 +4,7 @@ metadata:
   labels: &labels
     domain: order-processing
     app: mailing-error-notification
+    tags.datadoghq.com/service: "mailing-error-notification"
   name: mailing-error-notification
   namespace: order-processing
 spec:
