@@ -2,7 +2,7 @@ apiVersion: batch/v1
 kind: CronJob
 metadata:
   name: prp-cron
-  namespace: order-processing
+  namespace: customer-svc
 spec:
   schedule: "0 */12 * * *"
   jobTemplate:
