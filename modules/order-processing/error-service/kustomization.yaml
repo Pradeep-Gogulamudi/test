@@ -4,3 +4,5 @@ resources:
   - deployment.yaml
   - service.yaml
   - default.yaml
+  - delete-cron.yaml
+  - purge-cron.yaml
