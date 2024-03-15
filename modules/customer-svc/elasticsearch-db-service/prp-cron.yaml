@@ -1,0 +1,23 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: prp-cron
+  namespace: order-processing
+spec:
+  schedule: "0 */12 * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+          - name: prp-cron
+            image: elasticsearch-db-service
+            command: ["node", "flagOrdersForPRPv7.js", "https://cs-services-test.vidaxl.net/elasticsearch-db-service"]
+            imagePullPolicy: Always
+            resources:
+              requests:
+                cpu: 150m
+                memory: 256Mi
+            limits:
+              cpu: 0.5
+              memory: 1Gi
