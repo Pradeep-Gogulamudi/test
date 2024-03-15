@@ -7,5 +7,5 @@ resources:
   - atlantis.yaml
   - traefik.yaml
   - cert-manager.yaml
-  - argocd-notifications.yaml
+  # - argocd-notifications.yaml
   # - grafana.yaml
