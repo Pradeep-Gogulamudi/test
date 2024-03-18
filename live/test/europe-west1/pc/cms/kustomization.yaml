@@ -1,9 +1,9 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
-# - ../../../../../modules/product-content-tools/cms-csql-service
 resources:
 - ../../../../../modules/product-content-cms
+- ../../../../../modules/product-content-tools/cms-csql-service
 - ../../../../../modules/product-content-tools/logstash-cms
 - secrets
 - pv
