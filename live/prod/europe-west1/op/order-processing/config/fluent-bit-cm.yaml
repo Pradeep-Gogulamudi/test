@@ -22,6 +22,8 @@ data:
         Match             *
         Host              http-intake.logs.datadoghq.eu
         apikey            ${DD_API_KEY}
+        TLS               on
+        compress          gzip
         log_level         info
         dd_service        ${SERVICE}
         dd_source         fluentbit
