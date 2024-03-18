@@ -10,10 +10,12 @@ data:
         Log_Level    info
 
     [INPUT]
-        Name             tail
-        Path             /var/www/data/log/*.log
-        Parser           docker
-        Tag              op-esb
+        Name               tail
+        Path               /var/www/data/log/*.log
+        Buffer_Max_Size    5MB
+        Buffer_Chunk_Size  400k
+        Parser             docker
+        Tag                op-esb
 
     [OUTPUT]
         Name              datadog
@@ -21,5 +23,6 @@ data:
         Host              http-intake.logs.datadoghq.eu
         apikey            ${DD_API_KEY}
         log_level         info
+        dd_service        ${SERVICE}
         dd_source         fluentbit
-        dd_tags           env:prod
+        dd_tags           env:prod, service:${SERVICE}

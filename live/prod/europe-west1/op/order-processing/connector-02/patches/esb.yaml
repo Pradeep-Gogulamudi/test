@@ -38,6 +38,10 @@ spec:
             initialDelaySeconds: 15
             periodSeconds: 30
             timeoutSeconds: 5
+        - name: fluentbit
+          env:
+            - name: SERVICE
+              value: esb-connector-02
       volumes:
         - name: varwwwdatalog
           emptyDir: {}

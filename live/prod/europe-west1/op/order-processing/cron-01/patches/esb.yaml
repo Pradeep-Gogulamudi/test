@@ -37,6 +37,10 @@ spec:
               subPath: filebeat
             - mountPath: /var/www/data/log
               name: varwwwdatalog
+        - name: fluentbit
+          env:
+            - name: SERVICE
+              value: esb-cron-01
       volumes:
         - name: varwwwdatalog
           emptyDir: {}
