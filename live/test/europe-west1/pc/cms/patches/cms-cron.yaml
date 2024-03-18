@@ -23,22 +23,6 @@ spec:
                   name: cms-secret
                   key: DB_USER
       initContainers:
-        - name: init-phinx
-          image: cron
-          command: ["/bin/sh", "-c"]
-          args: ["sleep 10; /var/www/html/phinx.sh && echo 'Shutting down CSQL Proxy' && curl http://localhost:9091/quitquitquit;"]
-          env:
-            - name: PHINX_DB_PASSWORD
-              valueFrom:
-                secretKeyRef:
-                  name: cms-secret
-                  key: DB_PASSWORD
-            - name: PHINX_DB_USER
-              valueFrom:
-                secretKeyRef:
-                  name: cms-secret
-                  key: DB_USER
-          # CSQL Proxy
         - name: csql-proxy-pc-data-export
           image: gce-proxy-2
           imagePullPolicy: IfNotPresent
@@ -60,6 +44,22 @@ spec:
               cpu: 150m
               memory: 256Mi  
       
+        - name: init-phinx
+          image: cron
+          command: ["/bin/sh", "-c"]
+          args: ["sleep 10; /var/www/html/phinx.sh && echo 'Shutting down CSQL Proxy' && curl http://localhost:9091/quitquitquit;"]
+          env:
+            - name: PHINX_DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: cms-secret
+                  key: DB_PASSWORD
+            - name: PHINX_DB_USER
+              valueFrom:
+                secretKeyRef:
+                  name: cms-secret
+                  key: DB_USER
+
         
         
     
