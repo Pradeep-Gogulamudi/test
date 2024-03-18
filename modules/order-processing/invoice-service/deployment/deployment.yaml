@@ -6,6 +6,7 @@ metadata:
   labels: &Labels
     app: invoice-service
     domain: order-processing
+    tags.datadoghq.com/service: "invoice-service"
 spec:
   replicas: 1
   selector:

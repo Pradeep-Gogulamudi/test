@@ -2,9 +2,14 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: not-important
+  labels:
+    tags.datadoghq.com/service: "esb-connector-01"
 spec:
   replicas: 5
-  template:  
+  template:
+    metadata:
+      labels:
+        tags.datadoghq.com/service: "esb-connector-01"
     spec:
       containers:
         - name: esb
@@ -30,3 +35,6 @@ spec:
             initialDelaySeconds: 15
             periodSeconds: 30
             timeoutSeconds: 5
+      volumes:
+        - name: varwwwdatalog
+          emptyDir: {}

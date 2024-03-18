@@ -2,8 +2,13 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: not-important
+  labels:
+    tags.datadoghq.com/service: "esb-cron-02"
 spec:
   template:
+    metadata:
+      labels:
+        tags.datadoghq.com/service: "esb-cron-02"
     spec:
       containers:
         - name: esb

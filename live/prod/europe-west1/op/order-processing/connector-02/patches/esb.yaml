@@ -5,8 +5,14 @@ metadata:
   labels:
     domain: order-processing
     app: esb-connector-02
+    tags.datadoghq.com/service: "esb-connector-02"
 spec:
   template:
+    metadata:
+      labels:
+        domain: order-processing
+        app: esb-connector-02
+        tags.datadoghq.com/service: "esb-connector-02"
     spec:
       containers:
         - name: esb
@@ -32,3 +38,6 @@ spec:
             initialDelaySeconds: 15
             periodSeconds: 30
             timeoutSeconds: 5
+      volumes:
+        - name: varwwwdatalog
+          emptyDir: {}
