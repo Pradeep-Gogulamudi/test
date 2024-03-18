@@ -50,6 +50,9 @@ images:
 - name: gce-proxy
   newName: gcr.io/cloudsql-docker/gce-proxy
   newTag: 1.33.7
+- name: gce-proxy-2
+  newName: gcr.io/cloud-sql-connectors/cloud-sql-proxy
+  newTag: 2.8.0
 - name: logstash
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/logstash-sync-jobs
   newTag: dev-9
