@@ -21,6 +21,5 @@ data:
         Host              http-intake.logs.datadoghq.eu
         apikey            ${DD_API_KEY}
         log_level         info
-        dd_service        op-esb
         dd_source         fluentbit
-        dd_tags           env:prod, service:op-esb
+        dd_tags           env:prod
