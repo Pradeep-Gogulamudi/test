@@ -4,6 +4,7 @@ metadata:
   labels: &labels
     domain: order-processing
     app: sales-offices-service
+    tags.datadoghq.com/service: "sales-offices-service"
   name: sales-offices-service
   namespace: order-processing
 spec:
