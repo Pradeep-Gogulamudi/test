@@ -19,7 +19,7 @@ spec:
       containers:
         - image: integration-amazon-cron
           name: amazon-order-shipments
-          command: ["php", "artisan", "amz:order-shipments"]
+          command: ["php", "artisan", "amz:order-shipments", "getMessages"]
           env:
             - name: LOGFORMAT
               value: json
