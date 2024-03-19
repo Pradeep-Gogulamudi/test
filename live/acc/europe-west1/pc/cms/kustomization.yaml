@@ -30,6 +30,10 @@ patches:
   target:
     kind: Deployment
     name: cron
+- path: patches/drupal-cron.yaml
+  target:
+    kind: Deployment
+    name: drupal
 
 commonLabels:
   domain: product-content

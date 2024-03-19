@@ -1,0 +1,21 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: not-important
+spec:
+  template:
+    spec:
+      containers:
+        - name: cron
+          env:
+            - name: PHINX_DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: cms
+                  key: DB_PASSWORD
+            - name: PHINX_DB_USER
+              valueFrom:
+                secretKeyRef:
+                  name: cms
+                  key: DB_USER
