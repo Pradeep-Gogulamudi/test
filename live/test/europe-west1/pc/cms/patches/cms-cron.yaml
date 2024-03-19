@@ -9,24 +9,8 @@ spec:
       containers:
         - name: cron
           # command: ["/bin/sh", "-c", "sleep 5; /var/www/html/vendor/bin/phinx migrate -c /var/www/html/phinx_dbcmscdn.yml -e cts; sleep infinity"]
-          # command: [ "/bin/bash", "-c", "--" ]
-          # args: [ "sleep 5; /var/www/html/vendor/bin/phinx migrate -c /var/www/html/phinx_dbcmscdn.yml -e cts" ]
-          env:
-            - name: PHINX_DB_PASSWORD
-              valueFrom:
-                secretKeyRef:
-                  name: cms-secret
-                  key: DB_PASSWORD
-            - name: PHINX_DB_USER
-              valueFrom:
-                secretKeyRef:
-                  name: cms-secret
-                  key: DB_USER
-      initContainers:
-        - name: init-phinx
-          image: cron
-          command: ["/bin/sh", "-c"]
-          args: ["sleep 10; /var/www/html/phinx.sh && echo 'Shutting down CSQL Proxy' && curl http://localhost:9091/quitquitquit;"]
+          command: [ "/bin/bash", "-c" ]
+          args: [ "sleep 5; /var/www/html/vendor/bin/phinx migrate -c /var/www/html/phinx_dbcmscdn.yml -e cts && chmod 755 /var/www/html/docker_configs/start.sh && /var/www/html/docker_configs/start.sh" ]
           env:
             - name: PHINX_DB_PASSWORD
               valueFrom:
