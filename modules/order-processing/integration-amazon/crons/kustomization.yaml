@@ -4,7 +4,7 @@ resources:
   - customers.yaml
   - items.yaml
   - make-ready.yaml
-  - orders-eu.yaml
+#  - orders-eu.yaml
   - orders-fe.yaml
   - orders-na.yaml
   - process-orders.yaml
