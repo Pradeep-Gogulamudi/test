@@ -11,7 +11,7 @@ spec:
           command: ["/bin/bash", "-c"]
           args:
             - "sleep 5"
-            - "/var/www/html/phinx.sh"
+            - "/var/www/html/phinx.sh &&"
             - "/var/www/html/start.sh"
           env:
             - name: PHINX_DB_PASSWORD
