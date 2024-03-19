@@ -26,6 +26,10 @@ patches:
   target:
     kind: Deployment
     name: csql-proxy-logstash
+- path: patches/cms-cron.yaml
+  target:
+    kind: Deployment
+    name: cron
 
 commonLabels:
   domain: product-content

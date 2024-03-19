@@ -23,27 +23,6 @@ spec:
                   name: cms-secret
                   key: DB_USER
       initContainers:
-        # - name: csql-proxy-pc-data-export
-        #   image: gce-proxy-2
-        #   imagePullPolicy: IfNotPresent
-        #   args:
-        #     - "--admin-port=9091"
-        #     - "--quitquitquit"
-        #     - "--exit-zero-on-sigterm"
-        #     - "--private-ip"
-        #     - "--port=3306"
-        #     - "$(CLOUDSQL_PROXY_CONN_STR)"
-        #   env:
-        #     - name: CLOUDSQL_PROXY_CONN_STR
-        #       valueFrom:
-        #         secretKeyRef:
-        #           name: cms
-        #           key: CLOUDSQL_PROXY_CONN_STR
-        #   resources:
-        #     requests:
-        #       cpu: 150m
-        #       memory: 256Mi  
-      
         - name: init-phinx
           image: cron
           command: ["/bin/sh", "-c"]
