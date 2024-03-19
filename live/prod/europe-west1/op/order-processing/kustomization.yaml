@@ -39,6 +39,7 @@ resources:
 - error-service
 - mailing-service
 - auth-service
+- integration-amazon
 
 patches:
 - path: patches/sa-patch.yaml
