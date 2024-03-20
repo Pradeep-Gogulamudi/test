@@ -3,7 +3,7 @@ kind: Kustomization
 resources:
   - ns.yaml
   - clusterrole.yaml
-  - clusterrole_binding
+  - clusterrole_binding.yaml
   - crd.yaml
   - manager.yaml
   - sa.yaml
