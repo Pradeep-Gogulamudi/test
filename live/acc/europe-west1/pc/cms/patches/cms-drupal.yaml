@@ -7,7 +7,7 @@ spec:
   template:
     spec:
       containers:
-        - name: cron
+        - name: drupal
           env:
             - name: PHINX_DB_PASSWORD
               valueFrom:
