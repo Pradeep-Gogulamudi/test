@@ -9,6 +9,8 @@ spec:
   source:
     path: live/test/europe-west1/op/redis
   syncPolicy:
+    syncOptions:
+      - ServerSideApply=true
     automated:
       prune: true
       allowEmpty: true
