@@ -1,57 +1,136 @@
-
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: redis-operator
+  name: redis-enterprise-operator
   namespace: redis-system
   labels:
-    control-plane: redis-operator
+    app: redis-enterprise
 spec:
+  replicas: 1
   selector:
     matchLabels:
-      control-plane: redis-operator
-  replicas: 1
+      name: redis-enterprise-operator
+  strategy:
+    type: Recreate
   template:
     metadata:
       labels:
-        control-plane: redis-operator
+        name: redis-enterprise-operator
+        app: redis-enterprise
     spec:
       securityContext:
+        seccompProfile:
+          type: RuntimeDefault
         runAsNonRoot: true
+      serviceAccountName: redis-enterprise-operator
       containers:
-        - command:
-            - /manager
+        - name: redis-enterprise-operator
+          image: redislabs/operator:7.4.2-2
+          command:
+            - operator-root
+            - operator
+          imagePullPolicy: Always
+          envFrom:
+            - configMapRef:
+                name: operator-environment-config
+                optional: true
+          ports:
+            - containerPort: 8080
           env:
-            - name: ENABLE_WEBHOOKS
-              value: "false"
-          args:
-            - --leader-elect
-            - -zap-log-level=debug
-            - -enable-webhooks=false
-          image: controller
-          imagePullPolicy: Never
-          name: manager
-          securityContext:
-            allowPrivilegeEscalation: false
-          livenessProbe:
-            httpGet:
-              path: /healthz
-              port: 8081
-            initialDelaySeconds: 15
-            periodSeconds: 20
-          readinessProbe:
-            httpGet:
-              path: /readyz
-              port: 8081
-            initialDelaySeconds: 5
-            periodSeconds: 10
+            - name: POD_NAMESPACE
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.namespace
+            - name: WATCH_NAMESPACE
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.namespace
+            - name: POD_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+            - name: OPERATOR_NAME
+              value: "redis-enterprise-operator"
           resources:
             limits:
-              cpu: 100m
-              memory: 100Mi
+              cpu: 4000m
+              memory: 512Mi
             requests:
-              cpu: 100m
-              memory: 100Mi
-      terminationGracePeriodSeconds: 10
-      serviceAccount: redis-operator
-      serviceAccountName: redis-operator
+              cpu: 500m
+              memory: 256Mi
+          livenessProbe:
+            failureThreshold: 3
+            successThreshold: 1
+            periodSeconds: 10
+            timeoutSeconds: 5
+            httpGet:
+              path: /healthz
+              port: 8080
+              scheme: HTTP
+          securityContext:
+            privileged: false
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+        - name: admission
+          image: redislabs/operator:7.4.2-2
+          command:
+            - operator-root
+            - admission
+          imagePullPolicy: Always
+          envFrom:
+            - configMapRef:
+                name: operator-environment-config
+                optional: true
+          ports:
+            - containerPort: 8443
+          env:
+            - name: POD_NAMESPACE
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.namespace
+            - name: WATCH_NAMESPACE
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.namespace
+            - name: POD_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+          resources:
+            limits:
+              cpu: 1000m
+              memory: 512Mi
+            requests:
+              cpu: 250m
+              memory: 256Mi
+          readinessProbe:
+            failureThreshold: 3
+            successThreshold: 1
+            periodSeconds: 10
+            timeoutSeconds: 5
+            httpGet:
+              path: /healthz
+              port: 8443
+              scheme: HTTPS
+          livenessProbe:
+            failureThreshold: 3
+            successThreshold: 1
+            periodSeconds: 10
+            timeoutSeconds: 5
+            initialDelaySeconds: 15
+            httpGet:
+              path: /liveness
+              port: 8443
+              scheme: HTTPS
+          securityContext:
+            privileged: false
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+
+
