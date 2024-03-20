@@ -8,6 +8,6 @@ helmCharts:
   - name: external-secrets
     includeCRDs: true
     repo: https://charts.external-secrets.io
-    version: 0.7.2
+    version: 0.9.13
     releaseName: external-secrets
     namespace: external-secrets

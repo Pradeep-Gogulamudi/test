@@ -17,6 +17,7 @@ resources:
   - elastic-operator.yaml
   - mongodb.yaml
   - eso-secrets.yaml
+  - redis.yaml
 
 patches:
   - target:
