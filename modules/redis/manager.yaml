@@ -28,7 +28,7 @@ spec:
             - -zap-log-level=debug
             - -enable-webhooks=false
           image: controller
-          imagePullPolicy: Never
+          imagePullPolicy: IfNotPresent
           name: manager
           securityContext:
             allowPrivilegeEscalation: false
