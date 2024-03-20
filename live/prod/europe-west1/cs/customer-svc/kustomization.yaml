@@ -110,7 +110,7 @@ patches:
     name: cs-convo-service
 - path: patches/prp-cron.yaml
   target:
-    kind: Deployment
+    kind: CronJob
     name: prp-cron
 
 commonLabels:
