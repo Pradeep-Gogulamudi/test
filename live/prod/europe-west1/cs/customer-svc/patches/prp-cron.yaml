@@ -12,7 +12,7 @@ spec:
           containers:
           - name: prp-cron
             image: elasticsearch-db-service
-            command: ["node", "/app/scripts/flagOrdersForPRP.js", "https://customer-services.vidaxl.beer/elasticsearch-db-service/api/elastic_search"]
+            command: ["node", "/app/scripts/flagOrdersForPRP.js", "http://gelas-02-query.woger.local/"]
             imagePullPolicy: Always
             resources:
               requests:
