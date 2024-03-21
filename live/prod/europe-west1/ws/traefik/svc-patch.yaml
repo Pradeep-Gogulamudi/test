@@ -1,14 +1,14 @@
 kind: Service
 apiVersion: v1
 metadata:
-  name: traefik-ingress-service
+  name: traefik-ingress-controller
   namespace: kube-system
 spec:
-  type: LoadBalancer
-  loadBalancerIP: "35.187.126.72"
-  externalTrafficPolicy: Local
   ports:
     - protocol: TCP
       port: 22
       targetPort: 2022
       name: sftp
+    - protocol: TCP
+      port: 8080
+      name: traefik
