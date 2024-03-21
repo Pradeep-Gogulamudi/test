@@ -6,6 +6,9 @@ metadata:
 spec:
   clusterSize: 3
   clusterVersion: v7
+  securityContext:
+    runAsUser: 0
+    fsGroup: 0
   persistenceEnabled: true
   kubernetesConfig:
     image: 'quay.io/opstree/redis:v7.2.3'
