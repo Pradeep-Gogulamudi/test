@@ -13,7 +13,7 @@ spec:
   dnsNames:
     - cs-services.vidaxl.net
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   name: auth-api-service-vidaxl-net-http
@@ -30,7 +30,7 @@ spec:
         - name: ipwhitelist
           namespace: default
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   name: auth-api-service-vidaxl-net-https
@@ -54,7 +54,7 @@ spec:
     options:
       name: tls13
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
   name: auth-api-service-vidaxl-net-rewrite
@@ -64,7 +64,7 @@ spec:
     regex: ^/auth-api-service/(.*)
     replacement: /$1
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   name: chatbot-service-vidaxl-net-http
@@ -81,7 +81,7 @@ spec:
         - name: ipwhitelist
           namespace: default
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   name: chatbot-service-vidaxl-net-https
@@ -105,7 +105,7 @@ spec:
     options:
       name: tls13
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
   name: chatbot-service-vidaxl-net-rewrite
@@ -115,7 +115,7 @@ spec:
     regex: ^/chatbot-service/(.*)
     replacement: /$1
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   name: es-api-service-vidaxl-net-http
@@ -132,7 +132,7 @@ spec:
         - name: ipwhitelist
           namespace: default
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   name: es-api-service-vidaxl-net-https
@@ -156,7 +156,7 @@ spec:
     options:
       name: tls13
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
   name: es-api-service-vidaxl-net-rewrite
@@ -166,7 +166,7 @@ spec:
     regex: ^/es-api-service/(.*)
     replacement: /$1
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   name: fps-order-sync-service-vidaxl-net-http
@@ -183,7 +183,7 @@ spec:
         - name: ipwhitelist
           namespace: default
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   name: fps-order-sync-service-vidaxl-net-https
@@ -207,7 +207,7 @@ spec:
     options:
       name: tls13
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
   name: fps-order-sync-service-vidaxl-net-rewrite
@@ -217,7 +217,7 @@ spec:
     regex: ^/fps-order-sync-service/(.*)
     replacement: /$1
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   name: memo-api-service-vidaxl-net-http
@@ -234,7 +234,7 @@ spec:
         - name: ipwhitelist
           namespace: default
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   name: memo-api-service-vidaxl-net-https
@@ -258,7 +258,7 @@ spec:
     options:
       name: tls13
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
   name: memo-api-service-vidaxl-net-rewrite
@@ -268,7 +268,7 @@ spec:
     regex: ^/memo-api-service/(.*)
     replacement: /$1
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   name: my-account-api-service-vidaxl-net-http
@@ -285,7 +285,7 @@ spec:
         - name: ipwhitelist
           namespace: default
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   name: my-account-api-service-vidaxl-net-https
@@ -309,7 +309,7 @@ spec:
     options:
       name: tls13
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
   name: my-account-api-service-vidaxl-net-rewrite
@@ -319,7 +319,7 @@ spec:
     regex: ^/my-account-api-service/(.*)
     replacement: /$1
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   name: order-search-api-service-vidaxl-net-http
@@ -336,7 +336,7 @@ spec:
         - name: ipwhitelist
           namespace: default
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   name: order-search-api-service-vidaxl-net-https
@@ -360,7 +360,7 @@ spec:
     options:
       name: tls13
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
   name: order-search-api-service-vidaxl-net-rewrite
@@ -370,7 +370,7 @@ spec:
     regex: ^/order-search-api-service/(.*)
     replacement: /$1
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   name: cs-documents-search-service-vidaxl-net-http
@@ -387,7 +387,7 @@ spec:
         - name: ipwhitelist
           namespace: default
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   name: cs-documents-search-service-vidaxl-net-https
@@ -411,7 +411,7 @@ spec:
     options:
       name: tls13
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
   name: cs-documents-search-service-vidaxl-net-rewrite
@@ -421,7 +421,7 @@ spec:
     regex: ^/cs-documents-search-service/(.*)
     replacement: /$1
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   name: cs-documents-service-vidaxl-net-http
@@ -438,7 +438,7 @@ spec:
         - name: ipwhitelist
           namespace: default
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   name: cs-documents-service-vidaxl-net-https
@@ -462,7 +462,7 @@ spec:
     options:
       name: tls13
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
   name: cs-documents-service-vidaxl-net-rewrite
@@ -472,7 +472,7 @@ spec:
     regex: ^/cs-documents-service/(.*)
     replacement: /$1
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   name: cs-convo-service-vidaxl-net-http
@@ -489,7 +489,7 @@ spec:
         - name: ipwhitelist
           namespace: default
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   name: cs-convo-service-vidaxl-net-https
@@ -513,7 +513,7 @@ spec:
     options:
       name: tls13
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
   name: cs-convo-service-vidaxl-net-rewrite
