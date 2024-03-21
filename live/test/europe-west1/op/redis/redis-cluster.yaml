@@ -5,10 +5,10 @@ metadata:
   namespace: redis-system
 spec:
   clusterSize: 3
-  clusterVersion: v6
+  clusterVersion: v7
   persistenceEnabled: true
   kubernetesConfig:
-    image: 'quay.io/opstree/redis:v6.2.14'
+    image: 'quay.io/opstree/redis:v7.2.3'
     imagePullPolicy: IfNotPresent
   redisExporter:
     enabled: true
@@ -23,4 +23,3 @@ spec:
           requests:
             storage: 2Gi
         storageClassName: standard
-
