@@ -5,7 +5,7 @@ metadata:
   namespace: argocd
 spec:
   destination:
-    namespace: redis
+    namespace: redis-system
   source:
     path: live/test/europe-west1/op/redis
   syncPolicy:
