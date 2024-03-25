@@ -8,6 +8,9 @@ spec:
       containers:
         - name: esb
           command: ["/start.sh"]
+          resources:
+            limits:
+              memory: 8Gi
           env:
             - name: ESB_HOSTNAME
               value: esb-listener-01
