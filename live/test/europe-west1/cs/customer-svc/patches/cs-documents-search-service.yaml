@@ -9,9 +9,13 @@ spec:
         - name: cs-documents-search-service
           volumeMounts:
             - name: config
-              mountPath: "/app/.env"
+              mountPath: /app/.env
               subPath: .env
+              readOnly: true
       volumes:
         - name: config
           secret:
             secretName: cs-documents-search-service
+            items:
+            - key: .env
+              path: .env
