@@ -10,7 +10,7 @@ spec:
           volumeMounts:
             - name: config
               mountPath: "/app/.env"
-              subPath: config
+              subPath: .env
       volumes:
         - name: config
           secret:
