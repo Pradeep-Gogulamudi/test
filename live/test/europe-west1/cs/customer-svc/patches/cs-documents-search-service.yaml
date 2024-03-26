@@ -9,7 +9,8 @@ spec:
         - name: cs-documents-search-service
           volumeMounts:
             - name: config
-              mountPath: "/app"
+              mountPath: /app/config/.env
+              subPath: .env
       volumes:
         - name: config
           secret:
