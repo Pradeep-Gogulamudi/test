@@ -6,5 +6,5 @@ resources:
   - error-consumer.yaml
   - order-consumer.yaml
   - shipment-consumer.yaml
-  - order-shipments.yaml
+#  - order-shipments.yaml
   - crons

@@ -5,11 +5,14 @@ resources:
   - items.yaml
   - make-ready.yaml
 #  - orders-eu.yaml
-  - orders-fe.yaml
-  - orders-na.yaml
+#  - orders-fe.yaml
+#  - orders-na.yaml
   - process-orders.yaml
-  - recent-orders-eu.yaml
-  - recent-orders-na.yaml
-  - recent-orders-fe.yaml
+#  - recent-orders-eu.yaml
+# - recent-orders-na.yaml
+#  - recent-orders-fe.yaml
+  - monthly-orders-eu.yaml
+  - monthly-orders-na.yaml
+#  - monthly-orders-fe.yaml
   - get-messages-close.yaml
 
