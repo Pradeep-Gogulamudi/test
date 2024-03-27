@@ -12,6 +12,7 @@ data:
     [INPUT]
         Name               tail
         Path               /var/www/data/log/*.log
+        Path_Key           filename
         Buffer_Max_Size    5MB
         Buffer_Chunk_Size  400k
         Parser             docker
