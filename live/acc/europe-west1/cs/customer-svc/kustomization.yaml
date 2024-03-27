@@ -138,7 +138,7 @@ images:
   newTag: 4edd90c1943ac6b289749ccc61527d2f4987f7e8
 - name: elasticsearch-db-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/elasticsearch-db-service
-  newTag: 573d95470617390f19e8a1fdefe91f04902adc67
+  newTag: 7f52a30a86235d8693f6351f87449347712f99c7
 - name: es-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/es-api-service
   newTag: 5a9349c6f7ceeacadd73733532db25a6be10fc67
