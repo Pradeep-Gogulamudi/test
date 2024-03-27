@@ -15,4 +15,11 @@ helmCharts:
 commonLabels:
   env: test
   region: europe-west1
-  cluster: test-ws-vdxl-gke
+
+# https://github.com/argoproj/argo-cd/issues/2600 to fix CRD shared resource warnings in ArgoCD
+patches:
+  - target:
+      kind: CustomResourceDefinition
+    patch: |-
+      - op: remove
+        path: /metadata/labels/app.kubernetes.io~1instance
