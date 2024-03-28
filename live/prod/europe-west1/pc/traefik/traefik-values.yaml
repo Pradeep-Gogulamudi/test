@@ -582,7 +582,7 @@ globalArguments:
 ## Use curly braces to pass values: `helm install --set="additionalArguments={--providers.kubernetesingress.ingressclass=traefik-internal,--log.level=DEBUG}"`
 additionalArguments:
   #  - "--providers.kubernetesingress.ingressclass=traefik-internal"
-  - "--log.level=DEBUG"
+  #- "--log.level=DEBUG"
   - --serversTransport.insecureSkipVerify=true
 
 # -- Environment variables to be passed to Traefik's binary
@@ -928,11 +928,11 @@ serviceAccountAnnotations: {}
 # -- The resources parameter defines CPU and memory requirements and limits for Traefik's containers.
 resources:
   requests:
-    cpu: "100m"
-    memory: "256Mi"
-  limits:
     cpu: "250m"
     memory: "256Mi"
+  limits:
+    cpu: "500m"
+    memory: "512Mi"
 
 # -- This example pod anti-affinity forces the scheduler to put traefik pods
 # -- on nodes where no other traefik pods are scheduled.
