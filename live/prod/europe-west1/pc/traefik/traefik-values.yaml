@@ -929,7 +929,7 @@ serviceAccountAnnotations: {}
 resources:
   requests:
     cpu: "100m"
-    memory: "50Mi"
+    memory: "256Mi"
   limits:
     cpu: "250m"
     memory: "256Mi"
