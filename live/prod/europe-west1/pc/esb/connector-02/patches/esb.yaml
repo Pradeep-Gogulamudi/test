@@ -10,12 +10,23 @@ spec:
     spec:
       containers:
         - name: esb
-          command: ["/start.sh"]
+          command: ["/bin/bash", "-c"]
+          args: ["sleep 5; /var/www/phinx.sh && /start.sh"]
           env:
             - name: ESB_HOSTNAME
               value: esb-connector-02
             - name: STACK_ENV
               value: prod
+            - name: PHINX_DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: esb-env
+                  key: DB_PASSWORD
+            - name: PHINX_DB_USER
+              valueFrom:
+                secretKeyRef:
+                  name: esb-env
+                  key: DB_USER
           resources:
             requests:
               cpu: 300m
