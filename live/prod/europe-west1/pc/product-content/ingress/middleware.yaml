@@ -1,12 +1,12 @@
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: TLSOption
 metadata:
   name: tls13
 spec:
   minVersion: VersionTLS13
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
   name: api-cors
@@ -31,7 +31,7 @@ spec:
     accessControlMaxAge: 100
     addVaryHeader: true
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
   name: couchbase-service-rewrite
@@ -40,7 +40,7 @@ spec:
     regex: ^/couchbase-service/(.*)
     replacement: /$1
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
   name: image-api-rewrite
@@ -49,7 +49,7 @@ spec:
     regex: ^/image-api/(.*)
     replacement: /$1
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
   name: linked-products-service-rewrite
@@ -58,7 +58,7 @@ spec:
     regex: ^/linked-products-service/(.*)
     replacement: /$1
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
   name: product-attributes-service-rewrite
@@ -67,7 +67,7 @@ spec:
     regex: ^/product-attributes-service/(.*)
     replacement: /$1
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
   name: product-catalog-service-rewrite
@@ -76,7 +76,7 @@ spec:
     regex: ^/product-catalog-service/(.*)
     replacement: /$1
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
   name: product-categories-service-rewrite
@@ -85,7 +85,7 @@ spec:
     regex: ^/product-categories-service/(.*)
     replacement: /$1
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
   name: product-contents-service-rewrite
@@ -94,7 +94,7 @@ spec:
     regex: ^/product-contents-service/(.*)
     replacement: /$1
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
   name: product-documents-service-rewrite
@@ -103,7 +103,7 @@ spec:
     regex: ^/product-documents-service/(.*)
     replacement: /$1
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
   name: product-finder-service-rewrite
@@ -112,7 +112,7 @@ spec:
     regex: ^/product-finder-service/(.*)
     replacement: /$1
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
   name: product-offers-service-rewrite
@@ -121,7 +121,7 @@ spec:
     regex: ^/product-offers-service/(.*)
     replacement: /$1
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
   name: product-parent-service-rewrite
@@ -130,7 +130,7 @@ spec:
     regex: ^/product-parent-service/(.*)
     replacement: /$1
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
   name: productsup-service-rewrite
@@ -139,7 +139,7 @@ spec:
     regex: ^/productsup-service/(.*)
     replacement: /$1
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
   name: stocks-service-rewrite
@@ -148,7 +148,7 @@ spec:
     regex: ^/stocks-service/(.*)
     replacement: /$1
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
   name: middleman-rewrite

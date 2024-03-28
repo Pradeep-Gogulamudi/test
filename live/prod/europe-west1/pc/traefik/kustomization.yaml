@@ -6,19 +6,21 @@ resources:
   - middleware.yaml
   - ingress.yaml
 
+helmCharts:
+  - name: traefik
+    includeCRDs: true
+    repo: https://traefik.github.io/charts
+    version: 26.1.0
+    namespace: kube-system
+    releaseName: traefik-ingress-controller
+    valuesFile: traefik-values.yaml
+
 patches:
   - path: svc-patch.yaml
     target:
       kind: Service
-      name: traefik-ingress-service
-  - patch: |-
-      - op: replace
-        path: /spec/replicas
-        value: 1
-    target:
-      kind: Deployment
       name: traefik-ingress-controller
-      namespace: kube-system
+
 commonLabels:
   env: prod
   region: europe-west1

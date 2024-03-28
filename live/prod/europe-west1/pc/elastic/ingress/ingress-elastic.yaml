@@ -1,4 +1,4 @@
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   name: elastic-http
@@ -19,7 +19,7 @@ spec:
           passHostHeader: true
           port: 9200
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   name: elastic-https
@@ -42,6 +42,7 @@ spec:
     secretName: elastic-ingress
     options:
       name: tls13
+      namespace: product-content
 ---
 apiVersion: cert-manager.io/v1
 kind: Certificate
@@ -57,7 +58,7 @@ spec:
   dnsNames:
     - pc-services-cts.vidaxl.org
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
   name: stripprefix-elastic
