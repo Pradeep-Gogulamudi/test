@@ -19,7 +19,7 @@ spec:
               memory: 2Gi
             limits:
               cpu: 1
-              memory: 8Gi
+              memory: 12Gi
           livenessProbe:
             $patch: replace
             httpGet:
