@@ -1,5 +1,5 @@
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   name: rabbitmq-dashboard-http
@@ -20,7 +20,7 @@ spec:
           passHostHeader: true
           port: 15672
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
   name: rabbitmq-dashboard-https
@@ -46,6 +46,7 @@ tls:
   secretName: rabbitmq-service-ingress
   options:
     name: tls13
+    namespace: order-processing
 ---
 # Certificates for svc
 apiVersion: cert-manager.io/v1
@@ -62,7 +63,7 @@ spec:
   dnsNames:
     - op-services.vidaxl.org
 ---
-apiVersion: traefik.containo.us/v1alpha1
+apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
   name: rabbitmq-rewrite
