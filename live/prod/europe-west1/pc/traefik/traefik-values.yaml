@@ -932,7 +932,7 @@ resources:
     memory: "256Mi"
   limits:
     cpu: "500m"
-    memory: "512Mi"
+    memory: "1Gi"
 
 # -- This example pod anti-affinity forces the scheduler to put traefik pods
 # -- on nodes where no other traefik pods are scheduled.
