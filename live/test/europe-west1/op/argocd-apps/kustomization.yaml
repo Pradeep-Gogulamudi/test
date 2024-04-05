@@ -18,6 +18,7 @@ resources:
   - mongodb.yaml
   - eso-secrets.yaml
   - redis.yaml
+  - mailing-service.yaml
 
 patches:
   - target:
