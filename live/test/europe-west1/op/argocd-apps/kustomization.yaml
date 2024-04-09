@@ -19,6 +19,7 @@ resources:
   - eso-secrets.yaml
   - redis.yaml
   - mailing-service.yaml
+  - cancellation-service.yaml
 
 patches:
   - target:
