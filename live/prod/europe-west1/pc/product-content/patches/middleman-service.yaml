@@ -3,11 +3,11 @@ kind: Deployment
 metadata:
   name: not-important
 spec:
+  replicas: 3
   template:
     spec:
       containers:
         - name: middleman-service
-          replicas: 3
           resources:
             requests:
               cpu: 300m
