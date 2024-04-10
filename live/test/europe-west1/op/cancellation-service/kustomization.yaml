@@ -3,9 +3,8 @@ kind: Kustomization
 
 resources:
 - ../../../../../modules/order-processing/cancellation-service-separate
-#- ingress
+- ingress
 - secrets
-
 
 patches:
 - path: patches/sa-patch.yaml
