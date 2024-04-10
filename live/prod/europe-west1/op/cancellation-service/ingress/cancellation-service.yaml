@@ -2,27 +2,6 @@
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
-  name: cancellation-service-http
-  namespace: cancellation-service
-spec:
-  entryPoints:
-    - web
-  routes:
-    - kind: Rule
-      match: Host(`op-services.vidaxl.org`) && PathPrefix(`/cancellation-service`)
-      middlewares:
-        - name: https-only
-          namespace: default
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: cancellation-service
-          passHostHeader: true
-          port: 80
----
-apiVersion: traefik.io/v1alpha1
-kind: IngressRoute
-metadata:
   name: cancellation-service-https
   namespace: cancellation-service
 spec:
@@ -35,14 +14,32 @@ spec:
         - name: cancellation-service-rewrite
         - name: ipwhitelist
           namespace: default
+      namespace: cancellation-service
       services:
         - name: cancellation-service
           passHostHeader: true
           port: 80
-  tls:
-    secretName: op-services-cert
-    options:
-      name: tls13
+      secretName: op-services-cert
+      options:
+        name: tls13
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: cancellation-service-http
+  namespace: cancellation-service
+spec:
+  entryPoints:
+    - web
+  routes:
+    - kind: Rule
+      match: Host(`op-services.vidaxl.org`) && PathPrefix(`/cancellation-service`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: cancellation-service
+          passHostHeader: true
+          port: 80
 ---
 apiVersion: traefik.io/v1alpha1
 kind: Middleware
@@ -53,18 +50,3 @@ spec:
   replacePathRegex:
     regex: ^/cancellation-service/(.*)
     replacement: /$1
----
-# Certificates for svc
-apiVersion: cert-manager.io/v1
-kind: Certificate
-metadata:
-  name: op-services-cert
-  namespace: cancellation-service
-spec:
-  secretName: op-services-cert
-  issuerRef:
-    name: letsencrypt-prod
-    kind: ClusterIssuer
-  commonName: op-services.vidaxl.org
-  dnsNames:
-    - op-services.vidaxl.org
