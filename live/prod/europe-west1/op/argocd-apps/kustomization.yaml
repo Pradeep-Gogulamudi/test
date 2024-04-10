@@ -13,6 +13,7 @@ resources:
   - rabbitmq.yaml
   - grafana.yaml
   - datadog.yaml
+  - cancellation-service.yaml
 
 patches:
   - target:
