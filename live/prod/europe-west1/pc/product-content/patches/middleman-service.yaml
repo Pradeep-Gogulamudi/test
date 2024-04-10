@@ -7,6 +7,7 @@ spec:
     spec:
       containers:
         - name: middleman-service
+          replicas: 3
           resources:
             requests:
               cpu: 300m
