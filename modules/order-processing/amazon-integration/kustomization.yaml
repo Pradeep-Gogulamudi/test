@@ -8,3 +8,6 @@ resources:
   - shipment-consumer.yaml
 #  - order-shipments.yaml
   - crons
+  - ns.yaml
+  - sa.yaml
+
