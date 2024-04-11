@@ -37,6 +37,10 @@ patches:
   target:
     kind: HorizontalPodAutoscaler
     name: couchbase-service
+- path: patches/stocks-service-hpa.yaml
+  target:
+    kind: HorizontalPodAutoscaler
+    name: stocks-service
 - path: patches/product-attributes-service.yaml
   target:
     kind: Deployment
