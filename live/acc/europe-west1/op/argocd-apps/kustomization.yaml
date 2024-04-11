@@ -12,6 +12,7 @@ resources:
   - elastic-operator.yaml
   - elastic.yaml
   - fluentd.yaml
+  - cancellation-service.yaml
 
 patches:
   - target:
