@@ -53,18 +53,3 @@ spec:
   replacePathRegex:
     regex: ^/mailing-service/(.*)
     replacement: /$1
----
-# Certificates for svc
-apiVersion: cert-manager.io/v1
-kind: Certificate
-metadata:
-  name: op-services-cert
-  namespace: mailing-service
-spec:
-  secretName: op-services-cert
-  issuerRef:
-    name: letsencrypt-prod
-    kind: ClusterIssuer
-  commonName: op-services-test.vidaxl.org
-  dnsNames:
-    - op-services-test.vidaxl.org
