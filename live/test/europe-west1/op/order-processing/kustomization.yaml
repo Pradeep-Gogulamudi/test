@@ -30,7 +30,7 @@ resources:
 - error-service
 - mailing-service
 - auth-service
-- integration-amazon
+#- integration-amazon
 #- esb-hash2bucket-clang-complete
 #- esb-hash2bucket-order-complete
 #- esb-hash2bucket-order-lastday
