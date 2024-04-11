@@ -312,40 +312,6 @@ spec:
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
-  name: integration-amazon-https
-  namespace: order-processing
-spec:
-  entryPoints:
-    - websecure
-  routes:
-    - kind: Rule
-      match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/amazon`)
-      middlewares:
-        - name: integration-amazon-rewrite
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: integration-amazon
-          passHostHeader: true
-          port: 80
-  tls:
-    secretName: op-services-cert
-    options:
-      name: tls13
----
-apiVersion: traefik.io/v1alpha1
-kind: Middleware
-metadata:
-  name: integration-amazon-rewrite
-  namespace: order-processing
-spec:
-  replacePathRegex:
-    regex: ^/amazon/(.*)
-    replacement: /$1
----
-apiVersion: traefik.io/v1alpha1
-kind: IngressRoute
-metadata:
   name: mailing-service-http
   namespace: order-processing
 spec:

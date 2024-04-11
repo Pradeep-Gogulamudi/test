@@ -20,6 +20,7 @@ resources:
   - redis.yaml
   - mailing-service.yaml
   - cancellation-service.yaml
+  - amazon-integration.yaml
 
 patches:
   - target:
