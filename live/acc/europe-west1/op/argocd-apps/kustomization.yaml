@@ -13,6 +13,7 @@ resources:
   - elastic.yaml
   - fluentd.yaml
   - cancellation-service.yaml
+  - mailing-service.yaml
 
 patches:
   - target:
