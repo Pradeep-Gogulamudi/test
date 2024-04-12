@@ -28,7 +28,7 @@ resources:
 - monitoring-service
 - cancellation-service
 - error-service
-- mailing-service
+#- mailing-service
 - auth-service
 #- integration-amazon
 #- esb-hash2bucket-clang-complete
