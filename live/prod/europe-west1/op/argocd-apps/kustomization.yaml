@@ -14,6 +14,7 @@ resources:
   - grafana.yaml
   - datadog.yaml
   - cancellation-service.yaml
+  - mailing-service.yaml
 
 patches:
   - target:
