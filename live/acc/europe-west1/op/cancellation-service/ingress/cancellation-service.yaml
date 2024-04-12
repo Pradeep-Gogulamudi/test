@@ -35,7 +35,6 @@ spec:
         - name: cancellation-service-rewrite
         - name: ipwhitelist
           namespace: default
-      namespace: cancellation-service
       services:
         - name: cancellation-service
           passHostHeader: true
