@@ -18,12 +18,12 @@ commonLabels:
   region: europe-west1
 
 images:
-  - name: integration-amazon-cron
-    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/integration-amazon-cron
-    newTag: test-66
-  - name: integration-amazon-fpm
-    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/integration-amazon-fpm
-    newTag: test-66
-  - name: integration-amazon-web
-    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/integration-amazon-web
-    newTag: test-66
+- name: integration-amazon-cron
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/integration-amazon-cron
+  newTag: test-67
+- name: integration-amazon-fpm
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/integration-amazon-fpm
+  newTag: test-67
+- name: integration-amazon-web
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/integration-amazon-web
+  newTag: test-67
