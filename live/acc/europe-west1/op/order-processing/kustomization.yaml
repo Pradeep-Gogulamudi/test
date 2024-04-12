@@ -1,6 +1,9 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
+#- cancellation-service
+#- mailing-service
+#- integration-amazon
 resources:
 - ../../../../../modules/order-processing
 - ingress
@@ -17,10 +20,7 @@ resources:
 - esb-focal-cron
 - esb-focal-listener
 - esb-focal-transformer
-#- cancellation-service
 - error-service
-#- mailing-service
-#- integration-amazon
 - satis
 - auth-service
 
@@ -66,13 +66,13 @@ images:
   newTag: 67f1771a48841c9f259750db2f3fba8312bff149
 - name: cancellation-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/cancellation-service-cron
-  newTag: acc-9
+  newTag: acc-10
 - name: cancellation-service-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/cancellation-service-fpm
-  newTag: acc-9
+  newTag: acc-10
 - name: cancellation-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/cancellation-service-web
-  newTag: acc-9
+  newTag: acc-10
 - name: error-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/error-service-cron
   newTag: acc-5
