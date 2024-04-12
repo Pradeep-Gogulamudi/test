@@ -35,7 +35,6 @@ spec:
         - name: mailing-service-rewrite
         - name: ipwhitelist
           namespace: default
-      namespace: mailing-service
       services:
         - name: mailing-service
           passHostHeader: true
