@@ -16,6 +16,7 @@ resources:
   - mailing-service.yaml
   - amazon-integration.yaml
 
+
 patches:
   - target:
       kind: Application
