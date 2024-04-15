@@ -15,6 +15,7 @@ resources:
   - datadog.yaml
   - cancellation-service.yaml
   - mailing-service.yaml
+  - amazon-integration.yaml
 
 patches:
   - target:
