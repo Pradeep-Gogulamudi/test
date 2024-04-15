@@ -3,7 +3,7 @@ kind: Kustomization
 
 resources:
 - ../../../../../modules/order-processing/amazon-integration
-#- ingress
+- ingress
 - secrets
 
 patches:
