@@ -10,6 +10,7 @@ resources:
   - couchbase.yaml
   - eso-secrets.yaml
   - datadog.yaml
+  - redis.yaml
 
 patches:
   - target:
