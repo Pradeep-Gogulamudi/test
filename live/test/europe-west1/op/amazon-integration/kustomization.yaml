@@ -11,6 +11,18 @@ patches:
   target:
     kind: ServiceAccount
     name: amazon-integration
+- path: patches/recent-orders-eu.yaml
+  target:
+    kind: CronJob
+    name: amazon-monthly-orders-eu
+- path: patches/recent-orders-fe.yaml
+  target:
+    kind: CronJob
+    name: amazon-monthly-orders-fe
+- path: patches/recent-orders-na.yaml
+  target:
+    kind: CronJob
+    name: amazon-monthly-orders-na
 
 commonLabels:
   domain: order-processing
