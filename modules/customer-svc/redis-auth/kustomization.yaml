@@ -10,6 +10,6 @@ helmCharts:
     includeCRDs: true
     repo: https://charts.bitnami.com/bitnami
     version: 19.0.1
-    namespace: redis
-    releaseName: redis
-    valuesFile: redis-values.yaml
+    namespace: redis-auth
+    releaseName: redis-auth
+    valuesFile: redis-auth-values.yaml
