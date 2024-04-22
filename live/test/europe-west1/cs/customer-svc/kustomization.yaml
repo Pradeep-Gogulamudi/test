@@ -3,6 +3,7 @@ kind: Kustomization
 
 resources:
 - ../../../../../modules/customer-svc
+- ../../../../../modules/customer-svc-test
 - config
 - ingress
 - secrets

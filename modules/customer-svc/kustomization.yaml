@@ -21,7 +21,6 @@ resources:
   - elasticsearch-db-service
   - my-account-api-service
   - es-api-service
-  - auth-api-service
   - memo-api-service
   - order-search-api-service
   - cs-tracking-api-service
