@@ -4,6 +4,10 @@ kind: Kustomization
 #- cancellation-service
 #- mailing-service
 #- integration-amazon
+#- esb-data-scrambler-jobs
+#- esb-focal-cron
+#- esb-focal-listener
+#- esb-focal-transformer
 resources:
 - ../../../../../modules/order-processing
 - ingress
@@ -16,10 +20,6 @@ resources:
 - listener-02
 - transformer
 - transformer-02
-#- esb-data-scrambler-jobs
-#- esb-focal-cron
-#- esb-focal-listener
-#- esb-focal-transformer
 - error-service
 - satis
 - auth-service
@@ -84,7 +84,7 @@ images:
   newTag: acc-5
 - name: esb
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-op
-  newTag: acc-133
+  newTag: acc-134
 - name: esb-data-scrambler
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-data-scrambler
   newTag: acc-3
