@@ -9,6 +9,9 @@ resources:
   - cert-manager.yaml
   - customer-svc.yaml
   - couchbase.yaml
+  - redis.yaml
+  - redis-auth.yaml
+
 
 patches:
   - target:
