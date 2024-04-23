@@ -21,6 +21,7 @@ resources:
   - mailing-service.yaml
   - cancellation-service.yaml
   - amazon-integration.yaml
+  - edifact-service.yaml
 
 patches:
   - target:
