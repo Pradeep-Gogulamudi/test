@@ -1,0 +1,13 @@
+apiVersion: "policy/v1beta1"
+kind: PodDisruptionBudget
+metadata:
+  name: tracking-service
+  namespace: customer-svc
+  labels:
+    app: tracking-service
+
+spec:
+  selector:
+    matchLabels:
+      app: tracking-service
+  maxUnavailable: 1
