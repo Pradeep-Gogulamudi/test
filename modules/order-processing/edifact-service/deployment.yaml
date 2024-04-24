@@ -105,19 +105,19 @@ spec:
             secretName: edifact-service
         - name: server-ca
           secret:
-            secretName: edifact-service
+            secretName: cancellation-service
             items:
               - key: server-ca.pem
                 path: server-ca.pem
         - name: client-cert
           secret:
-            secretName: edifact-service
+            secretName: cancellation-service
             items:
               - key: client-cert.pem
                 path: client-cert.pem
         - name: client-key
           secret:
-            secretName: edifact-service
+            secretName: cancellation-service
             items:
               - key: client-key.pem
                 path: client-key.pem
