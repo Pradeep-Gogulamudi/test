@@ -11,5 +11,5 @@ spec:
           containers:
             - name: esb-hash2bucket
               command: ["/bin/sh", "-c"]
-              args: ['./hash2bucket.sh order_reporting "order_items" lastday "update_at >= DATE_SUB(NOW(), INTERVAL 1 DAY)"']
+              args: ['./hash2bucket.sh order "order_items" lastday "update_at >= DATE_SUB(NOW(), INTERVAL 1 DAY)"']
 
