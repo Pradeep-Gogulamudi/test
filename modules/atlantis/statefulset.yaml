@@ -51,16 +51,16 @@ spec:
                 configMapKeyRef:
                   name: atlantis-repos-cm
                   key: repos.json
-            - name: ATLANTIS_GH_USER
-              valueFrom:
-                configMapKeyRef:
-                  name: atlantis-cm
-                  key: ATLANTIS_GH_USER
-            - name: ATLANTIS_GH_TOKEN
+            - name: ATLANTIS_GH_WEBHOOK_SECRET
               valueFrom:
                 secretKeyRef:
                   name: atlantis-config
-                  key: ATLANTIS_GH_TOKEN
+                  key: ATLANTIS_GH_WEBHOOK_SECRET
+            - name: ATLANTIS_GH_APP_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: atlantis-config
+                  key: ATLANTIS_GH_APP_KEY
           envFrom:
             - configMapRef:
                 name: atlantis-cm
