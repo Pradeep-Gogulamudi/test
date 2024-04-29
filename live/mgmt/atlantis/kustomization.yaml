@@ -26,7 +26,7 @@ configMapGenerator:
       - ATLANTIS_PARALLEL_APPLY="false"
       - ATLANTIS_FAIL_ON_PRE_WORKFLOW_HOOK_ERROR="true"
       - ATLANTIS_ENABLE_POLICY_CHECKS="false"
-      - ATLANTIS_DISABLE_APPLY_ALL="false"
+      - ATLANTIS_DISABLE_APPLY_ALL="true" # bugged at the moment
       - ATLANTIS_GH_ALLOW_MERGEABLE_BYPASS_APPLY="true"
       # - ATLANTIS_DEFAULT_TF_VERSION="v1.5.7" // not needed unless base image does not have required version in
   - name: atlantis-repos-cm
