@@ -3,15 +3,18 @@ kind: ExternalSecret
 metadata:
   name: atlantis-cm-eso
 spec:
-  refreshInterval: 1h # rate SecretManager pulls GCPSM
+  refreshInterval: 10m
   secretStoreRef:
     kind: ClusterSecretStore
     name: mgmt-secretstore
-    namespace: external-secrets # name of the SecretStore (or kind specified)
+    namespace: external-secrets
   target:
-    name: atlantis-config # name of the k8s Secret to be created
+    name: atlantis-config
     creationPolicy: Owner
   data:
-    - secretKey: ATLANTIS_GH_TOKEN # name of the GCPSM secret key
+    - secretKey: ATLANTIS_GH_WEBHOOK_SECRET
       remoteRef:
-        key: ATLANTIS_GH_TOKEN
+        key: ATLANTIS_GH_WEBHOOK_SECRET
+    - secretKey: ATLANTIS_GH_APP_KEY
+      remoteRef:
+        key: ATLANTIS_GH_APP_KEY
