@@ -10,7 +10,7 @@ configMapGenerator:
   - name: atlantis-cm
     namespace: atlantis
     literals:
-      - ATLANTIS_REPO_ALLOWLIST="github.com/Cloud-Technology-Solutions/*"
+      - ATLANTIS_REPO_ALLOWLIST="github.com/Cloud-Technology-Solutions/vidaxl-infra-live"
       - ATLANTIS_GH_ORG="Cloud-Technology-Solutions"
       - ATLANTIS_GH_APP_ID="887025"
       - ATLANTIS_LOG_LEVEL="info"
