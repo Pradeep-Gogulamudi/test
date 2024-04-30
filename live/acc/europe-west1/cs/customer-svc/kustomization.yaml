@@ -181,6 +181,9 @@ images:
 - name: permissions-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/permissions-service
   newTag: c75c6ca4667e87594141ff99f8c3a06680a397a4
+- name: picture-portal-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/picture-portal-service
+  newTag: 09ccf7274c89f8f8e49c8405ea1c1b87afe0eaa3
 - name: quality-pictures-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/quality-pictures-service
   newTag: c25a6cacc6ecd591f7d51604a7dfdcbfb9eec0ed
