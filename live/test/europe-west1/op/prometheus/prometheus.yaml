@@ -6,7 +6,7 @@ metadata:
   labels:
     app: prometheus
 spec:
-  image: quay.io/prometheus/prometheus:v2.22.1
+  image: quay.io/prometheus/prometheus:v2.51.2
   nodeSelector:
     kubernetes.io/os: linux
   replicas: 1
@@ -18,5 +18,5 @@ spec:
     runAsNonRoot: true
     runAsUser: 1000
   serviceAccountName: prometheus-operator
-  version: v2.22.1
+  version: v2.51.2
   serviceMonitorSelector: {}
