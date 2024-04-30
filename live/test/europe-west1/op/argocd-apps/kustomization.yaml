@@ -22,6 +22,7 @@ resources:
   - cancellation-service.yaml
   - amazon-integration.yaml
   - edifact-service.yaml
+  - prometheus.yaml
 
 patches:
   - target:
