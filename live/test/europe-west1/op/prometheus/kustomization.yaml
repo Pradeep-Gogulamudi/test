@@ -3,4 +3,4 @@ kind: Kustomization
 resources:
   - ../../../../../modules/prometheus
   - prometheus.yaml
-
+  - servicemonitor.yaml
