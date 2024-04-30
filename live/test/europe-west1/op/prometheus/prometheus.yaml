@@ -17,6 +17,6 @@ spec:
     fsGroup: 2000
     runAsNonRoot: true
     runAsUser: 1000
-  serviceAccountName: prometheus-operator
+  serviceAccountName: prometheus
   version: v2.51.2
   serviceMonitorSelector: {}
