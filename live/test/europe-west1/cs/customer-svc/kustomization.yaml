@@ -116,6 +116,10 @@ patches:
   target:
     kind: Deployment
     name: cs-suggestions-api-service
+- path: patches/picture-portal-service.yaml
+  target:
+    kind: Deployment
+    name: picture-portal-service
 
 commonLabels:
   domain: customer-svc
