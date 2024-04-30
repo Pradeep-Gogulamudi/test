@@ -8,3 +8,5 @@ resources:
  - svc.yaml
  - clusterrole.yaml
  - clusterrolebinding.yaml
+ - operator-svc.yaml
+
