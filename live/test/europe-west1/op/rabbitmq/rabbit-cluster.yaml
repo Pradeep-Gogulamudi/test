@@ -13,6 +13,8 @@ spec:
 #      type: "absolute"
 #      value: "2Gi"
   resources:
+    requests:
+      memory: 6Gi
     limits:
-      memory: 2Gi
+      memory: 6Gi
 
