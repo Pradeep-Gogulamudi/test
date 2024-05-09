@@ -10,3 +10,6 @@ spec:
   resources:
     limits:
       memory: 8Gi
+  rabbitmq:
+    additionalConfig: |
+      vm_memory_high_watermark.absolute = 6GB
