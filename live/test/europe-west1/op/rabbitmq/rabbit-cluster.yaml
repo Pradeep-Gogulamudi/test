@@ -12,13 +12,7 @@ spec:
 #      enabled: true
 #      type: "absolute"
 #      value: "2Gi"
-  rabbitmq:
-    env:
-      - name: RABBITMQ_SERVER_ADDITIONAL_ERL_ARGS
-        value: "-rabbitmq vm_memory_high_watermark 6G"
   resources:
-    requests:
-      memory: 6Gi
     limits:
-      memory: 6Gi
+      memory: 2Gi
 
