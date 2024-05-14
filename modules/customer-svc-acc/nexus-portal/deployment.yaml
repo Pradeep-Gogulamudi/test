@@ -4,7 +4,7 @@ metadata:
   labels: &labels
     domain: customer-svc
     app: nexus-portal
-    tags.datadoghq.com/env: prod
+    tags.datadoghq.com/env: acc
     tags.datadoghq.com/service: nexus-portal
     tags.datadoghq.com/version: 1.0.0
   name: nexus-portal
