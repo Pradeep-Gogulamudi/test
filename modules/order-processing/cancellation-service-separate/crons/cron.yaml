@@ -4,7 +4,7 @@ metadata:
   name: cancellation-service-cron
   namespace: cancellation-service
 spec:
-  schedule: "*/2 * * * *"
+  schedule: "20 * * * *"
   jobTemplate:
     spec:
       template:
