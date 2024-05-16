@@ -23,6 +23,18 @@ patches:
   target:
     kind: CronJob
     name: amazon-monthly-orders-na
+- path: patches/customers.yaml
+  target:
+    kind: CronJob
+    name: amazon-customers
+- path: patches/items.yaml
+  target:
+    kind: CronJob
+    name: amazon-items
+- path: patches/make-ready.yaml
+  target:
+    kind: CronJob
+    name: amazon-make-ready
 
 commonLabels:
   domain: order-processing
