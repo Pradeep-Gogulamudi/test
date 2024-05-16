@@ -4,4 +4,4 @@ kind: HorizontalPodAutoscaler
 metadata:
   name: not-important
 spec:
-  minReplicas: 3
+  minReplicas: 5
