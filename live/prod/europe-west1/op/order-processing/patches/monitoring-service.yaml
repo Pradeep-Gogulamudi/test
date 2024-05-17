@@ -26,22 +26,27 @@ spec:
                   name: esb
                   key: TOKEN
             - name: DB_HOST
+              valueFrom:
                 secretKeyRef:
                   name: esb
                   key: DB_HOST
             - name: DB_NAME_MMC
+              valueFrom:
                 secretKeyRef:
                   name: esb
                   key: DB_NAME_MMC
             - name: DB_DIALECT
+              valueFrom:
                 secretKeyRef:
                   name: esb
                   key: DB_DIALECT
             - name: DB_NAME_ORDER
+              valueFrom:
                 secretKeyRef:
                   name: esb
                   key: DB_NAME_ORDER
             - name: DB_TIMEZONE
+              valueFrom:
                 secretKeyRef:
                   name: esb
                   key: DB_TIMEZONE
