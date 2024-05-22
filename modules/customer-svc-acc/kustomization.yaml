@@ -19,7 +19,8 @@ resources:
   - my-account-api-service
   - tracking-portal
   - order-status-tracking-service
-  - oauth
+  - oauth  - picture-portal-service
+
   - es-api-service
   - order-service
   - order-search-api-service
@@ -32,3 +33,4 @@ resources:
   - cs-elastic
   - cs-firestore-db-service
   - cs-convo-service
+  - picture-portal-service
