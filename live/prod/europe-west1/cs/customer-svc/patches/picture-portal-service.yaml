@@ -1,0 +1,17 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: not-important
+spec:
+  template:
+    spec:
+      containers:
+        - name: picture-portal-service
+          volumeMounts:
+            - name: config
+              mountPath: "/app/environments/configs/prod.js"
+              subPath: prod.js
+      volumes:
+        - name: config
+          secret:
+            secretName: picture-portal-service

@@ -112,6 +112,10 @@ patches:
   target:
     kind: CronJob
     name: prp-cron
+- path: patches/picture-portal-service.yaml
+  target:
+    kind: Deployment
+    name: picture-portal-service
 
 commonLabels:
   domain: customer-svc
