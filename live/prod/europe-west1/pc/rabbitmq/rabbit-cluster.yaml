@@ -6,10 +6,10 @@ metadata:
 spec:
   replicas: 5
   persistence:
-    storage: 30Gi
+    storage: 75Gi # 2024-05-24: Set from 25Gi to 75Gi due to Turkey Decommision script uses high amounts of resources
   resources:
     limits:
-      memory: 8Gi
+      memory: 10Gi 
   rabbitmq:
     additionalConfig: |
-      vm_memory_high_watermark.absolute = 6GB
+      vm_memory_high_watermark.absolute = 8GB
