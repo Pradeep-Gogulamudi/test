@@ -9,5 +9,5 @@ spec:
         - name: productsup-service
           resources:
             requests:
-              cpu: 600m
-              memory: 1Gi
+              cpu: 200m
+              memory: 250Mi

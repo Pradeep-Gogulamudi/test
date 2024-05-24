@@ -8,7 +8,6 @@ spec:
       containers:
         - name: logstash-cms
           resources:
-            # NOTE: This can be lowered after the initial migration
             requests:
-              cpu: 1000m
-              memory: 8Gi
+              cpu: 200m
+              memory: 2Gi

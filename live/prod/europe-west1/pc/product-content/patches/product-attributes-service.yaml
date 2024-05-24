@@ -9,5 +9,5 @@ spec:
         - name: product-attributes-service
           resources:
             requests:
-              cpu: 500m
-              memory: 512Mi
+              cpu: 200m
+              memory: 256Mi
