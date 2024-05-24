@@ -4,9 +4,12 @@ metadata:
   name: rabbitmq-instance
   namespace: rabbitmq-system
 spec:
-  replicas: 6
+  replicas: 5
   persistence:
-    storage: 75Gi
+    storage: 30Gi
   resources:
     limits:
-      memory: 16Gi
+      memory: 8Gi
+  rabbitmq:
+    additionalConfig: |
+      vm_memory_high_watermark.absolute = 6GB
