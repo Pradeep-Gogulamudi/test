@@ -10,4 +10,4 @@ spec:
           resources:
             requests:
               cpu: 600m
-              memory: 5Gi
+              memory: 1Gi
