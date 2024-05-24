@@ -10,5 +10,5 @@ spec:
         - name: middleman-service
           resources:
             requests:
-              cpu: 300m
-              memory: 512Gi
+              cpu: 200m
+              memory: 512Mi
