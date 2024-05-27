@@ -185,7 +185,7 @@ images:
   newTag: 3a9c5ec2117a1b8fe6f04d6061b652cae9b42171
 - name: order-status-tracking-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/order-status-tracking-service
-  newTag: 72f5b3c325e38109bf05a60b3832d2209e6aec49
+  newTag: 32b22ea2b116e8f7f0fc5fa05a2362bef0ed782f
 - name: permissions-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/permissions-service
   newTag: 1856700426a735ff59f0ae7d6a9ad0a88e1f5743
