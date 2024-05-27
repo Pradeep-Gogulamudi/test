@@ -13,40 +13,40 @@ spec:
             - name: DB_PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: esb
+                  name: monitoring-service
                   key: DB_PASSWORD
             - name: DB_USER
               valueFrom:
                 secretKeyRef:
-                  name: esb
+                  name: monitoring-service
                   key: DB_USER
             - name: TOKEN
               valueFrom:
                 secretKeyRef:
-                  name: esb
+                  name: monitoring-service
                   key: TOKEN
             - name: DB_HOST
               valueFrom:
                 secretKeyRef:
-                  name: esb
+                  name: monitoring-service
                   key: DB_HOST
             - name: DB_NAME_MMC
               valueFrom:
                 secretKeyRef:
-                  name: esb
+                  name: monitoring-service
                   key: DB_NAME_MMC
             - name: DB_DIALECT
               valueFrom:
                 secretKeyRef:
-                  name: esb
+                  name: monitoring-service
                   key: DB_DIALECT
             - name: DB_NAME_ORDER
               valueFrom:
                 secretKeyRef:
-                  name: esb
+                  name: monitoring-service
                   key: DB_NAME_ORDER
             - name: DB_TIMEZONE
               valueFrom:
                 secretKeyRef:
-                  name: esb
+                  name: monitoring-service
                   key: DB_TIMEZONE
