@@ -19,6 +19,17 @@ spec:
         - name: order-service
           passHostHeader: true
           port: 80
+    - kind: Rule
+      match: Host(`cs-api.vidaxl.net`) && PathPrefix(`/1/6e5e62e0735c927f01356628bbe0dc2d/qualitypicturesservice/customerportal`)
+      middlewares:
+        - name: https-only
+          namespace: default
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: quality-pictures-service
+          passHostHeader: true
+          port: 80
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
@@ -32,11 +43,21 @@ spec:
     - kind: Rule
       match: Host(`cs-api.vidaxl.net`) && PathPrefix(`/1/6e5e62e0735c927f01356628bbe0dc2d/orderservice/customerportal`)
       middlewares:
-        - name: replacepathregex
+        - name: replacepathregex-order-service
         - name: ipwhitelist
           namespace: default
       services:
         - name: order-service
+          passHostHeader: true
+          port: 80
+    - kind: Rule
+      match: Host(`cs-api.vidaxl.net`) && PathPrefix(`/1/6e5e62e0735c927f01356628bbe0dc2d/qualitypicturesservice/customerportal`)
+      middlewares:
+        - name: replacepathregex-qps-service
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: quality-pictures-service
           passHostHeader: true
           port: 80
   tls:
@@ -47,12 +68,22 @@ spec:
 apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
-  name: replacepathregex
+  name: replacepathregex-order-service
   namespace: customer-svc
 spec:
   replacePathRegex:
     regex: ^/1/6e5e62e0735c927f01356628bbe0dc2d/orderservice/customerportal/(.*)
     replacement: /api/order/$1
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: replacepathregex-qps-service
+  namespace: customer-svc
+spec:
+  replacePathRegex:
+    regex: ^/1/6e5e62e0735c927f01356628bbe0dc2d/qualitypicturesservice/customerportal/(.*)
+    replacement: /api/qualitypictures/$1
 ---
 # Certificates for svc
 apiVersion: cert-manager.io/v1
