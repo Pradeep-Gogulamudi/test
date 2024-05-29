@@ -1239,7 +1239,7 @@ spec:
     accessControlAllowOriginList:
       - "https://vidaxl1576064211.zendesk.com/"
     accessControlMaxAge: 100
-    addVaryHeader: "true"
+    addVaryHeader: true
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
