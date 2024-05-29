@@ -15,7 +15,6 @@ spec:
           namespace: default
         - name: ipwhitelist
           namespace: default
-        - name: replacepathregex
       services:
         - name: order-service
           passHostHeader: true
@@ -33,6 +32,7 @@ spec:
     - kind: Rule
       match: Host(`cs-api-test.vidaxl.net`) && PathPrefix(`/1/6e5e62e0735c927f01356628bbe0dc2d/orderservice/customerportal`)
       middlewares:
+        - name: replacepathregex
         - name: ipwhitelist
           namespace: default
       services:
