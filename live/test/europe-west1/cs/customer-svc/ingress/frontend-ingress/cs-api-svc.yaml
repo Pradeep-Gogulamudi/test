@@ -52,7 +52,7 @@ metadata:
 spec:
   replacePathRegex:
     regex: ^/1/6e5e62e0735c927f01356628bbe0dc2d/orderservice/customerportal/(.*)
-    replacement: /api/order/$$1
+    replacement: /api/order/$1
 ---
 # Certificates for svc
 apiVersion: cert-manager.io/v1
