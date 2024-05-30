@@ -16,6 +16,7 @@ resources:
   - cancellation-service.yaml
   - mailing-service.yaml
   - amazon-integration.yaml
+  - prometheus.yaml
 
 patches:
   - target:
