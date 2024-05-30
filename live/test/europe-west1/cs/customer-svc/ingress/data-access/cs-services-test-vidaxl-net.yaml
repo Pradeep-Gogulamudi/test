@@ -1239,10 +1239,9 @@ spec:
     accessControlAllowHeaders:
       - "*"
     accessControlAllowOriginList:
-      - "*"
-      # - "https://vidaxl1576064211.zendesk.com/"
-      # - "https://1013828.apps.zdusercontent.com/"
-    # accessControlMaxAge: 100
+      - "https://vidaxl1576064211.zendesk.com/"
+      - "https://1013828.apps.zdusercontent.com/"
+    accessControlMaxAge: 100
     addVaryHeader: true
 ---
 apiVersion: traefik.io/v1alpha1
