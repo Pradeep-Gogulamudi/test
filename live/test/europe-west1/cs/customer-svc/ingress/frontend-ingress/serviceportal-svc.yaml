@@ -30,7 +30,7 @@ spec:
     - websecure
   routes:
     - kind: Rule
-      match: Host(`serviceportal-test.vidaxl.org`) && PathPrefix(`/`)
+      match: Host(`serviceportal-test.vidaxl.net`) && PathPrefix(`/`)
       middlewares:
         - name: ipwhitelist
           namespace: default
@@ -54,6 +54,6 @@ spec:
   issuerRef:
     name: letsencrypt-prod
     kind: ClusterIssuer
-  commonName: serviceportal-test.vidaxl.org
+  commonName: serviceportal-test.vidaxl.net
   dnsNames:
-    - serviceportal-test.vidaxl.org
+    - serviceportal-test.vidaxl.net
