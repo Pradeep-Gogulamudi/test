@@ -1236,11 +1236,10 @@ spec:
       - "GET"
       - "POST"
       - "PUT"
-    accessControlAllowHeaders:
-      - "*"
     accessControlAllowOriginList:
-      - "https://vidaxl1576064211.zendesk.com/"
-      - "https://1013828.apps.zdusercontent.com/"
+      - "*"
+      # - "https://vidaxl1576064211.zendesk.com/"
+      # - "https://1013828.apps.zdusercontent.com/"
     accessControlMaxAge: 100
     addVaryHeader: true
 ---
