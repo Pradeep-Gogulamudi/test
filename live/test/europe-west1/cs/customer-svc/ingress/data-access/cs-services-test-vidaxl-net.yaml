@@ -1236,8 +1236,9 @@ spec:
       - "GET"
       - "POST"
       - "PUT"
-    accessControlAllowOriginListRegex:
-      - "https://(.*?)zendesk.com/"
+    accessControlAllowOriginList:
+      - "https://vidaxl1576064211.zendesk.com/"
+      - "https://1013828.apps.zdusercontent.com"
     accessControlMaxAge: 100
     addVaryHeader: true
 ---
