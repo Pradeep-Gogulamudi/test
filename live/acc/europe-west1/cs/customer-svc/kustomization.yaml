@@ -108,6 +108,10 @@ patches:
   target:
     kind: Deployment
     name: cs-convo-service
+- path: patches/cs-suggestions-api-service.yaml
+  target:
+    kind: Deployment
+    name: cs-suggestions-api-service
 - path: patches/picture-portal-service.yaml
   target:
     kind: Deployment
