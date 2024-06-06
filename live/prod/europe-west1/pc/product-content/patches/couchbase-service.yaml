@@ -9,5 +9,5 @@ spec:
         - name: couchbase-service
           resources:
             requests:
-              cpu: 100m
-              memory: 256Mi
+              cpu: 200m
+              memory: 512Mi
