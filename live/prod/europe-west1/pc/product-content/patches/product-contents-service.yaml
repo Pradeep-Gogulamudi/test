@@ -9,5 +9,5 @@ spec:
         - name: product-contents-service
           resources:
             requests:
-              cpu: 300m
-              memory: 512Mi
+              cpu: 100m
+              memory: 256Mi
