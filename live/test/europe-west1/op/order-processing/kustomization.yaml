@@ -21,7 +21,7 @@ resources:
 - transformer
 - transformer-02
 - esb-gui
-- esb-data-scrambler-jobs
+#- esb-data-scrambler-jobs
 - esb-redis
 - esb-redis-cm
 - esb-focal-cron
