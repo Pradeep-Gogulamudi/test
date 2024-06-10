@@ -8,6 +8,7 @@ kind: Kustomization
 
 #- cancellation-service
 #- mailing-service
+#- esb-data-scrambler-jobs
 resources:
 - ../../../../../modules/order-processing
 - ingress
@@ -21,7 +22,6 @@ resources:
 - transformer
 - transformer-02
 - esb-gui
-#- esb-data-scrambler-jobs
 - esb-redis
 - esb-redis-cm
 - esb-focal-cron
@@ -122,7 +122,7 @@ images:
   newTag: test-58
 - name: esb
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-op
-  newTag: test-243
+  newTag: test-245
 - name: esb-data-scrambler
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-data-scrambler
   newTag: main-16
