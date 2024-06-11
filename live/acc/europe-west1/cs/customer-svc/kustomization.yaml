@@ -144,7 +144,7 @@ images:
   newTag: 8b54e0134c6f42f8c554756ff551ea0e2ca64c7e
 - name: cs-firestore-db-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-firestore-db-service
-  newTag: cadff76842306930d8b8c314e0e0e07e8f34ec7b
+  newTag: 73202467af070b3bd835986924c773960dcbbb8b
 - name: cs-suggestions-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-suggestions-api-service
   newTag: 59465f196f5b845e254b155915d2c70f63cf8867
