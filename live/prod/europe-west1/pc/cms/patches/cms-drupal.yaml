@@ -22,7 +22,7 @@ spec:
                   key: DB_USER
           resources:
             requests:
-              cpu: 500m
+              cpu: 300m
               memory: 8Gi
           volumeMounts:
             - mountPath: /var/www/html/sites/default/files

@@ -56,20 +56,6 @@ spec:
             limits:
               cpu: 1
               memory: 4Gi
-      #     volumeMounts:
-      #       - mountPath: /var/www/data/fileupload
-      #         name: esbfilemanager
-      #       - name: esb-config
-      #         mountPath: /var/www/config/autoload/local.php
-      #         subPath: local.php
-      #         readOnly: true
-      # volumes:
-      #   - name: esbfilemanager
-      #     persistentVolumeClaim:
-      #       claimName: esbfilemanager
-      #   - name: esb-config
-      #     secret:
-      #       secretName: esb
       nodeSelector:
         node_pool: product-content-default
 
