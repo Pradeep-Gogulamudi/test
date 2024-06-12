@@ -67,6 +67,11 @@ patches:
 - path: patches/minreplicas-hpa.yaml
   target:
     kind: HorizontalPodAutoscaler
+    name: productsup-service
+
+- path: patches/minreplicas-hpa.yaml
+  target:
+    kind: HorizontalPodAutoscaler
     name: image-api
 
 
