@@ -44,6 +44,11 @@ patches:
     kind: Deployment
     name: middleman-service
 
+- path: patches/image-api.yaml
+  target:
+    kind: Deployment
+    name: image-api
+
 - path: patches/minreplicas-hpa.yaml
   target:
     kind: HorizontalPodAutoscaler
