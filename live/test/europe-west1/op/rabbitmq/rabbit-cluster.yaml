@@ -9,7 +9,7 @@ spec:
     storage: "12Gi"
   resources:
     requests:
-      cpu: 0.2
+      cpu: 200m
       memory: 1Gi
     limits:
       cpu: 1
