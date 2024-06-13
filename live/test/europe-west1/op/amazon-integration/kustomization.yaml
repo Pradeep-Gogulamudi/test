@@ -35,6 +35,11 @@ patches:
   target:
     kind: CronJob
     name: amazon-make-ready
+- path: patches/process-orders.yaml
+  target:
+    kind: CronJob
+    name: amazon-process-orders
+
 
 commonLabels:
   domain: order-processing
