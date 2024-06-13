@@ -47,11 +47,11 @@ spec:
                   value: -Xms1g -Xmx1g
               resources:
                 requests:
-                  cpu: 1
+                  cpu: 0.2
                   memory: 2Gi
                 limits:
                   cpu: 1
-                  memory: 4Gi
+                  memory: 3Gi
     - name: test-data
       count: 2
       volumeClaimTemplates:
@@ -80,8 +80,8 @@ spec:
                   value: -Xms1g -Xmx1g
               resources:
                 requests:
-                  cpu: 1
+                  cpu: 0.2
                   memory: 2Gi
                 limits:
                   cpu: 1
-                  memory: 4Gi
+                  memory: 3Gi

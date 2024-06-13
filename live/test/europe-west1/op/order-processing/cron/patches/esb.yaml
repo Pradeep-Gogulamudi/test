@@ -27,7 +27,7 @@ spec:
               value: test
           resources:
             requests:
-              cpu: 150m
+              cpu: 50m
               memory: 256Mi
           volumeMounts:
             - name: filebeat

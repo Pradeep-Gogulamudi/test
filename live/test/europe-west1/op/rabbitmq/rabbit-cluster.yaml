@@ -9,10 +9,12 @@ spec:
     storage: "12Gi"
   resources:
     requests:
-      memory: 6Gi
+      cpu: 0.2
+      memory: 1Gi
     limits:
-      memory: 6Gi
+      cpu: 1
+      memory: 2Gi
   rabbitmq:
     additionalConfig: |
-      vm_memory_high_watermark.absolute = 6GB
+      vm_memory_high_watermark.absolute = 2GB
 
