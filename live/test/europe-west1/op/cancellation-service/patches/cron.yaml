@@ -6,7 +6,7 @@ spec:
   schedule: "*/2 * * * *"
   jobTemplate:
     spec:
-      parallelism: 3
+      parallelism: 1
       template:
         spec:
           containers:
