@@ -5,6 +5,7 @@ resources:
   - nexus-svc.yaml
   - tracking-svc.yaml
   - tracking-portal-svc.yaml
+  - serviceportal-svc.yaml
   - cs-docs-svc.yaml
   - cs-api-svc.yaml
   - middleware.yaml
