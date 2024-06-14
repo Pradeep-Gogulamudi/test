@@ -9,6 +9,11 @@ kind: Kustomization
 #- cancellation-service
 #- mailing-service
 #- esb-data-scrambler-jobs
+#- esb-redis
+#- esb-redis-cm
+#- esb-focal-cron
+#- esb-focal-listener
+#- esb-focal-transformer
 resources:
 - ../../../../../modules/order-processing
 - ingress
@@ -22,11 +27,6 @@ resources:
 - transformer
 - transformer-02
 - esb-gui
-#- esb-redis
-#- esb-redis-cm
-#- esb-focal-cron
-#- esb-focal-listener
-#- esb-focal-transformer
 - monitoring-service
 - error-service
 - auth-service
@@ -122,7 +122,7 @@ images:
   newTag: test-58
 - name: esb
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-op
-  newTag: test-247
+  newTag: test-248
 - name: esb-data-scrambler
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-data-scrambler
   newTag: main-16
