@@ -180,7 +180,7 @@ images:
   newTag: dc5663e1a3ffcba7aafb8bfc008c878916821796
 - name: oauth-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/oauth-service
-  newTag: 01f4422c95382d97847fdbdd0eb1890e6cf28f2d
+  newTag: 12b21e8bcdd1e3d61f961e01e070a6982228c8a4
 - name: order-search-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/order-search-api-service
   newTag: 598f381e09a4d21266dd37865a29896698025004
