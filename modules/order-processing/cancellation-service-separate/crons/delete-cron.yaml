@@ -12,7 +12,7 @@ spec:
           containers:
             - name: cancellation-delete-cron
               image: cancellation-service-cron
-              command: ["php", "artisan", "cancellations:delete-expired"]
+              command: ["php", "artisan", "requests:delete-old"]
               imagePullPolicy: Always
               resources:
                 requests:
@@ -32,7 +32,7 @@ spec:
                   mountPath: /certs/client-key.pem
                   subPath: client-key.pem
                 - name: config
-                  mountPath: "/opt/apps/error-service/.env"
+                  mountPath: "/opt/apps/cancellation-service/.env"
                   subPath: config
           restartPolicy: OnFailure
           volumes:
