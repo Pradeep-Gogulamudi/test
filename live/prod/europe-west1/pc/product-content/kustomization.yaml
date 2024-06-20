@@ -8,72 +8,72 @@ resources:
 - secrets
 - ingress
 
+
+
+
+
+
+
+
+
+
+
+
+
+
 patches:
 - path: patches/sa-patch.yaml
   target:
     kind: ServiceAccount
     name: product-content
-
 - path: patches/csql-proxy-pfs.yaml
   target:
     kind: Deployment
     name: csql-proxy-pfs
-
 - path: patches/csql-proxy-pos.yaml
   target:
     kind: Deployment
     name: csql-proxy-pos
-
 - path: patches/csql-proxy-ss.yaml
   target:
     kind: Deployment
     name: csql-proxy-ss
-
 - path: patches/csql-proxy-ms.yaml
   target:
     kind: Deployment
     name: csql-proxy-ms
-
 - path: patches/couchbase-service.yaml
   target:
     kind: Deployment
     name: couchbase-service
-
 - path: patches/middleman-service.yaml
   target:
     kind: Deployment
     name: middleman-service
-
 - path: patches/image-api.yaml
   target:
     kind: Deployment
     name: image-api
-
 - path: patches/minreplicas-hpa.yaml
   target:
     kind: HorizontalPodAutoscaler
     name: couchbase-service
-
 - path: patches/minreplicas-hpa.yaml
   target:
     kind: HorizontalPodAutoscaler
     name: stocks-service
-
 - path: patches/minreplicas-hpa.yaml
   target:
     kind: HorizontalPodAutoscaler
     name: product-attributes-service
-
 - path: patches/minreplicas-hpa.yaml
   target:
     kind: HorizontalPodAutoscaler
     name: product-catalog-service
-
 - path: patches/minreplicas-hpa.yaml
   target:
     kind: HorizontalPodAutoscaler
     name: productsup-service
-
 - path: patches/minreplicas-hpa.yaml
   target:
     kind: HorizontalPodAutoscaler
@@ -89,7 +89,7 @@ commonLabels:
 images:
 - name: couchbase-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/couchbase-service
-  newTag: master-13
+  newTag: master-15
 - name: gce-proxy
   newName: gcr.io/cloudsql-docker/gce-proxy
   newTag: 1.33.7
