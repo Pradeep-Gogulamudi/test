@@ -18,6 +18,3 @@ spec:
         - name: config
           secret: 
             secretName: quality-pictures-service
-        - name: gcs-key
-          secret:
-            secretName: quality-pictures-service
