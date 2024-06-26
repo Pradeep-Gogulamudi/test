@@ -4,6 +4,10 @@ metadata:
   name: not-important
 spec:
   template:
+    metadata:
+      labels:
+        tags.datadoghq.com/service: "esb-listener-02"
+        tags.datadoghq.com/domain: "product-content"
     spec:
       containers:
         - name: esb

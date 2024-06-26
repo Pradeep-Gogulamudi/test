@@ -4,7 +4,11 @@ metadata:
   name: not-important
 spec:
   replicas: 3
-  template:  
+  template:
+    metadata:
+      labels:
+        tags.datadoghq.com/service: "esb-connector-01"
+        tags.datadoghq.com/domain: "product-content"
     spec:
       containers:
         - name: esb
