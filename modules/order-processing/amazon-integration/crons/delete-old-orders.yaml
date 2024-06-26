@@ -22,18 +22,18 @@ spec:
                 cpu: 0.5
                 memory: 1Gi
               volumeMounts:
-            - name: server-ca
-              mountPath: /certs/server-ca.pem
-              subPath: server-ca.pem
-            - name: client-cert
-              mountPath: /certs/client-cert.pem
-              subPath: client-cert.pem
-            - name: client-key
-              mountPath: /certs/client-key.pem
-              subPath: client-key.pem
-            - name: config
-              mountPath: "/opt/apps/integration-amazon/.env"
-              subPath: config
+                - name: server-ca
+                  mountPath: /certs/server-ca.pem
+                  subPath: server-ca.pem
+                - name: client-cert
+                  mountPath: /certs/client-cert.pem
+                  subPath: client-cert.pem
+                - name: client-key
+                  mountPath: /certs/client-key.pem
+                  subPath: client-key.pem
+                - name: config
+                  mountPath: "/opt/apps/integration-amazon/.env"
+                  subPath: config
           restartPolicy: OnFailure
           volumes:
             - name: server-ca
