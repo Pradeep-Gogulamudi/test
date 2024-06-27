@@ -1,0 +1,25 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: pc-excess-stock
+  labels:
+    app: pc-excess-stock
+spec:
+  schedule: "*/3 * * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 2
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          serviceAccountName: product-content
+          restartPolicy: OnFailure
+          containers:
+          - name: pc-excess-stock
+            image: pc-excess-stock
+            command: ["/bin/sh", "-c"]
+            args: ["/scripts/excess_stock.sh"]
+            env:  
+              - name: TZ
+                value: "Europe/Amsterdam"

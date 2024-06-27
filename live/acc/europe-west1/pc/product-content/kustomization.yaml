@@ -6,6 +6,7 @@ namespace: product-content
 # - ../../../../../modules/product-content-tools/pc-data-export-dev
 resources:
 - ../../../../../modules/product-content
+- ../../../../../modules/product-content-tools/pc-excess-stock
 - secrets
 - ingress
 
@@ -27,6 +28,10 @@ patches:
     kind: Deployment
     name: csql-proxy-ss
 - path: patches/csql-proxy-ms.yaml
+  target:
+    kind: Deployment
+    name: pc-excess-stock
+- path: patches/pc-excess-stock.yaml
   target:
     kind: Deployment
     name: csql-proxy-ms
@@ -92,3 +97,6 @@ images:
 - name: stocks-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/stocks-service
   newTag: dev-25
+- name: pc-excess-stock
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/pc-excess-stock
+  newTag: dev-2

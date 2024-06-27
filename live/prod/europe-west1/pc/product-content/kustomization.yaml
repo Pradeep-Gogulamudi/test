@@ -8,19 +8,6 @@ resources:
 - secrets
 - ingress
 
-
-
-
-
-
-
-
-
-
-
-
-
-
 patches:
 - path: patches/sa-patch.yaml
   target:
