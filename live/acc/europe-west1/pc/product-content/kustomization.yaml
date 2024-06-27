@@ -33,7 +33,7 @@ patches:
     name: pc-excess-stock
 - path: patches/pc-excess-stock.yaml
   target:
-    kind: Deployment
+    kind: CronJob
     name: pc-excess-stock
 
 commonLabels:
