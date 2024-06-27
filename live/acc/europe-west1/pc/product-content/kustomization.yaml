@@ -30,11 +30,7 @@ patches:
 - path: patches/csql-proxy-ms.yaml
   target:
     kind: Deployment
-    name: pc-excess-stock
-- path: patches/pc-excess-stock.yaml
-  target:
-    kind: CronJob
-    name: pc-excess-stock
+    name: csql-proxy-ms
 
 commonLabels:
   domain: product-content
