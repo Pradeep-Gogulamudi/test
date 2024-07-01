@@ -23,13 +23,13 @@ spec:
             env:  
               - name: TZ
                 value: "Europe/Amsterdam"
-              - name: URL
-                valueFrom:
-                  secretKeyRef:
-                    name: pc-excess-stock
-                    key: URL
-              - name: STOCK_FILE
-                valueFrom:
-                  secretKeyRef:
-                    name: pc-excess-stock
-                    key: STOCK_FILE
+              # - name: URL
+              #   valueFrom:
+              #     secretKeyRef:
+              #       name: pc-excess-stock
+              #       key: URL
+              # - name: STOCK_FILE
+              #   valueFrom:
+              #     secretKeyRef:
+              #       name: pc-excess-stock
+              #       key: STOCK_FILE
