@@ -64,7 +64,8 @@ images:
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/pc-excess-data
   newTag: dev-3
 - name: pc-excess-stock
-  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/pc-excess-data:dev-${bamboo.buildNumber
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/pc-excess-data
+  newTag: dev-3
 - name: product-attributes-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-attributes-service
   newTag: dev-7
