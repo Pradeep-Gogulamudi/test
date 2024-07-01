@@ -10,7 +10,7 @@ spec:
           containers:
             - name: pc-excess-stock
               env:
-                - name: URL
+                - name: STOCK_URL
                   value: "https://pc-esb-acc.vidaxl.org/connector/stockupdate/excess-stock"
                 - name: STOCK_FILE
                   value: "acc-additional-stock.csv"
