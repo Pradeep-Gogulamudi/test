@@ -5,7 +5,7 @@ metadata:
   labels:
     app: pc-excess-stock
 spec:
-  schedule: "*/3 * * * *"
+  schedule: "30 * * * *"
   concurrencyPolicy: Forbid
   successfulJobsHistoryLimit: 1
   failedJobsHistoryLimit: 2
