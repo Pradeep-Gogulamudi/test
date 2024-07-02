@@ -30,6 +30,8 @@ resources:
 - monitoring-service
 - error-service
 - auth-service
+- esb-redis
+- esb-redis-cm
 #- integration-amazon
 #- esb-hash2bucket-clang-complete
 #- esb-hash2bucket-order-complete
