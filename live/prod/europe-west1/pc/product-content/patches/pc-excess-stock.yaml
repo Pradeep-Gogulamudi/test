@@ -1,0 +1,16 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: not-important
+spec:
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+            - name: pc-excess-stock
+              env:
+                - name: STOCK_URL
+                  value: "https://pc-esb.vidaxl.org/connector/stockupdate/excess-stock"
+                - name: STOCK_FILE
+                  value: "prod-additional-stock.csv"
