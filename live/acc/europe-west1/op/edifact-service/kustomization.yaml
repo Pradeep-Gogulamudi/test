@@ -18,9 +18,6 @@ commonLabels:
   region: europe-west1
 
 images:
-- name: edifact-service
-  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/edifact-service
-  newTag: test-2
 - name: edifact-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/edifact-service-cron
   newTag: acc-2

@@ -17,6 +17,7 @@ resources:
   - mailing-service.yaml
   - amazon-integration.yaml
   - prometheus.yaml
+  - edifact-service.yaml
 
 patches:
   - target:
