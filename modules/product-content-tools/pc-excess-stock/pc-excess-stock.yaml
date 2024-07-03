@@ -5,7 +5,7 @@ metadata:
   labels:
     app: pc-excess-stock
 spec:
-  schedule: "40 10 * * *"
+  schedule: "55 09 * * *" # GKE cluster is set to UTC
   concurrencyPolicy: Forbid
   successfulJobsHistoryLimit: 1
   failedJobsHistoryLimit: 2
@@ -20,6 +20,6 @@ spec:
             image: pc-excess-stock
             command: ["/bin/sh", "-c"]
             args: ["/scripts/excess_stock.sh"]
-            env:  
+            env:
               - name: TZ
                 value: "Europe/Amsterdam"
