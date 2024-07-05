@@ -120,6 +120,10 @@ patches:
   target:
     kind: Deployment
     name: picture-portal-service
+- path: patches/cs-intent-detection-service.yaml
+  target:
+    kind: Deployment
+    name: cs-intent-detection-service
 
 commonLabels:
   domain: customer-svc
@@ -220,3 +224,6 @@ images:
 - name: user-data-couchbase-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/user-data-couchbase-service
   newTag: abb467a55f4e2f0cfd73a4aa8a069e00d22c9e4a
+- name: cs-intent-detection-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-intent-detection-service
+  newTag:
