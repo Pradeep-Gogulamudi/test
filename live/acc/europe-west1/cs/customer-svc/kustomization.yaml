@@ -180,7 +180,7 @@ images:
   newTag: 74c83135da8e174d3506da4930d64e11fc605e0e
 - name: my-account-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/my-account-api-service
-  newTag: 4d0d4f3909fb163c384da672d52f0b78c2cd76f2
+  newTag: 5c93169529be4cb3a8be4d0a7c0d48fb46f188c5
 - name: nexus-portal
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/nexus-portal
   newTag: acc-ff9bd2094a30f85e8fd1aae7348e3d157e5ab59b
