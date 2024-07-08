@@ -120,6 +120,10 @@ patches:
   target:
     kind: Deployment
     name: picture-portal-service
+- path: patches/cs-pqs-portal.yaml
+  target:
+    kind: Deployment
+    name: pqs-portal
 - path: patches/cs-intent-detection-service.yaml
   target:
     kind: Deployment
