@@ -128,7 +128,6 @@ patches:
   target:
     kind: Deployment
     name: cs-intent-detection-service
-
 commonLabels:
   domain: customer-svc
   env: test
