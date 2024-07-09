@@ -29,18 +29,3 @@ spec:
   resources:
     requests:
       storage: 1Ti
----
-# Split off middleman directory since we only need to host the sessions ID files
-# and it would be a waste of money to deploy an entire 1Ti filestore for that
-kind: PersistentVolumeClaim
-apiVersion: v1
-metadata:
-  name: middlemantmpdir
-spec:
-  accessModes:
-    - ReadWriteMany
-  storageClassName: ""
-  volumeName: esbfilemanager
-  resources:
-    requests:
-      storage: 1Ti

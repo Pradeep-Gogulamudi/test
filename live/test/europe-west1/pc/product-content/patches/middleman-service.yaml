@@ -18,4 +18,4 @@ spec:
       volumes:
         - name: middlemantmpdir
           persistentVolumeClaim:
-            claimName: middlemantmpdir
+            claimName: middleman-tmp-pvc
