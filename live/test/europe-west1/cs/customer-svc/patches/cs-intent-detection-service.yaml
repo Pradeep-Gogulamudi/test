@@ -9,7 +9,7 @@ spec:
         - name: cs-intent-detection-service
           volumeMounts:
             - name: config
-              mountPath: "/app/.env"
+              mountPath: "/app/config/test.json"
               subPath: test.json
       volumes:
         - name: config
