@@ -284,7 +284,7 @@ spec:
     - websecure
   routes:
     - kind: Rule
-      match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/monitoring`)
+      match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/api`)
       middlewares:
         - name: ipwhitelist
           namespace: default
