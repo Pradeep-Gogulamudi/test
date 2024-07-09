@@ -120,6 +120,14 @@ patches:
   target:
     kind: Deployment
     name: cs-tracking-api-service
+- path: patches/cs-intent-detection-service.yaml
+  target:
+    kind: Deployment
+    name: cs-intent-detection-service
+- path: patches/pii-masking-service.yaml
+  target:
+    kind: Deployment
+    name: pii-masking-service
 
 commonLabels:
   domain: customer-svc
@@ -205,6 +213,9 @@ images:
 - name: picture-portal-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/picture-portal-service
   newTag: 63dd09187884a6b961c299c20d54de5fbb229e2f
+- name: pii-masking-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/pii-masking-service
+  newTag:
 - name: quality-pictures-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/quality-pictures-service
   newTag: b703375d0a8b62085be31dc556059a1d19a19bb8
