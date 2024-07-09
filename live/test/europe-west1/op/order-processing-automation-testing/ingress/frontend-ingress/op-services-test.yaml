@@ -34,7 +34,8 @@ spec:
       middlewares:
         - name: error-service-rewrite
         - name: ipwhitelist
-          namespace: automation-testing
+          namespace: default
+      namespace: automation-testing
       services:
         - name: error-service
           passHostHeader: true
@@ -88,7 +89,8 @@ spec:
       middlewares:
         - name: auth-service-rewrite
         - name: ipwhitelist
-          namespace: automation-testing
+          namespace: default
+      namespace: automation-testing
       services:
         - name: auth-service
           passHostHeader: true
