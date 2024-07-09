@@ -128,6 +128,10 @@ patches:
   target:
     kind: Deployment
     name: cs-intent-detection-service
+- path: patches/pii-masking-service-eso.yaml
+  target:
+    kind: Deployment
+    name: pii-masking-service
 commonLabels:
   domain: customer-svc
   env: test
@@ -215,6 +219,9 @@ images:
 - name: picture-portal-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/picture-portal-service
   newTag: 9f64c847f6f6dee79e0b4fc31279bd32bbbbb87f
+- name: pii-masking-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/picture-portal-service
+  newTag:
 - name: quality-pictures-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/quality-pictures-service
   newTag: 8e2e744c74292332e23854bb1e857d5246fd510c

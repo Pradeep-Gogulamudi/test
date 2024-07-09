@@ -35,3 +35,5 @@ resources:
   - picture-portal-service
   - cs-suggestions-api-service
   - cs-tracking-api-service
+  - cs-intent-detection-service
+  - pii-masking-service
