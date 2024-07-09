@@ -143,7 +143,7 @@ images:
   newTag: 3660b9bcf5432f1ab67bd04934147d211771a33d
 - name: cs-convo-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-convo-service
-  newTag: 5e6ba333a95da1f0358f831131eb115a1692d85f
+  newTag: ad6117969d5451b7a832cac98a6f13404cfb0fc4
 - name: cs-documents-search-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-documents-search-service
   newTag: 774804eb40474bf9f5bdc9ea3667672c89780d13
@@ -215,7 +215,6 @@ images:
   newTag: 63dd09187884a6b961c299c20d54de5fbb229e2f
 - name: pii-masking-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/pii-masking-service
-  newTag:
 - name: quality-pictures-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/quality-pictures-service
   newTag: b703375d0a8b62085be31dc556059a1d19a19bb8
