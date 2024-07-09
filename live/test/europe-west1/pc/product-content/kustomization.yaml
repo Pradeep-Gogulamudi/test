@@ -29,7 +29,7 @@ patches:
   target:
     kind: Deployment
     name: csql-proxy-ms
-- path: patches/middeman-service.yaml
+- path: patches/middleman-service.yaml
   target:
     kind: Deployment
     name: middleman-service
