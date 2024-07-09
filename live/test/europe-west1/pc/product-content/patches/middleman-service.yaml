@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: not-important
+spec:
+  replicas: 2
+  template:
+    spec:
+      containers:
+        - name: middleman-service
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256iMi
+          volumeMounts:
+            - mountPath: /tmp
+              name: middlemantmpdir
+      volumes:
+        - name: middlemantmpdir
+          persistentVolumeClaim:
+            claimName: middlemantmpdir

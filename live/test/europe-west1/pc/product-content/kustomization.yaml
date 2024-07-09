@@ -29,6 +29,10 @@ patches:
   target:
     kind: Deployment
     name: csql-proxy-ms
+- path: patches/middeman-service.yaml
+  target:
+    kind: Deployment
+    name: middleman-service
 
 commonLabels:
   domain: product-content
