@@ -25,3 +25,13 @@ spec:
                 secretKeyRef:
                   name: esb
                   key: TOKEN
+            - name: DB_HOST
+              value: 127.0.0.1
+            - name: DB_NAME_MMC
+              value: mmc
+            - name: DB_DIALECT
+              value: mysql
+            - name: DB_NAME_ORDER
+              value: order
+            - name: DB_TIMEZONE
+              value: +02:00
