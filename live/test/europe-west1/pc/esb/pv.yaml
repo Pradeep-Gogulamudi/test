@@ -40,7 +40,7 @@ spec:
   accessModes:
     - ReadWriteMany
   storageClassName: ""
-  volumeName: middlemantmpdir
+  volumeName: esbfilemanager
   resources:
     requests:
       storage: 1Ti
