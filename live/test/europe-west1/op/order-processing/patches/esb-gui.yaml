@@ -8,6 +8,12 @@ spec:
       containers:
         - name: esb-gui
           env:
+            - name: OP_BASE_URL
+              value: http://esb-connector
+            - name: MESSAGEBUSAPICLIENT_IFRAME_HOST
+              value: op-services-acc.vidaxl.org/rabbitmq/dashboard/
+            - name: MESSAGEBUSAPICLIENT_IFRAME_PORT
+              value: 443     
             - name: MESSAGEBUSAPICLIENT_HOST
               valueFrom:
                 secretKeyRef:
@@ -43,11 +49,11 @@ spec:
                 secretKeyRef:
                   name: esb-gui
                   key: ES_HOST
-            - name: SALES_OFFICES_HOST
+            - name: SALES_OFFICES_SERVICE_BASE_URL
               valueFrom:
                 secretKeyRef:
                   name: esb-gui
-                  key: SALES_OFFICES_HOST
+                  key: SALES_OFFICES_SERVICE_BASE_URL
             - name: PHINX_DB_PASSWORD
               valueFrom:
                 secretKeyRef:
