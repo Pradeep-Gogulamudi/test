@@ -12,6 +12,15 @@ spec:
               value: esb-gui
             - name: STACK_ENV
               value: test
+            - name: OP_BASE_URL
+              value: 'http://esb-connector'
+            - name: MESSAGEBUSAPICLIENT_IFRAME_HOST
+              value: op-services-acc.vidaxl.org/rabbitmq/dashboard/
+            - name: MESSAGEBUSAPICLIENT_IFRAME_PORT
+              value: '443'
+          envFrom:
+          - configMapRef:
+              name: esb-gui-cm    
           livenessProbe:
             $patch: replace
             httpGet:
