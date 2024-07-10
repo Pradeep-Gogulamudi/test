@@ -128,7 +128,7 @@ patches:
   target:
     kind: Deployment
     name: cs-intent-detection-service
-- path: patches/pii-masking-service-eso.yaml
+- path: patches/pii-masking-service.yaml
   target:
     kind: Deployment
     name: pii-masking-service
