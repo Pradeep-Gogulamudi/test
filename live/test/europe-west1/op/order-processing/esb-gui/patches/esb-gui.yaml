@@ -13,7 +13,7 @@ spec:
             - name: STACK_ENV
               value: test
             - name: OP_BASE_URL
-              value: 'http://esb-connector'
+              value: 'http://esb-connector/connector/esb-op'
             - name: MESSAGEBUSAPICLIENT_IFRAME_HOST
               value: 'op-services-acc.vidaxl.org/rabbitmq/dashboard/'
             - name: MESSAGEBUSAPICLIENT_IFRAME_PORT
