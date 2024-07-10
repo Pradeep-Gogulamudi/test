@@ -1,3 +1,6 @@
+#NOTE: This PV, PVC, and filestore is not in use. See the pv-images.yaml
+#####: The images filestore currently in use: https://console.cloud.google.com/filestore/instances/locations/europe-west1-b/id/images;tab=overview?project=vdxl-bt-cloud
+#---
 # apiVersion: v1
 # kind: PersistentVolume
 # metadata:
