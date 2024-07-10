@@ -21,6 +21,7 @@ metadata:
 spec:
   accessModes:
     - ReadWriteMany
+  storageClassName: middleman-sc-rwx
   resources:
     requests:
       storage: 10Gi
