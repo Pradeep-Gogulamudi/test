@@ -21,19 +21,20 @@ spec:
           envFrom:
           - configMapRef:
               name: esb-gui-cm    
-          livenessProbe:
-            $patch: replace
-            httpGet:
-              path: /admin/login
-              port: 80
-            initialDelaySeconds: 30
-            periodSeconds: 30
-            timeoutSeconds: 5
-          readinessProbe:
-            $patch: replace
-            httpGet:
-              path: /admin/login
-              port: 80
-            initialDelaySeconds: 15
-            periodSeconds: 30
-            timeoutSeconds: 5
+          # livenessProbe:
+          #   $patch: replace
+          #   httpGet:
+          #     path: /admin/login
+          #     port: 80
+          #   initialDelaySeconds: 30
+          #   periodSeconds: 30
+          #   timeoutSeconds: 5
+          # readinessProbe:
+          #   $patch: replace
+          #   httpGet:
+          #     path: /admin/login
+          #     port: 80
+          #   initialDelaySeconds: 15
+          #   periodSeconds: 30
+          #   timeoutSeconds: 5
+
