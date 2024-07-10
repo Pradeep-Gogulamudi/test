@@ -19,4 +19,4 @@ spec:
         - name: middleman-nfs-server
           nfs:
             server: middleman-nfs-server.product-content.svc.cluster.local
-            path: /
+            path: /exports
