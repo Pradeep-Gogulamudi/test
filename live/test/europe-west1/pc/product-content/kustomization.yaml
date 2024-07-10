@@ -4,6 +4,7 @@ namespace: product-content
 
 resources:
 - ../../../../../modules/product-content
+- ../../../../../product-content-tools/middleman-nfs-server
 - ingress
 - pv
 - secrets

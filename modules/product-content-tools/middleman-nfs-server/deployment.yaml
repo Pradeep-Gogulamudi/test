@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: middleman-nfs-server
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: middleman-nfs-server
+  template:
+    metadata:
+      labels:
+        app: middleman-nfs-server
+    spec:
+      containers:
+        - name: nfs-server
+          image: itsthenetwork/nfs-server-alpine:latest
+          ports:
+            - containerPort: 2049
+          securityContext:
+            privileged: true
+          volumeMounts:
+            - name: middleman-storage
+              mountPath: /exports
+          env:
+            - name: SHARED_DIRECTORY
+              value: /exports
+      volumes:
+        - name: middleman-storage
+          persistentVolumeClaim:
+            claimName: middleman-tmp-pvc

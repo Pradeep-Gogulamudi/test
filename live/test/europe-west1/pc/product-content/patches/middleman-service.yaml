@@ -13,9 +13,10 @@ spec:
               cpu: 100m
               memory: 256Mi
           volumeMounts:
-            - mountPath: /tmp
-              name: middlemantmpdir
+            - name: middleman-nfs-server
+              mountPath: /tmp
       volumes:
-        - name: middlemantmpdir
-          persistentVolumeClaim:
-            claimName: middleman-tmp-pvc
+        - name: middleman-nfs-server
+          nfs:
+            server: middleman-nfs-server.product-content.svc.cluster.local
+            path: /
