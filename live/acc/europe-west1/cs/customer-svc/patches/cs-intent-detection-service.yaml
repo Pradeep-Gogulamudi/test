@@ -9,6 +9,7 @@ spec:
         - name: cs-intent-detection-service
           volumeMounts:
             - name: config
+              mountPath: "/app/.env"
               subPath: .env
               readOnly: true
       volumes:
