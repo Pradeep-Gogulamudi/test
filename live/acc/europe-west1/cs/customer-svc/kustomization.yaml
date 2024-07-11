@@ -216,7 +216,7 @@ images:
   newTag: 51c40fc1e15f34865618233d4e5d841ce25acd21
 - name: picture-portal-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/picture-portal-service
-  newTag: 63dd09187884a6b961c299c20d54de5fbb229e2f
+  newTag: f59d88ebed681ecc00cf60b1b9628f8dc156cd46
 - name: pii-masking-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/pii-masking-service
   newTag: 04fec6b142528d3ac423e87e9dc652f97fce5818
@@ -240,4 +240,3 @@ images:
   newTag: 2db4589fe526f2292e8e84abc411a8e4578bdf12
 - name: zendesk-retention-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/zendesk-retention-service
-  newTag:
