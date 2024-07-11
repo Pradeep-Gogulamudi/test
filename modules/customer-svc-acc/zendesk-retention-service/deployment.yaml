@@ -7,7 +7,7 @@ metadata:
     tags.datadoghq.com/env: acc
     tags.datadoghq.com/service: zendesk-retention-service
     tags.datadoghq.com/version: 1.0.0
-  name: pii-masking-service
+  name: zendesk-retention-service
   namespace: customer-svc
 spec:
   replicas: 1
