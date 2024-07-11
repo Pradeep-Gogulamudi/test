@@ -16,6 +16,3 @@ spec:
         - name: config
           secret:
             secretName: pii-masking-service
-            items:
-              - key: .env
-                path: .env

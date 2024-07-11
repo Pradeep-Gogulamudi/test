@@ -128,6 +128,10 @@ patches:
   target:
     kind: Deployment
     name: pii-masking-service
+- path: patches/zendesk-retention-service.yaml
+  target:
+    kind: Deployment
+    name: zendesk-retention-service
 
 commonLabels:
   domain: customer-svc
@@ -234,3 +238,6 @@ images:
 - name: user-data-couchbase-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/user-data-couchbase-service
   newTag: 2db4589fe526f2292e8e84abc411a8e4578bdf12
+- name: zendesk-retention-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/zendesk-retention-service
+  newTag:

@@ -4,6 +4,9 @@ metadata:
   labels: &labels
     domain: customer-svc
     app: cs-intent-detection-service
+    tags.datadoghq.com/env: acc
+    tags.datadoghq.com/service: cs-intent-detection-service
+    tags.datadoghq.com/version: 1.0.0
   name: cs-intent-detection-service
   namespace: customer-svc
 spec:

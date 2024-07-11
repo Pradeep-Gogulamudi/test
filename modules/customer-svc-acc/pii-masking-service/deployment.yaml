@@ -4,6 +4,9 @@ metadata:
   labels: &labels
     domain: customer-svc
     app: pii-masking-service
+    tags.datadoghq.com/env: acc
+    tags.datadoghq.com/service: pii-masking-service
+    tags.datadoghq.com/version: 1.0.0
   name: pii-masking-service
   namespace: customer-svc
 spec:
