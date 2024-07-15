@@ -159,7 +159,7 @@ images:
   newTag: cadff76842306930d8b8c314e0e0e07e8f34ec7b
 - name: cs-intent-detection-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-intent-detection-service
-  newTag: 9ed4e4acb36712d81930384eb79d3380c3f45cbe
+  newTag: e87fcdab4c03d64eb7466ac27817494a4f5a0212
 - name: cs-qps-portal
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-qps-portal
   newTag: 025e3cb7c6f1d24708486e1339d0e6812983e366
