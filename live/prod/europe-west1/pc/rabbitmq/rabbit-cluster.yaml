@@ -6,7 +6,7 @@ metadata:
 spec:
   replicas: 5
   persistence:
-    storage: 75Gi # 2024-05-24: Set from 25Gi to 75Gi due to Turkey Decommision script uses high amounts of resources
+    storage: 25Gi
   resources:
     limits:
       memory: 10Gi 
