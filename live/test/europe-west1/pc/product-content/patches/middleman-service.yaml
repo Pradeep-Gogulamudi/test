@@ -1,22 +1,22 @@
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: not-important
-spec:
-  replicas: 2
-  template:
-    spec:
-      containers:
-        - name: middleman-service
-          resources:
-            requests:
-              cpu: 100m
-              memory: 256Mi
-          volumeMounts:
-            - name: middleman-nfs-server
-              mountPath: /tmp
-      volumes:
-        - name: middleman-nfs-server
-          nfs:
-            server: middleman-nfs-server.product-content.svc.cluster.local
-            path: /exports
+# apiVersion: apps/v1
+# kind: Deployment
+# metadata:
+#   name: not-important
+# spec:
+#   replicas: 2
+#   template:
+#     spec:
+#       containers:
+#         - name: middleman-service
+#           resources:
+#             requests:
+#               cpu: 100m
+#               memory: 256Mi
+#           volumeMounts:
+#             - name: middleman-nfs-server
+#               mountPath: /tmp
+#       volumes:
+#         - name: middleman-nfs-server
+#           nfs:
+#             server: middleman-nfs-server.product-content.svc.cluster.local
+#             path: /exports

@@ -4,7 +4,7 @@ namespace: product-content
 
 resources:
 - ../../../../../modules/product-content
-- ../../../../../modules/product-content-tools/middleman-nfs-server
+# - ../../../../../modules/product-content-tools/middleman-nfs-server
 - ingress
 - pv
 - secrets
@@ -30,10 +30,10 @@ patches:
   target:
     kind: Deployment
     name: csql-proxy-ms
-- path: patches/middleman-service.yaml
-  target:
-    kind: Deployment
-    name: middleman-service
+# - path: patches/middleman-service.yaml
+#   target:
+#     kind: Deployment
+#     name: middleman-service
 
 commonLabels:
   domain: product-content
