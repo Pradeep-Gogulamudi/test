@@ -22,6 +22,7 @@ resources:
 - secrets
 - config
 - cron
+- cron-pdb
 - connector
 - listener
 - listener-02
