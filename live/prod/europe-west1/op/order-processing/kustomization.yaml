@@ -13,7 +13,8 @@ resources:
 - connector-02
 - config
 - cron-01
-- cron-02
+- cron-pdb
+#- cron-02
 - listener-01
 - listener-02
 - listener-03
@@ -32,7 +33,7 @@ resources:
 - esb-hash2bucket-shippinginfo-bimonthly
 - esb-hash2bucket-banktransfer_information-lastday
 - esb-hash2bucket-banktransfer_information-bimonthly
-- esb-focal-cron
+#- esb-focal-cron
 - esb-focal-listener
 - esb-focal-transformer
 - esb-data-scrambler-jobs
