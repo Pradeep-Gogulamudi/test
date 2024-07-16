@@ -3,7 +3,10 @@ kind: Deployment
 metadata:
   name: not-important
 spec:
-  template:  
+  template:
+    metadata:
+      labels: 
+        service: esb-cron
     spec:
       containers:
         - name: esb
