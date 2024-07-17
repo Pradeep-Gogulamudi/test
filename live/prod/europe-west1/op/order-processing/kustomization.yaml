@@ -5,6 +5,8 @@ kind: Kustomization
 #- esb-data-scrambler-jobs
 #- cancellation-service
 #- mailing-service
+#- cron-02
+#- esb-focal-cron
 resources:
 - ../../../../../modules/order-processing
 - ingress
@@ -14,7 +16,6 @@ resources:
 - config
 - cron-01
 - cron-pdb
-#- cron-02
 - listener-01
 - listener-02
 - listener-03
@@ -33,7 +34,6 @@ resources:
 - esb-hash2bucket-shippinginfo-bimonthly
 - esb-hash2bucket-banktransfer_information-lastday
 - esb-hash2bucket-banktransfer_information-bimonthly
-#- esb-focal-cron
 - esb-focal-listener
 - esb-focal-transformer
 - esb-data-scrambler-jobs
@@ -106,7 +106,7 @@ images:
   newTag: prod-2
 - name: esb
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-op
-  newTag: prod-72
+  newTag: prod-73
 - name: esb-data-scrambler
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-data-scrambler
   newTag: main-22
