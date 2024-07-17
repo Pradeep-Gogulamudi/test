@@ -17,6 +17,7 @@ configMapGenerator:
       - resource.customizations
     literals:
       - kustomize.buildOptions=--enable-helm
+      - accounts.vidaops=login
     name: argocd-cm
 
 generatorOptions:
