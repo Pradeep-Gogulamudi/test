@@ -828,7 +828,7 @@ datadog:
   # datadog.containerExclude -- Exclude containers from Agent Autodiscovery, as a space-separated list
 
   ## ref: https://docs.datadoghq.com/agent/guide/autodiscovery-management/?tab=containerizedagent#exclude-containers
-  containerExclude: "namespace:kube-system namespace:rabbitmq-system image:docker.io/traefik image:gke.gcr.io/gcp-filestore-csi-driver image:gke.gcr.io/proxy-agent image:gcp-compute-persistent-disk-csi-driver"
+  containerExclude: #"namespace:kube-system namespace:rabbitmq-system image:docker.io/traefik image:gke.gcr.io/gcp-filestore-csi-driver image:gke.gcr.io/proxy-agent image:gcp-compute-persistent-disk-csi-driver image:gke.gcr.io/gke-metadata-server"
 
   # datadog.containerInclude -- Include containers in Agent Autodiscovery, as a space-separated list.
   # If a container matches an include rule, it’s always included in Autodiscovery
@@ -837,7 +837,7 @@ datadog:
   containerInclude:
 
   # datadog.containerExcludeLogs -- Exclude logs from Agent Autodiscovery, as a space-separated list
-  containerExcludeLogs: "namespace:kube-system namespace:rabbitmq-system image:docker.io/traefik image:gke.gcr.io/gcp-filestore-csi-driver image:gke.gcr.io/proxy-agent image:gcp-compute-persistent-disk-csi-driver"
+  containerExcludeLogs: "namespace:kube-system namespace:rabbitmq-system image:docker.io/traefik image:gke.gcr.io/gcp-filestore-csi-driver image:gke.gcr.io/proxy-agent image:gcp-compute-persistent-disk-csi-driver image:gke.gcr.io/gke-metadata-server"
 
   # datadog.containerIncludeLogs -- Include logs in Agent Autodiscovery, as a space-separated list
   containerIncludeLogs:
