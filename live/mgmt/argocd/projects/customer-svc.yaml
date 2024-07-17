@@ -66,6 +66,8 @@ spec:
         - p, proj:customer-svc:read-only, applications, get, customer-svc/*, allow
       groups:
         - customer-svc-viewer
+      users:
+        - vidaops
 
     - name: couchbase-viewer
       description: Read-only privileges to couchbase
