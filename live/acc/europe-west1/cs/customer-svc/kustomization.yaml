@@ -180,7 +180,7 @@ images:
   newTag: v0.1
 - name: fps-order-sync-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/fps-order-sync-service
-  newTag: 4a4765c64b56c9eea9ba2886db034cd363881c8f
+  newTag: d15cd5393226970f903166735adde0994cbb1f3d
 - name: gdpr-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/gdpr-service
   newTag: 89bd094789e60ded179f10eed9988b8ea9bad92e
