@@ -19,10 +19,6 @@ configMapGenerator:
       - kustomize.buildOptions=--enable-helm
       - accounts.vidaops=login
     name: argocd-cm
-  - behavior: replace
-    literals:
-      - policy.default=role:readonly
-    name: argocd-rbac-cm
 
 generatorOptions:
   disableNameSuffixHash: true
