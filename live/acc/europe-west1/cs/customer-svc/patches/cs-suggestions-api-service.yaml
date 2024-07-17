@@ -9,7 +9,7 @@ spec:
         - name: cs-suggestions-api-service
           volumeMounts:
             - name: config
-              mountPath: "/app/config/acc.json"
+              mountPath: "/app/.env"
               subPath: acc.json
             - name: server-ca
               mountPath: "/app/certs/server-ca.pem"
