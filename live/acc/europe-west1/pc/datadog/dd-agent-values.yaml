@@ -837,7 +837,7 @@ datadog:
   containerInclude:
 
   # datadog.containerExcludeLogs -- Exclude logs from Agent Autodiscovery, as a space-separated list
-  containerExcludeLogs:
+  containerExcludeLogs: "namespace:kube-system namespace:rabbitmq-system"
 
   # datadog.containerIncludeLogs -- Include logs in Agent Autodiscovery, as a space-separated list
   containerIncludeLogs:
