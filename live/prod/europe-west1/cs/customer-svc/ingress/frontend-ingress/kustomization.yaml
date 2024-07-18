@@ -6,6 +6,7 @@ resources:
   - tracking-svc.yaml
   - tracking-portal-svc.yaml
   - serviceportal-svc.yaml
+  - serviceportalcom-svc.yaml
   - cs-docs-svc.yaml
   - cs-api-svc.yaml
   - middleware.yaml
