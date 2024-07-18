@@ -12,6 +12,10 @@ patches:
   target:
     kind: ServiceAccount
     name: cancellation-service
+- path: patches/cron.yaml
+  target:
+    kind: CronJob
+    name: cancellation-service-cron
 
 commonLabels:
   domain: order-processing
