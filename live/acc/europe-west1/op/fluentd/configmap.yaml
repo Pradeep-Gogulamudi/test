@@ -13,6 +13,7 @@ data:
     @include pods-mailing.conf
     @include pods-error.conf
     @include pods-auth.conf
+    @include pods-edifact.conf
     #@include file-fluent.conf
     @include elastic-fluent.conf
   pods-amazon.conf: |-
@@ -20,9 +21,8 @@ data:
       @type tail
       read_from_head true
       tag kubernetes.*
-      path /var/log/pods/order-processing_amazon*/amazon*/*.log
+      path /var/log/pods/amazon*/amazon*/*.log
       pos_file /var/log/fluentd-amazon.log.pos
-      exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
       <parse>
         @type none
       </parse>
@@ -39,9 +39,8 @@ data:
       @type tail
       read_from_head true
       tag cancellation.*
-      path /var/log/pods/order-processing_cancellation*/*/*.log
+      path /var/log/pods/cancellation*/*/*.log
       pos_file /var/log/fluentd-cancellation.log.pos
-      exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
       <parse>
         @type none
       </parse>
@@ -58,9 +57,8 @@ data:
       @type tail
       read_from_head true
       tag mailing.*
-      path /var/log/pods/order-processing_mailing*/*/*.log
+      path /var/log/pods/mailing*/*/*.log
       pos_file /var/log/fluentd-mailing.log.pos
-      exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
       <parse>
         @type none
       </parse>
@@ -110,6 +108,24 @@ data:
       service auth
       </record>
     </filter>
+  pods-edifact.conf: |-
+    <source>
+      @type tail
+      read_from_head true
+      tag edifact.*
+      path /var/log/pods/edifact*/*/*.log
+      pos_file /var/log/fluentd-edifact.log.pos
+      <parse>
+        @type none
+      </parse>
+    </source>
+    
+    <filter edifact.**>
+      @type record_transformer
+      <record>
+      service edifact
+      </record>
+    </filter>
 #
 #    <filter kubernetes.**>
 #      @type kubernetes_metadata
@@ -128,7 +144,7 @@ data:
       @type elasticsearch
       host op-elastic-es-http.elastic.svc.cluster.local
       port 9200
-      index_name amazon-logs
+      index_name acc-services-logs
       type_name fluentd
       include_timestamp true
     </match>
