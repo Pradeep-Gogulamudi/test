@@ -27,9 +27,9 @@ spec:
               name: varwwwdatalog
       
         - name: fluentbit
-            env:
-              - name: SERVICE
-                value: esb-listener-03
+          env:
+            - name: SERVICE
+              value: esb-listener-03
 
       volumes:
         - name: varwwwdatalog
