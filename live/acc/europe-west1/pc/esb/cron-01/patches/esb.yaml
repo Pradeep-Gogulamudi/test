@@ -2,6 +2,9 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: not-important
+  labels:
+    tags.datadoghq.com/service: "esb-cron-01"
+    tags.datadoghq.com/domain: "product-content"
 spec:
   template:
     metadata:
@@ -23,6 +26,12 @@ spec:
           volumeMounts:
             - mountPath: /var/www/data/log
               name: varwwwdatalog
+
+        - name: fluentbit
+          env:
+            - name: SERVICE
+              value: esb-cron-01
+
       volumes:
         - name: varwwwdatalog
           emptyDir: {}
