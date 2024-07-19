@@ -41,10 +41,10 @@ spec:
             - mountPath: /var/www/data/log
               name: varwwwdatalog
 
-      - name: fluentbit
-        env:
-          - name: SERVICE
-            value: esb-connector-01
+        - name: fluentbit
+          env:
+            - name: SERVICE
+              value: esb-connector-01
 
       volumes:
         - name: varwwwdatalog
