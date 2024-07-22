@@ -1,0 +1,79 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pc-data-export-manual
+  labels:
+    app: pc-data-export-manual
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: pc-data-export-manual
+  template:
+    metadata:
+      labels:
+        app: pc-data-export-manual
+    spec:
+      serviceAccountName: product-content
+      containers:
+      - name: pc-data-export-manual
+        image: pc-data-export
+        command: ["/bin/sh", "-c"]
+        args: ["echo 'Use the following ports to access each database:\ncms: 3306\nesb: 3307\nmiddleman: 3308'; tail -f /dev/null"]
+        env:
+          - name: DB_HOST
+            valueFrom:
+              secretKeyRef:
+                name: pc-data-export
+                key: DB_HOST
+          - name: DB_USER
+            valueFrom:
+              secretKeyRef:
+                name: pc-data-export
+                key: DB_USER
+          - name: DB_PASSWORD
+            valueFrom:
+              secretKeyRef:
+                name: pc-data-export
+                key: DB_PASSWORD
+          - name: DB_PORT
+            valueFrom:
+              secretKeyRef:
+                name: pc-data-export
+                key: DB_PORT
+          - name: TZ
+            value: "Europe/Amsterdam"
+        resources:
+          requests:
+            cpu: 150m
+            memory: 256Mi
+
+      - name: csql-proxy-cms
+        image: gce-proxy
+        imagePullPolicy: IfNotPresent
+        command:
+          [
+            "/cloud_sql_proxy",
+            "-instances=$(CLOUDSQL_PROXY_CONN_STR_CMS)=tcp:3306,$(CLOUDSQL_PROXY_CONN_STR_ESB)=tcp:3307,$(CLOUDSQL_PROXY_CONN_STR_MIDDLEMAN)=tcp:3308",
+            "-ip_address_types=PRIVATE"
+          ]
+        env:
+          - name: CLOUDSQL_PROXY_CONN_STR_CMS
+            valueFrom:
+              secretKeyRef:
+                name: pc-data-export
+                key: CLOUDSQL_PROXY_CONN_STR_CMS
+          - name: CLOUDSQL_PROXY_CONN_STR_ESB
+            valueFrom:
+              secretKeyRef:
+                name: pc-data-export
+                key: CLOUDSQL_PROXY_CONN_STR_ESB
+          - name: CLOUDSQL_PROXY_CONN_STR_MIDDLEMAN
+            valueFrom:
+              secretKeyRef:
+                name: pc-data-export
+                key: CLOUDSQL_PROXY_CONN_STR_MIDDLEMAN
+        resources:
+          requests:
+            cpu: 150m
+            memory: 256Mi
