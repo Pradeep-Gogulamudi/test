@@ -28,4 +28,4 @@ data:
         log_level         info
         dd_service        ${SERVICE}
         dd_source         fluentbit
-        dd_tags           env:acc, service:${SERVICE}, domain:product-content
+        dd_tags           env:acc, service:${SERVICE}, domain:product-content, app=esb

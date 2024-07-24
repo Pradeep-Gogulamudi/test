@@ -5,8 +5,16 @@ metadata:
   labels:
     domain: product-content
     app: esb-connector-02
+    tags.datadoghq.com/app: "esb"
+    tags.datadoghq.com/service: "esb-connector-02"
+    tags.datadoghq.com/domain: "product-content"
 spec:
   template:
+  metadata:
+    labels:
+      tags.datadoghq.com/app: "esb"
+      tags.datadoghq.com/service: "esb-connector-02"
+      tags.datadoghq.com/domain: "product-content"
     spec:
       containers:
         - name: esb
@@ -50,3 +58,10 @@ spec:
             initialDelaySeconds: 15
             periodSeconds: 30
             timeoutSeconds: 5
+          volumeMounts:
+            - mountPath: /var/www/data/log
+              name: varwwwdatalog
+
+      volumes:
+        - name: varwwwdatalog
+          emptyDir: {}

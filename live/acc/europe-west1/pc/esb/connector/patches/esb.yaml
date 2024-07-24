@@ -3,6 +3,7 @@ kind: Deployment
 metadata:
   name: not-important
   labels:
+    tags.datadoghq.com/app: "esb"
     tags.datadoghq.com/service: "esb-connector-01"
     tags.datadoghq.com/domain: "product-content"
 spec:
@@ -10,6 +11,7 @@ spec:
   template:
     metadata:
       labels:
+        tags.datadoghq.com/app: "esb"
         tags.datadoghq.com/service: "esb-connector-01"
         tags.datadoghq.com/domain: "product-content"
     spec:
