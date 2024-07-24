@@ -8,11 +8,11 @@ metadata:
     tags.datadoghq.com/domain: "product-content"
 spec:
   template:
-  metadata:
-    labels:
-      tags.datadoghq.com/app: "esb"
-      tags.datadoghq.com/service: "esb-listener-02"
-      tags.datadoghq.com/domain: "product-content"
+    metadata:
+      labels:
+        tags.datadoghq.com/app: "esb"
+        tags.datadoghq.com/service: "esb-listener-02"
+        tags.datadoghq.com/domain: "product-content"
     spec:
       containers:
         - name: esb
