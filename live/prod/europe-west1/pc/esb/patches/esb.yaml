@@ -23,7 +23,7 @@ spec:
           volumeMounts:
             - name: varwwwdatalog
               mountPath: /var/www/data/log
-            - name: fluentbit-config
+            - name: fluentbit-configmap
               mountPath: /fluent-bit/etc/
         - name: esb
           env:
