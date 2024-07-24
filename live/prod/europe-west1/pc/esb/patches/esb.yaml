@@ -29,3 +29,8 @@ spec:
           env:
             - name: LOGFORMAT
               value: json
+
+      volumes:
+        - name: fluentbit-configmap
+          configMap:
+            name: fluentbit-configmap

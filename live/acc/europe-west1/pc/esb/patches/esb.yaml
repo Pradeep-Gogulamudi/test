@@ -42,6 +42,6 @@ spec:
                   key: PHINX_DB_USER
 
       volumes:
-        - name: fluentbit-config
+        - name: fluentbit-configmap
           configMap:
             name: fluentbit-configmap
