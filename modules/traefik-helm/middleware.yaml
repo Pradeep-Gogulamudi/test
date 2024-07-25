@@ -8,8 +8,9 @@ spec:
   ipAllowList:
     sourceRange:
       - 127.0.0.1/32
-      - 194.168.230.96/29 # cts office
-      - 35.230.139.162/32 # cts vpn
+      - 194.168.230.96/29 # ab cts office (uk)
+      - 35.230.139.162/32 # ab cts vpn (uk)
+      - 89.238.255.82/32 # ab cts vpn (rom)
       - 5.83.3.194/32 # vida vpn
       - 31.161.49.30/32 # vida vpn
       - 173.245.48.0/20
