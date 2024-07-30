@@ -9,7 +9,7 @@ commonLabels:
   app: esb-cron
 
 patches:
-  - path: patches/esb.yaml
+  - path: cron.yaml
     target:
       kind: CronJob
       name: esb-cron
