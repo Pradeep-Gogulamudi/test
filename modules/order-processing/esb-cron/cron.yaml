@@ -11,6 +11,7 @@ spec:
       template:
         spec:
           serviceAccountName: order-processing
+          restartPolicy: OnFailure
           containers:
           - name: esb-cron
             command: ["apachectl","-DFOREGROUND"]
