@@ -3,7 +3,7 @@ kind: Kustomization
 nameSuffix: -allegro
 
 resources:
-  - ../../../../../../modules/order-processing/esb-cron
+  - ../../../../../modules/order-processing/esb-cron
 
 commonLabels:
   app: esb-cron
