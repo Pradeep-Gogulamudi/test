@@ -24,7 +24,8 @@ resources:
   - edifact-service.yaml
   - prometheus.yaml
   - order-processing-automation-testing.yaml
-
+  - esb-cron.yaml
+  
 patches:
   - target:
       kind: Application
