@@ -4,3 +4,4 @@ kind: Kustomization
 resources:
   - env-cm.yaml
   - esb-gui-cm.yaml
+  - esb-op-cm.yaml
