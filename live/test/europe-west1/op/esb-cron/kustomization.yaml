@@ -3,19 +3,19 @@ kind: Kustomization
 nameSuffix: -allegro
 
 resources:
-  - ../../../../../modules/order-processing/esb-cron
+- ../../../../../modules/order-processing/esb-cron
 
 commonLabels:
   app: esb-cron
 
 patches:
-  - path: cron.yaml
-    target:
-      kind: CronJob
-      name: esb-cron
+- path: cron.yaml
+  target:
+    kind: CronJob
+    name: esb-cron
 
 
 images:
 - name: esb
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-op
-  newTag: test-272
+  newTag: test-273
