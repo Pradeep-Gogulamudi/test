@@ -1,7 +1,7 @@
 apiVersion: batch/v1
 kind: CronJob
 metadata:
-  name: not-important
+  name: allegro-cron
 spec:
   schedule: "0 0 2 1 *"
   jobTemplate:
