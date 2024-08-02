@@ -10,7 +10,7 @@ spec:
         spec:
           containers:
           - name: esb-cron
-            command: [ "/usr/bin/php", "/var/www/public/index.php", "cron", "start", "14"]
+            command: [ "/usr/bin/php", "/var/www/public/index.php", "cron_v2", "start", "14"]
             envFrom:
             - configMapRef:
                 name: esb-op-cm   
