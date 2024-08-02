@@ -1,6 +1,5 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
-nameSuffix: -allegro
 
 resources:
 - ../../../../../modules/order-processing/esb-cron
@@ -13,6 +12,10 @@ patches:
   target:
     kind: CronJob
     name: esb-cron
+  patch: |-
+      - op: replace
+        path: /metadata/name
+        value: allegro-cron
 
 
 images:
