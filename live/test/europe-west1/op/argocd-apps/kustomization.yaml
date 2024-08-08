@@ -25,6 +25,7 @@ resources:
   - prometheus.yaml
   - order-processing-automation-testing.yaml
   - esb-cron.yaml
+  - argo-events.yaml
   
 patches:
   - target:
