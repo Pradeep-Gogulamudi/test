@@ -10,6 +10,7 @@ resources:
 - argo-events-sa.yaml
 - controller-manager
 - ns.yaml
+- event-bus.yaml
 
 images:
 - name: quay.io/argoproj/argo-events

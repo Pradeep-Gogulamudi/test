@@ -4,6 +4,7 @@ kind: Kustomization
 resources:
 - ../../../../../modules/argo-events
 - rbac
+- event-source.yaml
 
 namespace: argo-events
 
