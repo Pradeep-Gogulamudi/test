@@ -136,6 +136,10 @@ patches:
   target:
     kind: Deployment
     name: zendesk-retention-service
+- path: patches/cs-corea-service.yaml
+  target:
+    kind: Deployment
+    name: cs-corea-service
 
 commonLabels:
   domain: customer-svc
