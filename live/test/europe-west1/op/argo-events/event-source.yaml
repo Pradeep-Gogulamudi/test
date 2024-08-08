@@ -15,7 +15,7 @@ spec:
       # resource version
       version: v1
       # resource kind
-      resource: deployment
+      resource: deployments
       # type of events
       # possible values are ADD, DELETE, UPDATE
       # Optional
