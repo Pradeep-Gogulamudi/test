@@ -53,7 +53,7 @@ images:
   newTag: 2.8.0
 - name: image-api
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/image-api
-  newTag: dev-32
+  newTag: dev-33
 - name: linked-products-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/linked-products-service
   newTag: dev-7
