@@ -2,7 +2,7 @@
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
-  name: quality-pictures-service-http
+  name: quality-pictures-service-redirect-http
   namespace: customer-svc
 spec:
   entryPoints:
@@ -23,7 +23,7 @@ spec:
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
-  name: quality-pictures-service
+  name: quality-pictures-service-redirect
   namespace: customer-svc
 spec:
   entryPoints:
@@ -39,7 +39,7 @@ spec:
           passHostHeader: true
           port: 80
   tls:
-    secretName: quality-pictures-service-ingress
+    secretName: quality-pictures-service-redirect-ingress
     options:
       name: tls13
 ---
@@ -47,10 +47,10 @@ spec:
 apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata:
-  name: quality-pictures-serviceingress
+  name: quality-pictures-service-redirectingress
   namespace: customer-svc
 spec:
-  secretName: quality-pictures-service-ingress
+  secretName: quality-pictures-service-redirect-ingress
   issuerRef:
     name: letsencrypt-prod
     kind: ClusterIssuer
