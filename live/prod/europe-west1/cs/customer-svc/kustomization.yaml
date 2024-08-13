@@ -120,6 +120,10 @@ patches:
   target:
     kind: Deployment
     name: cs-tracking-api-service
+- path: patches/cs-pqs-portal.yaml
+  target:
+    kind: Deployment
+    name: cs-pqs-portal
 
 commonLabels:
   domain: customer-svc
@@ -145,6 +149,9 @@ images:
 - name: cs-firestore-db-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-firestore-db-service
   newTag: 511a5d33dce80c87f22a33b5f7201774018a0e65
+- name: cs-pqs-portal
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-pqs-portal
+  newTag:
 - name: cs-tracking-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-tracking-api-service
   newTag: eec78c516a18ecc39265dcd0c851de3b19a81138
