@@ -136,6 +136,10 @@ patches:
   target:
     kind: Deployment
     name: cs-corea-service
+- path: patches/cs-pqs-portal.yaml
+  target:
+    kind: Deployment
+    name: cs-pqs-portal
 
 commonLabels:
   domain: customer-svc
@@ -167,9 +171,9 @@ images:
 - name: cs-intent-detection-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-intent-detection-service
   newTag: e87fcdab4c03d64eb7466ac27817494a4f5a0212
-- name: cs-qps-portal
-  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-qps-portal
-  newTag: 025e3cb7c6f1d24708486e1339d0e6812983e366
+- name: cs-pqs-portal
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-pqs-portal
+  newTag:
 - name: cs-suggestions-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-suggestions-api-service
   newTag: 5e5ce0704296a958a70aed3fbedaa17d5e499789
