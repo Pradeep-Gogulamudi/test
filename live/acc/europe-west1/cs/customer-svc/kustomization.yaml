@@ -173,7 +173,6 @@ images:
   newTag: e87fcdab4c03d64eb7466ac27817494a4f5a0212
 - name: cs-pqs-portal
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-pqs-portal
-  newTag:
 - name: cs-suggestions-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-suggestions-api-service
   newTag: 5e5ce0704296a958a70aed3fbedaa17d5e499789
@@ -233,7 +232,7 @@ images:
   newTag: fa953302ce1b1c1c6755f9955fb22a5bd500ee4b
 - name: quality-pictures-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/quality-pictures-service
-  newTag: dc8818a5d6fc47d9eb74ee9965a66f61ebf42ec8
+  newTag: b24f93f574f4a6c3b502271707c34b09485dfa9b
 - name: return-self-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/return-self-service
   newTag: 3595577af8e31dff4abd71e4390b54d4ff5962b4
