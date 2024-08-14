@@ -121,7 +121,7 @@ datadog:
   dd_url: # https://app.datadoghq.com
 
   # datadog.logLevel -- Set logging verbosity, valid log levels are: trace, debug, info, warn, error, critical, off
-  logLevel: INFO
+  logLevel: WARN
 
   # datadog.kubeStateMetricsEnabled -- If true, deploys the kube-state-metrics deployment
 
@@ -837,7 +837,7 @@ datadog:
   containerInclude:
 
   # datadog.containerExcludeLogs -- Exclude logs from Agent Autodiscovery, as a space-separated list
-  containerExcludeLogs: "image:docker.io/traefik image:gke.gcr.io/gcp-filestore-csi-driver image:gke.gcr.io/proxy-agent image:gcp-compute-persistent-disk-csi-driver image:gke.gcr.io/gke-metadata-server image:gcr.io/cloudsql-docker/gce-proxy image:gke.gcr.io/ingress-gce-404-server-with-metrics image:europe-west1-docker.pkg.dev/vdxl-mgmt-01/product*"
+  containerExcludeLogs: "image:docker.io/traefik image:gke.gcr.io/gcp-filestore-csi-driver image:gke.gcr.io/proxy-agent image:gcp-compute-persistent-disk-csi-driver image:gke.gcr.io/gke-metadata-server image:gcr.io/cloudsql-docker/gce-proxy image:gke.gcr.io/ingress-gce-404-server-with-metrics image:europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product*"
 
   # datadog.containerIncludeLogs -- Include logs in Agent Autodiscovery, as a space-separated list
   containerIncludeLogs:
