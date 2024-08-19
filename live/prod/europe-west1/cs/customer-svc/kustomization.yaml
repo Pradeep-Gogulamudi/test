@@ -151,6 +151,7 @@ images:
   newTag: 511a5d33dce80c87f22a33b5f7201774018a0e65
 - name: cs-pqs-portal
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-pqs-portal
+  newTag: dc22ff3698e078dc74293505d2b322bf53ad650a
 - name: cs-tracking-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-tracking-api-service
   newTag: eec78c516a18ecc39265dcd0c851de3b19a81138
