@@ -151,7 +151,6 @@ images:
   newTag: 511a5d33dce80c87f22a33b5f7201774018a0e65
 - name: cs-pqs-portal
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-pqs-portal
-  newTag:
 - name: cs-tracking-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-tracking-api-service
   newTag: eec78c516a18ecc39265dcd0c851de3b19a81138
@@ -184,7 +183,7 @@ images:
   newTag: prod-3b105597dd0ebb599759cfafcdf2f6494c2ae08a
 - name: nexus-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/nexus-service
-  newTag: c57ba0d9e09d99bf176839913447c6fccc8cd985
+  newTag: 128f4bf2f556caf7cdbf526e3e76c0573f997b02
 - name: oauth-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/oauth-service
   newTag: 12b21e8bcdd1e3d61f961e01e070a6982228c8a4
