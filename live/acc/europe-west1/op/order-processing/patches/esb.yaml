@@ -7,6 +7,9 @@ spec:
     spec:
       containers:
         - name: esb
+          envFrom:
+            - configMapRef:
+                name: esb-op-cm
           env:
             - name: LOGFORMAT
               value: json
@@ -56,19 +59,31 @@ spec:
                   name: esb
                   key: PHINX_DB_USER
           volumeMounts:
-            - name: ca-certificates
-              mountPath: "/usr/local/share/ca-certificates/sapcert.crt"
-              subPath: sapcert.crt
-              readOnly: false
-            #- name: sap-rootcrt
-            #  mountPath: "/usr/local/share/ca-certificates/saprootcert.crt"
-             # subPath: saprootcert.crt
-             # readOnly: false
+            - name: server-ca
+              mountPath: /certs/server-ca.pem
+              subPath: server-ca.pem
+            - name: client-cert
+              mountPath: /certs/client-cert.pem
+              subPath: client-cert.pem
+            - name: client-key
+              mountPath: /certs/client-key.pem
+              subPath: client-key.pem
       volumes:
-        - name: ca-certificates
+        - name: server-ca
           secret:
-            secretName: esb
-       # - name: sap-rootcrt
-        #  secret:
-         #   secretName: esb
-
+            secretName: cancellation-service
+            items:
+              - key: server-ca.pem
+                path: server-ca.pem
+        - name: client-cert
+          secret:
+            secretName: cancellation-service
+            items:
+              - key: client-cert.pem
+                path: client-cert.pem
+        - name: client-key
+          secret:
+            secretName: cancellation-service
+            items:
+              - key: client-key.pem
+                path: client-key.pem
