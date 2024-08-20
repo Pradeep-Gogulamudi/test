@@ -7,6 +7,16 @@ spec:
     spec:
       containers:
         - name: esb
+          resources:
+            requests:
+              cpu: 50m
+              memory: 256Mi
+            limits:
+              cpu: 1
+              memory: 4Gi
+          envFrom:
+            - configMapRef:
+                name: esb-op-cm
           env:
             - name: LOGFORMAT
               value: json
@@ -60,3 +70,32 @@ spec:
                 secretKeyRef:
                   name: esb
                   key: ESB_LOG_LEVEL
+          volumeMounts:
+            - name: server-ca
+              mountPath: /certs/server-ca.pem
+              subPath: server-ca.pem
+            - name: client-cert
+              mountPath: /certs/client-cert.pem
+              subPath: client-cert.pem
+            - name: client-key
+              mountPath: /certs/client-key.pem
+              subPath: client-key.pem
+      volumes:
+        - name: server-ca
+          secret:
+            secretName: cancellation-service
+            items:
+              - key: server-ca.pem
+                path: server-ca.pem
+        - name: client-cert
+          secret:
+            secretName: cancellation-service
+            items:
+              - key: client-cert.pem
+                path: client-cert.pem
+        - name: client-key
+          secret:
+            secretName: cancellation-service
+            items:
+              - key: client-key.pem
+                path: client-key.pem

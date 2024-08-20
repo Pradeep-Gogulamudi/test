@@ -7,7 +7,7 @@ spec:
     spec:
       containers:
         - name: esb
-          command: ["/start.sh"]
+          command: ["apachectl", "-DFOREGROUND"]
           env:
             - name: ESB_HOSTNAME
               value: esb-connector-test
