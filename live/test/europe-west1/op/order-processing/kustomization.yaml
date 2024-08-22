@@ -73,10 +73,6 @@ patches:
   target:
     kind: Deployment
     name: esb-focal
-- path: patches/esb-gui.yaml
-  target:
-    kind: Deployment
-    name: esb-gui
 - path: patches/monitoring-service.yaml
   target:
     kind: Deployment
