@@ -23,6 +23,7 @@ resources:
 - error-service
 - satis
 - auth-service
+- esb-gui
 
 patches:
 - path: patches/sa-patch.yaml

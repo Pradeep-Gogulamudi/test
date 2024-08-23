@@ -40,6 +40,7 @@ resources:
 - monitoring-service
 - error-service
 - auth-service
+- esb-gui
 #- integration-amazon
 
 patches:
