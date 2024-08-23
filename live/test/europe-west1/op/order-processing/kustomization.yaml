@@ -33,7 +33,6 @@ resources:
 - error-service
 - auth-service
 - esb-redis
-- esb-redis-cm
 - salesoffice-service
 - process-management-service
 #- integration-amazon

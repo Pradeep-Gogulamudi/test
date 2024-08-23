@@ -41,7 +41,8 @@ resources:
 - error-service
 - auth-service
 - esb-gui
-#- integration-amazon
+- esb-redis
+
 
 patches:
 - path: patches/sa-patch.yaml

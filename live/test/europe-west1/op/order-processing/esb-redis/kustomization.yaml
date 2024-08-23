@@ -3,6 +3,7 @@ kind: Kustomization
 
 resources:
 - ../../../../../../modules/order-processing/esb-redis/
+- esb-redis-configmap.yaml
 
 # commonLabels:
 #   app: esb-redis

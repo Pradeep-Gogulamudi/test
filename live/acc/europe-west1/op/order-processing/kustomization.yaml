@@ -24,6 +24,8 @@ resources:
 - satis
 - auth-service
 - esb-gui
+- esb-redis
+
 
 patches:
 - path: patches/sa-patch.yaml
