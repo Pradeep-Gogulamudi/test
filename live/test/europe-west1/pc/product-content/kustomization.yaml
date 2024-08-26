@@ -2,9 +2,9 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 namespace: product-content
 
+# - ../../../../../modules/product-content-tools/middleman-nfs-server
 resources:
 - ../../../../../modules/product-content
-# - ../../../../../modules/product-content-tools/middleman-nfs-server
 - ingress
 - pv
 - secrets
@@ -44,7 +44,7 @@ commonLabels:
 images:
 - name: couchbase-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/couchbase-service
-  newTag: dev-28
+  newTag: dev-33
 - name: gce-proxy
   newName: gcr.io/cloudsql-docker/gce-proxy
   newTag: 1.33.7
