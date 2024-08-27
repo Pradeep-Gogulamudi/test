@@ -35,6 +35,7 @@ resources:
 - esb-redis
 - salesoffice-service
 - process-management-service
+- load-testing-service
 #- integration-amazon
 #- esb-hash2bucket-clang-complete
 #- esb-hash2bucket-order-complete
