@@ -121,7 +121,7 @@ datadog:
   dd_url: # https://app.datadoghq.com
 
   # datadog.logLevel -- Set logging verbosity, valid log levels are: trace, debug, info, warn, error, critical, off
-  logLevel: ERROR
+  logLevel: INFO
 
   # datadog.kubeStateMetricsEnabled -- If true, deploys the kube-state-metrics deployment
 
@@ -137,7 +137,7 @@ datadog:
     # datadog.kubeStateMetricsCore.enabled -- Enable the kubernetes_state_core check in the Cluster Agent (Requires Cluster Agent 1.12.0+)
 
     ## ref: https://docs.datadoghq.com/integrations/kubernetes_state_core
-    enabled: false
+    enabled: true
 
     rbac:
       # datadog.kubeStateMetricsCore.rbac.create -- If true, create & use RBAC resources
@@ -223,7 +223,7 @@ datadog:
   ## Autodiscovery via Kube Service annotations is automatically enabled
   clusterChecks:
     # datadog.clusterChecks.enabled -- Enable the Cluster Checks feature on both the cluster-agents and the daemonset
-    enabled: false
+    enabled: true
     # datadog.clusterChecks.shareProcessNamespace -- Set the process namespace sharing on the cluster checks agent
     shareProcessNamespace: false
 
@@ -410,12 +410,12 @@ datadog:
     # datadog.logs.enabled -- Enables this to activate Datadog Agent log collection
 
     ## ref: https://docs.datadoghq.com/agent/basic_agent_usage/kubernetes/#log-collection-setup
-    enabled: false
+    enabled: true
 
     # datadog.logs.containerCollectAll -- Enable this to allow log collection for all containers
 
     ## ref: https://docs.datadoghq.com/agent/basic_agent_usage/kubernetes/#log-collection-setup
-    containerCollectAll: false
+    containerCollectAll: true
 
     # datadog.logs.containerCollectUsingFiles -- Collect logs from files in /var/log/pods instead of using container runtime API
 
@@ -426,7 +426,7 @@ datadog:
     # datadog.logs.autoMultiLineDetection -- Allows the Agent to detect common multi-line patterns automatically.
 
     ## ref: https://docs.datadoghq.com/agent/logs/advanced_log_collection/?tab=configurationfile#automatic-multi-line-aggregation
-    autoMultiLineDetection: true
+    autoMultiLineDetection: false
 
   ## Enable apm agent and provide custom configs
   ##
@@ -650,14 +650,14 @@ datadog:
     # datadog.containerImageCollection.enabled -- Enable collection of container image metadata
 
     # This parameter requires Agent version 7.46+
-    enabled: false
+    enabled: true
 
   orchestratorExplorer:
     # datadog.orchestratorExplorer.enabled -- Set this to false to disable the orchestrator explorer
 
     ## This requires processAgent.enabled and clusterAgent.enabled to be set to true
     ## ref: TODO - add doc link
-    enabled: false
+    enabled: true
 
     # datadog.orchestratorExplorer.container_scrubbing -- Enable the scrubbing of containers in the kubernetes resource YAML for sensitive information
 
@@ -828,16 +828,16 @@ datadog:
   # datadog.containerExclude -- Exclude containers from Agent Autodiscovery, as a space-separated list
 
   ## ref: https://docs.datadoghq.com/agent/guide/autodiscovery-management/?tab=containerizedagent#exclude-containers
-  containerExclude: "image:.*"
+  containerExclude:  "image:.*" # Exclude all images by default. Images that are needed can be added in containerInclude
 
   # datadog.containerInclude -- Include containers in Agent Autodiscovery, as a space-separated list.
   # If a container matches an include rule, it’s always included in Autodiscovery
 
   ## ref: https://docs.datadoghq.com/agent/guide/autodiscovery-management/?tab=containerizedagent#include-containers
-  containerInclude:
+  containerInclude: # Add any images that need to send logs
 
   # datadog.containerExcludeLogs -- Exclude logs from Agent Autodiscovery, as a space-separated list
-  # containerExcludeLogs: "image:docker.io/traefik image:gke.gcr.io/gcp-filestore-csi-driver image:gke.gcr.io/proxy-agent image:gcp-compute-persistent-disk-csi-driver image:gke.gcr.io/gke-metadata-server image:gcr.io/cloudsql-docker/gce-proxy image:gke.gcr.io/ingress-gce-404-server-with-metrics image:europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product*"
+  containerExcludeLogs: #"image:docker.io/traefik image:gke.gcr.io/gcp-filestore-csi-driver image:gke.gcr.io/proxy-agent image:gcp-compute-persistent-disk-csi-driver image:gke.gcr.io/gke-metadata-server image:gcr.io/cloudsql-docker/gce-proxy image:gke.gcr.io/ingress-gce-404-server-with-metrics image:europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product*"
 
   # datadog.containerIncludeLogs -- Include logs in Agent Autodiscovery, as a space-separated list
   containerIncludeLogs:
@@ -1438,7 +1438,7 @@ agents:
 
       # agents.containers.agent.logLevel -- Set logging verbosity, valid log levels are: trace, debug, info, warn, error, critical, and off.
       # If not set, fall back to the value of datadog.logLevel.
-      logLevel: # INFO
+      logLevel: INFO
 
       # agents.containers.agent.resources -- Resource requests and limits for the agent container.
       resources: {}
