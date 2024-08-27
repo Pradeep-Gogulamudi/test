@@ -837,7 +837,7 @@ datadog:
   containerInclude:
 
   # datadog.containerExcludeLogs -- Exclude logs from Agent Autodiscovery, as a space-separated list
-  containerExcludeLogs: "image:docker.io/traefik image:gke.gcr.io/gcp-filestore-csi-driver image:gke.gcr.io/proxy-agent image:gcp-compute-persistent-disk-csi-driver image:gke.gcr.io/gke-metadata-server image:gcr.io/cloudsql-docker/gce-proxy image:gke.gcr.io/ingress-gce-404-server-with-metrics"
+  containerExcludeLogs: "image:docker.io/traefik image:gke.gcr.io/gcp-filestore-csi-driver image:gke.gcr.io/proxy-agent image:gcp-compute-persistent-disk-csi-driver image:gke.gcr.io/gke-metadata-server image:gcr.io/cloudsql-docker/gce-proxy image:gke.gcr.io/ingress-gce-404-server-with-metrics image:europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product*"
 
   # datadog.containerIncludeLogs -- Include logs in Agent Autodiscovery, as a space-separated list
   containerIncludeLogs:
@@ -1438,7 +1438,7 @@ agents:
 
       # agents.containers.agent.logLevel -- Set logging verbosity, valid log levels are: trace, debug, info, warn, error, critical, and off.
       # If not set, fall back to the value of datadog.logLevel.
-      # logLevel: warn
+      logLevel: WARN
 
       # agents.containers.agent.resources -- Resource requests and limits for the agent container.
       resources: {}
