@@ -828,13 +828,13 @@ datadog:
   # datadog.containerExclude -- Exclude containers from Agent Autodiscovery, as a space-separated list
 
   ## ref: https://docs.datadoghq.com/agent/guide/autodiscovery-management/?tab=containerizedagent#exclude-containers
-  containerExclude: # "image:.*" Exclude all images by default. Images that are needed can be added in containerInclude
+  containerExclude:  "image:.*" # Exclude all images by default. Images that are needed can be added in containerInclude
 
   # datadog.containerInclude -- Include containers in Agent Autodiscovery, as a space-separated list.
   # If a container matches an include rule, it’s always included in Autodiscovery
 
   ## ref: https://docs.datadoghq.com/agent/guide/autodiscovery-management/?tab=containerizedagent#include-containers
-  containerInclude:
+  containerInclude: "image:europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/productsup-service"
 
   # datadog.containerExcludeLogs -- Exclude logs from Agent Autodiscovery, as a space-separated list
   containerExcludeLogs: #"image:docker.io/traefik image:gke.gcr.io/gcp-filestore-csi-driver image:gke.gcr.io/proxy-agent image:gcp-compute-persistent-disk-csi-driver image:gke.gcr.io/gke-metadata-server image:gcr.io/cloudsql-docker/gce-proxy image:gke.gcr.io/ingress-gce-404-server-with-metrics image:europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product*"
