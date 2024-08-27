@@ -26,13 +26,7 @@ spec:
               value: acc
           volumeMounts:
             - mountPath: /var/www/data/log
-              name: varwwwdatalog
-        
-        - name: fluentbit
-          env:
-            - name: SERVICE
-              value: esb-listener-01
-      
+              name: varwwwdatalog  
       volumes:
         - name: varwwwdatalog
           emptyDir: {}

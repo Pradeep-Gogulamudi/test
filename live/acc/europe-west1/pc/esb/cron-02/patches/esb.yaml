@@ -27,12 +27,6 @@ spec:
           volumeMounts:
             - mountPath: /var/www/data/log
               name: varwwwdatalog
-        
-        - name: fluentbit
-          env:
-            - name: SERVICE
-              value: esb-cron-02
-
       volumes:
         - name: varwwwdatalog
           emptyDir: {}

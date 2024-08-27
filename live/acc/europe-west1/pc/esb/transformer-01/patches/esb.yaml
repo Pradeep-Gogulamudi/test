@@ -27,12 +27,6 @@ spec:
           volumeMounts:
             - mountPath: /var/www/data/log
               name: varwwwdatalog
-
-        - name: fluentbit
-          env:
-            - name: SERVICE
-              value: esb-transformer-01
-
       volumes:
         - name: varwwwdatalog
           emptyDir: {}
