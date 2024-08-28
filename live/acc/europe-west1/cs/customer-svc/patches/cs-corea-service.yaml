@@ -13,7 +13,7 @@ spec:
           volumeMounts:
             - name: config
               mountPath: "/app/.env"
-              subPath: acc.json
+              subPath: .env
       volumes:
         - name: config
           secret:

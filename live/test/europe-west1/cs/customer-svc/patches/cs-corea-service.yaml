@@ -13,7 +13,7 @@ spec:
           volumeMounts:
             - name: config
               mountPath: "/app/.env"
-              subPath: test.json
+              subPath: .env
             - name: server-ca
               mountPath: "/app/certs/server-ca.pem"
               subPath: server-ca.pem
