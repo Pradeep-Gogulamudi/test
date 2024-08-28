@@ -11,6 +11,7 @@ resources:
 - listener
 - transformer
 - secrets
+- esb-gui
 
 patches:
 - path: patches/sa-patch.yaml
