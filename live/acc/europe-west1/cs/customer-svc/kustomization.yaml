@@ -140,6 +140,10 @@ patches:
   target:
     kind: Deployment
     name: cs-pqs-portal
+- path: patches/quality-pictures-epic-pqs.yaml
+  target:
+    kind: Deployment
+    name: quality-pictures-epic-pqs
 
 commonLabels:
   domain: customer-svc
