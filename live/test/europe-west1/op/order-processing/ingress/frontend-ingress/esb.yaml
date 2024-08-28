@@ -18,6 +18,7 @@ spec:
     - kind: Rule
       match: Host(`op-esb-test.vidaxl.org`)
       middlewares:
+        - name: add-prefix
         - name: https-only
           namespace: default
         - name: ipwhitelist
@@ -39,6 +40,7 @@ spec:
     - kind: Rule
       match: Host(`op-esb-test.vidaxl.org`)
       middlewares:
+        - name: add-prefix
         - name: ipwhitelist
           namespace: default
       services:
@@ -65,3 +67,11 @@ spec:
   dnsNames:
     - op-esb-test.vidaxl.org
 ---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: add-prefix
+  namespace: order-processing
+spec:
+  addPrefix:
+    prefix: /admin/login
