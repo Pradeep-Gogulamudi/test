@@ -2,7 +2,6 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: not-important
-  namespace: order-processing-test-2
 spec:
   template:
     spec:
