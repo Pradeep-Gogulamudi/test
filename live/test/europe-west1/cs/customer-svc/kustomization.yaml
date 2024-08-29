@@ -164,7 +164,7 @@ images:
   newTag: 534461b30ae5b13cd48902cc64dee6c41803e793
 - name: cs-documents-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-documents-service
-  newTag: 42cff0182585f440639b446308eb7ca366200b6d
+  newTag: e9614029ae7f2ea8a2238a61ff9f08d4bfb4ea2a
 - name: cs-firestore-db-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-firestore-db-service
   newTag: 2e814f9ae09c2cc20a2f83ff6f4ef139f6fcaa0f
