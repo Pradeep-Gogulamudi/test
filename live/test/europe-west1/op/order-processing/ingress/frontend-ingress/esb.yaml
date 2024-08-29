@@ -40,7 +40,7 @@ spec:
     - kind: Rule
       match: Host(`op-esb-test.vidaxl.org`)
       middlewares:
-  #      - name: add-prefix
+        - name: add-prefix
         - name: ipwhitelist
           namespace: default
       services:
