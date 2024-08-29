@@ -23,9 +23,6 @@ spec:
             - name: client-key
               mountPath: "/app/certs/client-key.pem"
               subPath: client-key.pem
-            - name: db-password
-              mountPath: "/app/config/db-password"
-              subPath: db-password
       volumes:
         - name: config
           secret:
@@ -48,9 +45,3 @@ spec:
             items:
               - key: client-key.pem
                 path: client-key.pem
-        - name: db-password
-          secret:
-            secretName: cs-corea-service
-            items:
-              - key: db-password
-                path: db-password
