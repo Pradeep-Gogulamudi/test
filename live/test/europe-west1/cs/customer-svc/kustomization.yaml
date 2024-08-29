@@ -3,6 +3,7 @@ kind: Kustomization
 
 resources:
 - ../../../../../modules/customer-svc-test
+- ../../../../../modules/customer-svc-test/cs-corea-service-cron
 - config
 - ingress
 - secrets
