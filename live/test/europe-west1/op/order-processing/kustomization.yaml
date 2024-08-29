@@ -184,13 +184,13 @@ images:
   newTag: 67f1771a48841c9f259750db2f3fba8312bff149
 - name: process-management-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/process-management-service-cron
-  newTag: test-5
+  newTag: test-6
 - name: process-management-service-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/process-management-service-fpm
-  newTag: test-5
+  newTag: test-6
 - name: process-management-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/process-management-service-web
-  newTag: test-5
+  newTag: test-6
 - name: sales-offices-service
   newName: gcr.io/vdxl-mgmt-01/sales-offices-service
   newTag: 37febb2cfa7579a97d3cb4d3a910dad5b58e8ad9
