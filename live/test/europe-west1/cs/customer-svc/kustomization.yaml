@@ -100,10 +100,10 @@ patches:
   target:
     kind: Deployment
     name: cs-documents-service
-- path: patches/cs-api-automation.yaml
-  target:
-    kind: CronJob
-    name: cs-api-automation-cron.yaml
+# - path: patches/cs-api-automation.yaml
+#   target:
+#     kind: CronJob
+#     name: cs-api-automation-cron.yaml
 - path: patches/cs-firestore-db-service.yaml
   target:
     kind: Deployment

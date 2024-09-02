@@ -84,10 +84,10 @@ patches:
   target:
     kind: Deployment
     name: memo-api-service
-- path: patches/cs-api-automation.yaml
-  target:
-    kind: CronJob
-    name: cs-api-automation-cron.yaml
+# - path: patches/cs-api-automation.yaml
+#   target:
+#     kind: CronJob
+#     name: cs-api-automation-cron.yaml
 - path: patches/cs-documents-search-service.yaml
   target:
     kind: Deployment

@@ -27,7 +27,7 @@ resources:
   - cs-tracking-api-service
   - cs-documents-search-service
   - cs-documents-service
-  - cs-api-automation
+  # - cs-api-automation
   - cs-firestore-db-service
   - cs-elastic
   - cs-convo-service
@@ -38,4 +38,4 @@ resources:
   - pii-masking-service
   - zendesk-retention-service
   - cs-corea-service
-  - cs-corea-service-cron
+  # - cs-corea-service-cron
