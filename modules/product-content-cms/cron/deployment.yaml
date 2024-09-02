@@ -3,6 +3,10 @@ kind: Deployment
 metadata:
   labels: &labels
     app: cron
+    domain: product-content
+    tags.datadoghq.com/env: prod
+    tags.datadoghq.com/service: cms
+    tags.datadoghq.com/version: 1.0.0
   name: cron
 spec:
   replicas: 1
@@ -64,6 +68,18 @@ spec:
                 fieldRef:
                   apiVersion: v1
                   fieldPath: "metadata.labels['env']"
+            - name: DD_ENV
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.labels['tags.datadoghq.com/env']
+            - name: DD_SERVICE
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.labels['tags.datadoghq.com/service']
+            - name: DD_VERSION
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.labels['tags.datadoghq.com/version']
             - name: TZ
               value: "Europe/Amsterdam"
           volumeMounts:
