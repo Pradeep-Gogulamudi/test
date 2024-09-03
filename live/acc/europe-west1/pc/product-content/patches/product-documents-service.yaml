@@ -6,7 +6,9 @@ metadata:
     tags.datadoghq.com/env: acc
     tags.datadoghq.com/service: product-documents-service
     tags.datadoghq.com/version: 1.0.0
-    # admission.datadoghq.com/enabled: "true"
+    admission.datadoghq.com/enabled: "true"
+  annotations:
+    admission.datadoghq.com/js-lib.version: v5.22.0
 spec:
   template:
     metadata:
