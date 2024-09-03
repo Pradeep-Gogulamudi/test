@@ -1,6 +1,7 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
+  name: not-important
   labels: &dd-labels
     tags.datadoghq.com/env: acc
     tags.datadoghq.com/service: product-documents-service
@@ -10,13 +11,13 @@ spec:
   template:
     metadata:
       labels: *dd-labels
-  spec:
-    containers:
-      - name: product-documents-service
-        env:
-          - name: DD_AGENT_HOST
-            valueFrom:
-              fieldRef:
-                fieldPath: status.hostIP
-          - name: DD_LOGS_INJECTION
-            value: "true"
+    spec:
+      containers:
+        - name: product-documents-service
+          env:
+            - name: DD_AGENT_HOST
+              valueFrom:
+                fieldRef:
+                  fieldPath: status.hostIP
+            - name: DD_LOGS_INJECTION
+              value: "true"
