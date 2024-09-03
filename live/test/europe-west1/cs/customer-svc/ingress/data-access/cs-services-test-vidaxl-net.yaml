@@ -1205,7 +1205,7 @@ spec:
       middlewares:
         - name: cs-suggestions-api-service-vidaxl-net-rewrite
         - name: ipwhitelist
-        - name: cors-suggestions-test
+        #- name: cors-suggestions-test
           namespace: default
       services:
         - name: cs-suggestions-api-service
