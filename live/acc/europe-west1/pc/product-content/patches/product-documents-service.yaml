@@ -6,7 +6,7 @@ metadata:
     tags.datadoghq.com/env: acc
     tags.datadoghq.com/service: product-documents-service
     tags.datadoghq.com/version: 1.0.0
-    admission.datadoghq.com/enabled: "true"
+    # admission.datadoghq.com/enabled: "true"
 spec:
   template:
     metadata:
@@ -15,6 +15,18 @@ spec:
       containers:
         - name: product-documents-service
           env:
+            - name: DD_ENV
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.labels['tags.datadoghq.com/env']
+            - name: DD_SERVICE
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.labels['tags.datadoghq.com/service']
+            - name: DD_VERSION
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.labels['tags.datadoghq.com/version']
             - name: DD_AGENT_HOST
               valueFrom:
                 fieldRef:
