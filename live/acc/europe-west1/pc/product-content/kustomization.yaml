@@ -30,6 +30,10 @@ patches:
   target:
     kind: Deployment
     name: csql-proxy-ms
+- path: patches/product-documents-service.yaml
+  target:
+    kind: Deployment
+    name: product-documents-service
 - path: patches/pc-excess-stock.yaml
   target:
     kind: CronJob

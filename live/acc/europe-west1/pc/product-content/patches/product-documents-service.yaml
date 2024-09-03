@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels: &dd-labels
+    tags.datadoghq.com/env: acc
+    tags.datadoghq.com/service: product-documents-service
+    tags.datadoghq.com/version: 1.0.0
+    admission.datadoghq.com/enabled: "true"
+spec:
+  template:
+    metadata:
+      labels: *dd-labels
+  spec:
+    containers:
+      - name: product-documents-service
+        env:
+          - name: DD_AGENT_HOST
+            valueFrom:
+              fieldRef:
+                fieldPath: status.hostIP
+          - name: DD_LOGS_INJECTION
+            value: "true"
