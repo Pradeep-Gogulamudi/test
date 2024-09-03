@@ -7,6 +7,10 @@ resources:
 - secrets
 - ingress
 
+# - path: patches/prp-cron.yaml
+#   target:
+#     kind: CronJob
+#     name: prp-cron
 patches:
 - path: patches/sa-patch.yaml
   target:
@@ -108,10 +112,6 @@ patches:
   target:
     kind: Deployment
     name: cs-convo-service
-# - path: patches/prp-cron.yaml
-#   target:
-#     kind: CronJob
-#     name: prp-cron
 - path: patches/picture-portal-service.yaml
   target:
     kind: Deployment
@@ -156,6 +156,9 @@ images:
 - name: cs-pqs-portal
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-pqs-portal
   newTag: dc22ff3698e078dc74293505d2b322bf53ad650a
+- name: cs-suggestions-api-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-suggestions-api-service
+  newTag: 70ee25e913065032d08d99f9986fe5d619fbb64d
 - name: cs-tracking-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-tracking-api-service
   newTag: eec78c516a18ecc39265dcd0c851de3b19a81138
