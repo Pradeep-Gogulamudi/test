@@ -28,7 +28,12 @@ spec:
           volumeMounts:
             - mountPath: /var/www/html/sites/default/files
               name: productcmsfiles
+            - name: apmsocketpath
+              mountPath: /var/run/datadog
       volumes:
         - name: productcmsfiles
           persistentVolumeClaim:
             claimName: productcmsfiles
+        - name: apmsocketpath
+          hostPath:
+            path: /var/run/datadog/
