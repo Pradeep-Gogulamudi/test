@@ -446,7 +446,7 @@ datadog:
     # DEPRECATED. Use datadog.apm.portEnabled instead
 
     ## ref: https://github.com/DataDog/docker-dd-agent#tracing-from-the-host
-    enabled: false
+    enabled: true
 
     # datadog.apm.port -- Override the trace Agent port
 
