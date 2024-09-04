@@ -4,7 +4,7 @@ metadata:
   name: not-important
   labels: &dd-labels
     tags.datadoghq.com/env: acc
-    tags.datadoghq.com/service: product-documents-service
+    tags.datadoghq.com/service: productsup-service
     tags.datadoghq.com/version: 1.0.0
 spec:
   template:
@@ -16,7 +16,7 @@ spec:
         admission.datadoghq.com/js-lib.version: v5.22.0
     spec:
       containers:
-        - name: product-documents-service
+        - name: productsup-service
           env:
             - name: DD_ENV
               valueFrom:
