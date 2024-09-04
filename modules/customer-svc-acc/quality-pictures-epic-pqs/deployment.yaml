@@ -19,7 +19,7 @@ spec:
     spec:
       serviceAccountName: customer-svc
       containers:
-        - image: quality-pictures-service
+        - image: quality-pictures-epic-pqs-service
           name: quality-pictures-epic-pqs
           resources:
             requests:
