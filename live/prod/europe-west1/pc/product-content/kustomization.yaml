@@ -152,7 +152,7 @@ images:
   newTag: master-10
 - name: productsup-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/productsup-service
-  newTag: master-5
+  newTag: master-6
 - name: stocks-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/stocks-service
   newTag: master-10
