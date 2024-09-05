@@ -17,7 +17,7 @@ spec:
             - "-c"
             - >
               echo "Starting invoking cs corea service url via cron";
-              http_code=$(curl -sS -o /dev/null -w "%{http_code}" http://cs-corea-service/v1/workflow/trigger);
+              http_code=$(curl -sS -X POST -o /dev/null -w "%{http_code}" http://cs-services-test.vidaxl.net/cs-corea-service/v1/workflow/trigger);
               echo "HTTP status code received: $http_code";
               if [ "$http_code" -eq 200 ]; then
                 echo "cs corea service url returned success response with: $http_code";
