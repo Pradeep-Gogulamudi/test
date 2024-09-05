@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: not-important
+spec:
+  template:
+    spec:
+      containers:
+        - name: esb
+          env:
+            - name: LOGFORMAT
+              value: json
+            - name: PHINX_DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: esb-env
+                  key: PHINX_DB_PASSWORD
+            - name: PHINX_DB_USER
+              valueFrom:
+                secretKeyRef:
+                  name: esb-env
+                  key: PHINX_DB_USER

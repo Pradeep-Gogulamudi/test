@@ -8,6 +8,7 @@ resources:
   - cms.yaml
   - datadog.yaml
   - esb.yaml
+  - esb-upgrade.yaml
   - elastic.yaml
   - elastic-operator.yaml
   - external-secrets.yaml
