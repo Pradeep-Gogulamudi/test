@@ -34,6 +34,10 @@ patches:
   target:
     kind: Deployment
     name: productsup-service
+- path: patches/product-finder-service.yaml
+  target:
+    kind: Deployment
+    name: product-finder-service
 - path: patches/pc-excess-stock.yaml
   target:
     kind: CronJob
