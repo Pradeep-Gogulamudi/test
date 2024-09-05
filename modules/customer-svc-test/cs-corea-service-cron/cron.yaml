@@ -17,13 +17,13 @@ spec:
             - "-c"
             - >
               echo "Starting invoking cs corea service url via cron";
-              http_code=$(curl -sS -o /dev/null -w "%{http_code}" http://cs-services-test.vidaxl.net/cs-corea-service/v1/workflow/target);
-              echo "HTTP status code received: $http_code";
-              if [ "$http_code" -eq 200 ]; then
-                echo "cs corea service url returned success response with: $http_code";
+              http_code=$(curl -sS -o /dev/null -w "%{https_code}" https://cs-services-test.vidaxl.net/cs-corea-service/v1/workflow/target);
+              echo "HTTPS status code received: $https_code";
+              if [ "$https_code" -eq 200 ]; then
+                echo "cs corea service url returned success response with: $https_code";
                 exit;
               else
-                echo "cs corea service endpoint invokation failed. Received status code: $http_code";
+                echo "cs corea service endpoint invokation failed. Received status code: $https_code";
                 exit 1;
               fi
 
