@@ -14,58 +14,82 @@ patches:
   target:
     kind: ServiceAccount
     name: product-content
+
 - path: patches/csql-proxy-pfs.yaml
   target:
     kind: Deployment
     name: csql-proxy-pfs
+
 - path: patches/csql-proxy-pos.yaml
   target:
     kind: Deployment
     name: csql-proxy-pos
+
 - path: patches/csql-proxy-ss.yaml
   target:
     kind: Deployment
     name: csql-proxy-ss
+
 - path: patches/csql-proxy-ms.yaml
   target:
     kind: Deployment
     name: csql-proxy-ms
+
 - path: patches/couchbase-service.yaml
   target:
     kind: Deployment
     name: couchbase-service
+
 - path: patches/middleman-service.yaml
   target:
     kind: Deployment
     name: middleman-service
+
+- path: patches/productsup-service.yaml
+  target:
+    kind: Deployment
+    name: productsup-service
+
+- path: patches/product-finder-service.yaml
+  target:
+    kind: Deployment
+    name: product-finder-service
+
 - path: patches/image-api.yaml
   target:
     kind: Deployment
     name: image-api
+
 - path: patches/minreplicas-hpa.yaml
   target:
     kind: HorizontalPodAutoscaler
     name: couchbase-service
+
 - path: patches/minreplicas-hpa.yaml
   target:
     kind: HorizontalPodAutoscaler
     name: stocks-service
+
 - path: patches/minreplicas-hpa.yaml
   target:
     kind: HorizontalPodAutoscaler
     name: product-attributes-service
+
 - path: patches/minreplicas-hpa.yaml
   target:
     kind: HorizontalPodAutoscaler
     name: product-catalog-service
+
 - path: patches/minreplicas-hpa.yaml
   target:
     kind: HorizontalPodAutoscaler
     name: productsup-service
+
 - path: patches/minreplicas-hpa.yaml
   target:
     kind: HorizontalPodAutoscaler
     name: image-api
+
 - path: patches/pc-excess-stock.yaml
   target:
     kind: CronJob
