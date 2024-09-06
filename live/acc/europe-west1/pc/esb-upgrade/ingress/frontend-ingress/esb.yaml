@@ -11,8 +11,8 @@ spec:
     - kind: Rule
       match: Host(`pc-esb-upgrade.vidaxl.org`)
       middlewares:
-        - name: https-only
-          namespace: default
+        # - name: https-only
+        #   namespace: default
         - name: ipwhitelist
           namespace: default
       services:
@@ -110,7 +110,7 @@ spec:
           passHostHeader: true
           port: 80
   tls:
-    secretName: pc-services-acc-cert
+    secretName: esb-ingress
     options:
       name: tls13
 ---
