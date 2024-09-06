@@ -14,7 +14,7 @@ spec:
     metadata:
       labels: *Labels
     spec:
-      serviceAccountName: product-content
+      serviceAccountName: product-content-upgrade
       containers:
         - name: cloudsql-proxy
           image: gce-proxy
