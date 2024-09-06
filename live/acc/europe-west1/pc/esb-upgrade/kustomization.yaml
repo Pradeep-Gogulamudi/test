@@ -21,7 +21,7 @@ patches:
 - path: patches/sa-patch.yaml
   target:
     kind: ServiceAccount
-    name: product-content-upgrade
+    name: product-content
 - path: patches/esb.yaml
   target:
     kind: Deployment
