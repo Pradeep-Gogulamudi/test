@@ -1,6 +1,7 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
+# - cron-02
 resources:
 - ../../../../../modules/product-content-esb-upgrade
 - ingress
@@ -9,7 +10,6 @@ resources:
 - connector-02
 - config
 - cron-01
-# - cron-02
 - listener-01
 - listener-02
 - listener-03
@@ -34,7 +34,7 @@ commonLabels:
 images:
 - name: esb
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/pc-esb
-  newTag: acc-105
+  newTag: php-upgrade-1
 - name: gce-proxy
   newName: gcr.io/cloudsql-docker/gce-proxy
   newTag: 1.33.2
