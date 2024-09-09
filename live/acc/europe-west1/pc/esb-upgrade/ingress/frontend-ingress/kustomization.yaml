@@ -4,4 +4,4 @@ kind: Kustomization
 resources:
   - esb.yaml
   - middleware.yaml
-  # - pc-services.yaml
+  - pc-services.yaml
