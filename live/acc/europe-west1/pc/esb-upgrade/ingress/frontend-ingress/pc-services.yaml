@@ -29,8 +29,8 @@ spec:
           port: 80
   tls:
     secretName: pc-services-upgrade-cert
-    options:
-      name: tls13
+    # options:
+    #   name: tls13
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
