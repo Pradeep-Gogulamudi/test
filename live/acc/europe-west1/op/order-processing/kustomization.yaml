@@ -136,6 +136,12 @@ images:
 - name: sales-offices-service
   newName: gcr.io/vdxl-mgmt-01/sales-offices-service
   newTag: c97cad6836b1ced0b5585c56d8baad693e137380
+- name: salesoffice-service-fpm
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/salesoffice-service-fpm
+  newTag: acc-1
+- name: salesoffice-service-web
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/salesoffice-service-web
+  newTag: acc-1
 - name: satis
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/satis
   newTag: main-26
