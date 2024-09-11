@@ -9,9 +9,8 @@ spec:
         - name: zendesk-retention-service
           volumeMounts:
             - name: config
-              mountPath: "/app/.env"
-              subPath: .env
-              readOnly: true
+              mountPath: "/app/src/database/config/sequelizeConfig.js"
+              subPath: sequelizeConfig.js
             - name: client-cert
               mountPath: "/app/certs/client-cert.pem"
               subPath: client-cert.pem
@@ -25,6 +24,9 @@ spec:
         - name: config
           secret:
             secretName: zendesk-retention-service
+            items:
+              - key: sequelizeConfig.js
+                path: sequelizeConfig.js
         - name: server-ca
           secret:
             secretName: zendesk-retention-service
