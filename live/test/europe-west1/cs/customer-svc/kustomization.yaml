@@ -140,6 +140,10 @@ patches:
   target:
     kind: Deployment
     name: cs-corea-service
+- path: patches/zendesk-nl-search-app.yaml
+  target:
+    kind: Deployment
+    name: zendesk-nl-search-app
 
 commonLabels:
   domain: customer-svc
@@ -255,3 +259,6 @@ images:
 - name: zendesk-retention-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/zendesk-retention-service
   newTag: 87a9dae99120b1036e97ed927db70cda9d899cd2
+- name: zendesk-nl-search-app
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/zendesk-nl-search-app
+  newTag:
