@@ -18,40 +18,40 @@ spec:
               requests:
                 cpu: 150m
                 memory: 256Mi
-            volumeMounts:
-            - name: config
-              mountPath: "/app/.env"
-              subPath: .env
-              readOnly: true
-            - name: client-cert
-              mountPath: "/app/certs/client-cert.pem"
-              subPath: client-cert.pem
-            - name: server-ca
-              mountPath: "/app/certs/server-ca.pem"
-              subPath: server-ca.pem
-            - name: client-key
-              mountPath: "/app/certs/client-key.pem"
-              subPath: client-key.pem
-            volumes:
-            - name: config
-              secret:
-                secretName: zendesk-retention-service
-            - name: server-ca
-              secret:
-                secretName: zendesk-retention-service
-                items:
-                  - key: server-ca.pem
-                    path: server-ca.pem
-            - name: client-cert
-              secret:
-                secretName: zendesk-retention-service
-                items:
-                  - key: client-cert.pem
-                    path: client-cert.pem
-            - name: client-key
-              secret:
-                secretName: zendesk-retention-service
-                items:
-                  - key: client-key.pem
-                    path: client-key.pem
+            # volumeMounts:
+            # - name: config
+            #   mountPath: "/app/.env"
+            #   subPath: .env
+            #   readOnly: true
+            # - name: client-cert
+            #   mountPath: "/app/certs/client-cert.pem"
+            #   subPath: client-cert.pem
+            # - name: server-ca
+            #   mountPath: "/app/certs/server-ca.pem"
+            #   subPath: server-ca.pem
+            # - name: client-key
+            #   mountPath: "/app/certs/client-key.pem"
+            #   subPath: client-key.pem
+            # volumes:
+            # - name: config
+            #   secret:
+            #     secretName: zendesk-retention-service
+            # - name: server-ca
+            #   secret:
+            #     secretName: zendesk-retention-service
+            #     items:
+            #       - key: server-ca.pem
+            #         path: server-ca.pem
+            # - name: client-cert
+            #   secret:
+            #     secretName: zendesk-retention-service
+            #     items:
+            #       - key: client-cert.pem
+            #         path: client-cert.pem
+            # - name: client-key
+            #   secret:
+            #     secretName: zendesk-retention-service
+            #     items:
+            #       - key: client-key.pem
+            #         path: client-key.pem
           restartPolicy: OnFailure
