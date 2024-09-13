@@ -17,6 +17,7 @@ spec:
     metadata:
       labels: *labels
     spec:
+      serviceAccountName: customer-svc
       containers:
         - image: zendesk-retention-service
           name: zendesk-retention-service
