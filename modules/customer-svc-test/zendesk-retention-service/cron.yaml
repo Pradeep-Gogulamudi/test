@@ -23,13 +23,13 @@ spec:
               mountPath: "/app/.env"
               subPath: .env
               readOnly: true
-            - name: config
+            - name: client-cert
               mountPath: "/app/certs/client-cert.pem"
               subPath: client-cert.pem
-            - name: config
+            - name: server-ca
               mountPath: "/app/certs/server-ca.pem"
               subPath: server-ca.pem
-            - name: config
+            - name: client-key
               mountPath: "/app/certs/client-key.pem"
               subPath: client-key.pem
             volumes:
