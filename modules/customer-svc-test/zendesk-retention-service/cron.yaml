@@ -1,0 +1,21 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: fetch-attachment
+  namespace: customer-svc
+spec:
+  schedule: "*/45 * * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+          - name: fetch-attachment
+            image: zendesk-retention-service
+            command: ["node", "/app/src/tasks/fetchAttachments.js"]
+            imagePullPolicy: Always
+            resources:
+              requests:
+                cpu: 150m
+                memory: 256Mi
+          restartPolicy: OnFailure
