@@ -202,7 +202,7 @@ images:
   newTag: 76409d180d1496bbb2ee2d067e0c5bdfddb7bf64
 - name: salesoffice-service-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/salesoffice-service-fpm
-  newTag: test-10
+  newTag: test-11
 - name: salesoffice-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/salesoffice-service-web
-  newTag: test-10
+  newTag: test-11
