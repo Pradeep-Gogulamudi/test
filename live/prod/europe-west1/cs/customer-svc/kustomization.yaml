@@ -210,6 +210,9 @@ images:
 - name: picture-portal-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/picture-portal-service
   newTag: 84fa4bdb4c37966bc4c80064c9c43ab40fb47da5
+- name: quality-pictures-epic-pqs-prod-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/quality-pictures-epic-pqs-prod-service
+  newTag: 97c9ae5a5f4d29ce6710f15fd8c339ec3eb1d19c
 - name: quality-pictures-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/quality-pictures-service
   newTag: 1129107ae863c4741b6f9fcec25e56bc697c6985
