@@ -200,7 +200,7 @@ images:
   newTag: test-6
 - name: sales-offices-service
   newName: gcr.io/vdxl-mgmt-01/sales-offices-service
-  newTag: 76409d180d1496bbb2ee2d067e0c5bdfddb7bf64
+  newTag: da4eda489959c080a48087bd43e00ccb0b296725
 - name: salesoffice-service-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/salesoffice-service-fpm
   newTag: test-11
