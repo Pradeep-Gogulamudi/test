@@ -31,6 +31,17 @@ spec:
           passHostHeader: true
           port: 80
     - kind: Rule
+      match: Host(`cs-api.vidaxl.net`) && PathPrefix(`/1/6e5e62e0735c927f01356628bbe0dc2d/qualitypicturesservicev2/customerportal`)
+      middlewares:
+        - name: https-only
+          namespace: default
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: quality-pictures-epic-pqs
+          passHostHeader: true
+          port: 80
+    - kind: Rule
       match: Host(`cs-api.vidaxl.net`) && PathPrefix(`/1/6e5e62e0735c927f01356628bbe0dc2d/trackingservice/customerportal`)
       middlewares:
         - name: https-only
