@@ -3,10 +3,6 @@ kind: Deployment
 metadata:
   labels: &labels
     app: drupal
-    domain: product-content
-    tags.datadoghq.com/env: prod
-    tags.datadoghq.com/service: cms
-    tags.datadoghq.com/version: 1.0.0
   name: drupal
 spec:
   replicas: 1
