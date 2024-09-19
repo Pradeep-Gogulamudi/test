@@ -4,7 +4,7 @@ metadata:
   name: fetch-attachment
   namespace: customer-svc
 spec:
-  schedule: "*/45 * * * *"
+  schedule: "* * * * *"
   jobTemplate:
     spec:
       template:
@@ -34,7 +34,7 @@ spec:
           containers:
           - name: fetch-attachment
             image: zendesk-retention-service
-            command: ["node", "/app/src/tasks/fetchAttachments.js"]
+            command: ["node", "/app/src/tasks/fetchAttachments.js", "100"]
             imagePullPolicy: Always
             resources:
               requests:
