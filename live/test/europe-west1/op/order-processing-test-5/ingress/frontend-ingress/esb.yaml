@@ -32,7 +32,7 @@ spec:
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
-  name: esb-gui-https
+  name: esb-gui-base-https
   namespace: order-processing-test-5
 spec:
   entryPoints:
