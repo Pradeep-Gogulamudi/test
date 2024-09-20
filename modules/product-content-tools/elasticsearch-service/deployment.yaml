@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels: &labels
+    app: elasticsearch-service
+  name: elasticsearch-service
+spec:
+  selector:
+    matchLabels: *labels
+  template:
+    metadata:
+      labels: *labels
+    spec:
+      containers:
+        - name: elasticsearch-service
+          image: elasticsearch-service
+          imagePullPolicy: IfNotPresent
+          resources:
+            requests:
+              cpu: 200m
+              memory: 256Mi
+          ports:
+            - containerPort: 8080
+          env:
+            - name: TZ
+              value: "Europe/Amsterdam"
+            - name: MAXIMUM_MEMORY
+              value: "256m"
+            - name: ACTIVE_PROCESSOR_COUNT
+              value: "2"            
+      nodeSelector:
+        node_pool: product-content-default

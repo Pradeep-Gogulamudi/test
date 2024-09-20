@@ -2,9 +2,11 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 namespace: product-content
 
-# - ../../../../../modules/product-content-tools/middleman-nfs-server
 resources:
 - ../../../../../modules/product-content
+# elasticsearch-service will need to be moved to the product-content module 
+# once it is ready to move to other environments
+- ../../../../../modules/product-content-tools/elasticsearch-service
 - ingress
 - pv
 - secrets
@@ -30,10 +32,7 @@ patches:
   target:
     kind: Deployment
     name: csql-proxy-ms
-# - path: patches/middleman-service.yaml
-#   target:
-#     kind: Deployment
-#     name: middleman-service
+
 
 commonLabels:
   domain: product-content
@@ -45,6 +44,9 @@ images:
 - name: couchbase-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/couchbase-service
   newTag: dev-33
+- name: elasticsearch-service
+  newName:  europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/elasticsearch-service
+  newTag: dev-2
 - name: esb
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-attributes-service
   newTag: dev-7
