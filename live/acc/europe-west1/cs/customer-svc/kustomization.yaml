@@ -144,6 +144,10 @@ patches:
   target:
     kind: Deployment
     name: quality-pictures-epic-pqs
+- path: patches/zendesk-nl-search-app.yaml
+  target:
+    kind: Deployment
+    name: zendesk-nl-search-app
 
 commonLabels:
   domain: customer-svc
@@ -259,3 +263,6 @@ images:
 - name: zendesk-retention-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/zendesk-retention-service
   newTag: dd9138637557dfeb131ba672b6a708aa430faab7
+- name: zendesk-nl-search-app
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/zendesk-nl-search-app
+  newTag:
