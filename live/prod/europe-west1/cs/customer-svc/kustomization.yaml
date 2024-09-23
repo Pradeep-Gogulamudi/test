@@ -132,6 +132,10 @@ patches:
   target:
     kind: Deployment
     name: quality-pictures-epic-pqs
+- path: patches/zendesk-nl-search-app.yaml
+  target:
+    kind: Deployment
+    name: zendesk-nl-search-app
 
 commonLabels:
   domain: customer-svc
@@ -235,3 +239,6 @@ images:
 - name: user-data-couchbase-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/user-data-couchbase-service
   newTag: 50efe3053a75962d218fdf1f4490ba73c9d02cf4
+- name: zendesk-nl-search-app
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/zendesk-nl-search-app
+  newTag:
