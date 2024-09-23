@@ -9,8 +9,8 @@ spec:
         - name: zendesk-nl-search-app
           volumeMounts:
             - name: config
-              mountPath: "/app/prod.js"
-              subPath: prod.json
+              mountPath: "/app/.env"
+              subPath: .env
               readOnly: true
       volumes:
         - name: config
