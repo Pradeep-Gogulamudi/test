@@ -5,6 +5,7 @@ resources:
 - ../../../../../modules/argo-events
 - rbac
 - event-source.yaml
+- sensor.yaml
 
 namespace: argo-events
 
