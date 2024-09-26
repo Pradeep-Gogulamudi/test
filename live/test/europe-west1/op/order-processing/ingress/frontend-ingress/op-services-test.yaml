@@ -330,6 +330,7 @@ spec:
     - kind: Rule
       match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/error-service`)
       middlewares:
+        - name: error-service-redirect
         - name: error-service-rewrite
         - name: ipwhitelist
           namespace: default
@@ -351,6 +352,17 @@ spec:
   replacePathRegex:
     regex: ^/error-service/(.*)
     replacement: /$1
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: error-service-redirect
+  namespace: order-processing
+spec:
+  redirectRegex:
+    permanent: true
+    regex: https://op-services-test.vidaxl.org/error-service$
+    replacement: https://op-services-test.vidaxl.org/error-service/
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute

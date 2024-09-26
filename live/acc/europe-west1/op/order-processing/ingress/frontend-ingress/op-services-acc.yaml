@@ -327,6 +327,7 @@ spec:
     - kind: Rule
       match: Host(`op-services-acc.vidaxl.org`) && PathPrefix(`/error-service`)
       middlewares:
+        - name: error-service-redirect
         - name: error-service-rewrite
         - name: ipwhitelist
           namespace: default
@@ -348,6 +349,17 @@ spec:
   replacePathRegex:
     regex: ^/error-service/(.*)
     replacement: /$1
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: error-service-redirect
+  namespace: order-processing
+spec:
+  redirectRegex:
+    permanent: true
+    regex: https://op-services-acc.vidaxl.org/error-service$
+    replacement: https://op-services-acc.vidaxl.org/error-service/
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
@@ -451,6 +463,7 @@ spec:
     - kind: Rule
       match: Host(`op-services-acc.vidaxl.org`) && PathPrefix(`/auth-service`)
       middlewares:
+        - name: auth-service-redirect
         - name: auth-service-rewrite
         - name: ipwhitelist
           namespace: default
@@ -472,6 +485,17 @@ spec:
   replacePathRegex:
     regex: ^/auth-service/(.*)
     replacement: /$1
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: auth-service-redirect
+  namespace: order-processing
+spec:
+  redirectRegex:
+    permanent: true
+    regex: https://op-services-acc.vidaxl.org/auth-service$
+    replacement: https://op-services-acc.vidaxl.org/auth-service/
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
