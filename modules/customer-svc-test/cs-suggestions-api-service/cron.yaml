@@ -43,9 +43,8 @@ spec:
                 memory: 256Mi
             volumeMounts:
             - name: config
-              mountPath: "/app/.env"
-              subPath: .env
-              readOnly: true
+              mountPath: "/app/config/test.json"
+              subPath: test.json
             - name: client-cert
               mountPath: "/app/certs/client-cert.pem"
               subPath: client-cert.pem
