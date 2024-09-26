@@ -34,7 +34,8 @@ spec:
           containers:
           - name: fetch-attachment
             image: cs-suggestions-api-service
-            command: ["node", "/app/scripts/sync-bi-ss.js"]
+            command: ["sleep", "3600"]
+            # command: ["node", "/app/scripts/sync-bi-ss.js"]
             imagePullPolicy: Always
             resources:
               requests:
