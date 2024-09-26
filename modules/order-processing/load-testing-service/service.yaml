@@ -11,7 +11,7 @@ spec:
   ports:
     - name: load-testing-service
       port: 80
-      targetPort: 80
+      targetPort: 3000
   selector:
     domain: order-processing
     app: load-testing-service
