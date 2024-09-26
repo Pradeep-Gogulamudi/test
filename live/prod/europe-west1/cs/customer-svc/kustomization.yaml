@@ -169,12 +169,15 @@ images:
 - name: cs-firestore-db-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-firestore-db-service
   newTag: 511a5d33dce80c87f22a33b5f7201774018a0e65
+- name: cs-intent-detection-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-intent-detection-service
+  newTag: 692c6e3f6bb0063980f38078da170c0511d85b31
 - name: cs-pqs-portal
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-pqs-portal
   newTag: a86fbb4ef89130808912cfab40049c34bf25be3a
 - name: cs-suggestions-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-suggestions-api-service
-  newTag: e79f7cbb8ccbe7985a4eb8530b6bf5c630a1c67c
+  newTag: a7fa33cdd214a8e46d8546baa6ed374eb4003dc7
 - name: cs-tracking-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-tracking-api-service
   newTag: eec78c516a18ecc39265dcd0c851de3b19a81138
@@ -226,6 +229,9 @@ images:
 - name: picture-portal-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/picture-portal-service
   newTag: b3e9b55e54c2673e93c243b585eb43d6f867045c
+- name: pii-masking-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/pii-masking-service
+  newTag: 692c6e3f6bb0063980f38078da170c0511d85b31
 - name: quality-pictures-epic-pqs-prod-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/quality-pictures-epic-pqs-prod-service
   newTag: 97c9ae5a5f4d29ce6710f15fd8c339ec3eb1d19c
@@ -249,10 +255,4 @@ images:
   newTag: 50efe3053a75962d218fdf1f4490ba73c9d02cf4
 - name: zendesk-nl-search-app
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/zendesk-nl-search-app
-  newTag: 692c6e3f6bb0063980f38078da170c0511d85b31
-- name: cs-intent-detection-service
-  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-intent-detection-service
-  newTag: 692c6e3f6bb0063980f38078da170c0511d85b31
-- name: pii-masking-service
-  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/pii-masking-service
   newTag: 692c6e3f6bb0063980f38078da170c0511d85b31
