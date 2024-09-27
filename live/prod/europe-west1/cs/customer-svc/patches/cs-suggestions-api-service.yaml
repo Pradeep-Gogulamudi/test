@@ -21,7 +21,7 @@ spec:
               mountPath: "/app/certs/client-key.pem"
               subPath: client-key.pem
       volumes:
-        - name: .env
+        - name: env
           secret:
             secretName: cs-suggestions-api-service
         - name: server-ca
