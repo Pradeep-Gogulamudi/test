@@ -24,6 +24,9 @@ spec:
         - name: env
           secret:
             secretName: cs-suggestions-api-service
+            items:
+              - key: .env              
+                path: .env
         - name: server-ca
           secret:
             secretName: cs-documents-service
