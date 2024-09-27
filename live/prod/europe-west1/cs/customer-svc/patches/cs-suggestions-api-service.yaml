@@ -9,8 +9,8 @@ spec:
         - name: cs-suggestions-api-service
           volumeMounts:
             - name: config
-              mountPath: "/app/.env"
-              subPath: .env
+              mountPath: "/app/config/prod.json"
+              subPath: prod.json
             - name: server-ca
               mountPath: "/app/certs/server-ca.pem"
               subPath: server-ca.pem
@@ -21,12 +21,9 @@ spec:
               mountPath: "/app/certs/client-key.pem"
               subPath: client-key.pem
       volumes:
-        - name: env
+        - name: config
           secret:
             secretName: cs-suggestions-api-service
-            items:
-              - key: .env              
-                path: .env
         - name: server-ca
           secret:
             secretName: cs-documents-service
