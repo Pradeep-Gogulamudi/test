@@ -13,7 +13,7 @@ spec:
         name: http-trigger
         http:
           url: http://load-testing-service.order-processing.svc.cluster.local/run/LoadTestCancellation
-          method: POST
+          method: GET
       retryStrategy:
         steps: 3
         duration: 3s
