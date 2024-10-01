@@ -7,7 +7,7 @@ spec:
   template:
     serviceAccountName: argo-events-sa # assign a service account with `get`, `list` and `watch` permissions on the resource being watched.
   resource:
-    example:
+    cancellation:
       # namespace to listen events within
       namespace: cancellation-service
       # resource group
