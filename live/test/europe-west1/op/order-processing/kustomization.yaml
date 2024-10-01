@@ -210,3 +210,12 @@ images:
 - name: salesoffice-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/salesoffice-service-web
   newTag: test-11
+- name: vusiongroup-data-sync-service-cron
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/vusiongroup-data-sync-service-cron
+  newTag: test-3
+- name: vusiongroup-data-sync-service-fpm
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/vusiongroup-data-sync-service-fpm
+  newTag: test-3
+- name: vusiongroup-data-sync-service-web
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/vusiongroup-data-sync-service-web
+  newTag: test-3
