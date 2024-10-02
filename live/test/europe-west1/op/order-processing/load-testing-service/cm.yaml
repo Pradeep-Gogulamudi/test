@@ -4,7 +4,7 @@ metadata:
   name: loadtesting-cm
   namespace: order-processing
 data:
-  CANCELLATION_URL: cancellation-service.cancellation-service.svc.cluster.local/api/v1/cancellations
+  CANCELLATION_URL: http://cancellation-service.cancellation-service.svc.cluster.local/api/v1/cancellations
   ERROR_URL: http://error-service/api/v1/errors
   TOKEN_URL: http://auth-service/api/v1/token
   ESB_CLIENT_ID: db4b4da9-ad3d-4996-9c21-643864643d29
