@@ -216,7 +216,7 @@ images:
   newTag: test-218ef9aaa15d7e032b70d52ab5da8738cc5d5b81
 - name: nexus-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/nexus-service
-  newTag: d4e07fa4444a3bb50c9b349b928ecb953cddf52a
+  newTag: 7e3138be28754c9d335230d4012ca70b8972100c
 - name: oauth-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/oauth-service
   newTag: 73f0b34fdf7b58ac76b1ca22bc112dea80949227
