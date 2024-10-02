@@ -19,5 +19,5 @@ data:
   PARTIAL_REPLACEMENT_URL: http://mailing-service.mailing-service.svc.cluster.local/api/partial-replacement
   ORDER_CONFIRMATION_URL: http://mailing-service.mailing-service.svc.cluster.local/api/order-confirmation
   K6_PROMETHEUS_RW_SERVER_URL: http://prometheus.prometheus.svc.cluster.local:9090/api/v1/write
-  K6_PROMETHEUS_RW_TREND_AS_NATIVE_HISTOGRAM: true
+  K6_PROMETHEUS_RW_TREND_AS_NATIVE_HISTOGRAM: "true"
 
