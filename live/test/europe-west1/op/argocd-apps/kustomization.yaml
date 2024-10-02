@@ -26,6 +26,7 @@ resources:
   - order-processing-automation-testing.yaml
   - esb-cron.yaml
   - argo-events.yaml
+  - grafana.yaml
   
 patches:
   - target:
