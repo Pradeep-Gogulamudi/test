@@ -1,0 +1,19 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Sensor
+metadata:
+  name: mailing-sensor
+  namespace: argo-events
+spec:
+  dependencies:
+    - name: mailing
+      eventSourceName: deployment-event-source
+      eventName: mailing
+  triggers:
+    - template:
+        name: http-trigger
+        http:
+          url: http://load-testing-service.order-processing.svc.cluster.local/run/LoadTestMailing
+          method: GET
+      retryStrategy:
+        steps: 3
+        duration: 3s

@@ -3,3 +3,4 @@ kind: Kustomization
 
 resources:
   - ../../../../../../modules/order-processing/load-testing-service/
+  - cm.yaml

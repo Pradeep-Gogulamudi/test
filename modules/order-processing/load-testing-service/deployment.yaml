@@ -19,6 +19,9 @@ spec:
       containers:
         - image: load-testing-service
           name: load-testing-service
+          envFrom:
+          - configMapRef:
+              name: loadtesting-cm
           resources:
             requests:
               cpu: 150m

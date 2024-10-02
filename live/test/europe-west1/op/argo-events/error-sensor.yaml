@@ -1,0 +1,19 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Sensor
+metadata:
+  name: error-sensor
+  namespace: argo-events
+spec:
+  dependencies:
+    - name: error
+      eventSourceName: deployment-event-source
+      eventName: error
+  triggers:
+    - template:
+        name: http-trigger
+        http:
+          url: http://load-testing-service.order-processing.svc.cluster.local/run/LoadTestError
+          method: GET
+      retryStrategy:
+        steps: 3
+        duration: 3s
