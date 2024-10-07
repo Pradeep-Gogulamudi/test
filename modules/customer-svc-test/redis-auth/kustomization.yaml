@@ -4,8 +4,7 @@ kind: Kustomization
 resources:
   - ns.yaml
   - sa.yaml
-  # - cs-redis-password-eso.yaml
-
+  
 helmCharts:
   - name: redis
     includeCRDs: true
