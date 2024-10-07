@@ -4,11 +4,3 @@ resources:
   - ../../../../../modules/customer-svc-test/redis-auth
   - secrets
 
-helmCharts:
-  - name: redis
-    includeCRDs: true
-    repo: https://charts.bitnami.com/bitnami
-    version: 19.0.1
-    namespace: redis-auth
-    releaseName: redis-auth
-    valuesFile: redis-auth-values.yaml
