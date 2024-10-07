@@ -4,12 +4,12 @@ kind: Kustomization
 resources:
   - ns.yaml
   - sa.yaml
-  
-helmCharts:
-  - name: redis
-    includeCRDs: true
-    repo: https://charts.bitnami.com/bitnami
-    version: 19.0.1
-    namespace: redis-auth
-    releaseName: redis-auth
-    valuesFile: redis-auth-values.yaml
+
+# helmCharts:
+#   - name: redis
+#     includeCRDs: true
+#     repo: https://charts.bitnami.com/bitnami
+#     version: 19.0.1
+#     namespace: redis-auth
+#     releaseName: redis-auth
+#     valuesFile: redis-auth-values.yaml
