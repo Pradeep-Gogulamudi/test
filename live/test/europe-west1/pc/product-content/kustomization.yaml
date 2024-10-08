@@ -8,7 +8,6 @@ resources:
 - ../../../../../modules/product-content
 - ../../../../../modules/product-content-tools/elasticsearch-service
 - ingress
-- pv
 - secrets
 
 patches:
