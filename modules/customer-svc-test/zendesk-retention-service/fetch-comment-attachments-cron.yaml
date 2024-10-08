@@ -4,7 +4,7 @@ metadata:
   name: fetch-comment-attachments
   namespace: customer-svc
 spec:
-  schedule: "* * * * *"
+  schedule: "*/5 * * * *"
   jobTemplate:
     spec:
       template:
