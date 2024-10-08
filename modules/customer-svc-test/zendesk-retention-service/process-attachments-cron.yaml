@@ -1,7 +1,7 @@
 apiVersion: batch/v1
 kind: CronJob
 metadata:
-  name: retrieve-fetch-attachment
+  name: process-ticket-attachments
   namespace: customer-svc
 spec:
   schedule: "* * * * *"
@@ -33,9 +33,9 @@ spec:
                     path: client-key.pem
           serviceAccountName: customer-svc
           containers:
-          - name: retrieve-fetch-attachment
+          - name: process-ticket-attachments
             image: zendesk-retention-service
-            command: ["node", "/app/src/tasks/retrieveAttachments.js", "100"]
+            command: ["node", "/app/src/tasks/processTicketAttachments.js", "100"]
             imagePullPolicy: Always
             resources:
               requests:
