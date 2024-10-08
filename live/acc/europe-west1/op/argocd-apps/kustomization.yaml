@@ -16,7 +16,7 @@ resources:
   - mailing-service.yaml
   - amazon-integration.yaml
   - edifact-service.yaml
-
+  - eso-secrets.yaml
 
 patches:
   - target:
