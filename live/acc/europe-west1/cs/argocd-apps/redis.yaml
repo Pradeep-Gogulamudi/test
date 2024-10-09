@@ -9,9 +9,10 @@ spec:
   source:
     path: live/acc/europe-west1/cs/redis
   syncPolicy:
-    syncOptions:
-      - ServerSideApply=true
     automated:
       prune: true
-      allowEmpty: true
-      selfHeal: true
+  ignoreDifferences:
+    - group: apps
+      kind: Deployment
+      jsonPointers:
+        - /spec/replicas
