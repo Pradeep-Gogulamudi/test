@@ -9,9 +9,10 @@ spec:
   source:
     path: live/prod/europe-west1/cs/redis-auth
   syncPolicy:
-    syncOptions:
-      - ServerSideApply=true
     automated:
       prune: true
-      allowEmpty: true
-      selfHeal: true
+  ignoreDifferences:
+    - group: apps
+      kind: Deployment
+      jsonPointers:
+        - /spec/replicas
