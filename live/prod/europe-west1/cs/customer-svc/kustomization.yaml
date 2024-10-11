@@ -185,7 +185,7 @@ images:
   newTag: a86fbb4ef89130808912cfab40049c34bf25be3a
 - name: cs-suggestions-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-suggestions-api-service
-  newTag: 31155b2282eacadf738511919fdf371726a196e6
+  newTag: 0b736061071e7165ee7493a1020ca26bac646ba9
 - name: cs-tracking-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-tracking-api-service
   newTag: eec78c516a18ecc39265dcd0c851de3b19a81138
@@ -264,6 +264,3 @@ images:
 - name: zendesk-nl-search-app
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/zendesk-nl-search-app
   newTag: 692c6e3f6bb0063980f38078da170c0511d85b31
-#- name: ss-feedback-report
-#  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/ss-feedback-report
-#  newTag:
