@@ -6,3 +6,4 @@ resources:
   # - rabbit-user.yaml # kind: User CRD is not installed
   - middleware.yaml
   - ingress.yaml
+  - secrets
