@@ -2,7 +2,7 @@ apiVersion: batch/v1
 kind: CronJob
 metadata:
   name: cod-aftership-send-data-cron
-  namespace: cod-aftership-service
+  namespace: order-processing
 spec:
   schedule: "0 * * * *"
   jobTemplate:
