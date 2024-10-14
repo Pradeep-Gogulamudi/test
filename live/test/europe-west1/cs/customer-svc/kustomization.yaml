@@ -250,6 +250,9 @@ images:
 - name: sap-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/sap-service
   newTag: 239d494e994d7aa6d2d13de23bb9b7ac696e6fba
+- name: ss-feedback-report-app
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/zendesk-retention-service
+  newTag: 07806937b9bf25edc4b8f84e2ae03c074b691f59
 - name: tracking-portal
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/tracking-portal
   newTag: c1cb02d09222156b0758293e380e55c67cda3b44
@@ -265,6 +268,3 @@ images:
 - name: zendesk-retention-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/zendesk-retention-service
   newTag: 4f072e1725a675efa9ebff20cd789bc4e161b8bc
-- name: ss-feedback-report-app
-  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/ss-feedback-report-app
-  newTag:
