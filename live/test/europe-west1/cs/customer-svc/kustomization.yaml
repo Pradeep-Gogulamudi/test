@@ -144,10 +144,10 @@ patches:
   target:
     kind: Deployment
     name: zendesk-nl-search-app
-#- path: patches/ss-feedback-report-app.yaml
-#  target:
-#    kind: Deployment
-#    name: ss-feedback-report-app
+- path: patches/ss-feedback-report-app.yaml
+  target:
+    kind: Deployment
+    name: ss-feedback-report-app
 commonLabels:
   domain: customer-svc
   env: test
@@ -265,6 +265,6 @@ images:
 - name: zendesk-retention-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/zendesk-retention-service
   newTag: 4f072e1725a675efa9ebff20cd789bc4e161b8bc
-#- name: ss-feedback-report-app
-#  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/ss-feedback-report-app
-#  newTag:
+- name: ss-feedback-report-app
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/ss-feedback-report-app
+  newTag:
