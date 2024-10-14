@@ -3,6 +3,8 @@ kind: Kustomization
 
 resources:
 - ../../../../../modules/order-processing/esb-cron/allegro
+- ../../../../../modules/order-processing/esb-cron/fnac
+
 
 
 
