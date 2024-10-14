@@ -19,7 +19,7 @@ spec:
       containers:
         - image: cod-aftership-service-cron
           name: cod-aftership-tracking-consumer
-          command: ["php", "artisan", "queue:work", "--queue=order-confirmation"]
+          command: ["php", "artisan", "queue:work", "--queue=tracking-consumer"]
           env:
             - name: LOGFORMAT
               value: json
@@ -41,7 +41,7 @@ spec:
               mountPath: /certs/client-key.pem
               subPath: client-key.pem
             - name: config
-              mountPath: "/opt/apps/cod-aftership-service/.env"
+              mountPath: "/opt/apps/aftership-service/.env"
               subPath: config
       volumes:
         - name: server-ca

@@ -41,7 +41,7 @@ spec:
               mountPath: /certs/client-key.pem
               subPath: client-key.pem
             - name: config
-              mountPath: "/opt/apps/cod-aftership-service/.env"
+              mountPath: "/opt/apps/aftership-service/.env"
               subPath: config
       volumes:
         - name: server-ca
