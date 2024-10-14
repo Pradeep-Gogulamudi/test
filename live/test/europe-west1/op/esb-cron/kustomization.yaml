@@ -2,16 +2,13 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
 resources:
-- ../../../../../modules/order-processing/esb-cron
+- ../../../../../modules/order-processing/esb-cron/allegro
+
+
+
 
 commonLabels:
   app: esb-cron
-
-patches:
-- path: cron.yaml
-  target:
-    kind: CronJob
-    name: esb-cron
 
 
 images:
