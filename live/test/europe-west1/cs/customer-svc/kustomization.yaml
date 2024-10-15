@@ -251,7 +251,7 @@ images:
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/sap-service
   newTag: 239d494e994d7aa6d2d13de23bb9b7ac696e6fba
 - name: ss-feedback-report-app
-  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/zendesk-retention-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/ss-feedback-report-app
   newTag: 5eacff79c804babff6d1efc181d90cbc1d01ab22
 - name: tracking-portal
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/tracking-portal
