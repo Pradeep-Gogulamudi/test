@@ -17,6 +17,7 @@ spec:
       serviceAccountName: customer-svc
       containers:
         - image: ss-feedback-report-app
+          imagePullPolicy: Always
           name: ss-feedback-report-app
           resources:
             requests:
