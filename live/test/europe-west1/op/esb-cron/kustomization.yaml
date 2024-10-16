@@ -2,8 +2,18 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
 resources:
-- ../../../../../modules/order-processing/esb-cron/allegro
-- ../../../../../modules/order-processing/esb-cron/fnac
+- allegro
+- autoresend
+- b2bwave
+- fnac
+- leroymerlin
+- salesforce
+- barbequesgalore
+- beslistnl
+- bulevip
+- galaxus
+- waifairfulfillmentrest
+
 
 
 
