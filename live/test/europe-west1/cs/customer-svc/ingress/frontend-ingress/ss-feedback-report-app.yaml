@@ -9,7 +9,7 @@ spec:
     - web
   routes:
     - kind: Rule
-      match: Host(`ss-feedback-report-app.vidaxl.net`) && PathPrefix(`/`)
+      match: Host(`ss-feedback-report-app-test.vidaxl.net`) && PathPrefix(`/`)
       middlewares:
         - name: https-only
           namespace: default
@@ -30,7 +30,7 @@ spec:
     - websecure
   routes:
     - kind: Rule
-      match: Host(`ss-feedback-report-app.vidaxl.net`) && PathPrefix(`/`)
+      match: Host(`ss-feedback-report-app-test.vidaxl.net`) && PathPrefix(`/`)
       middlewares:
         - name: ipwhitelist
           namespace: default
@@ -39,7 +39,7 @@ spec:
           passHostHeader: true
           port: 80
     - kind: Rule
-      match: Host(`ss-feedback-report-app.vidaxl.net`) && PathPrefix (`/v1`)
+      match: Host(`ss-feedback-report-app-test.vidaxl.net`) && PathPrefix (`/v1`)
       middlewares:
         - name: ipwhitelist
           namespace: default
@@ -63,6 +63,6 @@ spec:
   issuerRef:
     name: letsencrypt-prod
     kind: ClusterIssuer
-  commonName: ss-feedback-report-app.vidaxl.net
+  commonName: ss-feedback-report-app-test.vidaxl.net
   dnsNames:
-    - ss-feedback-report-app.vidaxl.net
+    - ss-feedback-report-app-test.vidaxl.net
