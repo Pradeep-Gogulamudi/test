@@ -136,10 +136,10 @@ patches:
   target:
     kind: Deployment
     name: zendesk-nl-search-app
-#- path: patches/ss-feedback-report.yaml
+#- path: patches/ss-feedback-report-app.yaml
 #  target:
 #    kind: Deployment
-#    name: ss-feedback-report
+#    name: ss-feedback-report-app
 # - path: patches/cs-corea-service.yaml
 #   target:
 #     kind: Deployment
@@ -264,3 +264,6 @@ images:
 - name: zendesk-nl-search-app
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/zendesk-nl-search-app
   newTag: 2c2a5624ba875ae5c6c4ae1ecaae4682fb7ac3fd
+#- name: ss-feedback-report-app
+#  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/ss-feedback-report-app
+#  newTag:
