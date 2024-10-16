@@ -7,7 +7,6 @@ resources:
 - ../../../../../../modules/order-processing/esb-cron/base
 
 
-
 patches:
 - path: cron.yaml
   target:
