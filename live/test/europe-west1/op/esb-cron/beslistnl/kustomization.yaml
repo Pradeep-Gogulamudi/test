@@ -4,7 +4,8 @@ kind: Kustomization
 nameSuffix: -beslistNL
 
 resources:
-- ../../../../../modules/order-processing/esb-cron/base
+- ../../../../../../modules/order-processing/esb-cron/base
+
 
 
 patches:
