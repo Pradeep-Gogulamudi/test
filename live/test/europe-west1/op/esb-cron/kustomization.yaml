@@ -2,8 +2,18 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
 resources:
-- ../../../../../modules/order-processing/esb-cron/allegro
-- ../../../../../modules/order-processing/esb-cron/fnac
+- allegro
+- autoresend
+- b2bwave
+- fnac
+- leroymerlin
+- salesforce
+- barbequesgalore
+- beslistnl
+- bulevip
+- galaxus
+- wayfairfulfillmentrest
+
 
 
 
@@ -16,4 +26,4 @@ commonLabels:
 images:
 - name: esb
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-op
-  newTag: test-327
+  newTag: test-328

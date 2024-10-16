@@ -183,7 +183,7 @@ images:
   newTag: eb691426e87118302c9e1fe59cc044883d5ca6f1
 - name: cs-suggestions-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-suggestions-api-service
-  newTag: e4e86b29234e5a682d21f007116202a0506b2c79
+  newTag: c9d562dcf07b268b1d97d0ae12156bd742ff4927
 - name: cs-tracking-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-tracking-api-service
   newTag: fd7fe5741f3882c85c2def7aea949f689b1b6e19
@@ -237,7 +237,7 @@ images:
   newTag: e3b69374355263f813fce80a121778980b5c6c5c
 - name: picture-portal-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/picture-portal-service
-  newTag: 2bcf9ae7360ea38efd1a63a7f3f64fe4e286f69b
+  newTag: bbfaf86ac481068f6f2d78dbaf7220edbff541fa
 - name: pii-masking-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/pii-masking-service
   newTag: dafd6dc230ef5a03e4f9c5cf455fc2ae16e0717e
@@ -252,10 +252,7 @@ images:
   newTag: 239d494e994d7aa6d2d13de23bb9b7ac696e6fba
 - name: ss-feedback-report-app
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/ss-feedback-report-app
-  newTag: 5eacff79c804babff6d1efc181d90cbc1d01ab22
-- name: zendesk-retention-service
-  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/zendesk-retention-service
-  newTag: ace25a80be188db723ac92628483be78a4bcb23a
+  newTag: 2e4ee206ddc9edd33641b870874e015b65e9243e
 - name: tracking-portal
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/tracking-portal
   newTag: c1cb02d09222156b0758293e380e55c67cda3b44
