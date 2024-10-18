@@ -5,3 +5,4 @@ resources:
   - prometheus.yaml
   - servicemonitor-self.yaml
   - servicemonitor-canc.yaml
+  - servicemonitor-error.yaml
