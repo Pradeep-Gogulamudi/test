@@ -1,18 +1,19 @@
 apiVersion: monitoring.coreos.com/v1
 kind: ServiceMonitor
 metadata:
-  name: prometheus-op
+  name: prometheus-error
   namespace: prometheus
   labels:
     app: prometheus
 spec:
   endpoints:
   - interval: 30s
-    port: web
+    targetPort: 80
+    path: /metrics
   namespaceSelector:
     matchNames:
       - order-processing
   selector:
     matchLabels:
-      domain: order-processing
+      app: error-service
   
