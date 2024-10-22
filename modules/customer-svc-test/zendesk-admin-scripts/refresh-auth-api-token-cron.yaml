@@ -1,10 +1,10 @@
 apiVersion: batch/v1
 kind: CronJob
 metadata:
-  name: fetch-comment-attachments
+  name: refresh-auth-api-token
   namespace: customer-svc
 spec:
-  schedule: "*/2 * * * *"
+  schedule: "*/5 * * * *"
   jobTemplate:
     spec:
       template:
@@ -33,9 +33,9 @@ spec:
                     path: client-key.pem
           serviceAccountName: customer-svc
           containers:
-            - name: fetch-comment-attachments
-              image: zendesk-retention-service
-              command: ["node", "/app/src/tasks/fetchCommentAttachments.js", "100"]
+            - name: refresh-auth-api-token
+              image: zendesk-admin-scripts
+              command: ["node", "/app/refresh-auth-api-token.js", "100"]
               imagePullPolicy: Always
               resources:
                 requests:
