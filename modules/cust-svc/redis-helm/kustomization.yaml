@@ -4,6 +4,7 @@ kind: Kustomization
 resources:
   - ns.yaml
   - sa.yaml
+  - hs.yaml
 
 helmCharts:
   - name: redis
