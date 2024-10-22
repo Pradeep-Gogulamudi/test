@@ -13,7 +13,7 @@ spec:
           volumeMounts:
             - name: config
               mountPath: "/app/src/config/test.json"
-              subPath: test.json
+              subPath: acc.json
         - name: phpmyadmin
           env:
             - name: PMA_ABSOLUTE_URI
