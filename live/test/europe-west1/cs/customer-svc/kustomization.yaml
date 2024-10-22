@@ -148,6 +148,10 @@ patches:
   target:
     kind: Deployment
     name: ss-feedback-report-app
+#- path: patches/zendesk-admin-scripts.yaml
+#  target:
+#    kind: Deployment
+#    name: zendesk-admin-scripts
 commonLabels:
   domain: customer-svc
   env: test
@@ -268,3 +272,6 @@ images:
 - name: zendesk-retention-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/zendesk-retention-service
   newTag: fc379fc2257fad27cd4b80065944578085bc6b3c
+- name: zendesk-admin-scripts
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/zendesk-admin-scripts
+  newTag:
