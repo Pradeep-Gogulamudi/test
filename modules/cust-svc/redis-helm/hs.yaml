@@ -15,8 +15,8 @@ spec:
       resource:
         name: memory
         target:
-          type: AverageValue
-          averageUtilization: 900Mi
+          type: Utilization
+          averageUtilization: 90
     - type: Resource
       resource:
         name: cpu
