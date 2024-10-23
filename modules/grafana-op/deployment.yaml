@@ -29,8 +29,6 @@ spec:
               value: "https://%(domain)s:%(http_port)s/grafana"
             - name: GF_SERVER_SERVE_FROM_SUB_PATH
               value: "true"
-            - name: GF_SERVER_PROTOCOL
-              value: https
           ports:
             - containerPort: 3000
               name: http-grafana
