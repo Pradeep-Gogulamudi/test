@@ -22,3 +22,6 @@ spec:
         - name: config
           secret:
             secretName: sales-offices-service
+            items:
+              - key: test.json
+                path: test.json      
