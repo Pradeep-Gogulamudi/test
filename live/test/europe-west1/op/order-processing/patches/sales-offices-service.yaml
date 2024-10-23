@@ -12,7 +12,7 @@ spec:
               value: test
           volumeMounts:
             - name: config
-              mountPath: "/app/src/config/"
+              mountPath: "/app/src/config/test.json"
               subPath: test.json
         - name: phpmyadmin
           env:
