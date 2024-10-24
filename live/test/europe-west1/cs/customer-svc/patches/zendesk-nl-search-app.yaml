@@ -10,7 +10,7 @@ spec:
           volumeMounts:
             - name: config
               mountPath: "/app/.env"
-              subPath: test.json
+              subPath: .env
               readOnly: true
       volumes:
         - name: config
