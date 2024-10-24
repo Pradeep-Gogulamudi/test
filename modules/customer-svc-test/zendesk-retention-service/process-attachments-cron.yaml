@@ -4,7 +4,7 @@ metadata:
   name: process-ticket-attachments
   namespace: customer-svc
 spec:
-  schedule: "*/5 * * * *"
+  schedule: "0 * * * *"
   jobTemplate:
     spec:
       template:
