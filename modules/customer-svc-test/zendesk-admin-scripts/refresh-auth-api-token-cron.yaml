@@ -4,7 +4,7 @@ metadata:
   name: refresh-auth-api-token
   namespace: customer-svc
 spec:
-  schedule: "0 0 0 1,15 * *"
+  schedule: "*/5 * * * *"
   jobTemplate:
     spec:
       template:
