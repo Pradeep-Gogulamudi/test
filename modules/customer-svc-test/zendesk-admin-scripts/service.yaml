@@ -7,6 +7,10 @@ metadata:
   name: zendesk-admin-scripts
   namespace: customer-svc
 spec:
+  type: NodePort
+  ports:
+    - port: 3000
+      targetPort: 3000
   selector:
     domain: customer-svc
     app: zendesk-admin-scripts
