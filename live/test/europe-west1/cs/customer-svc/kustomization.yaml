@@ -270,7 +270,7 @@ images:
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/zendesk-admin-scripts
 - name: zendesk-nl-search-app
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/zendesk-nl-search-app
-  newTag: ce701a10fccaa65ab3f13a0b2285fa11b765e258
+  newTag: eb2bf5f9eabdb64e1bb81b0e5dd9c4758f6c8db2
 - name: zendesk-retention-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/zendesk-retention-service
   newTag: e746f8c9e87a4d9becbbe016cbd98ba3e1ce2c0b
