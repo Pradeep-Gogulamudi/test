@@ -4,9 +4,6 @@ metadata:
   labels: &labels
     domain: customer-svc
     app: zendesk-admin-scripts
-    tags.datadoghq.com/env: test
-    tags.datadoghq.com/service: zendesk-admin-scripts
-    tags.datadoghq.com/version: 1.0.0
   name: zendesk-admin-scripts
   namespace: customer-svc
 spec:
@@ -17,7 +14,6 @@ spec:
     metadata:
       labels: *labels
     spec:
-      serviceAccountName: customer-svc
       containers:
         - image: zendesk-admin-scripts
           name: zendesk-admin-scripts
@@ -27,26 +23,26 @@ spec:
               memory: 256Mi
           ports:
             - containerPort: 3000
-          livenessProbe:
-            httpGet:
-              port: 3000
-              path: /api/status
-            initialDelaySeconds: 30
-            periodSeconds: 30
-            timeoutSeconds: 5
-          readinessProbe:
-            httpGet:
-              port: 3000
-              path: /api/status
-            initialDelaySeconds: 15
-            periodSeconds: 30
-            timeoutSeconds: 5
           env:
             - name: NODE_ENV
               valueFrom:
                 configMapKeyRef:
                   name: env-cm
                   key: NODE_ENV
+          livenessProbe:
+            httpGet:
+              port: 3000
+              path: /v1/zendesk-admin-scripts/status
+            initialDelaySeconds: 30
+            periodSeconds: 30
+            timeoutSeconds: 5
+          readinessProbe:
+            httpGet:
+              port: 3000
+              path: /v1/zendesk-admin-scripts/status
+            initialDelaySeconds: 15
+            periodSeconds: 30
+            timeoutSeconds: 5
       nodeSelector:
         domain: customer-svc
       tolerations:
