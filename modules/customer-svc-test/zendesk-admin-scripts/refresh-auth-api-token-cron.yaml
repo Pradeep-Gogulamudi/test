@@ -10,13 +10,6 @@ spec:
       template:
         spec:
           serviceAccountName: customer-svc
-          initContainers:
-            - name: set-permissions
-              image: zendesk-admin-scripts
-              command: ["chmod", "+x", "/app/refresh-auth-api-token.js"]
-              volumeMounts:
-                - name: script-volume
-                  mountPath: /app
           containers:
             - name: refresh-auth-api-token
               image: zendesk-admin-scripts
@@ -26,10 +19,4 @@ spec:
                 requests:
                   cpu: 150m
                   memory: 256Mi
-              volumeMounts:
-                - name: script-volume
-                  mountPath: /app
-          volumes:
-            - name: script-volume
-              emptyDir: {}
           restartPolicy: OnFailure
