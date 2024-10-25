@@ -12,6 +12,7 @@ resources:
   - datadog.yaml
   - redis.yaml
   - redis-auth.yaml
+  - eso-secrets.yaml
 
 patches:
   - target:
