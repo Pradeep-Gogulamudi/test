@@ -27,6 +27,20 @@ spec:
               memory: 256Mi
           ports:
             - containerPort: 3000
+          livenessProbe:
+            httpGet:
+              port: 3000
+              path: /api/status
+            initialDelaySeconds: 30
+            periodSeconds: 30
+            timeoutSeconds: 5
+          readinessProbe:
+            httpGet:
+              port: 3000
+              path: /api/status
+            initialDelaySeconds: 15
+            periodSeconds: 30
+            timeoutSeconds: 5
           env:
             - name: NODE_ENV
               valueFrom:
