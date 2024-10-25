@@ -4,7 +4,7 @@ metadata:
   name: refresh-auth-api-token
   namespace: customer-svc
 spec:
-  schedule: "*/6 * * * *"
+  schedule: "*/1 * * * *"
   jobTemplate:
     spec:
       template:
@@ -13,7 +13,7 @@ spec:
           containers:
             - name: refresh-auth-api-token
               image: zendesk-admin-scripts
-              command: ["node", "/app/refresh-auth-api-token/refresh-auth-api-token.js", "100"]
+              command: ["node", "/app/refresh-auth-api-token.js", "100"]
               imagePullPolicy: Always
               resources:
                 requests:
