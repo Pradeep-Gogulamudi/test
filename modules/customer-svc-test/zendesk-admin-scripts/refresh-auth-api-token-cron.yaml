@@ -16,7 +16,7 @@ spec:
               command: ["chmod", "+x", "/app/refresh-auth-api-token.js"]
               volumeMounts:
                 - name: script-volume
-                  mountPath: /app/refresh-auth-api-token.js
+                  mountPath: /app
           containers:
             - name: refresh-auth-api-token
               image: zendesk-admin-scripts
@@ -28,7 +28,7 @@ spec:
                   memory: 256Mi
               volumeMounts:
                 - name: script-volume
-                  mountPath: /app/refresh-auth-api-token.js
+                  mountPath: /app
           volumes:
             - name: script-volume
               emptyDir: {}
