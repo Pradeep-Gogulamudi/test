@@ -18,6 +18,7 @@ resources:
   - amazon-integration.yaml
   - prometheus.yaml
   - edifact-service.yaml
+  - eso-secrets.yaml
 
 patches:
   - target:
