@@ -268,6 +268,7 @@ images:
   newTag: ca241489a81b81d42c07ff74ecd22005acf28305
 - name: zendesk-admin-scripts
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/zendesk-admin-scripts
+  newTag:
 - name: zendesk-nl-search-app
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/zendesk-nl-search-app
   newTag: eb2bf5f9eabdb64e1bb81b0e5dd9c4758f6c8db2
