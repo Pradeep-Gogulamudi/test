@@ -10,6 +10,11 @@ spec:
       template:
         spec:
           serviceAccountName: customer-svc
+          tolerations:
+            - key: "customer-svc"
+              operator: "Exists"
+            - key: "databases"
+              operator: "Exists"
           containers:
             - name: refresh-auth-api-token
               image: zendesk-admin-scripts
@@ -17,6 +22,6 @@ spec:
               imagePullPolicy: Always
               resources:
                 requests:
-                  cpu: 150m
-                  memory: 256Mi
+                  cpu: 100m
+                  memory: 128Mi
           restartPolicy: OnFailure
