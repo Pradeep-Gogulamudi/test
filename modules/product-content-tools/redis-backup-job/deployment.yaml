@@ -1,0 +1,30 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: redis-backup-job
+spec:
+  schedule: "23 50 * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          serviceAccountName: product-content
+          restartPolicy: OnFailure
+          containers:
+          - name: redis-backup-job-stock
+            image: gcr.io/google-containers/redis:latest
+            command: ["/bin/sh", "-c"]
+            args:
+            - |
+              echo "creating backup of Redis ${REDIS_NAME}"
+              redis-cli -h ${REDIS_IP} -p 6379 -a ${REDIS_PASSWORD} --rdb /data/${REDIS_NAME}-dump.rdb && \
+              /google-cloud-sdk/bin/gsutil cp /data/${REDIS_NAME}-dump.rdb gs://${BUCKET}/${REDIS_NAME}-backups/${REDIS_NAME}-backup-$(date +%F).rdb
+          
+          - name: redis-backup-job-image
+            image: gcr.io/google-containers/redis:latest
+            command: ["/bin/sh", "-c"]
+            args:
+            - |
+              echo "creating backup of ${REDIS_NAME}"
+              redis-cli -h ${REDIS_IP} -p 6379 -a ${REDIS_PASSWORD} --rdb /data/${REDIS_NAME}-dump.rdb && \
+              /google-cloud-sdk/bin/gsutil cp /data/${REDIS_NAME}-dump.rdb gs://${BUCKET}/${REDIS_NAME}-backups/${REDIS_NAME}-backup-$(date +%F).rdb

@@ -6,6 +6,7 @@ resources:
 - ../../../../../modules/product-content
 - ../../../../../modules/product-content-tools/pc-data-export-manual
 - ../../../../../modules/product-content-tools/pc-excess-stock
+# - ../../../../../modules/product-content-tools/redis-backup-job
 - secrets
 - ingress
 
@@ -34,6 +35,10 @@ patches:
   target:
     kind: CronJob
     name: pc-excess-stock
+# - path: patches/redis-backup-job.yaml
+#   target:
+#     kind: CronJob
+#     name: redis-backup-job
 
 commonLabels:
   domain: product-content
