@@ -20,6 +20,9 @@ spec:
               echo "creating backup of Redis ${REDIS_NAME}" && \
               redis-cli -h ${REDIS_IP} -p 6379 -a ${REDIS_PASSWORD} --rdb /data/${REDIS_NAME}-dump.rdb && \
               /google-cloud-sdk/bin/gsutil cp /data/${REDIS_NAME}-dump.rdb gs://${BUCKET}/${REDIS_NAME}-backups/${REDIS_NAME}-backup-$(date +%F).rdb
+            volumeMounts:
+            - name: data-dir
+              mountPath: /data
           
           - name: redis-backup-job-image
             image: google/cloud-sdk:alpine
@@ -30,3 +33,10 @@ spec:
               echo "creating backup of Redis ${REDIS_NAME}" && \
               redis-cli -h ${REDIS_IP} -p 6379 -a ${REDIS_PASSWORD} --rdb /data/${REDIS_NAME}-dump.rdb && \
               /google-cloud-sdk/bin/gsutil cp /data/${REDIS_NAME}-dump.rdb gs://${BUCKET}/${REDIS_NAME}-backups/${REDIS_NAME}-backup-$(date +%F).rdb
+            volumeMounts:
+            - name: data-dir
+              mountPath: /data
+          
+          volumes:
+          - name: data-dir
+            emptyDir: {}
