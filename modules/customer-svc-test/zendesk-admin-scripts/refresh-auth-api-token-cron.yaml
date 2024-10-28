@@ -18,10 +18,18 @@ spec:
           containers:
             - name: refresh-auth-api-token
               image: zendesk-admin-scripts
-              command: ["node", "/app/refresh-auth-api-token.js", "100"]
+              command: ["node", "/app/refresh-auth-api-token/refresh-auth-api-token.js", "100"]
               imagePullPolicy: Always
               resources:
                 requests:
                   cpu: 100m
                   memory: 128Mi
+              volumeMounts:
+                - name: config
+                  mountPath: "/app/config/test.json"
+                  subPath: .env
           restartPolicy: OnFailure
+          volumes:
+            - name: config
+              secret:
+                secretName: zendesk-admin-scripts
