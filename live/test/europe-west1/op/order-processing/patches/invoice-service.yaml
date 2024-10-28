@@ -21,5 +21,8 @@ spec:
         - name: config
           secret:
             secretName: invoice-service
+            items:
+              - key: test.php
+                path: test.php      
         - name: php-socket
           emptyDir: {}
