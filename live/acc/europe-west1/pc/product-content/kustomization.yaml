@@ -4,6 +4,8 @@ namespace: product-content
 
 resources:
 - ../../../../../modules/product-content
+# elasticsearch-service will need to be moved to the product-content modules directory once it is ready to move to prod
+- ../../../../../modules/product-content-tools/elasticsearch-service
 - ../../../../../modules/product-content-tools/pc-data-export-manual
 - ../../../../../modules/product-content-tools/pc-excess-stock
 # - ../../../../../modules/product-content-tools/redis-backup-job
