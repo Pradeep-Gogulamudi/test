@@ -20,7 +20,7 @@ spec:
             - name: refresh-auth-api-token
               image: zendesk-admin-scripts
               #command: ["sleep", "1000"]
-              command: ["node", "/app/refresh-auth-api-token.js", "100"]
+              command: ["node", "/app/zendesk-admin-scripts/refresh-auth-api-token.js", "100"]
               imagePullPolicy: Always
               resources:
                 requests:
