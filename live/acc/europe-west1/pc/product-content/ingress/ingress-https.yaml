@@ -21,6 +21,17 @@ spec:
           passHostHeader: true
           port: 3000
     - kind: Rule
+      match: Host(`pc-services-acc.vidaxl.org`) && PathPrefix(`/elasticsearch-service`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+        - name: api-cors
+          namespace: product-content
+      services:
+        - name: elasticsearch-service
+          passHostHeader: true
+          port: 8080
+    - kind: Rule
       match: Host(`pc-services-acc.vidaxl.org`) && PathPrefix(`/image-api`)
       middlewares:
         - name: ipwhitelist

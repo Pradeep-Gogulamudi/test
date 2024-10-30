@@ -182,7 +182,7 @@ images:
   newTag: 692c6e3f6bb0063980f38078da170c0511d85b31
 - name: cs-pqs-portal
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-pqs-portal
-  newTag: a86fbb4ef89130808912cfab40049c34bf25be3a
+  newTag: 653b1a9b54e3637cb50be68b3d3fd590b286e438
 - name: cs-suggestions-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-suggestions-api-service
   newTag: 7009dd0db10a525e6dca8f4dcd51064df73e09e0
@@ -215,10 +215,10 @@ images:
   newTag: 450a2f394372758ef75457ef53f00c5b42cf1a15
 - name: nexus-portal
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/nexus-portal
-  newTag: prod-2d8ed3022616e3f5a3cf324c036b069ead16f8a2
+  newTag: prod-252d551a7ecf31adac43baeab75150fc742cd735
 - name: nexus-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/nexus-service
-  newTag: b1cbe79e3bfa5356ff27887b86fcea1f669486ba
+  newTag: b2d2c76121ff815c8f3d334710ea90102fed0c88
 - name: oauth-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/oauth-service
   newTag: 12b21e8bcdd1e3d61f961e01e070a6982228c8a4
@@ -236,13 +236,13 @@ images:
   newTag: 1e79dc43dd69c63b21b7dbe907f74603872bfb58
 - name: picture-portal-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/picture-portal-service
-  newTag: 4dd1f21914609063f96f3fd43fb7c675b684e3e5
+  newTag: 823b9bf06db00dda70765fbd4fb26032577f0097
 - name: pii-masking-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/pii-masking-service
   newTag: 692c6e3f6bb0063980f38078da170c0511d85b31
 - name: quality-pictures-epic-pqs-prod-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/quality-pictures-epic-pqs-prod-service
-  newTag: 97c9ae5a5f4d29ce6710f15fd8c339ec3eb1d19c
+  newTag: a0026b3116a95c9cf8dbd7ec98f0a4a30286b416
 - name: quality-pictures-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/quality-pictures-service
   newTag: 1129107ae863c4741b6f9fcec25e56bc697c6985
