@@ -14,6 +14,7 @@ resources:
   - product-content.yaml
   - rabbitmq.yaml
   - traefik.yaml
+  - eso-secrets.yaml
 
 patches:
   - target:
