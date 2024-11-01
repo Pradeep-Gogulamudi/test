@@ -2,13 +2,12 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 namespace: product-content
 
-# elasticsearch-service will need to be moved to the product-content modules directory once it is ready to move to prod
-# - ../../../../../modules/product-content-tools/redis-backup-job
 resources:
 - ../../../../../modules/product-content
 - ../../../../../modules/product-content-tools/elasticsearch-service
 - ../../../../../modules/product-content-tools/pc-data-export-manual
 - ../../../../../modules/product-content-tools/pc-excess-stock
+- ../../../../../modules/product-content-tools/redis-backup-job
 - secrets
 - ingress
 
@@ -37,10 +36,10 @@ patches:
   target:
     kind: CronJob
     name: pc-excess-stock
-# - path: patches/redis-backup-job.yaml
-#   target:
-#     kind: CronJob
-#     name: redis-backup-job
+- path: patches/redis-backup-job.yaml
+  target:
+    kind: CronJob
+    name: redis-backup-job
 
 commonLabels:
   domain: product-content

@@ -11,7 +11,7 @@ spec:
             - name: redis-backup-job-stock
               env:
                 - name: BUCKET
-                  value: vdxl-product-content-acc-redis-backup
+                  value: vdxl-product-content-acc-msbkup
                 - name: REDIS_NAME
                   value: acc-product-content-stock-service-ms
                 - name: REDIS_IP
@@ -25,7 +25,7 @@ spec:
             - name: redis-backup-job-image
               env:
                 - name: BUCKET
-                  value: vdxl-product-content-acc-redis-backup
+                  value: vdxl-product-content-acc-msbkup
                 - name: REDIS_NAME
                   value: acc-product-content-image-api-ms
                 - name: REDIS_IP
