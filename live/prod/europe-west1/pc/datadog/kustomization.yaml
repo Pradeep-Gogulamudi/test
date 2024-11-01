@@ -4,6 +4,7 @@ kind: Kustomization
 resources:
   - ../../../../../modules/datadog
   - secrets.yaml
+  - secrets-eso.yaml
 
 commonLabels:
   domain: product-content
