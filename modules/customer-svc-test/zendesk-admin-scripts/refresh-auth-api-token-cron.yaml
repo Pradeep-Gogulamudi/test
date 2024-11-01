@@ -18,14 +18,13 @@ spec:
           containers:
             - name: refresh-auth-api-token
               image: zendesk-admin-scripts
-              command: ["sleep", "1000"]
+              command: ["node", "/app/refresh-auth-api-token/refresh-auth-api-token.js", "100"]
               env:
                 - name: NODE_ENV
                   valueFrom:
                     configMapKeyRef:
                       name: env-cm
                       key: NODE_ENV
-              # command: ["node", "/app/refresh-auth-api-token/refresh-auth-api-token.js", "100"]
               imagePullPolicy: Always
               resources:
                 requests:
