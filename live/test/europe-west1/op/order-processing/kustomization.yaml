@@ -32,6 +32,7 @@ resources:
 - monitoring-service
 - error-service
 - auth-service
+- gln-service
 - esb-redis
 - salesoffice-service
 - process-management-service
