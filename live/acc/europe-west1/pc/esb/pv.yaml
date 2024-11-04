@@ -11,11 +11,18 @@ spec:
   persistentVolumeReclaimPolicy: Retain
   volumeMode: Filesystem
   csi:
+    # driver: filestore.csi.storage.gke.io
+    # volumeHandle: "modeInstance/europe-west1-b/acc-product-content-filestore-esb/acc_filemanager"
+    # volumeAttributes:
+    #   ip: 10.2.9.82
+    #   volume: acc_filemanager
+    # NOTE: DR TEST
     driver: filestore.csi.storage.gke.io
-    volumeHandle: "modeInstance/europe-west1-b/acc-product-content-filestore-esb/acc_filemanager"
+    volumeHandle: "modeInstance/europe-west1-b/acc-esb-filestore-recover/acc_filemanager"
     volumeAttributes:
-      ip: 10.2.9.82
+      ip: 10.2.9.66
       volume: acc_filemanager
+---
 ---
 kind: PersistentVolumeClaim
 apiVersion: v1
