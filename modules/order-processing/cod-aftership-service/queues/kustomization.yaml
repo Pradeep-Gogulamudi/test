@@ -3,6 +3,6 @@ kind: Kustomization
 resources:
   - cs-api-queue.yaml
   - sap-api-queue.yaml
-  - tracking-consumer.yaml
-  - webhook-consumer.yaml
+ # - tracking-consumer.yaml
+#  - webhook-consumer.yaml
 
