@@ -141,9 +141,9 @@ patches:
 #    kind: Deployment
 #    name: ss-feedback-report-app
 - path: patches/cs-corea-service.yaml
-   target:
-     kind: Deployment
-     name: cs-corea-service
+  target:
+    kind: Deployment
+    name: cs-corea-service
 - path: patches/cs-intent-detection-service.yaml
   target:
     kind: Deployment
