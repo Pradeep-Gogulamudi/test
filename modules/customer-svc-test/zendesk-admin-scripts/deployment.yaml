@@ -15,14 +15,15 @@ spec:
       labels: *labels
     spec:
       containers:
-        - image: zendesk-admin-scripts
+        - image: busybox
           name: zendesk-admin-scripts
           resources:
             requests:
               cpu: 150m
               memory: 256Mi
-          ports:
-            - containerPort: 3000
+          command:
+            - "sleep"
+            - "3600"  # Keeps the pod alive for 1 hour (you can adjust this)
           env:
             - name: NODE_ENV
               valueFrom:
