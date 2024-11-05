@@ -148,6 +148,10 @@ patches:
   target:
     kind: Deployment
     name: ss-feedback-report-app
+- path: patches/zendesk-admin-scripts.yaml
+  target:
+    kind: Deployment
+    name: zendesk-admin-scripts
 commonLabels:
   domain: customer-svc
   env: test

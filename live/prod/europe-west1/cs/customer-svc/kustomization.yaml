@@ -160,6 +160,10 @@ patches:
   target:
     kind: Deployment
     name: zendesk-retention-service
+- path: patches/zendesk-admin-scripts.yaml
+  target:
+    kind: Deployment
+    name: zendesk-admin-scripts
 
 commonLabels:
   domain: customer-svc
