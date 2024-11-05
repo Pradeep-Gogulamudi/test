@@ -25,7 +25,7 @@ spec:
             - name: redis-backup-job-image
               env:
                 - name: ENABLED
-                  value: false
+                  value: "false"
                 # - name: BUCKET
                 #   value: vdxl-product-content-prod-msbkup
                 # - name: REDIS_NAME

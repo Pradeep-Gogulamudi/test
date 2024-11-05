@@ -40,7 +40,7 @@ spec:
               fi
             env:
               - name: ENABLED
-                value: true # set to false to disable
+                value: "true" # set to "false" to disable
             volumeMounts:
             - name: data-dir
               mountPath: /data
