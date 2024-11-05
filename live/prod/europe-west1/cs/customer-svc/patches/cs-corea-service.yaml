@@ -13,7 +13,7 @@ spec:
           volumeMounts:
             - name: config
               mountPath: "/app/.env"
-              subPath: prod.json
+              subPath: .env
             - name: server-ca
               mountPath: "/app/certs/server-ca.pem"
               subPath: server-ca.pem
@@ -23,25 +23,29 @@ spec:
             - name: client-key
               mountPath: "/app/certs/client-key.pem"
               subPath: client-key.pem
+
       volumes:
         - name: config
           secret:
             secretName: cs-corea-service
+            items:
+              - key: .env
+                path: .env
         - name: server-ca
           secret:
-            secretName: cs-corea-service
+            secretName: cs-documents-service
             items:
               - key: server-ca.pem
                 path: server-ca.pem
         - name: client-cert
           secret:
-            secretName: cs-corea-service
+            secretName: cs-documents-service
             items:
               - key: client-cert.pem
                 path: client-cert.pem
         - name: client-key
           secret:
-            secretName: cs-corea-service
+            secretName: cs-documents-service
             items:
               - key: client-key.pem
                 path: client-key.pem
