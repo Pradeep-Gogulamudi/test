@@ -27,12 +27,20 @@ spec:
           - name: redis-backup-job-image
             image: google/cloud-sdk:alpine
             command: ["/bin/sh", "-c"]
+            # Added ENABLED check since the images fileshare still needs to be migrated
             args:
             - |
-              apk add --no-cache redis && \
-              echo "creating backup of Redis ${REDIS_NAME}" && \
-              redis-cli -h ${REDIS_IP} -p 6379 -a ${REDIS_PASSWORD} --rdb /data/${REDIS_NAME}-dump.rdb && \
-              /google-cloud-sdk/bin/gsutil cp /data/${REDIS_NAME}-dump.rdb gs://${BUCKET}/${REDIS_NAME}-backups/${REDIS_NAME}-backup-$(date +%F).rdb
+              if [ "${ENABLED}" = "true" ]; then
+                apk add --no-cache redis && \
+                echo "creating backup of Redis ${REDIS_NAME}" && \
+                redis-cli -h ${REDIS_IP} -p 6379 -a ${REDIS_PASSWORD} --rdb /data/${REDIS_NAME}-dump.rdb && \
+                /google-cloud-sdk/bin/gsutil cp /data/${REDIS_NAME}-dump.rdb gs://${BUCKET}/${REDIS_NAME}-backups/${REDIS_NAME}-backup-$(date +%F).rdb
+              else
+                echo "ENABLED for ${REDIS_NAME} is set to FALSE."
+              fi
+            env:
+              - name: ENABLED
+                value: true # set to false to disable
             volumeMounts:
             - name: data-dir
               mountPath: /data
