@@ -36,7 +36,7 @@ spec:
                 redis-cli -h ${REDIS_IP} -p 6379 -a ${REDIS_PASSWORD} --rdb /data/${REDIS_NAME}-dump.rdb && \
                 /google-cloud-sdk/bin/gsutil cp /data/${REDIS_NAME}-dump.rdb gs://${BUCKET}/${REDIS_NAME}-backups/${REDIS_NAME}-backup-$(date +%F).rdb
               else
-                echo "ENABLED for ${REDIS_NAME} is set to FALSE."
+                echo "Backup job for ${REDIS_NAME} is set to FALSE."
               fi
             env:
               - name: ENABLED

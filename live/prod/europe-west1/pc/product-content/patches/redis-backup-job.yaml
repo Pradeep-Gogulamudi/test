@@ -26,10 +26,10 @@ spec:
               env:
                 - name: ENABLED
                   value: "false"
-                # - name: BUCKET
-                #   value: vdxl-product-content-prod-msbkup
-                # - name: REDIS_NAME
-                #   value: prod-product-content-image-api-ms
+                - name: BUCKET
+                  value: vdxl-product-content-prod-msbkup
+                - name: REDIS_NAME
+                  value: prod-product-content-image-api-ms
                 # - name: REDIS_IP
                 #   value: 10.2.9.36
                 # - name: REDIS_PASSWORD
