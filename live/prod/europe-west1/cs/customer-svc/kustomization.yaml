@@ -11,6 +11,10 @@ resources:
 #   target:
 #     kind: CronJob
 #     name: prp-cron
+#- path: patches/ss-feedback-report-app.yaml
+#  target:
+#    kind: Deployment
+#    name: ss-feedback-report-app
 patches:
 - path: patches/sa-patch.yaml
   target:
@@ -136,10 +140,6 @@ patches:
   target:
     kind: Deployment
     name: zendesk-nl-search-app
-#- path: patches/ss-feedback-report-app.yaml
-#  target:
-#    kind: Deployment
-#    name: ss-feedback-report-app
 - path: patches/cs-corea-service.yaml
   target:
     kind: Deployment
@@ -172,6 +172,9 @@ images:
 - name: cs-convo-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-convo-service
   newTag: 0bf80e2e79ad0ac93c54ff2070fb9f0f9882cd81
+- name: cs-corea-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-corea-service
+  newTag: db5617f2c1e08c6d3fc9f158e9e19a9472d77d8c
 - name: cs-documents-search-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-documents-search-service
   newTag: df3bc568da692097ba1032aca0f056395abb0409
