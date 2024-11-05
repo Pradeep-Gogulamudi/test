@@ -15,6 +15,10 @@ resources:
 #  target:
 #    kind: Deployment
 #    name: ss-feedback-report-app
+#- path: patches/ss-feedback-report-app.yaml
+#  target:
+#    kind: Deployment
+#    name: ss-feedback-report-app
 patches:
 - path: patches/sa-patch.yaml
   target:
@@ -140,10 +144,6 @@ patches:
   target:
     kind: Deployment
     name: zendesk-nl-search-app
-#- path: patches/ss-feedback-report-app.yaml
-#  target:
-#    kind: Deployment
-#    name: ss-feedback-report-app
 - path: patches/cs-corea-service.yaml
   target:
     kind: Deployment
@@ -250,7 +250,7 @@ images:
   newTag: 823b9bf06db00dda70765fbd4fb26032577f0097
 - name: pii-masking-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/pii-masking-service
-  newTag: 692c6e3f6bb0063980f38078da170c0511d85b31
+  newTag: 458e596935ecc39bdfc7cab2320f9507e88b4515
 - name: quality-pictures-epic-pqs-prod-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/quality-pictures-epic-pqs-prod-service
   newTag: a0026b3116a95c9cf8dbd7ec98f0a4a30286b416
