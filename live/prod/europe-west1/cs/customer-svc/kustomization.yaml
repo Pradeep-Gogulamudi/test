@@ -140,6 +140,10 @@ patches:
   target:
     kind: Deployment
     name: zendesk-nl-search-app
+#- path: patches/ss-feedback-report-app.yaml
+#  target:
+#    kind: Deployment
+#    name: ss-feedback-report-app
 - path: patches/cs-corea-service.yaml
   target:
     kind: Deployment
