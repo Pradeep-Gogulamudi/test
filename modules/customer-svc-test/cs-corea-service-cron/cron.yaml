@@ -3,7 +3,7 @@ kind: CronJob
 metadata:
   name: cs-corea-service-cron
 spec:
-  schedule: "* * * * *"
+  schedule: "0 0 * * *"
   concurrencyPolicy: Forbid
   jobTemplate:
     spec:

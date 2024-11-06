@@ -43,7 +43,7 @@ resources:
   - quality-pictures-script
   - quality-pictures-script-2
   - quality-pictures-epic-pqs
-  # - cs-corea-service-cron
-#  - zendesk-nl-search-app
+  - cs-corea-service-cron
+  - zendesk-nl-search-app
 #  - ss-feedback-report-app
-#  - zendesk-admin-scripts
+  - zendesk-admin-scripts
