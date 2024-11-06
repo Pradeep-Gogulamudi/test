@@ -38,7 +38,7 @@ resources:
   - pii-masking-service
   - zendesk-retention-service
   - cs-corea-service
-#  - cs-corea-service-cron
+  - cs-corea-service-cron
   - zendesk-nl-search-app
   - ss-feedback-report-app
   - zendesk-admin-scripts
