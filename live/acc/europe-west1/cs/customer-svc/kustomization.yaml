@@ -264,6 +264,9 @@ images:
 - name: user-data-couchbase-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/user-data-couchbase-service
   newTag: 2db4589fe526f2292e8e84abc411a8e4578bdf12
+- name: zendesk-admin-scripts
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/zendesk-admin-scripts
+  newTag: 62c9464a85af2751466fac56a0317236dfa5d712
 - name: zendesk-nl-search-app
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/zendesk-nl-search-app
 - name: zendesk-retention-service
