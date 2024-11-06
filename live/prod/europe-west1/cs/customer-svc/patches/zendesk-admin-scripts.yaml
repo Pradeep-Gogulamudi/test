@@ -9,8 +9,8 @@ spec:
         - name: zendesk-admin-scripts
           volumeMounts:
             - name: config
-              mountPath: "/app/.env"
-              subPath: .env
+              mountPath: "/app/refresh-auth-api-token/config/prod.json"
+              subPath: prod.json
               readOnly: true
       volumes:
         - name: config
