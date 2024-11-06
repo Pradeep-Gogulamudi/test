@@ -4,7 +4,7 @@ metadata:
   name: refresh-auth-api-token
   namespace: customer-svc
 spec:
-  schedule: "*/5 * * * *"
+  schedule: "1 0 1,16 * *"
   jobTemplate:
     spec:
       template:
@@ -32,8 +32,8 @@ spec:
                   memory: 128Mi
               volumeMounts:
                 - name: config
-                  mountPath: "/app/refresh-auth-api-token/config/test.json"
-                  subPath: .env
+                  mountPath: "/app/refresh-auth-api-token/config/prod.json"
+                  subPath: prod.json
               enableServiceLinks:
           restartPolicy: OnFailure
           volumes:
