@@ -108,7 +108,7 @@ images:
   newTag: master-3
 - name: middleman-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/middleman
-  newTag: master-3
+  newTag: master-4
 - name: pc-data-export
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/pc-data-export
   newTag: master-2
