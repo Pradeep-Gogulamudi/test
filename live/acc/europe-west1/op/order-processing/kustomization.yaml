@@ -112,13 +112,13 @@ images:
   newTag: 1.33.2
 - name: gln-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/gln-service-cron
-  newTag: acc-2
+  newTag: acc-1
 - name: gln-service-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/gln-service-fpm
-  newTag: acc-2
+  newTag: acc-1
 - name: gln-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/gln-service-web
-  newTag: acc-2
+  newTag: acc-1
 - name: integration-amazon-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/integration-amazon-cron
   newTag: acc-11
