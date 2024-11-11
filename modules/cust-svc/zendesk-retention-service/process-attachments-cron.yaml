@@ -15,19 +15,19 @@ spec:
                 secretName: zendesk-retention-service
             - name: server-ca
               secret:
-                secretName: zendesk-retention-service
+                secretName: cs-documents-service
                 items:
                   - key: server-ca.pem
                     path: server-ca.pem
             - name: client-cert
               secret:
-                secretName: zendesk-retention-service
+                secretName: cs-documents-service
                 items:
                   - key: client-cert.pem
                     path: client-cert.pem
             - name: client-key
               secret:
-                secretName: zendesk-retention-service
+                secretName: cs-documents-service
                 items:
                   - key: client-key.pem
                     path: client-key.pem
