@@ -18,6 +18,10 @@ spec:
     tls:
       selfSignedCertificate:
         disabled: true
+  secureSettings:
+    - secretName: elastic-backup
+      entries:
+        - key: gcs.client.default.credentials_file
   nodeSets:
     - name: test-master
       count: 1
@@ -40,6 +44,7 @@ spec:
           nodeSelector:
             node_pool: esb
           serviceAccountName: elastic
+          automountServiceAccountToken: true
           containers:
             - name: elasticsearch
               env:
@@ -52,6 +57,13 @@ spec:
                 limits:
                   cpu: 1
                   memory: 3Gi
+          initContainers:
+            - name: install-plugins
+              command:
+                - sh
+                - -c
+                - |
+                  bin/elasticsearch-plugin install --batch repository-gcs
     - name: test-data
       count: 2
       volumeClaimTemplates:
@@ -73,6 +85,7 @@ spec:
           nodeSelector:
             node_pool: esb
           serviceAccountName: elastic
+          automountServiceAccountToken: true
           containers:
             - name: elasticsearch
               env:
@@ -85,3 +98,10 @@ spec:
                 limits:
                   cpu: 1
                   memory: 3Gi
+          initContainers:
+            - name: install-plugins
+              command:
+                - sh
+                - -c
+                - |
+                  bin/elasticsearch-plugin install --batch repository-gcs
