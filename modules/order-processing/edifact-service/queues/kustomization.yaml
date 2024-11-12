@@ -5,4 +5,5 @@ resources:
   - message-consumer.yaml
   - esb-parser.yaml
   - edifact-parser.yaml
+  - error-consumer.yaml
 
