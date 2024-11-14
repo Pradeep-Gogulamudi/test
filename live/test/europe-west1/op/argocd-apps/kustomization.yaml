@@ -27,6 +27,7 @@ resources:
   - esb-cron.yaml
   - argo-events.yaml
   - grafana.yaml
+  - lightspeed-retail-service
   
 patches:
   - target:
