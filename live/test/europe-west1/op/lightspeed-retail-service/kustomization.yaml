@@ -2,6 +2,16 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
 resources:
-  - ../../../../../modules/order-processing/lightspeed-retail-service
-  - secrets
-  - ingress
+- ../../../../../modules/order-processing/lightspeed-retail-service
+- secrets
+- ingress
+images:
+- name: lightspeed-retail-service-cron
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/lightspeed-retail-service-cron
+  newTag: test-8
+- name: lightspeed-retail-service-fpm
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/lightspeed-retail-service-fpm
+  newTag: test-8
+- name: lightspeed-retail-service-web
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/lightspeed-retail-service-web
+  newTag: test-8
