@@ -13,7 +13,7 @@ spec:
           containers:
             - name: lightspeed-sales
               image: lightspeed-retail-service-cron
-              command: [ "php", "artisan", "lightspeed:sales 2024-05-05T12:00:00Z"]
+              command: [ "php", "artisan", "lightspeed:sales" "2024-05-05T12:00:00Z"]
               imagePullPolicy: Always
               resources:
                 requests:
