@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    domain: order-processing
+    app: lightspeed-retail-service
+  name: lightspeed-retail-service
+  namespace: order-processing
+spec:
+  type: NodePort
+  ports:
+    - name: lightspeed-retail-service
+      port: 80
+      targetPort: 80
+  selector:
+    domain: order-processing
+    app: lightspeed-retail-service
