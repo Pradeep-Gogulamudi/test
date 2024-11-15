@@ -40,7 +40,7 @@ spec:
               mountPath: /certs/client-key.pem
               subPath: client-key.pem
             - name: config
-              mountPath: "/opt/apps/integration-amazon/.env"
+              mountPath: "/opt/apps/lightspeed-retail-service/.env"
               subPath: config
       volumes:
         - name: server-ca
@@ -63,6 +63,6 @@ spec:
                 path: client-key.pem
         - name: config
           secret:
-            secretName: integration-amazon
+            secretName: lightspeed-retail-service
       nodeSelector:
         node_pool: esb
