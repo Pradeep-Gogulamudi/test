@@ -23,10 +23,10 @@ images:
   newTag: test-2
 - name: edifact-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/edifact-service-cron
-  newTag: test-20
+  newTag: test-21
 - name: edifact-service-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/edifact-service-fpm
-  newTag: test-20
+  newTag: test-21
 - name: edifact-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/edifact-service-web
-  newTag: test-20
+  newTag: test-21
