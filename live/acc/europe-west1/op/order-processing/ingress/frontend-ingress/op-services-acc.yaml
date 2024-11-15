@@ -674,3 +674,15 @@ spec:
   replacePathRegex:
     regex: ^/cod-aftership-service/(.*)
     replacement: /$1
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: cod-service-redirect
+  namespace: order-processing
+spec:
+  redirectRegex:
+    permanent: true
+    regex: https://op-services-acc.vidaxl.org/cod-aftership-service$
+    replacement: https://op-services-acc.vidaxl.org/cod-aftership-service/
+---
