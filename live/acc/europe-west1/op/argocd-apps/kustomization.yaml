@@ -16,6 +16,7 @@ resources:
   - amazon-integration.yaml
   - edifact-service.yaml
   - eso-secrets.yaml
+  - lightspeed-retail-service.yaml
 
 patches:
   - target:
