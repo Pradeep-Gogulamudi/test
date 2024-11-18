@@ -4,6 +4,7 @@ resources:
 - sa.yaml
 - svc.yaml
 - ss.yaml
-- grafana-vs.yaml
+- grafana-users.yaml
+- grafana-users-eso.yaml
 - ns.yaml
 - ingress.yaml
