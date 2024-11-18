@@ -10,7 +10,6 @@ spec:
     spec:
       template:
         spec:
-          backoffLimit: 5
           volumes:
             - name: config
               secret:
