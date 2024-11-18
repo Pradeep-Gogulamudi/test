@@ -9,7 +9,6 @@ spec:
     spec:
       template:
         spec:
-          backoffLimit: 5
           tolerations:
             - key: "customer-svc"
               operator: "Equal"

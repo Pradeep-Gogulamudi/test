@@ -9,7 +9,6 @@ spec:
     spec:
       template:
         spec:
-          backoffLimit: 5
           containers:
           - name: cs-corea-service-cron
             image: curlimages/curl:8.6.0
