@@ -15,6 +15,10 @@ patches:
   target:
     kind: CronJob
     name: cancellation-service-cron
+- path: patches/queue.yaml
+  target:
+    kind: Deployment
+    name: cancellation-order
 
 commonLabels:
   domain: order-processing
