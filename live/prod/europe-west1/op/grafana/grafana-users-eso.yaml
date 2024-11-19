@@ -10,7 +10,7 @@ spec:
     kind: ClusterSecretStore
     name: op-secretstore
   target:
-    name: grafana-users-eso
+    name: grafana-users
     creationPolicy: Owner
   data:
     # GCP project: vdxl-prod-comm-op-01
