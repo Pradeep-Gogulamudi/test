@@ -11,20 +11,24 @@ spec:
   importCredentialsSecret:
     name: rabbitmq-user # name of the secret
 ---
-apiVersion: "kubernetes-client.io/v1"
+# Note this secret may not be used, please check kustomization.yaml
+apiVersion: external-secrets.io/v1beta1
 kind: ExternalSecret
 metadata:
-  name: rabbitmq-user
+  name: rabbitmq-user-eso
   namespace: rabbitmq-system
 spec:
-  backendType: vault
-  vaultMountPoint: cts/pc
-  vaultRole: cts-pc-external-secrets
-  kvVersion: 1
+  refreshInterval: 10m
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: pc-secretstore
+  target:
+    name: rabbitmq-user
+    creationPolicy: Owner
   data:
-    - name: username
-      key: secret/product-content/cts/rabbitmq
-      property: username
-    - name: password
-      key: secret/product-content/cts/rabbitmq
-      property: password
+    - secretKey: username
+      remoteRef:
+        key: rabbitmq-username
+    - secretKey: password
+      remoteRef:
+        key: rabbitmq-password
