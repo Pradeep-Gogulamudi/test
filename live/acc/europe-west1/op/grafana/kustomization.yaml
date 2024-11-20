@@ -3,3 +3,5 @@ kind: Kustomization
 resources:
   - ../../../../../modules/grafana-op
   - ingress.yaml
+patches:
+  - path: patches/deployment-patch.yaml
