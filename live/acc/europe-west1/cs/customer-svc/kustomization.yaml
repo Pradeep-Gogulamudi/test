@@ -148,6 +148,10 @@ patches:
   target:
     kind: Deployment
     name: zendesk-nl-search-app
+- path: patches/cs-pqs-portal-archive.yaml
+  target:
+    kind: Deployment
+    name: cs-pqs-portal-archive
 #- path: patches/ss-feedback-report-app.yaml
 #  target:
 #    kind: Deployment
