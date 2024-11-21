@@ -1,0 +1,59 @@
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: pqs-portal-archive-http
+  namespace: customer-svc
+spec:
+  entryPoints:
+    - web
+  routes:
+    - kind: Rule
+      match: Host(`pqs-portal-archive-test.vidaxl.net`) && PathPrefix(`/`)
+      middlewares:
+        - name: https-only
+          namespace: default
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: pqs-portal-archive
+          passHostHeader: true
+          port: 80
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: pqs-portal-archive
+  namespace: customer-svc
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - kind: Rule
+      match: Host(`pqs-portal-archive-test.vidaxl.net`) && PathPrefix(`/`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: pqs-portal-archive
+          passHostHeader: true
+          port: 80
+  tls:
+    secretName: pqs-portal-archive-ingress
+    options:
+      name: tls13
+---
+# Certificates for svc
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: pqs-portal-archiveingress
+  namespace: customer-svc
+spec:
+  secretName: pqs-portal-archive-ingress
+  issuerRef:
+    name: letsencrypt-prod
+    kind: ClusterIssuer
+  commonName: pqs-portal-archive-test.vidaxl.net
+  dnsNames:
+    - pqs-portal-archive-test.vidaxl.net
