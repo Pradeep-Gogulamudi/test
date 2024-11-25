@@ -152,10 +152,6 @@ patches:
   target:
     kind: Deployment
     name: zendesk-admin-scripts
-- path: patches/cs-pqs-portal-archive.yaml
-  target:
-    kind: Deployment
-    name: cs-pqs-portal-archive
 commonLabels:
   domain: customer-svc
   env: test
