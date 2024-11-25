@@ -25,8 +25,6 @@ spec:
             # NOTE: images filestore is still in vdxl-bt-cloud project
             - name: redis-backup-job-image
               env:
-                - name: ENABLED
-                  value: "true"
                 - name: BUCKET
                   value: vdxl-product-content-prod-msbkup
                 - name: REDIS_NAME
