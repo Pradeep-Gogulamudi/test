@@ -8,3 +8,6 @@ spec:
     namespace: grafana
   source:
     path: live/prod/europe-west1/op/grafana
+  syncPolicy:
+    automated:
+      prune: true

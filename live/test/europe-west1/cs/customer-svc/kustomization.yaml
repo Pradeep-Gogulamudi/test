@@ -169,7 +169,7 @@ images:
   newTag: fa43a9a2635098a2dbdd652d28041c7eff1b90ce
 - name: cs-corea-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-corea-service
-  newTag: 42fbfb836e91d0af2b95e3fb96fc08470fb4a504
+  newTag: 16e983321ee304ea6681d6c185078b9453c575d2
 - name: cs-documents-search-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-documents-search-service
   newTag: 70478de1e0cd4b7133cd3162e243e62fd3dead9c
@@ -187,7 +187,7 @@ images:
   newTag: 3687b223d6f8e33f079ee4f4e1553192426f79ca
 - name: cs-suggestions-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-suggestions-api-service
-  newTag: f1eb341b3d90ae95e61b8ab40e24bac22d540190
+  newTag: c813e5680a7dc32da90681cf35fc5d3926edd546
 - name: cs-tracking-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-tracking-api-service
   newTag: fd7fe5741f3882c85c2def7aea949f689b1b6e19
@@ -220,10 +220,10 @@ images:
   newTag: 58f6e1c702f487db90d1237ce42f73a75dd397e5
 - name: nexus-portal
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/nexus-portal
-  newTag: test-12fc36bfa0728e977d2db73b6caddf02fd64b958
+  newTag: test-744f754e406470b284eba7ea8fb81f66f0b781a6
 - name: nexus-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/nexus-service
-  newTag: 04439606fee81f0ef2994b6a4bb0730899200cf5
+  newTag: 8dfa680a8bdac3dcdf83f455805c185e826e3c3b
 - name: oauth-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/oauth-service
   newTag: 73f0b34fdf7b58ac76b1ca22bc112dea80949227
@@ -256,7 +256,7 @@ images:
   newTag: 239d494e994d7aa6d2d13de23bb9b7ac696e6fba
 - name: ss-feedback-report-app
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/ss-feedback-report-app
-  newTag: 3504d7b212856eeda90ac1281046e5cb6bdb35ec
+  newTag: 8e956c33140aca15c511a65f278e7ef5bb807dc0
 - name: tracking-portal
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/tracking-portal
   newTag: c1cb02d09222156b0758293e380e55c67cda3b44

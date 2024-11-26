@@ -218,10 +218,10 @@ images:
   newTag: 5c93169529be4cb3a8be4d0a7c0d48fb46f188c5
 - name: nexus-portal
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/nexus-portal
-  newTag: acc-89a321514125b51207343d13bb494206a949057c
+  newTag: acc-e9eeb2f3350bcaae07390d5d7feb88d51c6a2b3c
 - name: nexus-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/nexus-service
-  newTag: f530c700a911c7af88f91cf2a5c6f883f6573090
+  newTag: 0b299e8a4472f0cdc99963f0707c52c43e71ad18
 - name: oauth-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/oauth-service
   newTag: 63c0c4b46b164a11bc889a4eee39ad4e8fcc2152
@@ -272,4 +272,4 @@ images:
   newTag: 72bf24d9e3b5f7f63d62e6e30d608866fc72696b
 - name: zendesk-retention-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/zendesk-retention-service
-  newTag: 2189b4c2a42ac7609cdbd2867bf346824ed19749
+  newTag: cc5dcc5419a3cd9a27da3d4378cd411a352c8a49
