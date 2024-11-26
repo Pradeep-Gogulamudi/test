@@ -9,8 +9,8 @@ spec:
         - name: pqs-portal-archive
           volumeMounts:
             - name: config
-              mountPath: "/app/docker_configs/config/vue.config.prod.js"
-              subPath: vue.config.prod.js
+              mountPath: "/app/environments/configs/prod.json"
+              subPath: prod.json
       volumes:
         - name: config
           secret:
