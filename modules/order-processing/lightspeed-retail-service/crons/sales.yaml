@@ -5,7 +5,7 @@ metadata:
   namespace: order-processing
 spec:
   concurrencyPolicy: Forbid
-  schedule: "*/15 * * * *"
+  schedule: "*/5 * * * *"
   jobTemplate:
     spec:
       template:
@@ -13,7 +13,7 @@ spec:
           containers:
             - name: lightspeed-sales
               image: lightspeed-retail-service-cron
-              command: [ "php", "artisan", "lightspeed:sales", "2024-05-05T12:00:00Z"]
+              command: [ "php", "artisan", "lightspeed:sales"]
               imagePullPolicy: Always
               resources:
                 requests:
