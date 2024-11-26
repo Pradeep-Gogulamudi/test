@@ -6,6 +6,25 @@ resources:
 - ingress
 - secrets
 
+
+patches:
+- path: patches/make-ready.yaml
+  target:
+    kind: CronJob
+    name: lightspeed-make-ready
+- path: patches/process-sales.yaml
+  target:
+    kind: CronJob
+    name: lightspeed-process-sales
+- path: patches/products.yaml
+  target:
+    kind: CronJob
+    name: lightspeed-products
+- path: patches/sales.yaml
+  target:
+    kind: CronJob
+    name: lightspeed-sales
+
 images:
 - name: lightspeed-retail-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/lightspeed-retail-service-cron
