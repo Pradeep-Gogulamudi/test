@@ -9,28 +9,30 @@ spec:
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
-  name: esb-http
+  name: esb-gui-https
   namespace: order-processing
 spec:
   entryPoints:
-    - web
+    - websecure
   routes:
     - kind: Rule
-      match: Host(`op-esb-acc.vidaxl.org`)
+      match: Host(`op-esb-acc.vidaxl.org`) && PathPrefix(`/admin`)
       middlewares:
-        - name: https-only
-          namespace: default
         - name: ipwhitelist
           namespace: default
       services:
-        - name: esb-connector
+        - name: esb-gui
           passHostHeader: true
           port: 80
+  tls:
+    secretName: esb-ingress
+    options:
+      name: tls13
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
-  name: esb-https
+  name: esb-gui-base-https
   namespace: order-processing
 spec:
   entryPoints:
@@ -42,7 +44,7 @@ spec:
         - name: ipwhitelist
           namespace: default
       services:
-        - name: esb-connector
+        - name: esb-gui
           passHostHeader: true
           port: 80
   tls:
