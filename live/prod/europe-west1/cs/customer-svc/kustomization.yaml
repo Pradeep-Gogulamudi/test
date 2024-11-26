@@ -15,10 +15,6 @@ resources:
 #  target:
 #    kind: Deployment
 #    name: ss-feedback-report-app
-#- path: patches/ss-feedback-report-app.yaml
-#  target:
-#    kind: Deployment
-#    name: ss-feedback-report-app
 patches:
 - path: patches/sa-patch.yaml
   target:
@@ -164,6 +160,10 @@ patches:
   target:
     kind: Deployment
     name: zendesk-admin-scripts
+- path: patches/cs-pqs-portal-archive.yaml
+  target:
+    kind: Deployment
+    name: cs-pqs-portal-archive
 
 commonLabels:
   domain: customer-svc
