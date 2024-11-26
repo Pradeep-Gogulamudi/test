@@ -9,7 +9,7 @@ spec:
     - web
   routes:
     - kind: Rule
-      match: Host(`pqs-portal-archive-acc.vidaxl.net`) && PathPrefix(`/`)
+      match: Host(`pqs-portal-archive.vidaxl.net`) && PathPrefix(`/`)
       middlewares:
         - name: https-only
           namespace: default
@@ -30,7 +30,7 @@ spec:
     - websecure
   routes:
     - kind: Rule
-      match: Host(`pqs-portal-archive-acc.vidaxl.net`) && PathPrefix(`/`)
+      match: Host(`pqs-portal-archive.vidaxl.net`) && PathPrefix(`/`)
       middlewares:
         - name: ipwhitelist
           namespace: default
@@ -54,6 +54,6 @@ spec:
   issuerRef:
     name: letsencrypt-prod
     kind: ClusterIssuer
-  commonName: pqs-portal-archive-acc.vidaxl.net
+  commonName: pqs-portal-archive.vidaxl.net
   dnsNames:
-    - pqs-portal-archive-acc.vidaxl.net
+    - pqs-portal-archive.vidaxl.net
