@@ -5,7 +5,7 @@ metadata:
   namespace: order-processing
 spec:
   concurrencyPolicy: Forbid
-  schedule: "*/5 * * * *"
+  schedule: "*/7 * * * *"
   jobTemplate:
     spec:
       template:
