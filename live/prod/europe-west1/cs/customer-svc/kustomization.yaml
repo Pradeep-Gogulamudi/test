@@ -164,6 +164,10 @@ patches:
   target:
     kind: Deployment
     name: cs-pqs-portal-archive
+- path: patches/quality-pictures-service-archive.yaml
+  target:
+    kind: Deployment
+    name: quality-pictures-service-archive
 
 commonLabels:
   domain: customer-svc
