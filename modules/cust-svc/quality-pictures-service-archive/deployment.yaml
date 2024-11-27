@@ -19,7 +19,7 @@ spec:
     spec:
       serviceAccountName: customer-svc
       containers:
-        - image: quality-pictures-service-archive
+        - image: quality-pictures-service
           name: quality-pictures-service-archive
           resources:
             requests:
