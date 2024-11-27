@@ -1105,7 +1105,7 @@ spec:
         - name: ipwhitelist
           namespace: default
       services:
-        - name: ss-feedback-report
+        - name: zendesk-retention-service
           passHostHeader: true
           port: 80
 ---
@@ -1141,4 +1141,59 @@ metadata:
 spec:
   replacePathRegex:
     regex: ^/zendesk-retention-service/(.*)
+    replacement: /$1
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: quality-pictures-service-archive-net-http
+  namespace: customer-svc
+spec:
+  entryPoints:
+    - web
+  routes:
+    - kind: Rule
+      match: Host(`cs-services.vidaxl.net`) && PathPrefix(`/quality-pictures-service-archive`)
+      middlewares:
+        - name: https-only
+          namespace: default
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: quality-pictures-service-archive
+          passHostHeader: true
+          port: 80
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: quality-pictures-service-archive-net-https
+  namespace: customer-svc
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - kind: Rule
+      match: Host(`cs-services.vidaxl.net`) && PathPrefix(`/quality-pictures-service-archive`)
+      middlewares:
+        - name: quality-pictures-service-archive-net-rewrite
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: quality-pictures-service-archive
+          passHostHeader: true
+          port: 80
+  tls:
+    secretName: quality-pictures-service-archive-net-cert
+    options:
+      name: tls13
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: quality-pictures-service-archive-net-rewrite
+  namespace: customer-svc
+spec:
+  replacePathRegex:
+    regex: ^/quality-pictures-service-archive/(.*)
     replacement: /$1
