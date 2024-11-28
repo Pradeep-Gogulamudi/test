@@ -1,0 +1,28 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: not-important
+spec:
+  template:
+    spec:
+      containers:
+      - name: automation-tests
+        envFrom:
+        - configMapRef:
+            name: automation-tests-cm
+        env:  
+        - name: ACC_DB_PASSWORD
+          valueFrom:
+            secretKeyRef:
+                name: esb
+                key: DB_PASSWORD
+        - name: ACC_DB_USER
+          valueFrom:
+            secretKeyRef:
+                name: esb
+                key: DB_USER
+        - name: ACC_DB_HOST
+          valueFrom:
+            secretKeyRef:
+                name: esb
+                key: DB_HOST

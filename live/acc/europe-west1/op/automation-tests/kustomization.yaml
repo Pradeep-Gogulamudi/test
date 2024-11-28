@@ -3,6 +3,12 @@ kind: Kustomization
 
 resources:
 - ../../../../../modules/order-processing/automation-tests
+- cm.yaml
+
+- path: patches/job.yaml
+  target:
+    kind: Job
+    name: automation-tests
 
 commonLabels:
   domain: order-processing
