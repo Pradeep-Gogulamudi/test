@@ -160,14 +160,14 @@ patches:
   target:
     kind: Deployment
     name: zendesk-admin-scripts
-#- path: patches/cs-pqs-portal-archive.yaml
-#  target:
-#    kind: Deployment
-#    name: cs-pqs-portal-archive
-#- path: patches/quality-pictures-service-archive.yaml
-#  target:
-#    kind: Deployment
-#    name: quality-pictures-service-archive
+- path: patches/cs-pqs-portal-archive.yaml
+  target:
+    kind: Deployment
+    name: cs-pqs-portal-archive
+- path: patches/quality-pictures-service-archive.yaml
+  target:
+    kind: Deployment
+    name: quality-pictures-service-archive
 
 commonLabels:
   domain: customer-svc
