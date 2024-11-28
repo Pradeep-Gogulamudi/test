@@ -15,7 +15,7 @@ spec:
       labels: *labels
     spec:
       containers:
-        - image: pqs-portal-archive
+        - image: cs-pqs-portal
           name: pqs-portal-archive
           resources:
             requests:
