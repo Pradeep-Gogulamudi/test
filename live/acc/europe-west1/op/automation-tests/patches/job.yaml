@@ -8,8 +8,8 @@ spec:
       containers:
       - name: automation-tests
         envFrom:
-          - configMapRef:
-              name: automation-tests-cm
+        - configMapRef:
+          name: automation-tests-cm
         env:  
           - name: ACC_DB_PASSWORD
             valueFrom:
