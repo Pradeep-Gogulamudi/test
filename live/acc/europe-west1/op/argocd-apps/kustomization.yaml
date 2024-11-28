@@ -19,6 +19,7 @@ resources:
   - lightspeed-retail-service.yaml
   - grafana.yaml
   - prometheus.yaml
+  - argo-events.yaml
 
 patches:
   - target:

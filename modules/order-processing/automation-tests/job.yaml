@@ -1,0 +1,14 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: automation-tests
+spec:
+  template:
+    spec:
+      containers:
+      - name: automation-tests
+        image: op-automation-tests
+        command: ["npm",  "run", "test", "--testSuite=./tests/services/Mailling.spec.js"]
+      restartPolicy: Never
+  backoffLimit: 4
+

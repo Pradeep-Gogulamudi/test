@@ -1,0 +1,129 @@
+apiVersion: argoproj.io/v1alpha1
+kind: EventSource
+metadata:
+  name: deployment-event-source
+  namespace: argo-events
+spec:
+  template:
+    serviceAccountName: argo-events-sa # assign a service account with `get`, `list` and `watch` permissions on the resource being watched.
+  resource:
+    cancellation:
+      # namespace to listen events within
+      namespace: cancellation-service
+      # resource group
+      group: apps
+      # resource version
+      version: v1
+      # resource kind
+      resource: deployments
+      # type of events
+      # possible values are ADD, DELETE, UPDATE
+      # Optional
+      eventTypes:
+        - UPDATE
+      # optional.
+      filter:
+        # This indicates only watch the events happened after the service start time.
+        afterStart: true
+        # labels and filters are meant to provide K8s API options to filter the object list that are being watched.
+        # Please read https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#api for more details.
+
+        # labels provide listing options to K8s API to watch objects
+        labels:
+          - key: app
+            # Supported operations like ==, !=, etc.
+            # Defaults to ==.
+            # Refer https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors for more info.
+            # optional.
+            operation: "=="
+            value: cancellation-service-fpm
+    error:
+      # namespace to listen events within
+      namespace: order-processing
+      # resource group
+      group: apps
+      # resource version
+      version: v1
+      # resource kind
+      resource: deployments
+      # type of events
+      # possible values are ADD, DELETE, UPDATE
+      # Optional
+      eventTypes:
+        - UPDATE
+      # optional.
+      filter:
+        # This indicates only watch the events happened after the service start time.
+        afterStart: true
+        # labels and filters are meant to provide K8s API options to filter the object list that are being watched.
+        # Please read https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#api for more details.
+
+        # labels provide listing options to K8s API to watch objects
+        labels:
+          - key: app
+            # Supported operations like ==, !=, etc.
+            # Defaults to ==.
+            # Refer https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors for more info.
+            # optional.
+            operation: "=="
+            value: error-service
+    auth:
+      # namespace to listen events within
+      namespace: order-processing
+      # resource group
+      group: apps
+      # resource version
+      version: v1
+      # resource kind
+      resource: deployments
+      # type of events
+      # possible values are ADD, DELETE, UPDATE
+      # Optional
+      eventTypes:
+        - UPDATE
+      # optional.
+      filter:
+        # This indicates only watch the events happened after the service start time.
+        afterStart: true
+        # labels and filters are meant to provide K8s API options to filter the object list that are being watched.
+        # Please read https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#api for more details.
+
+        # labels provide listing options to K8s API to watch objects
+        labels:
+          - key: app
+            # Supported operations like ==, !=, etc.
+            # Defaults to ==.
+            # Refer https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors for more info.
+            # optional.
+            operation: "=="
+            value: auth-service
+    mailing:
+      # namespace to listen events within
+      namespace: mailing-service
+      # resource group
+      group: apps
+      # resource version
+      version: v1
+      # resource kind
+      resource: deployments
+      # type of events
+      # possible values are ADD, DELETE, UPDATE
+      # Optional
+      eventTypes:
+        - UPDATE
+      # optional.
+      filter:
+        # This indicates only watch the events happened after the service start time.
+        afterStart: true
+        # labels and filters are meant to provide K8s API options to filter the object list that are being watched.
+        # Please read https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#api for more details.
+
+        # labels provide listing options to K8s API to watch objects
+        labels:
+          - key: app
+            # Supported operations like ==, !=, etc.
+            # Defaults to ==.
+            # Refer https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#label-selectors for more info.
+            # optional.
+            operation: "=="
+            value: mailing-service

@@ -1,0 +1,19 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Sensor
+metadata:
+  name: auth-sensor
+  namespace: argo-events
+spec:
+  dependencies:
+    - name: auth
+      eventSourceName: deployment-event-source
+      eventName: auth
+  triggers:
+    - template:
+        name: http-trigger
+        http:
+          url: http://load-testing-service.order-processing.svc.cluster.local/run/LoadTestAuth
+          method: GET
+      retryStrategy:
+        steps: 3
+        duration: 3s

@@ -1,0 +1,19 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Sensor
+metadata:
+  name: cancellation
+  namespace: argo-events
+spec:
+  dependencies:
+    - name: cancellation
+      eventSourceName: deployment-event-source
+      eventName: cancellation
+  triggers:
+    - template:
+        name: http-trigger
+        http:
+          url: http://load-testing-service.order-processing.svc.cluster.local/run/LoadTestCancellation
+          method: GET
+      retryStrategy:
+        steps: 3
+        duration: 3s
