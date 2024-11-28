@@ -1,45 +1,54 @@
 ---
 apiVersion: traefik.io/v1alpha1
-kind: IngressRoute
+kind: TLSOption
 metadata:
-  name: esb-gui-http
-  namespace: order-processing
+  name: tls13
 spec:
-  entryPoints:
-    - web
-  routes:
-    - kind: Rule
-      match: Host(`op-esb-gui-acc.vidaxl.org`) && PathPrefix(`/`)
-      middlewares:
-        - name: https-only
-          namespace: default
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: esb-gui
-          passHostHeader: true
-          port: 80
+  minVersion: VersionTLS13
+
+# apiVersion: traefik.io/v1alpha1
+# kind: IngressRoute
+# metadata:
+#   name: esb-gui-https
+#   namespace: order-processing
+# spec:
+#   entryPoints:
+#     - websecure
+#   routes:
+#     - kind: Rule
+#       match: Host(`op-esb-acc.vidaxl.org`) && PathPrefix(`/admin`)
+#       middlewares:
+#         - name: ipwhitelist
+#           namespace: default
+#       services:
+#         - name: esb-gui
+#           passHostHeader: true
+#           port: 80
+#   tls:
+#     secretName: esb-ingress
+#     options:
+#       name: tls13
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
-  name: esb-gui-https
+  name: esb-gui-base-https
   namespace: order-processing
 spec:
   entryPoints:
     - websecure
   routes:
     - kind: Rule
-      match: Host(`op-esb-gui-acc.vidaxl.org`) && PathPrefix(`/`)
+      match: Host(`op-esb-acc.vidaxl.org`)
       middlewares:
         - name: ipwhitelist
           namespace: default
       services:
-        - name: esb-gui
+        - name: esb-connector
           passHostHeader: true
           port: 80
   tls:
-    secretName: esb-gui-ingress
+    secretName: esb-ingress
     options:
       name: tls13
 ---
@@ -47,14 +56,13 @@ spec:
 apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata:
-  name: esb-gui-ingress
+  name: esb-ingress
   namespace: order-processing
 spec:
-  secretName: esb-gui-ingress
+  secretName: esb-ingress
   issuerRef:
     name: letsencrypt-prod
     kind: ClusterIssuer
-  commonName: op-esb-gui-acc.vidaxl.org
+  commonName: op-esb-acc.vidaxl.org
   dnsNames:
-    - op-esb-gui-acc.vidaxl.org
----
+    - op-esb-acc.vidaxl.org

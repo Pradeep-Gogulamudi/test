@@ -43,10 +43,10 @@ commonLabels:
 images:
 - name: cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/cms
-  newTag: dev-7
+  newTag: dev-8
 - name: drupal
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/cms
-  newTag: dev-7
+  newTag: dev-8
 - name: gce-proxy
   newName: gcr.io/cloudsql-docker/gce-proxy
   newTag: 1.33.7

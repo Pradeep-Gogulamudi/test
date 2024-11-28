@@ -218,10 +218,10 @@ images:
   newTag: 5c93169529be4cb3a8be4d0a7c0d48fb46f188c5
 - name: nexus-portal
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/nexus-portal
-  newTag: acc-89a321514125b51207343d13bb494206a949057c
+  newTag: acc-80f58c22143a107bec7fcf7c2a1a30b2a4bfd4c3
 - name: nexus-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/nexus-service
-  newTag: f530c700a911c7af88f91cf2a5c6f883f6573090
+  newTag: 0b299e8a4472f0cdc99963f0707c52c43e71ad18
 - name: oauth-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/oauth-service
   newTag: 63c0c4b46b164a11bc889a4eee39ad4e8fcc2152
@@ -257,7 +257,7 @@ images:
   newTag: 031cb962aae0cbe2190158c65dc2b55b48246278
 - name: tracking-portal
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/tracking-portal
-  newTag: 3d6bb82854f8ab3e7e7060e07f1b49217c8f6b0f
+  newTag: e60c7c20ff248a3b33b104dea14419a1d7c3b7fa
 - name: tracking-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/tracking-service
   newTag: 8af138243f4d0f4798f68b51f6966dacb462831a
@@ -272,4 +272,4 @@ images:
   newTag: 72bf24d9e3b5f7f63d62e6e30d608866fc72696b
 - name: zendesk-retention-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/zendesk-retention-service
-  newTag: 2189b4c2a42ac7609cdbd2867bf346824ed19749
+  newTag: 910a905ce42bd8941edf246b5a302f0eae20c94d

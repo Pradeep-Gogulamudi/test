@@ -4,4 +4,3 @@ kind: Kustomization
 resources:
   - op-services-acc.yaml
   - cerebro.yaml
-  - esb.yaml

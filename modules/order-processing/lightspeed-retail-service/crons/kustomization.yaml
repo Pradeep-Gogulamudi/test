@@ -3,3 +3,5 @@ kind: Kustomization
 resources:
   - sales.yaml
   - sales-process.yaml
+  - products.yaml
+  - make-ready.yaml
