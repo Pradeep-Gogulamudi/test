@@ -21,8 +21,3 @@ spec:
             secretKeyRef:
                 name: esb
                 key: DB_USER
-        - name: ACC_DB_HOST
-          valueFrom:
-            secretKeyRef:
-                name: esb
-                key: DB_HOST

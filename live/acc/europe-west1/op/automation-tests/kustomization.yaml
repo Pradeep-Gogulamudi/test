@@ -5,7 +5,6 @@ resources:
 - ../../../../../modules/order-processing/automation-tests
 - cm.yaml
 
-
 patches:
 - path: patches/job.yaml
   target:
