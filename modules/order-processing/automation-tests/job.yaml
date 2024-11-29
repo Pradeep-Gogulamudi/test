@@ -10,8 +10,21 @@ spec:
       containers:
         - name: automation-tests
           image: op-automation-tests
-         # command: ["npm", "run", "test", "--testSuite=./tests/services/Mailling.spec.js"]
-          command: ["/bin/sh", "-ec", "sleep 1000"]
+          command: ["npx", "playwright", "test", "./tests/services/Mailing.spec.js"]
+          envFrom:
+          - configMapRef:
+              name: automation-tests-cm
+          env:  
+            - name: ACC_DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: esb
+                  key: DB_PASSWORD
+            - name: ACC_DB_USER
+              valueFrom:
+                secretKeyRef:
+                  name: esb
+                  key: DB_USER
           volumeMounts:
             - name: server-ca
               mountPath: /certs/server-ca.pem
