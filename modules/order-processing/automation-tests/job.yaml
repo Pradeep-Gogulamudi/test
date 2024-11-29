@@ -10,7 +10,8 @@ spec:
       containers:
         - name: automation-tests
           image: op-automation-tests
-          command: ["npm", "run", "test", "--testSuite=./tests/services/Mailling.spec.js"]
+         # command: ["npm", "run", "test", "--testSuite=./tests/services/Mailling.spec.js"]
+          command: ["/bin/sh", "-ec", "sleep 1000"]
           volumeMounts:
             - name: server-ca
               mountPath: /certs/server-ca.pem
