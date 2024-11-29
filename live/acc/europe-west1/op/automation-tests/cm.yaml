@@ -8,8 +8,9 @@ data:
   NODE_TLS_REJECT_UNAUTHORIZED: "0"
   ACC_DB_DATABASE: "mmc"
   ACC_DB_HOST: "10.3.0.53"
-  MAILING_BASE_URL: https://op-services-acc.vidaxl.org/mailing-service/api
+  MAILING_BASE_URL: http://mailing-service.mailing-service.cluster.svc.local/api
   MAILING_CLIENT_ID: b83f7b4a-15f8-4162-8d9a-591530f67123
   MAILING_CLIENT_SECRET: jjuEykVqiPDceX1Ui5jDqC9UB2jYjT3ZYtLYlIzxKLlcJ8rIsVtdn8wkbez3XluV
+  AUTH_BASE_URL: http://auth-service.order-processing.cluster.svc.local
 
 
