@@ -12,6 +12,7 @@ data:
   MAILING_CLIENT_ID: b83f7b4a-15f8-4162-8d9a-591530f67123
   MAILING_CLIENT_SECRET: jjuEykVqiPDceX1Ui5jDqC9UB2jYjT3ZYtLYlIzxKLlcJ8rIsVtdn8wkbez3XluV
   AUTH_BASE_URL: http://auth-service.order-processing.svc.cluster.local
-
+  ESB_CLIENT_ID: af0778b5-d403-42ed-a27e-13acca0c3138
+  ESB_CLIENT_SECRET: QduGFGE7ZkWw3ki1YdEAr4MLYCbjqLv0JGwlIYnZEEXYNMHELAakaqOhC4oj759G
 
 
