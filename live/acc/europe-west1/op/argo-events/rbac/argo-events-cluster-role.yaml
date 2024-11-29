@@ -46,36 +46,13 @@ rules:
   - apiGroups:
       - ""
     resources:
-      - pods
-      - pods/exec
-      - configmaps
-      - services
-      - persistentvolumeclaims
+      - '*'
     verbs:
-      - create
-      - get
-      - list
-      - watch
-      - update
-      - patch
-      - delete
-  # Secrets privileges are used to manage the NATs auth secrets. This can be removed from the ClusterRole and granted granularly per Namespace as needed
+      - '*'
   - apiGroups:
-      - ""
+      - batch
     resources:
-      - secrets
-    verbs:
-      - create
-      - get
-      - list
-      - update
-      - patch
-      - delete
-  - apiGroups:
-      - apps
-    resources:
-      - deployments
-      - statefulsets
+      - jobs
     verbs:
       - create
       - get
