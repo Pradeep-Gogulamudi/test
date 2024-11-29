@@ -4,7 +4,8 @@ metadata:
   name: mailing-sensor
   namespace: argo-events
 spec:
-  serviceAccountName: argo-events-sa
+  template:
+    serviceAccountName: argo-events-sa
   dependencies:
     - name: mailing
       eventSourceName: deployment-event-source
