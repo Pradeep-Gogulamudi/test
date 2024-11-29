@@ -26,7 +26,8 @@ spec:
                 generateName: automation-tests-
                 namespace: order-processing
               spec:
-                backoffLimit: 4
+                backoffLimit: 0
+                parallelism: 1
                 template:
                   spec:
                     restartPolicy: Never
