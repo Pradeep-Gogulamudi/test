@@ -9,7 +9,7 @@ spec:
         - name: cs-tracking-api-service
           volumeMounts:
             - name: config
-              mountPath: "/app/config/acc.json"
+              mountPath: "/app/.env"
               subPath: acc.json
       volumes:
         - name: config
