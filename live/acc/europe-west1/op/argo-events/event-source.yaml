@@ -105,7 +105,7 @@ spec:
       # resource version
       version: v1
       # resource kind
-      resource: Pod
+      resource: pods
       # type of events
       # possible values are ADD, DELETE, UPDATE
       # Optional
