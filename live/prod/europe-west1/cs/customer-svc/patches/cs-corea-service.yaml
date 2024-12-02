@@ -27,7 +27,7 @@ spec:
       volumes:
         - name: config
           secret:
-            secretName: cs-corea-service
+            secretName: cs-corea-service-eso
             items:
               - key: .env
                 path: .env
