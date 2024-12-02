@@ -11,43 +11,38 @@ spec:
             - name: MESSAGEBUSAPICLIENT_HOST
               valueFrom:
                 secretKeyRef:
-                  name: esb-gui
-                  key: MESSAGEBUSAPICLIENT_HOST
-            - name: MESSAGEBUSAPICLIENT_USERNAME
+                  name: esb
+                  key: RMQ_HOST
+            - name: MESSAGEBUSAPICLIENT_USER
               valueFrom:
                 secretKeyRef:
-                  name: esb-gui
-                  key: MESSAGEBUSAPICLIENT_USERNAME
+                  name: esb
+                  key: RMQ_USERNAME
             - name: MESSAGEBUSAPICLIENT_PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: esb-gui
-                  key: MESSAGEBUSAPICLIENT_PASSWORD
-            - name: DB_MMC_DSN
-              valueFrom:
-                secretKeyRef:
-                  name: esb-gui
-                  key: DB_MMC_DSN
+                  name: esb
+                  key: RMQ_PASSWORD
             - name: DB_MMC_PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: esb-gui
-                  key: DB_MMC_PASSWORD
+                  name: esb
+                  key: DB_PASSWORD
             - name: DB_MMC_USERNAME
               valueFrom:
                 secretKeyRef:
-                  name: esb-gui
-                  key: DB_MMC_USERNAME
+                  name: esb
+                  key: DB_USER
             - name: PHINX_DB_PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: esb-gui
-                  key: PHINX_DB_PASSWORD
+                  name: esb
+                  key: DB_PASSWORD
             - name: PHINX_DB_USER
               valueFrom:
                 secretKeyRef:
-                  name: esb-gui
-                  key: PHINX_DB_USER
+                  name: esb
+                  key: DB_USER
             - name: OAUTH_APP_ID
               valueFrom:
                 secretKeyRef:
