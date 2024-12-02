@@ -13,11 +13,11 @@ spec:
                 secretKeyRef:
                   name: esb
                   key: RMQ_HOST
-            - name: MESSAGEBUSAPICLIENT_USER
+            - name: MESSAGEBUSAPICLIENT_USERNAME
               valueFrom:
                 secretKeyRef:
                   name: esb
-                  key: RMQ_USERNAME
+                  key: RMQ_USER
             - name: MESSAGEBUSAPICLIENT_PASSWORD
               valueFrom:
                 secretKeyRef:
