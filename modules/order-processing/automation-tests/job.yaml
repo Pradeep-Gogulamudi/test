@@ -10,13 +10,13 @@ spec:
       containers:
         - name: automation-tests
           image: op-automation-tests
-        command: ["/bin/sh", "-c"]
-        args:
-          - |
-            echo "Sleeping for 60 seconds...";
-            sleep 60;
-            echo "Running Playwright tests...";
-            npx playwright test ./tests/services/Mailing.spec.js;
+          command: ["/bin/sh", "-c"]
+          args:
+            - |
+              echo "Sleeping for 60 seconds...";
+              sleep 60;
+              echo "Running Playwright tests...";
+              npx playwright test ./tests/services/Mailing.spec.js;
           envFrom:
           - configMapRef:
               name: automation-tests-cm
