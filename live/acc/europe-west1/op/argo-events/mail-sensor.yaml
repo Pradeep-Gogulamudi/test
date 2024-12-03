@@ -17,7 +17,7 @@ spec:
           group: batch
           version: v1
           resource: jobs
-          operation: update
+          operation: delete
           liveObject: true
           source:
             resource:
