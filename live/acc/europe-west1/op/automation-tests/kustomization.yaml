@@ -4,6 +4,8 @@ kind: Kustomization
 resources:
 - ../../../../../modules/order-processing/automation-tests
 - cm.yaml
+- deployment.yaml
+- svc.yaml
 
 patches:
 - path: patches/job.yaml

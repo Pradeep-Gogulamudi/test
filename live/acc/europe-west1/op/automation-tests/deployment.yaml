@@ -17,7 +17,7 @@ spec:
       - name: allure
         image: frankescobar/allure-docker-service
         ports:
-        - containerPort: 4040
+        - containerPort: 5050
         volumeMounts:
         - name: allure-results
           mountPath: /allure-results
