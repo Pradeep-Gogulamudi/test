@@ -16,7 +16,7 @@ spec:
               echo "Sleeping for 60 seconds...";
               sleep 60;
               echo "Running Playwright tests...";
-              npx playwright test ./tests/services/Mailing.spec.js;
+              npx playwright test --reporter=line,allure-playwright ./tests/services/Mailing.spec.js;
           envFrom:
           - configMapRef:
               name: automation-tests-cm
