@@ -10,7 +10,13 @@ spec:
       containers:
         - name: automation-tests
           image: op-automation-tests
-          command: ["npx", "playwright", "test", "./tests/services/Mailing.spec.js"]
+        command: ["/bin/sh", "-c"]
+        args:
+          - |
+            echo "Sleeping for 60 seconds...";
+            sleep 60;
+            echo "Running Playwright tests...";
+            npx playwright test ./tests/services/Mailing.spec.js;
           envFrom:
           - configMapRef:
               name: automation-tests-cm
@@ -35,6 +41,8 @@ spec:
             - name: client-key
               mountPath: /certs/client-key.pem
               subPath: client-key.pem
+            - name: allure-results
+              mountPath: /app/allure-results
       volumes:
         - name: server-ca
           secret:
@@ -54,6 +62,8 @@ spec:
             items:
               - key: client-key.pem
                 path: client-key.pem
+        - name: allure-results
+          emptyDir: {}
   backoffLimit: 4
 
 

@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: allure-server
+  namespace: order-processing
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: allure
+  template:
+    metadata:
+      labels:
+        app: allure
+    spec:
+      containers:
+      - name: allure
+        image: frankescobar/allure-docker-service
+        ports:
+        - containerPort: 4040
+        volumeMounts:
+        - name: allure-results
+          mountPath: /allure-results
+      volumes:
+      - name: allure-results
+        emptyDir: {}

@@ -11,16 +11,16 @@ spec:
       # namespace to listen events within
       namespace: cancellation-service
       # resource group
-      group: apps
+      group: ""
       # resource version
       version: v1
       # resource kind
-      resource: deployments
+      resource: pods
       # type of events
       # possible values are ADD, DELETE, UPDATE
       # Optional
       eventTypes:
-        - UPDATE
+        - ADD
       # optional.
       filter:
         # This indicates only watch the events happened after the service start time.
@@ -41,16 +41,16 @@ spec:
       # namespace to listen events within
       namespace: order-processing
       # resource group
-      group: apps
+      group: ""
       # resource version
       version: v1
       # resource kind
-      resource: deployments
+      resource: pods
       # type of events
       # possible values are ADD, DELETE, UPDATE
       # Optional
       eventTypes:
-        - UPDATE
+        - ADD
       # optional.
       filter:
         # This indicates only watch the events happened after the service start time.
@@ -71,16 +71,16 @@ spec:
       # namespace to listen events within
       namespace: order-processing
       # resource group
-      group: apps
+      group: ""
       # resource version
       version: v1
       # resource kind
-      resource: deployments
+      resource: pods
       # type of events
       # possible values are ADD, DELETE, UPDATE
       # Optional
       eventTypes:
-        - UPDATE
+        - ADD
       # optional.
       filter:
         # This indicates only watch the events happened after the service start time.
