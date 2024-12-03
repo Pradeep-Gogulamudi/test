@@ -24,7 +24,7 @@ spec:
               apiVersion: batch/v1
               kind: Job
               metadata:
-                generateName: automation-tests
+                name: automation-tests
                 namespace: order-processing
               # spec:
               #   backoffLimit: 0
