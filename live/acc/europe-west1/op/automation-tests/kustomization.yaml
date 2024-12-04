@@ -6,6 +6,7 @@ resources:
 - cm.yaml
 - deployment.yaml
 - svc.yaml
+- pvc.yaml
 
 patches:
 - path: patches/job.yaml

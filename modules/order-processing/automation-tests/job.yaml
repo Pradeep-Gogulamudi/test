@@ -63,7 +63,8 @@ spec:
               - key: client-key.pem
                 path: client-key.pem
         - name: allure-results
-          emptyDir: {}
+          persistentVolumeClaim:
+            claimName: allure-results-pvc
   backoffLimit: 4
 
 

@@ -20,7 +20,9 @@ spec:
         - containerPort: 5050
         volumeMounts:
         - name: allure-results
-          mountPath: /allure-results
+          mountPath: /app/allure-results
       volumes:
-      - name: allure-results
-        emptyDir: {}
+        - name: allure-results
+          persistentVolumeClaim:
+            claimName: allure-results-pvc
+
