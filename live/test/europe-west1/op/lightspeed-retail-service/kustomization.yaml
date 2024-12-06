@@ -24,6 +24,10 @@ patches:
   target:
     kind: CronJob
     name: lightspeed-sales
+- path: patches/pickup.yaml
+  target:
+    kind: CronJob
+    name: lightspeed-pickup-sales
 
 images:
 - name: lightspeed-retail-service-cron
