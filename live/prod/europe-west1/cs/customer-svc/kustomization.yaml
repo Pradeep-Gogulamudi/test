@@ -132,10 +132,6 @@ patches:
   target:
     kind: Deployment
     name: cs-suggestions-api-service
-- path: patches/quality-pictures-epic-pqs.yaml
-  target:
-    kind: Deployment
-    name: quality-pictures-epic-pqs
 - path: patches/zendesk-nl-search-app.yaml
   target:
     kind: Deployment
