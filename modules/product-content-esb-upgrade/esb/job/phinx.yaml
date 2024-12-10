@@ -27,10 +27,11 @@ spec:
             ]
           env:
             - name: CLOUDSQL_PROXY_CONN_STR
-              valueFrom:
-                secretKeyRef:
-                  name: csql
-                  key: CLOUDSQL_PROXY_CONN_STR
+              value: vdxl-acc-product-content-01:europe-west1:acc-product-content-esb-mysql-php-upgrade
+              # valueFrom:
+              #   secretKeyRef:
+              #     name: csql
+              #     key: CLOUDSQL_PROXY_CONN_STR
             - name: CLOUDSQL_PROXY_CONN_STR_MIDDLEMAN
               valueFrom:
                 secretKeyRef:

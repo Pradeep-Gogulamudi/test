@@ -9,7 +9,7 @@ spec:
           command: ["/start.sh"]
           env:
             - name: ESB_HOSTNAME
-              value: esb-listener-03=upgrade
+              value: esb-listener-03-upgrade
             - $patch: delete
               name: LOGFILE
             - name: STACK_ENV
