@@ -9,8 +9,8 @@ spec:
         - name: order-search-api-service
           volumeMounts:
             - name: config
-              mountPath: "/app/config/acc.json"
-              subPath: acc.json
+              mountPath: "/app/.env"
+              subPath: .env
       volumes:
         - name: config
           secret:
