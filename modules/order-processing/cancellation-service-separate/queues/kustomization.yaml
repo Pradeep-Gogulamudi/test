@@ -3,4 +3,5 @@ kind: Kustomization
 resources:
   - order-cancellation.yaml
   - error-consumer.yaml
+  - forward-response.yaml
 
