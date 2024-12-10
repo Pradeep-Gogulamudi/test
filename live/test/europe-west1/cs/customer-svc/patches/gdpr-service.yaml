@@ -9,8 +9,8 @@ spec:
         - name: gdpr-service
           volumeMounts:
             - name: config
-              mountPath: "/app/.env"
-              subPath: .env
+              mountPath: "/app/config/test.json"
+              subPath: test.json
       volumes:
         - name: config
           secret:
