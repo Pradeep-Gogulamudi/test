@@ -5,6 +5,7 @@ namespace: product-content
 resources:
 - ../../../../../modules/product-content
 - ../../../../../modules/product-content-tools/pc-data-export
+- ../../../../../modules/product-content-tools/pc-design-fs-storage-transfer
 - ../../../../../modules/product-content-tools/pc-excess-stock
 - ../../../../../modules/product-content-tools/redis-backup-job
 - secrets
@@ -112,6 +113,9 @@ images:
 - name: pc-data-export
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/pc-data-export
   newTag: master-2
+- name: pc-design-fs-storage-transfer
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/pc-design-fs-storage-transfer
+  newTag: dev-2
 - name: pc-excess-stock
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/pc-excess-stock
   newTag: master-4

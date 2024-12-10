@@ -1,0 +1,38 @@
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: pc-design-fs-storage-transfer-pause
+spec:
+  schedule: "35 15 * * *" # 08.35 CST
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          serviceAccountName: product-content
+          restartPolicy: OnFailure
+          containers:
+          - name: pc-design-fs-storage-transfer-pause
+            image: pc-design-fs-storage-transfer
+            command: ["/bin/sh", "-c"]
+            args:
+            - /scripts/pause_transfer.sh
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: pc-design-fs-storage-transfer-resume
+spec:
+  schedule: "35 00 * * *" # 17.35 CST
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          serviceAccountName: product-content
+          restartPolicy: OnFailure
+          containers:
+          - name: pc-design-fs-storage-transfer-resume
+            image: pc-design-fs-storage-transfer
+            command: ["/bin/sh", "-c"]
+            args:
+            - /scripts/resume_transfer.sh
