@@ -24,4 +24,4 @@ commonLabels:
 images:
 - name: op-automation-tests
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/op-automation-tests
-  newTag: main-11
+  newTag: feature-op-4982-add-service-to-run-automated-tests-similar-to-loadtest-service-4
