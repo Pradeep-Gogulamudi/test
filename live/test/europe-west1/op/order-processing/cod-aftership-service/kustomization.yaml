@@ -3,3 +3,9 @@ kind: Kustomization
 
 resources:
   - ../../../../../../modules/order-processing/cod-aftership-service/
+
+
+- path: patches/fetch.yaml
+  target:
+    kind: CronJob
+    name: cod-aftership-fetch-cron
