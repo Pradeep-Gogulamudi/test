@@ -77,9 +77,7 @@ spec:
               - key: client-key.pem
                 path: client-key.pem
         - name: allure-results
-          hostPath:
-            path: /shared/allure-results
-            type: DirectoryOrCreate
+          emptyDir: {}
 
 
 
