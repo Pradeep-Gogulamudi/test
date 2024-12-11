@@ -1,26 +1,40 @@
-apiVersion: batch/v1
-kind: Job
+apiVersion: apps/v1
+kind: Deployment
 metadata:
   name: automation-tests
   namespace: order-processing
 spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: automation-tests
   template:
+    metadata:
+      labels:
+        app: automation-tests
     spec:
-      restartPolicy: Never
+      restartPolicy: Always
       containers:
+        - name: allure
+          image: frankescobar/allure-docker-service
+          ports:
+          - containerPort: 5050
+          volumeMounts:
+          - name: allure-results
+            mountPath: /app/allure-results
         - name: automation-tests
           image: op-automation-tests
-          command: ["/bin/sh", "-c"]
-          args:
-            - |
-              echo "Sleeping for 60 seconds...";
-              sleep 60;
-              echo "Running Playwright tests...";
-              npx playwright test --reporter=line,allure-playwright ./tests/services/Mailing.spec.js;
+          # command: ["/bin/sh", "-c"]
+          # args:
+          #   - |
+          #     echo "Sleeping for 60 seconds...";
+          #     sleep 60;
+          #     echo "Running Playwright tests...";
+          #     npx playwright test --reporter=line,allure-playwright ./tests/services/Mailing.spec.js;
           envFrom:
-          - configMapRef:
-              name: automation-tests-cm
-          env:  
+            - configMapRef:
+                name: automation-tests-cm
+          env:
             - name: ACC_DB_PASSWORD
               valueFrom:
                 secretKeyRef:
@@ -63,8 +77,9 @@ spec:
               - key: client-key.pem
                 path: client-key.pem
         - name: allure-results
-          persistentVolumeClaim:
-            claimName: allure-results-pvc
-  backoffLimit: 4
+          hostPath:
+            path: /shared/allure-results
+            type: DirectoryOrCreate
+
 
 

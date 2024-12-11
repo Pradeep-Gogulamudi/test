@@ -4,15 +4,15 @@ kind: Kustomization
 resources:
 - ../../../../../modules/order-processing/automation-tests
 - cm.yaml
-- deployment.yaml
+#- deployment.yaml
 - svc.yaml
-- pvc.yaml
+#- pvc.yaml
 
-patches:
-- path: patches/job.yaml
-  target:
-    kind: Job
-    name: automation-tests
+# patches:
+# - path: patches/job.yaml
+#   target:
+#     kind: Job
+#     name: automation-tests
 
 commonLabels:
   domain: order-processing

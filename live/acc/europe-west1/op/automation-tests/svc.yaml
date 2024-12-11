@@ -5,7 +5,7 @@ metadata:
   namespace: order-processing
 spec:
   selector:
-    app: allure
+    app: automation-tests
   ports:
   - protocol: TCP
     port: 80
