@@ -24,6 +24,8 @@ spec:
             mountPath: /app/allure-results
         - name: automation-tests
           image: op-automation-tests
+          ports:
+          - containerPort: 3000
           # command: ["/bin/sh", "-c"]
           # args:
           #   - |
