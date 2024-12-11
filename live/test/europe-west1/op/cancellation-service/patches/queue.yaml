@@ -9,4 +9,4 @@ spec:
       containers:
         - image: cancellation-service-cron
           name: cancellation-service-queue-order-cancellation
-          command: ["php", "artisan", "queue:work", "--queue=order-cancellation-rest"]
+          command: ["php", "artisan", "queue:work", "--queue=order-cancellation"]
