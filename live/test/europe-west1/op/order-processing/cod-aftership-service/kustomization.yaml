@@ -5,6 +5,7 @@ resources:
   - ../../../../../../modules/order-processing/cod-aftership-service/
 
 
+patches:
 - path: patches/fetch.yaml
   target:
     kind: CronJob
