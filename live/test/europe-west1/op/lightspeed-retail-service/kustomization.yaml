@@ -31,6 +31,18 @@ patches:
 - path: patches/customers.yaml
   target:
     kind: CronJob
+    name: lightspeed-sales
+- path: patches/sales-awaiting.yaml
+  target:
+    kind: CronJob
+    name: lightspeed-awaiting-sales
+- path: patches/sales-closed.yaml
+  target:
+    kind: CronJob
+    name: lightspeed-closed-sales
+- path: patches/customers.yaml
+  target:
+    kind: CronJob
     name: lightspeed-customers
 - path: patches/pickup.yaml
   target:
