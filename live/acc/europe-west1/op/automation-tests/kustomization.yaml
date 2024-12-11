@@ -5,6 +5,7 @@ kind: Kustomization
 resources:
 - ../../../../../modules/order-processing/automation-tests
 - cm.yaml
+- ingress.yaml
 #- deployment.yaml
 - svc.yaml
 #- pvc.yaml

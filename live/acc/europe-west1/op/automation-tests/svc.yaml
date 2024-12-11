@@ -7,7 +7,10 @@ spec:
   selector:
     app: automation-tests
   ports:
-  - protocol: TCP
+  - name: allure
     port: 80
     targetPort: 5050
+  - name: node 
+    port: 8080
+    targetPort: 3000
 
