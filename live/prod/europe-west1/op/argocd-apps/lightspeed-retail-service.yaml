@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: lightspeed-retail-service
+  namespace: argocd
+  labels:
+    domain: order-processing
+spec:
+  project: order-processing
+  destination:
+    namespace: order-processing
+  source:
+    path: live/prod/europe-west1/op/lightspeed-retail-service
+
+  # Sync policy automatic for prod environment
+  syncPolicy:
+    automated:
+      prune: true

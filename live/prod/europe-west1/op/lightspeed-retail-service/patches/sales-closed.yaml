@@ -10,5 +10,5 @@ spec:
       template:
         spec:
           containers:
-            - name: lightspeed-sales
+            - name: lightspeed-closed-sales
               image: lightspeed-retail-service-cron

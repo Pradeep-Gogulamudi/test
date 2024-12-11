@@ -1,0 +1,14 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: not-important
+spec:
+  concurrencyPolicy: Forbid
+  schedule: "0 0 1 1 *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+            - name: lightspeed-closed-sales
+              image: lightspeed-retail-service-cron
