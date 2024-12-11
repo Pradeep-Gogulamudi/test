@@ -40,10 +40,10 @@ patches:
 images:
 - name: lightspeed-retail-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/lightspeed-retail-service-cron
-  newTag: test-23
+  newTag: test-24
 - name: lightspeed-retail-service-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/lightspeed-retail-service-fpm
-  newTag: test-23
+  newTag: test-24
 - name: lightspeed-retail-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/lightspeed-retail-service-web
-  newTag: test-23
+  newTag: test-24
