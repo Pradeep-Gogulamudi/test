@@ -1,10 +1,10 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
+#- deployment.yaml
 resources:
 - ../../../../../modules/order-processing/automation-tests
 - cm.yaml
-#- deployment.yaml
 - svc.yaml
 #- pvc.yaml
 
@@ -22,4 +22,4 @@ commonLabels:
 images:
 - name: op-automation-tests
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/op-automation-tests
-  newTag: main-8
+  newTag: feature-op-4982-add-service-to-run-automated-tests-similar-to-loadtest-service-1
