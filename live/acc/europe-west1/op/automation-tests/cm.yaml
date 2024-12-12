@@ -22,12 +22,12 @@ data:
   VERIFY_TOKEN_SECRET: mvJMRNHJhPVUWHYNkAs0pohIUgMqsUpetnNFa5jTkMBMPs4NZGB8hdBylb7T4CjX
 
 # Cancellation service
-  CANCELLATION_BASE_URL: http://cancellation-service/api/v1/cancellations
+  CANCELLATION_BASE_URL: http://cancellation-service.cancellation-service.svc.cluster.local/api/v1/cancellations
   CANC_CLIENT_ID: 55a709a0-8c9a-4d4a-866e-ebf080324325
   CANC_CLIENT_SECRET: mvJMRNHJhPVUWHYNkAs0pohIUgMqsUpetnNFa5jTkMBMPs4NZGB8hdBylb7T4CjX
 
 # Error service
-  ERROR_SERVICE_BASE_URL: http://error-service
+  ERROR_SERVICE_BASE_URL: http://error-service.order-processing.svc.cluster.local
   ERROR_CLIENT_ID: 75421a4c-900d-49e7-8b9b-1458b970a373
   ERROR_CLIENT_SECRET: XyYz4KC8TQtQmLavdzXuIdcAbWXc4CFQAENF04IhDnaHyW7ZbzHxFr8wEp2L7z7g
   ERROR_SERVICE_USERNAME: J.Shmoe@vidaxl.com
@@ -40,5 +40,4 @@ data:
   SALESFORCE_CLIENT_ID: 077b9c9f-f8e7-43ca-8873-c31b3dbe5b0d
   SALESFORCE_USERNAME: 021740fe-fad8-47af-95df-c88133bf293b
   SALESFORCE_PASSWORD: DD9WanaVXJW@6dgZopFU8Nz54uDRiZj8
-
 
