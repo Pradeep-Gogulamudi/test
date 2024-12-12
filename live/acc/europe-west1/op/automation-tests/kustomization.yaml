@@ -4,11 +4,11 @@ kind: Kustomization
 #- deployment.yaml
 #- deployment.yaml
 #- deployment.yaml
+#- deployment.yaml
 resources:
 - ../../../../../modules/order-processing/automation-tests
 - cm.yaml
 - ingress.yaml
-#- deployment.yaml
 - svc.yaml
 #- pvc.yaml
 
@@ -26,4 +26,4 @@ commonLabels:
 images:
 - name: op-automation-tests
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/op-automation-tests
-  newTag: main-13
+  newTag: main-14
