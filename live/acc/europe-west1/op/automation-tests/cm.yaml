@@ -27,7 +27,7 @@ data:
   CANC_CLIENT_SECRET: mvJMRNHJhPVUWHYNkAs0pohIUgMqsUpetnNFa5jTkMBMPs4NZGB8hdBylb7T4CjX
 
 # Error service
-  ERROR_SERVICE_BASE_URL: http://error-service.order-processing.svc.cluster.local
+  ERROR_SERVICE_BASE_URL: http://error-service.order-processing.svc.cluster.local/api/v1/errors
   ERROR_CLIENT_ID: 75421a4c-900d-49e7-8b9b-1458b970a373
   ERROR_CLIENT_SECRET: XyYz4KC8TQtQmLavdzXuIdcAbWXc4CFQAENF04IhDnaHyW7ZbzHxFr8wEp2L7z7g
   ERROR_SERVICE_USERNAME: J.Shmoe@vidaxl.com
