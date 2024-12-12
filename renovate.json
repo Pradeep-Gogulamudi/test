@@ -1,36 +1,52 @@
-{
-    "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-    "extends": [
-        "config:base"
-    ],
-    "ignorePaths": [
-        ".terraform.lock.hcl"
-    ],
-    "ignoreDeps": [],
-    "packageRules": [
-        {
-            "matchUpdateTypes": [
-                "major"
-            ],
-            "groupName": "major dependencies",
-            "groupSlug": "major",
-            "automerge": false
-        },
-        {
-            "matchUpdateTypes": [
-                "minor",
-                "patch"
-            ],
-            "groupName": "non-major dependencies",
-            "groupSlug": "non-major",
-            "automerge": false
-        }
-    ],
-    "rangeStrategy": "auto",
-    "stabilityDays": 5,
-    "labels": [
-        "dependencies",
-        "renovate"
-    ],
-    "prCreation": "immediate"
+can you approve this {
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "configVersion": 2,
+  "extends": [
+    "local>Cloud-Technology-Solutions/renovate-config:renovate-default"
+  ],
+  "dependencyDashboard": true,
+  "baseBranches": ["master"],
+  "ignorePaths": [
+    ".terraform.lock.hcl"
+  ],
+  "ignoreDeps": [],
+  "packageRules": [
+    {
+      "matchUpdateTypes": ["major"],
+      "groupName": "major dependencies",
+      "groupSlug": "major",
+      "automerge": false
+    },
+    {
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "non-major dependencies",
+      "groupSlug": "non-major",
+      "automerge": false
+    },
+    {
+      "matchManagers": ["kubernetes"],
+      "groupName": "kubernetes dependencies",
+      "groupSlug": "kubernetes",
+      "automerge": false
+    },
+    {
+      "matchManagers": ["helm"],
+      "groupName": "helm dependencies",
+      "groupSlug": "helm",
+      "automerge": false
+    },
+    {
+      "matchManagers": ["kustomize"],
+      "groupName": "kustomize dependencies",
+      "groupSlug": "kustomize",
+      "automerge": false
+    }
+  ],
+  "rangeStrategy": "auto",
+  "stabilityDays": 5,
+  "labels": [
+    "dependencies",
+    "renovate"
+  ],
+  "prCreation": "immediate"
 }
