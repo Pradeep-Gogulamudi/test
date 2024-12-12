@@ -4,28 +4,19 @@ metadata:
   name: mailing-sensor
   namespace: argo-events
 spec:
-  template:
-    serviceAccountName: argo-events-sa
   dependencies:
     - name: mailing
       eventSourceName: deployment-event-source
       eventName: mailing
   triggers:
     - template:
-        name: automation-tests-trigger
-        k8s:
-          group: batch
-          version: v1
-          resource: jobs
-          operation: delete
-          liveObject: true
-          source:
-            resource:
-              apiVersion: batch/v1
-              kind: Job
-              metadata:
-                name: automation-tests
-                namespace: order-processing
+        name: http-trigger
+        http:
+          url: http://allure-service.order-processing.svc.cluster.local:8080/run/test
+          method: GET
+      retryStrategy:
+        steps: 3
+        duration: 3s
               # spec:
               #   backoffLimit: 0
               #   parallelism: 1

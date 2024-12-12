@@ -12,7 +12,7 @@ spec:
     - template:
         name: http-trigger
         http:
-          url: http://load-testing-service.order-processing.svc.cluster.local/run/LoadTestAuth
+          url: http://allure-service.order-processing.svc.cluster.local:8080/run/test
           method: GET
       retryStrategy:
         steps: 3

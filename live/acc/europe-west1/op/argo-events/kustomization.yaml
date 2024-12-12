@@ -5,10 +5,10 @@ resources:
 - ../../../../../modules/argo-events
 - rbac
 - event-source.yaml
-#- auth-sensor.yaml
+- auth-sensor.yaml
 - mail-sensor.yaml
-#- error-sensor.yaml
-#- canc-sensor.yaml
+- error-sensor.yaml
+- canc-sensor.yaml
 
 namespace: argo-events
 
