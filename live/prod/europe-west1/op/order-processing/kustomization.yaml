@@ -44,7 +44,7 @@ resources:
 - esb-gui
 - esb-redis
 - salesoffice-service
-#- cod-aftership-service
+- cod-aftership-service
 
 patches:
 - path: patches/sa-patch.yaml
