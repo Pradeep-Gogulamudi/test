@@ -13,6 +13,10 @@ data:
     @include pods-mailing.conf
     @include pods-error.conf
     @include pods-auth.conf
+    @include pods-cod.conf
+    @include pods-gln.conf
+    @include pods-esb-gui.conf
+    @include pods-lightspeed.conf
     @include pods-edifact.conf
     #@include file-fluent.conf
     @include elastic-fluent.conf
@@ -124,6 +128,82 @@ data:
       @type record_transformer
       <record>
       service edifact
+      </record>
+    </filter>
+  pods-cod.conf: |-
+    <source>
+      @type tail
+      read_from_head true
+      tag cod.*
+      path /var/log/pods/order-processing_cod*/*/*.log
+      pos_file /var/log/fluentd-cod.log.pos
+      exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
+      <parse>
+        @type none
+      </parse>
+    </source>
+    
+    <filter cod.**>
+      @type record_transformer
+      <record>
+      service cod
+      </record>
+    </filter>
+  pods-gln.conf: |-
+    <source>
+      @type tail
+      read_from_head true
+      tag gln.*
+      path /var/log/pods/order-processing_gln*/*/*.log
+      pos_file /var/log/fluentd-gln.log.pos
+      exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
+      <parse>
+        @type none
+      </parse>
+    </source>
+    
+    <filter gln.**>
+      @type record_transformer
+      <record>
+      service gln
+      </record>
+    </filter>
+  pods-lightspeed.conf: |-
+    <source>
+      @type tail
+      read_from_head true
+      tag lightspeed.*
+      path /var/log/pods/order-processing_lightspeed*/*/*.log
+      pos_file /var/log/fluentd-lightspeed.log.pos
+      exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
+      <parse>
+        @type none
+      </parse>
+    </source>
+    
+    <filter lightspeed.**>
+      @type record_transformer
+      <record>
+      service lightspeed
+      </record>
+    </filter>
+  pods-esb-gui.conf: |-
+    <source>
+      @type tail
+      read_from_head true
+      tag esb-gui.*
+      path /var/log/pods/order-processing_esb_gui*/*/*.log
+      pos_file /var/log/fluentd-esb-gui.log.pos
+      exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
+      <parse>
+        @type none
+      </parse>
+    </source>
+    
+    <filter esb-gui.**>
+      @type record_transformer
+      <record>
+      service esb-gui
       </record>
     </filter>
 #
