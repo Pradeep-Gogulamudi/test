@@ -214,7 +214,7 @@ images:
   newTag: 4df1d179e34dbd9847ae4e3c9d9f7157d763bfbf
 - name: memo-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/memo-api-service
-  newTag: 192788d3fa54e174b97399f6b225ed0064809322
+  newTag: d9f5076b51f8e9ffdb4481bde933d5dd17fa6f0e
 - name: my-account-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/my-account-api-service
   newTag: 58f6e1c702f487db90d1237ce42f73a75dd397e5
