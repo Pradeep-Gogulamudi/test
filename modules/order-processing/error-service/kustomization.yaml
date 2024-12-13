@@ -6,3 +6,4 @@ resources:
   - default.yaml
   - delete-cron.yaml
   - purge-cron.yaml
+  - soft-deleted-services-corn-job.yaml
