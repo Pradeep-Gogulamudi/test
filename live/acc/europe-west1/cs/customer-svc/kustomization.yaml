@@ -187,7 +187,7 @@ images:
   newTag: 5e5ce0704296a958a70aed3fbedaa17d5e499789
 - name: cs-tracking-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-tracking-api-service
-  newTag: b239243706695a6ee04297241b2490c902efa5f0
+  newTag: c7e801a42d3b353b7d5ecc348b92a1fd1672a2bf
 - name: elasticsearch-db-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/elasticsearch-db-service
   newTag: af53b4716978a762c1ab69d89edfd9cf7831966f
