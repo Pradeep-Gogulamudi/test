@@ -9,8 +9,8 @@ spec:
         - name: my-account-api-service
           volumeMounts:
             - name: config
-              mountPath: "/app/config/acc.json"
-              subPath: acc.json
+              mountPath: "/app/config/.env"
+              subPath: .env
           livenessProbe:
             httpGet:
               port: 3000
