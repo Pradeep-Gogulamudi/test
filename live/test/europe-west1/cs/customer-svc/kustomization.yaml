@@ -178,7 +178,7 @@ images:
   newTag: 95e744dda9e4279da16e85725d10b713a15c9c54
 - name: cs-firestore-db-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-firestore-db-service
-  newTag: 2e814f9ae09c2cc20a2f83ff6f4ef139f6fcaa0f
+  newTag: 4307b69875b22d5f8c5f39ceece4021029cae590
 - name: cs-intent-detection-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-intent-detection-service
   newTag: 420a8f02d584eaf9d3fc0c8816fd45293fba3518
