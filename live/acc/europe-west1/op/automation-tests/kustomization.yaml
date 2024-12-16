@@ -5,11 +5,11 @@ kind: Kustomization
 #- deployment.yaml
 #- deployment.yaml
 #- deployment.yaml
+#- deployment.yaml
 resources:
 - ../../../../../modules/order-processing/automation-tests
 - cm.yaml
 - ingress.yaml
-#- deployment.yaml
 - svc.yaml
 #- pvc.yaml
 
