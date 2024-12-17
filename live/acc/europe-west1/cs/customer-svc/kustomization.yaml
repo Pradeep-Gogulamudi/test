@@ -144,6 +144,10 @@ patches:
   target:
     kind: Deployment
     name: zendesk-nl-search-app
+- path: patches/user-data-couchbase-service.yaml
+  target:
+    kind: Deployment
+    name: user-data-couchbase-service
 #- path: patches/ss-feedback-report-app.yaml
 #  target:
 #    kind: Deployment
