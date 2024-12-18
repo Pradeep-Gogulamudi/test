@@ -1,7 +1,7 @@
 apiVersion: batch/v1
 kind: CronJob
 metadata:
-  name: error-soft-deleted-services-corn
+  name: error-soft-deleted-services-cron
   namespace: order-processing
 spec:
   schedule: "0 0 1 */6 *"
@@ -10,7 +10,7 @@ spec:
       template:
         spec:
           containers:
-            - name: error-soft-deleted-services-corn
+            - name: error-soft-deleted-services-cron
               image: error-service-cron
               command: ["php", "artisan", "app:remove-soft-deleted-services-and-errors"]
               imagePullPolicy: Always
