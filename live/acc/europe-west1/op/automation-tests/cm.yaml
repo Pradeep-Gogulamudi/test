@@ -47,3 +47,6 @@ data:
   ESB_USER_2_USERNAME: testusercsv2@vidaxl.com
   ESB_USER_2_PASSWORD: Pomocnik9
 
+  # ESB GUI
+  ESB_GUI_LOGIN_URL: https://op-esb-acc.vidaxl.org/admin/login/
+
