@@ -4,7 +4,7 @@ metadata:
   labels:
     domain: product-content
     app: esb-connector
-  name: esb-connector
+  name: esb-connector-upgrade
   namespace: product-content-upgrade
 spec:
   type: NodePort

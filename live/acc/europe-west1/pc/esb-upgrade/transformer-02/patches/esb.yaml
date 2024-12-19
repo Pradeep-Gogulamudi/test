@@ -4,6 +4,7 @@ metadata:
   name: not-important
   labels:
 spec:
+  template:
     spec:
       containers:
         - name: esb
