@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: not-important
+spec:
+    spec:
+      containers:
+        - name: esb
+          command: ["/start.sh"]
+          env:
+            - name: ESB_HOSTNAME
+              value: esb-listener-04-upgrade
+            - $patch: delete
+              name: LOGFILE
+            - name: STACK_ENV
+              value: acc
+          volumeMounts:
+            - mountPath: /var/www/data/log
+              name: varwwwdatalog
+      volumes:
+        - name: varwwwdatalog
+          emptyDir: {}
