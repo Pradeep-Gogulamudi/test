@@ -10,7 +10,7 @@ spec:
           command: ["/start.sh"]
           env:
             - name: ESB_HOSTNAME
-              value: esb-transformer-02
+              value: esb-transformer-02-upgrade
             - $patch: delete
               name: LOGFILE
             - name: STACK_ENV

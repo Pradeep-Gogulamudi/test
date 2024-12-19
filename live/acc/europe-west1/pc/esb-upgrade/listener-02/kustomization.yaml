@@ -1,6 +1,6 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
-nameSuffix: listener-02
+nameSuffix: listener-02-upgrade
 
 resources:
   - ../../../../../../modules/product-content-esb-upgrade/esb/deployment

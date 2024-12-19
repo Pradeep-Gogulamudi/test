@@ -16,7 +16,7 @@ spec:
         - name: ipwhitelist
           namespace: default
       services:
-        - name: esb-connector-02
+        - name: esb-connector-02-upgrade
           passHostHeader: true
           port: 81
 ---
@@ -35,7 +35,7 @@ spec:
         - name: ipwhitelist
           namespace: default
       services:
-        - name: esb-connector-02
+        - name: esb-connector-02-upgrade
           passHostHeader: true
           port: 81
   tls:
@@ -61,7 +61,7 @@ spec:
         - name: productsup-download-rewrite
           namespace: product-content-upgrade
       services:
-        - name: esb-connector
+        - name: esb-connector-upgrade
           passHostHeader: true
           port: 80
   tls:
@@ -86,7 +86,7 @@ spec:
         - name: productsup-download-rewrite
           namespace: product-content-upgrade
       services:
-        - name: esb-connector
+        - name: esb-connector-upgrade
           passHostHeader: true
           port: 80
 
@@ -129,7 +129,7 @@ spec:
         - name: ipwhitelist
           namespace: default
       services:
-        - name: esb-connector
+        - name: esb-connector-upgrade
           passHostHeader: true
           port: 80
 ---
