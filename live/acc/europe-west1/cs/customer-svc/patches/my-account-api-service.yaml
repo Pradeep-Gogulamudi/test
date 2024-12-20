@@ -9,7 +9,7 @@ spec:
         - name: my-account-api-service
           volumeMounts:
             - name: config
-              mountPath: "/app/config/.env"
+              mountPath: "/app/.env"
               subPath: .env
           livenessProbe:
             httpGet:
