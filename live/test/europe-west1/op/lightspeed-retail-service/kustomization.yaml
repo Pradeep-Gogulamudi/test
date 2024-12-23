@@ -51,3 +51,6 @@ images:
 - name: lightspeed-retail-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/lightspeed-retail-service-web
   newTag: test-24
+- name: adyenspeed-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/adyenspeed-service
+  newTag: main-2

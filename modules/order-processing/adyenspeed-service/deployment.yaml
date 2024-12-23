@@ -18,6 +18,9 @@ spec:
       containers:
         - image: adyenspeed-service
           name: adyenspeed-service
+          envFrom:
+            - configMapRef:
+                name: adyenspeed-service-cm
           resources:
             requests:
               cpu: 150m
