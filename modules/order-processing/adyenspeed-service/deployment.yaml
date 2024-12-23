@@ -1,18 +1,18 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  labels: &labels
-    domain: order-processing
-    app: adyenspeed-service
-    tags.datadoghq.com/service: "adyenspeed-service"
   name: adyenspeed-service
   namespace: order-processing
+  labels: &Labels
+    app: adyenspeed-service
+    domain: order-processing
+spec:
   replicas: 1
   selector:
-    matchLabels: *labels
+    matchLabels: *Labels
   template:
     metadata:
-      labels: *labels
+      labels: *Labels
     spec:
       serviceAccountName: order-processing
       containers:
