@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    domain: order-processing
+    app: adyenspeed-service
+  name: adyenspeed-service
+  namespace: order-processing
+spec:
+  type: NodePort
+  ports:
+    - name: cerebro
+      port: 80
+      targetPort: 3000
+  selector:
+    domain: order-processing
+    app: adyenspeed-service
