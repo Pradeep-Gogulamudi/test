@@ -6,6 +6,7 @@ resources:
 - ../../../../../modules/order-processing/adyenspeed-service
 - ingress
 - secrets
+- adyenspeed-cm.yaml
 
 
 patches:
