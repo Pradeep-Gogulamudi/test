@@ -42,7 +42,7 @@ patches:
 images:
 - name: adyenspeed-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/adyenspeed-service
-  newTag: test-2
+  newTag: test-3
 - name: lightspeed-retail-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/lightspeed-retail-service-cron
   newTag: test-24
@@ -52,6 +52,3 @@ images:
 - name: lightspeed-retail-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/lightspeed-retail-service-web
   newTag: test-24
-- name: adyenspeed-service
-  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/adyenspeed-service
-  newTag: main-2
