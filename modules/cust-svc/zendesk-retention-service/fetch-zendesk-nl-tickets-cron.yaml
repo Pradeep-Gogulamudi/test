@@ -4,7 +4,7 @@ metadata:
   name: fetch-zendesk-nl-tickets
   namespace: customer-svc
 spec:
-  schedule: "*/5 * * * *"
+  schedule: "*/15 * * * *"
   concurrencyPolicy: Forbid
   jobTemplate:
     spec:
@@ -45,7 +45,7 @@ spec:
           containers:
             - name: fetch-zendesk-nl-tickets
               image: zendesk-retention-service
-              command: ["node", "/app/scripts/migration/fetchAllTicketsFromNLZendesk.js", "100"]
+              command: ["node", "/app/scripts/migration/fetchAllTicketsFromNLZendesk.js", "10000"]
               imagePullPolicy: Always
               resources:
                 requests:
