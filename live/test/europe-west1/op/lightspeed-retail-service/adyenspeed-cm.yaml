@@ -9,4 +9,5 @@ data:
   ADYEN_MERCHANT_ACCOUNT: "your_merchant_account_here"
   ADYEN_CLIENT_KEY: "your_client_key_here"
   ADYEN_HMAC_KEY: "your_hmac_key_here"
-  ADYEN_POS_POI_ID: "your_pos_poi_id"   
+  ADYEN_POS_POI_ID: "your_pos_poi_id"
+  LIGHTSPEED_DOMAIN: "https://vidaxlacc.retail.lightspeed.app"
