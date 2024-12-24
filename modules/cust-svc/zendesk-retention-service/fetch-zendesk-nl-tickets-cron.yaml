@@ -4,7 +4,7 @@ metadata:
   name: fetch-zendesk-nl-tickets
   namespace: customer-svc
 spec:
-  schedule: "*/4 * * * *"
+  schedule: "*/15 * * * *"
   concurrencyPolicy: Forbid
   jobTemplate:
     spec:
