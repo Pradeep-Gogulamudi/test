@@ -11,3 +11,4 @@ data:
   ADYEN_HMAC_KEY: "your_hmac_key_here"
   ADYEN_POS_POI_ID: "your_pos_poi_id"
   LIGHTSPEED_DOMAIN: "https://vidaxl.retail.lightspeed.app"
+  APP_PREFIX: "adyenspeed-service/"
