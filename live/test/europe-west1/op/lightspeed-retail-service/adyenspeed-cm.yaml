@@ -17,6 +17,6 @@ data:
   CLOUD_INSTANCE: "https://login.microsoftonline.com/"
   TENANT_ID: "6feff241-ea3f-45be-baf7-bf752c5b8ec8"
   CLIENT_SECRET: "1xy8Q~pgfBjoKzpof4C1SKjETy6US6Q~zquZ9cvi"
-  REDIRECT_URI: "http://localhost:3000/auth/redirect"
+  REDIRECT_URI: "https://op-services-test.vidaxl.org/adyenspeed-service/auth/redirect"
   POST_LOGOUT_REDIRECT_URI: ""
   GRAPH_API_ENDPOINT: "https://graph.microsoft.com/"
