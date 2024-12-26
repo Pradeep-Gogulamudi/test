@@ -20,3 +20,5 @@ data:
   REDIRECT_URI: "https://op-services-test.vidaxl.org/adyenspeed-service/auth/redirect"
   POST_LOGOUT_REDIRECT_URI: ""
   GRAPH_API_ENDPOINT: "https://graph.microsoft.com/"
+  ADYEN_API_KEY: "AQEnhmfxKILNbBFFw0m/n3Q5qf3Vf4RqCIE6DNl4EST/VECdFSScqSbPEMFdWw2+5HzctViMSCJMYAc=-/5gab/kri8zt8BKSh054oetFjeY4ENTAJqKDjd6mOzE=-i1ih6?J%cWNG_7>)w(7"
+  ADYEN_TERMINAL_API_URL: "https://terminal-api-test.adyen.com/sync"
