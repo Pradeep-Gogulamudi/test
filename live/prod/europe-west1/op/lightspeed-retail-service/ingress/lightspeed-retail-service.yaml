@@ -62,7 +62,7 @@ spec:
     - websecure
   routes:
     - kind: Rule
-      match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/adyenspeed-service`)
+      match: Host(`op-services.vidaxl.org`) && PathPrefix(`/adyenspeed-service`)
       middlewares:
         - name: adyenspeed-service-rewrite
         - name: ipwhitelist
