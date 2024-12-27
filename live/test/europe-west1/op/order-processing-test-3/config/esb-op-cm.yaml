@@ -24,3 +24,4 @@ data:
   CORS_BASE_URL: 'Access-Control-Allow-Origin: https://tracking-acc.vidaxl.org/'
   RMQ_VHOST: 'test-3'
   RMQ_HOST: '127.0.0.1'
+  BULK_IMPORT_TOKEN: 'testtoken123'
