@@ -12,7 +12,7 @@ spec:
           containers:
           - name: vusiongroup-syncall-cron
             image: vusiongroup-data-sync-service-cron
-            command: ["php", "artisan", "sync:all"]
+            command: ["php", "artisan", "vusion:sync-all"]
             imagePullPolicy: Always
             resources:
               requests:
