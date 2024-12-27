@@ -9,6 +9,9 @@ resources:
 - adyenspeed-cm.yaml
 
 images:
+- name: adyenspeed-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/adyenspeed-service
+  newTag: test-13
 - name: lightspeed-retail-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/lightspeed-retail-service-cron
   newTag: acc-7
