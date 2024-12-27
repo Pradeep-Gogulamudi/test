@@ -10,7 +10,7 @@ data:
   ADYEN_HMAC_KEY: "your_hmac_key_here"
   ADYEN_POS_POI_ID: "your_pos_poi_id"
   LIGHTSPEED_DOMAIN: "https://vidaxlacc.retail.lightspeed.app"
-  APP_PREFIX: "adyenspeed-service/"
+  APP_PREFIX: "adyenspeed-service"
   EXPRESS_SESSION_SECRET: "Enter_the_Express_Session_Secret_Here"
   CLIENT_ID: "c61e97e0-56ff-48c0-95f0-87e58edea6a6"
   CLOUD_INSTANCE: "https://login.microsoftonline.com/"
