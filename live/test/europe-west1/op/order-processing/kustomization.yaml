@@ -223,10 +223,10 @@ images:
   newTag: test-31
 - name: vusiongroup-data-sync-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/vusiongroup-data-sync-service-cron
-  newTag: test-20
+  newTag: test-21
 - name: vusiongroup-data-sync-service-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/vusiongroup-data-sync-service-fpm
-  newTag: test-20
+  newTag: test-21
 - name: vusiongroup-data-sync-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/vusiongroup-data-sync-service-web
-  newTag: test-20
+  newTag: test-21
