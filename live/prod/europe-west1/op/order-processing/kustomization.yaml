@@ -45,6 +45,7 @@ resources:
 - esb-redis
 - salesoffice-service
 - cod-aftership-service
+- vusiongroup-data-sync-service
 
 patches:
 - path: patches/sa-patch.yaml
