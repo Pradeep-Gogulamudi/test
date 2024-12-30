@@ -6,6 +6,7 @@ metadata:
   labels: &Labels
     app: adyenspeed-service
     domain: order-processing
+    tags.datadoghq.com/service: "adyenspeed-service"
 spec:
   replicas: 1
   selector:
