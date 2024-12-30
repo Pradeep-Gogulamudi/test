@@ -5,6 +5,7 @@ metadata:
   namespace: order-processing
 data:
   PORT: "3000"
+  ENVIRONMENT: "prod"
   ADYEN_MERCHANT_ACCOUNT: "your_merchant_account_here"
   ADYEN_CLIENT_KEY: "your_client_key_here"
   ADYEN_HMAC_KEY: "your_hmac_key_here"
@@ -19,5 +20,6 @@ data:
   REDIRECT_URI: "https://op-services.vidaxl.org/adyenspeed-service/auth/redirect"
   POST_LOGOUT_REDIRECT_URI: ""
   GRAPH_API_ENDPOINT: "https://graph.microsoft.com/"
-  ADYEN_API_KEY: "AQEnhmfxKILNbBFFw0m/n3Q5qf3Vf4RqCIE6DNl4EST/VECdFSScqSbPEMFdWw2+5HzctViMSCJMYAc=-/5gab/kri8zt8BKSh054oetFjeY4ENTAJqKDjd6mOzE=-i1ih6?J%cWNG_7>)w(7"
-  ADYEN_TERMINAL_API_URL: "https://terminal-api-test.adyen.com/sync"
+  ADYEN_API_KEY: "AQEnhmfxKo7NaxRDw0m/n3Q5qf3Vf4RqCIGYOBehaDs/8yLfOv1/6OTNEMFdWw2+5HzctViMSCJMYAc=-Eer4qtZwwCkr/mrDupzDuDTALtZvQG1mP3TpVM0Isco=-i1iCWJ<Eb@VF=8U}9qV"
+  ADYEN_TERMINAL_API_URL: "https://terminal-api-live.adyen.com/sync"
+  GCP_PROJECT_ID: "vdxl-prod-comm-op-01"
