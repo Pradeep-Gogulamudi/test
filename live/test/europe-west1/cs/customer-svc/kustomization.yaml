@@ -182,6 +182,9 @@ images:
 - name: cs-intent-detection-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-intent-detection-service
   newTag: 420a8f02d584eaf9d3fc0c8816fd45293fba3518
+- name: cs-order-return-api-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-order-return-api-service
+  newTag: 3671677d597974c33ea72b0f89c0556c354d19a9
 - name: cs-pqs-portal
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-pqs-portal
   newTag: dd3a2aae673f76a8984078f6f5d8faab4c0d8412
