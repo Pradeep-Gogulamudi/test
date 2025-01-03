@@ -148,6 +148,10 @@ patches:
   target:
     kind: Deployment
     name: user-data-couchbase-service
+- path: patches/cs-order-return-api-service.yaml
+  target:
+    kind: Deployment
+    name: cs-order-return-api-service
 #- path: patches/ss-feedback-report-app.yaml
 #  target:
 #    kind: Deployment

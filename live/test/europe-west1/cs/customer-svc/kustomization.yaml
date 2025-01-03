@@ -152,6 +152,10 @@ patches:
   target:
     kind: Deployment
     name: zendesk-admin-scripts
+- path: patches/cs-order-return-api-service.yaml
+  target:
+    kind: Deployment
+    name: cs-order-return-api-service
 commonLabels:
   domain: customer-svc
   env: test
