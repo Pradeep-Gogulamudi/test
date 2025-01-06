@@ -14,7 +14,7 @@ spec:
             - $patch: delete
               name: LOGFILE
             - name: STACK_ENV
-              value: acc
+              value: esb-upgrade
           volumeMounts:
             - mountPath: /var/www/data/log
               name: varwwwdatalog  
