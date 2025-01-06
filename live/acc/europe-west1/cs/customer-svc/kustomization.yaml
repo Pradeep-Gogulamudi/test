@@ -152,6 +152,10 @@ patches:
   target:
     kind: Deployment
     name: cs-order-return-api-service
+- path: patches/cs-order-refund-api-service.yaml
+  target:
+    kind: Deployment
+    name: cs-order-refund-api-service
 #- path: patches/ss-feedback-report-app.yaml
 #  target:
 #    kind: Deployment
