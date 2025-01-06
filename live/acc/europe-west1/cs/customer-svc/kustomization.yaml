@@ -187,6 +187,9 @@ images:
 - name: cs-intent-detection-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-intent-detection-service
   newTag: e87fcdab4c03d64eb7466ac27817494a4f5a0212
+- name: cs-order-refund-api-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-order-refund-api-service
+  newTag: c224f882ebb8eda30ecb3dad206b7ff6a1a90408
 - name: cs-order-return-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-order-return-api-service
   newTag: e780464a865037da032381889838e583f83826ca
