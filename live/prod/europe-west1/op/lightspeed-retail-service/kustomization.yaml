@@ -41,7 +41,7 @@ resources:
 images:
 - name: adyenspeed-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/adyenspeed-service
-  newTag: prod-2
+  newTag: prod-3
 - name: lightspeed-retail-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/lightspeed-retail-service-cron
   newTag: prod-4
