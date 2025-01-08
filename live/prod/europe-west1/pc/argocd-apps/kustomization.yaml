@@ -10,7 +10,6 @@ resources:
   - esb.yaml
   - elastic.yaml
   - elastic-operator.yaml
-  - external-secrets.yaml
   - product-content.yaml
   - rabbitmq.yaml
   - traefik.yaml
