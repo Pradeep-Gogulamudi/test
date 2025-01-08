@@ -7,7 +7,6 @@ resources:
   - traefik.yaml
   - order-processing.yaml
   - cert-manager.yaml
-  - external-secrets.yaml
   - elastic-operator.yaml
   - elastic.yaml
   - rabbitmq.yaml
