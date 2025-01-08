@@ -4,7 +4,6 @@ kind: Kustomization
 resources:
   - git-mirror.yaml
   - alertmanager.yaml
-  - external-secrets.yaml
   - eso-secrets.yaml
 
 namespace: argocd
