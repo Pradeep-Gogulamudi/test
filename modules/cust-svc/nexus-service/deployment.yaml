@@ -7,7 +7,6 @@ metadata:
     tags.datadoghq.com/env: prod
     tags.datadoghq.com/service: nexus-service
     tags.datadoghq.com/version: 1.0.0
-    ad.datadoghq.com/nexus-service.logs: '[{"source":"js", "service":"nexus-service", "tags":["env: prod", "service: nexus-service", "version: 1.0.0"]}]'
   name: nexus-service
   annotations:
     ad.datadoghq.com/nexus-service.logs: '[{"source":"js", "service":"nexus-service", "tags":["env: prod", "service: nexus-service", "version: 1.0.0"]}]'
