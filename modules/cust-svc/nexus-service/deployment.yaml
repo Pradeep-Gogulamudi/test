@@ -9,7 +9,7 @@ metadata:
     tags.datadoghq.com/version: 1.0.0
   name: nexus-service
   annotations:
-    ad.datadoghq.com/nexus-service.logs: '[{"source":"js", "service":"nexus-service", "tags":["service: nexus-service"]}]'
+    ad.datadoghq.com/nexus-service.logs: '[{"source":"js", "service":"nexus-service", "tags":["service: nexus-service", "domain_name:customer_service"]}]'
   namespace: customer-svc
 spec:
   replicas: 2
