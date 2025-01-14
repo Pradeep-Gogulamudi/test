@@ -2,7 +2,7 @@
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
-  name: zendesk-nl-search-app-http
+  name: zendesk-search-app-http
   namespace: customer-svc
 spec:
   entryPoints:
@@ -16,14 +16,14 @@ spec:
         - name: ipwhitelist
           namespace: default
       services:
-        - name: zendesk-nl-search-app
+        - name: zendesk-search-app
           passHostHeader: true
           port: 80
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
-  name: zendesk-nl-search-app
+  name: zendesk-search-app
   namespace: customer-svc
 spec:
   entryPoints:
@@ -35,7 +35,7 @@ spec:
         - name: ipwhitelist
           namespace: default
       services:
-        - name: zendesk-nl-search-app
+        - name: zendesk-search-app
           passHostHeader: true
           port: 80
     - kind: Rule
@@ -44,11 +44,11 @@ spec:
         - name: ipwhitelist
           namespace: default
       services:
-        - name: zendesk-nl-search-app
+        - name: zendesk-search-app
           passHostHeader: true
           port: 80
   tls:
-    secretName: zendesk-nl-search-app-ingress
+    secretName: zendesk-search-app-ingress
     options:
       name: tls13
 ---
@@ -56,10 +56,10 @@ spec:
 apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata:
-  name: zendesk-nl-search-app-ingress
+  name: zendesk-search-app-ingress
   namespace: customer-svc
 spec:
-  secretName: zendesk-nl-search-app-ingress
+  secretName: zendesk-search-app-ingress
   issuerRef:
     name: letsencrypt-prod
     kind: ClusterIssuer
