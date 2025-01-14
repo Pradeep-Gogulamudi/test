@@ -287,3 +287,6 @@ images:
 - name: zendesk-retention-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/zendesk-retention-service
   newTag: 95aa5b61a1a03536178e64ed5597b95a04c312d2
+- name: zendesk-search-app
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/zendesk-search-app
+  newTag: c57e14dab8510e2dcaf2700a73b684cf53c6a785
