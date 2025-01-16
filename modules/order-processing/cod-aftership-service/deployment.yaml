@@ -8,7 +8,7 @@ metadata:
   name: cod-aftership-service
   namespace: order-processing
 spec:
-  replicas: 6
+  replicas: 3
   selector:
     matchLabels: *labels
   template:
