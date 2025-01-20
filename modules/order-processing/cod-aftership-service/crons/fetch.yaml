@@ -3,6 +3,10 @@ kind: CronJob
 metadata:
   name: cod-aftership-fetch-cron
   namespace: order-processing
+  labels: &labels
+    domain: order-processing
+    app: cod-aftership-service
+    tags.datadoghq.com/service: "cod-aftership-fetch"
 spec:
   schedule: "0 * * * *"
   concurrencyPolicy: "Forbid"

@@ -19,6 +19,7 @@ resources:
   - edifact-service.yaml
   - eso-secrets.yaml
   - lightspeed-retail-service.yaml
+  - esb-hash2bucket.yaml
 
 patches:
   - target:

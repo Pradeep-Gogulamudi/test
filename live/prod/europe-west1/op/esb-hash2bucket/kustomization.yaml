@@ -1,0 +1,29 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+- esb-hash2bucket-order-complete
+- esb-hash2bucket-order-lastday
+- esb-hash2bucket-orderitems-bimonthly
+- esb-hash2bucket-orderitems-lastday
+- esb-hash2bucket-orderpaymentinfo-bimonthly
+- esb-hash2bucket-paymentinfo-lastday
+- esb-hash2bucket-shippinginfo-bimonthly
+- esb-hash2bucket-banktransfer_information-lastday
+- esb-hash2bucket-banktransfer_information-bimonthly
+- esb-data-scrambler-jobs
+
+
+commonLabels:
+  domain: order-processing
+  env: prod
+  region: europe-west1
+
+
+images:
+- name: esb-data-scrambler
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-data-scrambler
+  newTag: prod-2
+- name: esb-hash2bucket
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-hash2bucket
+  newTag: c5b63c676ddade1dc6783e78d77755e3f992deb7

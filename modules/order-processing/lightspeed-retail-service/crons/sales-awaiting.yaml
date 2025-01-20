@@ -3,6 +3,10 @@ kind: CronJob
 metadata:
   name: lightspeed-awaiting-sales
   namespace: order-processing
+  labels: &labels
+    domain: order-processing
+    app: lightspeed-retail-service
+    tags.datadoghq.com/service: "lightspeed-cron-sales-awaiting"
 spec:
   concurrencyPolicy: Forbid
   schedule: "*/5 * * * *"
