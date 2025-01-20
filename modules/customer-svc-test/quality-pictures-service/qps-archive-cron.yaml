@@ -4,7 +4,9 @@ metadata:
   name: qps-archive-cron
   namespace: customer-svc
 spec:
-  schedule: "0 0 * * *"  # Runs the job once a day at midnight UTC
+  #schedule: "0 0 * * *"  # Runs the job once a day at midnight UTC
+  schedule: "*/5 * * * *" # Runs the job every 5 minutes
+  concurrencyPolicy: Forbid  # To prevent new job runs if the previous one is still running
   jobTemplate:
     spec:
       template:
