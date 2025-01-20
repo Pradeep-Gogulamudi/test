@@ -1,13 +1,6 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
-#- esb-data-scrambler-jobs
-#- esb-data-scrambler-jobs
-#- cancellation-service
-#- mailing-service
-#- cron-02
-#- esb-focal-cron
-#- esb-hash2bucket-clang-complete
 resources:
 - ../../../../../modules/order-processing
 - ingress
@@ -25,18 +18,18 @@ resources:
 - transformer-01
 - transformer-02
 - transformer-03
-- esb-hash2bucket-order-complete
-- esb-hash2bucket-order-lastday
-- esb-hash2bucket-orderitems-bimonthly
-- esb-hash2bucket-orderitems-lastday
-- esb-hash2bucket-orderpaymentinfo-bimonthly
-- esb-hash2bucket-paymentinfo-lastday
-- esb-hash2bucket-shippinginfo-bimonthly
-- esb-hash2bucket-banktransfer_information-lastday
-- esb-hash2bucket-banktransfer_information-bimonthly
+# - esb-hash2bucket-order-complete
+# - esb-hash2bucket-order-lastday
+# - esb-hash2bucket-orderitems-bimonthly
+# - esb-hash2bucket-orderitems-lastday
+# - esb-hash2bucket-orderpaymentinfo-bimonthly
+# - esb-hash2bucket-paymentinfo-lastday
+# - esb-hash2bucket-shippinginfo-bimonthly
+# - esb-hash2bucket-banktransfer_information-lastday
+# - esb-hash2bucket-banktransfer_information-bimonthly
 - esb-focal-listener
 - esb-focal-transformer
-- esb-data-scrambler-jobs
+# - esb-data-scrambler-jobs
 - monitoring-service
 - error-service
 - auth-service
