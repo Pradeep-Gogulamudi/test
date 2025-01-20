@@ -3,4 +3,4 @@ kind: Kustomization
 resources:
   - service.yaml
   - deployment.yaml
-  - qps-cron.yaml
+  - qps-archive-cron.yaml
