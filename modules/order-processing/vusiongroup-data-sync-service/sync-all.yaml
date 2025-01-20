@@ -3,6 +3,10 @@ kind: CronJob
 metadata:
   name: vusiongroup-syncall-cron
   namespace: order-processing
+  labels: &labels
+    domain: order-processing
+    app: vusiongroup-syncall-cron
+    tags.datadoghq.com/service: "vusiongroup-syncall-cron"
 spec:
   schedule: "*/15 * * * *"
   jobTemplate:
