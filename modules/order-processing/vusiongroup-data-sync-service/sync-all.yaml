@@ -8,7 +8,7 @@ metadata:
     app: vusiongroup-syncall-cron
     tags.datadoghq.com/service: "vusiongroup-syncall-cron"
 spec:
-  schedule: "*/15 * * * *"
+  schedule: "0 5 * * *"
   jobTemplate:
     spec:
       template:

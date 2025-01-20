@@ -1,7 +1,7 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: esb-has2bucket
+  name: esb-hash2bucket
   namespace: argocd
   labels:
     domain: order-processing
