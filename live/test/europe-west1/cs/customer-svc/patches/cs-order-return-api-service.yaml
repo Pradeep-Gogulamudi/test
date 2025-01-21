@@ -26,7 +26,7 @@ spec:
       hostAliases:
         - ip: "10.249.144.156"
           hostnames:
-            - "ecq-pas-01.sapgcp.local"
+            - "fps-pas-services-test.vidaxl.org"
       volumes:
         - name: config
           secret:
