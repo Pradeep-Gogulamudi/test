@@ -2,9 +2,9 @@ apiVersion: v1
 kind: Service
 metadata:
   labels:
-    app: zendesk-nl-search-app
+    app: zendesk-search-app
     domain: customer-svc
-  name: zendesk-nl-search-app
+  name: zendesk-search-app
   namespace: customer-svc
 spec:
   type: NodePort
@@ -13,4 +13,4 @@ spec:
       targetPort: 3000
   selector:
     domain: customer-svc
-    app: zendesk-nl-search-app
+    app: zendesk-search-app
