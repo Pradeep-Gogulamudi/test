@@ -23,3 +23,8 @@ spec:
           restartPolicy: OnFailure
           nodeSelector:
             domain: customer-svc
+          tolerations:
+            - key: "customer-svc"
+              operator: "Equal"
+              value: "true"
+              effect: "NoSchedule"
