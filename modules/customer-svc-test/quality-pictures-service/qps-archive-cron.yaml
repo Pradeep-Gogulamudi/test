@@ -14,10 +14,12 @@ spec:
           containers:
           - name: qps-archive-cron
             image: quality-pictures-service
-            command: ["node", "/app/scripts/moveDataToArchive.js"]
+            command: ["node", "/app/scripts/moveDataToArchive.js", "use-sa"]
             imagePullPolicy: Always
             resources:
               requests:
                 cpu: 150m
                 memory: 256Mi
           restartPolicy: OnFailure
+          nodeSelector:
+            domain: customer-svc
