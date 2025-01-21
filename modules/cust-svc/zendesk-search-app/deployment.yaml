@@ -3,8 +3,8 @@ kind: Deployment
 metadata:
   labels: &labels
     domain: customer-svc
-    app: zendesk-nl-search-app
-  name: zendesk-nl-search-app
+    app: zendesk-search-app
+  name: zendesk-search-app
   namespace: customer-svc
 spec:
   replicas: 1
@@ -16,8 +16,8 @@ spec:
     spec:
       serviceAccountName: customer-svc
       containers:
-      - image: zendesk-nl-search-app
-        name: zendesk-nl-search-app
+      - image: zendesk-search-app
+        name: zendesk-search-app
         resources:
           requests: 
             cpu: 150m
