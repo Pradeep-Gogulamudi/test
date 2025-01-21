@@ -160,6 +160,10 @@ patches:
   target:
     kind: Deployment
     name: cs-order-refund-api-service
+- path: patches/cs-order-cancellation-api-service.yaml
+  target:
+    kind: Deployment
+    name: cs-order-cancellation-api-service
 commonLabels:
   domain: customer-svc
   env: test
