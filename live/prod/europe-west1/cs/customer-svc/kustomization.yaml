@@ -132,10 +132,10 @@ patches:
   target:
     kind: Deployment
     name: cs-suggestions-api-service
-- path: patches/zendesk-nl-search-app.yaml
+- path: patches/zendesk-search-app.yaml
   target:
     kind: Deployment
-    name: zendesk-nl-search-app
+    name: zendesk-search-app
 - path: patches/cs-corea-service.yaml
   target:
     kind: Deployment

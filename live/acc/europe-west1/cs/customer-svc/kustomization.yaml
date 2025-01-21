@@ -140,10 +140,10 @@ patches:
   target:
     kind: Deployment
     name: cs-pqs-portal
-- path: patches/zendesk-nl-search-app.yaml
+- path: patches/zendesk-search-app.yaml
   target:
     kind: Deployment
-    name: zendesk-nl-search-app
+    name: zendesk-search-app
 - path: patches/user-data-couchbase-service.yaml
   target:
     kind: Deployment

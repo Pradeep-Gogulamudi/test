@@ -6,12 +6,13 @@ spec:
   template:
     spec:
       containers:
-        - name: zendesk-nl-search-app
+        - name: zendesk-search-app
           volumeMounts:
             - name: config
               mountPath: "/app/.env"
-              subPath: acc.json
+              subPath: prod.json
+              readOnly: true
       volumes:
         - name: config
           secret:
-            secretName: zendesk-nl-search-app
+            secretName: zendesk-search-app
