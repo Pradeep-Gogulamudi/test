@@ -8,5 +8,5 @@ spec:
       serviceAccountName: cancellation-service
       containers:
         - image: cancellation-service-cron
-          name: cancellation-service-queue-order-cancellation
+          name: cancellation-service-queue-order-cancellation-rest
           command: ["php", "artisan", "queue:work", "--queue=order-cancellation-rest"]

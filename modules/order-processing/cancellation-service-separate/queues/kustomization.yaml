@@ -4,4 +4,4 @@ resources:
   - order-cancellation.yaml
   - error-consumer.yaml
   - forward-response.yaml
-
+  - order-cancellation-rest.yaml
