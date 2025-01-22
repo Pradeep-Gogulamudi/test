@@ -14,7 +14,7 @@ spec:
           containers:
           - name: qps-archive-cron
             image: quality-pictures-service
-            command: ["node", "/app/scripts/moveDataToArchive.js", "use-sa"]
+            command: ["node", "/app/scripts/moveDataToArchive.js", "--auto-confirm"]
             imagePullPolicy: Always
             resources:
               requests:
