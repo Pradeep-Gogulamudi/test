@@ -6,4 +6,4 @@ resources:
   - error-consumer.yaml
  # - tracking-consumer.yaml
 #  - webhook-consumer.yaml
-
+  - insert-notification.yaml
