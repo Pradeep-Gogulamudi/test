@@ -18,7 +18,7 @@ patches:
 - path: patches/queue.yaml
   target:
     kind: Deployment
-    name: cancellation-order
+    name: cancellation-order-rest
 
 commonLabels:
   domain: order-processing
