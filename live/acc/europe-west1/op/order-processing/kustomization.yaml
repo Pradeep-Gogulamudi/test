@@ -90,13 +90,13 @@ images:
   newTag: acc-14
 - name: error-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/error-service-cron
-  newTag: acc-11
+  newTag: acc-12
 - name: error-service-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/error-service-fpm
-  newTag: acc-11
+  newTag: acc-12
 - name: error-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/error-service-web
-  newTag: acc-11
+  newTag: acc-12
 - name: esb
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-op
   newTag: acc-220
