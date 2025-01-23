@@ -55,6 +55,10 @@ patches:
   target:
     kind: Deployment
     name: esb-focal
+- path: patches/cod-aftership.yaml
+  target:
+    kind: Deployment
+    name: cod-aftership-service
 
 commonLabels:
   domain: order-processing
