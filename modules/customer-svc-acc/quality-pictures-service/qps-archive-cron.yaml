@@ -13,7 +13,7 @@ spec:
           volumes:
             - name: config
               secret:
-                secretName: quality-pictures-service-config
+                secretName: quality-pictures-service
           serviceAccountName: customer-svc        
           containers:
           - name: qps-archive-cron
