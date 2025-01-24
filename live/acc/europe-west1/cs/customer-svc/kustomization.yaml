@@ -230,7 +230,7 @@ images:
   newTag: b1129bdfd26e8ebeede4c548ef5b9805235468ec
 - name: jira-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/jira-service
-  newTag: bdd0c92a12e6b9e42654c923f50501c4cd28be51
+  newTag: 06298261faa37a04ce0f225d39f9a559a4a3739d
 - name: memo-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/memo-api-service
   newTag: 0b5298aee2378243c69e87847b141c0cdef7018b
