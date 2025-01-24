@@ -1,0 +1,44 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: qps-archive-cron
+  namespace: customer-svc
+spec:
+  schedule: "0 0 * * *"  # Runs the job once a day at midnight UTC
+  concurrencyPolicy: Forbid  # To prevent new job runs if the previous one is still running
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          volumes:
+            - name: config
+              secret:
+                secretName: quality-pictures-service
+          serviceAccountName: customer-svc        
+          containers:
+          - name: qps-archive-cron
+            image: quality-pictures-service
+            command: ["node", "/app/scripts/moveDataToArchive.js", "use-sa", "--auto-confirm"]
+            env:
+            - name: NODE_ENV
+              valueFrom:
+                configMapKeyRef:
+                  name: env-cm
+                  key: NODE_ENV  
+            imagePullPolicy: Always
+            resources:
+              requests:
+                cpu: 150m
+                memory: 256Mi
+            volumeMounts:
+            - name: config
+              mountPath: "/app/config/prod.json"
+              subPath: prod.json            
+          restartPolicy: OnFailure
+          nodeSelector:
+            domain: customer-svc
+          tolerations:
+            - key: "customer-svc"
+              operator: "Equal"
+              value: "true"
+              effect: "NoSchedule"
