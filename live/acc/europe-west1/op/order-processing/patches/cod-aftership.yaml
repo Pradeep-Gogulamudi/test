@@ -3,4 +3,4 @@ kind: Deployment
 metadata:
   name: not-important
 spec:
-  replicas: 12
+  replicas: 17
