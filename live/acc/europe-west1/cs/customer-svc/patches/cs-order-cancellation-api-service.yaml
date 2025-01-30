@@ -14,7 +14,10 @@ spec:
             - name: config
               mountPath: "/app/.env"
               subPath: .env
-
+      hostAliases:
+        - ip: "10.249.144.156"
+          hostnames:
+            - "ecq-pas-01.sapgcp.local"
       volumes:
         - name: config
           secret:
