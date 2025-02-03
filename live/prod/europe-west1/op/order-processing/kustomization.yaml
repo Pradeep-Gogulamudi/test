@@ -59,6 +59,10 @@ patches:
   target:
     kind: Deployment
     name: monitoring-service
+- path: patches/cod-aftership.yaml
+  target:
+    kind: Deployment
+    name: cod-aftership-service
 
 commonLabels:
   domain: order-processing
