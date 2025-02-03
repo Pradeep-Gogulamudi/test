@@ -173,7 +173,7 @@ commonLabels:
 images:
 - name: auth-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/auth-api-service
-  newTag: 0ac04cea2fcc9480aea1b5ef91197c80dc78e719
+  newTag: 31ba4fd66d167e7c9c98d80b789f4d634db3fab5
 - name: cs-api-automation
   newName: gcr.io/vdxl-mgmt-01/cs-api-automation
   newTag: 6820b31f6608b947ab27b3c3243ac00d23ecca77
