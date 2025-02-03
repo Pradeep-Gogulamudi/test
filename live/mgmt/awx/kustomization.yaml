@@ -1,0 +1,15 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - ../../../modules/awx/
+  - awx-app
+  - secrets
+
+patch: |-
+      - op: add
+        path: /metadata/annotations/iam.gke.io~1gcp-service-account
+        value: awx-europe-west1@vdxl-mgmt-01.iam.gserviceaccount.com
+    target:
+      kind: ServiceAccount
+      name: awx
