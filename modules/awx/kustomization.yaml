@@ -12,4 +12,4 @@ helmCharts:
     version: 2.19.1
     releaseName: awx-operator
     namespace: awx
-    valuesFile: awx-values.uaml
+    valuesFile: awx-values.yaml
