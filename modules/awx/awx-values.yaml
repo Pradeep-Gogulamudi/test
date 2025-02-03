@@ -8,7 +8,7 @@ postgresql:
   enabled: false # Disable internal PostgreSQL deployment
   external:
     enabled: true
-    host: ""-instances=vdxl-mgmt-01:europe-west1:vdxl-mgmt-awx" # CloudSQL instance ID
+    host: "-instances=vdxl-mgmt-01:europe-west1:vdxl-mgmt-awx" # CloudSQL instance ID
     port: 5432
     # No username or password needed since Workload Identity is being used
     database: "awx"
