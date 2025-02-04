@@ -666,6 +666,11 @@ spec:
         - name: cod-aftership-service
           passHostHeader: true
           port: 80
+          sticky:
+            cookie:
+              name: "traefik-session"
+              httpOnly: true
+              secure: true
   tls:
     secretName: op-services-cert
     options:
