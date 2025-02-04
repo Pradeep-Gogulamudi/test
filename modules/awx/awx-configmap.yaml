@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: awx-config
+  namespace: awx
+data:
+  awx_settings.py: |
+    DATABASES['default'] = {
+        'ENGINE': 'django.db.backends.postgresql_psycopg2',
+        'NAME': 'your-db-name',
+        'USER': 'your-db-user',
+        'HOST': '127.0.0.1',
+        'PORT': '5432',
+    }

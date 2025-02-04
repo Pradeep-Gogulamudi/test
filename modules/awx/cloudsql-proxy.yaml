@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cloudsql-proxy
+  labels:
+    app: awx-cloudsql-proxy
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cloudsql-proxy
+  template:
+    metadata:
+      labels:
+        app: cloudsql-proxy
+    spec:
+      containers:
+        - name: cloudsql-proxy
+          image: gcr.io/cloudsql-docker/gce-proxy:latest
+          args:
+            - "/cloud_sql_proxy"
+            - "-instances=your-project-id:your-region:your-instance-id=tcp:5432"
+            - "-enable_iam_login"
+          securityContext:
+            runAsNonRoot: true

@@ -3,15 +3,16 @@ kind: Kustomization
 
 resources:
   - ../../../modules/awx/
-  - app
+  - ingress
   - secrets
 
-# Add annotations for workload id created in terraform.
+images:
+  - name: awx
+    newName: ansible/awx:latest
+    newTag: v0.27.1-0.55.1
+
 patches:
-  - patch: |-
-      - op: add
-        path: /metadata/annotations/iam.gke.io~1gcp-service-account
-        value: awx-europe-west1@vdxl-mgmt-01.iam.gserviceaccount.com
+  - path: patches/serviceaccount-patch.yaml
     target:
       kind: ServiceAccount
       name: awx
