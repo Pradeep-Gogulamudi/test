@@ -9,8 +9,8 @@ spec:
         - name: order-service
           volumeMounts:
             - name: config
-              mountPath: "/app/config/prod.js"
-              subPath: prod.js
+              mountPath: "/app/.env"
+              subPath: .env
       volumes:
         - name: config
           secret:
