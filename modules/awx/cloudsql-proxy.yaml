@@ -1,25 +1,42 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: cloudsql-proxy
-  labels:
-    app: awx-cloudsql-proxy
+  name: cloud-sql-proxy
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: cloudsql-proxy
+      app: cloud-sql-proxy
   template:
     metadata:
       labels:
-        app: cloudsql-proxy
+        app: cloud-sql-proxy
     spec:
+      serviceAccountName: cloud-sql-proxy-sa # Service Account with the correct IAM permissions for Workload Identity
       containers:
-        - name: cloudsql-proxy
+        - name: cloud-sql-proxy
           image: gcr.io/cloudsql-docker/gce-proxy:latest
+          serviceAccountName: awx
           args:
-            - "/cloud_sql_proxy"
-            - "-instances=your-project-id:your-region:your-instance-id=tcp:5432"
-            - "-enable_iam_login"
-          securityContext:
-            runAsNonRoot: true
+            - /cloud_sql_proxy
+            - -dir=/cloudsql
+            - -instances=$(CLOUDSQL_INSTANCE) # Use the instance from the environment variable
+            - -enable-httplog
+            - -v=2 # Optional, increases logging verbosity for debugging
+          env:
+            - name: CLOUDSQL_INSTANCE
+              valueFrom:
+                secretKeyRef:
+                  name: awx-sql-instance # Reference the secret containing the Cloud SQL instance connection string
+                  key: CLOUDSQL_INSTANCE # Ensure the secret has a key 'CLOUDSQL_INSTANCE' containing the connection string
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: cloud-sql-proxy
+spec:
+  ports:
+    - port: 5432 # PostgreSQL port
+      targetPort: 5432 # Same as container port
+  selector:
+    app: cloud-sql-proxy
