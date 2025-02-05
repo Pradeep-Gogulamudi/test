@@ -160,6 +160,10 @@ patches:
   target:
     kind: Deployment
     name: cs-order-cancellation-api-service
+- path: patches/cs-order-replacement-api-service.yaml
+  target:
+    kind: Deployment
+    name: cs-order-replacement-api-service
 #- path: patches/ss-feedback-report-app.yaml
 #  target:
 #    kind: Deployment
