@@ -167,7 +167,7 @@ patches:
 - path: patches/cs-order-replacement-api-service.yaml
   target:
     kind: Deployment
-    name: cs-order-replacement-api-service   
+    name: cs-order-replacement-api-service
 commonLabels:
   domain: customer-svc
   env: test
@@ -204,6 +204,9 @@ images:
 - name: cs-order-refund-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-order-refund-api-service
   newTag: e0f5759d464a6a19d91991966b47d3a1fec8911e
+- name: cs-order-replacement-api-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-order-replacement-api-service
+  newTag: 5409d77426fee85c05c23884f599d625dc6987c8
 - name: cs-order-return-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-order-return-api-service
   newTag: 59089bff3f6322b17a1cdde514673efc994f6f39
