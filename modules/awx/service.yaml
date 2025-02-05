@@ -1,0 +1,36 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: awx-service
+  namespace: awx # Namespace updated to 'awx'
+  labels:
+    app: awx
+spec:
+  selector:
+    app: awx
+  type: ClusterIP # Change to LoadBalancer if needed
+  ports:
+    - name: http
+      protocol: TCP
+      port: 80
+      targetPort: 8052 # AWX Web UI & API (HTTP)
+    - name: https
+      protocol: TCP
+      port: 443
+      targetPort: 8053 # AWX Web UI & API (HTTPS)
+    - name: receptor
+      protocol: TCP
+      port: 27199
+      targetPort: 27199 # AWX Receptor (Task execution)
+    - name: receptor-tls
+      protocol: TCP
+      port: 27200
+      targetPort: 27200 # AWX Receptor (TLS-secured)
+    - name: websocket
+      protocol: TCP
+      port: 8053
+      targetPort: 8053 # WebSocket Events (non-TLS)
+    - name: websocket-tls
+      protocol: TCP
+      port: 8054
+      targetPort: 8054 # WebSocket Events (TLS-secured)
