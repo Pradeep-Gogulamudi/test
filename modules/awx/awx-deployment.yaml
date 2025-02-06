@@ -22,7 +22,7 @@ spec:
           effect: "NoSchedule"
       containers:
         - name: awx
-          image: awxf
+          image: awx
           resources:
             requests:
               cpu: "500m" # 0.5 vCPU
