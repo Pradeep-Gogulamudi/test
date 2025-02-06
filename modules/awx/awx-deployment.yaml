@@ -17,10 +17,9 @@ spec:
       serviceAccountName: awx # Workload Identity-enabled SA
       tolerations:
         - key: "awx"
-          operator: "Exists" # Only tolerate nodes with the 'awx' taint
-      nodeSelector:
-        node-role.kubernetes.io/awx: "true" # Ensure this pod runs only on AWX-labeled nodes
-      priorityClassName: "system-cluster-critical"
+          operator: "Equal"
+          value: "true"
+          effect: "NoSchedule"
       containers:
         - name: awx
           image: awxf
