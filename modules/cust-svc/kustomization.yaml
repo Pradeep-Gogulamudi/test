@@ -19,7 +19,7 @@ resources:
   - my-account-api-service
   - tracking-portal
   - order-status-tracking-service
-  - oauth
+  # - oauth
   - es-api-service
   - order-service
   - order-search-api-service
