@@ -12,7 +12,7 @@ spec:
       labels:
         app: cloud-sql-proxy
     spec:
-      serviceAccountName: cloud-sql-proxy-sa # Service Account with the correct IAM permissions for Workload Identity
+      serviceAccountName: awx # Service Account with the correct IAM permissions for Workload Identity
       containers:
         - name: cloud-sql-proxy
           image: gcr.io/cloudsql-docker/gce-proxy:latest
