@@ -15,6 +15,10 @@ resources:
 #  target:
 #    kind: Deployment
 #    name: ss-feedback-report-app
+# - path: patches/oauth.yaml
+#   target:
+#     kind: Deployment
+#     name: oauth
 patches:
 - path: patches/sa-patch.yaml
   target:
@@ -76,10 +80,6 @@ patches:
   target:
     kind: Deployment
     name: order-status-tracking-service
-# - path: patches/oauth.yaml
-#   target:
-#     kind: Deployment
-#     name: oauth
 - path: patches/es-api-service.yaml
   target:
     kind: Deployment
@@ -243,7 +243,7 @@ images:
   newTag: prod-f6fb287b06594ba24eb2446ee91c540635381d56
 - name: nexus-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/nexus-service
-  newTag: e5845b7763e8f8a5d5f33565f9855261c9ebe269
+  newTag: 7838b91de72c20499d27d0afd84a5a32a2159449
 - name: oauth-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/oauth-service
   newTag: 12b21e8bcdd1e3d61f961e01e070a6982228c8a4
