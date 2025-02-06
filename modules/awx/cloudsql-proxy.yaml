@@ -21,7 +21,7 @@ spec:
             - /cloud_sql_proxy
             - -dir=/cloudsql
             - -instances=$(CLOUDSQL_INSTANCE) # Use the instance from the environment variable
-            - -v=2 # Optional, increases logging verbosity for debugging
+            - -verbose=true # Enables verbose logging for debugging
             - -enable_iam_login # Enables IAM authentication if required for Postgres
           env:
             - name: CLOUDSQL_INSTANCE
