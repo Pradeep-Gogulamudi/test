@@ -8,7 +8,7 @@ resources:
 
 images:
   - name: awx
-    newName: ansible/awx:latest
+    newName: ansible/awx
     newTag: v0.27.1-0.55.1
 
 patches:
