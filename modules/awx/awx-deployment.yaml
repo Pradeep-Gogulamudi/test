@@ -39,14 +39,20 @@ spec:
             - name: DATABASE_PORT
               value: "5432"
             - name: DATABASE_NAME
-              value: postgres
+              valueFrom:
+                secretKeyRef:
+                  name: awx-db-secret
+                  key: DB_NAME
             - name: DATABASE_USER
-              value: postgres
+              valueFrom:
+                secretKeyRef:
+                  name: awx-db-secret
+                  key: DB_USER
             - name: DATABASE_PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: awx-sql-credentials
-                  key: POSTGRES_PASSWORD
+                  name: awx-db-secret
+                  key: DB_PASSWORD
             - name: AWX_ADMIN_USER
               valueFrom:
                 secretKeyRef:
@@ -83,14 +89,20 @@ spec:
             - name: DATABASE_PORT
               value: "5432"
             - name: DATABASE_NAME
-              value: postgres
+              valueFrom:
+                secretKeyRef:
+                  name: awx-db-secret
+                  key: DB_NAME
             - name: DATABASE_USER
-              value: postgres
+              valueFrom:
+                secretKeyRef:
+                  name: awx-db-secret
+                  key: DB_USER
             - name: DATABASE_PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: awx-sql-credentials
-                  key: POSTGRES_PASSWORD
+                  name: awx-db-secret
+                  key: DB_PASSWORD
           volumeMounts:
             - name: awx-data
               mountPath: /var/lib/awx

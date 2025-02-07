@@ -29,7 +29,7 @@ spec:
     - name: websocket
       protocol: TCP
       port: 8053
-      targetPort: 8053 # WebSocket Events (non-TLS)
+      targetPort: 8052 # WebSocket Events (non-TLS)
     - name: websocket-tls
       protocol: TCP
       port: 8054
