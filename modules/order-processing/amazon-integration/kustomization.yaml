@@ -4,6 +4,7 @@ resources:
   - deployment.yaml
   - service.yaml
   - error-consumer.yaml
+  - cancellation-consumer.yaml
   - order-consumer.yaml
   - shipment-consumer.yaml
 #  - order-shipments.yaml
