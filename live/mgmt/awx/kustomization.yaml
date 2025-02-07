@@ -8,8 +8,9 @@ resources:
 
 images:
   - name: awx
-    newName: ansible/awx
-    newTag: v0.27.1-0.55.1
+`    newName: https://quay.io/repository/ansible/awx
+
+`    newTag: v0.27.1-0.55.1
 
 patches:
   - path: patches/serviceaccount-patch.yaml
