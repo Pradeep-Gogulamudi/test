@@ -34,35 +34,50 @@ spec:
               cpu: "2"
               memory: "4Gi"
           env:
+            # --- Database Configuration ---
             - name: DATABASE_HOST
-              value: cloud-sql-proxy
+              value: cloud-sql-proxy  # we connect via CloudSQL-proxy v2
             - name: DATABASE_PORT
               value: "5432"
             - name: DATABASE_NAME
               valueFrom:
                 secretKeyRef:
-                  name: awx-db-credentials  # 🔹 Uses new ExternalSecret
+                  name: awx-db-credentials
                   key: DB_NAME
             - name: DATABASE_USER
               valueFrom:
                 secretKeyRef:
-                  name: awx-db-credentials  # 🔹 Uses new ExternalSecret
+                  name: awx-db-credentials
                   key: DB_USER
             - name: DATABASE_PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: awx-db-credentials  # 🔹 Uses new ExternalSecret
+                  name: awx-db-credentials
                   key: DB_PASSWORD
+            # --- AWX Admin Credentials ---
             - name: AWX_ADMIN_USER
               valueFrom:
                 secretKeyRef:
-                  name: awx-app-credentials  # 🔹 Uses new ExternalSecret
+                  name: awx-app-credentials
                   key: AWX_ADMIN_USER
             - name: AWX_ADMIN_PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: awx-app-credentials  # 🔹 Uses new ExternalSecret
+                  name: awx-app-credentials
                   key: AWX_ADMIN_PASSWORD
+            # --- Redis Configuration (Ensure WebSockets Work) ---
+            - name: REDIS_HOST
+              value: "localhost"
+            - name: REDIS_PORT
+              value: "6379"
+            - name: REDIS_SOCKET
+              value: "/var/run/redis/redis.sock"
+            # --- AWX Configuration ---
+            - name: SECRET_KEY  # Ensure encryption consistency
+              valueFrom:
+                secretKeyRef:
+                  name: awx-secret-key
+                  key: SECRET_KEY
           ports:
             - containerPort: 8052
               name: http
@@ -84,6 +99,7 @@ spec:
               cpu: "2"
               memory: "4Gi"
           env:
+            # --- Database Configuration ---
             - name: DATABASE_HOST
               value: cloud-sql-proxy
             - name: DATABASE_PORT
@@ -91,18 +107,27 @@ spec:
             - name: DATABASE_NAME
               valueFrom:
                 secretKeyRef:
-                  name: awx-db-credentials  # 🔹 Uses new ExternalSecret
+                  name: awx-db-credentials
                   key: DB_NAME
             - name: DATABASE_USER
               valueFrom:
                 secretKeyRef:
-                  name: awx-db-credentials  # 🔹 Uses new ExternalSecret
+                  name: awx-db-credentials
                   key: DB_USER
             - name: DATABASE_PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: awx-db-credentials  # 🔹 Uses new ExternalSecret
+                  name: awx-db-credentials
                   key: DB_PASSWORD
+            # --- AWX Configuration ---
+            - name: AWX_SKIP_MIGRATIONS
+              value: "true"  # Prevents redundant migrations in task worker
+            - name: REDIS_HOST
+              value: "localhost"
+            - name: REDIS_PORT
+              value: "6379"
+            - name: REDIS_SOCKET
+              value: "/var/run/redis/redis.sock"
           volumeMounts:
             - name: awx-data
               mountPath: /var/lib/awx
