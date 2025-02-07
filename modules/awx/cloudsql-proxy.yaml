@@ -15,8 +15,7 @@ spec:
       serviceAccountName: awx # Service Account with the correct IAM permissions for Workload Identity
       containers:
         - name: cloud-sql-proxy
-          image: "europe-west1-docker.pkg.dev/cloudsql-connectors/cloud-sql-proxy/cloud-sql-proxy:v2
-
+          image: gcr.io/cloud-sql-connectors/cloud-sql-proxy:2.14.1
 
           serviceAccountName: awx
           args:
