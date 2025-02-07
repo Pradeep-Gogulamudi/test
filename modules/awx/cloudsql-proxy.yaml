@@ -16,20 +16,19 @@ spec:
       containers:
         - name: cloud-sql-proxy
           image: gcr.io/cloud-sql-connectors/cloud-sql-proxy:2.14.1
-
           serviceAccountName: awx
           args:
-            - /cloud_sql_proxy
-            - -dir=/cloudsql
-            - -instances=$(CLOUDSQL_INSTANCE) # Use the instance from the environment variable
-            - -verbose=true # Enables verbose logging for debugging
-            - -enable_iam_login # Enables IAM authentication if required for Postgres
+            - $CLOUDSQL_INSTANCE
+            - --port=3306
+            - --private-ip
+            - -verbose=true
+            - --auto-iam-authn=true
           env:
             - name: CLOUDSQL_INSTANCE
               valueFrom:
                 secretKeyRef:
-                  name: awx-sql-instance # Reference the secret containing the Cloud SQL instance connection string
-                  key: CLOUDSQL_INSTANCE # Ensure the secret has a key 'CLOUDSQL_INSTANCE' containing the connection string
+                  name: awx-sql-instance
+                  key: CLOUDSQL_INSTANCE
 ---
 apiVersion: v1
 kind: Service
