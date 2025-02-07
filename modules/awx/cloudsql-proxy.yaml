@@ -17,16 +17,17 @@ spec:
         - name: cloud-sql-proxy
           image: gcr.io/cloud-sql-connectors/cloud-sql-proxy:2.14.1
           serviceAccountName: awx
+          args:
+            - "$(CLOUDSQL_INSTANCE)"
+            - "--port=3306"
+            - "--private-ip"
+            - "--auto-iam-authn=true"
           env:
             - name: CLOUDSQL_INSTANCE
               valueFrom:
                 secretKeyRef:
                   name: awx-sql-instance
                   key: CLOUDSQL_INSTANCE
-          command:
-            - "/bin/sh"
-            - "-c"
-            - "/cloud-sql-proxy $CLOUDSQL_INSTANCE --port=3306 --private-ip --auto-iam-authn=true"
 ---
 apiVersion: v1
 kind: Service
