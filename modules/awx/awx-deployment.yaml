@@ -2,6 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: awx
+  namespace: awx
   labels:
     app: awx
 spec:
@@ -14,35 +15,38 @@ spec:
       labels:
         app: awx
     spec:
-      serviceAccountName: awx # Workload Identity-enabled SA
+      serviceAccountName: awx  # Workload Identity-enabled SA
       tolerations:
         - key: "awx"
           operator: "Equal"
           value: "true"
           effect: "NoSchedule"
       containers:
-        - name: awx
-          image: awx
+        # --- AWX Web UI ---
+        - name: awx-web
+          image: quay.io/ansible/awx:24.6.1
+          command: ["/usr/bin/launch_awx_web.sh"]
           resources:
             requests:
-              cpu: "500m" # 0.5 vCPU
-              memory: "1Gi" # 1GiB RAM
+              cpu: "500m"
+              memory: "1Gi"
             limits:
-              cpu: "2" # 2 vCPUs
-              memory: "4Gi" # 4GiB RAM
+              cpu: "2"
+              memory: "4Gi"
           env:
-            - name: DATABASE_URL
-              value: "postgresql://$(DB_NAME)?host=/cloudsql/$(CLOUDSQL_INSTANCE)&sslmode=disable"
-            - name: DB_NAME
+            - name: DATABASE_HOST
+              value: cloud-sql-proxy
+            - name: DATABASE_PORT
+              value: "5432"
+            - name: DATABASE_NAME
+              value: postgres
+            - name: DATABASE_USER
+              value: postgres
+            - name: DATABASE_PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: awx-db-name
-                  key: DB_NAME
-            - name: CLOUDSQL_INSTANCE
-              valueFrom:
-                secretKeyRef:
-                  name: awx-sql-instance
-                  key: CLOUDSQL_INSTANCE
+                  name: awx-sql-credentials
+                  key: POSTGRES_PASSWORD
             - name: AWX_ADMIN_USER
               valueFrom:
                 secretKeyRef:
@@ -53,8 +57,66 @@ spec:
                 secretKeyRef:
                   name: awx-admin-password
                   key: AWX_ADMIN_PASSWORD
-            - name: GCS_BUCKET
+          ports:
+            - containerPort: 8052
+              name: http
+          volumeMounts:
+            - name: awx-data
+              mountPath: /var/lib/awx
+            - name: redis-socket
+              mountPath: /var/run/redis
+
+        # --- AWX Task Worker ---
+        - name: awx-task
+          image: quay.io/ansible/awx:24.6.1
+          command: ["/usr/bin/launch_awx_task.sh"]
+          resources:
+            requests:
+              cpu: "500m"
+              memory: "1Gi"
+            limits:
+              cpu: "2"
+              memory: "4Gi"
+          env:
+            - name: DATABASE_HOST
+              value: cloud-sql-proxy
+            - name: DATABASE_PORT
+              value: "5432"
+            - name: DATABASE_NAME
+              value: postgres
+            - name: DATABASE_USER
+              value: postgres
+            - name: DATABASE_PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: awx-gcs-bucket
-                  key: GCS_BUCKET
+                  name: awx-sql-credentials
+                  key: POSTGRES_PASSWORD
+          volumeMounts:
+            - name: awx-data
+              mountPath: /var/lib/awx
+            - name: redis-socket
+              mountPath: /var/run/redis
+
+        # --- Redis Sidecar ---
+        - name: awx-redis
+          image: redis:6-alpine
+          command: ["redis-server"]
+          args: ["--unixsocket", "/var/run/redis/redis.sock", "--unixsocketperm", "770"]
+          ports:
+            - containerPort: 6379
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+          volumeMounts:
+            - name: redis-socket
+              mountPath: /var/run/redis
+
+      volumes:
+        - name: awx-data
+          emptyDir: {}  # Ephemeral storage for AWX (replace with GCS PVC later)
+        - name: redis-socket
+          emptyDir: {}  # Redis socket storage
