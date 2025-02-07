@@ -21,7 +21,6 @@ spec:
             - $CLOUDSQL_INSTANCE
             - --port=3306
             - --private-ip
-            - --verbose=true
             - --auto-iam-authn=true
           env:
             - name: CLOUDSQL_INSTANCE
