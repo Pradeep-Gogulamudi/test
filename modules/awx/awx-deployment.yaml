@@ -21,6 +21,10 @@ spec:
           operator: "Equal"
           value: "true"
           effect: "NoSchedule"
+      initContainers:
+        - name: wait-for-cloudsql
+          image: busybox
+          command: ['sh', '-c', 'until nc -z cloud-sql-proxy 5432; do echo "Waiting for CloudSQL Proxy..."; sleep 2; done']
       containers:
         # --- AWX Web UI ---
         - name: awx-web
@@ -78,6 +82,9 @@ spec:
                 secretKeyRef:
                   name: awx-secret-key
                   key: SECRET_KEY
+            # --- Execution Environment (Ensures Playbooks Run) ---
+            - name: AWX_EXECUTION_ENVIRONMENT
+              value: "quay.io/ansible/awx-ee:24.6.1"
           ports:
             - containerPort: 8052
               name: http
