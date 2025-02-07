@@ -41,27 +41,27 @@ spec:
             - name: DATABASE_NAME
               valueFrom:
                 secretKeyRef:
-                  name: awx-db-secret
+                  name: awx-db-credentials  # 🔹 Uses new ExternalSecret
                   key: DB_NAME
             - name: DATABASE_USER
               valueFrom:
                 secretKeyRef:
-                  name: awx-db-secret
+                  name: awx-db-credentials  # 🔹 Uses new ExternalSecret
                   key: DB_USER
             - name: DATABASE_PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: awx-db-secret
+                  name: awx-db-credentials  # 🔹 Uses new ExternalSecret
                   key: DB_PASSWORD
             - name: AWX_ADMIN_USER
               valueFrom:
                 secretKeyRef:
-                  name: awx-admin-secret
+                  name: awx-app-credentials  # 🔹 Uses new ExternalSecret
                   key: AWX_ADMIN_USER
             - name: AWX_ADMIN_PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: awx-admin-password
+                  name: awx-app-credentials  # 🔹 Uses new ExternalSecret
                   key: AWX_ADMIN_PASSWORD
           ports:
             - containerPort: 8052
@@ -91,17 +91,17 @@ spec:
             - name: DATABASE_NAME
               valueFrom:
                 secretKeyRef:
-                  name: awx-db-secret
+                  name: awx-db-credentials  # 🔹 Uses new ExternalSecret
                   key: DB_NAME
             - name: DATABASE_USER
               valueFrom:
                 secretKeyRef:
-                  name: awx-db-secret
+                  name: awx-db-credentials  # 🔹 Uses new ExternalSecret
                   key: DB_USER
             - name: DATABASE_PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: awx-db-secret
+                  name: awx-db-credentials  # 🔹 Uses new ExternalSecret
                   key: DB_PASSWORD
           volumeMounts:
             - name: awx-data
