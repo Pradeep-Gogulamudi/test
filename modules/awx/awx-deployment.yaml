@@ -22,7 +22,7 @@ spec:
           value: "true"
           effect: "NoSchedule"
       initContainers:
-        # Wait for CloudSQL Proxy to be ready
+        # Wait for Cloud SQL Proxy to be ready
         - name: wait-for-cloudsql
           image: busybox
           command:
@@ -33,12 +33,22 @@ spec:
                 echo "Waiting for CloudSQL Proxy...";
                 sleep 2;
               done
+        # Wait for external Redis service to be reachable
+        - name: wait-for-redis
+          image: busybox
+          command:
+            - sh
+            - -c
+            - >
+              until nc -z awx-redis 6379; do
+                echo "Waiting for Redis service...";
+                sleep 2;
+              done
         # Run database migrations
         - name: awx-migrate
           image: quay.io/ansible/awx:24.6.1
-          command: ["/var/lib/awx/venv/awx/bin/awx-manage", "migrate", "--noinput"]
+          command: ["/usr/bin/awx-manage", "migrate", "--noinput"]
           env:
-            # --- Database Configuration ---
             - name: DATABASE_HOST
               value: "cloud-sql-proxy"
             - name: DATABASE_PORT
@@ -72,7 +82,7 @@ spec:
           image: quay.io/ansible/awx:24.6.1
           securityContext:
             capabilities:
-              add: ["NET_BIND_SERVICE"]  # Allow binding to privileged ports if needed
+              add: ["NET_BIND_SERVICE"]
           env:
             # Process role for AWX Web
             - name: AWX_COMPONENT
@@ -110,13 +120,11 @@ spec:
                 secretKeyRef:
                   name: awx-app-credentials
                   key: AWX_ADMIN_PASSWORD
-            # --- Redis Configuration ---
+            # --- Redis Configuration (via external service) ---
             - name: REDIS_HOST
-              value: "localhost"
+              value: "awx-redis"
             - name: REDIS_PORT
               value: "6379"
-            - name: REDIS_SOCKET
-              value: "/var/run/redis/redis.sock"
             # --- AWX Secret Key ---
             - name: SECRET_KEY
               valueFrom:
@@ -139,9 +147,6 @@ spec:
           volumeMounts:
             - name: awx-data
               mountPath: /var/lib/awx
-            - name: redis-socket
-              mountPath: /var/run/redis
-
         # --- AWX Task Container ---
         - name: awx-task
           image: quay.io/ansible/awx:24.6.1
@@ -178,11 +183,9 @@ spec:
                   key: DB_PASSWORD
             # --- Redis Configuration ---
             - name: REDIS_HOST
-              value: "localhost"
+              value: "awx-redis"
             - name: REDIS_PORT
               value: "6379"
-            - name: REDIS_SOCKET
-              value: "/var/run/redis/redis.sock"
           resources:
             requests:
               cpu: "500m"
@@ -193,29 +196,6 @@ spec:
           volumeMounts:
             - name: awx-data
               mountPath: /var/lib/awx
-            - name: redis-socket
-              mountPath: /var/run/redis
-
-        # --- Redis Sidecar ---
-        - name: awx-redis
-          image: redis:6-alpine
-          command: ["redis-server"]
-          args: ["--unixsocket", "/var/run/redis/redis.sock", "--unixsocketperm", "770"]
-          ports:
-            - containerPort: 6379
-          resources:
-            requests:
-              cpu: "100m"
-              memory: "128Mi"
-            limits:
-              cpu: "500m"
-              memory: "512Mi"
-          volumeMounts:
-            - name: redis-socket
-              mountPath: /var/run/redis
-
       volumes:
         - name: awx-data
-          emptyDir: {}  # Ephemeral storage for AWX (replace with PVC for persistence later)
-        - name: redis-socket
-          emptyDir: {}  # Shared volume for Redis Unix socket
+          emptyDir: {}  # Ephemeral storage for AWX (replace with PVC for persistence in production)

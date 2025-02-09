@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: awx-redis
+  namespace: awx
+  labels:
+    app: awx-redis
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: awx-redis
+  template:
+    metadata:
+      labels:
+        app: awx-redis
+    spec:
+      containers:
+      - name: redis
+        image: redis:6-alpine
+        # Use the default command so that Redis listens on TCP port 6379.
+        # No need for Unix socket arguments.
+        ports:
+          - containerPort: 6379
+            protocol: TCP
+        resources:
+          requests:
+            cpu: "100m"
+            memory: "128Mi"
+          limits:
+            cpu: "500m"
+            memory: "512Mi"
