@@ -28,6 +28,7 @@ resources:
   - argo-events.yaml
   - grafana.yaml
   - lightspeed-retail-service.yaml
+  - secret-manager-service.yaml
   
 patches:
   - target:
