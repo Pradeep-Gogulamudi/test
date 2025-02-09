@@ -22,7 +22,7 @@ spec:
           value: "true"
           effect: "NoSchedule"
       initContainers:
-        # Wait for Cloud SQL Proxy to be ready
+        # 1. Wait for CloudSQL Proxy to be reachable on port 5432
         - name: wait-for-cloudsql
           image: busybox
           command:
@@ -33,7 +33,7 @@ spec:
                 echo "Waiting for CloudSQL Proxy...";
                 sleep 2;
               done
-        # Wait for external Redis service to be reachable
+        # 2. Wait for external Redis service to be reachable (using netcat)
         - name: wait-for-redis
           image: busybox
           command:
@@ -44,11 +44,12 @@ spec:
                 echo "Waiting for Redis service...";
                 sleep 2;
               done
-        # Run database migrations
+        # 3. Run database migrations
         - name: awx-migrate
           image: quay.io/ansible/awx:24.6.1
-          command: ["/usr/bin/awx-manage", "migrate", "--noinput"]
+          command: ["/usr/local/bin/awx-manage", "migrate", "--noinput"]
           env:
+            # Database configuration (must match what AWX uses)
             - name: DATABASE_HOST
               value: "cloud-sql-proxy"
             - name: DATABASE_PORT
@@ -68,6 +69,7 @@ spec:
                 secretKeyRef:
                   name: awx-db-credentials
                   key: DB_PASSWORD
+            # SECRET_KEY is needed by awx-manage for Django settings.
             - name: SECRET_KEY
               valueFrom:
                 secretKeyRef:
@@ -82,9 +84,9 @@ spec:
           image: quay.io/ansible/awx:24.6.1
           securityContext:
             capabilities:
-              add: ["NET_BIND_SERVICE"]
+              add: ["NET_BIND_SERVICE"]  # Allows binding to low ports if necessary
           env:
-            # Process role for AWX Web
+            # Identify this container as the web component
             - name: AWX_COMPONENT
               value: "web"
             - name: SUPERVISOR_CONFIG_PATH
@@ -120,9 +122,9 @@ spec:
                 secretKeyRef:
                   name: awx-app-credentials
                   key: AWX_ADMIN_PASSWORD
-            # --- Redis Configuration (via external service) ---
+            # --- Redis Configuration (using external Redis) ---
             - name: REDIS_HOST
-              value: "awx-redis"
+              value: "awx-redis"   # Service name of external Redis
             - name: REDIS_PORT
               value: "6379"
             # --- AWX Secret Key ---
@@ -154,7 +156,7 @@ spec:
             capabilities:
               add: ["NET_BIND_SERVICE"]
           env:
-            # Process role for AWX Task
+            # Identify this container as the task component
             - name: AWX_COMPONENT
               value: "task"
             - name: SUPERVISOR_CONFIG_PATH
@@ -198,4 +200,4 @@ spec:
               mountPath: /var/lib/awx
       volumes:
         - name: awx-data
-          emptyDir: {}  # Ephemeral storage for AWX (replace with PVC for persistence in production)
+          emptyDir: {}  # Ephemeral storage for AWX (replace with a PVC for persistence in production)
