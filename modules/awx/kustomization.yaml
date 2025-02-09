@@ -3,9 +3,11 @@ kind: Kustomization
 
 resources:
   - ns.yaml
-  - awx-deployment.yaml
-  - cloudsql-proxy.yaml
   - service.yaml
   - serviceaccount.yaml
+  - cloudsql-proxy.yaml
+  - redis-service.yaml
+  - redis-deployment.yaml
+  - awx-deployment.yaml
 
 namespace: awx
