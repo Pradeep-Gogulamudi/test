@@ -36,8 +36,9 @@ spec:
         # Run database migrations
         - name: awx-migrate
           image: quay.io/ansible/awx:24.6.1
-          command: ["/usr/bin/awx-manage", "migrate", "--noinput"]
+          command: ["/var/lib/awx/venv/awx/bin/awx-manage", "migrate", "--noinput"]
           env:
+            # --- Database Configuration ---
             - name: DATABASE_HOST
               value: "cloud-sql-proxy"
             - name: DATABASE_PORT
@@ -69,12 +70,11 @@ spec:
         # --- AWX Web Container ---
         - name: awx-web
           image: quay.io/ansible/awx:24.6.1
-          # Remove custom command override so the default entrypoint runs
           securityContext:
             capabilities:
-              add: ["NET_BIND_SERVICE"]  # Allow binding to port 80 if needed
+              add: ["NET_BIND_SERVICE"]  # Allow binding to privileged ports if needed
           env:
-            # Process role
+            # Process role for AWX Web
             - name: AWX_COMPONENT
               value: "web"
             - name: SUPERVISOR_CONFIG_PATH
@@ -110,14 +110,14 @@ spec:
                 secretKeyRef:
                   name: awx-app-credentials
                   key: AWX_ADMIN_PASSWORD
-            # --- Redis Configuration (for WebSocket and Cache) ---
+            # --- Redis Configuration ---
             - name: REDIS_HOST
               value: "localhost"
             - name: REDIS_PORT
               value: "6379"
             - name: REDIS_SOCKET
               value: "/var/run/redis/redis.sock"
-            # --- AWX Configuration ---
+            # --- AWX Secret Key ---
             - name: SECRET_KEY
               valueFrom:
                 secretKeyRef:
@@ -149,7 +149,7 @@ spec:
             capabilities:
               add: ["NET_BIND_SERVICE"]
           env:
-            # Process role
+            # Process role for AWX Task
             - name: AWX_COMPONENT
               value: "task"
             - name: SUPERVISOR_CONFIG_PATH
