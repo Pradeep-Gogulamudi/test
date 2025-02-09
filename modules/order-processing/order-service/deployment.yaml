@@ -1,0 +1,115 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels: &labels
+    domain: order-processing
+    app: order-service
+    tags.datadoghq.com/service: "order-service"
+  name: order-service
+  namespace: order-processing
+spec:
+  replicas: 1
+  selector:
+    matchLabels: *labels
+  template:
+    metadata:
+      labels: *labels
+    spec:
+      serviceAccountName: order-processing
+      containers:
+        - image: order-service-web
+          name: order-service-web
+          env:
+            - name: FPM_HOST
+              value: 127.0.0.1:9000
+          resources:
+            requests:
+              cpu: 150m
+              memory: 256Mi
+            limits:
+              cpu: 0.5
+              memory: 1Gi
+          ports:
+            - containerPort: 80
+          # livenessProbe:
+          #   httpGet:
+          #     port: 80
+          #     path: /api/healthcheck
+          #     httpHeaders:
+          #       - name: Authorization
+          #         value: Basic NzhiNDlkNDAtODlhNi00NWYyLTkyNmQtMWJmOTM1NGJhMDA0OnVORmYzd0hrUVpRQkx1NGh4cnR3S0FPT05EYThnZDZLemNGd1FxZVFxN1ZoSXljNUNnbkpmMHN0ejY2RHl0Z1BWaFZOUXpaUDB0dDFndXYzU3BUeDVwUURHNVFFaHM3Z291Zlc2WTBjRlMyTlhxdkNIQUF3T2JWOHZwNnQ2RnZs
+          #   initialDelaySeconds: 40
+          #   periodSeconds: 30
+          #   timeoutSeconds: 5
+          # readinessProbe:
+          #   httpGet:
+          #     port: 80
+          #     path: /api/healthcheck
+          #     httpHeaders:
+          #       - name: Authorization
+          #         value: Basic NzhiNDlkNDAtODlhNi00NWYyLTkyNmQtMWJmOTM1NGJhMDA0OnVORmYzd0hrUVpRQkx1NGh4cnR3S0FPT05EYThnZDZLemNGd1FxZVFxN1ZoSXljNUNnbkpmMHN0ejY2RHl0Z1BWaFZOUXpaUDB0dDFndXYzU3BUeDVwUURHNVFFaHM3Z291Zlc2WTBjRlMyTlhxdkNIQUF3T2JWOHZwNnQ2RnZs
+          #   initialDelaySeconds: 35
+          #   periodSeconds: 30
+          #   timeoutSeconds: 25
+        - image: order-service-fpm
+          name: order-service-fpm
+          resources:
+            requests:
+              cpu: 150m
+              memory: 256Mi
+            limits:
+              cpu: 0.5
+              memory: 1Gi
+          ports:
+            - containerPort: 9000
+          volumeMounts:
+            - name: config
+              mountPath: "/opt/apps/order-service/.env"
+              subPath: config
+            - name: server-ca
+              mountPath: /certs/server-ca.pem
+              subPath: server-ca.pem
+            - name: client-cert
+              mountPath: /certs/client-cert.pem
+              subPath: client-cert.pem
+            - name: client-key
+              mountPath: /certs/client-key.pem
+              subPath: client-key.pem
+      volumes:
+        - name: config
+          secret:
+            secretName: order-service
+        - name: server-ca
+          secret:
+            secretName: cancellation-service
+            items:
+              - key: server-ca.pem
+                path: server-ca.pem
+        - name: client-cert
+          secret:
+            secretName: cancellation-service
+            items:
+              - key: client-cert.pem
+                path: client-cert.pem
+        - name: client-key
+          secret:
+            secretName: cancellation-service
+            items:
+              - key: client-key.pem
+                path: client-key.pem
+      #          livenessProbe:
+      #            httpGet:
+      #              port: 3000
+      #              path: /v1/status
+      #            initialDelaySeconds: 30
+      #            periodSeconds: 30
+      #            timeoutSeconds: 5
+      #          readinessProbe:
+      #            httpGet:
+      #              port: 3000
+      #              path: /v1/status
+      #            initialDelaySeconds: 15
+      #            periodSeconds: 30
+      #            timeoutSeconds: 5
+      nodeSelector:
+        node_pool: esb

@@ -24,6 +24,7 @@ resources:
 - error-service
 - auth-service
 - gln-service
+#- order-service
 - esb-gui
 - esb-redis
 - salesoffice-service

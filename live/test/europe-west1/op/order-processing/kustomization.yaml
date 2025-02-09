@@ -33,6 +33,7 @@ resources:
 - error-service
 - auth-service
 - gln-service
+- order-service
 - esb-redis
 - salesoffice-service
 - process-management-service
