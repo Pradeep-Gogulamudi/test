@@ -22,25 +22,66 @@ spec:
           value: "true"
           effect: "NoSchedule"
       initContainers:
+        # Wait for CloudSQL Proxy to be ready
         - name: wait-for-cloudsql
           image: busybox
-          command: ['sh', '-c', 'until nc -z cloud-sql-proxy 5432; do echo "Waiting for CloudSQL Proxy..."; sleep 2; done']
+          command:
+            - sh
+            - -c
+            - >
+              until nc -z cloud-sql-proxy 5432; do
+                echo "Waiting for CloudSQL Proxy...";
+                sleep 2;
+              done
+        # Run database migrations
+        - name: awx-migrate
+          image: quay.io/ansible/awx:24.6.1
+          command: ["/usr/bin/awx-manage", "migrate", "--noinput"]
+          env:
+            - name: DATABASE_HOST
+              value: "cloud-sql-proxy"
+            - name: DATABASE_PORT
+              value: "5432"
+            - name: DATABASE_NAME
+              valueFrom:
+                secretKeyRef:
+                  name: awx-db-credentials
+                  key: DB_NAME
+            - name: DATABASE_USER
+              valueFrom:
+                secretKeyRef:
+                  name: awx-db-credentials
+                  key: DB_USER
+            - name: DATABASE_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: awx-db-credentials
+                  key: DB_PASSWORD
+            - name: SECRET_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: awx-secret-key
+                  key: SECRET_KEY
+          volumeMounts:
+            - name: awx-data
+              mountPath: /var/lib/awx
       containers:
-        # --- AWX Web UI ---
+        # --- AWX Web Container ---
         - name: awx-web
           image: quay.io/ansible/awx:24.6.1
-          command: ["/usr/bin/launch_awx_web.sh"]
-          resources:
-            requests:
-              cpu: "500m"
-              memory: "1Gi"
-            limits:
-              cpu: "2"
-              memory: "4Gi"
+          # Remove custom command override so the default entrypoint runs
+          securityContext:
+            capabilities:
+              add: ["NET_BIND_SERVICE"]  # Allow binding to port 80 if needed
           env:
+            # Process role
+            - name: AWX_COMPONENT
+              value: "web"
+            - name: SUPERVISOR_CONFIG_PATH
+              value: "/etc/supervisor/supervisord_web.conf"
             # --- Database Configuration ---
             - name: DATABASE_HOST
-              value: cloud-sql-proxy  # we connect via CloudSQL-proxy v2
+              value: "cloud-sql-proxy"
             - name: DATABASE_PORT
               value: "5432"
             - name: DATABASE_NAME
@@ -69,7 +110,7 @@ spec:
                 secretKeyRef:
                   name: awx-app-credentials
                   key: AWX_ADMIN_PASSWORD
-            # --- Redis Configuration (Ensure WebSockets Work) ---
+            # --- Redis Configuration (for WebSocket and Cache) ---
             - name: REDIS_HOST
               value: "localhost"
             - name: REDIS_PORT
@@ -77,27 +118,17 @@ spec:
             - name: REDIS_SOCKET
               value: "/var/run/redis/redis.sock"
             # --- AWX Configuration ---
-            - name: SECRET_KEY  # Ensure encryption consistency
+            - name: SECRET_KEY
               valueFrom:
                 secretKeyRef:
                   name: awx-secret-key
                   key: SECRET_KEY
-            # --- Execution Environment (Ensures Playbooks Run) ---
+            # --- Execution Environment ---
             - name: AWX_EXECUTION_ENVIRONMENT
               value: "quay.io/ansible/awx-ee:24.6.1"
           ports:
             - containerPort: 8052
               name: http
-          volumeMounts:
-            - name: awx-data
-              mountPath: /var/lib/awx
-            - name: redis-socket
-              mountPath: /var/run/redis
-
-        # --- AWX Task Worker ---
-        - name: awx-task
-          image: quay.io/ansible/awx:24.6.1
-          command: ["/usr/bin/launch_awx_task.sh"]
           resources:
             requests:
               cpu: "500m"
@@ -105,10 +136,29 @@ spec:
             limits:
               cpu: "2"
               memory: "4Gi"
+          volumeMounts:
+            - name: awx-data
+              mountPath: /var/lib/awx
+            - name: redis-socket
+              mountPath: /var/run/redis
+
+        # --- AWX Task Container ---
+        - name: awx-task
+          image: quay.io/ansible/awx:24.6.1
+          securityContext:
+            capabilities:
+              add: ["NET_BIND_SERVICE"]
           env:
+            # Process role
+            - name: AWX_COMPONENT
+              value: "task"
+            - name: SUPERVISOR_CONFIG_PATH
+              value: "/etc/supervisor/supervisord_task.conf"
+            - name: AWX_SKIP_MIGRATIONS
+              value: "true"
             # --- Database Configuration ---
             - name: DATABASE_HOST
-              value: cloud-sql-proxy
+              value: "cloud-sql-proxy"
             - name: DATABASE_PORT
               value: "5432"
             - name: DATABASE_NAME
@@ -126,15 +176,20 @@ spec:
                 secretKeyRef:
                   name: awx-db-credentials
                   key: DB_PASSWORD
-            # --- AWX Configuration ---
-            - name: AWX_SKIP_MIGRATIONS
-              value: "true"  # Prevents redundant migrations in task worker
+            # --- Redis Configuration ---
             - name: REDIS_HOST
               value: "localhost"
             - name: REDIS_PORT
               value: "6379"
             - name: REDIS_SOCKET
               value: "/var/run/redis/redis.sock"
+          resources:
+            requests:
+              cpu: "500m"
+              memory: "1Gi"
+            limits:
+              cpu: "2"
+              memory: "4Gi"
           volumeMounts:
             - name: awx-data
               mountPath: /var/lib/awx
@@ -161,6 +216,6 @@ spec:
 
       volumes:
         - name: awx-data
-          emptyDir: {}  # Ephemeral storage for AWX (replace with GCS PVC later)
+          emptyDir: {}  # Ephemeral storage for AWX (replace with PVC for persistence later)
         - name: redis-socket
-          emptyDir: {}  # Redis socket storage
+          emptyDir: {}  # Shared volume for Redis Unix socket
