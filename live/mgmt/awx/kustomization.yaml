@@ -3,10 +3,15 @@ kind: Kustomization
 
 resources:
   - ../../../modules/awx/
+  # Include the remote AWX Operator base (which supplies CRDs, RBAC, etc.)
+  - github.com/ansible/awx-operator/config/default?ref=2.19.1
   - ingress
   - secrets
+  # Include the AWX instance CR (the actual AWX application)
+  - awx-instance.yaml
 
 images:
+  # This image transformation applies to AWX application container if needed.
   - name: awx
     newName: quay.io/ansible/awx
     newTag: 24.6.1
@@ -16,4 +21,9 @@ patches:
     target:
       kind: ServiceAccount
       name: awx
+      namespace: awx
+  - path: patches/operator-image-pin.yaml
+    target:
+      kind: Deployment
+      name: awx-operator-controller-manager
       namespace: awx

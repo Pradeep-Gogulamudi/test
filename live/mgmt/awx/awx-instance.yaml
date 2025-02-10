@@ -1,0 +1,19 @@
+apiVersion: awx.ansible.com/v1beta1
+kind: AWX
+metadata:
+  name: awx
+  namespace: awx
+spec:
+  tower_ingress_type: IngressRoute
+  # Use the external PostgreSQL credentials secret (populated via ExternalSecret)
+  postgres_configuration_secret: awx-db-credentials
+  # Override defaults so that AWX connects to the external services.
+  extra_env:
+    - name: AWX_POSTGRES_HOST
+      value: "cloud-sql-proxy.awx.svc.cluster.local"
+    - name: AWX_POSTGRES_PORT
+      value: "5432"
+    - name: AWX_REDIS_HOST
+      value: "awx-redis.awx.svc.cluster.local"
+    - name: AWX_REDIS_PORT
+      value: "6379"

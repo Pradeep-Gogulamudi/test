@@ -13,7 +13,7 @@ spec:
       labels:
         app: cloud-sql-proxy
     spec:
-      serviceAccountName: awx  # Annotated in overlay for Workload Identity
+      serviceAccountName: awx
       containers:
         - name: cloud-sql-proxy
           image: gcr.io/cloud-sql-connectors/cloud-sql-proxy:2.15.0

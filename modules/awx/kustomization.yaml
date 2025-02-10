@@ -2,16 +2,10 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
 resources:
-  - ns.yaml
   - service.yaml
   - serviceaccount.yaml
   - cloudsql-proxy.yaml
   - redis-service.yaml
   - redis-deployment.yaml
-  - github.com/ansible/awx-operator/config/default?ref=2.19.1
-
-images:
-  - name: quay.io/ansible/awx-operator
-    newTag: 2.19.1
 
 namespace: awx

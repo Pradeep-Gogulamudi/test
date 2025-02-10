@@ -1,6 +1,23 @@
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
+  name: awx
+  namespace: awx
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - kind: Rule
+      match: Host(`awx.vidaxl.beer`) && PathPrefix(`/`)
+      services:
+        - name: awx-service
+          port: 80
+  tls:
+    secretName: awx-cert
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
   name: awx-http
   namespace: awx
 spec:
@@ -17,42 +34,11 @@ spec:
           port: 80
 ---
 apiVersion: traefik.io/v1alpha1
-kind: IngressRoute
-metadata:
-  name: awx
-  namespace: awx
-spec:
-  entryPoints:
-    - websecure
-  routes:
-    - kind: Rule
-      match: Host(`awx.vidaxl.beer`) && PathPrefix(`/`)
-      services:
-        - name: awx-service
-          port: 80
-  tls:
-    secretName: awx-cert
----
-apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
   name: https-only
   namespace: awx
 spec:
   redirectScheme:
-    scheme: https
     permanent: true
----
-apiVersion: cert-manager.io/v1
-kind: Certificate
-metadata:
-  name: awx-cert
-  namespace: awx
-spec:
-  secretName: awx-cert
-  issuerRef:
-    name: letsencrypt-prod
-    kind: ClusterIssuer
-  commonName: awx.vidaxl.beer
-  dnsNames:
-    - awx.vidaxl.beer
+    scheme: https
