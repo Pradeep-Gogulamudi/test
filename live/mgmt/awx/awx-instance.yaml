@@ -30,3 +30,17 @@ rules:
   - apiGroups: ["rbac.authorization.k8s.io"]
     resources: ["serviceaccounts"]
     verbs: ["impersonate"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: awx-operator-rolebinding
+  namespace: awx
+subjects:
+  - kind: ServiceAccount
+    name: awx-operator-controller-manager
+    namespace: awx
+roleRef:
+  kind: Role
+  name: awx-operator-role
+  apiGroup: rbac.authorization.k8s.io
