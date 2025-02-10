@@ -53,7 +53,7 @@ images:
   newTag: dev-33
 - name: elasticsearch-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/elasticsearch-service
-  newTag: dev-5
+  newTag: dev-6
 - name: gce-proxy
   newName: gcr.io/cloudsql-docker/gce-proxy
   newTag: 1.33.7
