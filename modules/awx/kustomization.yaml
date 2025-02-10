@@ -8,6 +8,10 @@ resources:
   - cloudsql-proxy.yaml
   - redis-service.yaml
   - redis-deployment.yaml
-  - awx-deployment.yaml
+  - github.com/ansible/awx-operator/config/default?ref=2.19.1
+
+images:
+  - name: quay.io/ansible/awx-operator
+    newTag: 2.19.1
 
 namespace: awx
