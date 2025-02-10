@@ -4,43 +4,17 @@ metadata:
   name: awx
   namespace: awx
 spec:
-  tower_ingress_type: IngressRoute
-  # Use the external PostgreSQL credentials secret (populated via ExternalSecret)
   postgres_configuration_secret: awx-db-credentials
-  # Override defaults so that AWX connects to the external services.
   extra_env:
     - name: AWX_POSTGRES_HOST
       value: "cloud-sql-proxy.awx.svc.cluster.local"
     - name: AWX_POSTGRES_PORT
       value: "5432"
     - name: AWX_REDIS_HOST
-      value: "awx-redis.awx.svc.cluster.local"
+      value: "localhost"  # Redis will be internal to the AWX Operator
     - name: AWX_REDIS_PORT
       value: "6379"
----
-apiVersion: rbac.authorization.k8s.io/v1
-kind: Role
-metadata:
-  namespace: awx
-  name: awx-operator-role
-rules:
-  - apiGroups: [""]
-    resources: ["secrets", "pods", "services", "deployments"]
-    verbs: ["get", "list", "create", "update", "delete"]
-  - apiGroups: ["rbac.authorization.k8s.io"]
-    resources: ["serviceaccounts"]
-    verbs: ["impersonate"]
----
-apiVersion: rbac.authorization.k8s.io/v1
-kind: RoleBinding
-metadata:
-  name: awx-operator-rolebinding
-  namespace: awx
-subjects:
-  - kind: ServiceAccount
-    name: awx-operator-controller-manager
-    namespace: awx
-roleRef:
-  kind: Role
-  name: awx-operator-role
-  apiGroup: rbac.authorization.k8s.io
+  ingress_type: IngressRoute
+  ingress_hosts:
+    - hostname: awx.vidaxl.beer
+      tls_secret: awx-tls
