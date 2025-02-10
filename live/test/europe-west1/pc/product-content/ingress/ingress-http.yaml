@@ -25,6 +25,8 @@ spec:
           namespace: default
         - name: https-only
           namespace: default
+        - name: elasticsearch-service-rewrite
+          namespace: product-content
       services:
         - name: elasticsearch-service
           passHostHeader: true

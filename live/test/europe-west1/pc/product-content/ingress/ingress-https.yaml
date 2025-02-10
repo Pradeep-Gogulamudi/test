@@ -27,6 +27,8 @@ spec:
           namespace: default
         - name: api-cors
           namespace: product-content
+        - name: elasticsearch-service-rewrite
+          namespace: product-content
       services:
         - name: elasticsearch-service
           passHostHeader: true
