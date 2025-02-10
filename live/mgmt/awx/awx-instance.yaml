@@ -25,5 +25,8 @@ metadata:
   name: awx-operator-role
 rules:
   - apiGroups: [""]
-    resources: ["secrets"]
-    verbs: ["get", "list"]
+    resources: ["secrets", "pods", "services", "deployments"]
+    verbs: ["get", "list", "create", "update", "delete"]
+  - apiGroups: ["rbac.authorization.k8s.io"]
+    resources: ["serviceaccounts"]
+    verbs: ["impersonate"]
