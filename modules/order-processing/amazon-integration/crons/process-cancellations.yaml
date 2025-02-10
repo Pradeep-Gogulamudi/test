@@ -2,7 +2,7 @@ apiVersion: batch/v1
 kind: CronJob
 metadata:
   name: process-cancellations
-  namespace: order-processing
+  namespace: amazon-integration
 spec:
   concurrencyPolicy: Forbid
   schedule: "0 0 1 1 *"

@@ -6,7 +6,7 @@ metadata:
     app: amazon-cancellation-consumer
     tags.datadoghq.com/service: "amazon-cancellation-consumer"
   name: amazon-cancellation-consumer
-  namespace: order-processing
+  namespace: amazon-integration
 spec:
   replicas: 1
   selector:
