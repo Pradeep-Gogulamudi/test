@@ -4,17 +4,10 @@ metadata:
   name: awx
   namespace: awx
 spec:
+  ingress_type: "route"
   postgres_configuration_secret: awx-db-credentials
   extra_env:
     - name: AWX_POSTGRES_HOST
       value: "cloud-sql-proxy.awx.svc.cluster.local"
     - name: AWX_POSTGRES_PORT
       value: "5432"
-    - name: AWX_REDIS_HOST
-      value: "localhost"  # Redis will be internal to the AWX Operator
-    - name: AWX_REDIS_PORT
-      value: "6379"
-  ingress_type: IngressRoute
-  ingress_hosts:
-    - hostname: awx.vidaxl.beer
-      tls_secret: awx-tls
