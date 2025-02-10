@@ -16,15 +16,15 @@ spec:
         app: awx-redis
     spec:
       containers:
-      - name: redis
-        image: redis:6-alpine
-        ports:
-          - containerPort: 6379
-            protocol: TCP
-        resources:
-          requests:
-            cpu: "100m"
-            memory: "128Mi"
-          limits:
-            cpu: "500m"
-            memory: "512Mi"
+        - name: redis
+          image: redis:6-alpine
+          ports:
+            - containerPort: 6379
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"

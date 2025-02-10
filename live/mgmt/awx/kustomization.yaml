@@ -16,3 +16,4 @@ patches:
     target:
       kind: ServiceAccount
       name: awx
+      namespace: awx
