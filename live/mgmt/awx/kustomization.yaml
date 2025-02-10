@@ -7,7 +7,6 @@ resources:
   - github.com/ansible/awx-operator/config/default?ref=2.19.1
   - ingress
   - secrets
-  # Include the AWX instance CR (the actual AWX application)
   - awx-instance.yaml
 
 images:
