@@ -15,7 +15,7 @@ spec:
     metadata:
       labels: *labels
     spec:
-      serviceAccountName: order-processing
+      serviceAccountName: amazon-integration
       containers:
         - image: integration-amazon-cron
           name: amazon-cancellation-consumer
