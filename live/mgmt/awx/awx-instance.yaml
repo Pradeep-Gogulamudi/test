@@ -6,11 +6,13 @@ metadata:
 spec:
   ingress_type: "route"
   postgres_configuration_secret: awx-db-credentials
+  
   extra_env:
     - name: AWX_POSTGRES_HOST
       value: "cloud-sql-proxy.awx.svc.cluster.local"
     - name: AWX_POSTGRES_PORT
       value: "5432"
+  web_ebabled = true
   execution_environments:
     - name: awx-ee
       image: quay.io/ansible/awx-ee:24.6.1
