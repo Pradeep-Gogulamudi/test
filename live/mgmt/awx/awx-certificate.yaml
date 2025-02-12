@@ -1,0 +1,13 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: awx-cert
+  namespace: awx
+spec:
+  commonName: awx.vidaxl.beer
+  dnsNames:
+    - awx.vidaxl.beer
+  issuerRef:
+    kind: ClusterIssuer
+    name: letsencrypt-prod
+  secretName: awx-cert-secret  # Secret where the certificate will be stored

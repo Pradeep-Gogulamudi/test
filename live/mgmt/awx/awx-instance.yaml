@@ -4,17 +4,22 @@ metadata:
   name: awx
   namespace: awx
 spec:
-  ingress_type: "route"
+  ingress_type: "ingress"
   postgres_configuration_secret: awx-db-credentials
-  
+  hostname: "awx.vidaxl.beer"
+  service_type: "ClusterIP"
+  ingress_path: "/"
+  ingress_tls_secret: "awx-tls-secret"
+
+  # WITHOUT THIS AWX-OPERATOR DOES NOT DEPLOY AN INSTANCE
+  web_ebabled: true
+
   extra_env:
     - name: AWX_POSTGRES_HOST
       value: "cloud-sql-proxy.awx.svc.cluster.local"
     - name: AWX_POSTGRES_PORT
       value: "5432"
-  web_ebabled = true
   execution_environments:
     - name: awx-ee
       image: quay.io/ansible/awx-ee:24.6.1
-  image_pull_secrets:
-    - name: redhat-operators-pull-secret
+  image_pull_secrets: ["redhat-operators-pull-secret"]

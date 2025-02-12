@@ -5,7 +5,9 @@ resources:
   - github.com/ansible/awx-operator/config/default?ref=2.19.1
   - ingress
   - secrets
+  - awx-certificate.yaml
   - awx-instance.yaml
+  - awx-service.yaml
 
 images:
   - name: awx
