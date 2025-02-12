@@ -18,8 +18,10 @@ spec:
     - name: AWX_POSTGRES_PORT
       value: "5432"
   execution_environments:
-      - name: awx-ee
-        image: quay.io/ansible/awx-ee:24.6.1
+    - name: awx-ee
+      image: quay.io/ansible/awx-ee:24.6.1
+  operator:
+    serviceAccountName: awx
 
   # resources:
   #   requests:
