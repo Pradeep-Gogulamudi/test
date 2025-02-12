@@ -12,7 +12,7 @@ spec:
   ingress_tls_secret: "awx-tls-secret"
 
   # WITHOUT THIS AWX-OPERATOR DOES NOT DEPLOY AN INSTANCE
-  web_ebabled: true
+  web_enabled: true
 
   extra_env:
     - name: AWX_POSTGRES_HOST
