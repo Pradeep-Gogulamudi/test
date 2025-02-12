@@ -7,7 +7,7 @@ spec:
     spec:
       containers:
         - image: mailing-service-cron
-          name: mailing-shipping-confirmation
+          name: mailing-error-notification
           resources:
             requests:
               cpu: 50m
