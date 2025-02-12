@@ -53,7 +53,7 @@ images:
   newTag: dev-33
 - name: elasticsearch-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/elasticsearch-service
-  newTag: dev-6
+  newTag: dev-7
 - name: esb
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-attributes-service
   newTag: dev-7
