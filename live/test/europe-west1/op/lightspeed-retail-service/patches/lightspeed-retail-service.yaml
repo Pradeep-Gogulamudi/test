@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: not-important
+spec:
+  template:
+    spec:
+      containers:
+        - image: lightspeed-retail-service-fpm
+          name: lightspeed-retail-service-fpm
+          resources:
+            requests:
+              cpu: 50m
+              memory: 256Mi
+        - image: lightspeed-retail-service-web
+          name: lightspeed-retail-service-web
+          env:
+            - name: FPM_HOST
+              value: 127.0.0.1:9000
+          resources:
+            requests:
+              cpu: 50m
+              memory: 256Mi
+      initContainers:
+        - image: lightspeed-retail-service-fpm
+          name: lightspeed-retail-service-migrations
+          env:
+            - name: LOGFORMAT
+              value: json
+          resources:
+            requests:
+              cpu: 50m
+              memory: 256Mi

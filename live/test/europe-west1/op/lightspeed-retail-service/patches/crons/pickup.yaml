@@ -10,5 +10,9 @@ spec:
       template:
         spec:
           containers:
-            - name: lightspeed-process-sales
+            - name: lightspeed-pickup-sales
               image: lightspeed-retail-service-cron
+              resources:
+                requests:
+                cpu: 50m
+                memory: 256Mi

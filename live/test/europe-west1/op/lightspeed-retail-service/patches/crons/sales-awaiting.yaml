@@ -12,3 +12,7 @@ spec:
           containers:
             - name: lightspeed-awaiting-sales
               image: lightspeed-retail-service-cron
+              resources:
+                requests:
+                cpu: 50m
+                memory: 256Mi

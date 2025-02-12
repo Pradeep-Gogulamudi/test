@@ -10,3 +10,7 @@ spec:
         spec:
           containers:
             - name: cod-aftership-fetch-cron
+              resources:
+                requests:
+                  cpu: 50m
+                  memory: 256Mi

@@ -6,7 +6,31 @@ resources:
 
 
 patches:
-- path: patches/fetch.yaml
+- path: patches/crons/fetch.yaml
   target:
     kind: CronJob
     name: cod-aftership-fetch-cron
+# - path: patches/crons/send-data.yaml
+#   target:
+#     kind: CronJob
+#     name: cod-aftership-send-data-cron
+- path: patches/cod-aftership-service.yaml
+  target:
+    kind: Deployment
+    name: cod-aftership-service
+- path: patches/queues/cs-api-queue.yaml
+  target:
+    kind: Deployment
+    name: cod-aftership-cs-api-queue
+- path: patches/queues/error-consumer.yaml
+  target:
+    kind: Deployment
+    name: cod-aftership-error
+- path: patches/queues/insert-notification.yaml
+  target:
+    kind: Deployment
+    name: insert-notification-queue
+- path: patches/queues/sap-api-queue.yaml
+  target:
+    kind: Deployment
+    name: cod-aftership-sap-api-queue

@@ -2,7 +2,7 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
 resources:
-- ../../../../../modules/order-processing/cancellation-service-separate
+- ../../../../../modules/order-processing/cancellation-service-separate/
 - ingress
 - secrets
 
@@ -11,14 +11,34 @@ patches:
   target:
     kind: ServiceAccount
     name: cancellation-service
-- path: patches/cron.yaml
+- path: patches/crons/cron.yaml
   target:
     kind: CronJob
     name: cancellation-service-cron
-- path: patches/queue.yaml
+- path: patches/crons/delete-cron.yaml
+  target:
+    kind: CronJob
+    name: cancellation-delete-cron
+- path: patches/queues/queue.yaml
   target:
     kind: Deployment
     name: cancellation-order-rest
+- path: patches/cancellation-service.yaml
+  target:
+    kind: Deployment
+    name: cancellation-service
+- path: patches/queues/error-consumer.yaml
+  target:
+    kind: Deployment
+    name: cancellation-error
+- path: patches/queues/forward-response.yaml
+  target:
+    kind: Deployment
+    name: cancellation-forward-response
+- path: patches/queues/order-cancellation.yaml
+  target:
+    kind: Deployment
+    name: cancellation-order
 
 commonLabels:
   domain: order-processing

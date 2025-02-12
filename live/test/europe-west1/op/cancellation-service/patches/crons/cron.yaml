@@ -12,3 +12,7 @@ spec:
           containers:
             - name: cron
               command: ["php", "artisan", "schedule:run"]
+              resources:
+              requests:
+                cpu: 50m
+                memory: 256Mi

@@ -10,34 +10,42 @@ resources:
 
 
 patches:
-- path: patches/make-ready.yaml
+- path: patches/crons/make-ready.yaml
   target:
     kind: CronJob
     name: lightspeed-make-ready
-- path: patches/process-sales.yaml
+- path: patches/crons/process-sales.yaml
   target:
     kind: CronJob
     name: lightspeed-process-sales
-- path: patches/products.yaml
+- path: patches/crons/products.yaml
   target:
     kind: CronJob
     name: lightspeed-products
-- path: patches/sales-awaiting.yaml
+- path: patches/crons/sales-awaiting.yaml
   target:
     kind: CronJob
     name: lightspeed-awaiting-sales
-- path: patches/sales-closed.yaml
+- path: patches/crons/sales-closed.yaml
   target:
     kind: CronJob
     name: lightspeed-closed-sales
-- path: patches/customers.yaml
+- path: patches/crons/customers.yaml
   target:
     kind: CronJob
     name: lightspeed-customers
-- path: patches/pickup.yaml
+- path: patches/crons/pickup.yaml
   target:
     kind: CronJob
     name: lightspeed-pickup-sales
+- path: patches/queues/sales-consumer.yaml
+  target:
+    kind: Deployment
+    name: lightspeed-sales-consumer
+- path: patches/lightspeed-retail-service.yaml
+  target:
+    kind: Deployment
+    name: lightspeed-retail-service
 
 images:
 - name: adyenspeed-service

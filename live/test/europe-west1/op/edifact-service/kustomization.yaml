@@ -11,6 +11,47 @@ patches:
   target:
     kind: ServiceAccount
     name: edifact-service
+- path: patches/edifact-service.yaml
+  target:
+    kind: Deployment
+    name: edifact-service
+- path: patches/queues/edifact-parser.yaml
+  target:
+    kind: Deployment
+    name: edifact-parser
+- path: patches/queues/error-consumer.yaml
+  target:
+    kind: Deployment
+    name: edifact-error
+- path: patches/queues/esb-parser.yaml
+  target:
+    kind: Deployment
+    name: edifact-esb-parser
+- path: patches/queues/message-consumer.yaml
+  target:
+    kind: Deployment
+    name: edifact-message-consumer
+- path: patches/queues/order-consumer.yaml
+  target:
+    kind: Deployment
+    name: edifact-order-consumer
+- path: patches/crons/parse-edi-message.yaml
+  target:
+    kind: CronJob
+    name: edifact-parse-edi-message
+- path: patches/crons/parse-esb-message.yaml
+  target:
+    kind: CronJob
+    name: edifact-parse-esb-message
+- path: patches/crons/send-message-edi.yaml
+  target:
+    kind: CronJob
+    name: edifact-send-message-edi
+- path: patches/crons/send-order-esb.yaml
+  target:
+    kind: CronJob
+    name: edifact-send-order-esb
+
 
 commonLabels:
   domain: order-processing
