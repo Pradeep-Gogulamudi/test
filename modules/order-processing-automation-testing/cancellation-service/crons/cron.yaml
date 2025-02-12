@@ -5,6 +5,7 @@ metadata:
   namespace: automation-testing
 spec:
   schedule: "20 * * * *"
+  concurrencyPolicy: Forbid
   jobTemplate:
     spec:
       template:

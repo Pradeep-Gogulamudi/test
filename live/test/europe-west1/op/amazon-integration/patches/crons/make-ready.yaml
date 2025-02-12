@@ -11,3 +11,7 @@ spec:
           containers:
             - name: amazon-make-ready
               command: [ "php", "artisan", "amz:make-ready"]
+              resources:
+                requests:
+                  cpu: 50m
+                  memory: 256Mi

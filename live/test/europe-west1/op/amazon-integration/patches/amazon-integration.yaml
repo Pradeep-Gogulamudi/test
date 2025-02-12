@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: not-important
+spec:
+  template:
+    spec:
+      containers:
+        - image: integration-amazon-fpm
+          name: amazon-integration-fpm
+          resources:
+            requests:
+              cpu: 50m
+              memory: 256Mi
+        - image: integration-amazon-web
+          name: amazon-integration-web
+          env:
+            - name: FPM_HOST
+              value: 127.0.0.1:9000
+          resources:
+            requests:
+              cpu: 50m
+              memory: 256Mi
+      initContainers:
+        - image: integration-amazon-fpm
+          name: amazon-integration-migrations
+          env:
+            - name: LOGFORMAT
+              value: json
+          resources:
+            requests:
+              cpu: 50m
+              memory: 256Mi

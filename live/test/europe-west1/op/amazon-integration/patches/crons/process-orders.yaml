@@ -11,3 +11,7 @@ spec:
           containers:
             - name: amazon-process-orders
               command: [ "php", "artisan", "amz:process-orders"]
+              resources:
+                requests:
+                  cpu: 50m
+                  memory: 256Mi

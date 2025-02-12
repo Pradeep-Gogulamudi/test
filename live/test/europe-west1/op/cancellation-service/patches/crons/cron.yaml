@@ -4,6 +4,7 @@ metadata:
   name: not-important
 spec:
   schedule: "*/2 * * * *"
+  concurrencyPolicy: Forbid
   jobTemplate:
     spec:
       parallelism: 1

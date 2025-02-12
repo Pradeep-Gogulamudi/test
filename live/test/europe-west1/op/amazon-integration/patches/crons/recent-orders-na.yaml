@@ -11,3 +11,7 @@ spec:
           containers:
             - name: monthly-amazon-orders-na
               command: [ "php", "artisan", "amz:orders", "na", "--recent"]
+              resources:
+                requests:
+                  cpu: 50m
+                  memory: 256Mi

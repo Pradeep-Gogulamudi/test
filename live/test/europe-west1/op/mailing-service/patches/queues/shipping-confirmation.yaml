@@ -1,0 +1,14 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: not-important
+spec:
+  template:
+    spec:
+      containers:
+        - image: mailing-service-cron
+          name: mailing-shipping-confirmation
+          resources:
+            requests:
+              cpu: 50m
+              memory: 256Mi

@@ -1,0 +1,17 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: not-important
+spec:
+  schedule: "0 06 * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+            - name: amazon-delete-old-orders
+              image: integration-amazon-cron
+              resources:
+                requests:
+                  cpu: 50m
+                  memory: 256Mi

@@ -11,3 +11,7 @@ spec:
           containers:
             - name: amazon-items
               command: [ "php", "artisan", "amz:items"]
+              resources:
+                requests:
+                  cpu: 50m
+                  memory: 256Mi

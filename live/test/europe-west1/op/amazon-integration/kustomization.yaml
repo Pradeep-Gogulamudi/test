@@ -11,35 +11,78 @@ patches:
   target:
     kind: ServiceAccount
     name: amazon-integration
-- path: patches/recent-orders-eu.yaml
+- path: patches/amazon-integration.yaml
+  target:
+    kind: Deployment
+    name: amazon-integration
+- path: patches/queues/cancellation-consumer.yaml
+  target:
+    kind: Deployment
+    name: amazon-cancellation-consumer
+- path: patches/queues/error-consumer.yaml
+  target:
+    kind: Deployment
+    name: amazon-error-consumer
+- path: patches/queues/order-consumer.yaml
+  target:
+    kind: Deployment
+    name: amazon-order-consumer
+- path: patches/queues/shipment-consumer.yaml
+  target:
+    kind: Deployment
+    name: amazon-shipment-consumer
+- path: patches/crons/recent-orders-eu.yaml
   target:
     kind: CronJob
     name: amazon-monthly-orders-eu
-- path: patches/recent-orders-fe.yaml
+- path: patches/crons/recent-orders-fe.yaml
   target:
     kind: CronJob
     name: amazon-monthly-orders-fe
-- path: patches/recent-orders-na.yaml
+- path: patches/crons/recent-orders-na.yaml
   target:
     kind: CronJob
     name: amazon-monthly-orders-na
-- path: patches/customers.yaml
+- path: patches/crons/customers.yaml
   target:
     kind: CronJob
     name: amazon-customers
-- path: patches/items.yaml
+- path: patches/crons/items.yaml
   target:
     kind: CronJob
     name: amazon-items
-- path: patches/make-ready.yaml
+- path: patches/crons/make-ready.yaml
   target:
     kind: CronJob
     name: amazon-make-ready
-- path: patches/process-orders.yaml
+- path: patches/crons/process-orders.yaml
   target:
     kind: CronJob
     name: amazon-process-orders
-
+- path: patches/crons/process-cancellations.yaml
+  target:
+    kind: CronJob
+    name: process-cancellations
+- path: patches/crons/monthly-orders-eu.yaml
+  target:
+    kind: CronJob
+    name: amazon-monthly-orders-eu
+- path: patches/crons/monthly-orders-fe.yaml
+  target:
+    kind: CronJob
+    name: amazon-monthly-orders-fe
+- path: patches/crons/monthly-orders-na.yaml
+  target:
+    kind: CronJob
+    name: amazon-monthly-orders-na
+- path: patches/crons/get-messages-close.yaml
+  target:
+    kind: CronJob
+    name: amazon-get-messages
+- path: patches/crons/delete-old-orders.yaml
+  target:
+    kind: CronJob
+    name: amazon-delete-old-orders
 
 commonLabels:
   domain: order-processing

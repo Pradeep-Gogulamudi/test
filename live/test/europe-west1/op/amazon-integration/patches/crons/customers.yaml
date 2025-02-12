@@ -11,3 +11,7 @@ spec:
           containers:
             - name: amazon-customers
               command: [ "php", "artisan", "amz:customers"]
+              resources:
+                requests:
+                  cpu: 50m
+                  memory: 256Mi
