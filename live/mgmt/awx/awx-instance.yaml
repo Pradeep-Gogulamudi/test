@@ -14,3 +14,5 @@ spec:
   execution_environments:
     - name: awx-ee
       image: quay.io/ansible/awx-ee:24.6.1
+  image_pull_secrets:
+    - name: redhat-operators-pull-secret
