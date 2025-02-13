@@ -1,0 +1,11 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: awx-operator-leader-election-role
+rules:
+  - apiGroups: [""]
+    resources: ["pods", "services", "deployments", "secrets", "configmaps"]
+    verbs: ["get", "list", "create", "update", "delete"]
+  - apiGroups: ["coordination.k8s.io"]
+    resources: ["leases"]
+    verbs: ["get", "create", "list", "update", "delete"] # Added leases permission
