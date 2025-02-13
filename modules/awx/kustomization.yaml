@@ -22,8 +22,3 @@ patches:
       kind: Deployment
       name: awx-operator-controller-manager
       namespace: awx
-  - path: patches/deployment-patch.yaml
-    target:
-      kind: Deployment
-      name: awx-operator-controller-manager
-      namespace: awx
