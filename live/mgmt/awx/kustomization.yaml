@@ -9,6 +9,7 @@ resources:
   - awx-certificate.yaml
   - awx-instance.yaml
   - awx-service.yaml
+  - awx-sa-rolebinding.yaml
 
 images:
   - name: awx
