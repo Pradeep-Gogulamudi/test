@@ -21,12 +21,13 @@ patches:
       kind: Deployment
       name: awx-operator-controller-manager
       namespace: awx
-  - path: patches/rbac-patch.yaml
+  - path: patches/rolebinding-patch.yaml
     target:
       kind: RoleBinding
       name: awx-operator-awx-manager-rolebinding
       namespace: awx
-  - path: patches/rbac-patch.yaml
+  - path: patches/cluster-role-patch.yaml
     target:
       kind: ClusterRoleBinding
       name: awx-operator-leader-election-rolebinding
+      namespace: awx
