@@ -24,7 +24,7 @@ spec:
               value: 127.0.0.1:9000
           resources:
             requests:
-              cpu: 150m
+              cpu: 50m
               memory: 256Mi
             limits:
               cpu: 0.5
@@ -55,7 +55,7 @@ spec:
           name: auth-service-fpm
           resources:
             requests:
-              cpu: 150m
+              cpu: 50m
               memory: 256Mi
             limits:
               cpu: 0.5
@@ -84,7 +84,7 @@ spec:
               value: json
           resources:
             requests:
-              cpu: 150m
+              cpu: 50m
               memory: 256Mi
             limits:
               cpu: 0.5

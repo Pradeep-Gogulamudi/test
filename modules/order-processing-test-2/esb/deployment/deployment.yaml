@@ -33,7 +33,7 @@ spec:
                   key: CLOUDSQL_PROXY_CONN_STR
           resources:
             requests:
-              cpu: 150m
+              cpu: 50m
               memory: 256Mi
         - name: esb
           command: ["apachectl","-DFOREGROUND"]
@@ -61,10 +61,10 @@ spec:
             timeoutSeconds: 5
           resources:
             requests:
-              cpu: 150m
+              cpu: 50m
               memory: 256Mi
             limits:
-              cpu: 1
+              cpu: 750m
               memory: 4Gi
       hostAliases:
         - ip: "10.211.61.11"
