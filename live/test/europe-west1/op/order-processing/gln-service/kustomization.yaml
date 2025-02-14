@@ -3,3 +3,9 @@ kind: Kustomization
 
 resources:
   - ../../../../../../modules/order-processing/gln-service/
+
+patches:
+- path: patches/gln-service.yaml
+  target:
+    kind: Deployment
+    name: gln-service

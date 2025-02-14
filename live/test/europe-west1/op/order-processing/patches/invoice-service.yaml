@@ -7,6 +7,10 @@ spec:
     spec:
       containers:
         - name: php-invoice-service
+          resources:
+            requests:
+              cpu: 50m
+              memory: 256Mi
           volumeMounts:
             - name: config
               mountPath: "/srv/app/.env"
@@ -14,6 +18,10 @@ spec:
             - mountPath: /var/run/php
               name: php-socket
         - name: caddy-invoice-service
+          resources:
+            requests:
+              cpu: 150m
+              memory: 256Mi
           volumeMounts:
             - mountPath: /var/run/php
               name: php-socket

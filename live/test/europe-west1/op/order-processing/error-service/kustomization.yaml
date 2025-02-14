@@ -3,3 +3,25 @@ kind: Kustomization
 
 resources:
   - ../../../../../../modules/order-processing/error-service/
+
+patches:
+- path: patches/error-service.yaml
+  target:
+    kind: Deployment
+    name: error-service
+- path: patches/crons/delete-cron.yaml
+  target:
+    kind: CronJob
+    name: error-delete-cron
+- path: patches/crons/purge-cron.yaml
+  target:
+    kind: CronJob
+    name: error-purge-cron
+- path: patches/crons/soft-deleted-services-cron-job.yaml
+  target:
+    kind: CronJob
+    name: error-soft-deleted-services-cron
+- path: patches/queues/default.yaml
+  target:
+    kind: Deployment
+    name: error-default-queue

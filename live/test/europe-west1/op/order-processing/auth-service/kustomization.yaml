@@ -3,3 +3,9 @@ kind: Kustomization
 
 resources:
   - ../../../../../../modules/order-processing/auth-service/
+
+patches:
+- path: patches/auth-service.yaml
+  target:
+    kind: Deployment
+    name: auth-service

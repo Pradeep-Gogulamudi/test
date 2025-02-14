@@ -8,6 +8,10 @@ spec:
       containers:
         - name: esb
           command: ["apachectl", "-DFOREGROUND"]
+          resources:
+            requests:
+              cpu: 50m
+              memory: 256Mi
           env:
             - name: ESB_HOSTNAME
               value: esb-connector

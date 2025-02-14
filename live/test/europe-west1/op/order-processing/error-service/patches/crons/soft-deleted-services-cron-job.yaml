@@ -1,0 +1,17 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: not-important
+spec:
+  schedule: "0 0 1 */6 *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+            - name: error-soft-deleted-services-cron
+              image: error-service-cron
+              resources:
+                requests:
+                  cpu: 50m
+                  memory: 256Mi

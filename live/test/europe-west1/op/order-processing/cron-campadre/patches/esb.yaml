@@ -8,6 +8,10 @@ spec:
       containers:
         - name: esb
           command: ["/usr/bin/php","/var/www/public/index.php","cron","start","157"]
+          resources:
+            requests:
+              cpu: 50m
+              memory: 256Mi
           env:
             - name: ESB_HOSTNAME
               value: esb-cron-campadre

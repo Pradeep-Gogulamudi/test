@@ -1,0 +1,17 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: not-important
+spec:
+  schedule: "0 06 1,15 * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+            - name: error-purge-cron
+              image: error-service-cron
+              resources:
+                requests:
+                  cpu: 50m
+                  memory: 256Mi
