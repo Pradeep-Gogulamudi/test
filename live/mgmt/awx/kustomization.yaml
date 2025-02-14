@@ -36,3 +36,8 @@ patches:
       kind: RoleBinding
       name: awx-operator-awx-manager-role
       namespace: awx
+  - path: patches/serviceaccount-patch.yaml
+    target:
+      kind: ServiceAccount
+      name: awx``
+      namespace: awx
