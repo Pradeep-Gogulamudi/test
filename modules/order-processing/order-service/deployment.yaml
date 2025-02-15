@@ -17,6 +17,30 @@ spec:
     spec:
       serviceAccountName: order-processing
       containers:
+        - image: order-service-fpm
+          name: order-service-fpm
+          volumeMounts:
+            - name: config
+              mountPath: "/opt/apps/order-service/.env"
+              subPath: config
+            - name: server-ca
+              mountPath: /certs/server-ca.pem
+              subPath: server-ca.pem
+            - name: client-cert
+              mountPath: /certs/client-cert.pem
+              subPath: client-cert.pem
+            - name: client-key
+              mountPath: /certs/client-key.pem
+              subPath: client-key.pem
+          resources:
+            requests:
+              cpu: 150m
+              memory: 256Mi
+            limits:
+              cpu: 0.5
+              memory: 1Gi
+          ports:
+            - containerPort: 9000
         - image: order-service-web
           name: order-service-web
           env:
@@ -32,49 +56,46 @@ spec:
           ports:
             - containerPort: 80
           # livenessProbe:
-          #   httpGet:
-          #     port: 80
-          #     path: /api/healthcheck
-          #     httpHeaders:
-          #       - name: Authorization
-          #         value: Basic NzhiNDlkNDAtODlhNi00NWYyLTkyNmQtMWJmOTM1NGJhMDA0OnVORmYzd0hrUVpRQkx1NGh4cnR3S0FPT05EYThnZDZLemNGd1FxZVFxN1ZoSXljNUNnbkpmMHN0ejY2RHl0Z1BWaFZOUXpaUDB0dDFndXYzU3BUeDVwUURHNVFFaHM3Z291Zlc2WTBjRlMyTlhxdkNIQUF3T2JWOHZwNnQ2RnZs
-          #   initialDelaySeconds: 40
-          #   periodSeconds: 30
-          #   timeoutSeconds: 5
+          #    httpGet:
+          #      port: 80
+          #      path: /api/healthcheck
+          #    initialDelaySeconds: 30
+          #    periodSeconds: 30
+          #    timeoutSeconds: 5
           # readinessProbe:
-          #   httpGet:
-          #     port: 80
-          #     path: /api/healthcheck
-          #     httpHeaders:
-          #       - name: Authorization
-          #         value: Basic NzhiNDlkNDAtODlhNi00NWYyLTkyNmQtMWJmOTM1NGJhMDA0OnVORmYzd0hrUVpRQkx1NGh4cnR3S0FPT05EYThnZDZLemNGd1FxZVFxN1ZoSXljNUNnbkpmMHN0ejY2RHl0Z1BWaFZOUXpaUDB0dDFndXYzU3BUeDVwUURHNVFFaHM3Z291Zlc2WTBjRlMyTlhxdkNIQUF3T2JWOHZwNnQ2RnZs
-          #   initialDelaySeconds: 35
-          #   periodSeconds: 30
-          #   timeoutSeconds: 25
-        - image: order-service-fpm
-          name: order-service-fpm
-          resources:
-            requests:
-              cpu: 150m
-              memory: 256Mi
-            limits:
-              cpu: 0.5
-              memory: 1Gi
-          ports:
-            - containerPort: 9000
-          volumeMounts:
-            - name: config
-              mountPath: "/opt/apps/order-service/.env"
-              subPath: config
-            - name: server-ca
-              mountPath: /certs/server-ca.pem
-              subPath: server-ca.pem
-            - name: client-cert
-              mountPath: /certs/client-cert.pem
-              subPath: client-cert.pem
-            - name: client-key
-              mountPath: /certs/client-key.pem
-              subPath: client-key.pem
+          #    httpGet:
+          #      port: 80
+          #      path: /api/healthcheck
+          #    initialDelaySeconds: 15
+          #    periodSeconds: 30
+          #    timeoutSeconds: 5
+      # initContainers:
+      #   - image: order-service-fpm
+      #     name: order-service-migrations
+      #     command: ["php", "artisan", "migrate"]
+      #     env:
+      #       - name: LOGFORMAT
+      #         value: json
+      #     resources:
+      #       requests:
+      #         cpu: 150m
+      #         memory: 256Mi
+      #       limits:
+      #         cpu: 0.5
+      #         memory: 1Gi
+      #     volumeMounts:
+      #       - name: config
+      #         mountPath: "/opt/apps/order-service/.env"
+      #         subPath: config
+      #       - name: server-ca
+      #         mountPath: /certs/server-ca.pem
+      #         subPath: server-ca.pem
+      #       - name: client-cert
+      #         mountPath: /certs/client-cert.pem
+      #         subPath: client-cert.pem
+      #       - name: client-key
+      #         mountPath: /certs/client-key.pem
+      #         subPath: client-key.pem
       volumes:
         - name: config
           secret:
