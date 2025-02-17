@@ -39,5 +39,5 @@ patches:
   - path: patches/serviceaccount-patch.yaml
     target:
       kind: ServiceAccount
-      name: awx``
+      name: awx
       namespace: awx
