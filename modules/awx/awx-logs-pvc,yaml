@@ -8,5 +8,5 @@ spec:
     - ReadWriteOnce
   resources:
     requests:
-      storage: 5Gi
-  storageClassName: standard
+      storage: 5Gi # Adjust based on your log storage needs
+  storageClassName: standard # Use the appropriate storage class for your cluster
