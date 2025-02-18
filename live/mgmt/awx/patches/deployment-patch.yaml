@@ -1,4 +1,3 @@
-# patches/serviceaccount-patch.yaml
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -8,3 +7,24 @@ spec:
   template:
     spec:
       serviceAccountName: awx
+      containers:
+        - name: awx-operator-controller-manager
+          volumeMounts:
+            - name: awx-data
+              mountPath: /var/lib/awx
+            - name: awx-logs
+              mountPath: /var/log/awx
+
+      volumes:
+        - name: awx-data
+          persistentVolumeClaim:
+            claimName: awx-data-pvc
+        - name: awx-logs
+          persistentVolumeClaim:
+            claimName: awx-logs-pvc
+
+      tolerations:
+        - key: "awx"
+          operator: "Equal"
+          value: "true"
+          effect: "NoSchedule"
