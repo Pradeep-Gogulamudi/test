@@ -9,10 +9,6 @@ resources:
 
 namespace: awx
 
-images:
-  - name: quay.io/ansible/awx-operator
-    newTag: 2.19.1
-
 patches:
   - path: patches/serviceaccount-patch.yaml
     target:

@@ -15,6 +15,8 @@ images:
   - name: awx
     newName: quay.io/ansible/awx
     newTag: 24.6.1
+  - name: quay.io/ansible/awx-operator
+    newTag: 2.19.1
 
 patches:
   - path: patches/serviceaccount-patch.yaml
