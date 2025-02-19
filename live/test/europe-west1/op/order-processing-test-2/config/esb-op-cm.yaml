@@ -23,4 +23,4 @@ data:
   TRACKING_PORTAL_BASE_URL: 'https://tracking-acc.vidaxl.org/'
   CORS_BASE_URL: 'Access-Control-Allow-Origin: https://tracking-acc.vidaxl.org/'
   RMQ_VHOST: 'test-2'
-  RMQ_HOST: '127.0.0.1'
+  RMQ_HOST: 'rabbitmq-instance.rabbitmq-system.svc.cluster.local'
