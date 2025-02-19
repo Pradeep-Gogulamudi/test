@@ -19,8 +19,3 @@ patches:
       kind: ServiceAccount
       name: awx
       namespace: awx
-  - path: patches/operator-image-pin.yaml
-    target:
-      kind: Deployment
-      name: awx-operator-controller-manager
-      namespace: awx
