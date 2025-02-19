@@ -1,4 +1,4 @@
-apiVersion: v1
+vapiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
   name: awx-logs-pvc
