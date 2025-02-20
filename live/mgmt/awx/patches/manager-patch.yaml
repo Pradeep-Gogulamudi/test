@@ -8,7 +8,7 @@ spec:
     spec:
       serviceAccountName: awx
       containers:
-        - name: awx-operator-controller-manager
+        - name: awx-manager
           image: quay.io/ansible/awx-operator:2.19.1
       tolerations:
         - key: "awx"
