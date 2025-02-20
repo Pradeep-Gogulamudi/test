@@ -24,22 +24,7 @@ patches:
       kind: ServiceAccount
       name: awx
       namespace: awx
-  - path: patches/deployment-patch.yaml
-    target:
-      kind: Deployment
-      name: awx-operator-controller-manager
-      namespace: awx
-  - path: patches/awx-volumes-patch.yaml
-    target:
-      kind: Deployment
-      name: awx-operator-controller-manager
-      namespace: awx
-  - path: patches/awx-mounts-patch.yaml
-    target:
-      kind: Deployment
-      name: awx-operator-controller-manager
-      namespace: awx
-  - path: patches/operator-image-pin.yaml
+  - path: patches/manager-patch.yaml
     target:
       kind: Deployment
       name: awx-operator-controller-manager
