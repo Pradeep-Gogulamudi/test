@@ -14,5 +14,7 @@ spec:
       port: 443
       targetPort: 8053
   selector:
-    app: awx
+    app.kubernetes.io/component: awx
+    app.kubernetes.io/managed-by: awx-operator
+    app.kubernetes.io/name: awx-web
   type: ClusterIP
