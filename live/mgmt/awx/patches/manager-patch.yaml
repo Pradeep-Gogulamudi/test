@@ -22,3 +22,10 @@ spec:
         - name: awx-logs
           persistentVolumeClaim:
             claimName: awx-logs-pvc
+      tolerations:
+        - key: "awx"
+          operator: "Equal"
+          value: "true"
+          effect: "NoSchedule"
+      nodeSelector:
+        node_pool: awx
