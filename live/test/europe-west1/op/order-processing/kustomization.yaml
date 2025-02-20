@@ -222,6 +222,15 @@ images:
 - name: salesoffice-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/salesoffice-service-web
   newTag: test-55
+- name: secret-manager-service-cron
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/secret-manager-service-cron
+  newTag: test-8
+- name: secret-manager-service-fpm
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/secret-manager-service-fpm
+  newTag: test-8
+- name: secret-manager-service-web
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/secret-manager-service-web
+  newTag: test-8
 - name: vusiongroup-data-sync-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/vusiongroup-data-sync-service-cron
   newTag: test-24
