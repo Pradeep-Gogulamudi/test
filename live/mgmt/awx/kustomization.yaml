@@ -29,17 +29,17 @@ patches:
       kind: Deployment
       name: awx-operator-controller-manager
       namespace: awx
-  - path: patches/operator-image-pin.yaml
-    target:
-      kind: Deployment
-      name: awx-operator-controller-manager
-      namespace: awx
   - path: patches/awx-volumes-patch.yaml
     target:
       kind: Deployment
       name: awx-operator-controller-manager
       namespace: awx
   - path: patches/awx-mounts-patch.yaml
+    target:
+      kind: Deployment
+      name: awx-operator-controller-manager
+      namespace: awx
+  - path: patches/operator-image-pin.yaml
     target:
       kind: Deployment
       name: awx-operator-controller-manager
