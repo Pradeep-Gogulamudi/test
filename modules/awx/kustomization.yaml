@@ -4,8 +4,8 @@ kind: Kustomization
 resources:
   - serviceaccount.yaml
   - cloudsql-proxy.yaml
-  - awx-logs-pvc.yaml
-  - awx-data-pvc.yaml
+  - awx-projects-pvc.yaml
+  - awx-redis-pvc.yaml
 
 namespace: awx
 

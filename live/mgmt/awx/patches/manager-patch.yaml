@@ -10,18 +10,6 @@ spec:
       containers:
         - name: awx-operator-controller-manager
           image: quay.io/ansible/awx-operator:2.19.1
-          volumeMounts:
-            - name: awx-data
-              mountPath: /var/lib/awx
-            - name: awx-logs
-              mountPath: /var/log/awx
-      volumes:
-        - name: awx-data
-          persistentVolumeClaim:
-            claimName: awx-data-pvc
-        - name: awx-logs
-          persistentVolumeClaim:
-            claimName: awx-logs-pvc
       tolerations:
         - key: "awx"
           operator: "Equal"

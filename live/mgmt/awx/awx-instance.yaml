@@ -22,6 +22,22 @@ spec:
       image: quay.io/ansible/awx-ee:24.6.1
   operator:
     serviceAccountName: awx
+  redis:
+    persistence:
+      enabled: true
+      size: 10Gi
+      storageClass: "standard"
+    volumes:
+      - name: awx-redis
+        persistentVolumeClaim:
+          claimName: awx-redis-pvc
+  volumes:
+    - name: awx-projects
+      persistentVolumeClaim:
+        claimName: awx-projects-pvc
+  volumeMounts:
+    - mountPath: /var/lib/awx/projects
+      name: awx-projects
 
   # resources:
   #   requests:
