@@ -6,6 +6,7 @@ metadata:
 spec:
   ingress_type: "ingress"
   postgres_configuration_secret: awx-db-credentials
+  secret_key_secret: awx-admin-password
   hostname: "awx.vidaxl.beer"
   service_type: "ClusterIP"
   ingress_path: "/"
