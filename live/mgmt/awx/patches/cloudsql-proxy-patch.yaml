@@ -1,0 +1,16 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cloud-sql-proxy
+  namespace: awx
+spec:
+  template:
+    spec:
+      serviceAccountName: awx
+      tolerations:
+        - key: "awx"
+          operator: "Equal"
+          value: "true"
+          effect: "NoSchedule"
+      nodeSelector:
+        node_pool: awx

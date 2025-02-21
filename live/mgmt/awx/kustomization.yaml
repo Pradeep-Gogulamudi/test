@@ -24,6 +24,11 @@ patches:
       kind: ServiceAccount
       name: awx
       namespace: awx
+  - path: patches/cloudsql-proxy-patch.yaml
+    target:
+      kind: Deployment
+      name: cloud-sql-proxy
+      namespace: awx
   - path: patches/manager-patch.yaml
     target:
       kind: Deployment
