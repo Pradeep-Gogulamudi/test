@@ -39,6 +39,21 @@ spec:
     - mountPath: /var/lib/awx/projects
       name: awx-projects
 
+  tolerations: |
+    - key: "awx"
+      operator: "Equal"
+      value: "true"
+      effect: "NoSchedule"
+
+  task_tolerations: |
+    - key: "awx"
+      operator: "Equal"
+      value: "true"
+      effect: "NoSchedule"
+
+  node_selector: |
+    node_pool: awx
+
   # resources:
   #   requests:
   #     cpu: "500m"
