@@ -30,6 +30,7 @@ spec:
           volumeMounts:
             - name: results
               mountPath: /usr/share/nginx/html
+          ports:
             - containerPort: 80
       volumes:
         - name: results
