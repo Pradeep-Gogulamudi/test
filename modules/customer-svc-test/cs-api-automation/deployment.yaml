@@ -24,9 +24,9 @@ spec:
               value: /root/.cache/Cypress
             - name: NODE_ENV
               value: development
-          command: ["npm", "run", "test"]
+          command: ["sh", "-c", "npm run test && cp -r /app/results /shared-results"]        
         - name: nginx 
-          image: cs-api-automation
+          image: nginx:alpine
           volumeMounts:
             - name: results
               mountPath: /usr/share/nginx/html
