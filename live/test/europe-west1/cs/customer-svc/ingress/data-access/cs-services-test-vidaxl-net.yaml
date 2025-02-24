@@ -1737,4 +1737,59 @@ metadata:
 spec:
   replacePathRegex:
     regex: ^/cs-order-replacement-api-service/(.*)
-    replacement: /$1    
+    replacement: /$1   
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: test-result-route-vidaxl-net-http
+  namespace: customer-svc
+spec:
+  entryPoints:
+    - web
+  routes:
+    - kind: Rule
+      match: "Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/test-result`)"
+      services:
+        - name: cs-api-automation
+          passHostHeader: true
+          port: 80
+      middlewares:
+        - name: https-only
+          namespace: default
+        - name: ipwhitelist
+          namespace: default
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: cs-order-replacement-api-service-vidaxl-net-https
+  namespace: customer-svc
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - kind: Rule
+      match: "Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/test-result`)"
+      middlewares:
+        - name: strip-test-result-prefix
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: cs-api-automation
+          passHostHeader: true
+          port: 80
+  tls:
+    secretName: customer-services-vidaxl-net-cert
+    options:
+      name: tls13
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: strip-test-result-prefix
+  namespace: customer-svc
+spec:
+  stripPrefix:
+    prefixes:
+      - "/test-result"
