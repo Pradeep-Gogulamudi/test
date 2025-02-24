@@ -24,8 +24,8 @@ spec:
   # For persistence see docs here:
   #   https://ansible.readthedocs.io/projects/awx-operator/en/latest/user-guide/advanced-configuration/persisting-projects-directory.html?h=projects_persistence
   ################################################
-  projects_persistence: true
-  projects_existing_claim: awx-projects-pvc
+  #projects_persistence: true
+  #projects_existing_claim: awx-projects-pvc
 
   tolerations: |
     - key: "awx"
