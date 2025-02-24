@@ -5,8 +5,8 @@ metadata:
   namespace: awx
 spec:
   accessModes:
-    - ReadWriteOnce
+    - ReadWriteMany
   resources:
     requests:
-      storage: 10Gi
+      storage: 50Gi
   storageClassName: standard

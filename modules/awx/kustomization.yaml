@@ -5,7 +5,6 @@ resources:
   - serviceaccount.yaml
   - cloudsql-proxy.yaml
   - awx-projects-pvc.yaml
-  - awx-redis-pvc.yaml
 
 namespace: awx
 
