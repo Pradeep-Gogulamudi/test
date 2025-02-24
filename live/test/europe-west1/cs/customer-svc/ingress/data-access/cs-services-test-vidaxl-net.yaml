@@ -1790,6 +1790,6 @@ metadata:
   name: strip-test-result-prefix
   namespace: customer-svc
 spec:
-  stripPrefix:
-    prefixes:
-      - "/test-result"
+  replacePathRegex:
+    regex: "^/test-result$"
+    replacement: "/test-result/test-report.html"
