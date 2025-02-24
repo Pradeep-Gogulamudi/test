@@ -27,7 +27,7 @@ spec:
               value: /root/.cache/Cypress
             - name: NODE_ENV
               value: development
-          command: ["npm", "run", "test"]
+          command: ["sh", "-c", "npm run get-access-token && npm run test"]
         - name: nginx 
           image: nginx:alpine
           volumeMounts:
