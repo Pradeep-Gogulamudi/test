@@ -1,16 +1,16 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: test-report-server
+  name: cs-api-automation
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: test-report-server
+      app: cs-api-automation
   template:
     metadata:
       labels:
-        app: test-report-server
+        app: cs-api-automation
     spec:
       containers:
         - name: cypress
