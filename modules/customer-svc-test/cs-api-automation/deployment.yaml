@@ -13,26 +13,7 @@ spec:
         app: cs-api-automation
     spec:
       containers:
-        - name: cypress
-          image: cs-api-automation
-          volumeMounts:
-            - name: results
-              mountPath: /app/results
-          workingDir: /app
-          env:
-            - name: CYPRESS_CACHE_FOLDER
-              value: /root/.cache/Cypress
-            - name: NODE_ENV
-              value: development
-          command: ["sh", "-c", "npm run test && cp -r /app/results /shared-results"]        
         - name: nginx 
-          image: nginx:alpine
-          volumeMounts:
-            - name: results
-              mountPath: /usr/share/nginx/html
+          image: cs-api-automation
           ports:
             - containerPort: 80
-
-      volumes:
-        - name: results
-          emptyDir: {}
