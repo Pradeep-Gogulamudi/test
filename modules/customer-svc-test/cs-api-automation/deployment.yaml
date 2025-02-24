@@ -12,6 +12,9 @@ spec:
       labels:
         app: cs-api-automation
     spec:
+      volumes:
+        - name: results
+          emptyDir: {}
       containers:
         - name: cypress
           image: cs-api-automation
@@ -32,6 +35,3 @@ spec:
               mountPath: /usr/share/nginx/html
           ports:
             - containerPort: 80
-      volumes:
-        - name: results
-          emptyDir: {}
