@@ -1791,5 +1791,5 @@ metadata:
   namespace: customer-svc
 spec:
   replacePathRegex:
-    regex: "^/test-result$"
-    replacement: "/test-result/test-report.html"
+    regex: "^/test-result(/.*)?$"
+    replacement: "/test-report.html"
