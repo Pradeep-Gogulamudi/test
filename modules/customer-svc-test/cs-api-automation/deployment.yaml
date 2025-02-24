@@ -32,6 +32,6 @@ spec:
           image: nginx:alpine
           volumeMounts:
             - name: results
-              mountPath: /usr/share/nginx/html
+              mountPath: /usr/share/nginx/html/index.html
           ports:
             - containerPort: 80
