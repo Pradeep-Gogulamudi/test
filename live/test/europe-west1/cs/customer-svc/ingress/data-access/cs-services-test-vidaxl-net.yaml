@@ -1763,7 +1763,7 @@ spec:
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
-  name: cs-order-replacement-api-service-vidaxl-net-https
+  name: test-result-route-vidaxl-net-https
   namespace: customer-svc
 spec:
   entryPoints:
