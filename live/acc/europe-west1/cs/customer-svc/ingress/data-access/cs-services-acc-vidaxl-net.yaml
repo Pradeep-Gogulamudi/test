@@ -1737,4 +1737,4 @@ metadata:
 spec:
   replacePathRegex:
     regex: "^/test-result(/.*)?$"
-    replacement: "/test-report.html"
+    replacement: "/jest-results.json"
