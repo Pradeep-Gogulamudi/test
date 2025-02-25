@@ -44,7 +44,7 @@ spec:
           containers:
           - name: process-ticket-attachments
             image: zendesk-retention-service
-            command: ["node", "/app/src/tasks/processTicketAttachments.js", "10000"]
+            command: ["node", "/app/src/tasks/processTicketAttachments.js", "750"]
             imagePullPolicy: Always
             resources:
               requests:
