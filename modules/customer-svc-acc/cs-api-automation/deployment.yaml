@@ -28,6 +28,13 @@ spec:
             - name: NODE_ENV
               value: development
           command: ["sh", "-c", "npm run test && chmod 644 /app/results/jest-results.json"]
+          resources:
+            requests:
+              cpu: "1500m"
+              memory: "350Mi"
+            limits:
+              cpu: "2500m"
+              memory: "400Mi"
         - name: nginx 
           image: nginx:alpine
           volumeMounts:
