@@ -42,3 +42,10 @@ spec:
               mountPath: /usr/share/nginx/html
           ports:
             - containerPort: 80
+      nodeSelector:
+        domain: customer-svc
+      tolerations:
+        - key: "customer-svc"
+          operator: "Equal"
+          value: "true"
+          effect: "NoSchedule"
