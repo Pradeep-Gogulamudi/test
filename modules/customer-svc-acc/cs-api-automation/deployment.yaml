@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cs-api-automation
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cs-api-automation
+  template:
+    metadata:
+      labels:
+        app: cs-api-automation
+    spec:
+      volumes:
+        - name: results
+          emptyDir: {}
+      containers:
+        - name: cypress
+          image: cs-api-automation
+          volumeMounts:
+            - name: results
+              mountPath: /app/results
+          workingDir: /app
+          env:
+            - name: CYPRESS_CACHE_FOLDER
+              value: /root/.cache/Cypress
+            - name: NODE_ENV
+              value: development
+          command: ["sh", "-c", "npm run test && chmod 644 /app/results/test-report.html"]
+        - name: nginx 
+          image: nginx:alpine
+          volumeMounts:
+            - name: results
+              mountPath: /usr/share/nginx/html
+          ports:
+            - containerPort: 80
