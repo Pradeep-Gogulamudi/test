@@ -48,4 +48,8 @@ spec:
         - key: "customer-svc"
           operator: "Equal"
           value: "true"
+<<<<<<< HEAD
           effect: "NoSchedule"
+=======
+          effect: "NoSchedule"
+>>>>>>> 4ab5e6fa26fdb62183ed77c2112c55d9f5a7299b
