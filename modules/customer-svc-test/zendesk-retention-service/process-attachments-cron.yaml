@@ -5,6 +5,7 @@ metadata:
   namespace: customer-svc
 spec:
   schedule: "*/15 * * * *"
+  concurrencyPolicy: Allow
   jobTemplate:
     spec:
       template:
