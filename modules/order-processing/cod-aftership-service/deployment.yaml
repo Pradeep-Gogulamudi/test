@@ -31,26 +31,26 @@ spec:
               memory: 1Gi
           ports:
             - containerPort: 80
-          livenessProbe:
-             httpGet:
-               port: 80
-               path: /api/healthcheck
-               httpHeaders:
-                 - name: Authorization
-                   value: Basic NzhiNDlkNDAtODlhNi00NWYyLTkyNmQtMWJmOTM1NGJhMDA0OnVORmYzd0hrUVpRQkx1NGh4cnR3S0FPT05EYThnZDZLemNGd1FxZVFxN1ZoSXljNUNnbkpmMHN0ejY2RHl0Z1BWaFZOUXpaUDB0dDFndXYzU3BUeDVwUURHNVFFaHM3Z291Zlc2WTBjRlMyTlhxdkNIQUF3T2JWOHZwNnQ2RnZs
-             initialDelaySeconds: 40
-             periodSeconds: 30
-             timeoutSeconds: 5
-          readinessProbe:
-             httpGet:
-               port: 80
-               path: /api/healthcheck
-               httpHeaders:
-                 - name: Authorization
-                   value: Basic NzhiNDlkNDAtODlhNi00NWYyLTkyNmQtMWJmOTM1NGJhMDA0OnVORmYzd0hrUVpRQkx1NGh4cnR3S0FPT05EYThnZDZLemNGd1FxZVFxN1ZoSXljNUNnbkpmMHN0ejY2RHl0Z1BWaFZOUXpaUDB0dDFndXYzU3BUeDVwUURHNVFFaHM3Z291Zlc2WTBjRlMyTlhxdkNIQUF3T2JWOHZwNnQ2RnZs
-             initialDelaySeconds: 35
-             periodSeconds: 30
-             timeoutSeconds: 25
+#          livenessProbe:
+#             httpGet:
+#               port: 80
+#               path: /api/healthcheck
+#               httpHeaders:
+#                 - name: Authorization
+#                   value: Basic NzhiNDlkNDAtODlhNi00NWYyLTkyNmQtMWJmOTM1NGJhMDA0OnVORmYzd0hrUVpRQkx1NGh4cnR3S0FPT05EYThnZDZLemNGd1FxZVFxN1ZoSXljNUNnbkpmMHN0ejY2RHl0Z1BWaFZOUXpaUDB0dDFndXYzU3BUeDVwUURHNVFFaHM3Z291Zlc2WTBjRlMyTlhxdkNIQUF3T2JWOHZwNnQ2RnZs
+#             initialDelaySeconds: 40
+#             periodSeconds: 30
+#             timeoutSeconds: 5
+#          readinessProbe:
+#             httpGet:
+#               port: 80
+#               path: /api/healthcheck
+#               httpHeaders:
+#                 - name: Authorization
+#                   value: Basic NzhiNDlkNDAtODlhNi00NWYyLTkyNmQtMWJmOTM1NGJhMDA0OnVORmYzd0hrUVpRQkx1NGh4cnR3S0FPT05EYThnZDZLemNGd1FxZVFxN1ZoSXljNUNnbkpmMHN0ejY2RHl0Z1BWaFZOUXpaUDB0dDFndXYzU3BUeDVwUURHNVFFaHM3Z291Zlc2WTBjRlMyTlhxdkNIQUF3T2JWOHZwNnQ2RnZs
+#             initialDelaySeconds: 35
+#             periodSeconds: 30
+#             timeoutSeconds: 25
         - image: cod-aftership-service-fpm
           name: cod-aftership-service-fpm
           resources:
