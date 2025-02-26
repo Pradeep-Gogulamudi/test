@@ -35,6 +35,7 @@ configMapGenerator:
       - ATLANTIS_ENABLE_POLICY_CHECKS="false"
       - ATLANTIS_DISABLE_APPLY_ALL="true" # bugged at the moment
       - ATLANTIS_GH_ALLOW_MERGEABLE_BYPASS_APPLY="true"
+      - ATLANTIS_TFE_LOCAL_EXECUTION_MODE=true
   - name: atlantis-repos-cm
     namespace: atlantis
     files:
