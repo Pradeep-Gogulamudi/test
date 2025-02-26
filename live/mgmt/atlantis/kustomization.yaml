@@ -18,7 +18,12 @@ configMapGenerator:
       - ATLANTIS_LOG_LEVEL="info"
       - ATLANTIS_PORT="4141"
       - ATLANTIS_ATLANTIS_URL="https://atlantis.vidaxl.beer/"
-      - TERRAGRUNT_TFPATH="/usr/local/bin/terraform1.10.5"
+      #######################################################################################
+      # Note. TERRAGRUNT_TFPATH variable is deprecated and can be removed at the next upgrade
+      # leaving just TG_TF_PATH in place
+      - TERRAGRUNT_TFPATH="/usr/local/bin/terraform1.10.5"  # to be removed at a future upgrade
+      - TG_TF_PATH=/usr/local/bin/terraform1.10.5
+      #######################################################################################
       - ATLANTIS_WRITE_GIT_CREDS="true"
       - ATLANTIS_ENABLE_DIFF_MARKDOWN_FORMAT="true"
       - ATLANTIS_HIDE_PREV_PLAN_COMMENTS="true"
