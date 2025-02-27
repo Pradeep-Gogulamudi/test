@@ -18,7 +18,7 @@ configMapGenerator:
       - ATLANTIS_LOG_LEVEL="info"
       - ATLANTIS_PORT="4141"
       - ATLANTIS_ATLANTIS_URL="https://atlantis.vidaxl.beer/"
-      - TERRAGRUNT_TFPATH="/usr/local/bin/terraform1.5.7"
+      - TG_TF_PATH="/usr/local/bin/terraform1.8.5"
       - ATLANTIS_WRITE_GIT_CREDS="true"
       - ATLANTIS_ENABLE_DIFF_MARKDOWN_FORMAT="true"
       - ATLANTIS_HIDE_PREV_PLAN_COMMENTS="true"
@@ -30,7 +30,7 @@ configMapGenerator:
       - ATLANTIS_ENABLE_POLICY_CHECKS="false"
       - ATLANTIS_DISABLE_APPLY_ALL="true" # bugged at the moment
       - ATLANTIS_GH_ALLOW_MERGEABLE_BYPASS_APPLY="true"
-      # - ATLANTIS_DEFAULT_TF_VERSION="v1.5.7" // not needed unless base image does not have required version in
+      # - ATLANTIS_DEFAULT_TF_VERSION="1.8.5" // not needed unless base image does not have required version in
   - name: atlantis-repos-cm
     namespace: atlantis
     files:
@@ -41,8 +41,8 @@ generatorOptions:
 
 images:
   - name: atlantis
-    newName: gcr.io/cts-public-images-1/atlantis-tg
-    newTag: v0.27.1-0.55.1
+    newName: europe-docker.pkg.dev/cts-public-images-1/public-images/atlantis-tg
+    newTag: v0.33.0-tg0.73.14-tf1.8.5
 
 patches:
   - path: serviceaccount-patch.yaml
