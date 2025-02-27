@@ -86,13 +86,13 @@ images:
   newTag: acc-11
 - name: cod-aftership-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/cod-aftership-service-cron
-  newTag: hotfix-op-5308-investigate-increased-number-of-messages-sent-to-sap-1
+  newTag: acc-14
 - name: cod-aftership-service-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/cod-aftership-service-fpm
-  newTag: hotfix-op-5308-investigate-increased-number-of-messages-sent-to-sap-1
+  newTag: acc-14
 - name: cod-aftership-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/cod-aftership-service-web
-  newTag: hotfix-op-5308-investigate-increased-number-of-messages-sent-to-sap-1
+  newTag: acc-14
 - name: error-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/error-service-cron
   newTag: acc-12
