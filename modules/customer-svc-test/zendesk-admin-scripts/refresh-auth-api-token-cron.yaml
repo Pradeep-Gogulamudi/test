@@ -9,7 +9,7 @@ spec:
     spec:
       template:
         spec:
-          serviceAccountName: customer-
+          serviceAccountName: customer-svc
           nodeSelector:
             domain: customer-svc
           tolerations:
