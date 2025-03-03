@@ -58,6 +58,11 @@ spec:
                 secretKeyRef:
                   name: esb
                   key: PHINX_DB_USER
+            - name: ESB_LOG_LEVEL
+              valueFrom:
+                secretKeyRef:
+                  name: esb
+                  key: ESB_LOG_LEVEL
           volumeMounts:
             - name: server-ca
               mountPath: /certs/server-ca.pem
