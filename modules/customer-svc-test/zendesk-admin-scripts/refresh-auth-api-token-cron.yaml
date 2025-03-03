@@ -9,12 +9,14 @@ spec:
     spec:
       template:
         spec:
-          serviceAccountName: customer-svc
+          serviceAccountName: customer-
+          nodeSelector:
+            domain: customer-svc
           tolerations:
             - key: "customer-svc"
-              operator: "Exists"
-            - key: "databases"
-              operator: "Exists"
+              operator: "Equal"
+              value: "true"
+              effect: "NoSchedule"
           containers:
             - name: refresh-auth-api-token
               image: zendesk-admin-scripts

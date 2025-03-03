@@ -15,10 +15,6 @@ spec:
               operator: "Equal"
               value: "true"
               effect: "NoSchedule"
-            - key: "databases"
-              operator: "Equal"
-              value: "true"
-              effect: "NoSchedule"
           nodeSelector:
             node_pool: customer-svc
           volumes:

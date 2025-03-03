@@ -15,10 +15,6 @@ spec:
               operator: "Equal"
               value: "true"
               effect: "NoSchedule"
-            - key: "databases"
-              operator: "Equal"
-              value: "true"
-              effect: "NoSchedule"
           volumes:
             - name: config
               secret:
