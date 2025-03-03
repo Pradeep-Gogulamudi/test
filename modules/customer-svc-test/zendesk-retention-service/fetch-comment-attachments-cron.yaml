@@ -56,3 +56,10 @@ spec:
                   mountPath: "/app/certs/client-key.pem"
                   subPath: client-key.pem
           restartPolicy: OnFailure
+          nodeSelector:
+            domain: customer-svc
+          tolerations:
+            - key: "customer-svc"
+              operator: "Equal"
+              value: "true"
+              effect: "NoSchedule"
