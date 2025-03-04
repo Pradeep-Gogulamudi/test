@@ -3,7 +3,7 @@ kind: Kustomization
 resources:
   - service.yaml
   - deployment.yaml
-  - process-attachments-cron.yaml
+  # - process-attachments-cron.yaml
   # - fetch-zendesk-nl-tickets-cron.yaml
  # - fetch-comment-attachments-cron.yaml
 #  - zendesk-tickets-deletion-cron.yaml
