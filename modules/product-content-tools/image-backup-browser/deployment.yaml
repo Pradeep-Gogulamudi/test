@@ -20,7 +20,7 @@ spec:
         - name: filebrowser
           image: filebrowser/filebrowser
           ports:
-            - containerPort: 80
+            - containerPort: 8080
           # env:
           #   - name: "FILEBROWSER_AUTH"
           #     value: "false"  # Disable authentication for now
