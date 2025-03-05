@@ -1,0 +1,15 @@
+# Persistent Volume is set in CMS
+# /vidaxl-k8s/live/acc/europe-west1/pc/cms/pv.yaml
+---
+kind: PersistentVolumeClaim
+apiVersion: v1
+metadata:
+  name: productimagesbackup
+spec:
+  accessModes:
+    - ReadMany
+  storageClassName: ""
+  volumeName: productcmsfiles
+  resources:
+    requests:
+      storage: 1Ti

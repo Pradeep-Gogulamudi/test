@@ -5,11 +5,13 @@ namespace: product-content
 resources:
 - ../../../../../modules/product-content
 - ../../../../../modules/product-content-tools/elasticsearch-service
+- ../../../../../modules/product-content-tools/image-backup-browser
 - ../../../../../modules/product-content-tools/pc-data-export-manual
 - ../../../../../modules/product-content-tools/pc-excess-stock
 - ../../../../../modules/product-content-tools/redis-backup-job
 - secrets
 - ingress
+- pv
 
 patches:
 - path: patches/sa-patch.yaml
