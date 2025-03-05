@@ -227,7 +227,7 @@ spec:
       services:
         - name: image-backup-browser
           passHostHeader: true
-          port: 8080
+          port: 80
     - kind: Rule
       match: Host(`pc-middleman-acc.vidaxl.org`)
       middlewares:

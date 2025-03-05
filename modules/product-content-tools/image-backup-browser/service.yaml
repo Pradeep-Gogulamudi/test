@@ -7,6 +7,6 @@ metadata:
 spec:
   ports:
     - name: image-backup-browser
-      port: 8080
-      targetPort: 8080
+      port: 80
+      targetPort: 80
   selector: *labels
