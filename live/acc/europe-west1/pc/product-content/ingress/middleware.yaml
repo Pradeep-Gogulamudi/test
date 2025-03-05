@@ -165,3 +165,12 @@ spec:
   replacePathRegex:
     regex: ^/elasticsearch-service/(.*)
     replacement: /$1
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: image-backup-browser-rewrite
+spec:
+  replacePathRegex:
+    regex: ^/image-backup-browser/(.*)
+    replacement: /$1
