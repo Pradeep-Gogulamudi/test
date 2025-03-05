@@ -1,0 +1,19 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: prometheus-aftership
+  namespace: prometheus
+  labels:
+    app: prometheus
+spec:
+  endpoints:
+  - interval: 30s
+    targetPort: 80
+    path: /metrics
+  namespaceSelector:
+    matchNames:
+      - order-processing
+  selector:
+    matchLabels:
+      app: cod-aftership-service
+  
