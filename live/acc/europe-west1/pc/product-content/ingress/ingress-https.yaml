@@ -220,8 +220,8 @@ spec:
       middlewares:
         - name: ipwhitelist
           namespace: default
-        - name: image-backup-browser-rewrite
-          namespace: product-content
+        # - name: image-backup-browser-rewrite
+        #   namespace: product-content
         - name: api-cors
           namespace: product-content
       services:
