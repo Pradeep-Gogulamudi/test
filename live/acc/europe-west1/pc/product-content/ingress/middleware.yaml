@@ -171,6 +171,6 @@ kind: Middleware
 metadata:
   name: image-backup-browser-rewrite
 spec:
-  replacePathRegex:
-    regex: ^/image-backup-browser/(.*)
-    replacement: /$1
+  stripPrefix:
+    prefixes:
+      - "/image-backup-browser"
