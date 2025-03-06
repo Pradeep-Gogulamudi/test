@@ -9,7 +9,7 @@ spec:
     - web
   routes:
     - kind: Rule
-      match: Host(`op-esb-gui-test.vidaxl.org`) && PathPrefix(`/`)
+      match: Host(`op-management-test.vidaxl.org`) && PathPrefix(`/`)
       middlewares:
         - name: https-only
           namespace: default
@@ -30,7 +30,7 @@ spec:
     - websecure
   routes:
     - kind: Rule
-      match: Host(`op-esb-gui-test.vidaxl.org`) && PathPrefix(`/`)
+      match: Host(`op-management-test.vidaxl.org`) && PathPrefix(`/`)
       middlewares:
         - name: ipwhitelist
           namespace: default
@@ -54,7 +54,7 @@ spec:
   issuerRef:
     name: letsencrypt-prod
     kind: ClusterIssuer
-  commonName: op-esb-gui-test.vidaxl.org
+  commonName: op-management-test.vidaxl.org
   dnsNames:
-    - op-esb-gui-test.vidaxl.org
+    - op-management-test.vidaxl.org
 ---
