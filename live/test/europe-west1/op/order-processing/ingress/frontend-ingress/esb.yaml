@@ -44,7 +44,7 @@ spec:
         - name: ipwhitelist
           namespace: default
       services:
-        - name: esb-gui
+        - name: esb-connector
           passHostHeader: true
           port: 80
   tls:
