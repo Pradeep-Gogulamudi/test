@@ -5,7 +5,7 @@ resources:
 - ../../../../../../modules/order-processing/esb-gui
 - cm.yaml
 - secret.yaml
-#- ingress.yaml
+- ingress.yaml
 
 
 commonLabels:
