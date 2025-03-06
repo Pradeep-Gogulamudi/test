@@ -9,7 +9,7 @@ spec:
     - web
   routes:
     - kind: Rule
-      match: Host(`op-management-test.vidaxl.org`) && PathPrefix(`/`)
+      match: Host(`op-management-test.vidaxl.org`)
       middlewares:
         - name: https-only
           namespace: default
@@ -30,7 +30,7 @@ spec:
     - websecure
   routes:
     - kind: Rule
-      match: Host(`op-management-test.vidaxl.org`) && PathPrefix(`/`)
+      match: Host(`op-management-test.vidaxl.org`)
       middlewares:
         - name: ipwhitelist
           namespace: default
