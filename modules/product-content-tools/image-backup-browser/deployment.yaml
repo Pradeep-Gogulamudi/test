@@ -16,12 +16,16 @@ spec:
         - name: images-volume
           persistentVolumeClaim:
             claimName: productimagesbackup
+        - name: cache-dir
+          emptyDir: {}
       containers:
         - name: filebrowser
           image: filebrowser/filebrowser
-          args: ["--baseurl", "/image-backup-browser/", "--disable-preview-resize", "--disable-type-detection-by-header", "--cache-dir"]
+          args: ["--baseurl", "/image-backup-browser/", "--disable-preview-resize", "--disable-type-detection-by-header", "--cache-dir", "/cache"]
           ports:
             - containerPort: 80
           volumeMounts:
             - name: images-volume
               mountPath: /srv  # File Browser will serve files from here
+            - name: cache-dir
+              mountPath: /cache
