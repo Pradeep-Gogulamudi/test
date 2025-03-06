@@ -19,7 +19,7 @@ spec:
       containers:
         - name: filebrowser
           image: filebrowser/filebrowser
-          args: ["--baseurl", "/image-backup-browser/"]
+          args: ["--baseurl", "/image-backup-browser/", "--disable-preview-resize", "--disable-type-detection-by-header", "--cache-dir"]
           ports:
             - containerPort: 80
           volumeMounts:
