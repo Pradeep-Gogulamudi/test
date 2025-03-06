@@ -22,9 +22,6 @@ spec:
           args: ["--baseurl", "/image-backup-browser/"]
           ports:
             - containerPort: 80
-          # env:
-          #   - name: "FILEBROWSER_AUTH"
-          #     value: "false"  # Disable authentication for now
           volumeMounts:
             - name: images-volume
               mountPath: /srv  # File Browser will serve files from here

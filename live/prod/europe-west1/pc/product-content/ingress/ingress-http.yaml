@@ -8,7 +8,7 @@ spec:
     - web
   routes:
     - kind: Rule
-      match: Host(`pc-services-cts.vidaxl.org`) && PathPrefix(`/couchbase-service`)
+      match: Host(`pc-services.vidaxl.org`, `pc-services-cts.vidaxl.org`) && PathPrefix(`/couchbase-service`)
       middlewares:
         - name: ipwhitelist
           namespace: default
@@ -19,7 +19,7 @@ spec:
           passHostHeader: true
           port: 3000
     - kind: Rule
-      match: Host(`pc-services-cts.vidaxl.org`) && PathPrefix(`/image-api`)
+      match: Host(`pc-services.vidaxl.org`, `pc-services-cts.vidaxl.org`) && PathPrefix(`/image-api`)
       middlewares:
         - name: ipwhitelist
           namespace: default
@@ -52,7 +52,7 @@ spec:
           passHostHeader: true
           port: 9009
     - kind: Rule
-      match: Host(`pc-services-cts.vidaxl.org`) && PathPrefix(`/linked-products-service`)
+      match: Host(`pc-services.vidaxl.org`, `pc-services-cts.vidaxl.org`) && PathPrefix(`/linked-products-service`)
       middlewares:
         - name: ipwhitelist
           namespace: default
@@ -63,7 +63,7 @@ spec:
           passHostHeader: true
           port: 3000
     - kind: Rule
-      match: Host(`pc-services-cts.vidaxl.org`) && PathPrefix(`/product-attributes-service`)
+      match: Host(`pc-services.vidaxl.org`, `pc-services-cts.vidaxl.org`) && PathPrefix(`/product-attributes-service`)
       middlewares:
         - name: ipwhitelist
           namespace: default
@@ -74,7 +74,7 @@ spec:
           passHostHeader: true
           port: 3000
     - kind: Rule
-      match: Host(`pc-services-cts.vidaxl.org`) && PathPrefix(`/product-catalog-service`)
+      match: Host(`pc-services.vidaxl.org`, `pc-services-cts.vidaxl.org`) && PathPrefix(`/product-catalog-service`)
       middlewares:
         - name: ipwhitelist
           namespace: default
@@ -85,7 +85,7 @@ spec:
           passHostHeader: true
           port: 3000
     - kind: Rule
-      match: Host(`pc-services-cts.vidaxl.org`) && PathPrefix(`/product-categories-service`)
+      match: Host(`pc-services.vidaxl.org`, `pc-services-cts.vidaxl.org`) && PathPrefix(`/product-categories-service`)
       middlewares:
         - name: ipwhitelist
           namespace: default
@@ -96,7 +96,7 @@ spec:
           passHostHeader: true
           port: 3000
     - kind: Rule
-      match: Host(`pc-services-cts.vidaxl.org`) && PathPrefix(`/product-contents-service`)
+      match: Host(`pc-services.vidaxl.org`, `pc-services-cts.vidaxl.org`) && PathPrefix(`/product-contents-service`)
       middlewares:
         - name: ipwhitelist
           namespace: default
@@ -107,7 +107,7 @@ spec:
           passHostHeader: true
           port: 3000
     - kind: Rule
-      match: Host(`pc-services-cts.vidaxl.org`) && PathPrefix(`/product-documents-service`)
+      match: Host(`pc-services.vidaxl.org`, `pc-services-cts.vidaxl.org`) && PathPrefix(`/product-documents-service`)
       middlewares:
         - name: ipwhitelist
           namespace: default
@@ -118,7 +118,7 @@ spec:
           passHostHeader: true
           port: 3000
     - kind: Rule
-      match: Host(`pc-services-cts.vidaxl.org`) && PathPrefix(`/product-finder-service`)
+      match: Host(`pc-services.vidaxl.org`, `pc-services-cts.vidaxl.org`) && PathPrefix(`/product-finder-service`)
       middlewares:
         - name: ipwhitelist
           namespace: default
@@ -129,7 +129,7 @@ spec:
           passHostHeader: true
           port: 3000
     - kind: Rule
-      match: Host(`pc-services-cts.vidaxl.org`) && PathPrefix(`/product-offers-service`)
+      match: Host(`pc-services.vidaxl.org`, `pc-services-cts.vidaxl.org`) && PathPrefix(`/product-offers-service`)
       middlewares:
         - name: ipwhitelist
           namespace: default
@@ -140,7 +140,7 @@ spec:
           passHostHeader: true
           port: 3000
     - kind: Rule
-      match: Host(`pc-services-cts.vidaxl.org`) && PathPrefix(`/product-parent-service`)
+      match: Host(`pc-services.vidaxl.org`, `pc-services-cts.vidaxl.org`) && PathPrefix(`/product-parent-service`)
       middlewares:
         - name: ipwhitelist
           namespace: default
@@ -151,7 +151,7 @@ spec:
           passHostHeader: true
           port: 3000
     - kind: Rule
-      match: Host(`pc-services-cts.vidaxl.org`) && PathPrefix(`/productsup-service`)
+      match: Host(`pc-services.vidaxl.org`, `pc-services-cts.vidaxl.org`) && PathPrefix(`/productsup-service`)
       middlewares:
         - name: ipwhitelist
           namespace: default
@@ -162,7 +162,7 @@ spec:
           passHostHeader: true
           port: 3000
     - kind: Rule
-      match: Host(`pc-services-cts.vidaxl.org`) && PathPrefix(`/stocks-service`)
+      match: Host(`pc-services.vidaxl.org`, `pc-services-cts.vidaxl.org`) && PathPrefix(`/stocks-service`)
       middlewares:
         - name: ipwhitelist
           namespace: default
@@ -172,6 +172,17 @@ spec:
         - name: stocks-service
           passHostHeader: true
           port: 3000
+    - kind: Rule
+      match: Host(`pc-services.vidaxl.org`, `pc-services-cts.vidaxl.org`) && PathPrefix(`/image-backup-browser`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+        - name: https-only
+          namespace: default
+      services:
+        - name: image-backup-browser
+          passHostHeader: true
+          port: 80
     - kind: Rule
       match: Host(`pc-middleman.vidaxl.org`)
       middlewares:
