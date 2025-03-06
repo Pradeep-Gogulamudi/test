@@ -9,8 +9,9 @@ resources:
 - ../../../../../modules/product-content-tools/pc-design-fs-storage-transfer
 - ../../../../../modules/product-content-tools/pc-excess-stock
 - ../../../../../modules/product-content-tools/redis-backup-job
-- secrets
 - ingress
+- pv
+- secrets
 
 patches:
 - path: patches/sa-patch.yaml
