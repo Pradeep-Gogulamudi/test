@@ -11,6 +11,15 @@ spec:
             - name: config
               mountPath: "/app/.env"
               subPath: .env
+            - name: server-ca
+              mountPath: "/app/certs/server-ca.pem"
+              subPath: server-ca.pem
+            - name: client-cert
+              mountPath: "/app/certs/client-cert.pem"
+              subPath: client-cert.pem
+            - name: client-key
+              mountPath: "/app/certs/client-key.pem"
+              subPath: client-key.pem              
       volumes:
         - name: config
           secret:
