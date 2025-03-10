@@ -212,7 +212,7 @@ images:
   newTag: 8021181d5be61f75e93c9190e23aebcda2420f11
 - name: cs-pqs-portal
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-pqs-portal
-  newTag: e30526d27b7ba421e2597cf6026de89c1a0fc797
+  newTag: 2cbee3ea89895cec60819a9a3c055e700f165952
 - name: cs-suggestions-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-suggestions-api-service
   newTag: 396a77a7a8798ecf963e653b93a82b0d54675b77
