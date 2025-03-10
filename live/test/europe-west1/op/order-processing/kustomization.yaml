@@ -204,13 +204,13 @@ images:
   newTag: test-1
 - name: order-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/order-service-cron
-  newTag: test-37
+  newTag: test-38
 - name: order-service-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/order-service-fpm
-  newTag: test-37
+  newTag: test-38
 - name: order-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/order-service-web
-  newTag: test-37
+  newTag: test-38
 - name: php-invoice-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/php-invoice-service
   newTag: 67f1771a48841c9f259750db2f3fba8312bff149
