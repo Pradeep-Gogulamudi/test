@@ -33,5 +33,4 @@ spec:
             - name: cache-dir
               mountPath: /cache
             - name: db-storage
-              mountPath: /database.db
-              subPath: database.db
+              mountPath: /database

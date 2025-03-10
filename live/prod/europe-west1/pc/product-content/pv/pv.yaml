@@ -26,3 +26,16 @@ spec:
   resources:
     requests:
       storage: 1Ti
+
+# Uses default storage class
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: filebrowser-db
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
