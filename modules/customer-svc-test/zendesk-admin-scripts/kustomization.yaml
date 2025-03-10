@@ -3,4 +3,4 @@ kind: Kustomization
 resources:
   - service.yaml
   - deployment.yaml
-  - refresh-auth-api-token-cron.yaml
+  # - refresh-auth-api-token-cron.yaml
