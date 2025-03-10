@@ -4,13 +4,13 @@ namespace: product-content
 
 resources:
 - ../../../../../modules/product-content
-- ../../../../../modules/product-content-tools/image-backup-browser
+# - ../../../../../modules/product-content-tools/image-backup-browser
 - ../../../../../modules/product-content-tools/pc-data-export
 - ../../../../../modules/product-content-tools/pc-design-fs-storage-transfer
 - ../../../../../modules/product-content-tools/pc-excess-stock
 - ../../../../../modules/product-content-tools/redis-backup-job
 - ingress
-- pv
+# - pv
 - secrets
 
 patches:
