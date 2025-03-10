@@ -31,18 +31,18 @@ resources:
   - cs-firestore-db-service
   - cs-elastic
   - cs-convo-service
-  - cs-suggestions-api-service
+  # - cs-suggestions-api-service
   - picture-portal-service
   - cs-pqs-portal
   - cs-intent-detection-service
   - pii-masking-service
   - zendesk-retention-service
-  - cs-corea-service
-  - cs-corea-service-cron
+  # - cs-corea-service
+  # - cs-corea-service-cron
   - zendesk-search-app
   - ss-feedback-report-app
   - zendesk-admin-scripts
-  - cs-order-return-api-service
-  - cs-order-refund-api-service
-  - cs-order-cancellation-api-service
-  - cs-order-replacement-api-service
+  # - cs-order-return-api-service
+  # - cs-order-refund-api-service
+  # - cs-order-cancellation-api-service
+  # - cs-order-replacement-api-service
