@@ -13,6 +13,11 @@ spec:
     - name: error-update
       eventSourceName: test-event-source
       eventName: error
+  eventCorrelation:
+    strategy: "merge"
+    merge:
+      key: "{{ .Input.body.metadata.name }}"  # Deduplicate using Deployment name
+      expiry: "3m"
   triggers:
     - template:
         name: trigger-teams-success-pod
