@@ -8,6 +8,4 @@ spec:
     namespace: argo-events
   source:
     path: live/test/europe-west1/op/argo-events
-  syncPolicy:
-    automated:
-      prune: true
+  syncPolicy: {}
