@@ -63,6 +63,29 @@ spec:
                     args:
                       - >
                         curl -X POST -H "Content-Type: application/json" -d '{
-                          "text": "✅ Error Service Updated in TEST!"
-                        }' "https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41"
+                              "@type": "MessageCard",
+                              "@context": "http://schema.org/extensions",
+                              "themeColor": "0078D4",
+                              "summary": "Deployment Notification",
+                              "sections": [
+                                {
+                                  "activityTitle": "**Deployment Updated**",
+                                  "facts": [
+                                    {
+                                      "name": "Deployment Name",
+                                      "value": "Error Service"
+                                    },
+                                    {
+                                      "name": "Updated At",
+                                      "value": "`{{ .Input.body.metadata.creationTimestamp }}`"
+                                    }
+                                  ],
+                                  "markdown": true
+                                },
+                                {
+                                  "text": "🚀 Error Service has been successfully updated in TEST. Please check the logs for any potential issues.",
+                                  "markdown": true
+                                }
+                              ],
+                            }' "https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41"
 
