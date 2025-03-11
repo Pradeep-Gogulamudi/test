@@ -1,84 +1,63 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Sensor
 metadata:
-  name: test-sensor
+  name: deployment-notification-sensor
   namespace: argo-events
 spec:
+  template:
+    serviceAccountName: argo-events-sa
   dependencies:
-    - name: esb-event
+    - name: esb-update
       eventSourceName: test-event-source
       eventName: esb
-    - name: error-event
+    - name: error-update
       eventSourceName: test-event-source
       eventName: error
   triggers:
     - template:
-        name: esb-notification
-        conditions: "esb-event"
-        http:
-          url: "https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41"  # Replace with your Teams webhook URL
-          method: POST
-          headers:
-            Content-Type: application/json
-          body: |
-            {
-              "@type": "MessageCard",
-              "@context": "http://schema.org/extensions",
-              "themeColor": "0076D7",
-              "summary": "ESB Deployment Updated on TEST",
-              "sections": [
-                {
-                  "activityTitle": "ESB Deployment Updated on TEST",
-                  "facts": [
-                    {
-                      "name": "Deployment",
-                      "value": "{{ .Input.body.metadata.name }}"
-                    },
-                    {
-                      "name": "Namespace",
-                      "value": "{{ .Input.body.metadata.namespace }}"
-                    },
-                    {
-                      "name": "Timestamp",
-                      "value": "{{ .Input.body.metadata.creationTimestamp }}"
-                    }
-                  ],
-                  "markdown": true
-                }
-              ]
-            }
+        name: trigger-teams-success-pod
+        conditions: "esb-update"
+        k8s:
+          operation: create
+          source:
+            resource:
+              apiVersion: v1
+              kind: Pod
+              metadata:
+                generateName: teams-notify-success-
+                namespace: default
+              spec:
+                restartPolicy: Never
+                containers:
+                  - name: notifier
+                    image: curlimages/curl:latest
+                    command: ["/bin/sh", "-c"]
+                    args:
+                      - >
+                        curl -X POST -H "Content-Type: application/json" -d '{
+                          "text": "✅ ESB Updated in TEST!"
+                        }' "https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41"
     - template:
-        name: error-notification
-        conditions: "error-event"
-        http:
-          url: "https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41"  # Replace with your Teams webhook URL
-          method: POST
-          headers:
-            Content-Type: application/json
-          body: |
-            {
-              "@type": "MessageCard",
-              "@context": "http://schema.org/extensions",
-              "themeColor": "FF0000",
-              "summary": "Error Service Deployment Updated on TEST",
-              "sections": [
-                {
-                  "activityTitle": "Error Service Deployment Updated on TEST",
-                  "facts": [
-                    {
-                      "name": "Deployment",
-                      "value": "{{ .Input.body.metadata.name }}"
-                    },
-                    {
-                      "name": "Namespace",
-                      "value": "{{ .Input.body.metadata.namespace }}"
-                    },
-                    {
-                      "name": "Timestamp",
-                      "value": "{{ .Input.body.metadata.creationTimestamp }}"
-                    }
-                  ],
-                  "markdown": true
-                }
-              ]
-            }
+        name: trigger-teams-error-pod
+        conditions: "error-update"
+        k8s:
+          operation: create
+          source:
+            resource:
+              apiVersion: v1
+              kind: Pod
+              metadata:
+                generateName: teams-notify-error-
+                namespace: default
+              spec:
+                restartPolicy: Never
+                containers:
+                  - name: notifier
+                    image: curlimages/curl:latest
+                    command: ["/bin/sh", "-c"]
+                    args:
+                      - >
+                        curl -X POST -H "Content-Type: application/json" -d '{
+                          "text": "✅ Error Service Updated in TEST!"
+                        }' "https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41"
+
