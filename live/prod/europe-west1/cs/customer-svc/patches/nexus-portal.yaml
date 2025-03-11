@@ -2,5 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: not-important
+  annotations:
+    ad.datadoghq.com/nexus-portal.logs: '[{"source":"js", "service":"nexus-portal", "tags":["service: nexus-portal", "domain_name:customer_service", "env: prod"]}]'
 spec:
   replicas: 2

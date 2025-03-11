@@ -2,11 +2,34 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: not-important
+  labels:
+    tags.datadoghq.com/env: prod
+    tags.datadoghq.com/service: cs-documents-service
+    tags.datadoghq.com/version: 1.0.0
+  annotations:
+    ad.datadoghq.com/cs-documents-service.logs: '[{"source":"js", "service":"cs-documents-service", "tags":["service: cs-documents-service", "domain_name:customer_service", "env: prod"]}]'
 spec:
   template:
     spec:
       containers:
         - name: cs-documents-service
+          env:
+            - name: DD_ENV
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.labels['tags.datadoghq.com/env']
+            - name: DD_SERVICE
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.labels['tags.datadoghq.com/service']
+            - name: DD_VERSION
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.labels['tags.datadoghq.com/version']
+            - name: DD_AGENT_HOST
+              valueFrom:
+                fieldRef:
+                  fieldPath: status.hostIP
           volumeMounts:
             - name: config
               mountPath: "/app/.env"
