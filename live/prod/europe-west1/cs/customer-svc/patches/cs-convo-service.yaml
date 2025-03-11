@@ -2,9 +2,10 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: not-important
-  tags.datadoghq.com/env: prod
-  tags.datadoghq.com/service: cs-convo-service
-  tags.datadoghq.com/version: 1.0.0
+  labels:
+    tags.datadoghq.com/env: prod
+    tags.datadoghq.com/service: cs-convo-service
+    tags.datadoghq.com/version: 1.0.0
   annotations:
     ad.datadoghq.com/cs-convo-service.logs: '[{"source":"js", "service":"cs-convo-service", "tags":["service: cs-convo-service", "domain_name:customer_service", "env: prod"]}]'
 spec:
@@ -13,11 +14,6 @@ spec:
       containers:
         - name: cs-convo-service
           env:
-            - name: NODE_ENV
-              valueFrom:
-                configMapKeyRef:
-                  name: env-cm
-                  key: NODE_ENV
             - name: DD_ENV
               valueFrom:
                 fieldRef:
