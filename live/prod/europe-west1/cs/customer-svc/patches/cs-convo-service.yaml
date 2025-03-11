@@ -41,25 +41,3 @@ spec:
         - name: config
           secret:
             secretName: cs-convo-service
----
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  labels: &labels
-    domain: customer-svc
-    app: cs-convo-service
-    tags.datadoghq.com/env: prod
-    tags.datadoghq.com/service: cs-convo-service
-    tags.datadoghq.com/version: 1.0.0
-  name: cs-convo-service
-  annotations:
-    ad.datadoghq.com/cs-convo-service.logs: '[{"source":"js", "service":"cs-convo-service", "tags":["service: cs-convo-service", "domain_name:customer_service", "env: prod"]}]'
-  namespace: customer-svc
-spec:
-  replicas: 1
-  selector:
-    matchLabels: *labels
-  template:
-    metadata:
-      labels: *labels
-    spec:
