@@ -1,0 +1,86 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Sensor
+metadata:
+  name: test-sensor
+  namespace: argo-events
+spec:
+  dependencies:
+    - name: esb-event
+      eventSourceName: test-event-source
+      eventName: esb
+    - name: error-event
+      eventSourceName: test-event-source
+      eventName: error
+  triggers:
+    - template:
+        name: esb-notification
+        conditions: |
+          {{ eq .Input.dependencyName "esb-event" }}
+        http:
+          url: "https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41"  # Replace with your Teams webhook URL
+          method: POST
+          headers:
+            Content-Type: application/json
+          body: |
+            {
+              "@type": "MessageCard",
+              "@context": "http://schema.org/extensions",
+              "themeColor": "0076D7",
+              "summary": "ESB Deployment Updated on TEST",
+              "sections": [
+                {
+                  "activityTitle": "ESB Deployment Updated on TEST",
+                  "facts": [
+                    {
+                      "name": "Deployment",
+                      "value": "{{ .Input.body.metadata.name }}"
+                    },
+                    {
+                      "name": "Namespace",
+                      "value": "{{ .Input.body.metadata.namespace }}"
+                    },
+                    {
+                      "name": "Timestamp",
+                      "value": "{{ .Input.body.metadata.creationTimestamp }}"
+                    }
+                  ],
+                  "markdown": true
+                }
+              ]
+            }
+    - template:
+        name: error-notification
+        conditions: |
+          {{ eq .Input.dependencyName "error-event" }}
+        http:
+          url: "https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41"  # Replace with your Teams webhook URL
+          method: POST
+          headers:
+            Content-Type: application/json
+          body: |
+            {
+              "@type": "MessageCard",
+              "@context": "http://schema.org/extensions",
+              "themeColor": "FF0000",
+              "summary": "Error Service Deployment Updated on TEST",
+              "sections": [
+                {
+                  "activityTitle": "Error Service Deployment Updated on TEST",
+                  "facts": [
+                    {
+                      "name": "Deployment",
+                      "value": "{{ .Input.body.metadata.name }}"
+                    },
+                    {
+                      "name": "Namespace",
+                      "value": "{{ .Input.body.metadata.namespace }}"
+                    },
+                    {
+                      "name": "Timestamp",
+                      "value": "{{ .Input.body.metadata.creationTimestamp }}"
+                    }
+                  ],
+                  "markdown": true
+                }
+              ]
+            }

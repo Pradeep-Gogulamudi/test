@@ -4,11 +4,13 @@ kind: Kustomization
 resources:
 - ../../../../../modules/argo-events
 - rbac
-- event-source.yaml
-- auth-sensor.yaml
-- mail-sensor.yaml
-- error-sensor.yaml
-- canc-sensor.yaml
+# - event-source.yaml
+# - auth-sensor.yaml
+# - mail-sensor.yaml
+# - error-sensor.yaml
+# - canc-sensor.yaml
+- test-event-source.yaml
+- test-sensor.yaml
 
 namespace: argo-events
 
