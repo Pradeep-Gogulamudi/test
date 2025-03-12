@@ -25,3 +25,4 @@ data:
   RMQ_VHOST: 'test-3'
   RMQ_HOST: '127.0.0.1'
   BULK_IMPORT_TOKEN: 'testtoken123'
+  ESB_GUI_URL: 'https://op-management-test-3.vidaxl.org'
