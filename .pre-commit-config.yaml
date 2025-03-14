@@ -7,7 +7,6 @@ repos:
           - --allow-multiple-documents
       - id: end-of-file-fixer
       - id: check-json
-      - id: pretty-format-json
       - id: check-merge-conflict
       - id: trailing-whitespace
   - repo: local
@@ -17,5 +16,14 @@ repos:
         entry: python scripts/precommit_kustomize.py
         language: python
         pass_filenames: true
-        # runs only if these file types changed
         files: \.(yaml|yml)$
+  - repo: local
+    hooks:
+      - id: kubeconform-validate
+        name: Kustomize Render piped to Kubeconform
+        entry: python scripts/precommit_kustomize_validate.py
+        language: python
+        pass_filenames: true
+        files: \.(yaml|yml)$
+        additional_dependencies:
+          - pyyaml==6.0.2
