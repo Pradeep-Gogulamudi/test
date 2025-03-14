@@ -1,0 +1,48 @@
+name: pre-commit
+
+on:
+  pull_request:
+
+jobs:
+  pre-commit:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out code
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4
+        with:
+          fetch-depth: 0  # ensure we have full commit history
+
+      - name: Install prerequisites
+        run: |
+          # Install kustomize (Ubuntu package manager may have an older version,
+          # so adapt if you need a more recent version).
+          sudo apt-get update
+          sudo apt-get install -y python3-pip
+
+          # Install Helm
+          curl https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3 | bash
+
+          # Install Kustomize
+          curl -s "https://raw.githubusercontent.com/kubernetes-sigs/kustomize/master/hack/install_kustomize.sh"  | bash
+
+          # Install pre-commit so we can run hooks locally (the pre-commit/action
+          # also installs it, but doing it here ensures we can run local scripts).
+          pip3 install pre-commit
+
+      - name: Get modified files
+        id: modified_files
+        run: |
+          # Gather the changed files by comparing the PR base to the current HEAD
+          modified_files=$(git diff --name-only ${{ github.event.pull_request.base.sha }} HEAD)
+          # Convert newline-separated to space-separated
+          modified_files_space_separated=$(echo "$modified_files" | tr '\n' ' ')
+          echo "files=$modified_files_space_separated" >> $GITHUB_OUTPUT
+
+      - name: Run pre-commit
+        uses: pre-commit/action@2c7b3805fd2a0fd8c1884dcaebf91fc102a13ecd  # v3.0.1
+        with:
+          # Required so the action can write status
+          token: ${{ secrets.GITHUB_TOKEN }}
+          # Pass the changed files to the pre-commit hook
+          extra_args: "--files ${{ steps.modified_files.outputs.files }}"

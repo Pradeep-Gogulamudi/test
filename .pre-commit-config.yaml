@@ -1,9 +1,21 @@
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v3.4.0
+    rev: v5.0.0
     hooks:
       - id: check-yaml
         args:
           - --allow-multiple-documents
       - id: end-of-file-fixer
-      # - id: trailing-whitespace # terraform-docs breaks this
+      - id: check-json
+      - id: pretty-format-json
+      - id: check-merge-conflict
+      - id: trailing-whitespace
+  - repo: local
+    hooks:
+      - id: kustomize-render
+        name: Kustomize Render
+        entry: python scripts/precommit_kustomize.py
+        language: python
+        pass_filenames: true
+        # runs only if these file types changed
+        files: \.(yaml|yml)$
