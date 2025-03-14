@@ -66,3 +66,64 @@ spec:
   commonName: op-esb-acc.vidaxl.org
   dnsNames:
     - op-esb-acc.vidaxl.org
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: esb-gui-management-https
+  namespace: order-processing
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - kind: Rule
+      match: Host(`op-management-acc.vidaxl.org`) && PathPrefix(`/admin`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: esb-gui
+          passHostHeader: true
+          port: 80
+  tls:
+    secretName: esb-ingress
+    options:
+      name: tls13
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: esb-gui-management-base-https
+  namespace: order-processing
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - kind: Rule
+      match: Host(`op-management-acc.vidaxl.org`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: esb-gui
+          passHostHeader: true
+          port: 80
+  tls:
+    secretName: esb-ingress
+    options:
+      name: tls13
+---
+# Certificates for svc
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: esb-ingress
+  namespace: order-processing
+spec:
+  secretName: esb-ingress
+  issuerRef:
+    name: letsencrypt-prod
+    kind: ClusterIssuer
+  commonName: op-management-acc.vidaxl.org
+  dnsNames:
+    - op-management-acc.vidaxl.org
