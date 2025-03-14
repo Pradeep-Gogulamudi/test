@@ -13,6 +13,11 @@ jobs:
         with:
           fetch-depth: 0  # ensure we have full commit history
 
+      - name: Set up Go
+        uses: actions/setup-go@v3
+        with:
+          go-version: "1.23"
+
       - name: Install prerequisites
         run: |
           # Install kustomize (Ubuntu package manager may have an older version,
@@ -28,7 +33,9 @@ jobs:
 
           # Install pre-commit so we can run hooks locally (the pre-commit/action
           # also installs it, but doing it here ensures we can run local scripts).
-          pip3 install pre-commit
+          pip3 install pre-commit pyyaml
+
+          go install github.com/yannh/kubeconform/cmd/kubeconform@v0.6.7
 
       - name: Get modified files
         id: modified_files
