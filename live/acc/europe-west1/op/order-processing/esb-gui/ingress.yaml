@@ -86,7 +86,7 @@ spec:
           passHostHeader: true
           port: 80
   tls:
-    secretName: esb-ingress
+    secretName: esb-management-ingress
     options:
       name: tls13
 ---
@@ -109,7 +109,7 @@ spec:
           passHostHeader: true
           port: 80
   tls:
-    secretName: esb-ingress
+    secretName: esb-management-ingress
     options:
       name: tls13
 ---
@@ -117,10 +117,10 @@ spec:
 apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata:
-  name: esb-ingress
+  name: esb-management-ingress
   namespace: order-processing
 spec:
-  secretName: esb-ingress
+  secretName: esb-management-ingress
   issuerRef:
     name: letsencrypt-prod
     kind: ClusterIssuer
