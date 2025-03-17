@@ -294,6 +294,48 @@ spec:
                               ],
                             }' "https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41"
     - template:
+        name: trigger-teams-esb-gui-pod
+        conditions: "gui-update"
+        k8s:
+          operation: create
+          source:
+            resource:
+              apiVersion: v1
+              kind: Pod
+              metadata:
+                generateName: teams-notify-error-
+                namespace: default
+              spec:
+                restartPolicy: Never
+                containers:
+                  - name: notifier
+                    image: curlimages/curl:latest
+                    command: ["/bin/sh", "-c"]
+                    args:
+                      - >
+                        curl -X POST -H "Content-Type: application/json" -d '{
+                              "@type": "MessageCard",
+                              "@context": "http://schema.org/extensions",
+                              "themeColor": "0078D4",
+                              "summary": "Deployment Notification",
+                              "sections": [
+                                {
+                                  "activityTitle": "**Deployment Updated**",
+                                  "facts": [
+                                    {
+                                      "name": "Deployment Name",
+                                      "value": "ESB-GUI"
+                                    }
+                                  ],
+                                  "markdown": true
+                                },
+                                {
+                                  "text": "🚀 ESB-GUI has been successfully updated in TEST. Please check the logs for any potential issues.",
+                                  "markdown": true
+                                }
+                              ],
+                            }' "https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41"  
+    - template:
         name: trigger-teams-error-pod
         conditions: "error-update"
         k8s:
