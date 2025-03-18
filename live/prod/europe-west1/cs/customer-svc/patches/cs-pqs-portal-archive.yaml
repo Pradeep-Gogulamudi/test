@@ -2,11 +2,34 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: not-important
+  labels:
+    tags.datadoghq.com/env: prod
+    tags.datadoghq.com/service: pqs-portal-archive
+    tags.datadoghq.com/version: 1.0.0
+  annotations:
+    ad.datadoghq.com/pqs-portal-archive.logs: '[{"source":"js", "service":"pqs-portal-archive", "tags":["service: pqs-portal-archive", "domain_name:customer_service", "env: prod"]}]'
 spec:
   template:
     spec:
       containers:
         - name: pqs-portal-archive
+          env:
+            - name: DD_ENV
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.labels['tags.datadoghq.com/env']
+            - name: DD_SERVICE
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.labels['tags.datadoghq.com/service']
+            - name: DD_VERSION
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.labels['tags.datadoghq.com/version']
+            - name: DD_AGENT_HOST
+              valueFrom:
+                fieldRef:
+                  fieldPath: status.hostIP
           volumeMounts:
             - name: config
               mountPath: "/app/environments/configs/prod-archive.json"
