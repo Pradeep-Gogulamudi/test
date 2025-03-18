@@ -32,10 +32,6 @@ patches:
   target:
     kind: Deployment
     name: order-service
-- path: patches/chatbot-service.yaml
-  target:
-    kind: Deployment
-    name: chatbot-service
 - path: patches/gdpr-service.yaml
   target:
     kind: Deployment

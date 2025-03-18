@@ -1,49 +1,4 @@
 ---
-apiVersion: traefik.io/v1alpha1
-kind: IngressRoute
-metadata:
-  name: chatbot-service-http
-  namespace: customer-svc
-spec:
-  entryPoints:
-    - web
-  routes:
-    - kind: Rule
-      match: Host(`customer-services-test.vidaxl.org`) && PathPrefix(`/chatbot-service`)
-      middlewares:
-        - name: https-only
-          namespace: default
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: chatbot-service
-          passHostHeader: true
-          port: 80
----
-apiVersion: traefik.io/v1alpha1
-kind: IngressRoute
-metadata:
-  name: chatbot-service-https
-  namespace: customer-svc
-spec:
-  entryPoints:
-    - websecure
-  routes:
-    - kind: Rule
-      match: Host(`customer-services-test.vidaxl.org`) && PathPrefix(`/chatbot-service`)
-      middlewares:
-        - name: chatbot-service-rewrite
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: chatbot-service
-          passHostHeader: true
-          port: 80
-  tls:
-    secretName: customer-services-cert
-    options:
-      name: tls13
----
 apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata:
@@ -57,16 +12,6 @@ spec:
   commonName: customer-services-test.vidaxl.org
   dnsNames:
     - customer-services-test.vidaxl.org
----
-apiVersion: traefik.io/v1alpha1
-kind: Middleware
-metadata:
-  name: chatbot-service-rewrite
-  namespace: customer-svc
-spec:
-  replacePathRegex:
-    regex: ^/chatbot-service/(.*)
-    replacement: /$1
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
