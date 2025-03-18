@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: image-backup-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: image-backup-service
+  template:
+    metadata:
+      labels:
+        app: image-backup-service
+    spec:
+      containers:
+        - name: image-backup-service
+          image: image-backup-service
+          volumeMounts:
+            - name: images-volume
+              mountPath: /images
+      volumes:
+        - name: images-volume
+          persistentVolumeClaim:
+            claimName: imagesfilestore

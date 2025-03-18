@@ -7,8 +7,10 @@ namespace: product-content
 resources:
 - ../../../../../modules/product-content
 - ../../../../../modules/product-content-tools/elasticsearch-service
+- ../../../../../modules/product-content-tools/image-backup-service
 - ../../../../../modules/product-content-tools/redis-backup-job
 - ingress
+- pv
 - secrets
 
 patches:
@@ -34,7 +36,7 @@ patches:
     name: csql-proxy-ms
 - path: patches/services-hpa.yaml
   target:
-    kind: Deployment
+    kind: HorizontalPodAutoscaler
     name: elasticsearch-service
 - path: patches/redis-backup-job.yaml
   target:
@@ -63,6 +65,9 @@ images:
 - name: image-api
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/image-api
   newTag: dev-33
+- name: image-backup-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/image-backup-service
+  newTag: dev-2
 - name: linked-products-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/linked-products-service
   newTag: dev-7

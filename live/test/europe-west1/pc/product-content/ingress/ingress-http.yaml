@@ -43,6 +43,17 @@ spec:
           passHostHeader: true
           port: 9009
     - kind: Rule
+      match: Host(`pc-services-test.vidaxl.org`) && PathPrefix(`/image-backup-service`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+        - name: https-only
+          namespace: default
+      services:
+        - name: image-backup-service
+          passHostHeader: true
+          port: 3000
+    - kind: Rule
       match: Host(`impi-test.vidaxl.org`) && PathPrefix(`/`)
       middlewares:
         - name: ipwhitelist
