@@ -4,3 +4,4 @@ resources:
   - ../../../../../modules/prometheus
   - prometheus.yaml
   - servicemonitor-self.yaml
+  - servicemonitor-error.yaml
