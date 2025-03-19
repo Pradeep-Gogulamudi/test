@@ -5,6 +5,7 @@ resources:
 - ../../../../../modules/order-processing/mailing-service-separate/
 - ingress
 - secrets
+- patches/queues/return-confirmation.yaml
 
 
 patches:
