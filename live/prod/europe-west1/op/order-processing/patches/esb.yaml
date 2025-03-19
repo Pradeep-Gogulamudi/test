@@ -27,6 +27,8 @@ spec:
               mountPath: /fluent-bit/etc/
         - name: esb
           env:
+            - name: ESB_GUI_URL 
+              value: 'https://op-management.vidaxl.org'
             - name: LOGFORMAT
               value: json
             - name: RMQ_PASSWORD
