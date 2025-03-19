@@ -33,8 +33,8 @@ spec:
                 memory: 256Mi
             volumeMounts:
             - name: config
-              mountPath: "/app/config/test.json"
-              subPath: test.json            
+              mountPath: "/app/.env"
+              subPath: .env
           restartPolicy: OnFailure
           nodeSelector:
             domain: customer-svc
