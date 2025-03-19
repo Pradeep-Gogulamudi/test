@@ -9,8 +9,8 @@ spec:
         - name: tracking-service
           volumeMounts:
             - name: config
-              mountPath: "/app/config/acc.js"
-              subPath: acc.js
+              mountPath: "/app/.env"
+              subPath: .env
       volumes:
         - name: config
           secret: 
