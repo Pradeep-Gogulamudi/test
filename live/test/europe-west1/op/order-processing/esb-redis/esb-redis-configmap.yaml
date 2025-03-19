@@ -7,5 +7,5 @@ metadata:
     app: order-processing
 data:
   redis-config: |
-    maxmemory 2mb
+    maxmemory 128mb
     maxmemory-policy allkeys-lru 
