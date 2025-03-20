@@ -6,7 +6,7 @@ resources:
 - ingress
 - secrets
 - patches/queues/return-confirmation.yaml
-- patches/queus/refund-notification.yaml
+- patches/queues/refund-notification.yaml
 
 
 patches:
