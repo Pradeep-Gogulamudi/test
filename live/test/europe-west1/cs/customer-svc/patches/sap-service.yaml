@@ -9,8 +9,8 @@ spec:
         - name: sap-service
           volumeMounts:
             - name: config
-              mountPath: "/app/config/test.json"
-              subPath: test.json
+              mountPath: "/app/.env"
+              subPath: .env
       volumes:
         - name: config
           secret:
