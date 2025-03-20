@@ -45,7 +45,7 @@ patches:
   target:
     kind: Deployment
     name: mailing-picture-upload
-- path: patches/queues/refund-confirmation.yaml
+- path: patches/queues/refund-notification.yaml
   target:
     kind: Deployment
     name: mailing-refund-confirmation
