@@ -8,6 +8,7 @@ spec:
       containers:
         - image: mailing-service-cron
           name: mailing-refund-notification
+          command: ["php", "artisan", "queue:work", "--queue=refund-notification"]
           resources:
             requests:
               cpu: 50m
