@@ -7,7 +7,7 @@ spec:
     spec:
       containers:
         - image: mailing-service-cron
-          name: mailing-refund-confirmation
+          name: mailing-refund-notification
           resources:
             requests:
               cpu: 50m
