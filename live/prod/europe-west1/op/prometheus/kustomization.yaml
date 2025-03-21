@@ -5,3 +5,5 @@ resources:
   - prometheus.yaml
   - servicemonitor-self.yaml
   - servicemonitor-error.yaml
+  - servicemonitor-auth.yaml
+  - servicemonitor-mailing.yaml
