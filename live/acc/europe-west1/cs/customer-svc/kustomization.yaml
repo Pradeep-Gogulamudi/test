@@ -40,10 +40,6 @@ patches:
   target:
     kind: Deployment
     name: fps-order-sync-service
-- path: patches/chatbot-service.yaml
-  target:
-    kind: Deployment
-    name: chatbot-service
 - path: patches/sap-service.yaml
   target:
     kind: Deployment

@@ -48,10 +48,6 @@ patches:
   target:
     kind: Deployment
     name: quality-pictures-service
-- path: patches/chatbot-service.yaml
-  target:
-    kind: Deployment
-    name: chatbot-service
 - path: patches/sa-patch.yaml
   target:
     kind: ServiceAccount
