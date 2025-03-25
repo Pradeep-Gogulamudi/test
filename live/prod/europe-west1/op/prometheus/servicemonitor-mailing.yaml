@@ -15,4 +15,4 @@ spec:
       - mailing-service
   selector:
     matchLabels:
-      app: mailing-service
+      application: mailing-service
