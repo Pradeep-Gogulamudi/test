@@ -17,6 +17,7 @@ commonLabels:
   domain: order-processing
   env: prod
   region: europe-west1
+  application: mailing-service
 
 images:
 - name: mailing-service
