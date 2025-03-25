@@ -164,10 +164,10 @@ images:
   newTag: 37e8d06758246e29ff689d77b74fe16f508f59aa
 - name: salesoffice-service-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/salesoffice-service-fpm
-  newTag: acc-2
+  newTag: acc-3
 - name: salesoffice-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/salesoffice-service-web
-  newTag: acc-2
+  newTag: acc-3
 - name: satis
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/satis
   newTag: main-62
