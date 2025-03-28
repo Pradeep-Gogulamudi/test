@@ -1,0 +1,25 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - ../../../../../modules/datadog
+  - secrets-eso.yaml
+
+commonLabels:
+  env: acc
+  region: europe-west1
+
+helmCharts:
+  - name: datadog
+    includeCRDs: true
+    repo: https://helm.datadoghq.com
+    version: 3.53.3
+    namespace: datadog
+    releaseName: dd-agent
+    valuesFile: dd-agent-values.yaml
+
+patches:
+  - path: patches/sa-patch.yaml
+    target:
+      kind: ServiceAccount
+      name: datadog
