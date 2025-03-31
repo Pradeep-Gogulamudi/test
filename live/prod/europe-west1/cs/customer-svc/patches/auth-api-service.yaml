@@ -19,7 +19,7 @@ spec:
               subPath: client-cert.pem
             - name: client-key
               mountPath: "/app/certs/client-key.pem"
-              subPath: client-key.pem      
+              subPath: client-key.pem
       volumes:
         - name: config
           secret:
