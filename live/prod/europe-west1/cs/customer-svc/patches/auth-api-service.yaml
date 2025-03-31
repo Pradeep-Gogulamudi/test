@@ -41,4 +41,5 @@ spec:
             secretName: cs-documents-service
             items:
               - key: client-key.pem
-                path: client-key.pem            
+                path: client-key.pem
+                
