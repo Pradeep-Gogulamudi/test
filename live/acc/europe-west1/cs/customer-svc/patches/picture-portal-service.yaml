@@ -9,8 +9,8 @@ spec:
         - name: picture-portal-service
           volumeMounts:
             - name: config
-              mountPath: "/app/environments/configs/acc.js"
-              subPath: acc.js
+              mountPath: "/app/.env"
+              subPath: .env
       volumes:
         - name: config
           secret:
