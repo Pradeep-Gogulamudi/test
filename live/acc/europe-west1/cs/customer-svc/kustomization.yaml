@@ -135,7 +135,7 @@ patches:
 - path: patches/cs-pqs-portal.yaml
   target:
     kind: Deployment
-    name: cs-pqs-portal
+    name: pqs-portal
 - path: patches/zendesk-search-app.yaml
   target:
     kind: Deployment
