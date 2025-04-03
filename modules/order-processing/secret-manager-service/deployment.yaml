@@ -69,33 +69,33 @@ spec:
               initialDelaySeconds: 15
               periodSeconds: 30
               timeoutSeconds: 5
-      # initContainers:
-      #   - image: salesoffice-service-fpm
-      #     name: salesoffice-service-migrations
-      #     command: ["php", "artisan", "migrate"]
-      #     env:
-      #       - name: LOGFORMAT
-      #         value: json
-      #     resources:
-      #       requests:
-      #         cpu: 150m
-      #         memory: 256Mi
-      #       limits:
-      #         cpu: 0.5
-      #         memory: 1Gi
-      #     volumeMounts:
-      #       - name: config
-      #         mountPath: "/opt/apps/salesoffice-service/.env"
-      #         subPath: config
-      #       - name: server-ca
-      #         mountPath: /certs/server-ca.pem
-      #         subPath: server-ca.pem
-      #       - name: client-cert
-      #         mountPath: /certs/client-cert.pem
-      #         subPath: client-cert.pem
-      #       - name: client-key
-      #         mountPath: /certs/client-key.pem
-      #         subPath: client-key.pem
+      initContainers:
+        - image: salesoffice-service-fpm
+          name: salesoffice-service-migrations
+          command: ["php", "artisan", "migrate"]
+          env:
+            - name: LOGFORMAT
+              value: json
+          resources:
+            requests:
+              cpu: 150m
+              memory: 256Mi
+            limits:
+              cpu: 0.5
+              memory: 1Gi
+          volumeMounts:
+            - name: config
+              mountPath: "/opt/apps/salesoffice-service/.env"
+              subPath: config
+            - name: server-ca
+              mountPath: /certs/server-ca.pem
+              subPath: server-ca.pem
+            - name: client-cert
+              mountPath: /certs/client-cert.pem
+              subPath: client-cert.pem
+            - name: client-key
+              mountPath: /certs/client-key.pem
+              subPath: client-key.pem
       volumes:
         - name: config
           secret:
@@ -118,19 +118,5 @@ spec:
             items:
               - key: client-key.pem
                 path: client-key.pem
-      #          livenessProbe:
-      #            httpGet:
-      #              port: 3000
-      #              path: /v1/status
-      #            initialDelaySeconds: 30
-      #            periodSeconds: 30
-      #            timeoutSeconds: 5
-      #          readinessProbe:
-      #            httpGet:
-      #              port: 3000
-      #              path: /v1/status
-      #            initialDelaySeconds: 15
-      #            periodSeconds: 30
-      #            timeoutSeconds: 5
       nodeSelector:
         node_pool: esb
