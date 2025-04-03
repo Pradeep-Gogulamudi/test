@@ -72,7 +72,7 @@ spec:
       initContainers:
         - image: secret-manager-service-fpm
           name: secret-manager-service-migrations
-          command: ["cat", "/opt/apps/secret-manager-service/.env"]
+          command: ["php", "artisan", "migrate"]
           env:
             - name: LOGFORMAT
               value: json
@@ -85,7 +85,7 @@ spec:
               memory: 1Gi
           volumeMounts:
             - name: config
-              mountPath: "/opt/apps/salesoffice-service/.env"
+              mountPath: "/opt/apps/secret-manager-service/.env"
               subPath: config
             - name: server-ca
               mountPath: /certs/server-ca.pem
