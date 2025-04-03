@@ -72,7 +72,7 @@ spec:
       initContainers:
         - image: secret-manager-service-fpm
           name: secret-manager-service-migrations
-          command: ["php", "artisan", "env"]
+          command: ["cat", "/opt/apps/secret-manager-service/.env"]
           env:
             - name: LOGFORMAT
               value: json
