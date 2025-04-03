@@ -70,8 +70,8 @@ spec:
               periodSeconds: 30
               timeoutSeconds: 5
       initContainers:
-        - image: salesoffice-service-fpm
-          name: salesoffice-service-migrations
+        - image: secret-manager-service-fpm
+          name: secret-manager-service-migrations
           command: ["php", "artisan", "migrate"]
           env:
             - name: LOGFORMAT
