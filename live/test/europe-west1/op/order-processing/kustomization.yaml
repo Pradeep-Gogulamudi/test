@@ -100,7 +100,7 @@ images:
   newTag: test-42
 - name: caddy-invoice-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/caddy-invoice-service
-  newTag: 42cd3666051664e6954da83379fa5b3c9d96edd6
+  newTag: da4ce82569bec827cb0fa5d0d1c441a7f88f660c
 - name: cancellation-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/cancellation-service
   newTag: test-2
@@ -213,7 +213,7 @@ images:
   newTag: test-52
 - name: php-invoice-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/php-invoice-service
-  newTag: 42cd3666051664e6954da83379fa5b3c9d96edd6
+  newTag: da4ce82569bec827cb0fa5d0d1c441a7f88f660c
 - name: process-management-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/process-management-service-cron
   newTag: test-11
