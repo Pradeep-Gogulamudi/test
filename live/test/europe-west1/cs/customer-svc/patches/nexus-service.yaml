@@ -6,12 +6,12 @@ spec:
   template:
     spec:
       containers:
-        - name: nexus-service
-          volumeMounts:
-            - name: config
-              mountPath: "/app/.env"
-              subPath: .env
-      volumes:
+      - name: nexus-service
+        volumeMounts:
         - name: config
-          secret:
-            secretName: nexus-service
+          mountPath: "/app/.env"
+          subPath: .env
+      volumes:
+      - name: config
+        secret:
+          secretName: nexus-service

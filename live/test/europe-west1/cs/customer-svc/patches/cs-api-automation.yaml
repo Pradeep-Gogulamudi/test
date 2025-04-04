@@ -10,9 +10,9 @@ spec:
         spec:
           serviceAccountName: customer-svc
           containers:
-            - name: cs-api-automation
-              image: cs-api-automation
-              imagePullPolicy: IfNotPresent
-              command: ["/bin/sh", "-c"]
-              args: ["npx cypress run && npm run test"]
+          - name: cs-api-automation
+            image: cs-api-automation
+            imagePullPolicy: IfNotPresent
+            command: [ "/bin/sh", "-c" ]
+            args: [ "npx cypress run && npm run test" ]
           restartPolicy: OnFailure

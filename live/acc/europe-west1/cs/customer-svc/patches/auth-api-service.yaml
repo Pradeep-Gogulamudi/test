@@ -12,56 +12,56 @@ spec:
   template:
     spec:
       containers:
-        - name: auth-api-service
-          env:
-            - name: DD_ENV
-              valueFrom:
-                fieldRef:
-                  fieldPath: metadata.labels['tags.datadoghq.com/env']
-            - name: DD_SERVICE
-              valueFrom:
-                fieldRef:
-                  fieldPath: metadata.labels['tags.datadoghq.com/service']
-            - name: DD_VERSION
-              valueFrom:
-                fieldRef:
-                  fieldPath: metadata.labels['tags.datadoghq.com/version']
-            - name: DD_AGENT_HOST
-              valueFrom:
-                fieldRef:
-                  fieldPath: status.hostIP
-          volumeMounts:
-            - name: config
-              mountPath: "/app/.env"
-              subPath: .env
-            - name: server-ca
-              mountPath: "/app/certs/server-ca.pem"
-              subPath: server-ca.pem
-            - name: client-cert
-              mountPath: "/app/certs/client-cert.pem"
-              subPath: client-cert.pem
-            - name: client-key
-              mountPath: "/app/certs/client-key.pem"
-              subPath: client-key.pem              
-      volumes:
+      - name: auth-api-service
+        env:
+        - name: DD_ENV
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.labels['tags.datadoghq.com/env']
+        - name: DD_SERVICE
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.labels['tags.datadoghq.com/service']
+        - name: DD_VERSION
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.labels['tags.datadoghq.com/version']
+        - name: DD_AGENT_HOST
+          valueFrom:
+            fieldRef:
+              fieldPath: status.hostIP
+        volumeMounts:
         - name: config
-          secret:
-            secretName: auth-api-service
+          mountPath: "/app/.env"
+          subPath: .env
         - name: server-ca
-          secret:
-            secretName: cs-documents-service
-            items:
-              - key: server-ca.pem
-                path: server-ca.pem
+          mountPath: "/app/certs/server-ca.pem"
+          subPath: server-ca.pem
         - name: client-cert
-          secret:
-            secretName: cs-documents-service
-            items:
-              - key: client-cert.pem
-                path: client-cert.pem
+          mountPath: "/app/certs/client-cert.pem"
+          subPath: client-cert.pem
         - name: client-key
-          secret:
-            secretName: cs-documents-service
-            items:
-              - key: client-key.pem
-                path: client-key.pem            
+          mountPath: "/app/certs/client-key.pem"
+          subPath: client-key.pem
+      volumes:
+      - name: config
+        secret:
+          secretName: auth-api-service
+      - name: server-ca
+        secret:
+          secretName: cs-documents-service
+          items:
+          - key: server-ca.pem
+            path: server-ca.pem
+      - name: client-cert
+        secret:
+          secretName: cs-documents-service
+          items:
+          - key: client-cert.pem
+            path: client-cert.pem
+      - name: client-key
+        secret:
+          secretName: cs-documents-service
+          items:
+          - key: client-key.pem
+            path: client-key.pem
