@@ -18,34 +18,34 @@ spec:
       server: https://34.78.190.246
     - namespace: customer-svc
       server: https://104.155.33.242
-    - group: "rbac.authorization.k8s.io"
-      kind: "*"
-    - namespace: customer-svc
-      server: https://34.78.190.246
-    - group: "rbac.authorization.k8s.io"
-      kind: "*"
-    - namespace: customer-svc
-      server: https://34.78.190.246
-    - namespace: customer-svc
-      server: https://104.155.33.242
-    - group: "rbac.authorization.k8s.io"
-      kind: "*"
+    # - group: "rbac.authorization.k8s.io"
+    #   kind: "*"
+    # - namespace: customer-svc
+    #   server: https://34.78.190.246
+    # - group: "rbac.authorization.k8s.io"
+    #   kind: "*"
+    # - namespace: customer-svc
+    #   server: https://34.78.190.246
+    # - namespace: customer-svc
+    #   server: https://104.155.33.242
+    # - group: "rbac.authorization.k8s.io"
+    #   kind: "*"
     - namespace: customer-svc
       server: https://35.195.207.124
-    - group: "rbac.authorization.k8s.io"
-      kind: "*"
+    # - group: "rbac.authorization.k8s.io"
+    #   kind: "*"
     - namespace: couchbase
       server: https://34.78.190.246
-    - namespace: couchbase
-      server: https://34.78.190.246
-    - group: "rbac.authorization.k8s.io"
-      kind: "*"
+    # - namespace: couchbase
+    #   server: https://34.78.190.246
+    # - group: "rbac.authorization.k8s.io"
+    #   kind: "*"
     - namespace: elastic
       server: https://34.78.190.246
-    - namespace: elastic
-      server: https://34.78.190.246
-    - group: "rbac.authorization.k8s.io"
-      kind: "*"
+    # - namespace: elastic
+    #   server: https://34.78.190.246
+    # - group: "rbac.authorization.k8s.io"
+    #   kind: "*"
 
   # Deny all cluster-scoped resources from being created, except for Namespace
   clusterResourceWhitelist:

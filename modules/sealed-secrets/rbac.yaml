@@ -61,6 +61,7 @@ rules:
   - bitnami.com
   resources:
   - sealedsecrets
+  - sealedsecrets/status
   verbs:
   - get
   - list
@@ -72,6 +73,7 @@ rules:
   - secrets
   verbs:
   - get
+  - list
   - create
   - update
   - delete

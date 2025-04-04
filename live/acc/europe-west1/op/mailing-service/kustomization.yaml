@@ -5,7 +5,8 @@ resources:
 - ../../../../../modules/order-processing/mailing-service-separate
 - ingress
 - secrets
-
+- patches/queues/return-confirmation.yaml
+- patches/queues/refund-notification.yaml
 
 patches:
 - path: patches/sa-patch.yaml
@@ -24,10 +25,10 @@ images:
   newTag: acc-4
 - name: mailing-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/mailing-service-cron
-  newTag: acc-7
+  newTag: acc-8
 - name: mailing-service-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/mailing-service-fpm
-  newTag: acc-7
+  newTag: acc-8
 - name: mailing-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/mailing-service-web
-  newTag: acc-7
+  newTag: acc-8

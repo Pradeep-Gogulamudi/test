@@ -31,9 +31,11 @@ spec:
             fieldRef:
               fieldPath: status.hostIP
         volumeMounts:
-        - name: config
-          mountPath: "/app/environments/configs/acc.js"
-          subPath: acc.js
+        - name: picture-portal-service
+          volumeMounts:
+            - name: config
+              mountPath: "/app/.env"
+              subPath: .env
       volumes:
       - name: config
         secret:
