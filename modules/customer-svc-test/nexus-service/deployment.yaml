@@ -8,6 +8,8 @@ metadata:
     tags.datadoghq.com/service: nexus-service
     tags.datadoghq.com/version: 1.0.0
   name: nexus-service
+  annotations:
+    ad.datadoghq.com/nexus-service.logs: '[{"source":"js", "service":"nexus-service", "tags":["service: nexus-service", "domain_name:customer_service", "env: test"]}]'
   namespace: customer-svc
 spec:
   replicas: 1
@@ -21,40 +23,40 @@ spec:
       - image: nexus-service
         name: nexus-service
         resources:
-          requests: 
+          requests:
             cpu: 150m
             memory: 256Mi
         ports:
-          - containerPort: 3000
+        - containerPort: 3000
         env:
-          - name: NODE_ENV
-            valueFrom:
-              configMapKeyRef:
-                name: env-cm
-                key: NODE_ENV
-          - name: DD_ENV
-            valueFrom:
-              fieldRef:
-                fieldPath: metadata.labels['tags.datadoghq.com/env']
-          - name: DD_SERVICE
-            valueFrom:
-              fieldRef:
-                fieldPath: metadata.labels['tags.datadoghq.com/service']
-          - name: DD_VERSION
-            valueFrom:
-              fieldRef:
-                fieldPath: metadata.labels['tags.datadoghq.com/version']
-          - name: DD_AGENT_HOST
-            valueFrom:
-              fieldRef:
-                fieldPath: status.hostIP
+        - name: NODE_ENV
+          valueFrom:
+            configMapKeyRef:
+              name: env-cm
+              key: NODE_ENV
+        - name: DD_ENV
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.labels['tags.datadoghq.com/env']
+        - name: DD_SERVICE
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.labels['tags.datadoghq.com/service']
+        - name: DD_VERSION
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.labels['tags.datadoghq.com/version']
+        - name: DD_AGENT_HOST
+          valueFrom:
+            fieldRef:
+              fieldPath: status.hostIP
         livenessProbe:
-            httpGet:
-              port: 3000
-              path: v1/nexus/status
-            initialDelaySeconds: 30
-            periodSeconds: 30
-            timeoutSeconds: 5
+          httpGet:
+            port: 3000
+            path: v1/nexus/status
+          initialDelaySeconds: 30
+          periodSeconds: 30
+          timeoutSeconds: 5
         readinessProbe:
           httpGet:
             port: 3000
@@ -65,7 +67,7 @@ spec:
       nodeSelector:
         domain: customer-svc
       tolerations:
-        - key: "customer-svc"
-          operator: "Equal"
-          value: "true"
-          effect: "NoSchedule" 
+      - key: "customer-svc"
+        operator: "Equal"
+        value: "true"
+        effect: "NoSchedule"

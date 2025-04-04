@@ -2,17 +2,40 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: not-important
+  labels:
+    tags.datadoghq.com/env: test
+    tags.datadoghq.com/service: cs-intent-detection-service
+    tags.datadoghq.com/version: 1.0.0
+  annotations:
+    ad.datadoghq.com/cs-intent-detection-service.logs: '[{"source":"js", "service":"cs-intent-detection-service", "tags":["service: cs-intent-detection-service", "domain_name:customer_service", "env: test"]}]'
 spec:
   template:
     spec:
       containers:
-        - name: cs-intent-detection-service
-          volumeMounts:
-            - name: config
-              mountPath: "/app/.env"
-              subPath: .env
-              readOnly: true
-      volumes:
+      - name: cs-intent-detection-service
+        env:
+        - name: DD_ENV
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.labels['tags.datadoghq.com/env']
+        - name: DD_SERVICE
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.labels['tags.datadoghq.com/service']
+        - name: DD_VERSION
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.labels['tags.datadoghq.com/version']
+        - name: DD_AGENT_HOST
+          valueFrom:
+            fieldRef:
+              fieldPath: status.hostIP
+        volumeMounts:
         - name: config
-          secret:
-            secretName: cs-intent-detection-service
+          mountPath: "/app/.env"
+          subPath: .env
+          readOnly: true
+      volumes:
+      - name: config
+        secret:
+          secretName: cs-intent-detection-service

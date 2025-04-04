@@ -2,16 +2,39 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: not-important
+  labels:
+    tags.datadoghq.com/env: acc
+    tags.datadoghq.com/service: quality-pictures-service
+    tags.datadoghq.com/version: 1.0.0
+  annotations:
+    ad.datadoghq.com/quality-pictures-service.logs: '[{"source":"js", "service":"quality-pictures-service", "tags":["service: quality-pictures-service", "domain_name:customer_service", "env: acc"]}]'
 spec:
   template:
     spec:
       containers:
-        - name: quality-pictures-service
-          volumeMounts:
-            - name: config
-              mountPath: "/app/.env"
-              subPath: .env
-      volumes:
+      - name: quality-pictures-service
+        env:
+        - name: DD_ENV
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.labels['tags.datadoghq.com/env']
+        - name: DD_SERVICE
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.labels['tags.datadoghq.com/service']
+        - name: DD_VERSION
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.labels['tags.datadoghq.com/version']
+        - name: DD_AGENT_HOST
+          valueFrom:
+            fieldRef:
+              fieldPath: status.hostIP
+        volumeMounts:
         - name: config
-          secret: 
-            secretName: quality-pictures-service
+          mountPath: "/app/.env"
+          subPath: .env
+      volumes:
+      - name: config
+        secret:
+          secretName: quality-pictures-service

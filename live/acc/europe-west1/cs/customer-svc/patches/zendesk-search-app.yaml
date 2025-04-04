@@ -2,16 +2,39 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: not-important
+  labels:
+    tags.datadoghq.com/env: acc
+    tags.datadoghq.com/service: zendesk-search-app
+    tags.datadoghq.com/version: 1.0.0
+  annotations:
+    ad.datadoghq.com/zendesk-search-app.logs: '[{"source":"js", "service":"zendesk-search-app", "tags":["service: zendesk-search-app", "domain_name:customer_service", "env: acc"]}]'
 spec:
   template:
     spec:
       containers:
-        - name: zendesk-search-app
-          volumeMounts:
-            - name: config
-              mountPath: "/app/.env"
-              subPath: acc.json
-      volumes:
+      - name: zendesk-search-app
+        env:
+        - name: DD_ENV
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.labels['tags.datadoghq.com/env']
+        - name: DD_SERVICE
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.labels['tags.datadoghq.com/service']
+        - name: DD_VERSION
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.labels['tags.datadoghq.com/version']
+        - name: DD_AGENT_HOST
+          valueFrom:
+            fieldRef:
+              fieldPath: status.hostIP
+        volumeMounts:
         - name: config
-          secret:
-            secretName: zendesk-search-app
+          mountPath: "/app/.env"
+          subPath: acc.json
+      volumes:
+      - name: config
+        secret:
+          secretName: zendesk-search-app
