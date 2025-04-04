@@ -31,11 +31,9 @@ spec:
             fieldRef:
               fieldPath: status.hostIP
         volumeMounts:
-        - name: picture-portal-service
-          volumeMounts:
-            - name: config
-              mountPath: "/app/.env"
-              subPath: .env
+        - name: config
+          mountPath: "/app/.env"
+          subPath: .env
       volumes:
       - name: config
         secret:
