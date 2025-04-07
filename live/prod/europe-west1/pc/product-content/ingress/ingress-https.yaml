@@ -203,17 +203,6 @@ spec:
           passHostHeader: true
           port: 3000
     - kind: Rule
-      match: Host(`pc-services.vidaxl.org`, `pc-services-cts.vidaxl.org`) && PathPrefix(`/image-backup-browser`)
-      middlewares:
-        - name: ipwhitelist
-          namespace: default
-        - name: api-cors
-          namespace: product-content
-      services:
-        - name: image-backup-browser
-          passHostHeader: true
-          port: 80
-    - kind: Rule
       match: Host(`pc-middleman.vidaxl.org`)
       middlewares:
         - name: ipwhitelist
@@ -301,7 +290,7 @@ spec:
       services:
         - name: couchbase-service
           passHostHeader: true
-          port: 3000          
+          port: 3000
   tls:
     secretName: pc-services-ingress-cert
     options:
