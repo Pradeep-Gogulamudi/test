@@ -32,9 +32,9 @@ spec:
           requests:
             cpu: "1500m"
             memory: "350Mi"
-          limits:
-            cpu: "3500m"
-            memory: "3Gi"
+          # limits:
+          #   cpu: "3500m"
+          #   memory: "3Gi"
       - name: nginx
         image: nginx:alpine
         volumeMounts:
