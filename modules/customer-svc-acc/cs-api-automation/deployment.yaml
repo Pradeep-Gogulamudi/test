@@ -13,43 +13,39 @@ spec:
         app: cs-api-automation
     spec:
       volumes:
-        - name: results
-          emptyDir: {}
+      - name: results
+        emptyDir: {}
       containers:
-        - name: cypress
-          image: cs-api-automation
-          volumeMounts:
-            - name: results
-              mountPath: /app/results
-          workingDir: /app
-          env:
-            - name: CYPRESS_CACHE_FOLDER
-              value: /root/.cache/Cypress
-            - name: NODE_ENV
-              value: development
-          command: ["sh", "-c", "npm run test && chmod 644 /app/results/jest-results.json"]
-          resources:
-            requests:
-              cpu: "1500m"
-              memory: "350Mi"
-            limits:
-              cpu: "2500m"
-              memory: "400Mi"
-        - name: nginx 
-          image: nginx:alpine
-          volumeMounts:
-            - name: results
-              mountPath: /usr/share/nginx/html
-          ports:
-            - containerPort: 80
+      - name: cypress
+        image: cs-api-automation
+        volumeMounts:
+        - name: results
+          mountPath: /app/results
+        workingDir: /app
+        env:
+        - name: CYPRESS_CACHE_FOLDER
+          value: /root/.cache/Cypress
+        - name: NODE_ENV
+          value: development
+        command: [ "sh", "-c", "npm run test && chmod 644 /app/results/jest-results.json" ]
+        resources:
+          requests:
+            cpu: "1500m"
+            memory: "350Mi"
+          limits:
+            cpu: "2500m"
+            memory: "400Mi"
+      - name: nginx
+        image: nginx:alpine
+        volumeMounts:
+        - name: results
+          mountPath: /usr/share/nginx/html
+        ports:
+        - containerPort: 80
       nodeSelector:
         domain: customer-svc
       tolerations:
-        - key: "customer-svc"
-          operator: "Equal"
-          value: "true"
-<<<<<<< HEAD
-          effect: "NoSchedule"
-=======
-          effect: "NoSchedule"
->>>>>>> 4ab5e6fa26fdb62183ed77c2112c55d9f5a7299b
+      - key: "customer-svc"
+        operator: "Equal"
+        value: "true"
+        effect: "NoSchedule"
