@@ -1683,7 +1683,7 @@ metadata:
 spec:
   replacePathRegex:
     regex: "^/test-result(/.*)?$"
-    replacement: "/jest-results.json"
+    replacement: "/test-report.html"
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
