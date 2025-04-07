@@ -27,7 +27,7 @@ spec:
           value: /root/.cache/Cypress
         - name: NODE_ENV
           value: development
-        command: [ "sh", "-c", "npm run test && chmod 644 /app/results/test-report.html" ]
+        command: [ "sh", "-c", "npm run test-corea-service && chmod 644 /app/results/test-report.html" ]
         resources:
           requests:
             cpu: "1500m"
