@@ -11,6 +11,10 @@ resources:
 #   target:
 #     kind: CronJob
 #     name: cs-api-automation-cron.yaml
+#- path: patches/ss-feedback-report-app.yaml
+#  target:
+#    kind: Deployment
+#    name: ss-feedback-report-app
 patches:
 - path: patches/sa-patch.yaml
   target:
@@ -160,10 +164,6 @@ patches:
   target:
     kind: Deployment
     name: cs-order-replacement-api-service
-#- path: patches/ss-feedback-report-app.yaml
-#  target:
-#    kind: Deployment
-#    name: ss-feedback-report-app
 - path: patches/cs-invoice-sender-service.yaml
   target:
     kind: Deployment
@@ -180,7 +180,7 @@ images:
   newTag: 4a74fdb0dbdd17809a3cef2cae758fe80bd4f319
 - name: cs-api-automation
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-api-automation
-  newTag: 3660b9bcf5432f1ab67bd04934147d211771a33d
+  newTag: 9e47fd5474eb0f6db68ed20e27c0e2ec11af0348
 - name: cs-convo-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-convo-service
   newTag: 6855a68bded02efc2fc760fbfadbf533c08e07db
