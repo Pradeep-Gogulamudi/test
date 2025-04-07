@@ -21,7 +21,6 @@ spec:
       containers:
       - image: cs-invoice-sender-service
         name: cs-invoice-sender-service
-        command: [ "sleep", "3000" ]
         resources:
           requests:
             cpu: 150m
@@ -37,14 +36,14 @@ spec:
         livenessProbe:
           httpGet:
             port: 3000
-            path: /v1/cs-invoice-sender-service/status
+            path: /v1/status
           initialDelaySeconds: 30
           periodSeconds: 30
           timeoutSeconds: 5
         readinessProbe:
           httpGet:
             port: 3000
-            path: /v1/cs-invoice-sender-service/status
+            path: /v1/status
           initialDelaySeconds: 15
           periodSeconds: 30
           timeoutSeconds: 5
