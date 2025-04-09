@@ -227,7 +227,7 @@ images:
   newTag: 8c88b5689a9cca91c91e4c419a2a76e13d8f3a9e
 - name: cs-warranty-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-warranty-service
-  newTag: d06f4d04a62cf668ab6195de7a3479752eb8907e
+  newTag: 75a19e5f526a70176c1b471355cc81ac8f4c47a7
 - name: elasticsearch-db-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/elasticsearch-db-service
   newTag: c2f7c2781c6abd634fbda14ce25614854f2d87e8
