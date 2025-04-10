@@ -1,0 +1,802 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Sensor
+metadata:
+  name: deployment-notification-sensor
+  namespace: argo-events
+spec:
+  template:
+    serviceAccountName: argo-events-sa
+  dependencies:
+  - name: esb-update
+    eventSourceName: acc-event-service
+    eventName: esb
+  - name: error-update
+    eventSourceName: acc-event-service
+    eventName: error
+  - name: mailing-update
+    eventSourceName: acc-event-service
+    eventName: mailing
+  - name: cancellation-update
+    eventSourceName: acc-event-service
+    eventName: cancellation
+  - name: auth-update
+    eventSourceName: acc-event-service
+    eventName: auth
+  - name: gui-update
+    eventSourceName: acc-event-service
+    eventName: esb-gui
+  - name: gln-update
+    eventSourceName: acc-event-service
+    eventName: gln
+  - name: invoice-update
+    eventSourceName: acc-event-service
+    eventName: invoice
+  - name: sales-offices-update
+    eventSourceName: acc-event-service
+    eventName: sales-offices
+  - name: salesoffices-update
+    eventSourceName: acc-event-service
+    eventName: salesoffices
+  - name: sap-mock-update
+    eventSourceName: acc-event-service
+    eventName: sap-mock
+  - name: vusiongroup-update
+    eventSourceName: acc-event-service
+    eventName: vusiongroup
+  - name: amazon-update
+    eventSourceName: acc-event-service
+    eventName: amazon
+  - name: edifact-update
+    eventSourceName: acc-event-service
+    eventName: edifact
+  - name: lightspeed-update
+    eventSourceName: acc-event-service
+    eventName: lightspeed
+  - name: adyenspeed-update
+    eventSourceName: acc-event-service
+    eventName: adyenspeed
+
+  triggers:
+  - template:
+      name: trigger-teams-esb-pod
+      conditions: "esb-update"
+      k8s:
+        operation: create
+        source:
+          resource:
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              generateName: teams-notify-error-
+              namespace: default
+            spec:
+              restartPolicy: Never
+              containers:
+              - name: notifier
+                image: curlimages/curl:latest
+                command: [ "/bin/sh", "-c" ]
+                args:
+                - >
+                  curl -X POST -H "Content-Type: application/json" -d '{
+                        "@type": "MessageCard",
+                        "@context": "http://schema.org/extensions",
+                        "themeColor": "0078D4",
+                        "summary": "Deployment Notification",
+                        "sections": [
+                          {
+                            "activityTitle": "**Deployment Updated**",
+                            "facts": [
+                              {
+                                "name": "Deployment Name",
+                                "value": "ESB"
+                              }
+                            ],
+                            "markdown": true
+                          },
+                          {
+                            "text": "🚀 ESB has been successfully updated in ACC. Please check the logs for any potential issues.",
+                            "markdown": true
+                          }
+                        ],
+                      }' "https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41"
+
+  - template:
+      name: trigger-teams-esb-gui-pod
+      conditions: "gui-update"
+      k8s:
+        operation: create
+        source:
+          resource:
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              generateName: teams-notify-error-
+              namespace: default
+            spec:
+              restartPolicy: Never
+              containers:
+              - name: notifier
+                image: curlimages/curl:latest
+                command: [ "/bin/sh", "-c" ]
+                args:
+                - >
+                  curl -X POST -H "Content-Type: application/json" -d '{
+                        "@type": "MessageCard",
+                        "@context": "http://schema.org/extensions",
+                        "themeColor": "0078D4",
+                        "summary": "Deployment Notification",
+                        "sections": [
+                          {
+                            "activityTitle": "**Deployment Updated**",
+                            "facts": [
+                              {
+                                "name": "Deployment Name",
+                                "value": "ESB-GUI"
+                              }
+                            ],
+                            "markdown": true
+                          },
+                          {
+                            "text": "🚀 ESB-GUI has been successfully updated in ACC. Please check the logs for any potential issues.",
+                            "markdown": true
+                          }
+                        ],
+                      }' "https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41"  
+
+  - template:
+      name: trigger-teams-error-pod
+      conditions: "error-update"
+      k8s:
+        operation: create
+        source:
+          resource:
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              generateName: teams-notify-error-
+              namespace: default
+            spec:
+              restartPolicy: Never
+              containers:
+              - name: notifier
+                image: curlimages/curl:latest
+                command: [ "/bin/sh", "-c" ]
+                args:
+                - >
+                  curl -X POST -H "Content-Type: application/json" -d '{
+                        "@type": "MessageCard",
+                        "@context": "http://schema.org/extensions",
+                        "themeColor": "0078D4",
+                        "summary": "Deployment Notification",
+                        "sections": [
+                          {
+                            "activityTitle": "**Deployment Updated**",
+                            "facts": [
+                              {
+                                "name": "Deployment Name",
+                                "value": "Error Service"
+                              },
+                              {
+                                "name": "Updated At",
+                                "value": "`{{ .Input.body.metadata.creationTimestamp }}`"
+                              }
+                            ],
+                            "markdown": true
+                          },
+                          {
+                            "text": "🚀 Error Service has been successfully updated in ACC. Please check the logs for any potential issues.",
+                            "markdown": true
+                          }
+                        ],
+                      }' "https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41"
+
+  - template:
+      name: trigger-teams-mailing-pod
+      conditions: "mailing-update"
+      k8s:
+        operation: create
+        source:
+          resource:
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              generateName: teams-notify-mailing-
+              namespace: default
+            spec:
+              restartPolicy: Never
+              containers:
+              - name: notifier
+                image: curlimages/curl:latest
+                command: [ "/bin/sh", "-c" ]
+                args:
+                - >
+                  curl -X POST -H "Content-Type: application/json" -d '{
+                        "@type": "MessageCard",
+                        "@context": "http://schema.org/extensions",
+                        "themeColor": "0078D4",
+                        "summary": "Deployment Notification",
+                        "sections": [
+                          {
+                            "activityTitle": "**Deployment Updated**",
+                            "facts": [
+                              {
+                                "name": "Deployment Name",
+                                "value": "Mailing Service"
+                              },
+                              {
+                                "name": "Updated At",
+                                "value": "`{{ .Input.body.metadata.creationTimestamp }}`"
+                              }
+                            ],
+                            "markdown": true
+                          },
+                          {
+                            "text": "🚀 Mailing Service has been successfully updated in ACC. Please check the logs for any potential issues.",
+                            "markdown": true
+                          }
+                        ],
+                      }' "https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41"
+
+  - template:
+      name: trigger-teams-cancellation-pod
+      conditions: "cancellation-update"
+      k8s:
+        operation: create
+        source:
+          resource:
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              generateName: teams-notify-cancellation-
+              namespace: default
+            spec:
+              restartPolicy: Never
+              containers:
+              - name: notifier
+                image: curlimages/curl:latest
+                command: [ "/bin/sh", "-c" ]
+                args:
+                - >
+                  curl -X POST -H "Content-Type: application/json" -d '{
+                        "@type": "MessageCard",
+                        "@context": "http://schema.org/extensions",
+                        "themeColor": "0078D4",
+                        "summary": "Deployment Notification",
+                        "sections": [
+                          {
+                            "activityTitle": "**Deployment Updated**",
+                            "facts": [
+                              {
+                                "name": "Deployment Name",
+                                "value": "Cancellation Service"
+                              },
+                              {
+                                "name": "Updated At",
+                                "value": "`{{ .Input.body.metadata.creationTimestamp }}`"
+                              }
+                            ],
+                            "markdown": true
+                          },
+                          {
+                            "text": "🚀 Cancellation Service has been successfully updated in ACC. Please check the logs for any potential issues.",
+                            "markdown": true
+                          }
+                        ],
+                      }' "https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41"
+
+  - template:
+      name: trigger-teams-auth-pod
+      conditions: "auth-update"
+      k8s:
+        operation: create
+        source:
+          resource:
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              generateName: teams-notify-auth-
+              namespace: default
+            spec:
+              restartPolicy: Never
+              containers:
+              - name: notifier
+                image: curlimages/curl:latest
+                command: [ "/bin/sh", "-c" ]
+                args:
+                - >
+                  curl -X POST -H "Content-Type: application/json" -d '{
+                        "@type": "MessageCard",
+                        "@context": "http://schema.org/extensions",
+                        "themeColor": "0078D4",
+                        "summary": "Deployment Notification",
+                        "sections": [
+                          {
+                            "activityTitle": "**Deployment Updated**",
+                            "facts": [
+                              {
+                                "name": "Deployment Name",
+                                "value": "Auth Service"
+                              },
+                              {
+                                "name": "Updated At",
+                                "value": "`{{ .Input.body.metadata.creationTimestamp }}`"
+                              }
+                            ],
+                            "markdown": true
+                          },
+                          {
+                            "text": "🚀 Auth Service has been successfully updated in ACC. Please check the logs for any potential issues.",
+                            "markdown": true
+                          }
+                        ],
+                      }' "https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41"
+
+  - template:
+      name: trigger-teams-gln-pod
+      conditions: "gln-update"
+      k8s:
+        operation: create
+        source:
+          resource:
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              generateName: teams-notify-gln-
+              namespace: default
+            spec:
+              restartPolicy: Never
+              containers:
+              - name: notifier
+                image: curlimages/curl:latest
+                command: [ "/bin/sh", "-c" ]
+                args:
+                - >
+                  curl -X POST -H "Content-Type: application/json" -d '{
+                        "@type": "MessageCard",
+                        "@context": "http://schema.org/extensions",
+                        "themeColor": "0078D4",
+                        "summary": "Deployment Notification",
+                        "sections": [
+                          {
+                            "activityTitle": "**Deployment Updated**",
+                            "facts": [
+                              {
+                                "name": "Deployment Name",
+                                "value": "Gln Service"
+                              },
+                              {
+                                "name": "Updated At",
+                                "value": "`{{ .Input.body.metadata.creationTimestamp }}`"
+                              }
+                            ],
+                            "markdown": true
+                          },
+                          {
+                            "text": "🚀 Gln Service has been successfully updated in ACC. Please check the logs for any potential issues.",
+                            "markdown": true
+                          }
+                        ],
+                      }' "https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41"
+
+  - template:
+      name: trigger-teams-invoice-pod
+      conditions: "invoice-update"
+      k8s:
+        operation: create
+        source:
+          resource:
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              generateName: teams-notify-invoice-
+              namespace: default
+            spec:
+              restartPolicy: Never
+              containers:
+              - name: notifier
+                image: curlimages/curl:latest
+                command: [ "/bin/sh", "-c" ]
+                args:
+                - >
+                  curl -X POST -H "Content-Type: application/json" -d '{
+                        "@type": "MessageCard",
+                        "@context": "http://schema.org/extensions",
+                        "themeColor": "0078D4",
+                        "summary": "Deployment Notification",
+                        "sections": [
+                          {
+                            "activityTitle": "**Deployment Updated**",
+                            "facts": [
+                              {
+                                "name": "Deployment Name",
+                                "value": "Invoice Service"
+                              },
+                              {
+                                "name": "Updated At",
+                                "value": "`{{ .Input.body.metadata.creationTimestamp }}`"
+                              }
+                            ],
+                            "markdown": true
+                          },
+                          {
+                            "text": "🚀 Invoice Service has been successfully updated in ACC. Please check the logs for any potential issues.",
+                            "markdown": true
+                          }
+                        ],
+                      }' "https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41"
+
+  - template:
+      name: trigger-teams-sales-offices-pod
+      conditions: "sales-offices-update"
+      k8s:
+        operation: create
+        source:
+          resource:
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              generateName: teams-notify-sales-offices-
+              namespace: default
+            spec:
+              restartPolicy: Never
+              containers:
+              - name: notifier
+                image: curlimages/curl:latest
+                command: [ "/bin/sh", "-c" ]
+                args:
+                - >
+                  curl -X POST -H "Content-Type: application/json" -d '{
+                        "@type": "MessageCard",
+                        "@context": "http://schema.org/extensions",
+                        "themeColor": "0078D4",
+                        "summary": "Deployment Notification",
+                        "sections": [
+                          {
+                            "activityTitle": "**Deployment Updated**",
+                            "facts": [
+                              {
+                                "name": "Deployment Name",
+                                "value": "Sales-offices Service"
+                              },
+                              {
+                                "name": "Updated At",
+                                "value": "`{{ .Input.body.metadata.creationTimestamp }}`"
+                              }
+                            ],
+                            "markdown": true
+                          },
+                          {
+                            "text": "🚀 Sales-offices Service has been successfully updated in ACC. Please check the logs for any potential issues.",
+                            "markdown": true
+                          }
+                        ],
+                      }' "https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41"
+
+  - template:
+      name: trigger-teams-salesoffices-pod
+      conditions: "salesoffices-update"
+      k8s:
+        operation: create
+        source:
+          resource:
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              generateName: teams-notify-salesoffices-
+              namespace: default
+            spec:
+              restartPolicy: Never
+              containers:
+              - name: notifier
+                image: curlimages/curl:latest
+                command: [ "/bin/sh", "-c" ]
+                args:
+                - >
+                  curl -X POST -H "Content-Type: application/json" -d '{
+                        "@type": "MessageCard",
+                        "@context": "http://schema.org/extensions",
+                        "themeColor": "0078D4",
+                        "summary": "Deployment Notification",
+                        "sections": [
+                          {
+                            "activityTitle": "**Deployment Updated**",
+                            "facts": [
+                              {
+                                "name": "Deployment Name",
+                                "value": "Salesoffices Service"
+                              },
+                              {
+                                "name": "Updated At",
+                                "value": "`{{ .Input.body.metadata.creationTimestamp }}`"
+                              }
+                            ],
+                            "markdown": true
+                          },
+                          {
+                            "text": "🚀 Salesoffices Service has been successfully updated in ACC. Please check the logs for any potential issues.",
+                            "markdown": true
+                          }
+                        ],
+                      }' "https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41"
+
+  - template:
+      name: trigger-teams-sap-mock-pod
+      conditions: "sap-mock-update"
+      k8s:
+        operation: create
+        source:
+          resource:
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              generateName: teams-notify-sap-mock-
+              namespace: default
+            spec:
+              restartPolicy: Never
+              containers:
+              - name: notifier
+                image: curlimages/curl:latest
+                command: [ "/bin/sh", "-c" ]
+                args:
+                - >
+                  curl -X POST -H "Content-Type: application/json" -d '{
+                        "@type": "MessageCard",
+                        "@context": "http://schema.org/extensions",
+                        "themeColor": "0078D4",
+                        "summary": "Deployment Notification",
+                        "sections": [
+                          {
+                            "activityTitle": "**Deployment Updated**",
+                            "facts": [
+                              {
+                                "name": "Deployment Name",
+                                "value": "Sap Mock Service"
+                              },
+                              {
+                                "name": "Updated At",
+                                "value": "`{{ .Input.body.metadata.creationTimestamp }}`"
+                              }
+                            ],
+                            "markdown": true
+                          },
+                          {
+                            "text": "🚀 Sap Mock Service has been successfully updated in ACC. Please check the logs for any potential issues.",
+                            "markdown": true
+                          }
+                        ],
+                      }' "https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41"
+
+  - template:
+      name: trigger-teams-vusiongroup-pod
+      conditions: "vusiongroup-update"
+      k8s:
+        operation: create
+        source:
+          resource:
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              generateName: teams-notify-vusiongroup-
+              namespace: default
+            spec:
+              restartPolicy: Never
+              containers:
+              - name: notifier
+                image: curlimages/curl:latest
+                command: [ "/bin/sh", "-c" ]
+                args:
+                - >
+                  curl -X POST -H "Content-Type: application/json" -d '{
+                        "@type": "MessageCard",
+                        "@context": "http://schema.org/extensions",
+                        "themeColor": "0078D4",
+                        "summary": "Deployment Notification",
+                        "sections": [
+                          {
+                            "activityTitle": "**Deployment Updated**",
+                            "facts": [
+                              {
+                                "name": "Deployment Name",
+                                "value": "Vusiongroup Data Sync Service"
+                              },
+                              {
+                                "name": "Updated At",
+                                "value": "`{{ .Input.body.metadata.creationTimestamp }}`"
+                              }
+                            ],
+                            "markdown": true
+                          },
+                          {
+                            "text": "🚀 Vusiongroup Data Sync Service has been successfully updated in ACC. Please check the logs for any potential issues.",
+                            "markdown": true
+                          }
+                        ],
+                      }' "https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41"
+
+  - template:
+      name: trigger-teams-amazon-pod
+      conditions: "amazon-update"
+      k8s:
+        operation: create
+        source:
+          resource:
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              generateName: teams-notify-amazon-
+              namespace: default
+            spec:
+              restartPolicy: Never
+              containers:
+              - name: notifier
+                image: curlimages/curl:latest
+                command: [ "/bin/sh", "-c" ]
+                args:
+                - >
+                  curl -X POST -H "Content-Type: application/json" -d '{
+                        "@type": "MessageCard",
+                        "@context": "http://schema.org/extensions",
+                        "themeColor": "0078D4",
+                        "summary": "Deployment Notification",
+                        "sections": [
+                          {
+                            "activityTitle": "**Deployment Updated**",
+                            "facts": [
+                              {
+                                "name": "Deployment Name",
+                                "value": "Amazon Integration Service"
+                              },
+                              {
+                                "name": "Updated At",
+                                "value": "`{{ .Input.body.metadata.creationTimestamp }}`"
+                              }
+                            ],
+                            "markdown": true
+                          },
+                          {
+                            "text": "🚀 Amazon Integration Service has been successfully updated in ACC. Please check the logs for any potential issues.",
+                            "markdown": true
+                          }
+                        ],
+                      }' "https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41"
+
+  - template:
+      name: trigger-teams-edifact-pod
+      conditions: "edifact-update"
+      k8s:
+        operation: create
+        source:
+          resource:
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              generateName: teams-notify-edifact-
+              namespace: default
+            spec:
+              restartPolicy: Never
+              containers:
+              - name: notifier
+                image: curlimages/curl:latest
+                command: [ "/bin/sh", "-c" ]
+                args:
+                - >
+                  curl -X POST -H "Content-Type: application/json" -d '{
+                        "@type": "MessageCard",
+                        "@context": "http://schema.org/extensions",
+                        "themeColor": "0078D4",
+                        "summary": "Deployment Notification",
+                        "sections": [
+                          {
+                            "activityTitle": "**Deployment Updated**",
+                            "facts": [
+                              {
+                                "name": "Deployment Name",
+                                "value": "Edifact Service"
+                              },
+                              {
+                                "name": "Updated At",
+                                "value": "`{{ .Input.body.metadata.creationTimestamp }}`"
+                              }
+                            ],
+                            "markdown": true
+                          },
+                          {
+                            "text": "🚀 Edifact Service has been successfully updated in ACC. Please check the logs for any potential issues.",
+                            "markdown": true
+                          }
+                        ],
+                      }' "https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41"
+
+  - template:
+      name: trigger-teams-lightspeed-pod
+      conditions: "lightspeed-update"
+      k8s:
+        operation: create
+        source:
+          resource:
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              generateName: teams-notify-lightspeed-
+              namespace: default
+            spec:
+              restartPolicy: Never
+              containers:
+              - name: notifier
+                image: curlimages/curl:latest
+                command: [ "/bin/sh", "-c" ]
+                args:
+                - >
+                  curl -X POST -H "Content-Type: application/json" -d '{
+                        "@type": "MessageCard",
+                        "@context": "http://schema.org/extensions",
+                        "themeColor": "0078D4",
+                        "summary": "Deployment Notification",
+                        "sections": [
+                          {
+                            "activityTitle": "**Deployment Updated**",
+                            "facts": [
+                              {
+                                "name": "Deployment Name",
+                                "value": "Lightspeed Retail Service"
+                              },
+                              {
+                                "name": "Updated At",
+                                "value": "`{{ .Input.body.metadata.creationTimestamp }}`"
+                              }
+                            ],
+                            "markdown": true
+                          },
+                          {
+                            "text": "🚀 Lightspeed Retail Service has been successfully updated in ACC. Please check the logs for any potential issues.",
+                            "markdown": true
+                          }
+                        ],
+                      }' "https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41"
+
+  - template:
+      name: trigger-teams-adyenspeed-pod
+      conditions: "adyenspeed-update"
+      k8s:
+        operation: create
+        source:
+          resource:
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              generateName: teams-notify-adyenspeed-
+              namespace: default
+            spec:
+              restartPolicy: Never
+              containers:
+              - name: notifier
+                image: curlimages/curl:latest
+                command: [ "/bin/sh", "-c" ]
+                args:
+                - >
+                  curl -X POST -H "Content-Type: application/json" -d '{
+                        "@type": "MessageCard",
+                        "@context": "http://schema.org/extensions",
+                        "themeColor": "0078D4",
+                        "summary": "Deployment Notification",
+                        "sections": [
+                          {
+                            "activityTitle": "**Deployment Updated**",
+                            "facts": [
+                              {
+                                "name": "Deployment Name",
+                                "value": "Adyenspeed Service"
+                              },
+                              {
+                                "name": "Updated At",
+                                "value": "`{{ .Input.body.metadata.creationTimestamp }}`"
+                              }
+                            ],
+                            "markdown": true
+                          },
+                          {
+                            "text": "🚀 Adyenspeed Service has been successfully updated in ACC. Please check the logs for any potential issues.",
+                            "markdown": true
+                          }
+                        ],
+                      }' "https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41"

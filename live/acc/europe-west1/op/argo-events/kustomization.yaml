@@ -4,11 +4,13 @@ kind: Kustomization
 resources:
 - ../../../../../modules/argo-events
 - rbac
-- event-source.yaml
-- auth-sensor.yaml
-- mail-sensor.yaml
-- error-sensor.yaml
-- canc-sensor.yaml
+# - event-source.yaml
+# - auth-sensor.yaml
+# - mail-sensor.yaml
+# - error-sensor.yaml
+# - canc-sensor.yaml
+- acc-event-source.yaml
+- acc-sensor.yaml
 
 namespace: argo-events
 
@@ -20,9 +22,7 @@ patches:
   target:
     kind: Deployment
 
-
 images:
 - name: op-automation-tests
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/op-automation-tests
   newTag: main-5
-
