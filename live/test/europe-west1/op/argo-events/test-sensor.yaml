@@ -8,7 +8,7 @@ spec:
     serviceAccountName: argo-events-sa
   dependencies:
   - name: aftership-update
-    eventSourceName: acc-event-source
+    eventSourceName: test-event-source
     eventName: aftership
   - name: esb-update
     eventSourceName: test-event-source
