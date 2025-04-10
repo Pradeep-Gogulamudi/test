@@ -8,52 +8,52 @@ spec:
     serviceAccountName: argo-events-sa
   dependencies:
   - name: esb-update
-    eventSourceName: acc-event-service
+    eventSourceName: acc-event-source
     eventName: esb
   - name: error-update
-    eventSourceName: acc-event-service
+    eventSourceName: acc-event-source
     eventName: error
   - name: mailing-update
-    eventSourceName: acc-event-service
+    eventSourceName: acc-event-source
     eventName: mailing
   - name: cancellation-update
-    eventSourceName: acc-event-service
+    eventSourceName: acc-event-source
     eventName: cancellation
   - name: auth-update
-    eventSourceName: acc-event-service
+    eventSourceName: acc-event-source
     eventName: auth
   - name: gui-update
-    eventSourceName: acc-event-service
+    eventSourceName: acc-event-source
     eventName: esb-gui
   - name: gln-update
-    eventSourceName: acc-event-service
+    eventSourceName: acc-event-source
     eventName: gln
   - name: invoice-update
-    eventSourceName: acc-event-service
+    eventSourceName: acc-event-source
     eventName: invoice
   - name: sales-offices-update
-    eventSourceName: acc-event-service
+    eventSourceName: acc-event-source
     eventName: sales-offices
   - name: salesoffices-update
-    eventSourceName: acc-event-service
+    eventSourceName: acc-event-source
     eventName: salesoffices
   - name: sap-mock-update
-    eventSourceName: acc-event-service
+    eventSourceName: acc-event-source
     eventName: sap-mock
   - name: vusiongroup-update
-    eventSourceName: acc-event-service
+    eventSourceName: acc-event-source
     eventName: vusiongroup
   - name: amazon-update
-    eventSourceName: acc-event-service
+    eventSourceName: acc-event-source
     eventName: amazon
   - name: edifact-update
-    eventSourceName: acc-event-service
+    eventSourceName: acc-event-source
     eventName: edifact
   - name: lightspeed-update
-    eventSourceName: acc-event-service
+    eventSourceName: acc-event-source
     eventName: lightspeed
   - name: adyenspeed-update
-    eventSourceName: acc-event-service
+    eventSourceName: acc-event-source
     eventName: adyenspeed
 
   triggers:
