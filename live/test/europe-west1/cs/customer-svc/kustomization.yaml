@@ -36,6 +36,10 @@ patches:
   target:
     kind: Deployment
     name: gdpr-service
+- path: patches/nexus-portal.yaml
+  target:
+    kind: Deployment
+    name: nexus-portal
 - path: patches/nexus-service.yaml
   target:
     kind: Deployment

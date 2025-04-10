@@ -6,3 +6,15 @@ metadata:
     ad.datadoghq.com/nexus-portal.logs: '[{"source":"js", "service":"nexus-portal", "tags":["service: nexus-portal", "domain_name:customer_service", "env: acc"]}]'
 spec:
   replicas: 2
+  template:
+    spec:
+      containers:
+        - name: nexus-portal
+          volumeMounts:
+            - name: config
+              mountPath: "/app/.env"
+              subPath: .env
+      volumes:
+        - name: config
+          secret:
+            secretName: nexus-portal
