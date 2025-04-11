@@ -116,6 +116,10 @@ patches:
   target:
     kind: Deployment
     name: cs-suggestions-api-service
+- path: patches/cs-warranty-service.yaml
+  target:
+    kind: Deployment
+    name: cs-warranty-service    
 - path: patches/picture-portal-service.yaml
   target:
     kind: Deployment
