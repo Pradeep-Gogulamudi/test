@@ -2,8 +2,6 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: not-important
-  annotations:
-    ad.datadoghq.com/cs-invoice-sender-service.logs: '[{"source":"js", "service":"cs-invoice-sender-service", "tags":["service: cs-invoice-sender-service", "domain_name:customer_service", "env: acc"]}]'
 spec:
   template:
     spec:
