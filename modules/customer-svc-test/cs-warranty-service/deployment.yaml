@@ -4,6 +4,9 @@ metadata:
   labels: &labels
     domain: customer-svc
     app: cs-warranty-service
+    tags.datadoghq.com/env: test
+    tags.datadoghq.com/service: cs-warranty-service
+    tags.datadoghq.com/version: 1.0.0    
   name: cs-warranty-service
   namespace: customer-svc
 spec:
@@ -14,6 +17,7 @@ spec:
     metadata:
       labels: *labels
     spec:
+      serviceAccountName: customer-svc
       containers:
         - image: cs-warranty-service
           name: cs-warranty-service
