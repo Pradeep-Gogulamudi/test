@@ -176,6 +176,10 @@ patches:
   target:
     kind: Deployment
     name: cs-invoice-sender-service
+- path: patches/cs-product-state-service.yaml
+  target:
+    kind: Deployment
+    name: cs-product-state-service
 
 commonLabels:
   domain: customer-svc
@@ -263,7 +267,7 @@ images:
   newTag: 7419932a4df289e3389c543f4b4c4551e6c5120d
 - name: nexus-portal
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/nexus-portal
-  newTag: acc-9a4fe97356e5b97e8c441c0d13efd8c0a9188edc
+  newTag: acc-4d1131b560277b255287e58569265811b10209cf
 - name: nexus-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/nexus-service
   newTag: cfe4bddedb147ea24a2c4796b5b92108ed8fb327
@@ -293,7 +297,7 @@ images:
   newTag: 97c9ae5a5f4d29ce6710f15fd8c339ec3eb1d19c
 - name: quality-pictures-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/quality-pictures-service
-  newTag: 69ad6032f4708ae2c50407bdc180f7a1f90997a9
+  newTag: 8d16a8b582d08dada1f1931caa07dd66bfdfba23
 - name: return-self-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/return-self-service
   newTag: 3595577af8e31dff4abd71e4390b54d4ff5962b4
