@@ -172,6 +172,11 @@ patches:
   target:
     kind: Deployment
     name: cs-invoice-sender-service
+- path: patches/cs-product-state-service.yaml
+  target:
+    kind: Deployment
+    name: cs-product-state-service
+
 commonLabels:
   domain: customer-svc
   env: test
