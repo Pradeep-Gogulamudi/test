@@ -1750,7 +1750,7 @@ spec:
   - web
   routes:
   - kind: Rule
-    match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/cs-product-state-service`)
+    match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/cs-product-state-service`)
     middlewares:
     - name: https-only
       namespace: default
@@ -1771,7 +1771,7 @@ spec:
   - websecure
   routes:
   - kind: Rule
-    match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/cs-product-state-service`)
+    match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/cs-product-state-service`)
     middlewares:
     - name: cs-product-state-service-vidaxl-net-rewrite
     - name: ipwhitelist
