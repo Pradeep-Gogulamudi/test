@@ -30,19 +30,19 @@ spec:
     eventName: esb-gui
   - name: gui-1-update
     eventSourceName: test-event-source
-    eventName: esb-1-gui
+    eventName: esb-gui-1
   - name: gui-2-update
     eventSourceName: test-event-source
-    eventName: esb-2-gui
+    eventName: esb-gui-2
   - name: gui-3-update
     eventSourceName: test-event-source
-    eventName: esb-3-gui
+    eventName: esb-gui-3
   - name: gui-4-update
     eventSourceName: test-event-source
-    eventName: esb-4-gui
+    eventName: esb-gui-4
   - name: gui-5-update
     eventSourceName: test-event-source
-    eventName: esb-5-gui
+    eventName: esb-gui-5
   - name: esb-1-update
     eventSourceName: test-event-source
     eventName: esb-1
