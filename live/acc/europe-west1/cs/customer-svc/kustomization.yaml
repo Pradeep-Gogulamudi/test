@@ -119,7 +119,7 @@ patches:
 - path: patches/cs-warranty-service.yaml
   target:
     kind: Deployment
-    name: cs-warranty-service    
+    name: cs-warranty-service
 - path: patches/picture-portal-service.yaml
   target:
     kind: Deployment
