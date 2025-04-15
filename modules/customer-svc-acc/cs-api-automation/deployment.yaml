@@ -28,7 +28,7 @@ spec:
         - name: NODE_ENV
           value: development
         - name: AUTH_API_COREA_SERVICE_API_KEY_ACC
-          value: emVuZGVzazo5YTZCWUxFdnAyOmNzLWNvcmVhLXNlcnZpY2U6dGVzdA==
+          value: "emVuZGVzazo5YTZCWUxFdnAyOmNzLWNvcmVhLXNlcnZpY2U6dGVzdA=="
         command: [ "sh", "-c", "npm run test-corea-service --detectOpenHandles && chmod 644 /app/results/test-report.html" ]
         resources:
           requests:
