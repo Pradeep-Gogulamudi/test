@@ -15,4 +15,4 @@ spec:
       volumes:
         - name: config
           secret:
-            secretName: cerebro-config
+            secretName: cerebro
