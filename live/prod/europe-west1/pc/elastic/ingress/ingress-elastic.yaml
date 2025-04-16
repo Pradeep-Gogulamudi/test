@@ -18,6 +18,17 @@ spec:
         - name: pc-elastic-es-http
           passHostHeader: true
           port: 9200
+    - kind: Rule
+      match: Host(`pc-services.vidaxl.org`) && PathPrefix(`/elastic`)
+      middlewares:
+        - name: https-only
+          namespace: default
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: pc-elastic-es-http
+          passHostHeader: true
+          port: 9200
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
@@ -30,6 +41,16 @@ spec:
   routes:
     - kind: Rule
       match: Host(`pc-services-cts.vidaxl.org`) && PathPrefix(`/elastic`)
+      middlewares:
+        - name: stripprefix-elastic
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: pc-elastic-es-http
+          passHostHeader: true
+          port: 9200
+    - kind: Rule
+      match: Host(`pc-services.vidaxl.org`) && PathPrefix(`/elastic`)
       middlewares:
         - name: stripprefix-elastic
         - name: ipwhitelist
@@ -56,6 +77,7 @@ spec:
     kind: ClusterIssuer
   commonName: pc-services-cts.vidaxl.org
   dnsNames:
+    - pc-services.vidaxl.org
     - pc-services-cts.vidaxl.org
 ---
 apiVersion: traefik.io/v1alpha1
