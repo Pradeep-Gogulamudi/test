@@ -184,6 +184,10 @@ patches:
   target:
     kind: Deployment
     name: cs-cooling-off-period-service
+- path: patches/zendesk-api-service.yaml
+  target:
+    kind: Deployment
+    name: zendesk-api-service
 
 commonLabels:
   domain: customer-svc
