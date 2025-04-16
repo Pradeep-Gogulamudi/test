@@ -25,7 +25,7 @@ resources:
 - auth-api-service
 - memo-api-service
 - tracking-service
-# - cs-api-automation
+- cs-api-automation
 - cs-documents-search-service
 - cs-documents-service
 - cs-elastic
@@ -44,7 +44,7 @@ resources:
 - cs-corea-service-cron
 - zendesk-search-app
 #  - ss-feedback-report-app
-- zendesk-admin-scripts
+# - zendesk-admin-scripts
 - cs-order-return-api-service
 - cs-order-refund-api-service
 - cs-order-cancellation-api-service

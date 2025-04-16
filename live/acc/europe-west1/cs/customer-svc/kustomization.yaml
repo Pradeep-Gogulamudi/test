@@ -200,6 +200,9 @@ images:
 - name: cs-convo-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-convo-service
   newTag: 6855a68bded02efc2fc760fbfadbf533c08e07db
+- name: cs-cooling-off-period-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-cooling-off-period-service
+  newTag: 26a2b1ee7cea3a9ddfb7d827eee17cc0df1ddd95
 - name: cs-corea-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-corea-service
   newTag: de9fdc9a0deaf8a59465fedff3c5d7d68218fca0
@@ -235,7 +238,7 @@ images:
   newTag: 8a2db26ec8ddf64bad243df846167779e70a106d
 - name: cs-product-state-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-product-state-service
-  newTag: 802e56f045fd3868a640e0f0eb961923f11e853c
+  newTag: df092cf9a3ddc180e05287c1003fa67d84f3f87a
 - name: cs-suggestions-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-suggestions-api-service
   newTag: 5e5ce0704296a958a70aed3fbedaa17d5e499789
@@ -244,7 +247,7 @@ images:
   newTag: c7e801a42d3b353b7d5ecc348b92a1fd1672a2bf
 - name: cs-warranty-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-warranty-service
-  newTag: 1a69227d6bbc72c61b9b5cf119746fa8797d2e1e
+  newTag: fd7114c8a9d13e0b39cda43899400dd0485cab12
 - name: elasticsearch-db-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/elasticsearch-db-service
   newTag: 6d77e47b078a0c40a3334adeb6ba94a4831160bc
@@ -256,7 +259,7 @@ images:
   newTag: v0.1
 - name: fps-order-sync-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/fps-order-sync-service
-  newTag: 1cb76a54fcded962d0f1eaa1476e76fabef99f4d
+  newTag: 29dee9a4a2ffa58b53f412767dcc484814db9766
 - name: gdpr-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/gdpr-service
   newTag: b1129bdfd26e8ebeede4c548ef5b9805235468ec
@@ -283,7 +286,7 @@ images:
   newTag: 65c5b229f203522b6a7e155fe48f0fb899dfc00c
 - name: order-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/order-service
-  newTag: dc1a9967d2a7dd06c7ab98b495f191c163dbbaf8
+  newTag: 2900fa9edb869f3857cdaf8747b386c9fab2a512
 - name: order-status-tracking-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/order-status-tracking-service
   newTag: cbdccddc58a332db3e636ddbf92a0a707ce84917

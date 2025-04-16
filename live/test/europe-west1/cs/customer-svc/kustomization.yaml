@@ -244,7 +244,7 @@ images:
   newTag: 8c88b5689a9cca91c91e4c419a2a76e13d8f3a9e
 - name: cs-warranty-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-warranty-service
-  newTag: 2f49dfa7a1935ce26217cfc095ef981353c80fcd
+  newTag: ff732f67ea572bc89913b3e69ff2f22677f4bcf0
 - name: elasticsearch-db-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/elasticsearch-db-service
   newTag: c50d7a61c54d774535606f8ec616abf4eede0286
@@ -256,7 +256,7 @@ images:
   newTag: v0.1
 - name: fps-order-sync-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/fps-order-sync-service
-  newTag: 510ce8101896bcb91115ce0a56e26329aa4df624
+  newTag: 4b8278d82b7042a368ff7e79acd79fdccef036cd
 - name: gce-proxy
   newName: gcr.io/cloudsql-docker/gce-proxy
   newTag: 1.18.0
@@ -286,7 +286,7 @@ images:
   newTag: 325a78588d0d375e8181ab4596385f017b7b1669
 - name: order-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/order-service
-  newTag: a9499482cc1912b641d8596bbe9aa8fc1c1820c1
+  newTag: b9f4a5d444c50a9fb44d2f7db7fc8c0e74d73dc1
 - name: order-status-tracking-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/order-status-tracking-service
   newTag: b870d1a6951438a784ca4732f7aebd0a865a0f87
