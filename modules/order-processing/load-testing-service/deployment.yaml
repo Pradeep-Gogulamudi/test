@@ -20,8 +20,8 @@ spec:
         - image: load-testing-service
           name: load-testing-service
           envFrom:
-          - configMapRef:
-              name: loadtesting-cm
+            - secretRef:
+                name: load-testing-service
           resources:
             requests:
               cpu: 150m
