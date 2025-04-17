@@ -19,42 +19,9 @@ spec:
       containers:
         - image: load-testing-service
           name: load-testing-service
-          volumeMounts:
-            - name: config
-              mountPath: "/opt/apps/load-testing-service/.env"
-              subPath: config
-            - name: server-ca
-              mountPath: /certs/server-ca.pem
-              subPath: server-ca.pem
-            - name: client-cert
-              mountPath: /certs/client-cert.pem
-              subPath: client-cert.pem
-            - name: client-key
-              mountPath: /certs/client-key.pem
-              subPath: client-key.pem
-
-      volumes:
-        - name: config
-          secret:
-            secretName: load-testing-service
-        - name: server-ca
-          secret:
-            secretName: cancellation-service
-            items:
-              - key: server-ca.pem
-                path: server-ca.pem
-        - name: client-cert
-          secret:
-            secretName: cancellation-service
-            items:
-              - key: client-cert.pem
-                path: client-cert.pem
-        - name: client-key
-          secret:
-            secretName: cancellation-service
-            items:
-              - key: client-key.pem
-                path: client-key.pem
+          envFrom:
+            - secretRef:
+                name: load-testing-service
           resources:
             requests:
               cpu: 150m
