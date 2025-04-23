@@ -92,10 +92,10 @@ commonLabels:
 images:
 - name: integration-amazon-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/integration-amazon-cron
-  newTag: test-90
+  newTag: test-91
 - name: integration-amazon-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/integration-amazon-fpm
-  newTag: test-90
+  newTag: test-91
 - name: integration-amazon-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/integration-amazon-web
-  newTag: test-90
+  newTag: test-91
