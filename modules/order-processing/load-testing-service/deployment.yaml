@@ -17,35 +17,43 @@ spec:
     spec:
       serviceAccountName: order-processing
       containers:
-        - image: load-testing-service
-          name: load-testing-service
-          envFrom:
-            - secretRef:
-                name: load-testing-service
-          resources:
-            requests:
-              cpu: 150m
-              memory: 256Mi
-            limits:
-              cpu: 0.5
-              memory: 1Gi
-          ports:
-            - containerPort: 80
-          livenessProbe:
-            exec:
-              command:
-                - echo
-                - test
-            initialDelaySeconds: 30
-            periodSeconds: 30
-            timeoutSeconds: 5
-          readinessProbe:
-            exec:
-              command:
-                - echo
-                - test
-            initialDelaySeconds: 15
-            periodSeconds: 30
-            timeoutSeconds: 5
+      - image: load-testing-service
+        name: load-testing-service
+        envFrom:
+        - secretRef:
+            name: load-testing-service
+        volumeMounts:
+        - name: config
+          mountPath: "/app/.env"
+          subPath: .env
+        resources:
+          requests:
+            cpu: 150m
+            memory: 256Mi
+          limits:
+            cpu: 0.5
+            memory: 1Gi
+        ports:
+        - containerPort: 80
+        livenessProbe:
+          exec:
+            command:
+            - echo
+            - test
+          initialDelaySeconds: 30
+          periodSeconds: 30
+          timeoutSeconds: 5
+        readinessProbe:
+          exec:
+            command:
+            - echo
+            - test
+          initialDelaySeconds: 15
+          periodSeconds: 30
+          timeoutSeconds: 5
+      volumes:
+      - name: config
+        secret:
+          secretName: load-testing-service
       nodeSelector:
         node_pool: esb
