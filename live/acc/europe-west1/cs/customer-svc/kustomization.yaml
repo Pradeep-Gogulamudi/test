@@ -236,7 +236,7 @@ images:
   newTag: 65890c93ff441939a887dc4d2a33acf25c281e25
 - name: cs-order-return-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-order-return-api-service
-  newTag: 7ecb1c032b34e67120a6d437e15e885d842e35bb
+  newTag: 756b48c15b9d00c63b77cdd21104b5944ee20cde
 - name: cs-pqs-portal
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-pqs-portal
   newTag: 8a2db26ec8ddf64bad243df846167779e70a106d
