@@ -1,0 +1,77 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels: &labels
+    domain: customer-svc
+    app: load-testing-service
+    tags.datadoghq.com/env: test
+    tags.datadoghq.com/service: load-testing-service
+    tags.datadoghq.com/version: 1.0.0
+  name: load-testing-service
+  namespace: customer-svc
+spec:
+  replicas: 1
+  selector:
+    matchLabels: *labels
+  template:
+    metadata:
+      labels: *labels
+    spec:
+      serviceAccountName: customer-svc
+      containers:
+      - image: load-testing-service
+        name: load-testing-service
+        env:
+        - name: NODE_ENV
+          valueFrom:
+            configMapKeyRef:
+              name: env-cm
+              key: NODE_ENV
+        - name: DD_ENV
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.labels['tags.datadoghq.com/env']
+        - name: DD_SERVICE
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.labels['tags.datadoghq.com/service']
+        - name: DD_VERSION
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.labels['tags.datadoghq.com/version']
+        - name: DD_AGENT_HOST
+          valueFrom:
+            fieldRef:
+              fieldPath: status.hostIP
+        resources:
+          requests:
+            cpu: 150m
+            memory: 256Mi
+          limits:
+            cpu: 0.5
+            memory: 1Gi
+        ports:
+        - containerPort: 80
+        livenessProbe:
+          exec:
+            command:
+            - echo
+            - test
+          initialDelaySeconds: 30
+          periodSeconds: 30
+          timeoutSeconds: 5
+        readinessProbe:
+          exec:
+            command:
+            - echo
+            - test
+          initialDelaySeconds: 15
+          periodSeconds: 30
+          timeoutSeconds: 5
+      nodeSelector:
+        domain: customer-svc
+      tolerations:
+      - key: "customer-svc"
+        operator: "Equal"
+        value: "true"
+        effect: "NoSchedule"

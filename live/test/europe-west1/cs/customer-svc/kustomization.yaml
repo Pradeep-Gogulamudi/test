@@ -188,6 +188,10 @@ patches:
   target:
     kind: Deployment
     name: zendesk-api-service
+- path: patches/load-testing-service.yaml
+  target:
+    kind: Deployment
+    name: load-testing-service
 
 commonLabels:
   domain: customer-svc
