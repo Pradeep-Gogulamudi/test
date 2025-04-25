@@ -188,10 +188,10 @@ patches:
   target:
     kind: Deployment
     name: zendesk-api-service
-- path: patches/load-testing-service.yaml
+- path: patches/cs-performance-automation.yaml
   target:
     kind: Deployment
-    name: load-testing-service
+    name: cs-performance-automation
 
 commonLabels:
   domain: customer-svc

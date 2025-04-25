@@ -3,11 +3,11 @@ kind: Deployment
 metadata:
   labels: &labels
     domain: customer-svc
-    app: load-testing-service
+    app: cs-performance-automation
     tags.datadoghq.com/env: test
-    tags.datadoghq.com/service: load-testing-service
+    tags.datadoghq.com/service: cs-performance-automation
     tags.datadoghq.com/version: 1.0.0
-  name: load-testing-service
+  name: cs-performance-automation
   namespace: customer-svc
 spec:
   replicas: 1
@@ -19,8 +19,8 @@ spec:
     spec:
       serviceAccountName: customer-svc
       containers:
-      - image: load-testing-service
-        name: load-testing-service
+      - image: cs-performance-automation
+        name: cs-performance-automation
         env:
         - name: NODE_ENV
           valueFrom:
