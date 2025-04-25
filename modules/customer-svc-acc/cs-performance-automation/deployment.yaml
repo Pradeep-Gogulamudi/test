@@ -4,7 +4,7 @@ metadata:
   labels: &labels
     domain: customer-svc
     app: cs-performance-automation
-    tags.datadoghq.com/env: test
+    tags.datadoghq.com/env: acc
     tags.datadoghq.com/service: cs-performance-automation
     tags.datadoghq.com/version: 1.0.0
   name: cs-performance-automation
