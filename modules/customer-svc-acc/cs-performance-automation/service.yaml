@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    domain: customer-svc
+    app: cs-performance-automation
+  name: cs-performance-automation
+  namespace: customer-svc
+spec:
+  type: NodePort
+  ports:
+  - name: cs-performance-automation
+    port: 80
+    targetPort: 3000
+  selector:
+    domain: customer-svc
+    app: cs-performance-automation
