@@ -47,21 +47,21 @@ spec:
       - name: config
         secret:
           secretName: memo-api-service
-        - name: server-ca
-          secret:
-            secretName: memo-api-service
-            items:
-            - key: server-ca.pem
-              path: server-ca.pem
-        - name: client-cert
-          secret:
-            secretName: memo-api-service
-            items:
-            - key: client-cert.pem
-              path: client-cert.pem
-        - name: client-key
-          secret:
-            secretName: memo-api-service
-            items:
-            - key: client-key.pem
-              path: client-key.pem
+      - name: server-ca
+        secret:
+          secretName: memo-api-service
+          items:
+          - key: server-ca.pem
+            path: server-ca.pem
+      - name: client-cert
+        secret:
+          secretName: memo-api-service
+          items:
+          - key: client-cert.pem
+            path: client-cert.pem
+      - name: client-key
+        secret:
+          secretName: memo-api-service
+          items:
+          - key: client-key.pem
+            path: client-key.pem
