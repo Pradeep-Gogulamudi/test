@@ -52,22 +52,22 @@ spec:
             memory: 1Gi
         ports:
         - containerPort: 80
-        livenessProbe:
-          exec:
-            command:
-            - echo
-            - test
-          initialDelaySeconds: 30
-          periodSeconds: 30
-          timeoutSeconds: 5
-        readinessProbe:
-          exec:
-            command:
-            - echo
-            - test
-          initialDelaySeconds: 15
-          periodSeconds: 30
-          timeoutSeconds: 5
+        # livenessProbe:
+        #   exec:
+        #     command:
+        #     - echo
+        #     - test
+        #   initialDelaySeconds: 30
+        #   periodSeconds: 30
+        #   timeoutSeconds: 5
+        # readinessProbe:
+        #   exec:
+        #     command:
+        #     - echo
+        #     - test
+        #   initialDelaySeconds: 15
+        #   periodSeconds: 30
+        #   timeoutSeconds: 5
       nodeSelector:
         domain: customer-svc
       tolerations:
