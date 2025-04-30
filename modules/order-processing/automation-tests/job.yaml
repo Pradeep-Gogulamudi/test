@@ -34,8 +34,8 @@ spec:
           #     echo "Running Playwright tests...";
           #     npx playwright test --reporter=line,allure-playwright ./tests/services/Mailing.spec.js;
           envFrom:
-            - configMapRef:
-                name: automation-tests-cm
+            - secretRef:
+                name: automation-testing-services
           env:
             - name: ACC_DB_PASSWORD
               valueFrom:
