@@ -48,6 +48,9 @@ spec:
                   name: esb
                   key: DB_USER
           volumeMounts:
+            - name: config
+              mountPath: "/app/.env"
+              subPath: config
             - name: server-ca
               mountPath: /certs/server-ca.pem
               subPath: server-ca.pem
@@ -60,6 +63,9 @@ spec:
             - name: allure-results
               mountPath: /app/allure-results
       volumes:
+        - name: config
+          secret:
+            secretName: automation-testing-services
         - name: server-ca
           secret:
             secretName: cancellation-service
