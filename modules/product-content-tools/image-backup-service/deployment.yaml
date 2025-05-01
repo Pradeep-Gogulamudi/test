@@ -12,6 +12,16 @@ spec:
       labels:
         app: image-backup-service
     spec:
+      initContainers:
+        - name: download-csv
+          image: curlimages/curl:latest
+          command:
+            - sh
+            - -c
+            - "curl -L -o /data/nid-sku-mapping.csv https://pc-esb.vidaxl.org/filemanager/download/productsuppublic/nid-sku-mapping.csv"
+          volumeMounts:
+            - name: csv-volume
+              mountPath: /data
       containers:
         - name: image-backup-service
           image: image-backup-service
@@ -25,9 +35,14 @@ spec:
           volumeMounts:
             - name: images-volume
               mountPath: /app/images
+            - name: csv-volume
+              mountPath: /app/data
       volumes:
         - name: images-volume
           persistentVolumeClaim:
             claimName: imagesfilestore
+        - name: csv-volume
+          emptyDir: {}
+
       nodeSelector:
         node_pool: product-content-default
