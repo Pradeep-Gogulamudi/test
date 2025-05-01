@@ -55,8 +55,8 @@ metadata:
   name: image-backup-service-rewrite
 spec:
   replacePathRegex:
-    regex: ^/image-backup-service/(.*)
-    replacement: /image-backup-service/$1
+    regex: ^/image-backup-service(/.*)
+    replacement: $1
 ---
 apiVersion: traefik.io/v1alpha1
 kind: Middleware
