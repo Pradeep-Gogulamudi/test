@@ -1,13 +1,13 @@
 apiVersion: v1
 kind: PersistentVolume
 metadata:
-  name: productimagesbackup
+  name: imagesfilestore
 spec:
   storageClassName: ""
   capacity:
     storage: 14.5Ti
   accessModes:
-    - ReadWriteMany
+    - ReadOnlyMany
   persistentVolumeReclaimPolicy: Retain
   volumeMode: Filesystem
   nfs:
@@ -17,12 +17,12 @@ spec:
 kind: PersistentVolumeClaim
 apiVersion: v1
 metadata:
-  name: productimagesbackup
+  name: imagesfilestore
 spec:
   accessModes:
-    - ReadWriteMany
+    - ReadOnlyMany
   storageClassName: ""
-  volumeName: productimagesbackup
+  volumeName: imagesfilestore
   resources:
     requests:
       storage: 1Ti

@@ -15,10 +15,19 @@ spec:
       containers:
         - name: image-backup-service
           image: image-backup-service
+          imagePullPolicy: IfNotPresent
+          resources:
+            requests:
+              cpu: 150m
+              memory: 256Mi
+          ports:
+            - containerPort: 3000
           volumeMounts:
             - name: images-volume
-              mountPath: /images
+              mountPath: /app/images
       volumes:
         - name: images-volume
           persistentVolumeClaim:
             claimName: imagesfilestore
+      nodeSelector:
+        node_pool: product-content-default
