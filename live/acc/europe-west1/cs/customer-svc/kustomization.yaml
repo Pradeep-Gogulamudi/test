@@ -207,7 +207,7 @@ images:
   newTag: 9e47fd5474eb0f6db68ed20e27c0e2ec11af0348
 - name: cs-convo-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-convo-service
-  newTag: 959c6a13941217989c923248dfb92ce170b81f9e
+  newTag: 7fdb9644e43c9fa6bcd29120eb3cd3e1edace39d
 - name: cs-cooling-off-period-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-cooling-off-period-service
   newTag: 46c62ae64b23a898c906f12621ba6b6ce3f112e7
