@@ -138,7 +138,7 @@ images:
   newTag: test-140
 - name: esb
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-op
-  newTag: test-440-e9d635bca1c9cf711492ddc8e025475aa622febb
+  newTag: test-442-a00979fcdd5cfa10bd40a2f9f1f3576db7d7025f
 - name: esb-data-scrambler
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-data-scrambler
   newTag: main-16
