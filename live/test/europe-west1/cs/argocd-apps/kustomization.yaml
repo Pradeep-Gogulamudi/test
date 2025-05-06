@@ -3,24 +3,26 @@ kind: Kustomization
 nameSuffix: -test-cs-eu1
 
 resources:
-  - cluster.yaml
-  - traefik.yaml
-  - cert-manager.yaml
-  - customer-svc.yaml
-  - couchbase.yaml
-  - eso-secrets.yaml
-  - datadog.yaml
-  - redis.yaml
-  - redis-auth.yaml
+- cluster.yaml
+- traefik.yaml
+- cert-manager.yaml
+- customer-svc.yaml
+- couchbase.yaml
+- eso-secrets.yaml
+- datadog.yaml
+- redis.yaml
+- redis-auth.yaml
+- grafana.yaml
+- prometheus.yaml
 
 patches:
-  - target:
-      kind: Application
-    path: app-patch.yaml
-  - target:
-      kind: Application
-      labelSelector: domain=customer-svc
-    path: cs-app-patch.yaml
+- target:
+    kind: Application
+  path: app-patch.yaml
+- target:
+    kind: Application
+    labelSelector: domain=customer-svc
+  path: cs-app-patch.yaml
 
 commonLabels:
   cluster: cs
