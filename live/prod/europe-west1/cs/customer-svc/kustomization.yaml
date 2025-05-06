@@ -123,7 +123,7 @@ patches:
 - path: patches/cs-pqs-portal.yaml
   target:
     kind: Deployment
-    name: cs-pqs-portal
+    name: pqs-portal
 - path: patches/cs-suggestions-api-service.yaml
   target:
     kind: Deployment
@@ -159,7 +159,7 @@ patches:
 - path: patches/cs-pqs-portal-archive.yaml
   target:
     kind: Deployment
-    name: cs-pqs-portal-archive
+    name: pqs-portal-archive
 - path: patches/quality-pictures-service-archive.yaml
   target:
     kind: Deployment
