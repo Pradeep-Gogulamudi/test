@@ -17,7 +17,6 @@ spec:
     - name: grafana
       passHostHeader: true
       port: 3000
-  tls:
     secretName: customer-services-vidaxl-net-cert
     options:
       name: tls13
