@@ -9,10 +9,9 @@ spec:
       template:
         spec:
           containers:
-            - name: monthly-amazon-orders-na
-              image: integration-amazon-cron
-              resources:
-                requests:
-                  cpu: 50m
-                  memory: 256Mi
-
+          - name: monthly-amazon-orders-na
+            image: integration-amazon-cron
+            resources:
+              requests:
+                cpu: 50m
+                memory: 256Mi
