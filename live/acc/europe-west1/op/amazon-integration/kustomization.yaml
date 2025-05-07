@@ -23,6 +23,14 @@ patches:
   target:
     kind: CronJob
     name: amazon-monthly-orders-na
+- path: patches/crons/process-orders.yaml
+  target:
+    kind: CronJob
+    name: amazon-process-orders
+- path: patches/crons/process-cancellations.yaml
+  target:
+    kind: CronJob
+    name: process-cancellations
 
 commonLabels:
   domain: order-processing
