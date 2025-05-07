@@ -4,7 +4,7 @@ metadata:
   name: not-important
 spec:
   concurrencyPolicy: Forbid
-  schedule: "*/1 * * * *"
+  schedule: "0 0 1 1 *"
   jobTemplate:
     spec:
       template:
