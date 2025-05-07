@@ -3,15 +3,15 @@ kind: CronJob
 metadata:
   name: not-important
 spec:
-  schedule: "0 0 1 1 *"
+  schedule: "*/1 * * * *"
   jobTemplate:
     spec:
       template:
         spec:
           containers:
-            - name: amazon-process-orders
-              command: [ "php", "artisan", "amz:process-orders"]
-              resources:
-                requests:
-                  cpu: 50m
-                  memory: 256Mi
+          - name: amazon-process-orders
+            command: [ "php", "artisan", "amz:process-orders" ]
+            resources:
+              requests:
+                cpu: 50m
+                memory: 256Mi
