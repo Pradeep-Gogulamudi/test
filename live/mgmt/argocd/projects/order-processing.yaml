@@ -15,7 +15,7 @@ spec:
   # Only permit applications to deploy to the namespace
   destinations:
     - namespace: order-processing
-      server: https://34.78.98.61
+      server: https://104.199.83.35
     - namespace: order-processing
       server: https://34.77.227.197
     - namespace: order-processing
