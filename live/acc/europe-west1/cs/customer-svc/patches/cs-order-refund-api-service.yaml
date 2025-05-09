@@ -30,8 +30,6 @@ spec:
           valueFrom:
             fieldRef:
               fieldPath: status.hostIP
-        - name: DD_LOGS_ENABLED
-          value: "true"
         securityContext:
           runAsUser: 0
           runAsGroup: 0
