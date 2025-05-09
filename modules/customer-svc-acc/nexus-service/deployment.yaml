@@ -51,7 +51,7 @@ spec:
             fieldRef:
               fieldPath: status.hostIP
         - name: DD_LOGS_ENABLED
-          value: true
+          value: "true"
         livenessProbe:
           httpGet:
             port: 3000
