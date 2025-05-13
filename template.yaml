@@ -1,0 +1,105 @@
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: salesoffice-service
+    domain: order-processing
+  name: salesoffice-service
+  namespace: order-processing
+spec:
+  ports:
+  - name: salesoffice-service
+    port: 80
+    targetPort: 80
+  selector:
+    app: salesoffice-service
+    domain: order-processing
+  type: NodePort
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: salesoffice-service
+    domain: order-processing
+    tags.datadoghq.com/service: salesoffice-service
+  name: salesoffice-service
+  namespace: order-processing
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: salesoffice-service
+      domain: order-processing
+      tags.datadoghq.com/service: salesoffice-service
+  template:
+    metadata:
+      labels:
+        app: salesoffice-service
+        domain: order-processing
+        tags.datadoghq.com/service: salesoffice-service
+    spec:
+      containers:
+      - image: salesoffice-service-fpm
+        name: salesoffice-service-fpm
+        ports:
+        - containerPort: 9000
+        resources:
+          limits:
+            cpu: 0.5
+            memory: 1Gi
+          requests:
+            cpu: 150m
+            memory: 256Mi
+        volumeMounts:
+        - mountPath: /opt/apps/salesoffice-service/.env
+          name: config
+          subPath: config
+        - mountPath: /certs/server-ca.pem
+          name: server-ca
+          subPath: server-ca.pem
+        - mountPath: /certs/client-cert.pem
+          name: client-cert
+          subPath: client-cert.pem
+        - mountPath: /certs/client-key.pem
+          name: client-key
+          subPath: client-key.pem
+      - env:
+        - name: FPM_HOST
+          value: 127.0.0.1:9000
+        image: salesoffice-service-web
+        name: salesoffice-service-web
+        ports:
+        - containerPort: 80
+        resources:
+          limits:
+            cpu: 0.5
+            memory: 1Gi
+          requests:
+            cpu: 150m
+            memory: 256Mi
+      nodeSelector:
+        node_pool: esb
+      serviceAccountName: order-processing
+      volumes:
+      - name: config
+        secret:
+          secretName: salesoffice-service
+      - name: server-ca
+        secret:
+          items:
+          - key: server-ca.pem
+            path: server-ca.pem
+          secretName: cancellation-service
+      - name: client-cert
+        secret:
+          items:
+          - key: client-cert.pem
+            path: client-cert.pem
+          secretName: cancellation-service
+      - name: client-key
+        secret:
+          items:
+          - key: client-key.pem
+            path: client-key.pem
+          secretName: cancellation-service
