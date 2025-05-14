@@ -32,8 +32,8 @@ spec:
                   fieldPath: status.hostIP
           volumeMounts:
             - name: config
-              mountPath: "/app/.env"
-              subPath: .env
+              mountPath: "/app/environments/configs/prod.js"
+              subPath: prod.js
       volumes:
         - name: config
           secret:
