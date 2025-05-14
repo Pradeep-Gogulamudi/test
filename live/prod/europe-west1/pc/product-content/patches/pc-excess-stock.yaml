@@ -13,4 +13,4 @@ spec:
                 - name: STOCK_URL
                   value: "http://esb-connector.product-content.svc.cluster.local/connector/stockupdate/excess-stock"
                 - name: STOCK_FILE
-                  value: "prod-additional-stock.csv"
+                  value: "Additional_stock.csv"
