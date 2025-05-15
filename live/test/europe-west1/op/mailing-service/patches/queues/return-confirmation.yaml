@@ -3,9 +3,9 @@ kind: Deployment
 metadata:
   labels: &labels
     domain: order-processing
-    app: mailing-return-confirmation
-    tags.datadoghq.com/service: "mailing-return-confirmation"
-  name: mailing-return-confirmation
+    app: mailing-return-notification
+    tags.datadoghq.com/service: "mailing-return-notification"
+  name: mailing-return-notification
   namespace: mailing-service
 spec:
   replicas: 1
@@ -18,8 +18,8 @@ spec:
       serviceAccountName: mailing-service
       containers:
         - image: mailing-service-cron
-          name: mailing-return-confirmation
-          command: ["php", "artisan", "queue:work", "--queue=return-confirmation"]
+          name: mailing-return-notification
+          command: ["php", "artisan", "queue:work", "--queue=return-notification"]
           env:
             - name: LOGFORMAT
               value: json
