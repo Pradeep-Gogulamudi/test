@@ -22,7 +22,7 @@ spec:
         command: ["/bin/bash"]
         args:
         - "-c"
-        - "source .env && export $(cut -d= -f1 .env) && node service.js"
+        - "set -a && source .env && set +a && node service.js"
         envFrom:
         - secretRef:
             name: load-testing-service
