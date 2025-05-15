@@ -19,6 +19,10 @@ spec:
       containers:
       - image: load-testing-service
         name: load-testing-service
+        command: ["/bin/bash"]
+        args:
+        - "-c"
+        - "source .env && export $(cut -d= -f1 .env) && node service.js"
         envFrom:
         - secretRef:
             name: load-testing-service
