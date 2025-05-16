@@ -17,123 +17,109 @@ spec:
     spec:
       serviceAccountName: order-processing
       containers:
-        - image: process-management-service-web
-          name: process-management-service-web
-          env:
-            - name: FPM_HOST
-              value: 127.0.0.1:9000
-          resources:
-            requests:
-              cpu: 150m
-              memory: 256Mi
-            limits:
-              cpu: 0.5
-              memory: 1Gi
-          ports:
-            - containerPort: 80
-          # livenessProbe:
-          #   httpGet:
-          #     port: 80
-          #     path: /api/healthcheck
-          #   initialDelaySeconds: 30
-          #   periodSeconds: 30
-          #   timeoutSeconds: 5
-          # readinessProbe:
-          #   httpGet:
-          #     port: 80
-          #     path: /api/healthcheck
-          #   initialDelaySeconds: 15
-          #   periodSeconds: 30
-          #   timeoutSeconds: 5
-        - image: process-management-service-fpm
-          name: process-management-service-fpm
-          env:
-            - name: LOGFORMAT
-              value: json
-          resources:
-            requests:
-              cpu: 150m
-              memory: 256Mi
-            limits:
-              cpu: 0.5
-              memory: 1Gi
-          volumeMounts:
-            - name: config
-              mountPath: "/opt/apps/process-management-service/.env"
-              subPath: config
-            - name: server-ca
-              mountPath: /certs/server-ca.pem
-              subPath: server-ca.pem
-            - name: client-cert
-              mountPath: /certs/client-cert.pem
-              subPath: client-cert.pem
-            - name: client-key
-              mountPath: /certs/client-key.pem
-              subPath: client-key.pem
-          ports:
-            - containerPort: 9000
-      initContainers:
-        - image: process-management-service-fpm
-          name: process-management-service-migrations
-          command: ["php", "artisan", "migrate"]
-          env:
-            - name: LOGFORMAT
-              value: json
-          resources:
-            requests:
-              cpu: 150m
-              memory: 256Mi
-            limits:
-              cpu: 0.5
-              memory: 1Gi
-          volumeMounts:
-            - name: config
-              mountPath: "/opt/apps/process-management-service/.env"
-              subPath: config
-            - name: server-ca
-              mountPath: /certs/server-ca.pem
-              subPath: server-ca.pem
-            - name: client-cert
-              mountPath: /certs/client-cert.pem
-              subPath: client-cert.pem
-            - name: client-key
-              mountPath: /certs/client-key.pem
-              subPath: client-key.pem
-      volumes:
+      - image: process-management-service-web
+        name: process-management-service-web
+        env:
+        - name: FPM_HOST
+          value: 127.0.0.1:9000
+        resources:
+          requests:
+            cpu: 150m
+            memory: 256Mi
+          limits:
+            cpu: 0.5
+            memory: 1Gi
+        ports:
+        - containerPort: 80
+        livenessProbe:
+          httpGet:
+            port: 80
+            path: /api/healthcheck
+          initialDelaySeconds: 30
+          periodSeconds: 30
+          timeoutSeconds: 5
+        readinessProbe:
+          httpGet:
+            port: 80
+            path: /api/healthcheck
+          initialDelaySeconds: 15
+          periodSeconds: 30
+          timeoutSeconds: 5
+      - image: process-management-service-fpm
+        name: process-management-service-fpm
+        env:
+        - name: LOGFORMAT
+          value: json
+        resources:
+          requests:
+            cpu: 150m
+            memory: 256Mi
+          limits:
+            cpu: 0.5
+            memory: 1Gi
+        volumeMounts:
         - name: config
-          secret:
-            secretName: process-management-service
+          mountPath: "/opt/apps/process-management-service/.env"
+          subPath: config
         - name: server-ca
-          secret:
-            secretName: process-management-service
-            items:
-              - key: server-ca.pem
-                path: server-ca.pem
+          mountPath: /certs/server-ca.pem
+          subPath: server-ca.pem
         - name: client-cert
-          secret:
-            secretName: process-management-service
-            items:
-              - key: client-cert.pem
-                path: client-cert.pem
+          mountPath: /certs/client-cert.pem
+          subPath: client-cert.pem
         - name: client-key
-          secret:
-            secretName: process-management-service
-            items:
-              - key: client-key.pem
-                path: client-key.pem
-      #          livenessProbe:
-      #            httpGet:
-      #              port: 3000
-      #              path: /v1/status
-      #            initialDelaySeconds: 30
-      #            periodSeconds: 30
-      #            timeoutSeconds: 5
-      #          readinessProbe:
-      #            httpGet:
-      #              port: 3000
-      #              path: /v1/status
-      #            initialDelaySeconds: 15
-      #            periodSeconds: 30
-      #            timeoutSeconds: 5
+          mountPath: /certs/client-key.pem
+          subPath: client-key.pem
+        ports:
+        - containerPort: 9000
+      initContainers:
+      - image: process-management-service-fpm
+        name: process-management-service-migrations
+        command: [ "php", "artisan", "migrate" ]
+        env:
+        - name: LOGFORMAT
+          value: json
+        resources:
+          requests:
+            cpu: 150m
+            memory: 256Mi
+          limits:
+            cpu: 0.5
+            memory: 1Gi
+        volumeMounts:
+        - name: config
+          mountPath: "/opt/apps/process-management-service/.env"
+          subPath: config
+        - name: server-ca
+          mountPath: /certs/server-ca.pem
+          subPath: server-ca.pem
+        - name: client-cert
+          mountPath: /certs/client-cert.pem
+          subPath: client-cert.pem
+        - name: client-key
+          mountPath: /certs/client-key.pem
+          subPath: client-key.pem
+      volumes:
+      - name: config
+        secret:
+          secretName: process-management-service
+      - name: server-ca
+        secret:
+          secretName: process-management-service
+          items:
+          - key: server-ca.pem
+            path: server-ca.pem
+      - name: client-cert
+        secret:
+          secretName: process-management-service
+          items:
+          - key: client-cert.pem
+            path: client-cert.pem
+      - name: client-key
+        secret:
+          secretName: process-management-service
+          items:
+          - key: client-key.pem
+            path: client-key.pem
       nodeSelector:
         node_pool: esb
