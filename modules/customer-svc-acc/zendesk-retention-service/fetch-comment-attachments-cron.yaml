@@ -5,6 +5,7 @@ metadata:
   namespace: customer-svc
 spec:
   schedule: "*/2 * * * *"
+  concurrencyPolicy: Forbid  # To prevent new job runs if the previous one is still running  
   jobTemplate:
     spec:
       template:
