@@ -10,6 +10,11 @@ spec:
     spec:
       template:
         spec:
+          tolerations:
+            - key: "customer-svc"
+              operator: "Equal"
+              value: "true"
+              effect: "NoSchedule"        
           volumes:
             - name: config
               secret:
