@@ -794,7 +794,7 @@ spec:
   data:
     - secretKey: config
       remoteRef:
-        key: edifact-service
+        key: edifact-service-config
 ---
 # Source: template-service/templates/ingress.yaml
 apiVersion: traefik.io/v1alpha1
