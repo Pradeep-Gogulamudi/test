@@ -1,0 +1,60 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Sensor
+metadata:
+  name: deployment-notification-sensor
+  namespace: argo-events
+spec:
+  template:
+    serviceAccountName: argo-events-sa
+  dependencies:
+  - name: cs-convo-service-update
+    eventSourceName: test-event-source
+    eventName: cs-convo-service
+
+  triggers:
+  - template:
+      name: trigger-teams-cs-convo-service-pod
+      conditions: "cs-convo-service-update"
+      k8s:
+        operation: create
+        source:
+          resource:
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              generateName: teams-notify-cs-convo-service-
+              namespace: default
+            spec:
+              restartPolicy: Never
+              containers:
+              - name: notifier
+                image: curlimages/curl:latest
+                command: [ "/bin/sh", "-c" ]
+                args:
+                - >
+                  curl -X POST -H "Content-Type: application/json" -d '{
+                        "@type": "MessageCard",
+                        "@context": "http://schema.org/extensions",
+                        "themeColor": "0078D4",
+                        "summary": "Deployment Notification",
+                        "sections": [
+                          {
+                            "activityTitle": "**Deployment Updated**",
+                            "facts": [
+                              {
+                                "name": "Deployment Name",
+                                "value": "cs-convo-service"
+                              },
+                              {
+                                "name": "Updated At",
+                                "value": "`{{ .Input.body.metadata.creationTimestamp }}`"
+                              }
+                            ],
+                            "markdown": true
+                          },
+                          {
+                            "text": "🚀 cs-convo-service has been successfully updated in TEST. Please check the logs for any potential issues.",
+                            "markdown": true
+                          }
+                        ],
+                      }' "https://prod-18.westeurope.logic.azure.com:443/workflows/3e9c64aebe9f46d28013b71732332d18/triggers/manual/paths/invoke?api-version=2016-06-01&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=qEJCqHCq-YJDiiXIK5JIVbs9u-Id9zV5NxwQG_kmzks"
