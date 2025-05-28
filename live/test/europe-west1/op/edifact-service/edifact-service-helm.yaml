@@ -9,7 +9,7 @@ metadata:
   name: edifact-service
   namespace: order-processing
 spec:
-  type: NodePort
+  type: ClusterIP
   ports:
     - name: edifact-service
       port: 80
