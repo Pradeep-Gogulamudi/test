@@ -47,7 +47,7 @@ spec:
                               },
                               {
                                 "name": "Updated At",
-                                "value": "`{{ .Input.body.metadata.creationTimestamp }}`"
+                                "value": "{{ default \"N/A\" .Input.body.metadata.creationTimestamp }}"
                               }
                             ],
                             "markdown": true
