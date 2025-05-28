@@ -29,35 +29,38 @@ spec:
               containers:
               - name: notifier
                 image: curlimages/curl:latest
+                env:
+                - name: TIMESTAMP
+                  value: ""
                 command: [ "/bin/sh", "-c" ]
                 args:
-                - >
-                  curl -X POST -H "Content-Type: application/json" -d '{
-                        "@type": "MessageCard",
-                        "@context": "http://schema.org/extensions",
-                        "themeColor": "0078D4",
-                        "summary": "Deployment Notification",
-                        "sections": [
+                - |
+                  curl -X POST -H "Content-Type: application/json" -d "{
+                    \"@type\": \"MessageCard\",
+                    \"@context\": \"http://schema.org/extensions\",
+                    \"themeColor\": \"0078D4\",
+                    \"summary\": \"Deployment Notification\",
+                    \"sections\": [
+                      {
+                        \"activityTitle\": \"**Deployment Updated**\",
+                        \"facts\": [
                           {
-                            "activityTitle": "**Deployment Updated**",
-                            "facts": [
-                              {
-                                "name": "Deployment Name",
-                                "value": "cs-convo-service"
-                              },
-                              {
-                                "name": "Updated At",
-                                "value": "{{inputs.parameters.timestamp}}"
-                              }
-                            ],
-                            "markdown": true
+                            \"name\": \"Deployment Name\",
+                            \"value\": \"cs-convo-service\"
                           },
                           {
-                            "text": "🚀 cs-convo-service has been successfully updated in TEST. Please check the logs for any potential issues.",
-                            "markdown": true
+                            \"name\": \"Updated At\",
+                            \"value\": \"${TIMESTAMP}\"
                           }
                         ],
-                      }' "https://vidaxl.webhook.office.com/webhookb2/e072d457-0b5b-45fa-b182-73fab86fac66@6feff241-ea3f-45be-baf7-bf752c5b8ec8/IncomingWebhook/46e84d3b53f340e9bedd044bbade050c/ae2fed27-af32-42c7-802d-e2350f9cc09d/V2rJBws8nUuq8eeDPacbv-aYJAY6dWIQKGwCMpPWsxark1"
+                        \"markdown\": true
+                      },
+                      {
+                        \"text\": \"🚀 cs-convo-service has been successfully updated in TEST. Please check the logs for any potential issues.\",
+                        \"markdown\": true
+                      }
+                    ]
+                  }" "https://vidaxl.webhook.office.com/webhookb2/e072d457-0b5b-45fa-b182-73fab86fac66@6feff241-ea3f-45be-baf7-bf752c5b8ec8/IncomingWebhook/46e84d3b53f340e9bedd044bbade050c/ae2fed27-af32-42c7-802d-e2350f9cc09d/V2rJBws8nUuq8eeDPacbv-aYJAY6dWIQKGwCMpPWsxark1"
         parameters:
         - src:
             dependencyName: cs-convo-service-update
