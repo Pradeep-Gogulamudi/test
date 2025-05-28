@@ -17,6 +17,11 @@ spec:
       conditions: "cs-convo-service-update"
       k8s:
         operation: create
+        parameters:
+          - src:
+              dependencyName: cs-convo-service-update
+              dataKey: body.metadata.creationTimestamp
+            dest: spec.containers.0.env.0.value
         source:
           resource:
             apiVersion: v1
