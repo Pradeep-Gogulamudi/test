@@ -18,10 +18,10 @@ spec:
       k8s:
         operation: create
         parameters:
-          - src:
-              dependencyName: cs-convo-service-update
-              dataKey: body.metadata.creationTimestamp
-            dest: spec.containers.0.env.0.value
+        - src:
+            dependencyName: cs-convo-service-update
+            dataKey: body.metadata.creationTimestamp
+          dest: spec.containers.0.env.0.value
         source:
           resource:
             apiVersion: v1
@@ -66,9 +66,3 @@ spec:
                       }
                     ]
                   }" "https://vidaxl.webhook.office.com/webhookb2/e072d457-0b5b-45fa-b182-73fab86fac66@6feff241-ea3f-45be-baf7-bf752c5b8ec8/IncomingWebhook/46e84d3b53f340e9bedd044bbade050c/ae2fed27-af32-42c7-802d-e2350f9cc09d/V2rJBws8nUuq8eeDPacbv-aYJAY6dWIQKGwCMpPWsxark1"
-        parameters:
-        - src:
-            dependencyName: cs-convo-service-update
-            dataKey: body.metadata.creationTimestamp
-          dest: spec.containers.0.args.0
-          operation: append
