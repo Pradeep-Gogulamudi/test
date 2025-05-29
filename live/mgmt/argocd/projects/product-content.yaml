@@ -48,10 +48,6 @@ spec:
     - group: ""
       kind: PersistentVolume
 
-  # Enables namespace orphaned resource monitoring.
-  orphanedResources:
-    warn: false
-
   roles:
     # A role which provides read-only access to all applications in the project
     - name: product-content-viewer
