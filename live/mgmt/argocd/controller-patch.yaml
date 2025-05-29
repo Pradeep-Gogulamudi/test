@@ -1,16 +1,15 @@
-# # Remove the CPU limit for the ArgoCD application controller for testing purposes.
-# apiVersion: apps/v1
-# kind: StatefulSet
-# metadata:
-#   name: not-important
-# spec:
-#   template:
-#     spec:
-#       containers:
-#         - name: argocd-application-controller
-#           resources:
-#             limits:
-#               cpu: 3
-#             requests:
-#               cpu: 2
-#               memory: "2Gi"
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: not-important
+spec:
+  template:
+    spec:
+      containers:
+        - name: argocd-application-controller
+          resources:
+            limits:
+              cpu: 3
+            requests:
+              cpu: 2
+              memory: "2Gi"
