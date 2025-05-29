@@ -9,7 +9,7 @@ spec:
         - name: argocd-application-controller
           resources:
             limits:
-              cpu: 3
+              cpu: 6
             requests:
-              cpu: 2
-              memory: "2Gi"
+              cpu: 4
+              memory: "4Gi"
