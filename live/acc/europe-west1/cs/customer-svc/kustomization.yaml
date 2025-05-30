@@ -192,6 +192,10 @@ patches:
   target:
     kind: Deployment
     name: cs-performance-automation
+- path: patches/cs-user-service.yaml
+  target:
+    kind: Deployment
+    name: cs-user-service
 
 commonLabels:
   domain: customer-svc
