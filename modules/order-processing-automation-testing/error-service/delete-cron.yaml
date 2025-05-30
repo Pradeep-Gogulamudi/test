@@ -15,12 +15,12 @@ spec:
             command: [ "php", "artisan", "errors:delete-expired" ]
             imagePullPolicy: Always
             resources:
-            requests:
-              cpu: 50m
-              memory: 256Mi
-            limits:
-              cpu: 500m
-              memory: 1Gi
+              requests:
+                cpu: 50m
+                memory: 256Mi
+              limits:
+                cpu: 500m
+                memory: 1Gi
             volumeMounts:
             - name: server-ca
               mountPath: /certs/server-ca.pem
