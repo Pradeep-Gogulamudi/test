@@ -28,6 +28,10 @@ spec:
     - group: "rbac.authorization.k8s.io"
       kind: "*"
 
+  # Enables namespace orphaned resource monitoring.
+  orphanedResources:
+    warn: false
+
   roles:
     # A role which provides read-only access to all applications in the project
     - name: ws-tooling-viewer
