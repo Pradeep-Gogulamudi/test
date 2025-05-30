@@ -6,21 +6,21 @@ metadata:
   namespace: order-processing
 spec:
   entryPoints:
-    - websecure
+  - websecure
   routes:
-    - kind: Rule
-      match: Host(`op-services-acc.vidaxl.org`) && PathPrefix(`/allure-docker-service`)
-      middlewares:
-        - name: ipwhitelist
-          namespace: default
-      namespace: order-processing
-      services:
-        - name: allure-service
-          passHostHeader: true
-          port: 80
-      secretName: op-services-cert
-      options:
-        name: tls13
+  - kind: Rule
+    match: Host(`op-services-acc.vidaxl.org`) && PathPrefix(`/allure-docker-service`)
+    middlewares:
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: allure-service
+      passHostHeader: true
+      port: 80
+  tls:
+    secretName: op-services-cert
+    options:
+      name: tls13
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
@@ -29,18 +29,18 @@ metadata:
   namespace: order-processing
 spec:
   entryPoints:
-    - websecure
+  - websecure
   routes:
-    - kind: Rule
-      match: Host(`op-services-acc.vidaxl.org`) && PathPrefix(`/run/test`)
-      middlewares:
-        - name: ipwhitelist
-          namespace: default
-      namespace: order-processing
-      services:
-        - name: allure-service
-          passHostHeader: true
-          port: 8080
-      secretName: op-services-cert
-      options:
-        name: tls13
+  - kind: Rule
+    match: Host(`op-services-acc.vidaxl.org`) && PathPrefix(`/run/test`)
+    middlewares:
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: allure-service
+      passHostHeader: true
+      port: 8080
+  tls:
+    secretName: op-services-cert
+    options:
+      name: tls13
