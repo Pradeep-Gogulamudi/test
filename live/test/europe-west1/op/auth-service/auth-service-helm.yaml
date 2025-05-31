@@ -16,7 +16,7 @@ spec:
       targetPort: 80
   selector:
     domain: order-processing
-    app: auth-service-fpm
+    app: auth-service
 ---
 # Source: template-service/templates/deployment.yaml
 apiVersion: apps/v1

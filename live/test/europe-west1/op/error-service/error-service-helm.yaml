@@ -16,7 +16,7 @@ spec:
       targetPort: 80
   selector:
     domain: order-processing
-    app: error-service-fpm
+    app: error-service
 ---
 # Source: template-service/templates/deployment.yaml
 apiVersion: apps/v1
@@ -415,6 +415,34 @@ spec:
                 items:
                   - key: client-key.pem
                     path: client-key.pem
+---
+# Source: template-service/templates/argoapp.yaml
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: error-service-test-comm-op-eu1
+  namespace: argocd
+  labels:
+    domain: order-processing
+spec:
+  project: order-processing
+  destination:
+    namespace: order-processing
+  source:
+    repoURL: https://github.com/your-org/k8s-manifests.git
+    path: live/test/europe-west1/op/error-service
+
+  # Sync policy automatic for test environment
+  syncPolicy:
+    automated:
+      prune: true
+      
+  # Default ignore differences
+  ignoreDifferences:
+    - group: apps
+      kind: Deployment
+      jsonPointers:
+        - /spec/replicas
 ---
 # Source: template-service/templates/external-secret.yaml
 apiVersion: external-secrets.io/v1beta1
