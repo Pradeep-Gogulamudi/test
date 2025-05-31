@@ -429,7 +429,6 @@ spec:
   destination:
     namespace: order-processing
   source:
-    repoURL: https://github.com/your-org/k8s-manifests.git
     path: live/test/europe-west1/op/error-service
 
   # Sync policy automatic for test environment

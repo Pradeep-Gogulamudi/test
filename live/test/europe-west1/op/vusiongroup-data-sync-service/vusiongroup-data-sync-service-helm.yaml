@@ -215,7 +215,6 @@ spec:
   destination:
     namespace: order-processing
   source:
-    repoURL: https://github.com/your-org/k8s-manifests.git
     path: live/test/europe-west1/op/vusiongroup-data-sync-service
 
   # Sync policy automatic for test environment
