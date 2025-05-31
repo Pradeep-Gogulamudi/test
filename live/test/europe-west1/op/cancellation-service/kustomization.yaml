@@ -7,15 +7,14 @@ resources:
 # - secrets
 - cancellation-service-helm.yaml
 
-# patches:
-# - path: patches/sa-patch.yaml
-#   target:
-#     kind: ServiceAccount
-#     name: cancellation-service
-# - path: patches/crons/cron.yaml
-#   target:
-#     kind: CronJob
-#     name: cancellation-service-cron
+patches:
+  - target:
+      kind: Application
+    path: argocd-apps/patches/app-patch.yaml
+  - target:
+      kind: Application
+      labelSelector: domain=order-processing
+    path: argocd-apps/patches/comm-op-app-patch.yaml
 # - path: patches/crons/delete-cron.yaml
 #   target:
 #     kind: CronJob
@@ -45,6 +44,7 @@ commonLabels:
   domain: order-processing
   env: test
   region: europe-west1
+  cluster: comm-op
 
 images:
 - name: cancellation-service
