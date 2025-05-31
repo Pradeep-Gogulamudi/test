@@ -5,7 +5,7 @@ resources:
 # - ../../../../../modules/order-processing/cancellation-service-separate/
 # - ingress
 # - secrets
-- cancellation-service-helm.yaml
+ - cancellation-service-helm.yaml
 
 patches:
   - target:
