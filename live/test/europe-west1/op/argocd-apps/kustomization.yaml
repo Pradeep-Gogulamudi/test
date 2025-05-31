@@ -15,20 +15,15 @@ resources:
   - rabbitmq.yaml
   - elastic.yaml
   - elastic-operator.yaml
-#  - mongodb.yaml
   - eso-secrets.yaml
   - redis.yaml
-  - mailing-service.yaml
-  - cancellation-service.yaml
   - amazon-integration.yaml
-  - edifact-service.yaml
   - prometheus.yaml
   - order-processing-automation-testing.yaml
   - esb-cron.yaml
   - argo-events.yaml
   - grafana.yaml
   - lightspeed-retail-service.yaml
-  - secret-manager-service.yaml
   
 patches:
   - target:

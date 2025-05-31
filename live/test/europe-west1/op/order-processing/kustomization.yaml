@@ -31,8 +31,8 @@ resources:
 - transformer-02
 - esb-gui
 - monitoring-service
-- error-service
-- auth-service
+# - error-service
+# - auth-service
 - gln-service
 - esb-redis
 - salesoffice-service
