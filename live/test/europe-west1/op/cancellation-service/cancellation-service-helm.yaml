@@ -509,6 +509,15 @@ spec:
     - secretKey: config
       remoteRef:
         key: cancellation-service-config
+    - secretKey: server-ca.pem
+      remoteRef:
+        key: cancellation-service-server-ca
+    - secretKey: client-cert.pem
+      remoteRef:
+        key: cancellation-service-client-cert
+    - secretKey: client-key.pem
+      remoteRef:
+        key: cancellation-service-client-key
 ---
 # Source: template-service/templates/ingress.yaml
 apiVersion: traefik.io/v1alpha1
