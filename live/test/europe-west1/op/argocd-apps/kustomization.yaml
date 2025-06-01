@@ -24,6 +24,8 @@ resources:
   - argo-events.yaml
   - grafana.yaml
   - lightspeed-retail-service.yaml
+  - cancellation-service.yaml
+  - edifact-service.yaml
   
 patches:
   - target:
