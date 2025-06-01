@@ -2,62 +2,63 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
 resources:
-- ../../../../../modules/order-processing/mailing-service-separate/
-- ingress
-- secrets
-- patches/queues/return-confirmation.yaml
-- patches/queues/refund-notification.yaml
+- mailing-service.helm.yaml
+# - ../../../../../modules/order-processing/mailing-service-separate/
+# - ingress
+# - secrets
+# - patches/queues/return-confirmation.yaml
+# - patches/queues/refund-notification.yaml
 
 
-patches:
-- path: patches/sa-patch.yaml
-  target:
-    kind: ServiceAccount
-    name: mailing-service
-- path: patches/mailing-service.yaml
-  target:
-    kind: Deployment
-    name: mailing-service
-- path: patches/queues/error-notification.yaml
-  target:
-    kind: Deployment
-    name: mailing-error-notification
-- path: patches/queues/full-replacement.yaml
-  target:
-    kind: Deployment
-    name: mailing-full-replacement
-- path: patches/queues/invoice.yaml
-  target:
-    kind: Deployment
-    name: mailing-invoice
-- path: patches/queues/order-confirmation.yaml
-  target:
-    kind: Deployment
-    name: mailing-order-confirmation
-- path: patches/queues/partial-replacement.yaml
-  target:
-    kind: Deployment
-    name: mailing-partial-replacement
-- path: patches/queues/payment-instructions.yaml
-  target:
-    kind: Deployment
-    name: mailing-payment-instructions
-- path: patches/queues/picture-upload.yaml
-  target:
-    kind: Deployment
-    name: mailing-picture-upload
-- path: patches/queues/refund-notification.yaml
-  target:
-    kind: Deployment
-    name: mailing-refund-notification
-- path: patches/queues/shipping-confirmation.yaml
-  target:
-    kind: Deployment
-    name: mailing-shipping-confirmation
-- path: patches/crons/delete-expired.yaml
-  target:
-    kind: CronJob
-    name: mailing-delete-cron
+# patches:
+# - path: patches/sa-patch.yaml
+#   target:
+#     kind: ServiceAccount
+#     name: mailing-service
+# - path: patches/mailing-service.yaml
+#   target:
+#     kind: Deployment
+#     name: mailing-service
+# - path: patches/queues/error-notification.yaml
+#   target:
+#     kind: Deployment
+#     name: mailing-error-notification
+# - path: patches/queues/full-replacement.yaml
+#   target:
+#     kind: Deployment
+#     name: mailing-full-replacement
+# - path: patches/queues/invoice.yaml
+#   target:
+#     kind: Deployment
+#     name: mailing-invoice
+# - path: patches/queues/order-confirmation.yaml
+#   target:
+#     kind: Deployment
+#     name: mailing-order-confirmation
+# - path: patches/queues/partial-replacement.yaml
+#   target:
+#     kind: Deployment
+#     name: mailing-partial-replacement
+# - path: patches/queues/payment-instructions.yaml
+#   target:
+#     kind: Deployment
+#     name: mailing-payment-instructions
+# - path: patches/queues/picture-upload.yaml
+#   target:
+#     kind: Deployment
+#     name: mailing-picture-upload
+# - path: patches/queues/refund-notification.yaml
+#   target:
+#     kind: Deployment
+#     name: mailing-refund-notification
+# - path: patches/queues/shipping-confirmation.yaml
+#   target:
+#     kind: Deployment
+#     name: mailing-shipping-confirmation
+# - path: patches/crons/delete-expired.yaml
+#   target:
+#     kind: CronJob
+#     name: mailing-delete-cron
 
 commonLabels:
   domain: order-processing
