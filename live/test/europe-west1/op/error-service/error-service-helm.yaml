@@ -420,7 +420,7 @@ spec:
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: error-service-test-comm-op-eu1
+  name: error-service
   namespace: argocd
   labels:
     domain: order-processing
@@ -430,13 +430,10 @@ spec:
     namespace: order-processing
   source:
     path: live/test/europe-west1/op/error-service
-
   # Sync policy automatic for test environment
   syncPolicy:
     automated:
       prune: true
-      
-  # Default ignore differences
   ignoreDifferences:
     - group: apps
       kind: Deployment
