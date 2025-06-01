@@ -35,8 +35,8 @@ resources:
 # - auth-service
 - gln-service
 - esb-redis
-- salesoffice-service
-- process-management-service
+# - salesoffice-service
+# - process-management-service
 - load-testing-service
 - cod-aftership-service
 - vusiongroup-data-sync-service
