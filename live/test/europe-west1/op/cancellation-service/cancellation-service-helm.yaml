@@ -491,6 +491,30 @@ spec:
                   - key: client-key.pem
                     path: client-key.pem
 ---
+# Source: template-service/templates/argoapp.yaml
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: cancellation-service
+  namespace: argocd
+  labels:
+    domain: order-processing
+spec:
+  project: order-processing
+  destination:
+    namespace: order-processing
+  source:
+    path: live/test/europe-west1/op/cancellation-service
+  # Sync policy automatic for test environment
+  syncPolicy:
+    automated:
+      prune: true
+  ignoreDifferences:
+    - group: apps
+      kind: Deployment
+      jsonPointers:
+        - /spec/replicas
+---
 # Source: template-service/templates/external-secret.yaml
 apiVersion: external-secrets.io/v1beta1
 kind: ExternalSecret
