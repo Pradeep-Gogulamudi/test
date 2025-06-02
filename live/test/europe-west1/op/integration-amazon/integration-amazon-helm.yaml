@@ -5,18 +5,18 @@ kind: Service
 metadata:
   labels:
     domain: order-processing
-    app: amazon-integration
-  name: amazon-integration
+    app: integration-amazon
+  name: integration-amazon
   namespace: order-processing
 spec:
   type: ClusterIP
   ports:
-    - name: amazon-integration
+    - name: integration-amazon
       port: 80
       targetPort: 80
   selector:
     domain: order-processing
-    app: amazon-integration
+    app: integration-amazon
 ---
 # Source: template-service/templates/deployment.yaml
 apiVersion: apps/v1
@@ -24,9 +24,9 @@ kind: Deployment
 metadata:
   labels: &labels
     domain: order-processing
-    app: amazon-integration
-    tags.datadoghq.com/service: "amazon-integration"
-  name: amazon-integration
+    app: integration-amazon
+    tags.datadoghq.com/service: "integration-amazon"
+  name: integration-amazon
   namespace: order-processing
 spec:
   replicas: 1
@@ -38,8 +38,8 @@ spec:
     spec:
       serviceAccountName: order-processing
       containers:
-        - image: amazon-integration-web
-          name: amazon-integration-web
+        - image: integration-amazon-web
+          name: integration-amazon-web
           env:
             - name: FPM_HOST
               value: 127.0.0.1:9000
@@ -52,8 +52,8 @@ spec:
               memory: 256Mi
           ports:
             - containerPort: 80
-        - image: amazon-integration-fpm
-          name: amazon-integration-fpm
+        - image: integration-amazon-fpm
+          name: integration-amazon-fpm
           env:
             - name: LOGFORMAT
               value: json
@@ -66,7 +66,7 @@ spec:
               memory: 256Mi
           volumeMounts:
             - name: config
-              mountPath: "/opt/apps/amazon-integration/.env"
+              mountPath: "/opt/apps/integration-amazon/.env"
               subPath: config
             - name: server-ca
               mountPath: /certs/server-ca.pem
@@ -80,8 +80,8 @@ spec:
           ports:
             - containerPort: 9000
       initContainers:
-        - image: amazon-integration-fpm
-          name: amazon-integration-migrations
+        - image: integration-amazon-fpm
+          name: integration-amazon-migrations
           command: ["php", "artisan", "migrate"]
           env:
             - name: LOGFORMAT
@@ -95,7 +95,7 @@ spec:
               memory: 1Gi
           volumeMounts:
             - name: config
-              mountPath: "/opt/apps/amazon-integration/.env"
+              mountPath: "/opt/apps/integration-amazon/.env"
               subPath: config
             - name: server-ca
               mountPath: /certs/server-ca.pem
@@ -110,7 +110,7 @@ spec:
       volumes:
         - name: config
           secret:
-            secretName: amazon-integration
+            secretName: integration-amazon
         - name: server-ca
           secret:
             secretName: cancellation-service
@@ -152,7 +152,7 @@ spec:
     spec:
       serviceAccountName: order-processing
       containers:
-        - image: amazon-integration-cron
+        - image: integration-amazon-cron
           name: amazon-cancellation-consumer
           command:
             - php
@@ -168,7 +168,7 @@ spec:
               memory: 256Mi
           volumeMounts:
             - name: config
-              mountPath: "/opt/apps/amazon-integration/.env"
+              mountPath: "/opt/apps/integration-amazon/.env"
               subPath: config
             - name: server-ca
               mountPath: /certs/server-ca.pem
@@ -183,7 +183,7 @@ spec:
       volumes:
         - name: config
           secret:
-            secretName: amazon-integration
+            secretName: integration-amazon
         - name: server-ca
           secret:
             secretName: cancellation-service
@@ -225,7 +225,7 @@ spec:
     spec:
       serviceAccountName: order-processing
       containers:
-        - image: amazon-integration-cron
+        - image: integration-amazon-cron
           name: amazon-error-consumer
           command:
             - php
@@ -241,7 +241,7 @@ spec:
               memory: 256Mi
           volumeMounts:
             - name: config
-              mountPath: "/opt/apps/amazon-integration/.env"
+              mountPath: "/opt/apps/integration-amazon/.env"
               subPath: config
             - name: server-ca
               mountPath: /certs/server-ca.pem
@@ -256,7 +256,7 @@ spec:
       volumes:
         - name: config
           secret:
-            secretName: amazon-integration
+            secretName: integration-amazon
         - name: server-ca
           secret:
             secretName: cancellation-service
@@ -298,7 +298,7 @@ spec:
     spec:
       serviceAccountName: order-processing
       containers:
-        - image: amazon-integration-cron
+        - image: integration-amazon-cron
           name: amazon-order-consumer
           command:
             - php
@@ -314,7 +314,7 @@ spec:
               memory: 256Mi
           volumeMounts:
             - name: config
-              mountPath: "/opt/apps/amazon-integration/.env"
+              mountPath: "/opt/apps/integration-amazon/.env"
               subPath: config
             - name: server-ca
               mountPath: /certs/server-ca.pem
@@ -329,7 +329,7 @@ spec:
       volumes:
         - name: config
           secret:
-            secretName: amazon-integration
+            secretName: integration-amazon
         - name: server-ca
           secret:
             secretName: cancellation-service
@@ -371,7 +371,7 @@ spec:
     spec:
       serviceAccountName: order-processing
       containers:
-        - image: amazon-integration-cron
+        - image: integration-amazon-cron
           name: amazon-shipment-consumer
           command:
             - php
@@ -387,7 +387,7 @@ spec:
               memory: 256Mi
           volumeMounts:
             - name: config
-              mountPath: "/opt/apps/amazon-integration/.env"
+              mountPath: "/opt/apps/integration-amazon/.env"
               subPath: config
             - name: server-ca
               mountPath: /certs/server-ca.pem
@@ -402,7 +402,7 @@ spec:
       volumes:
         - name: config
           secret:
-            secretName: amazon-integration
+            secretName: integration-amazon
         - name: server-ca
           secret:
             secretName: cancellation-service
@@ -444,7 +444,7 @@ spec:
         spec:
           containers:
             - name: amazon-customers
-              image: amazon-integration-cron
+              image: integration-amazon-cron
               command:
                 - php
                 - artisan
@@ -459,7 +459,7 @@ spec:
                   memory: 256Mi
               volumeMounts:
                 - name: config
-                  mountPath: "/opt/apps/amazon-integration/.env"
+                  mountPath: "/opt/apps/integration-amazon/.env"
                   subPath: config
                 - name: server-ca
                   mountPath: /certs/server-ca.pem
@@ -474,7 +474,7 @@ spec:
           volumes:
             - name: config
               secret:
-                secretName: amazon-integration
+                secretName: integration-amazon
             - name: server-ca
               secret:
                 secretName: cancellation-service
@@ -514,7 +514,7 @@ spec:
         spec:
           containers:
             - name: amazon-delete-old-orders
-              image: amazon-integration-cron
+              image: integration-amazon-cron
               command:
                 - php
                 - artisan
@@ -531,7 +531,7 @@ spec:
                   memory: 256Mi
               volumeMounts:
                 - name: config
-                  mountPath: "/opt/apps/amazon-integration/.env"
+                  mountPath: "/opt/apps/integration-amazon/.env"
                   subPath: config
                 - name: server-ca
                   mountPath: /certs/server-ca.pem
@@ -546,7 +546,7 @@ spec:
           volumes:
             - name: config
               secret:
-                secretName: amazon-integration
+                secretName: integration-amazon
             - name: server-ca
               secret:
                 secretName: cancellation-service
@@ -586,7 +586,7 @@ spec:
         spec:
           containers:
             - name: amazon-get-messages
-              image: amazon-integration-cron
+              image: integration-amazon-cron
               command:
                 - php
                 - artisan
@@ -602,7 +602,7 @@ spec:
                   memory: 256Mi
               volumeMounts:
                 - name: config
-                  mountPath: "/opt/apps/amazon-integration/.env"
+                  mountPath: "/opt/apps/integration-amazon/.env"
                   subPath: config
                 - name: server-ca
                   mountPath: /certs/server-ca.pem
@@ -617,7 +617,7 @@ spec:
           volumes:
             - name: config
               secret:
-                secretName: amazon-integration
+                secretName: integration-amazon
             - name: server-ca
               secret:
                 secretName: cancellation-service
@@ -657,7 +657,7 @@ spec:
         spec:
           containers:
             - name: amazon-items
-              image: amazon-integration-cron
+              image: integration-amazon-cron
               command:
                 - php
                 - artisan
@@ -672,7 +672,7 @@ spec:
                   memory: 256Mi
               volumeMounts:
                 - name: config
-                  mountPath: "/opt/apps/amazon-integration/.env"
+                  mountPath: "/opt/apps/integration-amazon/.env"
                   subPath: config
                 - name: server-ca
                   mountPath: /certs/server-ca.pem
@@ -687,7 +687,7 @@ spec:
           volumes:
             - name: config
               secret:
-                secretName: amazon-integration
+                secretName: integration-amazon
             - name: server-ca
               secret:
                 secretName: cancellation-service
@@ -727,7 +727,7 @@ spec:
         spec:
           containers:
             - name: amazon-make-ready
-              image: amazon-integration-cron
+              image: integration-amazon-cron
               command:
                 - php
                 - artisan
@@ -742,7 +742,7 @@ spec:
                   memory: 256Mi
               volumeMounts:
                 - name: config
-                  mountPath: "/opt/apps/amazon-integration/.env"
+                  mountPath: "/opt/apps/integration-amazon/.env"
                   subPath: config
                 - name: server-ca
                   mountPath: /certs/server-ca.pem
@@ -757,7 +757,7 @@ spec:
           volumes:
             - name: config
               secret:
-                secretName: amazon-integration
+                secretName: integration-amazon
             - name: server-ca
               secret:
                 secretName: cancellation-service
@@ -797,7 +797,7 @@ spec:
         spec:
           containers:
             - name: amazon-monthly-orders-eu
-              image: amazon-integration-cron
+              image: integration-amazon-cron
               command:
                 - php
                 - artisan
@@ -814,7 +814,7 @@ spec:
                   memory: 256Mi
               volumeMounts:
                 - name: config
-                  mountPath: "/opt/apps/amazon-integration/.env"
+                  mountPath: "/opt/apps/integration-amazon/.env"
                   subPath: config
                 - name: server-ca
                   mountPath: /certs/server-ca.pem
@@ -829,7 +829,7 @@ spec:
           volumes:
             - name: config
               secret:
-                secretName: amazon-integration
+                secretName: integration-amazon
             - name: server-ca
               secret:
                 secretName: cancellation-service
@@ -869,7 +869,7 @@ spec:
         spec:
           containers:
             - name: amazon-monthly-orders-fe
-              image: amazon-integration-cron
+              image: integration-amazon-cron
               command:
                 - php
                 - artisan
@@ -886,7 +886,7 @@ spec:
                   memory: 256Mi
               volumeMounts:
                 - name: config
-                  mountPath: "/opt/apps/amazon-integration/.env"
+                  mountPath: "/opt/apps/integration-amazon/.env"
                   subPath: config
                 - name: server-ca
                   mountPath: /certs/server-ca.pem
@@ -901,7 +901,7 @@ spec:
           volumes:
             - name: config
               secret:
-                secretName: amazon-integration
+                secretName: integration-amazon
             - name: server-ca
               secret:
                 secretName: cancellation-service
@@ -941,7 +941,7 @@ spec:
         spec:
           containers:
             - name: amazon-monthly-orders-na
-              image: amazon-integration-cron
+              image: integration-amazon-cron
               command:
                 - php
                 - artisan
@@ -958,7 +958,7 @@ spec:
                   memory: 256Mi
               volumeMounts:
                 - name: config
-                  mountPath: "/opt/apps/amazon-integration/.env"
+                  mountPath: "/opt/apps/integration-amazon/.env"
                   subPath: config
                 - name: server-ca
                   mountPath: /certs/server-ca.pem
@@ -973,7 +973,7 @@ spec:
           volumes:
             - name: config
               secret:
-                secretName: amazon-integration
+                secretName: integration-amazon
             - name: server-ca
               secret:
                 secretName: cancellation-service
@@ -1013,7 +1013,7 @@ spec:
         spec:
           containers:
             - name: amazon-order-shipments
-              image: amazon-integration-cron
+              image: integration-amazon-cron
               command:
                 - php
                 - artisan
@@ -1028,7 +1028,7 @@ spec:
                   memory: 256Mi
               volumeMounts:
                 - name: config
-                  mountPath: "/opt/apps/amazon-integration/.env"
+                  mountPath: "/opt/apps/integration-amazon/.env"
                   subPath: config
                 - name: server-ca
                   mountPath: /certs/server-ca.pem
@@ -1043,7 +1043,7 @@ spec:
           volumes:
             - name: config
               secret:
-                secretName: amazon-integration
+                secretName: integration-amazon
             - name: server-ca
               secret:
                 secretName: cancellation-service
@@ -1083,7 +1083,7 @@ spec:
         spec:
           containers:
             - name: amazon-process-cancellations
-              image: amazon-integration-cron
+              image: integration-amazon-cron
               command:
                 - php
                 - artisan
@@ -1098,7 +1098,7 @@ spec:
                   memory: 256Mi
               volumeMounts:
                 - name: config
-                  mountPath: "/opt/apps/amazon-integration/.env"
+                  mountPath: "/opt/apps/integration-amazon/.env"
                   subPath: config
                 - name: server-ca
                   mountPath: /certs/server-ca.pem
@@ -1113,7 +1113,7 @@ spec:
           volumes:
             - name: config
               secret:
-                secretName: amazon-integration
+                secretName: integration-amazon
             - name: server-ca
               secret:
                 secretName: cancellation-service
@@ -1153,7 +1153,7 @@ spec:
         spec:
           containers:
             - name: amazon-process-orders
-              image: amazon-integration-cron
+              image: integration-amazon-cron
               command:
                 - php
                 - artisan
@@ -1168,7 +1168,7 @@ spec:
                   memory: 256Mi
               volumeMounts:
                 - name: config
-                  mountPath: "/opt/apps/amazon-integration/.env"
+                  mountPath: "/opt/apps/integration-amazon/.env"
                   subPath: config
                 - name: server-ca
                   mountPath: /certs/server-ca.pem
@@ -1183,7 +1183,7 @@ spec:
           volumes:
             - name: config
               secret:
-                secretName: amazon-integration
+                secretName: integration-amazon
             - name: server-ca
               secret:
                 secretName: cancellation-service
@@ -1207,7 +1207,7 @@ spec:
 apiVersion: external-secrets.io/v1beta1
 kind: ExternalSecret
 metadata:
-  name: amazon-integration-eso
+  name: integration-amazon-eso
   namespace: order-processing
 spec:
   refreshInterval: 10m
@@ -1215,31 +1215,31 @@ spec:
     kind: ClusterSecretStore
     name: op-secretstore
   target:
-    name: amazon-integration
+    name: integration-amazon
     creationPolicy: Owner
   data:
     - secretKey: config
       remoteRef:
-        key: amazon-integration-config
+        key: integration-amazon-config
 ---
 # Source: template-service/templates/ingress.yaml
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
-  name: amazon-integration-https
+  name: integration-amazon-https
   namespace: order-processing
 spec:
   entryPoints:
     - websecure
   routes:
     - kind: Rule
-      match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/amazon`)
+      match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/integration-amazon`)
       middlewares:
-        - name: amazon-integration-rewrite
+        - name: integration-amazon-rewrite
         - name: ipwhitelist
           namespace: default
       services:
-        - name: amazon-integration
+        - name: integration-amazon
           passHostHeader: true
           port: 80
   tls:
@@ -1251,9 +1251,9 @@ spec:
 apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
-  name: amazon-integration-rewrite
+  name: integration-amazon-rewrite
   namespace: order-processing
 spec:
   replacePathRegex:
-    regex: ^/amazon/(.*)
+    regex: ^/integration-amazon/(.*)
     replacement: /$1
