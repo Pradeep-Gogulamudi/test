@@ -448,7 +448,7 @@ spec:
               command:
                 - php
                 - artisan
-                - amz:sync-customers
+                - amz:customers
               imagePullPolicy: Always
               env:
                 - name: LOGFORMAT
@@ -661,7 +661,7 @@ spec:
               command:
                 - php
                 - artisan
-                - amz:sync-items
+                - amz:items
               imagePullPolicy: Always
               env:
                 - name: LOGFORMAT
@@ -948,76 +948,6 @@ spec:
                 - amz:orders
                 - na
                 - --monthly
-              imagePullPolicy: Always
-              env:
-                - name: LOGFORMAT
-                  value: "json"
-              resources:
-                requests:
-                  cpu: 50m
-                  memory: 256Mi
-              volumeMounts:
-                - name: config
-                  mountPath: "/opt/apps/integration-amazon/.env"
-                  subPath: config
-                - name: server-ca
-                  mountPath: /certs/server-ca.pem
-                  subPath: server-ca.pem
-                - name: client-cert
-                  mountPath: /certs/client-cert.pem
-                  subPath: client-cert.pem
-                - name: client-key
-                  mountPath: /certs/client-key.pem
-                  subPath: client-key.pem
-          restartPolicy: OnFailure
-          volumes:
-            - name: config
-              secret:
-                secretName: integration-amazon
-            - name: server-ca
-              secret:
-                secretName: cancellation-service
-                items:
-                  - key: server-ca.pem
-                    path: server-ca.pem
-            - name: client-cert
-              secret:
-                secretName: cancellation-service
-                items:
-                  - key: client-cert.pem
-                    path: client-cert.pem
-            - name: client-key
-              secret:
-                secretName: cancellation-service
-                items:
-                  - key: client-key.pem
-                    path: client-key.pem
----
-# Source: template-service/templates/cronjobs.yaml
-apiVersion: batch/v1
-kind: CronJob
-metadata:
-  name: amazon-order-shipments
-  namespace: order-processing
-  labels:
-    domain: order-processing
-    app: amazon-order-shipments
-spec:
-  concurrencyPolicy: Forbid
-  schedule: "0 0 1 1 *"
-  successfulJobsHistoryLimit: 3
-  failedJobsHistoryLimit: 1
-  jobTemplate:
-    spec:
-      template:
-        spec:
-          containers:
-            - name: amazon-order-shipments
-              image: integration-amazon-cron
-              command:
-                - php
-                - artisan
-                - amz:order-shipments
               imagePullPolicy: Always
               env:
                 - name: LOGFORMAT
