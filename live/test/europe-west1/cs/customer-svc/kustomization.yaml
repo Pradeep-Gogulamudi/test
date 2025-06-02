@@ -262,7 +262,7 @@ images:
   newTag: 8c88b5689a9cca91c91e4c419a2a76e13d8f3a9e
 - name: cs-user-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-user-service
-  newTag: 2856d88a3f190934e85f0dd592d8115b27dbb722
+  newTag: 1ad62fab1a0906fd27f0ff06293f8f8e61461c4e
 - name: cs-warranty-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-warranty-service
   newTag: 1bbe3add9d6d551571998fa38180ba4c1e4b63f8
