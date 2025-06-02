@@ -31,6 +31,7 @@ resources:
   - process-management-service.yaml
   - salesoffice-service.yaml
   - edifact-service.yaml
+  - cod-aftership-service.yaml
   
 patches:
   - target:
