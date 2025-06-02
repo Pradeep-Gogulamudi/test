@@ -82,7 +82,7 @@ spec:
       initContainers:
         - image: cod-aftership-service-fpm
           name: cod-aftership-service-migrations
-          command: ["php", "artisan", "migrate"]
+          command: ["php", "artisan", "migrate", "--force"]
           env:
             - name: LOGFORMAT
               value: "json"
