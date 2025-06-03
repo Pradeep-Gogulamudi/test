@@ -448,7 +448,7 @@ spec:
               command:
                 - php
                 - artisan
-                - cod:aftership-fetch
+                - tracking:fetch
               imagePullPolicy: Always
               env:
                 - name: LOGFORMAT
