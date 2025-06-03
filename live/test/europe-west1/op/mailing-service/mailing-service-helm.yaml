@@ -82,7 +82,7 @@ spec:
       initContainers:
         - image: mailing-service-fpm
           name: mailing-service-migrations
-          command: ["php", "artisan", "migrate"]
+          command: ["php", "artisan", "migrate", "--force"]
           env:
             - name: LOGFORMAT
               value: "json"
@@ -649,9 +649,9 @@ kind: Deployment
 metadata:
   labels: &labels
     domain: order-processing
-    app: refund-confirmation
-    tags.datadoghq.com/service: "refund-confirmation"
-  name: refund-confirmation
+    app: refund-notification
+    tags.datadoghq.com/service: "refund-notification"
+  name: refund-notification
   namespace: order-processing
 spec:
   replicas: 1
@@ -664,12 +664,12 @@ spec:
       serviceAccountName: order-processing
       containers:
         - image: mailing-service-cron
-          name: refund-confirmation
+          name: refund-notification
           command:
             - php
             - artisan
             - queue:work
-            - --queue=refund-confirmation
+            - --queue=refund-notification
           env:
             - name: LOGFORMAT
               value: "json"
@@ -722,9 +722,9 @@ kind: Deployment
 metadata:
   labels: &labels
     domain: order-processing
-    app: return-confirmation
-    tags.datadoghq.com/service: "return-confirmation"
-  name: return-confirmation
+    app: return-notification
+    tags.datadoghq.com/service: "return-notification"
+  name: return-notification
   namespace: order-processing
 spec:
   replicas: 1
@@ -737,12 +737,12 @@ spec:
       serviceAccountName: order-processing
       containers:
         - image: mailing-service-cron
-          name: return-confirmation
+          name: return-notification
           command:
             - php
             - artisan
             - queue:work
-            - --queue=return-confirmation
+            - --queue=return-notification
           env:
             - name: LOGFORMAT
               value: "json"
@@ -960,21 +960,17 @@ metadata:
 spec:
   entryPoints:
     - websecure
-  
   routes:
     - kind: Rule
       match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/mailing-service`)
-      
       middlewares:
         - name: mailing-service-rewrite
         - name: ipwhitelist
           namespace: default
-      
       services:
         - name: mailing-service
           passHostHeader: true
           port: 80
-  
   tls:
     secretName: op-services-cert
     options:
