@@ -21,6 +21,7 @@ kind: Kustomization
 # - auth-service
 # - salesoffice-service
 # - process-management-service
+#- cod-aftership-service
 resources:
 - ../../../../../modules/order-processing
 - ingress
@@ -38,7 +39,6 @@ resources:
 - gln-service
 - esb-redis
 - load-testing-service
-#- cod-aftership-service
 - vusiongroup-data-sync-service
 - order-service
 #- integration-amazon
@@ -138,7 +138,7 @@ images:
   newTag: test-141
 - name: esb
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-op
-  newTag: test-452-20e09daf3b8d7299cdfe98f8e372c329f7522755
+  newTag: test-453-695e736d74460d26453f32dc65814d3a94be1db5
 - name: esb-data-scrambler
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-data-scrambler
   newTag: main-16
