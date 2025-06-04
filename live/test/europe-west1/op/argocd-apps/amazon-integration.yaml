@@ -8,9 +8,9 @@ metadata:
 spec:
   project: order-processing
   destination:
-    namespace: amazon-integration
+    namespace: order-processing
   source:
-    path: live/test/europe-west1/op/amazon-integration
+    path: live/test/europe-west1/op/integration-amazon
 
   # Sync policy automatic for test environment
   syncPolicy:

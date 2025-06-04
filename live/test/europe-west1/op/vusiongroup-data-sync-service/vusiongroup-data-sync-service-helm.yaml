@@ -16,7 +16,7 @@ spec:
       targetPort: 80
   selector:
     domain: order-processing
-    app: vusiongroup-data-sync-service-fpm
+    app: vusiongroup-data-sync-service
 ---
 # Source: template-service/templates/deployment.yaml
 apiVersion: apps/v1

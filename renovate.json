@@ -1,47 +1,62 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "configVersion": 2,
   "extends": [
     "local>Cloud-Technology-Solutions/renovate-config:renovate-default"
   ],
   "dependencyDashboard": true,
-  "baseBranches": ["master"],
+  "baseBranches": [
+    "master"
+  ],
   "ignorePaths": [
     ".terraform.lock.hcl"
   ],
   "ignoreDeps": [],
   "packageRules": [
     {
-      "matchUpdateTypes": ["major"],
+      "matchUpdateTypes": [
+        "major"
+      ],
       "groupName": "major dependencies",
       "groupSlug": "major",
       "automerge": false
     },
     {
-      "matchUpdateTypes": ["minor", "patch"],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
       "groupName": "non-major dependencies",
       "groupSlug": "non-major",
       "automerge": false
     },
     {
-      "matchManagers": ["kubernetes"],
+      "matchManagers": [
+        "kubernetes"
+      ],
       "groupName": "kubernetes dependencies",
       "groupSlug": "kubernetes",
       "automerge": false
     },
     {
-      "matchManagers": ["helm"],
+      "matchManagers": [
+        "helmv3"
+      ],
       "groupName": "helm dependencies",
       "groupSlug": "helm",
       "automerge": false
     },
     {
-      "matchManagers": ["kustomize"],
+      "matchManagers": [
+        "kustomize"
+      ],
       "groupName": "kustomize dependencies",
       "groupSlug": "kustomize",
       "automerge": false
     }
   ],
+  "kustomize": {
+    "enabled": true
+  },
   "rangeStrategy": "auto",
   "stabilityDays": 5,
   "labels": [

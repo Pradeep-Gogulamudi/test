@@ -9,43 +9,43 @@ resources:
 - adyenspeed-cm.yaml
 
 
-patches:
-- path: patches/crons/make-ready.yaml
-  target:
-    kind: CronJob
-    name: lightspeed-make-ready
-- path: patches/crons/process-sales.yaml
-  target:
-    kind: CronJob
-    name: lightspeed-process-sales
-- path: patches/crons/products.yaml
-  target:
-    kind: CronJob
-    name: lightspeed-products
-- path: patches/crons/sales-awaiting.yaml
-  target:
-    kind: CronJob
-    name: lightspeed-awaiting-sales
-- path: patches/crons/sales-closed.yaml
-  target:
-    kind: CronJob
-    name: lightspeed-closed-sales
-- path: patches/crons/customers.yaml
-  target:
-    kind: CronJob
-    name: lightspeed-customers
-- path: patches/crons/pickup.yaml
-  target:
-    kind: CronJob
-    name: lightspeed-pickup-sales
-- path: patches/queues/sales-consumer.yaml
-  target:
-    kind: Deployment
-    name: lightspeed-sales-consumer
-- path: patches/lightspeed-retail-service.yaml
-  target:
-    kind: Deployment
-    name: lightspeed-retail-service
+# patches:
+# - path: patches/crons/make-ready.yaml
+#   target:
+#     kind: CronJob
+#     name: lightspeed-make-ready
+# - path: patches/crons/process-sales.yaml
+#   target:
+#     kind: CronJob
+#     name: lightspeed-process-sales
+# - path: patches/crons/products.yaml
+#   target:
+#     kind: CronJob
+#     name: lightspeed-products
+# - path: patches/crons/sales-awaiting.yaml
+#   target:
+#     kind: CronJob
+#     name: lightspeed-awaiting-sales
+# - path: patches/crons/sales-closed.yaml
+#   target:
+#     kind: CronJob
+#     name: lightspeed-closed-sales
+# - path: patches/crons/customers.yaml
+#   target:
+#     kind: CronJob
+#     name: lightspeed-customers
+# - path: patches/crons/pickup.yaml
+#   target:
+#     kind: CronJob
+#     name: lightspeed-pickup-sales
+# - path: patches/queues/sales-consumer.yaml
+#   target:
+#     kind: Deployment
+#     name: lightspeed-sales-consumer
+# - path: patches/lightspeed-retail-service.yaml
+#   target:
+#     kind: Deployment
+#     name: lightspeed-retail-service
 
 images:
 - name: adyenspeed-service
@@ -53,10 +53,10 @@ images:
   newTag: test-26
 - name: lightspeed-retail-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/lightspeed-retail-service-cron
-  newTag: test-26
+  newTag: test-28
 - name: lightspeed-retail-service-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/lightspeed-retail-service-fpm
-  newTag: test-26
+  newTag: test-28
 - name: lightspeed-retail-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/lightspeed-retail-service-web
-  newTag: test-26
+  newTag: test-28
