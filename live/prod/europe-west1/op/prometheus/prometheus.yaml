@@ -27,7 +27,10 @@ spec:
   # Remote write configuration to send metrics to Datadog
   remoteWrite:
     - url: "https://api.datadoghq.eu/api/v1/series"
-      bearerTokenFile: /etc/datadog/api-key
+      authorization:
+        credentials:
+          name: datadog
+          key: api-key
       writeRelabelConfigs:
         # Drop internal Prometheus metrics to reduce costs
         - sourceLabels: [__name__]
@@ -35,13 +38,10 @@ spec:
           action: drop
         # Optional: Add environment tag to all metrics
         - targetLabel: "env"
-          replacement: "production"
+          replacement: "prod-op"
         # Optional: Transform Kubernetes labels to Datadog-friendly tags
         - sourceLabels: [pod]
           targetLabel: "pod_name"
         - sourceLabels: [namespace]
           targetLabel: "kube_namespace"
-  # Mount the Datadog API key secret
-  secrets:
-    - datadog
 
