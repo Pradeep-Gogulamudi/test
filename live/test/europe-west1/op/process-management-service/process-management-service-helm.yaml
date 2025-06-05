@@ -151,7 +151,29 @@ spec:
     remoteRef:
       key: process-management-service-config
 ---
-# Source: template-service/templates/ingress.yaml
+ # Source: template-service/templates/ingress.yaml
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: process-management-service-http
+  namespace: order-processing
+spec:
+  entryPoints:
+  - web
+  routes:
+  - kind: Rule
+    match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/process-management-service`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: process-management-service
+      passHostHeader: true
+      port: 80
+---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
