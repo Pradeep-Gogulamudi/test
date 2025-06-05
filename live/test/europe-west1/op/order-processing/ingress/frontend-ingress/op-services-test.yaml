@@ -484,61 +484,62 @@ spec:
   replacePathRegex:
     regex: ^/salesoffice-service/(.*)
     replacement: /$1
----
-apiVersion: traefik.io/v1alpha1
-kind: IngressRoute
-metadata:
-  name: process-management-service-http
-  namespace: order-processing
-spec:
-  entryPoints:
-  - web
-  routes:
-  - kind: Rule
-    match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/process-management-service`)
-    middlewares:
-    - name: https-only
-      namespace: default
-    - name: ipwhitelist
-      namespace: default
-    services:
-    - name: process-management-service
-      passHostHeader: true
-      port: 80
----
-apiVersion: traefik.io/v1alpha1
-kind: IngressRoute
-metadata:
-  name: process-management-service-https
-  namespace: order-processing
-spec:
-  entryPoints:
-  - websecure
-  routes:
-  - kind: Rule
-    match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/process-management-service`)
-    middlewares:
-    - name: process-management-service-rewrite
-    - name: ipwhitelist
-      namespace: default
-    services:
-    - name: process-management-service
-      passHostHeader: true
-      port: 80
-  tls:
-    secretName: op-services-cert
-    options:
-      name: tls13
----
-apiVersion: traefik.io/v1alpha1
-kind: Middleware
-metadata:
-  name: process-management-service-rewrite
-  namespace: order-processing
-spec:
-  replacePathRegex:
-    regex: ^/process-management-service/(.*)
-    replacement: /$1
+
+# ---
+# apiVersion: traefik.io/v1alpha1
+# kind: IngressRoute
+# metadata:
+#   name: process-management-service-http
+#   namespace: order-processing
+# spec:
+#   entryPoints:
+#   - web
+#   routes:
+#   - kind: Rule
+#     match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/process-management-service`)
+#     middlewares:
+#     - name: https-only
+#       namespace: default
+#     - name: ipwhitelist
+#       namespace: default
+#     services:
+#     - name: process-management-service
+#       passHostHeader: true
+#       port: 80
+# ---
+# apiVersion: traefik.io/v1alpha1
+# kind: IngressRoute
+# metadata:
+#   name: process-management-service-https
+#   namespace: order-processing
+# spec:
+#   entryPoints:
+#   - websecure
+#   routes:
+#   - kind: Rule
+#     match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/process-management-service`)
+#     middlewares:
+#     - name: process-management-service-rewrite
+#     - name: ipwhitelist
+#       namespace: default
+#     services:
+#     - name: process-management-service
+#       passHostHeader: true
+#       port: 80
+#   tls:
+#     secretName: op-services-cert
+#     options:
+#       name: tls13
+# ---
+# apiVersion: traefik.io/v1alpha1
+# kind: Middleware
+# metadata:
+#   name: process-management-service-rewrite
+#   namespace: order-processing
+# spec:
+#   replacePathRegex:
+#     regex: ^/process-management-service/(.*)
+#     replacement: /$1
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
@@ -861,4 +862,5 @@ spec:
     regex: https://op-services-test.vidaxl.org/order-service$
     replacement: https://op-services-test.vidaxl.org/order-service/
 ---
+
 
