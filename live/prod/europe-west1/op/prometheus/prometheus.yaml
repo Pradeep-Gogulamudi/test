@@ -23,5 +23,25 @@ spec:
   enableFeatures:
     - native-histograms
   additionalArgs:
-    - name: web.enable-remote-write-receiver  
+    - name: web.enable-remote-write-receiver
+  # Remote write configuration to send metrics to Datadog
+  remoteWrite:
+    - url: "https://api.datadoghq.eu/api/v1/series"
+      bearerTokenFile: /etc/datadog/api-key
+      writeRelabelConfigs:
+        # Drop internal Prometheus metrics to reduce costs
+        - sourceLabels: [__name__]
+          regex: "prometheus_.*|go_.*|process_.*"
+          action: drop
+        # Optional: Add environment tag to all metrics
+        - targetLabel: "env"
+          replacement: "production"
+        # Optional: Transform Kubernetes labels to Datadog-friendly tags
+        - sourceLabels: [pod]
+          targetLabel: "pod_name"
+        - sourceLabels: [namespace]
+          targetLabel: "kube_namespace"
+  # Mount the Datadog API key secret
+  secrets:
+    - datadog
 
