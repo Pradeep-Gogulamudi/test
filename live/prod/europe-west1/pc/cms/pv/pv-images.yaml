@@ -6,7 +6,7 @@ metadata:
 spec:
   storageClassName: ""
   capacity:
-    storage: 14.5Ti
+    storage: 16Ti
   accessModes:
     - ReadWriteMany
   persistentVolumeReclaimPolicy: Retain
