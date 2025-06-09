@@ -24,10 +24,10 @@ spec:
     - native-histograms
   additionalArgs:
     - name: web.enable-remote-write-receiver
-  # Remote write configuration to send metrics to Datadog
   remoteWrite:
-    - url: "https://api.datadoghq.eu/api/v1/series"
+    - url: "https://api.datadoghq.eu/api/v1/prometheus"
       authorization:
+        type: Bearer
         credentials:
           name: datadog
           key: api-key
@@ -44,4 +44,3 @@ spec:
           targetLabel: "pod_name"
         - sourceLabels: [namespace]
           targetLabel: "kube_namespace"
-
