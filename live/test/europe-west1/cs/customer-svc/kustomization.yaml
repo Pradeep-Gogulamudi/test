@@ -232,7 +232,7 @@ images:
   newTag: 420a8f02d584eaf9d3fc0c8816fd45293fba3518
 - name: cs-invoice-sender-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-invoice-sender-service
-  newTag: 51de4066c6b00b44135fa13cb5710c737d227c21
+  newTag: 8cdff9c0ec000f1658c24c4c00ef1f14874e2cd8
 - name: cs-order-cancellation-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-order-cancellation-api-service
   newTag: d8784e1e62dc50e685b9b5daf1cb00609ff7aa16
