@@ -1,0 +1,47 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+- integration-amazon-helm.yaml
+
+# patches:
+# - path: patches/sa-patch.yaml
+#   target:
+#     kind: ServiceAccount
+#     name: amazon-integration
+# - path: patches/recent-orders-eu.yaml
+#   target:
+#     kind: CronJob
+#     name: amazon-monthly-orders-eu
+# - path: patches/recent-orders-fe.yaml
+#   target:
+#     kind: CronJob
+#     name: amazon-monthly-orders-fe
+# - path: patches/recent-orders-na.yaml
+#   target:
+#     kind: CronJob
+#     name: amazon-monthly-orders-na
+# - path: patches/crons/process-orders.yaml
+#   target:
+#     kind: CronJob
+#     name: amazon-process-orders
+# - path: patches/crons/process-cancellations.yaml
+#   target:
+#     kind: CronJob
+#     name: process-cancellations
+
+commonLabels:
+  domain: order-processing
+  env: acc
+  region: europe-west1
+
+images:
+- name: integration-amazon-cron
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/integration-amazon-cron
+  newTag: acc-21
+- name: integration-amazon-fpm
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/integration-amazon-fpm
+  newTag: acc-21
+- name: integration-amazon-web
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/integration-amazon-web
+  newTag: acc-21
