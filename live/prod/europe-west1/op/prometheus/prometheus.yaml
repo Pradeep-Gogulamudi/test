@@ -18,29 +18,9 @@ spec:
     runAsNonRoot: true
     runAsUser: 1000
   serviceAccountName: prometheus
-  version: v2.51.2
+  version: v2.54.1
   serviceMonitorSelector: {}
   enableFeatures:
     - native-histograms
   additionalArgs:
     - name: web.enable-remote-write-receiver
-  remoteWrite:
-    - url: "https://api.datadoghq.eu/api/v1/prometheus"
-      authorization:
-        type: Bearer
-        credentials:
-          name: datadog
-          key: api-key
-      writeRelabelConfigs:
-        # Drop internal Prometheus metrics to reduce costs
-        - sourceLabels: [__name__]
-          regex: "prometheus_.*|go_.*|process_.*"
-          action: drop
-        # Optional: Add environment tag to all metrics
-        - targetLabel: "env"
-          replacement: "prod-op"
-        # Optional: Transform Kubernetes labels to Datadog-friendly tags
-        - sourceLabels: [pod]
-          targetLabel: "pod_name"
-        - sourceLabels: [namespace]
-          targetLabel: "kube_namespace"
