@@ -815,19 +815,10 @@ datadog:
 
   ## ref: https://docs.datadoghq.com/agent/kubernetes/prometheus/
   prometheusScrape:
-    # datadog.prometheusScrape.enabled -- Enable autodiscovering pods and services exposing prometheus metrics.
     enabled: true
-    # datadog.prometheusScrape.serviceEndpoints -- Enable generating dedicated checks for service endpoints.
     serviceEndpoints: true
-    # datadog.prometheusScrape.additionalConfigs -- Allows adding advanced openmetrics check configurations with custom discovery rules. (Requires Agent version 7.27+)
     additionalConfigs:
-      - autodiscovery:
-          kubernetes_annotations:
-            include:
-              custom_include_label: 'true'
-            exclude:
-              custom_exclude_label: 'true'
-        configurations:
+      - configurations:
           - openmetrics_endpoint: "http://prometheus-operated.prometheus.svc.cluster.local:9090/metrics"
             namespace: "prometheus"
             metrics:
