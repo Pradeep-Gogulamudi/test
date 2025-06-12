@@ -13,7 +13,7 @@ resources:
 - fluentd.yaml
 - cancellation-service.yaml
 - mailing-service.yaml
-- amazon-integration.yaml
+- integration-amazon.yaml
 - edifact-service.yaml
 - eso-secrets.yaml
 - lightspeed-retail-service.yaml

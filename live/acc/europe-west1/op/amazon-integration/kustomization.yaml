@@ -2,35 +2,37 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
 resources:
-- ../../../../../modules/order-processing/amazon-integration
-- ingress
-- secrets
+
+# - ../../../../../modules/order-processing/amazon-integration
+# - ingress
+# - secrets
 
 patches:
-- path: patches/sa-patch.yaml
-  target:
-    kind: ServiceAccount
-    name: amazon-integration
-- path: patches/recent-orders-eu.yaml
-  target:
-    kind: CronJob
-    name: amazon-monthly-orders-eu
-- path: patches/recent-orders-fe.yaml
-  target:
-    kind: CronJob
-    name: amazon-monthly-orders-fe
-- path: patches/recent-orders-na.yaml
-  target:
-    kind: CronJob
-    name: amazon-monthly-orders-na
-- path: patches/crons/process-orders.yaml
-  target:
-    kind: CronJob
-    name: amazon-process-orders
-- path: patches/crons/process-cancellations.yaml
-  target:
-    kind: CronJob
-    name: process-cancellations
+
+# - path: patches/sa-patch.yaml
+#   target:
+#     kind: ServiceAccount
+#     name: amazon-integration
+# - path: patches/recent-orders-eu.yaml
+#   target:
+#     kind: CronJob
+#     name: amazon-monthly-orders-eu
+# - path: patches/recent-orders-fe.yaml
+#   target:
+#     kind: CronJob
+#     name: amazon-monthly-orders-fe
+# - path: patches/recent-orders-na.yaml
+#   target:
+#     kind: CronJob
+#     name: amazon-monthly-orders-na
+# - path: patches/crons/process-orders.yaml
+#   target:
+#     kind: CronJob
+#     name: amazon-process-orders
+# - path: patches/crons/process-cancellations.yaml
+#   target:
+#     kind: CronJob
+#     name: process-cancellations
 
 commonLabels:
   domain: order-processing
