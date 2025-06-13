@@ -9,7 +9,7 @@ spec:
   - web
   routes:
   - kind: Rule
-    match: Host(`cs-api.vidaxl.net`) && PathPrefix(`/1/6e5e62e0735c927f01356628bbe0dc2d/orderservice/customerportal/`)
+    match: Host(`cs-api.vidaxl.net`) && PathPrefix(`/1/6e5e62e0735c927f01356628bbe0dc2d/orderservice/customerportal`)
     middlewares:
     - name: https-only
       namespace: default
@@ -52,7 +52,7 @@ spec:
   - websecure
   routes:
   - kind: Rule
-    match: Host(`cs-api.vidaxl.net`) && PathPrefix(`/1/6e5e62e0735c927f01356628bbe0dc2d/orderservice/customerportal/`)
+    match: Host(`cs-api.vidaxl.net`) && PathPrefix(`/1/6e5e62e0735c927f01356628bbe0dc2d/orderservice/customerportal`)
     middlewares:
     - name: replacepathregex-order-service
     - name: ipwhitelist
