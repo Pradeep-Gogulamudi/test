@@ -819,15 +819,26 @@ datadog:
     serviceEndpoints: true
     additionalConfigs:
       - configurations:
-          - openmetrics_endpoint: "http://prometheus-operated.prometheus.svc.cluster.local:9090/metrics"
-            namespace: "prometheus"
+          - openmetrics_endpoint: "http://mailing-service.mailing-service.svc.cluster.local:80/metrics"
+            namespace: "mailing"
             metrics:
-              - ".*"
-            max_returned_metrics: 5000
+              - "mailing_service_.*"
+              - "php_.*"
             timeout: 30
             tags:
-              - "source:prometheus"
-              - "env:prod-op"
+              - "service:mailing"
+              - "env:prod"
+              - "domain:order-processing"
+      - configurations:
+          - openmetrics_endpoint: "http://auth-service.order-processing.svc.cluster.local:80/metrics"
+            namespace: "auth"
+            metrics:
+              - ".*"
+            timeout: 30
+            tags:
+              - "service:auth"
+              - "env:prod"
+              - "domain:order-processing"
         # - send_distribution_buckets: true
         #   timeout: 5
     # datadog.prometheusScrape.version -- Version of the openmetrics check to schedule by default.
