@@ -831,12 +831,53 @@ datadog:
               - "domain:order-processing"
       - configurations:
           - openmetrics_endpoint: "http://auth-service.order-processing.svc.cluster.local:80/metrics"
-            namespace: "auth"
+            namespace: "order-processing"
             metrics:
               - ".*"
             timeout: 30
             tags:
               - "service:auth"
+              - "env:prod"
+              - "domain:order-processing"
+      - configurations:
+          - openmetrics_endpoint: "http://cancellation-service.cancellation-service.svc.cluster.local:80/metrics"
+            namespace: "cancellation-service"
+            metrics:
+            metrics:
+              - ".*"
+            timeout: 30
+            tags:
+              - "service:cancellation"
+              - "env:prod"
+              - "domain:order-processing"
+      - configurations:
+          - openmetrics_endpoint: "http://salesoffice-service.order-processing.svc.cluster.local:80/metrics"
+            namespace: "order-processing"
+            metrics:
+              - ".*"
+            timeout: 30
+            tags:
+              - "service:salesoffice"
+              - "env:prod"
+              - "domain:order-processing"
+      - configurations:
+          - openmetrics_endpoint: "http://cod-aftership-service.order-processing.svc.cluster.local:80/metrics"
+            namespace: "order-processing"
+            metrics:
+              - ".*"
+            timeout: 30
+            tags:
+              - "service:aftership"
+              - "env:prod"
+              - "domain:order-processing"      
+      - configurations:
+          - openmetrics_endpoint: "http://error-service.order-processing.svc.cluster.local:80/metrics"
+            namespace: "order-processing"
+            metrics:
+              - ".*"
+            timeout: 30
+            tags:
+              - "service:error"
               - "env:prod"
               - "domain:order-processing"
         # - send_distribution_buckets: true
