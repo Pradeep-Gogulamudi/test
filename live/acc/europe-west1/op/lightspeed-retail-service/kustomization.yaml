@@ -1,11 +1,11 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
-resources:
 # - ../../../../../modules/order-processing/lightspeed-retail-service
 # - ../../../../../modules/order-processing/adyenspeed-service
 # - ingress
 # - secrets
+resources:
 - adyenspeed-service.yaml
 - lightspeed-retail-service-helm.yaml
 - adyenspeed-cm.yaml
@@ -21,10 +21,10 @@ images:
   newTag: acc-3
 - name: lightspeed-retail-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/lightspeed-retail-service-cron
-  newTag: acc-8
+  newTag: acc-9
 - name: lightspeed-retail-service-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/lightspeed-retail-service-fpm
-  newTag: acc-8
+  newTag: acc-9
 - name: lightspeed-retail-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/lightspeed-retail-service-web
-  newTag: acc-8
+  newTag: acc-9
