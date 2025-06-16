@@ -22,8 +22,6 @@ resources:
 - argo-events.yaml
 - automation-tests.yaml
 - vusiongroup-data-sync-service.yaml
-- salesoffice-service.yaml
-- secret-manager-service.yaml
 
 patches:
 - target:
