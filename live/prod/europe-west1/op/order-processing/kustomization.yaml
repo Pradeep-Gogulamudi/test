@@ -108,7 +108,7 @@ images:
   newTag: prod-5
 - name: esb
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-op
-  newTag: prod-125-46e9a9dbc30a540adf141d878b5a5066355c7c32
+  newTag: prod-126-976cbc7809c6cf1a0815bcf9475cb6fb45b2c7dd
 - name: esb-data-scrambler
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-data-scrambler
   newTag: prod-2
