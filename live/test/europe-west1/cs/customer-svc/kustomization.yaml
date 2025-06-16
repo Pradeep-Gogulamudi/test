@@ -220,7 +220,7 @@ images:
   newTag: 156aa4ec87b4e0dbdcd9d75b74be67bdd5523bc4
 - name: cs-documents-search-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-documents-search-service
-  newTag: edbef81a06bde78e13be1c0ed7b14dabc520b895
+  newTag: 736c5dac2d099dda9b6e7235105da7b790e4f20d
 - name: cs-documents-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-documents-service
   newTag: c815ca352925f94d6db1b58c7e062a1adb9622d9
