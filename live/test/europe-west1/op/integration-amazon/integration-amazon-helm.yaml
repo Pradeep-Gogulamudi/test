@@ -82,7 +82,7 @@ spec:
       initContainers:
         - image: integration-amazon-fpm
           name: integration-amazon-migrations
-          command: ["php", "artisan", "migrate"]
+          command: ["php", "artisan", "migrate", "--force"]
           env:
             - name: LOGFORMAT
               value: "json"
@@ -1163,7 +1163,7 @@ spec:
     - websecure
   routes:
     - kind: Rule
-      match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/integration-amazon`)
+      match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/amazon`)
       middlewares:
         - name: integration-amazon-rewrite
         - name: ipwhitelist
@@ -1185,5 +1185,5 @@ metadata:
   namespace: order-processing
 spec:
   replacePathRegex:
-    regex: ^/integration-amazon/(.*)
+    regex: ^/amazon/(.*)
     replacement: /$1
