@@ -164,10 +164,10 @@ patches:
   target:
     kind: Deployment
     name: quality-pictures-service-archive
-# - path: patches/cs-invoice-sender-service.yaml
-#   target:
-#     kind: Deployment
-#     name: cs-invoice-sender-service
+- path: patches/cs-invoice-sender-service.yaml
+  target:
+    kind: Deployment
+    name: cs-invoice-sender-service
 
 commonLabels:
   domain: customer-svc
