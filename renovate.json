@@ -14,7 +14,7 @@
   "packageRules": [
     {
       "description": "Group all dependencies for shared modules",
-      "matchPaths": [
+      "matchFileNames": [
         "modules/**"
       ],
       "groupName": "modules dependencies",
@@ -22,7 +22,7 @@
     },
     {
       "description": "Group all dependencies for the 'mgmt' environment",
-      "matchPaths": [
+      "matchFileNames": [
         "live/mgmt/**"
       ],
       "groupName": "mgmt dependencies",
@@ -30,7 +30,7 @@
     },
     {
       "description": "Group all dependencies for the 'test' environment",
-      "matchPaths": [
+      "matchFileNames": [
         "live/test/**"
       ],
       "groupName": "test dependencies",
@@ -38,7 +38,7 @@
     },
     {
       "description": "Group all dependencies for the 'acc' environment",
-      "matchPaths": [
+      "matchFileNames": [
         "live/acc/**"
       ],
       "groupName": "acc dependencies",
@@ -46,7 +46,7 @@
     },
     {
       "description": "Group all dependencies for the 'prod' environment",
-      "matchPaths": [
+      "matchFileNames": [
         "live/prod/**"
       ],
       "groupName": "prod dependencies",
