@@ -13,6 +13,46 @@
   "ignoreDeps": [],
   "packageRules": [
     {
+      "description": "Group all dependencies for shared modules",
+      "matchPaths": [
+        "modules/**"
+      ],
+      "groupName": "modules dependencies",
+      "groupSlug": "modules"
+    },
+    {
+      "description": "Group all dependencies for the 'mgmt' environment",
+      "matchPaths": [
+        "live/mgmt/**"
+      ],
+      "groupName": "mgmt dependencies",
+      "groupSlug": "mgmt"
+    },
+    {
+      "description": "Group all dependencies for the 'test' environment",
+      "matchPaths": [
+        "live/test/**"
+      ],
+      "groupName": "test dependencies",
+      "groupSlug": "test"
+    },
+    {
+      "description": "Group all dependencies for the 'acc' environment",
+      "matchPaths": [
+        "live/acc/**"
+      ],
+      "groupName": "acc dependencies",
+      "groupSlug": "acc"
+    },
+    {
+      "description": "Group all dependencies for the 'prod' environment",
+      "matchPaths": [
+        "live/prod/**"
+      ],
+      "groupName": "prod dependencies",
+      "groupSlug": "prod"
+    },
+    {
       "matchUpdateTypes": [
         "major"
       ],
