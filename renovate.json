@@ -98,7 +98,7 @@
     "enabled": true
   },
   "rangeStrategy": "auto",
-  "stabilityDays": 5,
+  "minimumReleaseAge": "5 days",
   "labels": [
     "dependencies",
     "renovate"
