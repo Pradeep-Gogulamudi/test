@@ -2,7 +2,7 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
   - ns.yaml
-  - https://github.com/argoproj/argo-cd/manifests/ha/cluster-install?ref=v2.10.18
+  - https://github.com/argoproj/argo-cd/manifests/ha/cluster-install?ref=v2.11.13
   - backend-config.yaml
   - applications
 
@@ -57,3 +57,15 @@ patches:
       kind: Deployment
       name: argocd-repo-server
       version: v1
+  - path: redis-networkpolicy-egress-patch.yaml # ArgoCD v2.10 -> v2.11
+    target:
+      kind: NetworkPolicy
+      name: argocd-redis-network-policy
+      version: v1
+      group: networking.k8s.io
+  - path: redis-ha-haproxy-egress-patch.yaml # ArgoCD v2.10 -> v2.11
+    target:
+      kind: NetworkPolicy
+      name: argocd-redis-ha-haproxy
+      version: v1
+      group: networking.k8s.io
