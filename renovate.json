@@ -12,8 +12,8 @@
   ],
   "kubernetes": {
     "fileMatch": [
-      ".*\\.yaml$",
-      ".*\\.yml$"
+      "**/*.yaml",
+      "**/*.yml"
     ]
   },
   "kustomize": {
