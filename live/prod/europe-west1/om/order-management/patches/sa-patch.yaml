@@ -4,4 +4,4 @@ metadata:
   name: order-management
   namespace: selenium
   annotations:
-    iam.gke.io/gcp-service-account: project-service-account@vdxl-prod-order-management-01.iam.gserviceaccount.com
+    iam.gke.io/gcp-service-account: composer-prod-sa@vdxl-prod-order-management-01.iam.gserviceaccount.com
