@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: not-important
+  annotations:
+    # on-sync-succeeded.recipients.argocd-notifications.argoproj.io: "slack:bt-domain-b2b-deployments"
+    # on-sync-failed.recipients.argocd-notifications.argoproj.io: "slack:bt-domain-b2b-deployments"Add commentMore actions
+    # on-health-degraded.recipients.argocd-notifications.argoproj.io: "slack:bt-domain-b2b-alerts"
+spec:
+  project: order-management-tooling
+  source:
+    repoURL: "ssh://git@github.com/Cloud-Technology-Solutions/vidaxl-k8s.git"
+    targetRevision: master
+  destination:
+    server: https://23.251.134.249
+  syncPolicy:
+    automated:
+      prune: true
