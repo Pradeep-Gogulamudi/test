@@ -172,6 +172,10 @@ patches:
   target:
     kind: Deployment
     name: cs-cooling-off-period-service
+- path: patches/cs-warranty-service.yaml
+  target:
+    kind: Deployment
+    name: cs-warranty-service
 
 commonLabels:
   domain: customer-svc
