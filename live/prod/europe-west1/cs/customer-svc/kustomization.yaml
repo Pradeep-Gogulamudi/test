@@ -168,6 +168,10 @@ patches:
   target:
     kind: Deployment
     name: cs-invoice-sender-service
+- path: patches/cs-cooling-off-period-service.yaml
+  target:
+    kind: Deployment
+    name: cs-cooling-off-period-service
 
 commonLabels:
   domain: customer-svc
