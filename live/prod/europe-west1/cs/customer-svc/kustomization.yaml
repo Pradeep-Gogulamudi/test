@@ -176,6 +176,10 @@ patches:
   target:
     kind: Deployment
     name: cs-warranty-service
+- path: patches/cs-product-state-service.yaml
+  target:
+    kind: Deployment
+    name: cs-product-state-service
 
 commonLabels:
   domain: customer-svc
