@@ -180,6 +180,10 @@ patches:
   target:
     kind: Deployment
     name: cs-product-state-service
+- path: patches/zendesk-api-service.yaml
+  target:
+    kind: Deployment
+    name: zendesk-api-service
 
 commonLabels:
   domain: customer-svc
