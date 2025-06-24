@@ -41,6 +41,7 @@ resources:
 - load-testing-service
 - vusiongroup-data-sync-service
 - order-service
+- ../secret-manager-service
 #- integration-amazon
 #- esb-hash2bucket-clang-complete
 #- esb-hash2bucket-order-complete
@@ -232,15 +233,6 @@ images:
 - name: salesoffice-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/salesoffice-service-web
   newTag: test-82
-- name: secret-manager-service-cron
-  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/secret-manager-service-cron
-  newTag: test-9
-- name: secret-manager-service-fpm
-  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/secret-manager-service-fpm
-  newTag: test-9
-- name: secret-manager-service-web
-  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/secret-manager-service-web
-  newTag: test-9
 - name: vusiongroup-data-sync-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/vusiongroup-data-sync-service-cron
   newTag: test-24
