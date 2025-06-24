@@ -18,6 +18,9 @@ configMapGenerator:
     literals:
       - kustomize.buildOptions=--enable-helm
       - accounts.vidaops=login
+      - timeout.reconciliation=300s
+      - timeout.reconciliation.jitter=30s
+      - controller.status.processors=10
     name: argocd-cm
   - behavior: replace
     literals:
