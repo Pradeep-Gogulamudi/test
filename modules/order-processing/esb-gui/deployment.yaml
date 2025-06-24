@@ -20,8 +20,8 @@ spec:
         - name: esb-gui
           command: ["apachectl","-DFOREGROUND"]
           envFrom:
-          - configMapRef:
-              name: esb-gui-cm
+            - secretRef:
+                name: esb-gui
           env:
             - name: LOGFILE
               value: php://stdout
