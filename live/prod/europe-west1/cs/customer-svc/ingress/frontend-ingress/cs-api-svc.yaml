@@ -133,7 +133,7 @@ metadata:
   namespace: customer-svc
 spec:
   replacePathRegex:
-    regex: ^/1/6e5e62e0735c927f01356628bbe0dc2d/trackingservice/customerportal/(.*)
+    regex: ^/1/6e5e62e0735c927f01356628bbe0dc2d/trackingservice/customerportal/api/status(.*)
     replacement: /api/status/$1
 ---
 # Certificates for svc
