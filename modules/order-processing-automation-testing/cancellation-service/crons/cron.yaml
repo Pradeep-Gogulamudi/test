@@ -19,9 +19,9 @@ spec:
               requests:
                 cpu: 50m
                 memory: 256Mi
-              limits:
-                cpu: 0.5
-                memory: 1Gi
+                limits:
+                  cpu: 0.5
+                  memory: 1Gi
             volumeMounts:
             - name: server-ca
               mountPath: /certs/server-ca.pem
