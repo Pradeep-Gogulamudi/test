@@ -221,7 +221,7 @@ images:
   newTag: b18a98421643143017edac74c74e689d6818e89b
 - name: cs-cooling-off-period-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-cooling-off-period-service
-  newTag: 6ffd5a745818d24b6a30ad67bfdbafa1a79fcdcd
+  newTag: f793f159a1ef4a9074a3549c65e968a11e52f007
 - name: cs-corea-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-corea-service
   newTag: de9fdc9a0deaf8a59465fedff3c5d7d68218fca0
