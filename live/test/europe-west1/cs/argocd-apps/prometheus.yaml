@@ -14,4 +14,4 @@ spec:
     automated:
       prune: true
       allowEmpty: true
-      selfHeal: true
+      # selfHeal: true
