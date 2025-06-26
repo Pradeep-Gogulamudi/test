@@ -7,6 +7,7 @@ spec:
   secretStoreRef:
     kind: ClusterSecretStore
     name: mgmt-secretstore
+    namespace: external-secrets # name of the SecretStore (or kind specified)
   target:
     name: git-mirror-infra-live # name of the k8s Secret to be created
     creationPolicy: Owner
