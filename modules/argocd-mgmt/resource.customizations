@@ -2,3 +2,9 @@ apiextensions.k8s.io/CustomResourceDefinition:
   ignoreDifferences: |
     jsonPointers:
     - /status
+external-secrets.io/ExternalSecret:
+  ignoreDifferences: |
+    jsonPointers:
+      - /spec/data/0/remoteRef/conversionStrategy
+      - /spec/data/0/remoteRef/decodingStrategy
+      - /spec/data/0/remoteRef/metadataPolicy
