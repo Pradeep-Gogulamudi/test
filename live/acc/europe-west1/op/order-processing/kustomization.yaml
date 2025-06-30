@@ -28,7 +28,6 @@ resources:
 - esb-gui
 - esb-redis
 - salesoffice-service
-- cod-aftership-service
 - ../secret-manager-service
 
 patches:
