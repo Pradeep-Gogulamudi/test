@@ -296,194 +296,194 @@ spec:
     options:
       name: tls13
 ---
-apiVersion: traefik.io/v1alpha1
-kind: IngressRoute
-metadata:
-  name: error-service-http
-  namespace: order-processing
-spec:
-  entryPoints:
-  - web
-  routes:
-  - kind: Rule
-    match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/error-service`)
-    middlewares:
-    - name: https-only
-      namespace: default
-    - name: ipwhitelist
-      namespace: default
-    services:
-    - name: error-service
-      passHostHeader: true
-      port: 80
----
-apiVersion: traefik.io/v1alpha1
-kind: IngressRoute
-metadata:
-  name: error-service-https
-  namespace: order-processing
-spec:
-  entryPoints:
-  - websecure
-  routes:
-  - kind: Rule
-    match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/error-service`)
-    middlewares:
-    - name: error-service-redirect
-    - name: error-service-rewrite
-    - name: ipwhitelist
-      namespace: default
-    services:
-    - name: error-service
-      passHostHeader: true
-      port: 80
-  tls:
-    secretName: op-services-cert
-    options:
-      name: tls13
----
-apiVersion: traefik.io/v1alpha1
-kind: Middleware
-metadata:
-  name: error-service-rewrite
-  namespace: order-processing
-spec:
-  replacePathRegex:
-    regex: ^/error-service/(.*)
-    replacement: /$1
----
-apiVersion: traefik.containo.us/v1alpha1
-kind: Middleware
-metadata:
-  name: error-service-redirect
-  namespace: order-processing
-spec:
-  redirectRegex:
-    permanent: true
-    regex: https://op-services-test.vidaxl.org/error-service$
-    replacement: https://op-services-test.vidaxl.org/error-service/
----
-apiVersion: traefik.io/v1alpha1
-kind: IngressRoute
-metadata:
-  name: auth-service-http
-  namespace: order-processing
-spec:
-  entryPoints:
-  - web
-  routes:
-  - kind: Rule
-    match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/auth-service`)
-    middlewares:
-    - name: https-only
-      namespace: default
-    - name: ipwhitelist
-      namespace: default
-    services:
-    - name: auth-service
-      passHostHeader: true
-      port: 80
----
-apiVersion: traefik.io/v1alpha1
-kind: IngressRoute
-metadata:
-  name: auth-service-https
-  namespace: order-processing
-spec:
-  entryPoints:
-  - websecure
-  routes:
-  - kind: Rule
-    match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/auth-service`)
-    middlewares:
-    - name: auth-service-redirect
-    - name: auth-service-rewrite
-    - name: ipwhitelist
-      namespace: default
-    services:
-    - name: auth-service
-      passHostHeader: true
-      port: 80
-  tls:
-    secretName: op-services-cert
-    options:
-      name: tls13
----
-apiVersion: traefik.io/v1alpha1
-kind: Middleware
-metadata:
-  name: auth-service-rewrite
-  namespace: order-processing
-spec:
-  replacePathRegex:
-    regex: ^/auth-service/(.*)
-    replacement: /$1
----
-apiVersion: traefik.containo.us/v1alpha1
-kind: Middleware
-metadata:
-  name: auth-service-redirect
-  namespace: order-processing
-spec:
-  redirectRegex:
-    permanent: true
-    regex: https://op-services-test.vidaxl.org/auth-service$
-    replacement: https://op-services-test.vidaxl.org/auth-service/
----
-apiVersion: traefik.io/v1alpha1
-kind: IngressRoute
-metadata:
-  name: salesoffice-service-http
-  namespace: order-processing
-spec:
-  entryPoints:
-  - web
-  routes:
-  - kind: Rule
-    match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/salesoffice-service`)
-    middlewares:
-    - name: https-only
-      namespace: default
-    - name: ipwhitelist
-      namespace: default
-    services:
-    - name: salesoffice-service
-      passHostHeader: true
-      port: 80
----
-apiVersion: traefik.io/v1alpha1
-kind: IngressRoute
-metadata:
-  name: salesoffice-service-https
-  namespace: order-processing
-spec:
-  entryPoints:
-  - websecure
-  routes:
-  - kind: Rule
-    match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/salesoffice-service`)
-    middlewares:
-    - name: salesoffice-service-rewrite
-    - name: ipwhitelist
-      namespace: default
-    services:
-    - name: salesoffice-service
-      passHostHeader: true
-      port: 80
-  tls:
-    secretName: op-services-cert
-    options:
-      name: tls13
----
-apiVersion: traefik.io/v1alpha1
-kind: Middleware
-metadata:
-  name: salesoffice-service-rewrite
-  namespace: order-processing
-spec:
-  replacePathRegex:
-    regex: ^/salesoffice-service/(.*)
-    replacement: /$1
+# apiVersion: traefik.io/v1alpha1
+# kind: IngressRoute
+# metadata:
+#   name: error-service-http
+#   namespace: order-processing
+# spec:
+#   entryPoints:
+#   - web
+#   routes:
+#   - kind: Rule
+#     match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/error-service`)
+#     middlewares:
+#     - name: https-only
+#       namespace: default
+#     - name: ipwhitelist
+#       namespace: default
+#     services:
+#     - name: error-service
+#       passHostHeader: true
+#       port: 80
+# ---
+# apiVersion: traefik.io/v1alpha1
+# kind: IngressRoute
+# metadata:
+#   name: error-service-https
+#   namespace: order-processing
+# spec:
+#   entryPoints:
+#   - websecure
+#   routes:
+#   - kind: Rule
+#     match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/error-service`)
+#     middlewares:
+#     - name: error-service-redirect
+#     - name: error-service-rewrite
+#     - name: ipwhitelist
+#       namespace: default
+#     services:
+#     - name: error-service
+#       passHostHeader: true
+#       port: 80
+#   tls:
+#     secretName: op-services-cert
+#     options:
+#       name: tls13
+# ---
+# apiVersion: traefik.io/v1alpha1
+# kind: Middleware
+# metadata:
+#   name: error-service-rewrite
+#   namespace: order-processing
+# spec:
+#   replacePathRegex:
+#     regex: ^/error-service/(.*)
+#     replacement: /$1
+# ---
+# apiVersion: traefik.containo.us/v1alpha1
+# kind: Middleware
+# metadata:
+#   name: error-service-redirect
+#   namespace: order-processing
+# spec:
+#   redirectRegex:
+#     permanent: true
+#     regex: https://op-services-test.vidaxl.org/error-service$
+#     replacement: https://op-services-test.vidaxl.org/error-service/
+# ---
+# apiVersion: traefik.io/v1alpha1
+# kind: IngressRoute
+# metadata:
+#   name: auth-service-http
+#   namespace: order-processing
+# spec:
+#   entryPoints:
+#   - web
+#   routes:
+#   - kind: Rule
+#     match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/auth-service`)
+#     middlewares:
+#     - name: https-only
+#       namespace: default
+#     - name: ipwhitelist
+#       namespace: default
+#     services:
+#     - name: auth-service
+#       passHostHeader: true
+#       port: 80
+# ---
+# apiVersion: traefik.io/v1alpha1
+# kind: IngressRoute
+# metadata:
+#   name: auth-service-https
+#   namespace: order-processing
+# spec:
+#   entryPoints:
+#   - websecure
+#   routes:
+#   - kind: Rule
+#     match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/auth-service`)
+#     middlewares:
+#     - name: auth-service-redirect
+#     - name: auth-service-rewrite
+#     - name: ipwhitelist
+#       namespace: default
+#     services:
+#     - name: auth-service
+#       passHostHeader: true
+#       port: 80
+#   tls:
+#     secretName: op-services-cert
+#     options:
+#       name: tls13
+# ---
+# apiVersion: traefik.io/v1alpha1
+# kind: Middleware
+# metadata:
+#   name: auth-service-rewrite
+#   namespace: order-processing
+# spec:
+#   replacePathRegex:
+#     regex: ^/auth-service/(.*)
+#     replacement: /$1
+# ---
+# apiVersion: traefik.containo.us/v1alpha1
+# kind: Middleware
+# metadata:
+#   name: auth-service-redirect
+#   namespace: order-processing
+# spec:
+#   redirectRegex:
+#     permanent: true
+#     regex: https://op-services-test.vidaxl.org/auth-service$
+#     replacement: https://op-services-test.vidaxl.org/auth-service/
+# ---
+# apiVersion: traefik.io/v1alpha1
+# kind: IngressRoute
+# metadata:
+#   name: salesoffice-service-http
+#   namespace: order-processing
+# spec:
+#   entryPoints:
+#   - web
+#   routes:
+#   - kind: Rule
+#     match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/salesoffice-service`)
+#     middlewares:
+#     - name: https-only
+#       namespace: default
+#     - name: ipwhitelist
+#       namespace: default
+#     services:
+#     - name: salesoffice-service
+#       passHostHeader: true
+#       port: 80
+# ---
+# apiVersion: traefik.io/v1alpha1
+# kind: IngressRoute
+# metadata:
+#   name: salesoffice-service-https
+#   namespace: order-processing
+# spec:
+#   entryPoints:
+#   - websecure
+#   routes:
+#   - kind: Rule
+#     match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/salesoffice-service`)
+#     middlewares:
+#     - name: salesoffice-service-rewrite
+#     - name: ipwhitelist
+#       namespace: default
+#     services:
+#     - name: salesoffice-service
+#       passHostHeader: true
+#       port: 80
+#   tls:
+#     secretName: op-services-cert
+#     options:
+#       name: tls13
+# ---
+# apiVersion: traefik.io/v1alpha1
+# kind: Middleware
+# metadata:
+#   name: salesoffice-service-rewrite
+#   namespace: order-processing
+# spec:
+#   replacePathRegex:
+#     regex: ^/salesoffice-service/(.*)
+#     replacement: /$1
 
 # ---
 # apiVersion: traefik.io/v1alpha1
@@ -595,138 +595,139 @@ spec:
   replacePathRegex:
     regex: ^/load-testing-service/(.*)
     replacement: /$1
----
-apiVersion: traefik.io/v1alpha1
-kind: IngressRoute
-metadata:
-  name: cod-aftership-service-http
-  namespace: order-processing
-spec:
-  entryPoints:
-  - web
-  routes:
-  - kind: Rule
-    match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/cod-aftership-service`)
-    middlewares:
-    - name: https-only
-      namespace: default
-    - name: ipwhitelist
-      namespace: default
-    services:
-    - name: cod-aftership-service
-      passHostHeader: true
-      port: 80
-      sticky:
-        cookie:
-          name: "traefik-session"
-          httpOnly: true
-          secure: true
----
-apiVersion: traefik.io/v1alpha1
-kind: IngressRoute
-metadata:
-  name: cod-aftership-service-https
-  namespace: order-processing
-spec:
-  entryPoints:
-  - websecure
-  routes:
-  - kind: Rule
-    match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/cod-aftership-service`)
-    middlewares:
-    - name: cod-service-redirect
-    - name: cod-aftership-service-rewrite
-    - name: ipwhitelist
-      namespace: default
-    services:
-    - name: cod-aftership-service
-      passHostHeader: true
-      port: 80
-      sticky:
-        cookie:
-          name: "traefik-session"
-          httpOnly: true
-          secure: true
-  tls:
-    secretName: op-services-cert
-    options:
-      name: tls13
----
-apiVersion: traefik.io/v1alpha1
-kind: Middleware
-metadata:
-  name: cod-aftership-service-rewrite
-  namespace: order-processing
-spec:
-  replacePathRegex:
-    regex: ^/cod-aftership-service/(.*)
-    replacement: /$1
----
-apiVersion: traefik.io/v1alpha1
-kind: IngressRoute
-metadata:
-  name: vusiongroup-data-sync-service-http
-  namespace: order-processing
-spec:
-  entryPoints:
-  - web
-  routes:
-  - kind: Rule
-    match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/vusiongroup-data-sync-service`)
-    middlewares:
-    - name: https-only
-      namespace: default
-    - name: ipwhitelist
-      namespace: default
-    services:
-    - name: vusiongroup-data-sync-service
-      passHostHeader: true
-      port: 80
----
-apiVersion: traefik.io/v1alpha1
-kind: IngressRoute
-metadata:
-  name: vusiongroup-data-sync-service-https
-  namespace: order-processing
-spec:
-  entryPoints:
-  - websecure
-  routes:
-  - kind: Rule
-    match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/vusiongroup-data-sync-service`)
-    middlewares:
-    - name: vusiongroup-data-sync-service-rewrite
-    - name: ipwhitelist
-      namespace: default
-    services:
-    - name: vusiongroup-data-sync-service
-      passHostHeader: true
-      port: 80
-  tls:
-    secretName: op-services-cert
-    options:
-      name: tls13
----
-apiVersion: traefik.io/v1alpha1
-kind: Middleware
-metadata:
-  name: vusiongroup-data-sync-service-rewrite
-  namespace: order-processing
-spec:
-  replacePathRegex:
-    regex: ^/vusiongroup-data-sync-service/(.*)
-    replacement: /$1
----
-apiVersion: traefik.containo.us/v1alpha1
-kind: Middleware
-metadata:
-  name: cod-service-redirect
-  namespace: order-processing
-spec:
-  redirectRegex:
-    permanent: true
-    regex: https://op-services-test.vidaxl.org/cod-aftership-service$
-    replacement: https://op-services-test.vidaxl.org/cod-aftership-service/
+# ---
+# apiVersion: traefik.io/v1alpha1
+# kind: IngressRoute
+# metadata:
+#   name: cod-aftership-service-http
+#   namespace: order-processing
+# spec:
+#   entryPoints:
+#   - web
+#   routes:
+#   - kind: Rule
+#     match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/cod-aftership-service`)
+#     middlewares:
+#     - name: https-only
+#       namespace: default
+#     - name: ipwhitelist
+#       namespace: default
+#     services:
+#     - name: cod-aftership-service
+#       passHostHeader: true
+#       port: 80
+#       sticky:
+#         cookie:
+#           name: "traefik-session"
+#           httpOnly: true
+#           secure: true
+# ---
+# apiVersion: traefik.io/v1alpha1
+# kind: IngressRoute
+# metadata:
+#   name: cod-aftership-service-https
+#   namespace: order-processing
+# spec:
+#   entryPoints:
+#   - websecure
+#   routes:
+#   - kind: Rule
+#     match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/cod-aftership-service`)
+#     middlewares:
+#     - name: cod-service-redirect
+#     - name: cod-aftership-service-rewrite
+#     - name: ipwhitelist
+#       namespace: default
+#     services:
+#     - name: cod-aftership-service
+#       passHostHeader: true
+#       port: 80
+#       sticky:
+#         cookie:
+#           name: "traefik-session"
+#           httpOnly: true
+#           secure: true
+#   tls:
+#     secretName: op-services-cert
+#     options:
+#       name: tls13
+# ---
+# apiVersion: traefik.io/v1alpha1
+# kind: Middleware
+# metadata:
+#   name: cod-aftership-service-rewrite
+#   namespace: order-processing
+# spec:
+#   replacePathRegex:
+#     regex: ^/cod-aftership-service/(.*)
+#     replacement: /$1
+# ---
+# apiVersion: traefik.io/v1alpha1
+# kind: IngressRoute
+# metadata:
+#   name: vusiongroup-data-sync-service-http
+#   namespace: order-processing
+# spec:
+#   entryPoints:
+#   - web
+#   routes:
+#   - kind: Rule
+#     match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/vusiongroup-data-sync-service`)
+#     middlewares:
+#     - name: https-only
+#       namespace: default
+#     - name: ipwhitelist
+#       namespace: default
+#     services:
+#     - name: vusiongroup-data-sync-service
+#       passHostHeader: true
+#       port: 80
+# ---
+# apiVersion: traefik.io/v1alpha1
+# kind: IngressRoute
+# metadata:
+#   name: vusiongroup-data-sync-service-https
+#   namespace: order-processing
+# spec:
+#   entryPoints:
+#   - websecure
+#   routes:
+#   - kind: Rule
+#     match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/vusiongroup-data-sync-service`)
+#     middlewares:
+#     - name: vusiongroup-data-sync-service-rewrite
+#     - name: ipwhitelist
+#       namespace: default
+#     services:
+#     - name: vusiongroup-data-sync-service
+#       passHostHeader: true
+#       port: 80
+#   tls:
+#     secretName: op-services-cert
+#     options:
+#       name: tls13
+# ---
+# apiVersion: traefik.io/v1alpha1
+# kind: Middleware
+# metadata:
+#   name: vusiongroup-data-sync-service-rewrite
+#   namespace: order-processing
+# spec:
+#   replacePathRegex:
+#     regex: ^/vusiongroup-data-sync-service/(.*)
+#     replacement: /$1
+# ---
+# apiVersion: traefik.containo.us/v1alpha1
+# kind: Middleware
+# metadata:
+#   name: cod-service-redirect
+#   namespace: order-processing
+# spec:
+#   redirectRegex:
+#     permanent: true
+#     regex: https://op-services-test.vidaxl.org/cod-aftership-service$
+#     replacement: https://op-services-test.vidaxl.org/cod-aftership-service/
+# ---
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute

@@ -26,6 +26,8 @@ resources:
 - auth-service.yaml
 - error-service.yaml
 - secret-manager-service.yaml
+- salesoffice-service.yaml
+- process-management-service.yaml
 
 patches:
 - target:
