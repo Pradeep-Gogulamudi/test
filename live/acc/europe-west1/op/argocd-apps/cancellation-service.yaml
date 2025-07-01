@@ -8,7 +8,7 @@ metadata:
 spec:
   project: order-processing
   destination:
-    namespace: cancellation-service
+    namespace: order-processing
   source:
     path: live/acc/europe-west1/op/cancellation-service
 

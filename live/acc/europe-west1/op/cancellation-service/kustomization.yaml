@@ -2,24 +2,9 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
 resources:
-- ../../../../../modules/order-processing/cancellation-service-separate
-- ingress
-- secrets
+- cancellation-service-helm.yaml
 
 
-patches:
-- path: patches/sa-patch.yaml
-  target:
-    kind: ServiceAccount
-    name: cancellation-service
-- path: patches/cron.yaml
-  target:
-    kind: CronJob
-    name: cancellation-service-cron
-- path: patches/queue.yaml
-  target:
-    kind: Deployment
-    name: cancellation-order-rest
 
 commonLabels:
   domain: order-processing
@@ -27,9 +12,6 @@ commonLabels:
   region: europe-west1
 
 images:
-- name: cancellation-service
-  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/cancellation-service
-  newTag: test-2
 - name: cancellation-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/cancellation-service-cron
   newTag: acc-17

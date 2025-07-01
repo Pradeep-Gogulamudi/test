@@ -1,27 +1,6 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
-#- listener-193
-#- listener-407
-#- listener-618
-#- cron-campadre
-
-#- cancellation-service
-#- mailing-service
-#- esb-data-scrambler-jobs
-#- esb-redis
-#- esb-redis-cm
-#- esb-focal-cron
-#- esb-focal-listener
-#- esb-focal-transformer
-#- cron-02
-#- cron-02
-# - order-service
-# - error-service
-# - auth-service
-# - salesoffice-service
-# - process-management-service
-#- cod-aftership-service
 resources:
 - ../../../../../modules/order-processing
 - ingress

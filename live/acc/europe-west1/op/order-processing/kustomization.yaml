@@ -21,14 +21,10 @@ resources:
 - listener-02
 - transformer
 - transformer-02
-- error-service
 - satis
-- auth-service
 - gln-service
 - esb-gui
 - esb-redis
-- salesoffice-service
-- ../secret-manager-service
 
 patches:
 - path: patches/sa-patch.yaml
