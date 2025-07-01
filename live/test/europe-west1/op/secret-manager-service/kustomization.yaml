@@ -5,9 +5,7 @@ kind: Kustomization
 # - ingress
 # - secrets
 resources:
-- ../../../../../modules/order-processing/secret-manager-service
-- ingress
-- secrets
+- secret-manager-service-helm.yaml
 
 
 commonLabels:
