@@ -19,7 +19,6 @@ resources:
   - redis.yaml
   - amazon-integration.yaml
   - prometheus.yaml
-  - order-processing-automation-testing.yaml
   - esb-cron.yaml
   - argo-events.yaml
   - grafana.yaml
