@@ -196,6 +196,10 @@ patches:
   target:
     kind: Deployment
     name: cs-user-service
+- path: patches/cs-banner-api-service.yaml
+  target:
+    kind: Deployment
+    name: cs-banner-api-service
 
 commonLabels:
   domain: customer-svc
@@ -209,12 +213,15 @@ images:
 - name: cs-api-automation
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-api-automation
   newTag: 9e9b3202130f6456493febb7e0f97c9bc41e6ee0
+- name: cs-banner-api-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-banner-api-service
+  newTag: c58a68668ea5ab759d63999681afe6d360e09921
 - name: cs-convo-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-convo-service
   newTag: fadcb8b3346c02c416870a761b47e7c48121dfba
 - name: cs-cooling-off-period-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-cooling-off-period-service
-  newTag: 8d643d18f2bf99fd5236eba690f937dd6759612e
+  newTag: 2d641f19a16d92d60ae3c83b8bc9fc35c37b80b7
 - name: cs-corea-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-corea-service
   newTag: 156aa4ec87b4e0dbdcd9d75b74be67bdd5523bc4
@@ -235,13 +242,13 @@ images:
   newTag: f8a2b202c8fa4005725bf0415eaf8ff7aba089c7
 - name: cs-order-cancellation-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-order-cancellation-api-service
-  newTag: d8784e1e62dc50e685b9b5daf1cb00609ff7aa16
+  newTag: f43f72295ec17d430d0a1d350b62c653d5cd09ca
 - name: cs-order-refund-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-order-refund-api-service
-  newTag: c945017a622ecbad9271c8b3fa86099958eb05e5
+  newTag: e0d28207964a3b28d1cb2b90338eb897b4a629c2
 - name: cs-order-replacement-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-order-replacement-api-service
-  newTag: 09046fe999b304a370db1357f5d97273b22174fe
+  newTag: 26b91213ec16a5652dc491d62da6c67d7cb4a203
 - name: cs-order-return-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-order-return-api-service
   newTag: 14030868d54ef2a1141eb2047b327752bc3a9a91
@@ -256,7 +263,7 @@ images:
   newTag: 275819b9334f631e978c216a55599c994c620010
 - name: cs-suggestions-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-suggestions-api-service
-  newTag: 5ba9dc03e809123bf55a4a1fe4365fb323ce3cda
+  newTag: f6252c03bb712f772c4a5058f6533d7a53e7036d
 - name: cs-tracking-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-tracking-api-service
   newTag: 8c88b5689a9cca91c91e4c419a2a76e13d8f3a9e
@@ -286,7 +293,7 @@ images:
   newTag: 2da1ec8fa5b2be4a433ad3a028a40c7fec8a7ac5
 - name: jira-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/jira-service
-  newTag: 61ceb8d6c7812cdf7f322960535fcfb192cfd969
+  newTag: 88ee686e9accb5f5366ab8eb807379bbba7a6728
 - name: memo-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/memo-api-service
   newTag: 78aa07e761a700864ffb4aa0ae22c0f9cf38ccfb
@@ -295,16 +302,16 @@ images:
   newTag: f59f51ddd825c88d8831b50956a46746555d9a18
 - name: nexus-portal
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/nexus-portal
-  newTag: test-737863f7d831b7c38a926f55be8e861cbc184fa7
+  newTag: test-555783e9186270d5e7b0a043bad22747387c3c54
 - name: nexus-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/nexus-service
-  newTag: b08de76f9139065c0ad35d40943b11138824963d
+  newTag: b9cec492e8770123e941edc3a55f34f5868496c5
 - name: oauth-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/oauth-service
   newTag: 73f0b34fdf7b58ac76b1ca22bc112dea80949227
 - name: order-search-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/order-search-api-service
-  newTag: 46cf82ae0b34224b9ff59acd3482259340c7bc6e
+  newTag: 216b3f9db4d9337065a6e45d8e7aec047f239abb
 - name: order-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/order-service
   newTag: 5c2b9a2e4079f7a9255b68c621eba423d52f7cfb
@@ -337,7 +344,7 @@ images:
   newTag: a35fd57f1d1c56a498a8618e5cac505e6a5f7edb
 - name: tracking-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/tracking-service
-  newTag: f066c8829ef8bfa033cf7538fc8631590099db3d
+  newTag: 34588313856f90cb51fa7ba39daf28afc8371fde
 - name: user-data-couchbase-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/user-data-couchbase-service
   newTag: 7550bd61f5c2bc407707b4f7750864771cde94f5
@@ -346,7 +353,7 @@ images:
   newTag: 62c9464a85af2751466fac56a0317236dfa5d712
 - name: zendesk-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/zendesk-api-service
-  newTag: 9325a17d7f316f4c8a1ab6685672830ce7f76f8e
+  newTag: da72aed6a80d3c06363e65c44596e4b1f92c1823
 - name: zendesk-nl-search-app
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/zendesk-nl-search-app
   newTag: 5edd019d2c4c707af2721577cda91347b934cefb

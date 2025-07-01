@@ -1,13 +1,11 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
-resources:
 
 # - ../../../../../modules/order-processing/amazon-integration
 # - ingress
 # - secrets
 
-patches:
 
 # - path: patches/sa-patch.yaml
 #   target:
@@ -42,10 +40,10 @@ commonLabels:
 images:
 - name: integration-amazon-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/integration-amazon-cron
-  newTag: acc-21
+  newTag: acc-22
 - name: integration-amazon-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/integration-amazon-fpm
-  newTag: acc-21
+  newTag: acc-22
 - name: integration-amazon-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/integration-amazon-web
-  newTag: acc-21
+  newTag: acc-22

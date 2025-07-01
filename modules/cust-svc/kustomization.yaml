@@ -45,5 +45,8 @@ resources:
 # - zendesk-admin-scripts
 - cs-pqs-portal-archive
 - quality-pictures-service-archive
-
+- cs-cooling-off-period-service
+- cs-warranty-service
+- cs-product-state-service
+- zendesk-api-service
 - cs-invoice-sender-service
