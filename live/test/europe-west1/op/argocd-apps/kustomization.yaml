@@ -31,6 +31,7 @@ resources:
   - salesoffice-service.yaml
   - edifact-service.yaml
   - cod-aftership-service.yaml
+  - vusiongroup-data-sync-service.yaml
   
 patches:
   - target:
