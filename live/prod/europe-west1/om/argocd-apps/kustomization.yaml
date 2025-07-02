@@ -5,7 +5,7 @@ nameSuffix: -prod-order-management-eu1
 resources:
 - order-management.yaml
 
-patches:Add commentMore actions
+patches:
 - target:
     kind: Application
   path: app-patch.yaml
