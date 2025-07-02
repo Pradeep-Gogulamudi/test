@@ -30,7 +30,6 @@ resources:
 - salesoffice-service
 - cod-aftership-service
 - vusiongroup-data-sync-service
-- secret-manager-service
 
 patches:
 - path: patches/sa-patch.yaml
