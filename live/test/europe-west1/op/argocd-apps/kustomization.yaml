@@ -32,6 +32,7 @@ resources:
   - edifact-service.yaml
   - cod-aftership-service.yaml
   - vusiongroup-data-sync-service.yaml
+  - secret-manager-service.yaml
   
 patches:
   - target:
