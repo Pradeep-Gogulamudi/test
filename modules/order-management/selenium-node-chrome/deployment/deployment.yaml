@@ -8,7 +8,7 @@ metadata:
     domain: order-management
     tags.datadoghq.com/service: "selenium-node-chrome"
 spec:
-  replicas: 1
+  replicas: 4
   selector:
     matchLabels: *Labels
   template:
