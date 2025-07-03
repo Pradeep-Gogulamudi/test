@@ -200,6 +200,10 @@ patches:
   target:
     kind: Deployment
     name: cs-banner-api-service
+- path: patches/cs-suggestions-api-service-migration.yaml
+  target:
+    kind: Deployment
+    name: cs-suggestions-api-service-migration
 
 commonLabels:
   domain: customer-svc
