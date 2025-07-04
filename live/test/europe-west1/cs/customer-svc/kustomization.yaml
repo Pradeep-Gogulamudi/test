@@ -204,6 +204,10 @@ patches:
   target:
     kind: Deployment
     name: cs-suggestions-api-service-migration
+- path: patches/order-service-v2.yaml
+  target:
+    kind: Deployment
+    name: order-service-v2
 
 commonLabels:
   domain: customer-svc
