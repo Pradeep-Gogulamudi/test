@@ -2232,5 +2232,5 @@ metadata:
   namespace: customer-svc
 spec:
   replacePathRegex:
-    regex: ^/order-service/v2/(.*)
+    regex: ^/order-service/(.*)
     replacement: /$1
