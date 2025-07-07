@@ -1,6 +1,7 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
+# - gln-service
 resources:
 - ../../../../../modules/order-processing
 - ingress
@@ -15,7 +16,6 @@ resources:
 - transformer-02
 - esb-gui
 - monitoring-service
-# - gln-service
 - esb-redis
 - load-testing-service
 # - vusiongroup-data-sync-service
@@ -118,7 +118,7 @@ images:
   newTag: test-142
 - name: esb
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-op
-  newTag: test-371-2515d5a816d2260c33471ad8f9415b44047b5ef1
+  newTag: test-468-8507cb92044b98968d32e2955373cd72089fe2ba
 - name: esb-data-scrambler
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-data-scrambler
   newTag: main-16
