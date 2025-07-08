@@ -19,6 +19,7 @@ resources:
   - ../../prod/europe-west1/ws/argocd-apps
   - ../../prod/europe-west1/cs/argocd-apps
   - ../../prod/europe-west1/pc/argocd-apps
+  - ../../prod/europe-west1/om/argocd-apps
   - projects
 
 namespace: argocd

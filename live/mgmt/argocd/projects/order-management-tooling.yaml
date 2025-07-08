@@ -1,0 +1,32 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: order-management-tooling
+  namespace: argocd
+spec:
+  description: VidaXL order-management
+
+  sourceRepos:
+    - "git@github.com:Cloud-Technology-Solutions/vidaxl-k8s.git"
+    - "ssh://git@github.com/Cloud-Technology-Solutions/vidaxl-k8s.git"
+
+  destinations:
+    - namespace: selenium
+      server: https://23.251.134.249
+
+  clusterResourceWhitelist:
+    - group: ""
+      kind: Namespace
+    - group: ""
+      kind: PersistentVolume
+
+  orphanedResources:
+    warn: false
+
+  roles:
+    - name: order-management-tooling-viewer
+      description: Read-only privileges to order-management-tooling
+      policies:
+        - p, proj:order-management-tooling:read-only, applications, get, order-management-tooling/*, allow
+      groups:
+        - order-management-tooling-viewer
