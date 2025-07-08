@@ -208,6 +208,10 @@ patches:
   target:
     kind: Deployment
     name: order-service-v2
+- path: patches/otp-api-service.yaml
+  target:
+    kind: Deployment
+    name: otp-api-service
 
 commonLabels:
   domain: customer-svc
