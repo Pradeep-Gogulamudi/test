@@ -228,6 +228,9 @@ images:
 - name: cs-banner-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-banner-api-service
   newTag: 16b37550f7734a19d1a77405ceb8db74866421d5
+- name: cs-banner-management-portal
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-banner-management-portal
+  newTag: 063d78f0559d0ba7613cdb84c07b61ab939aae80
 - name: cs-convo-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-convo-service
   newTag: 303d5c118385c79adbeb996673fca4c0be2ede0a
