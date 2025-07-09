@@ -212,6 +212,10 @@ patches:
   target:
     kind: Deployment
     name: otp-api-service
+- path: patches/cs-banner-management-portal.yaml
+  target:
+    kind: Deployment
+    name: cs-banner-management-portal
 
 commonLabels:
   domain: customer-svc
