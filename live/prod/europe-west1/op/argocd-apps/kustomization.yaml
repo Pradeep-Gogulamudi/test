@@ -3,33 +3,34 @@ kind: Kustomization
 nameSuffix: -prod-comm-op-eu1
 
 resources:
-  - cluster.yaml
-  - traefik.yaml
-  - order-processing.yaml
-  - cert-manager.yaml
-  - elastic-operator.yaml
-  - elastic.yaml
-  - rabbitmq.yaml
-  - grafana.yaml
-  - datadog.yaml
-  - cancellation-service.yaml
-  - mailing-service.yaml
-  - amazon-integration.yaml
-  - prometheus.yaml
-  - edifact-service.yaml
-  - eso-secrets.yaml
-  - lightspeed-retail-service.yaml
-  - esb-hash2bucket.yaml
-  - secret-manager-service.yaml
+- cluster.yaml
+- traefik.yaml
+- order-processing.yaml
+- cert-manager.yaml
+- elastic-operator.yaml
+- elastic.yaml
+- rabbitmq.yaml
+- grafana.yaml
+- datadog.yaml
+- cancellation-service.yaml
+- mailing-service.yaml
+- amazon-integration.yaml
+- prometheus.yaml
+- edifact-service.yaml
+- eso-secrets.yaml
+- lightspeed-retail-service.yaml
+- esb-hash2bucket.yaml
+- secret-manager-service.yaml
+- cod-aftership-service.yaml
 
 patches:
-  - target:
-      kind: Application
-    path: app-patch.yaml
-  - target:
-      kind: Application
-      labelSelector: domain=order-processing
-    path: comm-op-app-patch.yaml
+- target:
+    kind: Application
+  path: app-patch.yaml
+- target:
+    kind: Application
+    labelSelector: domain=order-processing
+  path: comm-op-app-patch.yaml
 
 commonLabels:
   cluster: comm-op
