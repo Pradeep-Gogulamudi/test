@@ -11,7 +11,7 @@ spec:
     - "ssh://git@github.com/Cloud-Technology-Solutions/vidaxl-k8s.git"
 
   destinations:
-    - namespace: selenium
+    - namespace: "*"
       server: https://23.251.134.249
 
   clusterResourceWhitelist:
