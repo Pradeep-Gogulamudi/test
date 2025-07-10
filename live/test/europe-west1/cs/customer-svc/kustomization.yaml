@@ -236,8 +236,8 @@ images:
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-banner-management-portal
   newTag: 25f8cd3e26051c2e0ed9272676a25c5712bbda83
 - name: cs-convo-service
-  newName: europe-west1-docker.pkg.dev/vdxl-test-cs-customer-svc-01/azure-pipelines-images/cs-convo-service
-  newTag: 20250710.3-a52b73e628228d9c0c36a1d04e348d28d76f32cb
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-convo-service
+  newTag: 303d5c118385c79adbeb996673fca4c0be2ede0a
 - name: cs-cooling-off-period-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-cooling-off-period-service
   newTag: 2d641f19a16d92d60ae3c83b8bc9fc35c37b80b7
