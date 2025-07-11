@@ -453,6 +453,7 @@ spec:
     - kind: Rule
       match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/cod-aftership-service`)
       middlewares:
+        - name: cod-aftership-service-redirect
         - name: cod-aftership-service-rewrite
         - name: ipwhitelist
           namespace: default
@@ -464,6 +465,18 @@ spec:
     secretName: op-services-cert
     options:
       name: tls13
+---
+# Source: template-service/templates/ingress.yaml
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: cod-aftership-service-redirect
+  namespace: order-processing
+spec:
+  redirectRegex:
+    permanent: true
+    regex: https://op-services-test.vidaxl.org/cod-aftership-service$
+    replacement: https://op-services-test.vidaxl.org/cod-aftership-service/
 ---
 # Source: template-service/templates/ingress.yaml
 apiVersion: traefik.io/v1alpha1
