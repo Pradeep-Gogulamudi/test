@@ -11,7 +11,7 @@ spec:
   replicas: 1
   selector:
     matchLabels:
-      app: selenium-chrome # Only use stable, identifying labels here
+      app: selenium-chrome
   template:
     metadata:
       labels:
