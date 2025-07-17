@@ -282,7 +282,7 @@ datadog:
     podLogsPath:
 
   # datadog.expvarPort -- Specify the port to expose pprof and expvar to not interfere with the agent metrics port from the cluster-agent, which defaults to 5000
-  expvarPort: 6001 
+  expvarPort: 6001
 
   ## dogstatsd configuration
 
@@ -874,7 +874,7 @@ clusterAgent:
     name: cluster-agent
 
     # clusterAgent.image.tag -- Cluster Agent image tag to use
-    tag: 7.50.3
+    tag: 7.63.3
 
     # clusterAgent.image.digest -- Cluster Agent image digest to use, takes precedence over tag if specified
     digest: ""
