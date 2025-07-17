@@ -3,17 +3,21 @@ kind: Deployment
 metadata:
   name: selenium-hub
   namespace: selenium
-  labels: &Labels
+  labels:
     app: selenium-hub
     domain: order-management
     tags.datadoghq.com/service: "selenium-hub"
 spec:
   replicas: 1
   selector:
-    matchLabels: *Labels
+    matchLabels:
+      app: selenium-hub
   template:
     metadata:
-      labels: *Labels
+      labels:
+        app: selenium-hub
+        domain: order-management
+        tags.datadoghq.com/service: "selenium-hub"
     spec:
       serviceAccountName: order-management
       containers:
