@@ -15,7 +15,7 @@ images:
   newTag: test-2
 - name: auth-service-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/auth-service-fpm
-  newTag: test-44
+  newTag: test-45
 - name: auth-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/auth-service-web
-  newTag: test-44
+  newTag: test-45
