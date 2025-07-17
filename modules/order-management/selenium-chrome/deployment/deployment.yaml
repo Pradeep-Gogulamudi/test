@@ -3,17 +3,21 @@ kind: Deployment
 metadata:
   name: selenium-chrome
   namespace: selenium
-  labels: &Labels
+  labels:
     app: selenium-chrome
     domain: order-management
     tags.datadoghq.com/service: "selenium-chrome"
 spec:
   replicas: 1
   selector:
-    matchLabels: *Labels
+    matchLabels:
+      app: selenium-chrome # Only use stable, identifying labels here
   template:
     metadata:
-      labels: *Labels
+      labels:
+        app: selenium-chrome
+        domain: order-management
+        tags.datadoghq.com/service: "selenium-chrome"
     spec:
       serviceAccountName: order-management
       containers:
