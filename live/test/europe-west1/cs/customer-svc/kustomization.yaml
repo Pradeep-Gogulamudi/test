@@ -200,6 +200,22 @@ patches:
   target:
     kind: Deployment
     name: cs-banner-api-service
+- path: patches/cs-suggestions-api-service-migration.yaml
+  target:
+    kind: Deployment
+    name: cs-suggestions-api-service-migration
+- path: patches/order-service-v2.yaml
+  target:
+    kind: Deployment
+    name: order-service-v2
+- path: patches/otp-api-service.yaml
+  target:
+    kind: Deployment
+    name: otp-api-service
+- path: patches/cs-banner-management-portal.yaml
+  target:
+    kind: Deployment
+    name: cs-banner-management-portal
 
 commonLabels:
   domain: customer-svc
@@ -215,10 +231,13 @@ images:
   newTag: 9e9b3202130f6456493febb7e0f97c9bc41e6ee0
 - name: cs-banner-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-banner-api-service
-  newTag: c58a68668ea5ab759d63999681afe6d360e09921
+  newTag: 05a2c9e2efbb57d465a3ecc6822dc472ac181019
+- name: cs-banner-management-portal
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-banner-management-portal
+  newTag: 90b7c62b4fab0c3581c89e9ab562090077f84761
 - name: cs-convo-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-convo-service
-  newTag: fadcb8b3346c02c416870a761b47e7c48121dfba
+  newTag: 20250714.1-7d250a9a56dac658884372b00e9a23e9c5e21865
 - name: cs-cooling-off-period-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-cooling-off-period-service
   newTag: 2d641f19a16d92d60ae3c83b8bc9fc35c37b80b7
@@ -263,7 +282,7 @@ images:
   newTag: 275819b9334f631e978c216a55599c994c620010
 - name: cs-suggestions-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-suggestions-api-service
-  newTag: 63b1dca8a6ca2d7c205dbb77f5170ab0edf9c63b
+  newTag: 034f3f937c6fb6c0d0ae5ad8a016e9ed0b398d48
 - name: cs-tracking-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-tracking-api-service
   newTag: 8c88b5689a9cca91c91e4c419a2a76e13d8f3a9e
@@ -272,7 +291,7 @@ images:
   newTag: 67d1c06e81b1b789dd861c21381a5fa13cd8df2b
 - name: cs-warranty-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-warranty-service
-  newTag: abfbed71bd464450bae3464c02a6d301006e306f
+  newTag: 7081f72e8a73aad89edb3e5cffa751a3f13c690d
 - name: elasticsearch-db-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/elasticsearch-db-service
   newTag: 53713f3c6dfd49bddf5c03a22062a50ffd9c36a0
@@ -296,7 +315,7 @@ images:
   newTag: 88ee686e9accb5f5366ab8eb807379bbba7a6728
 - name: memo-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/memo-api-service
-  newTag: 78aa07e761a700864ffb4aa0ae22c0f9cf38ccfb
+  newTag: ba00ef7c2a583053f226f4e9e38ccdee723cb779
 - name: my-account-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/my-account-api-service
   newTag: f59f51ddd825c88d8831b50956a46746555d9a18
@@ -311,13 +330,19 @@ images:
   newTag: 73f0b34fdf7b58ac76b1ca22bc112dea80949227
 - name: order-search-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/order-search-api-service
-  newTag: 8bdb113155faf7fc44189650a01aefea88ca1904
+  newTag: 0edf00e915c869b521ca44583974b985d61a3188
 - name: order-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/order-service
   newTag: 5c2b9a2e4079f7a9255b68c621eba423d52f7cfb
+- name: order-service-v2
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/order-service-v2
+  newTag: 59311a5f5f6863554064b0cc04bf20b107c9cd15
 - name: order-status-tracking-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/order-status-tracking-service
   newTag: b870d1a6951438a784ca4732f7aebd0a865a0f87
+- name: otp-api-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/otp-api-service
+  newTag: 0834709f6f5e5831adb34d8161a65c2856cda093
 - name: permissions-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/permissions-service
   newTag: 691fce3c85139022b2e18a2d2b715a63a49bc7b0

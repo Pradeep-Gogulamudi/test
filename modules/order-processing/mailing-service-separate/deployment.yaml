@@ -8,7 +8,7 @@ metadata:
   name: mailing-service
   namespace: mailing-service
 spec:
-  replicas: 1
+  replicas: 2
   selector:
     matchLabels: *labels
   template:

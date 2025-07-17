@@ -1,11 +1,11 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
-resources:
 # - ../../../../../modules/order-processing/cancellation-service-separate/
 # - ingress
 # - secrets
- - cancellation-service-helm.yaml
+resources:
+- cancellation-service-helm.yaml
 
 # - path: patches/crons/delete-cron.yaml
 #   target:
@@ -43,10 +43,10 @@ images:
   newTag: test-2
 - name: cancellation-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/cancellation-service-cron
-  newTag: test-109
+  newTag: test-111
 - name: cancellation-service-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/cancellation-service-fpm
-  newTag: test-109
+  newTag: test-111
 - name: cancellation-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/cancellation-service-web
-  newTag: test-109
+  newTag: test-111
