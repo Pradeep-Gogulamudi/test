@@ -74,10 +74,10 @@ images:
   newTag: test-2
 - name: auth-service-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/auth-service-fpm
-  newTag: test-44
+  newTag: 20250718.4-6e0be5231ec2e844df67f33e91b20dadc6d10991
 - name: auth-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/auth-service-web
-  newTag: test-44
+  newTag: 20250718.4-6e0be5231ec2e844df67f33e91b20dadc6d10991
 - name: caddy-invoice-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/caddy-invoice-service
   newTag: 958bb416749c51a1a0f2bef5632177f53b10c4f8
