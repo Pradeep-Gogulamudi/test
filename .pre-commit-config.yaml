@@ -1,11 +1,63 @@
+#default_stages: [commit, push]
+
 repos:
+  # Core file hygiene and formatting
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v5.0.0
     hooks:
-      - id: check-yaml
-        args:
-          - --allow-multiple-documents
       - id: end-of-file-fixer
-      - id: check-json
-      - id: check-merge-conflict
       - id: trailing-whitespace
+      - id: check-added-large-files
+      - id: check-merge-conflict
+      - id: check-case-conflict
+      - id: check-yaml
+      - id: check-json
+      - id: check-executables-have-shebangs
+        exclude: '^.*\.(md|txt)$'
+
+  # YAML linting
+  - repo: https://github.com/adrienverge/yamllint
+    rev: v1.37.1
+    hooks:
+      - id: yamllint
+        args: ["-d", "{extends: default, rules: {line-length: disable}}"]
+        files: \.(yaml|yml)$
+
+  # Shell static analysis
+  - repo: https://github.com/koalaman/shellcheck-precommit
+    rev: v0.10.0
+    hooks:
+      - id: shellcheck
+        files: \.sh$
+
+  # Secrets scanning (Gitleaks)
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.27.2
+    hooks:
+      - id: gitleaks
+
+  # Helm chart linting
+  - repo: local
+    hooks:
+      - id: helm-lint
+        name: helm lint
+        entry: bash -c 'for dir in $(find . -name Chart.yaml -exec dirname {} \;); do helm lint "$dir"; done'
+        language: system
+        pass_filenames: false
+        files: ^charts/.*|^helm/.*|Chart\.yaml
+
+  - repo: local
+    hooks:
+      - id: kustomize-build
+        name: Kustomize build sanity check
+        entry: python3 scripts/precommit_kustomize.py
+        language: system
+        files: \.(yaml|yml)$
+
+  # - repo: local
+  #   hooks:
+  #     - id: kustomize-validate
+  #       name: Kustomize build + kubeconform validate
+  #       entry: python3 scripts/precommit_kustomize_validate.py
+  #       language: system
+  #       files: \.(yaml|yml)$
