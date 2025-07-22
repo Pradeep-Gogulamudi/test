@@ -231,10 +231,10 @@ images:
   newTag: 9e9b3202130f6456493febb7e0f97c9bc41e6ee0
 - name: cs-banner-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-banner-api-service
-  newTag: 05a2c9e2efbb57d465a3ecc6822dc472ac181019
+  newTag: 46a7dc503378d1a92f48b2a485a5e261e55adb58
 - name: cs-banner-management-portal
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-banner-management-portal
-  newTag: 90b7c62b4fab0c3581c89e9ab562090077f84761
+  newTag: 0e8155065a21d8e86cdf7f218f9e3527afe6befb
 - name: cs-convo-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-convo-service
   newTag: 303d5c118385c79adbeb996673fca4c0be2ede0a
@@ -282,7 +282,7 @@ images:
   newTag: 275819b9334f631e978c216a55599c994c620010
 - name: cs-suggestions-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-suggestions-api-service
-  newTag: 034f3f937c6fb6c0d0ae5ad8a016e9ed0b398d48
+  newTag: 640c24c8130eae5743387d82dacec628bbd0e985
 - name: cs-tracking-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-tracking-api-service
   newTag: 8c88b5689a9cca91c91e4c419a2a76e13d8f3a9e
