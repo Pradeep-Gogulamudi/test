@@ -1,11 +1,12 @@
+---
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
 resources:
-- ../../../../../modules/salesforce
-- config
-- ingress
-- secrets
+  - ../../../../../modules/salesforce
+  - config
+  - ingress
+  - secrets
 
 commonLabels:
   domain: salesforce
@@ -13,25 +14,25 @@ commonLabels:
   region: europe-west1
 
 patches:
-- path: patches/serviceaccount.yaml
-  target:
-    kind: ServiceAccount
-    name: salesforce
-- path: patches/auctions-service.yaml
-  target:
-    kind: Deployment
-    name: auctions-service
+  - path: patches/serviceaccount.yaml
+    target:
+      kind: ServiceAccount
+      name: salesforce
+  - path: patches/auctions-service.yaml
+    target:
+      kind: Deployment
+      name: auctions-service
 
 images:
-- name: auctions-service
-  newName: gcr.io/vdxl-mgmt-01/auctions-service
-  newTag: 1fe2927213967173017e83d60873670ec9000ec6
-- name: dropshippers-service
-  newName: gcr.io/vdxl-mgmt-01/dropshippers-service
-  newTag: 1b029c53f6970f53904df4f6f3be138046c830a0
-- name: gce-proxy
-  newName: gcr.io/cloudsql-docker/gce-proxy
-  newTag: 1.18.0
-- name: vidaxl-b2b-api
-  newName: gcr.io/vdxl-mgmt-01/vidaxl-b2b-api
-  newTag: e2083fc86467e6913c60835b1452e4b06299c024
+  - name: auctions-service
+    newName: gcr.io/vdxl-mgmt-01/auctions-service
+    newTag: 1fe2927213967173017e83d60873670ec9000ec6
+  - name: dropshippers-service
+    newName: gcr.io/vdxl-mgmt-01/dropshippers-service
+    newTag: 1b029c53f6970f53904df4f6f3be138046c830a0
+  - name: gce-proxy
+    newName: gcr.io/cloudsql-docker/gce-proxy
+    newTag: 1.18.0
+  - name: vidaxl-b2b-api
+    newName: gcr.io/vdxl-mgmt-01/vidaxl-b2b-api
+    newTag: e2083fc86467e6913c60835b1452e4b06299c024

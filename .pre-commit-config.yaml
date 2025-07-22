@@ -1,3 +1,4 @@
+---
 #default_stages: [commit, push]
 
 repos:
@@ -23,6 +24,14 @@ repos:
         args: ["-d", "{extends: default, rules: {line-length: disable}}"]
         files: \.(yaml|yml)$
 
+  # YAML auto-fix with Prettier
+  - repo: https://github.com/pre-commit/mirrors-prettier
+    rev: v4.0.0-alpha.8
+    hooks:
+      - id: prettier
+        additional_dependencies: ["prettier@3.0.0"]
+        files: \.(yaml|yml)$
+
   # Shell static analysis
   - repo: https://github.com/koalaman/shellcheck-precommit
     rev: v0.10.0
@@ -32,7 +41,7 @@ repos:
 
   # Secrets scanning (Gitleaks)
   - repo: https://github.com/gitleaks/gitleaks
-    rev: v8.27.2
+    rev: v8.28.0
     hooks:
       - id: gitleaks
 
