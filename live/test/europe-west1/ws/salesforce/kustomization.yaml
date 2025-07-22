@@ -32,16 +32,17 @@ patches:
     target:
       kind: Deployment
       name: dropshippers-service
+
 images:
-- name: auctions-service
-  newName: gcr.io/vdxl-mgmt-01/auctions-service
-  newTag: 973389b7aac60a5e815cb2ee2059d3974746eb3d
-- name: dropshippers-service
-  newName: gcr.io/vdxl-mgmt-01/dropshippers-service
-  newTag: e84915c89e29eb014dc2370909276c250034c904
-- name: gce-proxy
-  newName: gcr.io/cloudsql-docker/gce-proxy
-  newTag: 1.18.0
-- name: vidaxl-testing
-  newName: gcr.io/vdxl-mgmt-01/vidaxl-testing
-  newTag: 3ff37950133a5f311ca225d4478b18d843ee309d
+  - name: auctions-service
+    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-ws-sf/auctions-service
+    newTag: 870db293d95fbf02bb1761c12eb2c0487acc25da
+  - name: dropshippers-service
+    newName: gcr.io/vdxl-mgmt-01/dropshippers-service
+    newTag: e84915c89e29eb014dc2370909276c250034c904
+  - name: gce-proxy
+    newName: gcr.io/cloudsql-docker/gce-proxy
+    newTag: 1.18.0
+  - name: vidaxl-testing
+    newName: gcr.io/vdxl-mgmt-01/vidaxl-testing
+    newTag: 3ff37950133a5f311ca225d4478b18d843ee309d

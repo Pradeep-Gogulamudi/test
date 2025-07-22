@@ -330,7 +330,7 @@ images:
   newTag: 63c0c4b46b164a11bc889a4eee39ad4e8fcc2152
 - name: order-search-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/order-search-api-service
-  newTag: 61c0a3adb3055adcf984a66404f32a9b43bfe125
+  newTag: 325e843196c8f91e7d430a63d39226214f520048
 - name: order-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/order-service
   newTag: fcaf2074b8ae063aaa942bce21cc07f918be3877
@@ -366,7 +366,7 @@ images:
   newTag: 90d9163aaf838fe43973e14bbe6f3beecb650adb
 - name: tracking-portal
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/tracking-portal
-  newTag: 7a9685873e324e8f6fd1aad6704299dff0f8f9b4
+  newTag: 67fb067f91846fb0ee35e3c48c5a71362008f3d8
 - name: tracking-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/tracking-service
   newTag: 0e3e0e4c9c311fa371a22555cc6c35ef3641f678
@@ -378,7 +378,7 @@ images:
   newTag: 62c9464a85af2751466fac56a0317236dfa5d712
 - name: zendesk-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/zendesk-api-service
-  newTag: 44af124f0793c0c85f091587e0347537d3a30683
+  newTag: 10d17cfd1174d647824a1cd95046c27a5dd5b08f
 - name: zendesk-nl-search-app
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/zendesk-nl-search-app
   newTag: 72bf24d9e3b5f7f63d62e6e30d608866fc72696b

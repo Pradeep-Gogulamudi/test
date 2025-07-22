@@ -1,5 +1,4 @@
----
-#default_stages: [commit, push]
+# default_stages: [commit, push]
 
 repos:
   # Core file hygiene and formatting
@@ -62,11 +61,11 @@ repos:
         entry: python3 scripts/precommit_kustomize.py
         language: system
         files: \.(yaml|yml)$
-
-  # - repo: local
-  #   hooks:
-  #     - id: kustomize-validate
-  #       name: Kustomize build + kubeconform validate
-  #       entry: python3 scripts/precommit_kustomize_validate.py
-  #       language: system
-  #       files: \.(yaml|yml)$
+# The following block is currently disabled. Uncomment to enable full kustomize+validate hook.
+# - repo: local
+#   hooks:
+#     - id: kustomize-validate
+#       name: Kustomize build + kubeconform validate
+#       entry: python3 scripts/precommit_kustomize_validate.py
+#       language: system
+#       files: \.(yaml|yml)$
