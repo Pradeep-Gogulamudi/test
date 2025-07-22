@@ -42,6 +42,10 @@ patches:
   target:
     kind: CronJob
     name: redis-backup-job
+- path: patches/image-backup-service.yaml
+  target:
+    kind: Deployment
+    name: image-backup-service
 
 commonLabels:
   domain: product-content

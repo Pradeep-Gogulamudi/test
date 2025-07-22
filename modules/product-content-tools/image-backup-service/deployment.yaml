@@ -18,7 +18,12 @@ spec:
           command:
             - sh
             - -c
-            - "curl -L -o /data/nid-sku-mapping.csv https://pc-esb.vidaxl.org/filemanager/download/productsuppublic/nid-sku-mapping.csv"
+            - "curl -L -o /data/$CSV_FILENAME $CSV_URL"
+          env:
+            - name: CSV_URL
+              value: ""
+            - name: CSV_FILENAME
+              value: ""
           volumeMounts:
             - name: csv-volume
               mountPath: /data
