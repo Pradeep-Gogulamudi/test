@@ -34,7 +34,7 @@ patches:
 
 images:
 - name: auctions-service
-  newName: gcr.io/vdxl-mgmt-01/auctions-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-ws-sf/auctions-service
   newTag: 870db293d95fbf02bb1761c12eb2c0487acc25da
 - name: dropshippers-service
   newName: gcr.io/vdxl-mgmt-01/dropshippers-service
