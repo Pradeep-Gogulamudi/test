@@ -1,0 +1,16 @@
+---
+# deployment patch file (for acc environment)
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: image-backup-service
+spec:
+  template:
+    spec:
+      initContainers:
+        - name: download-csv
+          env:
+            - name: CSV_URL
+              value: "https://pc-esb-acc.vidaxl.org/filemanager/download/productsuppublic/nid-sku-images-mapping.csv"
+            - name: CSV_FILENAME
+              value: "nid-sku-images-mapping.csv"

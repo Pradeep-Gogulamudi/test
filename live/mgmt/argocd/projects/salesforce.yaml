@@ -1,3 +1,4 @@
+---
 apiVersion: argoproj.io/v1alpha1
 kind: AppProject
 metadata:
@@ -16,14 +17,17 @@ spec:
   destinations:
     - namespace: salesforce
       server: https://34.140.76.149
+    # The following entry is commented out for now
     # - group: "rbac.authorization.k8s.io"
     #   kind: "*"
     - namespace: salesforce
       server: https://35.195.243.188
+    # The following entry is commented out for now
     # - group: "rbac.authorization.k8s.io"
     #   kind: "*"
     - namespace: salesforce
       server: https://34.38.252.27
+    # The following entry is commented out for now
     # - group: "rbac.authorization.k8s.io"
     #   kind: "*"
 
