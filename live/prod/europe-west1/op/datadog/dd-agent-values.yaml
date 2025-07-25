@@ -843,7 +843,6 @@ datadog:
           - openmetrics_endpoint: "http://cancellation-service.cancellation-service.svc.cluster.local:80/metrics"
             namespace: "cancellation-service"
             metrics:
-            metrics:
               - ".*"
             timeout: 30
             tags:
@@ -869,7 +868,7 @@ datadog:
             tags:
               - "service:aftership"
               - "env:prod"
-              - "domain:order-processing"      
+              - "domain:order-processing"
       - configurations:
           - openmetrics_endpoint: "http://error-service.order-processing.svc.cluster.local:80/metrics"
             namespace: "order-processing"
@@ -944,7 +943,7 @@ clusterAgent:
     name: cluster-agent
 
     # clusterAgent.image.tag -- Cluster Agent image tag to use
-    tag: 7.50.3
+    tag: 7.68.2
 
     # clusterAgent.image.digest -- Cluster Agent image digest to use, takes precedence over tag if specified
     digest: ""
@@ -1374,7 +1373,7 @@ agents:
     name: agent
 
     # agents.image.tag -- Define the Agent version to use
-    tag: 7.50.3
+    tag: 7.68.2
 
     # agents.image.digest -- Define Agent image digest to use, takes precedence over tag if specified
     digest: ""
@@ -1854,7 +1853,7 @@ clusterChecksRunner:
     name: agent
 
     # clusterChecksRunner.image.tag -- Define the Agent version to use
-    tag: 7.50.3
+    tag: 7.68.2
 
     # clusterChecksRunner.image.digest -- Define Agent image digest to use, takes precedence over tag if specified
     digest: ""
