@@ -30,7 +30,7 @@ commonLabels:
 images:
 - name: esb
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-op
-  newTag: test_ccc-3-a9d1fc7f9433ff286304cbd6e1677cd110f4517d
+  newTag: test_ccc-4-1fb9eee6abfecf5a64fc6b3f5cdc80df94afe0be
 - name: filebeat
   newName: docker.elastic.co/beats/filebeat
   newTag: 7.14.0
