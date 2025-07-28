@@ -112,10 +112,10 @@ images:
   newTag: test-142
 - name: error-service-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/error-service-fpm
-  newTag: test-142
+  newTag: 20250728.1-6f7db8ed5160c24193958cf9768850e9eead5aa8
 - name: error-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/error-service-web
-  newTag: test-142
+  newTag: 20250728.1-6f7db8ed5160c24193958cf9768850e9eead5aa8
 - name: esb
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-op
   newTag: test-487-6b9e10beef7dd619cc9705450d655f724acbf5c3
