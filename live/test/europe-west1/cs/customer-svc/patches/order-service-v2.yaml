@@ -30,11 +30,11 @@ spec:
           valueFrom:
             fieldRef:
               fieldPath: status.hostIP
-      #   volumeMounts:
-      #   - name: config
-      #     mountPath: "/app/config/test.js"
-      #     subPath: test.js
-      # volumes:
-      # - name: config
-      #   secret:
-      #     secretName: order-service-v2
+        volumeMounts:
+        - name: config
+          mountPath: "/app/.env"
+          subPath: .env
+      volumes:
+      - name: config
+        secret:
+          secretName: order-service-v2
