@@ -15,10 +15,10 @@ commonLabels:
 images:
 - name: secret-manager-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/secret-manager-service-cron
-  newTag: test-44
+  newTag: 20250729.2-f459691d0fc7f6bdcea0247b0687d5f45c90412e
 - name: secret-manager-service-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/secret-manager-service-fpm
-  newTag: test-44
+  newTag: 20250729.2-f459691d0fc7f6bdcea0247b0687d5f45c90412e
 - name: secret-manager-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/secret-manager-service-web
-  newTag: test-44
+  newTag: 20250729.2-f459691d0fc7f6bdcea0247b0687d5f45c90412e
