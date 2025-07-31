@@ -235,7 +235,7 @@ images:
   newTag: 5ce575912829617b75234555e124fa2d52d6e6d2
 - name: cs-suggestions-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-suggestions-api-service
-  newTag: 3879f2d44242a46051b45b5eaaa1f92b4635d99c
+  newTag: 2eb1e6eeb97b148c5409299c82ab30a22d85a7de
 - name: cs-tracking-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-tracking-api-service
   newTag: 3863f1ef437d72deba19bf2be8d25b103ed155a4
