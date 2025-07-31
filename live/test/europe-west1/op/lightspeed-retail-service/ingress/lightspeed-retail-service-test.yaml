@@ -6,19 +6,19 @@ metadata:
   namespace: order-processing
 spec:
   entryPoints:
-  - websecure
+    - websecure
   routes:
-  - kind: Rule
-    match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/lightspeed-retail-service`)
-    middlewares:
-    - name: lightspeed-retail-service-rewrite
-    - name: ipwhitelist
-      namespace: default
-    namespace: order-processing
-    services:
-    - name: lightspeed-retail-service
-      passHostHeader: true
-      port: 80
+    - kind: Rule
+      match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/lightspeed-retail-service`)
+      middlewares:
+        - name: lightspeed-retail-service-rewrite
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: lightspeed-retail-service
+          passHostHeader: true
+          port: 80
+  tls:
     secretName: op-services-cert
     options:
       name: tls13
@@ -30,17 +30,17 @@ metadata:
   namespace: order-processing
 spec:
   entryPoints:
-  - web
+    - web
   routes:
-  - kind: Rule
-    match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/lightspeed-retail-service`)
-    middlewares:
-    - name: ipwhitelist
-      namespace: default
-    services:
-    - name: lightspeed-retail-service
-      passHostHeader: true
-      port: 80
+    - kind: Rule
+      match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/lightspeed-retail-service`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: lightspeed-retail-service
+          passHostHeader: true
+          port: 80
 ---
 apiVersion: traefik.io/v1alpha1
 kind: Middleware
@@ -59,18 +59,18 @@ metadata:
   namespace: order-processing
 spec:
   entryPoints:
-  - websecure
+    - websecure
   routes:
-  - kind: Rule
-    match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/adyenspeed-service`)
-    middlewares:
-    - name: adyenspeed-service-rewrite
-    - name: ipwhitelist
-      namespace: default
-    services:
-    - name: adyenspeed-service
-      passHostHeader: true
-      port: 80
+    - kind: Rule
+      match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/adyenspeed-service`)
+      middlewares:
+        - name: adyenspeed-service-rewrite
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: adyenspeed-service
+          passHostHeader: true
+          port: 80
   tls:
     secretName: op-services-cert
     options:
