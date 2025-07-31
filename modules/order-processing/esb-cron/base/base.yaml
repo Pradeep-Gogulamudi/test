@@ -32,80 +32,80 @@ spec:
                   - key: client-key.pem
                     path: client-key.pem
           containers:
-          - name: esb-cron
-            command: ["apachectl","-DFOREGROUND"]
-            image: esb
-            volumeMounts:
-            - name: server-ca
-              mountPath: /certs/server-ca.pem
-              subPath: server-ca.pem
-            - name: client-cert
-              mountPath: /certs/client-cert.pem
-              subPath: client-cert.pem
-            - name: client-key
-              mountPath: /certs/client-key.pem
-              subPath: client-key.pem
-            env:
-              - name: LOGFILE
-                value: php://stdout
-              - name: LOGFORMAT
-                value: json
-              - name: RMQ_PASSWORD
-                valueFrom:
-                  secretKeyRef:
-                    name: esb
-                    key: RMQ_PASSWORD
-              - name: RMQ_USER
-                valueFrom:
-                  secretKeyRef:
-                    name: esb
-                    key: RMQ_USER
-              - name: RMQ_HOST
-                valueFrom:
-                  secretKeyRef:
-                    name: esb
-                    key: RMQ_HOST
-              - name: DB_PASSWORD
-                valueFrom:
-                  secretKeyRef:
-                    name: esb
-                    key: DB_PASSWORD
-              - name: DB_USER
-                valueFrom:
-                  secretKeyRef:
-                    name: esb
-                    key: DB_USER
-              - name: ES_HOST
-                valueFrom:
-                  secretKeyRef:
-                    name: esb
-                    key: ES_HOST
-              - name: SALES_OFFICES_HOST
-                valueFrom:
-                  secretKeyRef:
-                    name: esb
-                    key: SALES_OFFICES_HOST
-              - name: PHINX_DB_PASSWORD
-                valueFrom:
-                  secretKeyRef:
-                    name: esb
-                    key: PHINX_DB_PASSWORD
-              - name: PHINX_DB_USER
-                valueFrom:
-                  secretKeyRef:
-                    name: esb
-                    key: PHINX_DB_USER
-              - name: ESB_LOG_LEVEL
-                valueFrom:
-                  secretKeyRef:
-                    name: esb
-                    key: ESB_LOG_LEVEL
-            resources:
-              requests:
-                cpu: 150m
-                memory: 256Mi
-              limits:
-                cpu: 1
-                memory: 4Gi
-        nodeSelector:
-          node_pool: esb
+            - name: esb-cron
+              command: ["apachectl", "-DFOREGROUND"]
+              image: esb
+              volumeMounts:
+                - name: server-ca
+                  mountPath: /certs/server-ca.pem
+                  subPath: server-ca.pem
+                - name: client-cert
+                  mountPath: /certs/client-cert.pem
+                  subPath: client-cert.pem
+                - name: client-key
+                  mountPath: /certs/client-key.pem
+                  subPath: client-key.pem
+              env:
+                - name: LOGFILE
+                  value: php://stdout
+                - name: LOGFORMAT
+                  value: json
+                - name: RMQ_PASSWORD
+                  valueFrom:
+                    secretKeyRef:
+                      name: esb
+                      key: RMQ_PASSWORD
+                - name: RMQ_USER
+                  valueFrom:
+                    secretKeyRef:
+                      name: esb
+                      key: RMQ_USER
+                - name: RMQ_HOST
+                  valueFrom:
+                    secretKeyRef:
+                      name: esb
+                      key: RMQ_HOST
+                - name: DB_PASSWORD
+                  valueFrom:
+                    secretKeyRef:
+                      name: esb
+                      key: DB_PASSWORD
+                - name: DB_USER
+                  valueFrom:
+                    secretKeyRef:
+                      name: esb
+                      key: DB_USER
+                - name: ES_HOST
+                  valueFrom:
+                    secretKeyRef:
+                      name: esb
+                      key: ES_HOST
+                - name: SALES_OFFICES_HOST
+                  valueFrom:
+                    secretKeyRef:
+                      name: esb
+                      key: SALES_OFFICES_HOST
+                - name: PHINX_DB_PASSWORD
+                  valueFrom:
+                    secretKeyRef:
+                      name: esb
+                      key: PHINX_DB_PASSWORD
+                - name: PHINX_DB_USER
+                  valueFrom:
+                    secretKeyRef:
+                      name: esb
+                      key: PHINX_DB_USER
+                - name: ESB_LOG_LEVEL
+                  valueFrom:
+                    secretKeyRef:
+                      name: esb
+                      key: ESB_LOG_LEVEL
+              resources:
+                requests:
+                  cpu: 150m
+                  memory: 256Mi
+                limits:
+                  cpu: "1"
+                  memory: 4Gi
+          nodeSelector:
+            node_pool: esb
