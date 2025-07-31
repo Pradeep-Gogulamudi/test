@@ -14,14 +14,14 @@ spec:
         - name: amazon-integration-rewrite
         - name: ipwhitelist
           namespace: default
-      namespace: amazon-integration
       services:
         - name: amazon-integration
           passHostHeader: true
           port: 80
-      secretName: op-services-cert
-      options:
-        name: tls13
+  tls:
+    secretName: op-services-cert
+    options:
+      name: tls13
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
