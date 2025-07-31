@@ -59,19 +59,19 @@ metadata:
   namespace: order-processing
 spec:
   entryPoints:
-  - websecure
+    - websecure
   routes:
-  - kind: Rule
-    match: Host(`op-services-acc.vidaxl.org`) && PathPrefix(`/adyenspeed-service`)
-    middlewares:
-    - name: adyenspeed-service-rewrite
-    - name: ipwhitelist
-      namespace: default
-    namespace: order-processing
-    services:
-    - name: adyenspeed-service
-      passHostHeader: true
-      port: 80
+    - kind: Rule
+      match: Host(`op-services-acc.vidaxl.org`) && PathPrefix(`/adyenspeed-service`)
+      middlewares:
+        - name: adyenspeed-service-rewrite
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: adyenspeed-service
+          passHostHeader: true
+          port: 80
+  tls:
     secretName: op-services-cert
     options:
       name: tls13
