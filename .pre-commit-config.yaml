@@ -11,6 +11,8 @@ repos:
       - id: check-merge-conflict
       - id: check-case-conflict
       - id: check-yaml
+        args:
+          - --allow-multiple-documents
       - id: check-json
       - id: check-shebang-scripts-are-executable
         exclude: '^.*\.(md|txt)$'
