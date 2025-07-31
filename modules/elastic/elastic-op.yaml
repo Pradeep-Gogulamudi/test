@@ -12,7 +12,6 @@ metadata:
   name: agents.agent.k8s.elastic.co
 spec:
   group: agent.k8s.elastic.co
-  preserveUnknownFields: false
   names:
     categories:
       - elastic
@@ -471,7 +470,6 @@ metadata:
   name: apmservers.apm.k8s.elastic.co
 spec:
   group: apm.k8s.elastic.co
-  preserveUnknownFields: false
   names:
     categories:
       - elastic
@@ -2068,7 +2066,6 @@ metadata:
   name: elasticsearches.elasticsearch.k8s.elastic.co
 spec:
   group: elasticsearch.k8s.elastic.co
-  preserveUnknownFields: false
   names:
     categories:
       - elastic
@@ -3675,7 +3672,6 @@ metadata:
   name: enterprisesearches.enterprisesearch.k8s.elastic.co
 spec:
   group: enterprisesearch.k8s.elastic.co
-  preserveUnknownFields: false
   names:
     categories:
       - elastic
@@ -4286,7 +4282,6 @@ metadata:
   name: kibanas.kibana.k8s.elastic.co
 spec:
   group: kibana.k8s.elastic.co
-  preserveUnknownFields: false
   names:
     categories:
       - elastic

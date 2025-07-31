@@ -11,3 +11,9 @@ spec:
   syncPolicy:
     automated:
       prune: true
+  ignoreDifferences:
+    - group: admissionregistration.k8s.io
+      kind: ValidatingWebhookConfiguration
+      name: elastic-webhook
+      jsonPointers:
+        - /webhooks/*/clientConfig/caBundle
