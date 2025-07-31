@@ -10,30 +10,30 @@ spec:
       template:
         spec:
           containers:
-          - name: cron
-            image: cancellation-service-cron
-            command: ["php", "artisan", "schedule:run"]
-            imagePullPolicy: Always
-            resources:
-              requests:
-                cpu: 150m
-                memory: 256Mi
-            limits:
-              cpu: 0.5
-              memory: 1Gi
-            volumeMounts:
-            - name: server-ca
-              mountPath: /certs/server-ca.pem
-              subPath: server-ca.pem
-            - name: client-cert
-              mountPath: /certs/client-cert.pem
-              subPath: client-cert.pem
-            - name: client-key
-              mountPath: /certs/client-key.pem
-              subPath: client-key.pem
-            - name: config
-              mountPath: "/opt/apps/cancellation-service/.env"
-              subPath: config
+            - name: cron
+              image: cancellation-service-cron
+              command: ["php", "artisan", "schedule:run"]
+              imagePullPolicy: Always
+              resources:
+                requests:
+                  cpu: 150m
+                  memory: 256Mi
+                limits:
+                  cpu: 0.5
+                  memory: 1Gi
+              volumeMounts:
+                - name: server-ca
+                  mountPath: /certs/server-ca.pem
+                  subPath: server-ca.pem
+                - name: client-cert
+                  mountPath: /certs/client-cert.pem
+                  subPath: client-cert.pem
+                - name: client-key
+                  mountPath: /certs/client-key.pem
+                  subPath: client-key.pem
+                - name: config
+                  mountPath: "/opt/apps/cancellation-service/.env"
+                  subPath: config
           restartPolicy: OnFailure
           volumes:
             - name: server-ca
