@@ -125,7 +125,6 @@ spec:
         - name: phpmyadmin-strip-prefix
         - name: ipwhitelist
           namespace: default
-      namespace: order-processing
       services:
         - name: sales-offices-service
           passHostHeader: true
@@ -334,7 +333,7 @@ metadata:
 spec:
   replacePathRegex:
     regex: ^/mirror/1/a365118a9a58e156a87b13c372e5c448/sap/sapcancelcheck/orderservice(.*)
-    replacement: /interfaces/sap/sapcancelcheck$1   
+    replacement: /interfaces/sap/sapcancelcheck$1
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
