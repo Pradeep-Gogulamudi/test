@@ -2,22 +2,22 @@
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
- name: grafana-https
- namespace: grafana
+  name: grafana-https
+  namespace: grafana
 spec:
- entryPoints:
-   - websecure
- routes:
-   - kind: Rule
-     match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/grafana`)
-     middlewares:
-       - name: ipwhitelist
-         namespace: default
-     namespace: grafana
-     services:
-       - name: grafana
-         passHostHeader: true
-         port: 3000
-     secretName: op-services-cert
-     options:
-       name: tls13
+  entryPoints:
+    - websecure
+  routes:
+    - kind: Rule
+      match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/grafana`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: grafana
+          passHostHeader: true
+          port: 3000
+  tls:
+    secretName: op-services-cert
+    options:
+      name: tls13
