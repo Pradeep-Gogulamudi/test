@@ -5,18 +5,18 @@ metadata:
   namespace: grafana
 spec:
   entryPoints:
-  - websecure
+    - websecure
   routes:
-  - kind: Rule
-    match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/grafana`)
-    middlewares:
-    - name: ipwhitelist
-      namespace: default
-    namespace: grafana
-    services:
-    - name: grafana
-      passHostHeader: true
-      port: 3000
-    secretName: customer-services-vidaxl-net-cert
+    - kind: Rule
+      match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/grafana`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: grafana
+          passHostHeader: true
+          port: 3000
+  tls:
+    secretName: op-services-cert
     options:
       name: tls13
