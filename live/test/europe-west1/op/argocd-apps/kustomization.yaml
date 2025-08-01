@@ -3,45 +3,46 @@ kind: Kustomization
 nameSuffix: -test-comm-op-eu1
 
 resources:
-  - cluster.yaml
-  - traefik.yaml
-  - order-processing.yaml
-  - order-processing-test.yaml
-  - order-processing-test-2.yaml
-  - order-processing-test-3.yaml
-  - order-processing-test-4.yaml
-  - order-processing-test-5.yaml
-  - cert-manager.yaml
-  - rabbitmq.yaml
-  - elastic.yaml
-  - elastic-operator.yaml
-  - eso-secrets.yaml
-  - redis.yaml
-  - amazon-integration.yaml
-  - prometheus.yaml
-  - esb-cron.yaml
-  - argo-events.yaml
-  - grafana.yaml
-  - lightspeed-retail-service.yaml
-  - cancellation-service.yaml
-  - auth-service.yaml
-  - mailing-service.yaml
-  - error-service.yaml
-  - process-management-service.yaml
-  - salesoffice-service.yaml
-  - edifact-service.yaml
-  - cod-aftership-service.yaml
-  - vusiongroup-data-sync-service.yaml
-  - secret-manager-service.yaml
-  
+- cluster.yaml
+- traefik.yaml
+- order-processing.yaml
+- order-processing-test.yaml
+- order-processing-test-2.yaml
+- order-processing-test-3.yaml
+- order-processing-test-4.yaml
+- order-processing-test-5.yaml
+- cert-manager.yaml
+- rabbitmq.yaml
+- elastic.yaml
+- elastic-operator.yaml
+- eso-secrets.yaml
+- redis.yaml
+- amazon-integration.yaml
+- prometheus.yaml
+- esb-cron.yaml
+- argo-events.yaml
+- grafana.yaml
+- lightspeed-retail-service.yaml
+- cancellation-service.yaml
+- auth-service.yaml
+- mailing-service.yaml
+- error-service.yaml
+- process-management-service.yaml
+- order-service.yaml
+- salesoffice-service.yaml
+- edifact-service.yaml
+- cod-aftership-service.yaml
+- vusiongroup-data-sync-service.yaml
+- secret-manager-service.yaml
+
 patches:
-  - target:
-      kind: Application
-    path: app-patch.yaml
-  - target:
-      kind: Application
-      labelSelector: domain=order-processing
-    path: comm-op-app-patch.yaml
+- target:
+    kind: Application
+  path: app-patch.yaml
+- target:
+    kind: Application
+    labelSelector: domain=order-processing
+  path: comm-op-app-patch.yaml
 
 commonLabels:
   cluster: comm-op
