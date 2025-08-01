@@ -1,0 +1,21 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+- order-service-helm.yaml
+
+commonLabels:
+  domain: order-processing
+  env: test
+  region: europe-west1
+
+images:
+- name: order-service-cron
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/order-service-cron
+  newTag: 20250729.1-5f41ab4aa4ba643bbc92d50bb39d182eb0e2f61a
+- name: order-service-fpm
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/order-service-fpm
+  newTag: 20250729.1-5f41ab4aa4ba643bbc92d50bb39d182eb0e2f61a
+- name: order-service-web
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/order-service-web
+  newTag: 20250729.2-b1aecbb48438ae307dbdd4c62acc09dc9370152b
