@@ -14,6 +14,6 @@ spec:
             requests:
               cpu: 2
               memory: "8Gi"
-      env:
-        - name: ARGOCD_CONTROLLER_REPLICAS
-          value: "2"  # Must match replicas count
+          env:
+            - name: ARGOCD_CONTROLLER_REPLICAS
+              value: "2"  # Must match replicas count
