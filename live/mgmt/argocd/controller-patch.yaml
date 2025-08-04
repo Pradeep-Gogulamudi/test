@@ -17,9 +17,5 @@ spec:
           env:
             - name: ARGOCD_CONTROLLER_REPLICAS
               value: "3"  # Must match replicas count
-            - name: ARGOCD_CLUSTER_CACHE_BATCH_EVENTS_PROCESSING
-              value: "true"
-            - name: ARGOCD_CLUSTER_CACHE_EVENTS_PROCESSING_INTERVAL
-              value: "1s"
             - name: ARGOCD_APPLICATION_TREE_SHARD_SIZE
               value: "100" # Tweaking as per https://argo-cd.readthedocs.io/en/stable/operator-manual/high_availability/
