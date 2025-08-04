@@ -11,8 +11,8 @@ spec:
   persistentVolumeReclaimPolicy: Retain
   volumeMode: Filesystem
   nfs:
-    server: 10.210.185.154
-    path: "/images"
+    server: 10.2.9.50
+    path: "/test_images"
 ---
 kind: PersistentVolumeClaim
 apiVersion: v1
