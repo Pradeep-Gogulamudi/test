@@ -1,52 +1,51 @@
----
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 namespace: product-content
 
 resources:
-  - ../../../../../modules/product-content
-  - ../../../../../modules/product-content-tools/image-backup-service
-  - ../../../../../modules/product-content-tools/elasticsearch-service
-  - ../../../../../modules/product-content-tools/pc-data-export-manual
-  - ../../../../../modules/product-content-tools/pc-excess-stock
-  - ../../../../../modules/product-content-tools/redis-backup-job
-  - secrets
-  - ingress
-  - pv
+- ../../../../../modules/product-content
+- ../../../../../modules/product-content-tools/image-backup-service
+- ../../../../../modules/product-content-tools/elasticsearch-service
+- ../../../../../modules/product-content-tools/pc-data-export-manual
+- ../../../../../modules/product-content-tools/pc-excess-stock
+- ../../../../../modules/product-content-tools/redis-backup-job
+- secrets
+- ingress
+- pv
 
 patches:
-  - path: patches/sa-patch.yaml
-    target:
-      kind: ServiceAccount
-      name: product-content
-  - path: patches/csql-proxy-pfs.yaml
-    target:
-      kind: Deployment
-      name: csql-proxy-pfs
-  - path: patches/csql-proxy-pos.yaml
-    target:
-      kind: Deployment
-      name: csql-proxy-pos
-  - path: patches/csql-proxy-ss.yaml
-    target:
-      kind: Deployment
-      name: csql-proxy-ss
-  - path: patches/csql-proxy-ms.yaml
-    target:
-      kind: Deployment
-      name: csql-proxy-ms
-  - path: patches/pc-excess-stock.yaml
-    target:
-      kind: CronJob
-      name: pc-excess-stock
-  - path: patches/redis-backup-job.yaml
-    target:
-      kind: CronJob
-      name: redis-backup-job
-  - path: patches/image-backup-service.yaml
-    target:
-      kind: Deployment
-      name: image-backup-service
+- path: patches/sa-patch.yaml
+  target:
+    kind: ServiceAccount
+    name: product-content
+- path: patches/csql-proxy-pfs.yaml
+  target:
+    kind: Deployment
+    name: csql-proxy-pfs
+- path: patches/csql-proxy-pos.yaml
+  target:
+    kind: Deployment
+    name: csql-proxy-pos
+- path: patches/csql-proxy-ss.yaml
+  target:
+    kind: Deployment
+    name: csql-proxy-ss
+- path: patches/csql-proxy-ms.yaml
+  target:
+    kind: Deployment
+    name: csql-proxy-ms
+- path: patches/pc-excess-stock.yaml
+  target:
+    kind: CronJob
+    name: pc-excess-stock
+- path: patches/redis-backup-job.yaml
+  target:
+    kind: CronJob
+    name: redis-backup-job
+- path: patches/image-backup-service.yaml
+  target:
+    kind: Deployment
+    name: image-backup-service
 
 commonLabels:
   domain: product-content
@@ -55,66 +54,66 @@ commonLabels:
   region: europe-west1
 
 images:
-  - name: couchbase-service
-    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/couchbase-service
-    newTag: dev-33
-  - name: elasticsearch-service
-    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/elasticsearch-service
-    newTag: dev-7
-  - name: gce-proxy
-    newName: gcr.io/cloudsql-docker/gce-proxy
-    newTag: 1.33.7
-  - name: gce-proxy-2
-    newName: gcr.io/cloud-sql-connectors/cloud-sql-proxy
-    newTag: 2.8.0
-  - name: image-api
-    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/image-api
-    newTag: dev-37
-  - name: image-backup-service
-    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/image-backup-service
-    newTag: dev-7
-  - name: linked-products-service
-    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/linked-products-service
-    newTag: dev-7
-  - name: logstash
-    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/logstash-sync-jobs
-    newTag: dev-10
-  - name: middleman-service
-    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/middleman
-    newTag: dev-10
-  - name: pc-data-export
-    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/pc-data-export
-    newTag: dev-10
-  - name: pc-excess-stock
-    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/pc-excess-stock
-    newTag: dev-8
-  - name: product-attributes-service
-    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-attributes-service
-    newTag: dev-7
-  - name: product-catalog-service
-    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-catalog-service
-    newTag: dev-40
-  - name: product-categories-service
-    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-categories-service
-    newTag: dev-8
-  - name: product-contents-service
-    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-contents-service
-    newTag: dev-14
-  - name: product-documents-service
-    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-documents-service
-    newTag: dev-15
-  - name: product-finder-service
-    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-finder
-    newTag: dev-12
-  - name: product-offers-service
-    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-offers-service
-    newTag: dev-51
-  - name: product-parent-service
-    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-parent-service
-    newTag: dev-17
-  - name: productsup-service
-    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/productsup-service
-    newTag: dev-15
-  - name: stocks-service
-    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/stocks-service
-    newTag: dev-32
+- name: couchbase-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/couchbase-service
+  newTag: dev-33
+- name: elasticsearch-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/elasticsearch-service
+  newTag: dev-7
+- name: gce-proxy
+  newName: gcr.io/cloudsql-docker/gce-proxy
+  newTag: 1.33.7
+- name: gce-proxy-2
+  newName: gcr.io/cloud-sql-connectors/cloud-sql-proxy
+  newTag: 2.8.0
+- name: image-api
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/image-api
+  newTag: dev-37
+- name: image-backup-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/image-backup-service
+  newTag: dev-8
+- name: linked-products-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/linked-products-service
+  newTag: dev-7
+- name: logstash
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/logstash-sync-jobs
+  newTag: dev-10
+- name: middleman-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/middleman
+  newTag: dev-10
+- name: pc-data-export
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/pc-data-export
+  newTag: dev-10
+- name: pc-excess-stock
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/pc-excess-stock
+  newTag: dev-8
+- name: product-attributes-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-attributes-service
+  newTag: dev-7
+- name: product-catalog-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-catalog-service
+  newTag: dev-40
+- name: product-categories-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-categories-service
+  newTag: dev-8
+- name: product-contents-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-contents-service
+  newTag: dev-14
+- name: product-documents-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-documents-service
+  newTag: dev-15
+- name: product-finder-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-finder
+  newTag: dev-12
+- name: product-offers-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-offers-service
+  newTag: dev-51
+- name: product-parent-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-parent-service
+  newTag: dev-17
+- name: productsup-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/productsup-service
+  newTag: dev-15
+- name: stocks-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/stocks-service
+  newTag: dev-32
