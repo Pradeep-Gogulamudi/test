@@ -3,17 +3,23 @@ kind: StatefulSet
 metadata:
   name: not-important
 spec:
-  replicas: 2
+  replicas: 3
   template:
     spec:
       containers:
         - name: argocd-application-controller
           resources:
             limits:
-              cpu: 3
-            requests:
               cpu: 2
-              memory: "8Gi"
+            requests:
+              cpu: 1
+              memory: "2Gi"
           env:
             - name: ARGOCD_CONTROLLER_REPLICAS
-              value: "2"  # Must match replicas count
+              value: "3"  # Must match replicas count
+            - name: ARGOCD_CLUSTER_CACHE_BATCH_EVENTS_PROCESSING
+              value: "true"
+            - name: ARGOCD_CLUSTER_CACHE_EVENTS_PROCESSING_INTERVAL
+              value: "1s"
+            - name: ARGOCD_APPLICATION_TREE_SHARD_SIZE
+              value: "100" # Tweaking as per https://argo-cd.readthedocs.io/en/stable/operator-manual/high_availability/
