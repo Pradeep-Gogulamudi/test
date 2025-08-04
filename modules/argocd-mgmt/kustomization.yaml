@@ -57,9 +57,3 @@ patches:
       kind: Deployment
       name: argocd-repo-server
       version: v1
-  - path: controller-sharding-patch.yaml
-    target:
-      group: apps
-      kind: StatefulSet
-      name: argocd-application-controller
-      version: v1
