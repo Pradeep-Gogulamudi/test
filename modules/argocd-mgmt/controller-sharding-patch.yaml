@@ -1,13 +1,9 @@
-apiVersion: apps/v1
-kind: StatefulSet
-metadata:
-  name: argocd-application-controller
-spec:
-  replicas: 2 # Number of shards you want
-  template:
-    spec:
-      containers:
-        - name: argocd-application-controller
-          env:
-            - name: ARGOCD_CONTROLLER_REPLICAS
-              value: "2" # Must match replicas count
+- op: replace
+  path: /spec/replicas
+  value: 2 # Your desired replica count
+
+- op: add
+  path: /spec/template/spec/containers/0/env/-
+  value:
+    name: ARGOCD_CONTROLLER_REPLICAS
+    value: "2" # Must match replicas count
