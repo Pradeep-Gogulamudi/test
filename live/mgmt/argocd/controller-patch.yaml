@@ -3,7 +3,7 @@ kind: StatefulSet
 metadata:
   name: not-important
 spec:
-  replicas: 1
+  replicas: 2
   template:
     spec:
       containers:
@@ -14,3 +14,6 @@ spec:
             requests:
               cpu: 2
               memory: "8Gi"
+      env:
+        - name: ARGOCD_CONTROLLER_REPLICAS
+          value: "2"  # Must match replicas count
