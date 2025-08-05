@@ -345,7 +345,7 @@ images:
   newTag: cbdccddc58a332db3e636ddbf92a0a707ce84917
 - name: otp-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/otp-api-service
-  newTag: 9d6a682188bd59fd1e1f1b075edb010584ee5f89
+  newTag: baf1edc6b5cf9ce5e29839fcdc3bd7eefdb08161
 - name: permissions-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/permissions-service
   newTag: 20250731.3-074a1a1e7ede519d692afdee1f436bd691ac45bf
