@@ -22,9 +22,9 @@ spec:
             - "curl -L -o /data/$CSV_FILENAME $CSV_URL"
           env:
             - name: CSV_URL
-              value: ""
+              value: " "
             - name: CSV_FILENAME
-              value: ""
+              value: " "
           volumeMounts:
             - name: csv-volume
               mountPath: /data

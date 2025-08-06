@@ -225,16 +225,16 @@ commonLabels:
 images:
 - name: auth-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/auth-api-service
-  newTag: 55989ca112547b6b149b1a93222933215a1d62b6
+  newTag: 20250805.11-f0a806326c5b48bff4068e4b3f9d6113a04c4b4b
 - name: cs-api-automation
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-api-automation
   newTag: 9e9b3202130f6456493febb7e0f97c9bc41e6ee0
 - name: cs-banner-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-banner-api-service
-  newTag: 20250804.1-32ff65288d93eff58fd6f208d303d7bcfc0c565c
+  newTag: 20250805.2-30d34c2fd2ba4b5d01317100f1512d08d0032342
 - name: cs-banner-management-portal
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-banner-management-portal
-  newTag: f6f03137eb10c72d6a3c25cb84dd75b32f3635eb
+  newTag: 20250805.1-c0984de948b497e92014a1b134eba380b6bde9de
 - name: cs-convo-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-convo-service
   newTag: 20250731.1-a8eb23772f3cfe27c43fb608efe2334ea4a930db
@@ -246,10 +246,10 @@ images:
   newTag: 20250729.1-b963de8ce1d9a376b3b1a9e096a042e989dc3391
 - name: cs-documents-search-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-documents-search-service
-  newTag: a554875011b9ca02155e4b44eba536ca9341c9ff
+  newTag: 20250805.1-ab3dead9b614351e82a3d8db4c4555990cb783a4
 - name: cs-documents-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-documents-service
-  newTag: 7888adf01b6a3afb6b22f549ff39d90970911db7
+  newTag: 20250805.6-d4488ea9522ffa0e23dce0c3ff19d6ad097bf83a
 - name: cs-es-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-es-api-service
   newTag: 20250804.4-efa2f02ab9d3323fab471ee4954f0ce18f9a870a
@@ -285,7 +285,7 @@ images:
   newTag: 20250730.3-39438981b1b875914dd3ce5215d068efc2fe0335
 - name: cs-suggestions-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-suggestions-api-service
-  newTag: f7d49b4087d969e717663fd713a3808b75117a01
+  newTag: 3a0887746e5ff51e27d11888f73b906d6e8999b0
 - name: cs-tracking-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-tracking-api-service
   newTag: 20250804.3-972eb250bb63927aa2a050c438f5a231669d46a0
@@ -318,7 +318,7 @@ images:
   newTag: 20250804.4-aca584ef947d18b147f7eaeaed9e80557406d7ab
 - name: memo-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/memo-api-service
-  newTag: ba00ef7c2a583053f226f4e9e38ccdee723cb779
+  newTag: 20250804.3-a3970c99e65c70a61da016175f38acbda23697b6
 - name: my-account-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/my-account-api-service
   newTag: 20250729.1-61d1e19852d2d224e1aca849f9dc1f50bfeccb58
@@ -333,7 +333,7 @@ images:
   newTag: 73f0b34fdf7b58ac76b1ca22bc112dea80949227
 - name: order-search-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/order-search-api-service
-  newTag: 25f67b96e818c40d528b1ff17b7ef4d018705172
+  newTag: 20250805.3-cbc911fdc4aca5b4210e46dc4d0b9c583316d096
 - name: order-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/order-service
   newTag: 5c2b9a2e4079f7a9255b68c621eba423d52f7cfb
@@ -351,7 +351,7 @@ images:
   newTag: 20250731.2-6ec58be97791e0b2015cb3be5eaf68a5761e1c53
 - name: picture-portal-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/picture-portal-service
-  newTag: 863f29e90bbdae84333b18fe1ac5ba0193d94da3
+  newTag: a2ad80ba37eadc1b013a3312db82de343b19bc2b
 - name: pii-masking-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/pii-masking-service
   newTag: dafd6dc230ef5a03e4f9c5cf455fc2ae16e0717e
