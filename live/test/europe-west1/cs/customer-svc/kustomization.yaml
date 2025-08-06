@@ -351,7 +351,7 @@ images:
   newTag: 20250731.2-6ec58be97791e0b2015cb3be5eaf68a5761e1c53
 - name: picture-portal-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/picture-portal-service
-  newTag: a2ad80ba37eadc1b013a3312db82de343b19bc2b
+  newTag: 7124139d2d3a4a332343b7ed65d9543ca49c9c06
 - name: pii-masking-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/pii-masking-service
   newTag: dafd6dc230ef5a03e4f9c5cf455fc2ae16e0717e
