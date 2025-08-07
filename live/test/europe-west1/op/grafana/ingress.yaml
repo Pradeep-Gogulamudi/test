@@ -13,6 +13,7 @@ spec:
       middlewares:
         - name: ipwhitelist
           namespace: default
+      namespace: grafana    
       services:
         - name: grafana
           passHostHeader: true
