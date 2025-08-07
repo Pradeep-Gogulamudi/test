@@ -18,6 +18,7 @@ spec:
           passHostHeader: true
           port: 3000
   tls:
+    secretName: op-services-cert
     options:
       name: tls13
-    secretName: op-services-cert
+      namespace: order-processing
