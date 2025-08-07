@@ -285,7 +285,7 @@ images:
   newTag: 20250730.3-39438981b1b875914dd3ce5215d068efc2fe0335
 - name: cs-suggestions-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-suggestions-api-service
-  newTag: 20250806.3-6de13db087a52b4081e41a3be571617554236caf
+  newTag: 945eab35c0c60509ba4851cc5a1f6529c28b4df8
 - name: cs-tracking-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-tracking-api-service
   newTag: 20250804.3-972eb250bb63927aa2a050c438f5a231669d46a0
@@ -351,7 +351,7 @@ images:
   newTag: 20250731.2-6ec58be97791e0b2015cb3be5eaf68a5761e1c53
 - name: picture-portal-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/picture-portal-service
-  newTag: 53a4d0168b7455b5198307894e5b7bb58d8c7333
+  newTag: 20250807.1-6fd305efb31fa14e0a0da41ea0197a910ec62bee
 - name: pii-masking-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/pii-masking-service
   newTag: dafd6dc230ef5a03e4f9c5cf455fc2ae16e0717e
@@ -378,10 +378,10 @@ images:
   newTag: 20250731.2-4ff91c8dc54b1945c2673d2b312b6be6f6782215
 - name: zendesk-admin-scripts
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/zendesk-admin-scripts
-  newTag: 62c9464a85af2751466fac56a0317236dfa5d712
+  newTag: 20250807.1-a466b94b689c321a3addc7f207162a446a98851c
 - name: zendesk-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/zendesk-api-service
-  newTag: 262162e563f63575997be97e5469d158b0875d01
+  newTag: 20250807.1-d28d59c7427441a3c917feb2a515ee68c42cc8a7
 - name: zendesk-nl-search-app
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/zendesk-nl-search-app
   newTag: 5edd019d2c4c707af2721577cda91347b934cefb
