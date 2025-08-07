@@ -17,8 +17,7 @@ spec:
         - name: grafana
           passHostHeader: true
           port: 3000
-          namespace: grafana
   tls:
-    secretName: op-services-cert
     options:
       name: tls13
+    secretName: op-services-cert
