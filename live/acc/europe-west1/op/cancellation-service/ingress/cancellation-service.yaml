@@ -39,9 +39,11 @@ spec:
         - name: cancellation-service
           passHostHeader: true
           port: 80
-      secretName: op-services-cert
-      options:
-        name: tls13
+  tls:
+    secretName: op-services-cert
+    options:
+      name: tls13
+      namespace: order-processing
 ---
 apiVersion: traefik.io/v1alpha1
 kind: Middleware
