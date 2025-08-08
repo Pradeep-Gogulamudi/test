@@ -10,6 +10,7 @@ spec:
   nodeSelector:
     kubernetes.io/os: linux
   replicas: 1
+  retention: 30d
   resources:
     requests:
       memory: 400Mi
@@ -21,7 +22,6 @@ spec:
   version: v2.51.2
   serviceMonitorSelector: {}
   enableFeatures:
-    - native-histograms
+  - native-histograms
   additionalArgs:
-    - name: web.enable-remote-write-receiver  
-
+  - name: web.enable-remote-write-receiver
