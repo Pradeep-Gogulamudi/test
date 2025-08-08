@@ -10,7 +10,7 @@ spec:
   nodeSelector:
     kubernetes.io/os: linux
   replicas: 1
-  retention: 30
+  retention: 30d
   resources:
     requests:
       memory: 400Mi
