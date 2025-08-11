@@ -157,7 +157,7 @@ images:
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/php-invoice-service
   newTag: 11b386a877f2bada1840e539cd8bcdc40e0bb95b
 - name: sales-offices-service
-  newName: gcr.io/vdxl-mgmt-01/sales-offices-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/sales-offices-service
   newTag: cba022d033ddfbf4d3f6a06e5842225ec357a4d7
 - name: salesoffice-service-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/salesoffice-service-fpm
