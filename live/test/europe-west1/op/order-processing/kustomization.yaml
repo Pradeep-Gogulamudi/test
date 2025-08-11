@@ -128,6 +128,9 @@ images:
 - name: esb-focal
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-op-focal
   newTag: test-11
+- name: esb-fpm
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb
+  newTag: 20250811.1-3e878f4a54f5a213dbb5bd21ebb2850335346786
 - name: esb-gui
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-gui
   newTag: main-1.0.0.101
