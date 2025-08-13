@@ -6,19 +6,19 @@ metadata:
   namespace: automation-testing
 spec:
   entryPoints:
-  - web
+    - web
   routes:
-  - kind: Rule
-    match: Host(`op-services-automation-test.vidaxl.org`) && PathPrefix(`/error-service`)
-    middlewares:
-    - name: https-only
-      namespace: default
-    - name: ipwhitelist
-      namespace: default
-    services:
-    - name: error-service
-      passHostHeader: true
-      port: 80
+    - kind: Rule
+      match: Host(`op-services-automation-test.vidaxl.org`) && PathPrefix(`/error-service`)
+      middlewares:
+        - name: https-only
+          namespace: default
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: error-service
+          passHostHeader: true
+          port: 80
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
@@ -27,19 +27,19 @@ metadata:
   namespace: automation-testing
 spec:
   entryPoints:
-  - websecure
+    - websecure
   routes:
-  - kind: Rule
-    match: Host(`op-services-automation-test.vidaxl.org`) && PathPrefix(`/error-service`)
-    middlewares:
-    - name: error-service-rewrite
-      namespace: automation-testing
-    - name: ipwhitelist
-      namespace: default
-    services:
-    - name: error-service
-      passHostHeader: true
-      port: 80
+    - kind: Rule
+      match: Host(`op-services-automation-test.vidaxl.org`) && PathPrefix(`/error-service`)
+      middlewares:
+        - name: error-service-rewrite
+          namespace: automation-testing
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: error-service
+          passHostHeader: true
+          port: 80
   tls:
     secretName: op-services-cert
     options:
@@ -62,19 +62,19 @@ metadata:
   namespace: automation-testing
 spec:
   entryPoints:
-  - web
+    - web
   routes:
-  - kind: Rule
-    match: Host(`op-services-automation-test.vidaxl.org`) && PathPrefix(`/auth-service`)
-    middlewares:
-    - name: https-only
-      namespace: default
-    - name: ipwhitelist
-      namespace: default
-    services:
-    - name: auth-service
-      passHostHeader: true
-      port: 80
+    - kind: Rule
+      match: Host(`op-services-automation-test.vidaxl.org`) && PathPrefix(`/auth-service`)
+      middlewares:
+        - name: https-only
+          namespace: default
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: auth-service
+          passHostHeader: true
+          port: 80
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
@@ -83,19 +83,19 @@ metadata:
   namespace: automation-testing
 spec:
   entryPoints:
-  - websecure
+    - websecure
   routes:
-  - kind: Rule
-    match: Host(`op-services-automation-test.vidaxl.org`) && PathPrefix(`/auth-service`)
-    middlewares:
-    - name: auth-service-rewrite
-      namespace: automation-testing
-    - name: ipwhitelist
-      namespace: default
-    services:
-    - name: auth-service
-      passHostHeader: true
-      port: 80
+    - kind: Rule
+      match: Host(`op-services-automation-test.vidaxl.org`) && PathPrefix(`/auth-service`)
+      middlewares:
+        - name: auth-service-rewrite
+          namespace: automation-testing
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: auth-service
+          passHostHeader: true
+          port: 80
   tls:
     secretName: op-services-cert
     options:
@@ -118,23 +118,24 @@ metadata:
   namespace: automation-testing
 spec:
   entryPoints:
-  - websecure
+    - websecure
   routes:
-  - kind: Rule
-    match: Host(`op-services-automation-test.vidaxl.org`) && PathPrefix(`/cancellation-service`)
-    middlewares:
-    - name: cancellation-service-rewrite
-      namespace: automation-testing
-    - name: ipwhitelist
-      namespace: default
-    services:
-    - name: cancellation-service
-      passHostHeader: true
-      port: 80
+    - kind: Rule
+      match: Host(`op-services-automation-test.vidaxl.org`) && PathPrefix(`/cancellation-service`)
+      middlewares:
+        - name: cancellation-service-rewrite
+          namespace: automation-testing
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: cancellation-service
+          passHostHeader: true
+          port: 80
   tls:
     secretName: op-services-cert
     options:
       name: tls13
+      namespace: order-processing
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
@@ -143,17 +144,17 @@ metadata:
   namespace: automation-testing
 spec:
   entryPoints:
-  - web
+    - web
   routes:
-  - kind: Rule
-    match: Host(`op-services-automation-test.vidaxl.org`) && PathPrefix(`/cancellation-service`)
-    middlewares:
-    - name: ipwhitelist
-      namespace: default
-    services:
-    - name: cancellation-service
-      passHostHeader: true
-      port: 80
+    - kind: Rule
+      match: Host(`op-services-automation-test.vidaxl.org`) && PathPrefix(`/cancellation-service`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: cancellation-service
+          passHostHeader: true
+          port: 80
 ---
 apiVersion: traefik.io/v1alpha1
 kind: Middleware
@@ -172,23 +173,24 @@ metadata:
   namespace: automation-testing
 spec:
   entryPoints:
-  - websecure
+    - websecure
   routes:
-  - kind: Rule
-    match: Host(`op-services-automation-test.vidaxl.org`) && PathPrefix(`/mailing-service`)
-    middlewares:
-    - name: mailing-service-rewrite
-      namespace: automation-testing
-    - name: ipwhitelist
-      namespace: default
-    services:
-    - name: mailing-service
-      passHostHeader: true
-      port: 80
+    - kind: Rule
+      match: Host(`op-services-automation-test.vidaxl.org`) && PathPrefix(`/mailing-service`)
+      middlewares:
+        - name: mailing-service-rewrite
+          namespace: automation-testing
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: mailing-service
+          passHostHeader: true
+          port: 80
   tls:
     secretName: op-services-cert
     options:
       name: tls13
+      namespace: order-processing
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
@@ -197,17 +199,17 @@ metadata:
   namespace: automation-testing
 spec:
   entryPoints:
-  - web
+    - web
   routes:
-  - kind: Rule
-    match: Host(`op-services-automation-test.vidaxl.org`) && PathPrefix(`/mailing-service`)
-    middlewares:
-    - name: ipwhitelist
-      namespace: default
-    services:
-    - name: mailing-service
-      passHostHeader: true
-      port: 80
+    - kind: Rule
+      match: Host(`op-services-automation-test.vidaxl.org`) && PathPrefix(`/mailing-service`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: mailing-service
+          passHostHeader: true
+          port: 80
 ---
 apiVersion: traefik.io/v1alpha1
 kind: Middleware

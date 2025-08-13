@@ -13,9 +13,12 @@ images:
 - name: auth-service
   newName: gcr.io/vdxl-mgmt-01/auth-service
   newTag: test-2
+- name: auth-service-cron
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/auth-service-cron
+  newTag: 20250812.1-b6cf91a109e9bbcb677d57eff18433d2c2389ddc
 - name: auth-service-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/auth-service-fpm
-  newTag: test-44
+  newTag: 20250812.1-b6cf91a109e9bbcb677d57eff18433d2c2389ddc
 - name: auth-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/auth-service-web
-  newTag: test-44
+  newTag: 20250812.1-b6cf91a109e9bbcb677d57eff18433d2c2389ddc

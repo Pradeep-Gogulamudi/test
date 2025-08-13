@@ -21,3 +21,4 @@ spec:
     secretName: op-services-cert
     options:
       name: tls13
+      namespace: order-processing

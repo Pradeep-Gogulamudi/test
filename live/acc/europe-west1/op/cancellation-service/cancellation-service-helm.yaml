@@ -106,7 +106,7 @@ spec:
             - name: client-key
               mountPath: /certs/client-key.pem
               subPath: client-key.pem
-      
+
       volumes:
         - name: config
           secret:
@@ -179,7 +179,7 @@ spec:
             - name: client-key
               mountPath: /certs/client-key.pem
               subPath: client-key.pem
-      
+
       volumes:
         - name: config
           secret:
@@ -201,7 +201,7 @@ spec:
             secretName: cancellation-service
             items:
               - key: client-key.pem
-                path: client-key.pem      
+                path: client-key.pem
       nodeSelector:
         node_pool: esb
 ---
@@ -252,7 +252,7 @@ spec:
             - name: client-key
               mountPath: /certs/client-key.pem
               subPath: client-key.pem
-      
+
       volumes:
         - name: config
           secret:
@@ -274,7 +274,7 @@ spec:
             secretName: cancellation-service
             items:
               - key: client-key.pem
-                path: client-key.pem      
+                path: client-key.pem
       nodeSelector:
         node_pool: esb
 ---
@@ -325,7 +325,7 @@ spec:
             - name: client-key
               mountPath: /certs/client-key.pem
               subPath: client-key.pem
-      
+
       volumes:
         - name: config
           secret:
@@ -347,7 +347,7 @@ spec:
             secretName: cancellation-service
             items:
               - key: client-key.pem
-                path: client-key.pem      
+                path: client-key.pem
       nodeSelector:
         node_pool: esb
 ---
@@ -398,7 +398,7 @@ spec:
             - name: client-key
               mountPath: /certs/client-key.pem
               subPath: client-key.pem
-      
+
       volumes:
         - name: config
           secret:
@@ -420,7 +420,7 @@ spec:
             secretName: cancellation-service
             items:
               - key: client-key.pem
-                path: client-key.pem      
+                path: client-key.pem
       nodeSelector:
         node_pool: esb
 ---
@@ -617,6 +617,7 @@ spec:
     secretName: op-services-cert
     options:
       name: tls13
+      namespace: order-processing
 ---
 # Source: template-service/templates/ingress.yaml
 apiVersion: traefik.io/v1alpha1
