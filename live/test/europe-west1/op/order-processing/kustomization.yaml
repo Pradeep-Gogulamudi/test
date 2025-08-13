@@ -120,14 +120,17 @@ images:
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/error-service-web
   newTag: 20250728.1-6f7db8ed5160c24193958cf9768850e9eead5aa8
 - name: esb
-  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-op
-  newTag: test-500-c3c6d93711c623483c9450066cf84ea8dedae901
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb
+  newTag: test-20250812.2-10cb165f734769e5811d8937bb858fead2e9ae17
 - name: esb-data-scrambler
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-data-scrambler
   newTag: main-16
 - name: esb-focal
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-op-focal
   newTag: test-11
+- name: esb-fpm
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb
+  newTag: 20250811.1-3e878f4a54f5a213dbb5bd21ebb2850335346786
 - name: esb-gui
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-gui
   newTag: main-1.0.0.101
@@ -169,7 +172,7 @@ images:
   newTag: 5c8bc6f76fd586bc1c8210d2d0307b4540ac576b
 - name: load-testing-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/load-testing-service
-  newTag: 20250730.2-707a5612935a11c460f23ef16f9e0d425dbb7b90
+  newTag: 20250812.3-048873d9e058da409c2d2997516cbb5fd79c1dc8
 - name: mailing-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/monitoring-service
   newTag: test-1
@@ -207,7 +210,7 @@ images:
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/process-management-service-web
   newTag: test-18
 - name: sales-offices-service
-  newName: gcr.io/vdxl-mgmt-01/sales-offices-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/sales-offices-service
   newTag: da4eda489959c080a48087bd43e00ccb0b296725
 - name: salesoffice-service-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/salesoffice-service-fpm

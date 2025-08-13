@@ -25,4 +25,4 @@ patches:
 images:
 - name: esb-gui
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-gui
-  newTag: main-1.0.0.189
+  newTag: azure-pipelines-20250811.3-cf90ed09d54fbf988f3a67a3e52287d17b4624db
