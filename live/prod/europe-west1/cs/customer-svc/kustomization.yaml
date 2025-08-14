@@ -232,7 +232,7 @@ images:
   newTag: e15dc7f467d1cf65fd38ac007c4f2644e4bf0920
 - name: cs-product-state-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-product-state-service
-  newTag: 5ce575912829617b75234555e124fa2d52d6e6d2
+  newTag: 20250814.1-1a47165d93e16bd1cd80d90ae0eb1c27e5996cc0
 - name: cs-suggestions-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-suggestions-api-service
   newTag: 2eb1e6eeb97b148c5409299c82ab30a22d85a7de
