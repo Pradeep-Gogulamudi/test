@@ -121,7 +121,7 @@ images:
   newTag: 20250728.1-6f7db8ed5160c24193958cf9768850e9eead5aa8
 - name: esb
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb
-  newTag: test-20250813.14-2185f846af1eac20ba29200d5e986be3137019e3
+  newTag: test-20250814.4-a4a4556f1e57447504f2a4b96703a86c62a03d9e
 - name: esb-data-scrambler
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-data-scrambler
   newTag: main-16
