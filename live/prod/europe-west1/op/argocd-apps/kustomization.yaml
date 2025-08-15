@@ -22,6 +22,7 @@ resources:
 - esb-hash2bucket.yaml
 - secret-manager-service.yaml
 - cod-aftership-service.yaml
+- auth-service.yaml
 
 patches:
 - target:
