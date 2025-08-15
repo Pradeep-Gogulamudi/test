@@ -12,10 +12,10 @@ commonLabels:
 images:
 - name: auth-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/auth-service-cron
-  newTag: 20250812.1-b6cf91a109e9bbcb677d57eff18433d2c2389ddc
+  newTag: 20250815.5-1c982a6c1bbef67a2066527567d1d38632356c4a
 - name: auth-service-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/auth-service-fpm
-  newTag: 20250812.1-b6cf91a109e9bbcb677d57eff18433d2c2389ddc
+  newTag: 20250815.5-1c982a6c1bbef67a2066527567d1d38632356c4a
 - name: auth-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/auth-service-web
-  newTag: 20250812.1-b6cf91a109e9bbcb677d57eff18433d2c2389ddc
+  newTag: 20250815.5-1c982a6c1bbef67a2066527567d1d38632356c4a
