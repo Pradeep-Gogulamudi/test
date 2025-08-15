@@ -24,7 +24,6 @@ resources:
 - esb-focal-transformer
 - monitoring-service
 - error-service
-- auth-service
 - gln-service
 - esb-gui
 - esb-redis
