@@ -99,7 +99,7 @@ images:
   newTag: acc-13
 - name: esb
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb
-  newTag: acc-20250815.8-7dae13df8ca4fe17034dbf50e74cdeca08e98b14
+  newTag: acc-20250818.3-a8d5dce951a1f50436930bd53f5838a1c6b75ebd
 - name: esb-data-scrambler
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-data-scrambler
   newTag: acc-3
