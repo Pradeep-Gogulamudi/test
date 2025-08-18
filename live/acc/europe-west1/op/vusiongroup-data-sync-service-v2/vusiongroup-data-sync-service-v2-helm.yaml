@@ -38,7 +38,7 @@ spec:
     spec:
       serviceAccountName: order-processing
       containers:
-        - image: vusiongroup-data-sync-service-v2-web
+        - image: vusiongroup-data-sync-service-web
           name: vusiongroup-data-sync-service-v2-web
           env:
             - name: FPM_HOST
@@ -52,7 +52,7 @@ spec:
               memory: 256Mi
           ports:
             - containerPort: 80
-        - image: vusiongroup-data-sync-service-v2-fpm
+        - image: vusiongroup-data-sync-service-fpm
           name: vusiongroup-data-sync-service-v2-fpm
           env:
             - name: LOGFORMAT
@@ -66,7 +66,7 @@ spec:
               memory: 256Mi
           volumeMounts:
             - name: config
-              mountPath: "/opt/apps/vusiongroup-data-sync-service-v2/.env"
+              mountPath: "/opt/apps/vusiongroup-data-sync-service/.env"
               subPath: config
             - name: server-ca
               mountPath: /certs/server-ca.pem
@@ -80,7 +80,7 @@ spec:
           ports:
             - containerPort: 9000
       initContainers:
-        - image: vusiongroup-data-sync-service-v2-fpm
+        - image: vusiongroup-data-sync-service-fpm
           name: vusiongroup-data-sync-service-v2-migrations
           command: ["php", "artisan", "migrate", "--force"]
           env:
@@ -95,7 +95,7 @@ spec:
               memory: 1Gi
           volumeMounts:
             - name: config
-              mountPath: "/opt/apps/vusiongroup-data-sync-service-v2/.env"
+              mountPath: "/opt/apps/vusiongroup-data-sync-service/.env"
               subPath: config
             - name: server-ca
               mountPath: /certs/server-ca.pem
@@ -152,7 +152,7 @@ spec:
         spec:
           containers:
             - name: vusiongroup-syncall-cron
-              image: vusiongroup-data-sync-service-v2-cron
+              image: vusiongroup-data-sync-service-cron
               command:
                 - php
                 - artisan
@@ -167,7 +167,7 @@ spec:
                   memory: 256Mi
               volumeMounts:
                 - name: config
-                  mountPath: "/opt/apps/vusiongroup-data-sync-service-v2/.env"
+                  mountPath: "/opt/apps/vusiongroup-data-sync-service/.env"
                   subPath: config
                 - name: server-ca
                   mountPath: /certs/server-ca.pem

@@ -17,7 +17,7 @@ spec:
     spec:
       serviceAccountName: order-processing
       containers:
-      - image: adyenspeed-service-v2
+      - image: adyenspeed-service
         name: adyenspeed-service-v2
         envFrom:
         - configMapRef:
