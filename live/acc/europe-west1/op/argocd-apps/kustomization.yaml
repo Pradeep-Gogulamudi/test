@@ -28,6 +28,7 @@ resources:
 - secret-manager-service.yaml
 - salesoffice-service.yaml
 - process-management-service.yaml
+- vusiongroup-data-sync-service-v2.yaml
 
 patches:
 - target:

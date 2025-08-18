@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: adyenspeed-service-v2-cm
+  namespace: order-processing
+data:
+  PORT: "3000"
+  ADYEN_MERCHANT_ACCOUNT: "your_merchant_account_here"
+  ADYEN_CLIENT_KEY: "your_client_key_here"
+  ADYEN_HMAC_KEY: "your_hmac_key_here"
+  ADYEN_POS_POI_ID: "your_pos_poi_id"
+  LIGHTSPEED_DOMAIN: "https://vidaxlacc.retail.lightspeed.app"
+  APP_PREFIX: "adyenspeed-service-v2"
+  EXPRESS_SESSION_SECRET: "Enter_the_Express_Session_Secret_Here"
+  CLIENT_ID: "c61e97e0-56ff-48c0-95f0-87e58edea6a6"
+  CLOUD_INSTANCE: "https://login.microsoftonline.com/"
+  TENANT_ID: "6feff241-ea3f-45be-baf7-bf752c5b8ec8"
+  CLIENT_SECRET: ".zU8Q~HBM2RWiwK0fJG0_LVUkM6kz24_NWcfIdb2"
+  REDIRECT_URI: "https://op-services-test.vidaxl.org/adyenspeed-service-v2/auth/redirect"
+  POST_LOGOUT_REDIRECT_URI: ""
+  GRAPH_API_ENDPOINT: "https://graph.microsoft.com/"
+  ADYEN_API_KEY: "AQEnhmfxKILNbBFFw0m/n3Q5qf3Vf4RqCIE6DNl4EST/VECdFSScqSbPEMFdWw2+5HzctViMSCJMYAc=-/5gab/kri8zt8BKSh054oetFjeY4ENTAJqKDjd6mOzE=-i1ih6?J%cWNG_7>)w(7"
+  ADYEN_TERMINAL_API_URL: "https://terminal-api-test.adyen.com/sync"
