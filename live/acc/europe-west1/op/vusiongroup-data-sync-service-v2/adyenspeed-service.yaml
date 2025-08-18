@@ -4,7 +4,7 @@ metadata:
   name: adyenspeed-service-v2
   namespace: order-processing
   labels: &Labels
-    app: adyenspeed-service
+    app: adyenspeed-service-v2
     domain: order-processing
     tags.datadoghq.com/service: "adyenspeed-service-v2"
 spec:
