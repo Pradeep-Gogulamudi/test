@@ -23,4 +23,4 @@ patches:
 images:
 - name: esb-gui
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-gui
-  newTag: main-1.0.0.189
+  newTag: main-latest
