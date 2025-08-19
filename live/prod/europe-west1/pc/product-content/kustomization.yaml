@@ -112,7 +112,7 @@ images:
   newTag: master-18
 - name: image-backup-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/image-backup-service
-  newTag: master-10
+  newTag: master-11
 - name: linked-products-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/linked-products-service
   newTag: master-3
