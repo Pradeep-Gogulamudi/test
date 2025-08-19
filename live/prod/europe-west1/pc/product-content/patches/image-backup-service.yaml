@@ -11,6 +11,6 @@ spec:
         - name: download-csv
           env:
             - name: CSV_URL
-              value: "https://pc-esb.vidaxl.org/filemanager/download/productsuppublic/nid-sku-mapping.csv"
+              value: "https://pc-esb.vidaxl.org/filemanager/download/productsuppublic/nid-sku-images-mapping.csv"
             - name: CSV_FILENAME
-              value: "nid-sku-mapping.csv"
+              value: "nid-sku-images-mapping.csv"
