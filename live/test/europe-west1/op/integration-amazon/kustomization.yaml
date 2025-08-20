@@ -15,10 +15,10 @@ commonLabels:
 images:
 - name: integration-amazon-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/integration-amazon-cron
-  newTag: test-95
+  newTag: 20250820.2-6966ea404d5d26dd05e8151075c93769edab5864
 - name: integration-amazon-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/integration-amazon-fpm
-  newTag: test-95
+  newTag: 20250820.2-6966ea404d5d26dd05e8151075c93769edab5864
 - name: integration-amazon-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/integration-amazon-web
-  newTag: test-95
+  newTag: 20250820.2-6966ea404d5d26dd05e8151075c93769edab5864
