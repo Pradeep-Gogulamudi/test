@@ -1,0 +1,27 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+# - vusiongroup-data-sync-service-v2-helm.yaml
+- adyenspeed-service.yaml
+- adyenspeed-cm.yaml
+
+
+commonLabels:
+  domain: order-processing
+  env: prod
+  region: europe-west1
+
+images:
+- name: vusiongroup-data-sync-service-cron
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/vusiongroup-data-sync-service-cron
+  newTag: test-24
+- name: vusiongroup-data-sync-service-fpm
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/vusiongroup-data-sync-service-fpm
+  newTag: test-24
+- name: vusiongroup-data-sync-service-web
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/vusiongroup-data-sync-service-web
+  newTag: test-24
+- name: adyenspeed-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/adyenspeed-service
+  newTag: 20250820.1-211c8a7de6313ebfddcefe31b56553043298e459
