@@ -23,7 +23,7 @@ resources:
 - secret-manager-service.yaml
 - cod-aftership-service.yaml
 - auth-service.yaml
-- vusiongroup-data-sync-service.yaml
+- vusiongroup-data-sync-service-v2.yaml
 
 patches:
 - target:
