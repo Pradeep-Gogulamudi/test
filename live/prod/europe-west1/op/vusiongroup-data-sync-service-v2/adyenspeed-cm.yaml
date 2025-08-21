@@ -1,7 +1,7 @@
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: adyenspeed-service-cm
+  name: adyenspeed-service-v2-cm
   namespace: order-processing
 data:
   PORT: "3000"
