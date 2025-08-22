@@ -83,6 +83,9 @@ images:
 - name: pc-data-export
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/pc-data-export
   newTag: 20250822.1-8d4c1829b42efb6593151b6b1bc2378c0ec2ec07
+- name: pc-design-fs-storage-transfer
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/pc-design-fs-storage-transfer
+  newTag: 20250822.1-3902acc692eb911c7914da47d8a1ecca471757b8
 - name: product-attributes-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-attributes-service
   newTag: dev-4
