@@ -11,6 +11,8 @@ resources:
 - transformer
 - secrets
 - esb-gui
+- invoice-service
+
 
 patches:
 - path: patches/sa-patch.yaml
