@@ -9,7 +9,7 @@ resources:
 
 
 commonLabels:
-  app: esb-gui
+  app: invoice-service
   domain: order-processing
   env: test
   region: europe-west1
