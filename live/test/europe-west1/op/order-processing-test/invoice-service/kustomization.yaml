@@ -4,12 +4,12 @@ kind: Kustomization
 resources:
 - svc.yaml
 - secret.yaml
-#- ingress.yaml
+- ingress.yaml
 - deployment.yaml
 
 
 commonLabels:
-  app: esb-gui
+  app: invoice-service
   domain: order-processing
   env: test
   region: europe-west1
