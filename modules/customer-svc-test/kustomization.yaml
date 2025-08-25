@@ -40,7 +40,7 @@ resources:
 - cs-corea-service-cron
 - zendesk-search-app
 - ss-feedback-report-app
-# - zendesk-admin-scripts
+- zendesk-admin-scripts
 - cs-order-return-api-service
 - cs-order-refund-api-service
 - cs-order-cancellation-api-service
