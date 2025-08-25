@@ -4,7 +4,7 @@ kind: Kustomization
 resources:
 - svc.yaml
 - secret.yaml
-- ingress.yaml
+#- ingress.yaml
 - deployment.yaml
 
 
