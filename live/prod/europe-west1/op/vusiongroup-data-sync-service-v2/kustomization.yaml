@@ -5,6 +5,8 @@ kind: Kustomization
 resources:
 - adyenspeed-service.yaml
 - adyenspeed-cm.yaml
+- vusiongroup-data-sync-service-v2-helm.yaml
+
 
 
 commonLabels:
@@ -18,10 +20,10 @@ images:
   newTag: 20250821.3-560e4cd6a64ccb8691b0cc1f288a249c2e1047e3
 - name: vusiongroup-data-sync-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/vusiongroup-data-sync-service-cron
-  newTag: test-24
+  newTag: test-21
 - name: vusiongroup-data-sync-service-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/vusiongroup-data-sync-service-fpm
-  newTag: test-24
+  newTag: test-21
 - name: vusiongroup-data-sync-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/vusiongroup-data-sync-service-web
-  newTag: test-24
+  newTag: test-21
