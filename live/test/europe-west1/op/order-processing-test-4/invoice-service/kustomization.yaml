@@ -9,12 +9,12 @@ resources:
 
 
 commonLabels:
-  app: esb-gui
+  app: invoice-service
   domain: order-processing
-  env: test-4
+  env: test
   region: europe-west1
 
-
+images:
 - name: caddy-invoice-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/caddy-invoice-service
   newTag: a2f9d427e09ea44ce979b4440e8d3a26118f1536
