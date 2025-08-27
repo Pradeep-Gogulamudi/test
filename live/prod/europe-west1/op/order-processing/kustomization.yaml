@@ -114,6 +114,9 @@ images:
 - name: esb-focal
   newName: gcr.io/vdxl-mgmt-01/esb-op-focal
   newTag: prod-3
+- name: esb-gui
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-gui
+  newTag: main-20250827.1-45ffa867473d2873173963572ca0acb1986acc2d
 - name: esb-hash2bucket
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-hash2bucket
   newTag: d3c5126ea5e1f907f33d9a526ee78ed0ee3157dd
