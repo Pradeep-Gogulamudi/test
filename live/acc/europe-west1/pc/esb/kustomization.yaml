@@ -34,7 +34,7 @@ commonLabels:
 images:
 - name: esb
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/esb
-  newTag: 20250828.5-0e5ec840734719bda5d2388ba4b23e2ca8a505ca
+  newTag: 20250828.6-97b010c702e454d3015f09096fe38889f2a6e678
 - name: esb-pc
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/esb-pc
   newTag: 20250828.3-41039fa1aeeb66476d1c9348127e34158b1d0444
