@@ -37,7 +37,7 @@ images:
   newTag: acc-120
 - name: esb-pc
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/esb-pc
-  newTag: 20250828.2-341740d4399243ecdcd689a3c57914dc09df94b7
+  newTag: 20250828.3-41039fa1aeeb66476d1c9348127e34158b1d0444
 - name: gce-proxy
   newName: gcr.io/cloudsql-docker/gce-proxy
   newTag: 1.33.2
