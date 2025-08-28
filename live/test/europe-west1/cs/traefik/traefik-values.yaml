@@ -929,10 +929,10 @@ serviceAccountAnnotations: {}
 resources:
   requests:
     cpu: "100m"
-    memory: "50Mi"
+    memory: "100Mi"
   limits:
     cpu: "250m"
-    memory: "256Mi"
+    memory: "384Mi"
 
 # -- This example pod anti-affinity forces the scheduler to put traefik pods
 # -- on nodes where no other traefik pods are scheduled.
