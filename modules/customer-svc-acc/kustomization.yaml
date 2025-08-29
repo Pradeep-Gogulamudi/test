@@ -1,63 +1,64 @@
+---
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
-- ns.yaml
-- sa.yaml
-- ingest-access.yaml
-- firestore-backups.yaml
-- elasticsearch-db-service
-- gdpr-service
-- jira-service
-- nexus-portal
-- nexus-service
-- permissions-service
-- quality-pictures-service
-- fps-order-sync-service
-- sap-service
-- user-data-couchbase-service
-- my-account-api-service
-- tracking-portal
-- order-status-tracking-service
-- oauth
-- es-api-service
-- order-service
-- order-search-api-service
-- auth-api-service
-- memo-api-service
-- tracking-service
-# - cs-api-automation
-- cs-documents-search-service
-- cs-documents-service
-- cs-elastic
-- cs-firestore-db-service
-- cs-convo-service
-- picture-portal-service
-- cs-suggestions-api-service
-- cs-tracking-api-service
-- cs-intent-detection-service
-- pii-masking-service
-- zendesk-retention-service
-- cs-corea-service
-- cs-pqs-portal
-- quality-pictures-script
-- quality-pictures-script-2
-- cs-corea-service-cron
-- zendesk-search-app
-#  - ss-feedback-report-app
-# - zendesk-admin-scripts
-- cs-order-return-api-service
-- cs-order-refund-api-service
-- cs-order-cancellation-api-service
-- cs-order-replacement-api-service
-- cs-invoice-sender-service
-- cs-product-state-service
-- cs-warranty-service
-- cs-cooling-off-period-service
-- zendesk-api-service
-- cs-performance-automation
-- cs-user-service
-- cs-banner-api-service
-- cs-suggestions-api-service-migration
-- order-service-v2
-- otp-api-service
-- cs-banner-management-portal
+  - ns.yaml
+  - sa.yaml
+  - ingest-access.yaml
+  - firestore-backups.yaml
+  - elasticsearch-db-service
+  - gdpr-service
+  - jira-service
+  - nexus-portal
+  - nexus-service
+  - permissions-service
+  - quality-pictures-service
+  - fps-order-sync-service
+  - sap-service
+  - user-data-couchbase-service
+  - my-account-api-service
+  - tracking-portal
+  - order-status-tracking-service
+  - oauth
+  - es-api-service
+  - order-service
+  - order-search-api-service
+  - auth-api-service
+  - memo-api-service
+  - tracking-service
+  # - cs-api-automation
+  - cs-documents-search-service
+  - cs-documents-service
+  - cs-elastic
+  - cs-firestore-db-service
+  - cs-convo-service
+  - picture-portal-service
+  - cs-suggestions-api-service
+  - cs-tracking-api-service
+  - cs-intent-detection-service
+  - pii-masking-service
+  - zendesk-retention-service
+  - cs-corea-service
+  - cs-pqs-portal
+  - quality-pictures-script
+  - quality-pictures-script-2
+  - cs-corea-service-cron
+  - zendesk-search-app
+  #  - ss-feedback-report-app
+  - zendesk-admin-scripts
+  - cs-order-return-api-service
+  - cs-order-refund-api-service
+  - cs-order-cancellation-api-service
+  - cs-order-replacement-api-service
+  - cs-invoice-sender-service
+  - cs-product-state-service
+  - cs-warranty-service
+  - cs-cooling-off-period-service
+  - zendesk-api-service
+  - cs-performance-automation
+  - cs-user-service
+  - cs-banner-api-service
+  - cs-suggestions-api-service-migration
+  - order-service-v2
+  - otp-api-service
+  - cs-banner-management-portal
