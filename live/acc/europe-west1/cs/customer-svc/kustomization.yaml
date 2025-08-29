@@ -276,7 +276,7 @@ images:
   newTag: 20250829.1-f31c6f46d93a9aed418f72476259dd11ac6efb0a
 - name: cs-order-return-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-order-return-api-service
-  newTag: 20250801.3-db7cafd676e993982ed2e1d4f6345013514b934c
+  newTag: 20250829.1-d658bd13f146010db5ac51673fe6cdc46c406223
 - name: cs-performance-automation
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-performance-automation
   newTag: 90e4d51cad79cf2cb72ff92e26a22a456517efd4
