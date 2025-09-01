@@ -189,7 +189,7 @@ updateStrategy:
   # -- Customize updateStrategy: RollingUpdate or OnDelete
   type: RollingUpdate
   rollingUpdate:
-    maxUnavailable: 1
+    maxUnavailable: 0
     maxSurge: 1
 
 readinessProbe:
@@ -899,7 +899,7 @@ certResolvers: {}
 # To prevent unschedulabel pods due to port collisions, if hostNetwork=true
 # and replicas>1, a pod anti-affinity is recommended and will be set if the
 # affinity is left as default.
-hostNetwork: true
+hostNetwork: false
 
 # -- Whether Role Based Access Control objects like roles and rolebindings should be created
 rbac:
@@ -951,7 +951,11 @@ affinity:
 # -- nodeSelector is the simplest recommended form of node selection constraint.
 nodeSelector: {}
 # -- Tolerations allow the scheduler to schedule pods with matching taints.
-tolerations: []
+tolerations:
+  - key: "awx"
+    operator: "Equal"
+    value: "true"
+    effect: "NoSchedule"
 # -- You can use topology spread constraints to control
 # how Pods are spread across your cluster among failure-domains.
 topologySpreadConstraints: []
