@@ -1,3 +1,4 @@
+---
 # Default values for Traefik
 image:
   # -- Traefik image host registry
@@ -21,9 +22,9 @@ deployment:
   # -- Enable deployment
   enabled: true
   # -- Deployment or DaemonSet
-  kind: Deployment
+  kind: DaemonSet
   # -- Number of pods of the deployment (only applies when kind == Deployment)
-  replicas: 2
+  # replicas: 2
   # -- Number of old history to retain to allow rollback (If not set, default Kubernetes value is set to 10)
   # revisionHistoryLimit: 1
   # -- Amount of time (in seconds) before Kubernetes will send the SIGKILL signal if Traefik does not shut down
@@ -899,7 +900,7 @@ certResolvers: {}
 # To prevent unschedulabel pods due to port collisions, if hostNetwork=true
 # and replicas>1, a pod anti-affinity is recommended and will be set if the
 # affinity is left as default.
-hostNetwork: true
+hostNetwork: false
 
 # -- Whether Role Based Access Control objects like roles and rolebindings should be created
 rbac:
@@ -927,30 +928,35 @@ serviceAccountAnnotations: {}
 # -- The resources parameter defines CPU and memory requirements and limits for Traefik's containers.
 resources:
   requests:
-    cpu: "100m"
-    memory: "50Mi"
-  limits:
     cpu: "250m"
-    memory: "256Mi"
+    memory: "64Mi"
+  limits:
+    cpu: "500m"
+    memory: "128Mi"
 
 # -- This example pod anti-affinity forces the scheduler to put traefik pods
 # -- on nodes where no other traefik pods are scheduled.
 # It should be used when hostNetwork: true to prevent port conflicts
 affinity:
-  podAntiAffinity:
-    preferredDuringSchedulingIgnoredDuringExecution:
-      - podAffinityTerm:
-          labelSelector:
-            matchLabels:
-              app.kubernetes.io/name: "traefik"
-              app.kubernetes.io/instance: "traefik-ingress-controller-kube-system"
-          topologyKey: kubernetes.io/hostname
-        weight: 50
+  {}
+  # podAntiAffinity:
+  #   preferredDuringSchedulingIgnoredDuringExecution:
+  #     - podAffinityTerm:
+  #         labelSelector:
+  #           matchLabels:
+  #             app.kubernetes.io/name: "traefik"
+  #             app.kubernetes.io/instance: "traefik-ingress-controller-kube-system"
+  #         topologyKey: kubernetes.io/hostname
+  #       weight: 50
 
 # -- nodeSelector is the simplest recommended form of node selection constraint.
 nodeSelector: {}
 # -- Tolerations allow the scheduler to schedule pods with matching taints.
-tolerations: []
+tolerations:
+  - key: "awx"
+    operator: "Equal"
+    value: "true"
+    effect: "NoSchedule"
 # -- You can use topology spread constraints to control
 # how Pods are spread across your cluster among failure-domains.
 topologySpreadConstraints: []
