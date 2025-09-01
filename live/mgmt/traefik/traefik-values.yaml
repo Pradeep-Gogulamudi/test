@@ -21,9 +21,9 @@ deployment:
   # -- Enable deployment
   enabled: true
   # -- Deployment or DaemonSet
-  kind: Deployment
+  kind: DaemonSet
   # -- Number of pods of the deployment (only applies when kind == Deployment)
-  replicas: 2
+  # replicas: 2
   # -- Number of old history to retain to allow rollback (If not set, default Kubernetes value is set to 10)
   # revisionHistoryLimit: 1
   # -- Amount of time (in seconds) before Kubernetes will send the SIGKILL signal if Traefik does not shut down
@@ -189,7 +189,7 @@ updateStrategy:
   # -- Customize updateStrategy: RollingUpdate or OnDelete
   type: RollingUpdate
   rollingUpdate:
-    maxUnavailable: 0
+    maxUnavailable: 1
     maxSurge: 1
 
 readinessProbe:
@@ -927,25 +927,26 @@ serviceAccountAnnotations: {}
 # -- The resources parameter defines CPU and memory requirements and limits for Traefik's containers.
 resources:
   requests:
-    cpu: "100m"
-    memory: "50Mi"
-  limits:
     cpu: "250m"
-    memory: "256Mi"
+    memory: "64Mi"
+  limits:
+    cpu: "500m"
+    memory: "128Mi"
 
 # -- This example pod anti-affinity forces the scheduler to put traefik pods
 # -- on nodes where no other traefik pods are scheduled.
 # It should be used when hostNetwork: true to prevent port conflicts
 affinity:
-  podAntiAffinity:
-    preferredDuringSchedulingIgnoredDuringExecution:
-      - podAffinityTerm:
-          labelSelector:
-            matchLabels:
-              app.kubernetes.io/name: "traefik"
-              app.kubernetes.io/instance: "traefik-ingress-controller-kube-system"
-          topologyKey: kubernetes.io/hostname
-        weight: 50
+  {}
+  # podAntiAffinity:
+  #   preferredDuringSchedulingIgnoredDuringExecution:
+  #     - podAffinityTerm:
+  #         labelSelector:
+  #           matchLabels:
+  #             app.kubernetes.io/name: "traefik"
+  #             app.kubernetes.io/instance: "traefik-ingress-controller-kube-system"
+  #         topologyKey: kubernetes.io/hostname
+  #       weight: 50
 
 # -- nodeSelector is the simplest recommended form of node selection constraint.
 nodeSelector: {}
