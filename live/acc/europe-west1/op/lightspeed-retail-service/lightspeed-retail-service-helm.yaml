@@ -443,7 +443,7 @@ spec:
               command:
                 - php
                 - artisan
-                - lightspeed:process-make-ready
+                - lightspeed:make-ready
               imagePullPolicy: Always
               env:
                 - name: LOGFORMAT
