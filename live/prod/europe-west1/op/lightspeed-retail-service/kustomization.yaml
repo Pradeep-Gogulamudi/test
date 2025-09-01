@@ -8,35 +8,35 @@ resources:
 - secrets
 - adyenspeed-cm.yaml
 
-patches:
-- path: patches/make-ready.yaml
-  target:
-    kind: CronJob
-    name: lightspeed-make-ready
-- path: patches/process-sales.yaml
-  target:
-    kind: CronJob
-    name: lightspeed-process-sales
-- path: patches/products.yaml
-  target:
-    kind: CronJob
-    name: lightspeed-products
-- path: patches/sales-awaiting.yaml
-  target:
-    kind: CronJob
-    name: lightspeed-awaiting-sales
-- path: patches/sales-closed.yaml
-  target:
-    kind: CronJob
-    name: lightspeed-closed-sales
-- path: patches/customers.yaml
-  target:
-    kind: CronJob
-    name: lightspeed-customers
-- path: patches/pickup.yaml
-  target:
-    kind: CronJob
-    name: lightspeed-pickup-sales
+# patches:
+# - path: patches/make-ready.yaml
+#   target:
+#     kind: CronJob
+#     name: lightspeed-make-ready
+# - path: patches/process-sales.yaml
+#   target:
+#     kind: CronJob
+#     name: lightspeed-process-sales
+# - path: patches/products.yaml
+#   target:
+#     kind: CronJob
+#     name: lightspeed-products
+# - path: patches/sales-awaiting.yaml
+#   target:
+#     kind: CronJob
+#     name: lightspeed-awaiting-sales
+# - path: patches/sales-closed.yaml
+#   target:
+#     kind: CronJob
+#     name: lightspeed-closed-sales
+# - path: patches/customers.yaml
+#   target:
+#     kind: CronJob
+#     name: lightspeed-customers
+# - path: patches/pickup.yaml
+#   target:
+#     kind: CronJob
+#     name: lightspeed-pickup-sales
 
 images:
 - name: adyenspeed-service
