@@ -31,7 +31,7 @@ commonLabels:
 images:
 - name: esb
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb
-  newTag: vidaxl-store-2-20250901.5-74f74130c6a533878204ab197f7aef611d089b40
+  newTag: OP-5657-20250902.4-8317437193be5d3fe47e8d1c1533cc0c01f0b121
 - name: filebeat
   newName: docker.elastic.co/beats/filebeat
   newTag: 7.14.0
