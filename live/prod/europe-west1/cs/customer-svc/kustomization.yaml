@@ -298,7 +298,7 @@ images:
   newTag: 743981d90f44d30d780b5051c6792852e2b7c503
 - name: quality-pictures-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/quality-pictures-service
-  newTag: 77f9b187f1d10c3c18ba74d420e66ec736ab3ae4
+  newTag: 20250902.1-464050980d9c231bc0ba79bdd9cc9369835084b8
 - name: quality-pictures-service-archive-prod
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/quality-pictures-service-archive-prod
   newTag: 83c215d904d92d90503d652c0e1546d08007ab39
