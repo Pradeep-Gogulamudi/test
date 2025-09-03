@@ -32,10 +32,17 @@ commonLabels:
 images:
 - name: esb
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb
-  newTag: OP-5848-20250902.1-506fbd7e8536ca13b6d3d8cb48ff5759e24adb31
+  newTag: azure-pipelines-evironment-view-latest
 - name: filebeat
   newName: docker.elastic.co/beats/filebeat
   newTag: 7.14.0
 - name: gce-proxy
   newName: gcr.io/cloudsql-docker/gce-proxy
   newTag: 1.33.2
+commonAnnotations:
+  azure.deployment/branch: azure-pipelines-evironment-view
+  azure.deployment/build-id: "3532"
+  azure.deployment/commit: b8ef5fdb229446fb73b83232ca300709035a2f36
+  azure.deployment/mode: full-build
+  azure.deployment/timestamp: 20250903-202113
+  azure.deployment/triggered-by: Lazar Boskovic
