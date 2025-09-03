@@ -1,10 +1,11 @@
+---
 apiVersion: batch/v1
 kind: CronJob
 metadata:
   name: refresh-auth-api-token
   namespace: customer-svc
 spec:
-  schedule: "1 0 1,16 * *"
+  schedule: "0 0 */9 * *"
   jobTemplate:
     spec:
       template:
@@ -20,7 +21,9 @@ spec:
           containers:
             - name: refresh-auth-api-token
               image: zendesk-admin-scripts
-              command: ["node", "/app/refresh-auth-api-token/refresh-auth-api-token.js", "100"]
+              command:
+                - node
+                - /app/refresh-auth-api-token/refresh-auth-api-token.js
               env:
                 - name: NODE_ENV
                   valueFrom:
