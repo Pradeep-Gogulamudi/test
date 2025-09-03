@@ -136,11 +136,11 @@ spec:
 apiVersion: batch/v1
 kind: CronJob
 metadata:
-  name: vusiongroup-syncall-cron
+  name: vusiongroup-syncall-cron-v2
   namespace: order-processing
   labels:
     domain: order-processing
-    app: vusiongroup-syncall-cron
+    app: vusiongroup-syncall-cron-v2
 spec:
   concurrencyPolicy: Forbid
   schedule: "0 5 1 1 *"
