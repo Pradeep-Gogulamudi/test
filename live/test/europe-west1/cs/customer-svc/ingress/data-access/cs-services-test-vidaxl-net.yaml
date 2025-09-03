@@ -2289,3 +2289,58 @@ spec:
   replacePathRegex:
     regex: ^/otp-api-service/(.*)
     replacement: /$1
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: zendesk-helpcenter-api-service-vidaxl-net-http
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - web
+  routes:
+  - kind: Rule
+    match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/zendesk-helpcenter-api-service`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: zendesk-helpcenter-api-service
+      passHostHeader: true
+      port: 80
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: zendesk-helpcenter-api-service-vidaxl-net-https
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - websecure
+  routes:
+  - kind: Rule
+    match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/zendesk-helpcenter-api-service`)
+    middlewares:
+    - name: zendesk-helpcenter-api-service-vidaxl-net-rewrite
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: zendesk-helpcenter-api-service
+      passHostHeader: true
+      port: 80
+  tls:
+    secretName: customer-services-vidaxl-net-cert
+    options:
+      name: tls13
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: zendesk-helpcenter-api-service-vidaxl-net-rewrite
+  namespace: customer-svc
+spec:
+  replacePathRegex:
+    regex: ^/zendesk-helpcenter-api-service/(.*)
+    replacement: /$1

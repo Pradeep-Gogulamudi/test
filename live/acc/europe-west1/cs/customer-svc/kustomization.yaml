@@ -216,6 +216,10 @@ patches:
   target:
     kind: Deployment
     name: cs-banner-management-portal
+- path: patches/zendesk-helpcenter-api-service.yaml
+  target:
+    kind: Deployment
+    name: zendesk-helpcenter-api-service
 
 commonLabels:
   domain: customer-svc

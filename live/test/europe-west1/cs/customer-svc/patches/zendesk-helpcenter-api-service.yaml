@@ -1,0 +1,68 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: not-important
+  labels:
+    tags.datadoghq.com/env: test
+    tags.datadoghq.com/service: zendesk-helpcenter-api-service
+    tags.datadoghq.com/version: 1.0.0
+  annotations:
+    ad.datadoghq.com/zendesk-helpcenter-api-service.logs: '[{"source":"js", "service":"zendesk-helpcenter-api-service", "tags":["service: zendesk-helpcenter-api-service", "domain_name:customer_service", "env: test"]}]'
+spec:
+  template:
+    spec:
+      containers:
+      - name: zendesk-helpcenter-api-service
+        env:
+        - name: DD_ENV
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.labels['tags.datadoghq.com/env']
+        - name: DD_SERVICE
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.labels['tags.datadoghq.com/service']
+        - name: DD_VERSION
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.labels['tags.datadoghq.com/version']
+        - name: DD_AGENT_HOST
+          valueFrom:
+            fieldRef:
+              fieldPath: status.hostIP
+        volumeMounts:
+        - name: config
+          mountPath: "/app/.env"
+          subPath: .env
+          readOnly: true
+        - name: client-cert
+          mountPath: "/app/certs/client-cert.pem"
+          subPath: client-cert.pem
+        - name: server-ca
+          mountPath: "/app/certs/server-ca.pem"
+          subPath: server-ca.pem
+        - name: client-key
+          mountPath: "/app/certs/client-key.pem"
+          subPath: client-key.pem
+      volumes:
+      - name: config
+        secret:
+          secretName: zendesk-helpcenter-api-service
+      - name: server-ca
+        secret:
+          secretName: zendesk-helpcenter-api-service
+          items:
+          - key: server-ca.pem
+            path: server-ca.pem
+      - name: client-cert
+        secret:
+          secretName: zendesk-helpcenter-api-service
+          items:
+          - key: client-cert.pem
+            path: client-cert.pem
+      - name: client-key
+        secret:
+          secretName: zendesk-helpcenter-api-service
+          items:
+          - key: client-key.pem
+            path: client-key.pem
