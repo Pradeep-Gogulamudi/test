@@ -34,6 +34,8 @@ resources:
 - cod-aftership-service.yaml
 - vusiongroup-data-sync-service.yaml
 - secret-manager-service.yaml
+- vusiongroup-data-sync-service-v2.yaml
+
 
 patches:
 - target:

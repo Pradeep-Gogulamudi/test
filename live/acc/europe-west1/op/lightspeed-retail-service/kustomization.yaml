@@ -18,7 +18,7 @@ commonLabels:
 images:
 - name: adyenspeed-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/adyenspeed-service
-  newTag: acc-3
+  newTag: 20250821.2-d08f578ec7d54ef249cfc24e3a547adde86cbc39
 - name: lightspeed-retail-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/lightspeed-retail-service-cron
   newTag: acc-9

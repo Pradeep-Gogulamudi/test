@@ -11,6 +11,8 @@ resources:
 - transformer
 - secrets
 - esb-gui
+- invoice-service
+
 
 patches:
 - path: patches/sa-patch.yaml
@@ -29,8 +31,8 @@ commonLabels:
 
 images:
 - name: esb
-  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-op
-  newTag: feature-op-5862-1-258ed946ed3477b863d70813778d34097947ac47
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb
+  newTag: OP-2122-SalesOfficeServiceV2-20250901.15-36d12cd689d617cd152b55af0b388cd8008f7f5f
 - name: filebeat
   newName: docker.elastic.co/beats/filebeat
   newTag: 7.14.0

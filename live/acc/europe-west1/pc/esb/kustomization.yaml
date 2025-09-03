@@ -33,8 +33,14 @@ commonLabels:
   region: europe-west1
 images:
 - name: esb
-  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/pc-esb
-  newTag: acc-119
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/esb
+  newTag: 20250829.1-e3058b5e0117fb5fb21d96e34cf246c1bd6f8b6d
+- name: esb-pc
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/esb-pc
+  newTag: 20250828.3-41039fa1aeeb66476d1c9348127e34158b1d0444
 - name: gce-proxy
   newName: gcr.io/cloudsql-docker/gce-proxy
   newTag: 1.33.2
+- name: pc-esb
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/pc-esb
+  newTag: 20250828.4-9215a0a7a05247afd73735a675f0edfe1af7ab37

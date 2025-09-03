@@ -59,12 +59,15 @@ images:
 - name: esb
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-attributes-service
   newTag: dev-7
+- name: esb-pc
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/esb-pc
+  newTag: 20250828.1-ffaedddd0bb81081bc9a6b30267e0ebea8237d71
 - name: gce-proxy
   newName: gcr.io/cloudsql-docker/gce-proxy
   newTag: 1.33.7
 - name: image-api
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/image-api
-  newTag: dev-36
+  newTag: 20250822.1-433776bba921d95ae331e68c7ec252a32ec51322
 - name: image-backup-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/image-backup-service
   newTag: dev-6
@@ -74,12 +77,18 @@ images:
 - name: logstash
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/logstash-sync-jobs
   newTag: dev-10
+- name: middleman
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/middleman
+  newTag: 20250825.1-442de2ca15f730bca4410f686b1f7af79c0c78b2
 - name: middleman-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/middleman
   newTag: dev-10
 - name: pc-data-export
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/pc-data-export
-  newTag: dev-2
+  newTag: 20250822.1-8d4c1829b42efb6593151b6b1bc2378c0ec2ec07
+- name: pc-design-fs-storage-transfer
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/pc-design-fs-storage-transfer
+  newTag: 20250822.1-3902acc692eb911c7914da47d8a1ecca471757b8
 - name: product-attributes-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-attributes-service
   newTag: dev-4
@@ -109,4 +118,4 @@ images:
   newTag: dev-14
 - name: stocks-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/stocks-service
-  newTag: dev-32
+  newTag: 20250902.1-271d8492fb31422825ba8e0343d9dca2efdb8daf

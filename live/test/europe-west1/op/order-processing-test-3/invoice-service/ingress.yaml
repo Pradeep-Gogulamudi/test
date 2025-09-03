@@ -1,0 +1,34 @@
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: invoice-service-https
+  namespace: order-processing-test-3
+spec:
+  entryPoints:
+  - websecure
+  routes:
+  - kind: Rule
+    match: Host(`op-esb-test-3.vidaxl.org`) && PathPrefix(`/invoice-service`)
+    middlewares:
+    - name: invoice-service-rewrite
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: invoice-service
+      passHostHeader: true
+      port: 80
+  tls:
+    secretName: invoice-service-ingress
+    options:
+      name: tls13
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: invoice-service-rewrite
+  namespace: order-processing-test-3
+spec:
+  stripPrefix:
+    prefixes:
+    - /invoice-service
+---

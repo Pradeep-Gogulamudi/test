@@ -1,0 +1,23 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: vusiongroup-data-sync-service-v2
+  namespace: argocd
+  labels:
+    domain: order-processing
+spec:
+  project: order-processing
+  destination:
+    namespace: order-processing
+  source:
+    path: live/test/europe-west1/op/vusiongroup-data-sync-service-v2
+
+  # Sync policy automatic for acc environment
+  syncPolicy:
+    automated:
+      prune: true
+  ignoreDifferences:
+  - group: apps
+    kind: Deployment
+    jsonPointers:
+    - /spec/replicas

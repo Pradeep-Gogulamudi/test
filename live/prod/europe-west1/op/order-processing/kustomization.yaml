@@ -24,7 +24,6 @@ resources:
 - esb-focal-transformer
 - monitoring-service
 - error-service
-- auth-service
 - gln-service
 - esb-gui
 - esb-redis
@@ -107,14 +106,17 @@ images:
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/error-service-web
   newTag: prod-6
 - name: esb
-  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-op
-  newTag: prod-137-b73badd1371b6c3bf2ed5630a034665903200004
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb
+  newTag: prod-20250901.8-3ba4edd141e638b38d442cefe51a2dc9119e7ec8
 - name: esb-data-scrambler
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-data-scrambler
   newTag: prod-2
 - name: esb-focal
   newName: gcr.io/vdxl-mgmt-01/esb-op-focal
   newTag: prod-3
+- name: esb-gui
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-gui
+  newTag: main-20250827.1-45ffa867473d2873173963572ca0acb1986acc2d
 - name: esb-hash2bucket
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-hash2bucket
   newTag: d3c5126ea5e1f907f33d9a526ee78ed0ee3157dd
@@ -162,10 +164,10 @@ images:
   newTag: cba022d033ddfbf4d3f6a06e5842225ec357a4d7
 - name: salesoffice-service-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/salesoffice-service-fpm
-  newTag: prod-1
+  newTag: 20250828.2-ce6f86af1a7f681988acc210810e3c252371a22e
 - name: salesoffice-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/salesoffice-service-web
-  newTag: prod-1
+  newTag: 20250828.2-ce6f86af1a7f681988acc210810e3c252371a22e
 - name: vusiongroup-data-sync-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/vusiongroup-data-sync-service-cron
   newTag: test-21

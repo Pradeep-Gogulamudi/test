@@ -1,0 +1,272 @@
+---
+# Source: template-service/templates/service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    domain: order-processing
+    app: vusiongroup-data-sync-service-v2
+  name: vusiongroup-data-sync-service-v2
+  namespace: order-processing
+spec:
+  type: ClusterIP
+  ports:
+    - name: vusiongroup-data-sync-service-v2
+      port: 80
+      targetPort: 80
+  selector:
+    domain: order-processing
+    app: vusiongroup-data-sync-service-v2
+---
+# Source: template-service/templates/deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels: &labels
+    domain: order-processing
+    app: vusiongroup-data-sync-service-v2
+    tags.datadoghq.com/service: "vusiongroup-data-sync-service-v2"
+  name: vusiongroup-data-sync-service-v2
+  namespace: order-processing
+spec:
+  replicas: 1
+  selector:
+    matchLabels: *labels
+  template:
+    metadata:
+      labels: *labels
+    spec:
+      serviceAccountName: order-processing
+      containers:
+        - image: vusiongroup-data-sync-service-web
+          name: vusiongroup-data-sync-service-v2-web
+          env:
+            - name: FPM_HOST
+              value: 127.0.0.1:9000
+          resources:
+            limits:
+              cpu: 0.5
+              memory: 1Gi
+            requests:
+              cpu: 150m
+              memory: 256Mi
+          ports:
+            - containerPort: 80
+        - image: vusiongroup-data-sync-service-fpm
+          name: vusiongroup-data-sync-service-v2-fpm
+          env:
+            - name: LOGFORMAT
+              value: json
+          resources:
+            limits:
+              cpu: 0.5
+              memory: 1Gi
+            requests:
+              cpu: 150m
+              memory: 256Mi
+          volumeMounts:
+            - name: config
+              mountPath: "/opt/apps/vusiongroup-data-sync-service/.env"
+              subPath: config
+            - name: server-ca
+              mountPath: /certs/server-ca.pem
+              subPath: server-ca.pem
+            - name: client-cert
+              mountPath: /certs/client-cert.pem
+              subPath: client-cert.pem
+            - name: client-key
+              mountPath: /certs/client-key.pem
+              subPath: client-key.pem
+          ports:
+            - containerPort: 9000
+      initContainers:
+        - image: vusiongroup-data-sync-service-fpm
+          name: vusiongroup-data-sync-service-v2-migrations
+          command: ["php", "artisan", "migrate", "--force"]
+          env:
+            - name: LOGFORMAT
+              value: "json"
+          resources:
+            requests:
+              cpu: 150m
+              memory: 256Mi
+            limits:
+              cpu: 0.5
+              memory: 1Gi
+          volumeMounts:
+            - name: config
+              mountPath: "/opt/apps/vusiongroup-data-sync-service/.env"
+              subPath: config
+            - name: server-ca
+              mountPath: /certs/server-ca.pem
+              subPath: server-ca.pem
+            - name: client-cert
+              mountPath: /certs/client-cert.pem
+              subPath: client-cert.pem
+            - name: client-key
+              mountPath: /certs/client-key.pem
+              subPath: client-key.pem
+      
+      volumes:
+        - name: config
+          secret:
+            secretName: vusiongroup-data-sync-service-v2
+        - name: server-ca
+          secret:
+            secretName: cancellation-service
+            items:
+              - key: server-ca.pem
+                path: server-ca.pem
+        - name: client-cert
+          secret:
+            secretName: cancellation-service
+            items:
+              - key: client-cert.pem
+                path: client-cert.pem
+        - name: client-key
+          secret:
+            secretName: cancellation-service
+            items:
+              - key: client-key.pem
+                path: client-key.pem
+      nodeSelector:
+        node_pool: esb
+---
+# Source: template-service/templates/cronjobs.yaml
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: vusiongroup-syncall-cron-v2
+  namespace: order-processing
+  labels:
+    domain: order-processing
+    app: vusiongroup-syncall-cron-v2
+spec:
+  concurrencyPolicy: Forbid
+  schedule: "0 5 1 1 *"
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 1
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          serviceAccountName: order-processing
+          containers:
+            - name: vusiongroup-syncall-cron
+              image: vusiongroup-data-sync-service-cron
+              command:
+                - php
+                - artisan
+                - vusion:sync-all
+              imagePullPolicy: Always
+              env:
+                - name: LOGFORMAT
+                  value: "json"
+              resources:
+                requests:
+                  cpu: 50m
+                  memory: 256Mi
+              volumeMounts:
+                - name: config
+                  mountPath: "/opt/apps/vusiongroup-data-sync-service/.env"
+                  subPath: config
+                - name: server-ca
+                  mountPath: /certs/server-ca.pem
+                  subPath: server-ca.pem
+                - name: client-cert
+                  mountPath: /certs/client-cert.pem
+                  subPath: client-cert.pem
+                - name: client-key
+                  mountPath: /certs/client-key.pem
+                  subPath: client-key.pem
+          restartPolicy: OnFailure
+          volumes:
+            - name: config
+              secret:
+                secretName: vusiongroup-data-sync-service-v2
+            - name: server-ca
+              secret:
+                secretName: cancellation-service
+                items:
+                  - key: server-ca.pem
+                    path: server-ca.pem
+            - name: client-cert
+              secret:
+                secretName: cancellation-service
+                items:
+                  - key: client-cert.pem
+                    path: client-cert.pem
+            - name: client-key
+              secret:
+                secretName: cancellation-service
+                items:
+                  - key: client-key.pem
+                    path: client-key.pem
+---
+# Source: template-service/templates/external-secret.yaml
+apiVersion: external-secrets.io/v1beta1
+kind: ExternalSecret
+metadata:
+  name: vusiongroup-data-sync-service-v2-eso
+  namespace: order-processing
+spec:
+  refreshInterval: 10m
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: op-secretstore
+  target:
+    name: vusiongroup-data-sync-service-v2
+    creationPolicy: Owner
+  data:
+    - secretKey: config
+      remoteRef:
+        key: vusiongroup-data-sync-service-v2-config
+---
+# Source: template-service/templates/ingress.yaml
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: vusiongroup-data-sync-service-v2-https
+  namespace: order-processing
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - kind: Rule
+      match: Host(`op-services.vidaxl.org`) && PathPrefix(`/vusiongroup-data-sync-service-v2`)
+      middlewares:
+        - name: vusiongroup-data-sync-service-v2-redirect
+        - name: vusiongroup-data-sync-service-v2-rewrite
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: vusiongroup-data-sync-service-v2
+          passHostHeader: true
+          port: 80
+  tls:
+    secretName: op-services-cert
+    options:
+      name: tls13
+---
+# Source: template-service/templates/ingress.yaml
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: vusiongroup-data-sync-service-v2-redirect
+  namespace: order-processing
+spec:
+  redirectRegex:
+    permanent: true
+    regex: https://op-services.vidaxl.org/vusiongroup-data-sync-service-v2$
+    replacement: https://op-services.vidaxl.org/vusiongroup-data-sync-service-v2/
+---
+# Source: template-service/templates/ingress.yaml
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: vusiongroup-data-sync-service-v2-rewrite
+  namespace: order-processing
+spec:
+  replacePathRegex:
+    regex: ^/vusiongroup-data-sync-service-v2/(.*)
+    replacement: /$1

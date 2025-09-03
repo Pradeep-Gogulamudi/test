@@ -1,52 +1,53 @@
+---
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
-- ns.yaml
-- sa.yaml
-- ingest-access.yaml
-- firestore-backups.yaml
-- elasticsearch-db-service
-- gdpr-service
-- jira-service
-- nexus-portal
-- nexus-service
-- permissions-service
-- quality-pictures-service
-- fps-order-sync-service
-- sap-service
-- user-data-couchbase-service
-- my-account-api-service
-- tracking-portal
-- order-status-tracking-service
-# - oauth
-- es-api-service
-- order-service
-- order-search-api-service
-- auth-api-service
-- memo-api-service
-- tracking-service
-# - cs-api-automation
-- cs-documents-search-service
-- cs-documents-service
-- cs-elastic
-- cs-firestore-db-service
-- cs-convo-service
-- picture-portal-service
-- cs-tracking-api-service
-- cs-pqs-portal
-- cs-suggestions-api-service
-- zendesk-search-app
-- cs-corea-service
-- cs-intent-detection-service
-- pii-masking-service
-- cs-corea-service-cron
-#  - ss-feedback-report-app
-- zendesk-retention-service
-# - zendesk-admin-scripts
-- cs-pqs-portal-archive
-- quality-pictures-service-archive
-- cs-cooling-off-period-service
-- cs-warranty-service
-- cs-product-state-service
-- zendesk-api-service
-- cs-invoice-sender-service
+  - ns.yaml
+  - sa.yaml
+  - ingest-access.yaml
+  - firestore-backups.yaml
+  - elasticsearch-db-service
+  - gdpr-service
+  - jira-service
+  - nexus-portal
+  - nexus-service
+  - permissions-service
+  - quality-pictures-service
+  - fps-order-sync-service
+  - sap-service
+  - user-data-couchbase-service
+  - my-account-api-service
+  - tracking-portal
+  - order-status-tracking-service
+  # - oauth
+  - es-api-service
+  - order-service
+  - order-search-api-service
+  - auth-api-service
+  - memo-api-service
+  - tracking-service
+  # - cs-api-automation
+  - cs-documents-search-service
+  - cs-documents-service
+  - cs-elastic
+  - cs-firestore-db-service
+  - cs-convo-service
+  - picture-portal-service
+  - cs-tracking-api-service
+  - cs-pqs-portal
+  - cs-suggestions-api-service
+  - zendesk-search-app
+  - cs-corea-service
+  - cs-intent-detection-service
+  - pii-masking-service
+  - cs-corea-service-cron
+  #  - ss-feedback-report-app
+  - zendesk-retention-service
+  - zendesk-admin-scripts
+  - cs-pqs-portal-archive
+  - quality-pictures-service-archive
+  - cs-cooling-off-period-service
+  - cs-warranty-service
+  - cs-product-state-service
+  - zendesk-api-service
+  - cs-invoice-sender-service

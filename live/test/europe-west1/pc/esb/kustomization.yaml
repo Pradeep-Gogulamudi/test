@@ -34,6 +34,9 @@ images:
 - name: esb
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/pc-esb
   newTag: test-30
+- name: esb-pc
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/esb-pc
+  newTag: 20250828.2-341740d4399243ecdcd689a3c57914dc09df94b7
 - name: filebeat
   newName: docker.elastic.co/beats/filebeat
   newTag: 7.14.0

@@ -98,8 +98,8 @@ images:
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/error-service-web
   newTag: acc-13
 - name: esb
-  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-op
-  newTag: acc-356-ffc9e8211d89778bba629a7ee548008ff7f7cc41
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb
+  newTag: acc-20250901.11-e2ab7ae4c2b6edb228b7096d0b6ab43c6d1ca782
 - name: esb-data-scrambler
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-data-scrambler
   newTag: acc-3
@@ -165,7 +165,7 @@ images:
   newTag: acc-5
 - name: satis
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/satis
-  newTag: 20250805.12-b3f97cc743fef72d373a79ac3e5841e948bebfe9
+  newTag: 20250901.1-ee4c8670950ee7215108364daa5e2548b54814be
 - name: vusiongroup-data-sync-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/vusiongroup-data-sync-service-cron
   newTag: main-10

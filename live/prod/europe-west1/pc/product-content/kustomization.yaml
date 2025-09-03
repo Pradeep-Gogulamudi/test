@@ -3,93 +3,93 @@ kind: Kustomization
 namespace: product-content
 
 resources:
-  - ../../../../../modules/product-content
-  - ../../../../../modules/product-content-tools/image-backup-service
-  - ../../../../../modules/product-content-tools/pc-data-export
-  - ../../../../../modules/product-content-tools/pc-design-fs-storage-transfer
-  - ../../../../../modules/product-content-tools/pc-excess-stock
-  - ../../../../../modules/product-content-tools/redis-backup-job
-  - ingress
-  - pv
-  - secrets
+- ../../../../../modules/product-content
+- ../../../../../modules/product-content-tools/image-backup-service
+- ../../../../../modules/product-content-tools/pc-data-export
+- ../../../../../modules/product-content-tools/pc-design-fs-storage-transfer
+- ../../../../../modules/product-content-tools/pc-excess-stock
+- ../../../../../modules/product-content-tools/redis-backup-job
+- ingress
+- pv
+- secrets
 
 patches:
-  - path: patches/sa-patch.yaml
-    target:
-      kind: ServiceAccount
-      name: product-content
-  - path: patches/csql-proxy-pfs.yaml
-    target:
-      kind: Deployment
-      name: csql-proxy-pfs
-  - path: patches/csql-proxy-pos.yaml
-    target:
-      kind: Deployment
-      name: csql-proxy-pos
-  - path: patches/csql-proxy-ss.yaml
-    target:
-      kind: Deployment
-      name: csql-proxy-ss
-  - path: patches/csql-proxy-ms.yaml
-    target:
-      kind: Deployment
-      name: csql-proxy-ms
-  - path: patches/couchbase-service.yaml
-    target:
-      kind: Deployment
-      name: couchbase-service
-  - path: patches/middleman-service.yaml
-    target:
-      kind: Deployment
-      name: middleman-service
-  - path: patches/productsup-service.yaml
-    target:
-      kind: Deployment
-      name: productsup-service
-  - path: patches/product-finder-service.yaml
-    target:
-      kind: Deployment
-      name: product-finder-service
-  - path: patches/image-api.yaml
-    target:
-      kind: Deployment
-      name: image-api
-  - path: patches/minreplicas-hpa.yaml
-    target:
-      kind: HorizontalPodAutoscaler
-      name: couchbase-service
-  - path: patches/minreplicas-hpa.yaml
-    target:
-      kind: HorizontalPodAutoscaler
-      name: stocks-service
-  - path: patches/minreplicas-hpa.yaml
-    target:
-      kind: HorizontalPodAutoscaler
-      name: product-attributes-service
-  - path: patches/minreplicas-hpa.yaml
-    target:
-      kind: HorizontalPodAutoscaler
-      name: product-catalog-service
-  - path: patches/minreplicas-hpa.yaml
-    target:
-      kind: HorizontalPodAutoscaler
-      name: productsup-service
-  - path: patches/minreplicas-hpa.yaml
-    target:
-      kind: HorizontalPodAutoscaler
-      name: image-api
-  - path: patches/pc-excess-stock.yaml
-    target:
-      kind: CronJob
-      name: pc-excess-stock
-  - path: patches/redis-backup-job.yaml
-    target:
-      kind: CronJob
-      name: redis-backup-job
-  - path: patches/image-backup-service.yaml
-    target:
-      kind: Deployment
-      name: image-backup-service
+- path: patches/sa-patch.yaml
+  target:
+    kind: ServiceAccount
+    name: product-content
+- path: patches/csql-proxy-pfs.yaml
+  target:
+    kind: Deployment
+    name: csql-proxy-pfs
+- path: patches/csql-proxy-pos.yaml
+  target:
+    kind: Deployment
+    name: csql-proxy-pos
+- path: patches/csql-proxy-ss.yaml
+  target:
+    kind: Deployment
+    name: csql-proxy-ss
+- path: patches/csql-proxy-ms.yaml
+  target:
+    kind: Deployment
+    name: csql-proxy-ms
+- path: patches/couchbase-service.yaml
+  target:
+    kind: Deployment
+    name: couchbase-service
+- path: patches/middleman-service.yaml
+  target:
+    kind: Deployment
+    name: middleman-service
+- path: patches/productsup-service.yaml
+  target:
+    kind: Deployment
+    name: productsup-service
+- path: patches/product-finder-service.yaml
+  target:
+    kind: Deployment
+    name: product-finder-service
+- path: patches/image-api.yaml
+  target:
+    kind: Deployment
+    name: image-api
+- path: patches/minreplicas-hpa.yaml
+  target:
+    kind: HorizontalPodAutoscaler
+    name: couchbase-service
+- path: patches/minreplicas-hpa.yaml
+  target:
+    kind: HorizontalPodAutoscaler
+    name: stocks-service
+- path: patches/minreplicas-hpa.yaml
+  target:
+    kind: HorizontalPodAutoscaler
+    name: product-attributes-service
+- path: patches/minreplicas-hpa.yaml
+  target:
+    kind: HorizontalPodAutoscaler
+    name: product-catalog-service
+- path: patches/minreplicas-hpa.yaml
+  target:
+    kind: HorizontalPodAutoscaler
+    name: productsup-service
+- path: patches/minreplicas-hpa.yaml
+  target:
+    kind: HorizontalPodAutoscaler
+    name: image-api
+- path: patches/pc-excess-stock.yaml
+  target:
+    kind: CronJob
+    name: pc-excess-stock
+- path: patches/redis-backup-job.yaml
+  target:
+    kind: CronJob
+    name: redis-backup-job
+- path: patches/image-backup-service.yaml
+  target:
+    kind: Deployment
+    name: image-backup-service
 
 commonLabels:
   domain: product-content
@@ -98,63 +98,63 @@ commonLabels:
   region: europe-west1
 
 images:
-  - name: couchbase-service
-    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/couchbase-service
-    newTag: master-15
-  - name: gce-proxy
-    newName: gcr.io/cloudsql-docker/gce-proxy
-    newTag: 1.33.7
-  - name: gce-proxy-2
-    newName: gcr.io/cloud-sql-connectors/cloud-sql-proxy
-    newTag: 2.8.0
-  - name: image-api
-    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/image-api
-    newTag: master-18
-  - name: image-backup-service
-    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/image-backup-service
-    newTag: master-10
-  - name: linked-products-service
-    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/linked-products-service
-    newTag: master-3
-  - name: middleman-service
-    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/middleman
-    newTag: master-5
-  - name: pc-data-export
-    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/pc-data-export
-    newTag: master-2
-  - name: pc-design-fs-storage-transfer
-    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/pc-design-fs-storage-transfer
-    newTag: master-7
-  - name: pc-excess-stock
-    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/pc-excess-stock
-    newTag: master-5
-  - name: product-attributes-service
-    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-attributes-service
-    newTag: master-5
-  - name: product-catalog-service
-    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-catalog-service
-    newTag: master-19
-  - name: product-categories-service
-    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-categories-service
-    newTag: dev-4
-  - name: product-contents-service
-    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-contents-service
-    newTag: master-8
-  - name: product-documents-service
-    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-documents-service
-    newTag: master-5
-  - name: product-finder-service
-    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-finder
-    newTag: master-8
-  - name: product-offers-service
-    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-offers-service
-    newTag: master-20
-  - name: product-parent-service
-    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-parent-service
-    newTag: master-10
-  - name: productsup-service
-    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/productsup-service
-    newTag: master-6
-  - name: stocks-service
-    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/stocks-service
-    newTag: master-11
+- name: couchbase-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/couchbase-service
+  newTag: master-15
+- name: gce-proxy
+  newName: gcr.io/cloudsql-docker/gce-proxy
+  newTag: 1.33.7
+- name: gce-proxy-2
+  newName: gcr.io/cloud-sql-connectors/cloud-sql-proxy
+  newTag: 2.8.0
+- name: image-api
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/image-api
+  newTag: master-18
+- name: image-backup-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/image-backup-service
+  newTag: master-11
+- name: linked-products-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/linked-products-service
+  newTag: master-3
+- name: middleman-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/middleman
+  newTag: master-5
+- name: pc-data-export
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/pc-data-export
+  newTag: master-2
+- name: pc-design-fs-storage-transfer
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/pc-design-fs-storage-transfer
+  newTag: master-7
+- name: pc-excess-stock
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/pc-excess-stock
+  newTag: master-5
+- name: product-attributes-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-attributes-service
+  newTag: master-5
+- name: product-catalog-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-catalog-service
+  newTag: master-19
+- name: product-categories-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-categories-service
+  newTag: dev-4
+- name: product-contents-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-contents-service
+  newTag: master-8
+- name: product-documents-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-documents-service
+  newTag: master-5
+- name: product-finder-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-finder
+  newTag: master-8
+- name: product-offers-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-offers-service
+  newTag: master-20
+- name: product-parent-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-parent-service
+  newTag: master-10
+- name: productsup-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/productsup-service
+  newTag: master-6
+- name: stocks-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/stocks-service
+  newTag: 20250822.3-4cb3b391832141461050bc9526a68951db5e24f1
