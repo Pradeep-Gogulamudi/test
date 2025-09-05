@@ -1,0 +1,59 @@
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: cs-banner-management-portal-http
+  namespace: customer-svc
+spec:
+  entryPoints:
+    - web
+  routes:
+    - kind: Rule
+      match: Host(`cs-banner-management-portal.vidaxl.net`) && PathPrefix(`/`)
+      middlewares:
+        - name: https-only
+          namespace: default
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: cs-banner-management-portal
+          passHostHeader: true
+          port: 80
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: cs-banner-management-portal
+  namespace: customer-svc
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - kind: Rule
+      match: Host(`cs-banner-management-portal.vidaxl.net`) && PathPrefix(`/`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: cs-banner-management-portal
+          passHostHeader: true
+          port: 80
+  tls:
+    secretName: cs-banner-management-portal-ingress
+    options:
+      name: tls13
+---
+# Certificates for svc
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: cs-banner-management-portal-ingress
+  namespace: customer-svc
+spec:
+  secretName: cs-banner-management-portal-ingress
+  issuerRef:
+    name: letsencrypt-prod
+    kind: ClusterIssuer
+  commonName: cs-banner-management-portal.vidaxl.net
+  dnsNames:
+    - cs-banner-management-portal.vidaxl.net
