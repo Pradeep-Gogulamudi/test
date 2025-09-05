@@ -1,3 +1,4 @@
+---
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
@@ -13,4 +14,5 @@ resources:
   - cs-pqs-portal.yaml
   - zendesk-search.yaml
   - cs-pqs-portal-archive.yaml
-#  - ss-feedback-report-app.yaml
+  #  - ss-feedback-report-app.yaml
+  - cs-banner-management-portal.yaml
