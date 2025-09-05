@@ -1,0 +1,68 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: not-important
+  labels:
+    tags.datadoghq.com/env: prod
+    tags.datadoghq.com/service: cs-banner-api-service
+    tags.datadoghq.com/version: 1.0.0
+  annotations:
+    ad.datadoghq.com/cs-banner-api-service.logs: '[{"source":"js", "service":"cs-banner-api-service", "tags":["service: cs-banner-api-service", "domain_name:customer_service", "env: prod"]}]'
+spec:
+  template:
+    spec:
+      containers:
+        - name: cs-banner-api-service
+          env:
+            - name: DD_ENV
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.labels['tags.datadoghq.com/env']
+            - name: DD_SERVICE
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.labels['tags.datadoghq.com/service']
+            - name: DD_VERSION
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.labels['tags.datadoghq.com/version']
+            - name: DD_AGENT_HOST
+              valueFrom:
+                fieldRef:
+                  fieldPath: status.hostIP
+          volumeMounts:
+            - name: config
+              mountPath: "/app/.env"
+              subPath: .env
+            - name: server-ca
+              mountPath: "/app/certs/server-ca.pem"
+              subPath: server-ca.pem
+            - name: client-cert
+              mountPath: "/app/certs/client-cert.pem"
+              subPath: client-cert.pem
+            - name: client-key
+              mountPath: "/app/certs/client-key.pem"
+              subPath: client-key.pem
+      volumes:
+        - name: config
+          secret:
+            secretName: cs-banner-api-service
+        - name: server-ca
+          secret:
+            secretName: cs-banner-api-service
+            items:
+              - key: server-ca.pem
+                path: server-ca.pem
+        - name: client-cert
+          secret:
+            secretName: cs-banner-api-service
+            items:
+              - key: client-cert.pem
+                path: client-cert.pem
+        - name: client-key
+          secret:
+            secretName: cs-banner-api-service
+            items:
+              - key: client-key.pem
+                path: client-key.pem

@@ -41,7 +41,7 @@ resources:
   - cs-intent-detection-service
   - pii-masking-service
   - cs-corea-service-cron
-  #  - ss-feedback-report-app
+  # - ss-feedback-report-app
   - zendesk-retention-service
   - zendesk-admin-scripts
   - cs-pqs-portal-archive
@@ -51,3 +51,4 @@ resources:
   - cs-product-state-service
   - zendesk-api-service
   - cs-invoice-sender-service
+  - cs-banner-api-service
