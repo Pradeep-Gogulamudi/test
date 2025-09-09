@@ -57,3 +57,5 @@ spec:
   commonName: cs-docs-test.vidaxl.net
   dnsNames:
     - cs-docs-test.vidaxl.net
+  rotationPolicy: Always
+  revisionHistoryLimit: 3

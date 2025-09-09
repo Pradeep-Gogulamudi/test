@@ -130,3 +130,5 @@ spec:
   commonName: cs-api-test.vidaxl.net
   dnsNames:
     - cs-api-test.vidaxl.net
+  rotationPolicy: Always
+  revisionHistoryLimit: 3

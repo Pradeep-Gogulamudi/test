@@ -27,6 +27,9 @@ metadata:
   namespace: kube-system
 spec:
   secretName: traefik-cert
+  revisionHistoryLimit: 3
+  privateKey:
+    rotationPolicy: Never
   issuerRef:
     name: letsencrypt-prod
     kind: ClusterIssuer
