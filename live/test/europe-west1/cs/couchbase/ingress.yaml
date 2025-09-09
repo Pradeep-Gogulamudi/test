@@ -54,3 +54,6 @@ spec:
   commonName: customer-services-test.vidaxl.org
   dnsNames:
     - customer-services-test.vidaxl.org
+  privateKey:
+    rotationPolicy: Never
+  revisionHistoryLimit: 3
