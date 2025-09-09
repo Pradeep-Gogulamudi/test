@@ -58,8 +58,8 @@ spec:
       middlewares:
         - name: ipwhitelist
           namespace: default
-        # - name: https-only
-        #   namespace: default
+        - name: https-only
+          namespace: default
       services:
         - name: image-api
           passHostHeader: true
