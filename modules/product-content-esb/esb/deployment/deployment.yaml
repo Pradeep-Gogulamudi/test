@@ -1,3 +1,4 @@
+---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -22,7 +23,7 @@ spec:
           command:
             [
               "/cloud_sql_proxy",
-              "-instances=$(CLOUDSQL_PROXY_CONN_STR)=tcp:3306,$(CLOUDSQL_PROXY_CONN_STR_MIDDLEMAN)=tcp:3307",
+              "-instances=$(CLOUDSQL_PROXY_CONN_STR)=tcp:3306,$(CLOUDSQL_PROXY_CONN_STR_MIDDLEMAN)=tcp:3307,$(CLOUDSQL_PROXY_CONN_STR_CMS)=tcp:3308",
               "-ip_address_types=PRIVATE",
             ]
           env:
@@ -36,12 +37,17 @@ spec:
                 secretKeyRef:
                   name: csql
                   key: CLOUDSQL_PROXY_CONN_STR_MIDDLEMAN
+            - name: CLOUDSQL_PROXY_CONN_STR_CMS
+              valueFrom:
+                secretKeyRef:
+                  name: csql
+                  key: CLOUDSQL_PROXY_CONN_STR_CMS
           resources:
             requests:
               cpu: 150m
               memory: 256Mi
         - name: esb
-          command: ["apachectl","-DFOREGROUND"]
+          command: ["apachectl", "-DFOREGROUND"]
           env:
             - name: LOGFILE
               value: php://stdout
@@ -96,4 +102,3 @@ spec:
             secretName: esb
       nodeSelector:
         node_pool: product-content-default
-
