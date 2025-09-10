@@ -77,7 +77,7 @@ images:
   newTag: dev-8
 - name: linked-products-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/linked-products-service
-  newTag: dev-7
+  newTag: 20250910.2-56608afbff09949e7689eeb718464edf17c6f89d
 - name: logstash
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/logstash-sync-jobs
   newTag: dev-10
