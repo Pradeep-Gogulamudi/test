@@ -55,3 +55,6 @@ spec:
   commonName: op-cerebro-test.vidaxl.org
   dnsNames:
     - op-cerebro-test.vidaxl.org
+  privateKey:
+    rotationPolicy: Never
+  revisionHistoryLimit: 3
