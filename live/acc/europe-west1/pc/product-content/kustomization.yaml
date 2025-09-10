@@ -71,7 +71,7 @@ images:
   newTag: 2.8.0
 - name: image-api
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/image-api
-  newTag: 20250909.3-0b0119079d24c51badd224898a6ebd62a300fc80
+  newTag: 20250910.2-debf879f7a42499a93c38ad757e27481681cfa61
 - name: image-backup-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/image-backup-service
   newTag: dev-8
