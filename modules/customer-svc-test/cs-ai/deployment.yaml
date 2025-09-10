@@ -19,7 +19,7 @@ spec:
       labels: *labels
     spec:
       containers:
-        - image: cs-ai:latest
+        - image: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-ai:latest
           name: cs-ai
           resources:
             requests:
