@@ -1,4 +1,3 @@
----
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
@@ -56,3 +55,6 @@ spec:
   commonName: pc-cerebro-test.vidaxl.org
   dnsNames:
     - pc-cerebro-test.vidaxl.org
+  privateKey:
+    rotationPolicy: Never
+  revisionHistoryLimit: 3
