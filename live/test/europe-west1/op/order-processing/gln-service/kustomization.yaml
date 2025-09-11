@@ -2,10 +2,20 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
 resources:
-  - ../../../../../../modules/order-processing/gln-service/
+- ../../../../../../modules/order-processing/gln-service/
 
 patches:
 - path: patches/gln-service.yaml
   target:
     kind: Deployment
     name: gln-service
+images:
+- name: gln-service-cron
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/gln-service-cron
+  newTag: 20250911.4-687fd842ab18de28af1eaf66a872b3d98a2d169d
+- name: gln-service-fpm
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/gln-service-fpm
+  newTag: 20250911.4-687fd842ab18de28af1eaf66a872b3d98a2d169d
+- name: gln-service-web
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/gln-service-web
+  newTag: 20250911.4-687fd842ab18de28af1eaf66a872b3d98a2d169d
