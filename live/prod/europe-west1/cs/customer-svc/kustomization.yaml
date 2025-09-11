@@ -252,7 +252,7 @@ images:
   newTag: 20250902.1-f6d5ed2b0a08a050882ebbca3d0d95e4349fdcd4
 - name: cs-tracking-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-tracking-api-service
-  newTag: 3863f1ef437d72deba19bf2be8d25b103ed155a4
+  newTag: 20250911.1-a69de5f88a8c88f1399c547902fad638f138f91b
 - name: cs-warranty-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-warranty-service
   newTag: 20250911.2-80848eaecd231d942d0269ef898866b7f33d7890
