@@ -100,7 +100,7 @@ images:
   newTag: 20250911.2-0d2ecc0ca788205a51b230d6472e5ff8c1d122b6
 - name: product-categories-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-categories-service
-  newTag: 20250911.2-cb91287bd594d51fc7592b5c92645fc044f2dcc3
+  newTag: 20250911.3-aab3d0b83ad3dd1d65af92b314769eb689e2228d
 - name: product-contents-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-contents-service
   newTag: dev-14
