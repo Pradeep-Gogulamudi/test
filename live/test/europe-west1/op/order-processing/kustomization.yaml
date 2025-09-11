@@ -1,7 +1,6 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
-# - gln-service
 resources:
 - ../../../../../modules/order-processing
 - ingress
@@ -18,6 +17,7 @@ resources:
 - monitoring-service
 - esb-redis
 - load-testing-service
+- gln-service
 # - vusiongroup-data-sync-service
 # - order-service
 # - ../secret-manager-service
