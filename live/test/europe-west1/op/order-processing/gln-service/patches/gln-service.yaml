@@ -22,7 +22,7 @@ spec:
               cpu: 50m
               memory: 256Mi
       initContainers:
-        - image: gln-service-fpm
+        - image: gln-service-cron
           name: gln-service-migrations
           env:
             - name: LOGFORMAT
