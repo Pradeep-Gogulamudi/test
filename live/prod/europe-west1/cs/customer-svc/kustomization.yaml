@@ -300,7 +300,7 @@ images:
   newTag: 87c6b8d9419bda49a1decbc40f98937ac0f43998
 - name: permissions-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/permissions-service
-  newTag: a792f1337fa055d162647cc0eadde677498d10df
+  newTag: 20250911.2-59e13ce339cfcf6fa53ec51cfce562cb75b4fa7c
 - name: picture-portal-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/picture-portal-service
   newTag: 20250814.1-80a971072f5144572875f2a3a6f2e2b4b1919b2b
