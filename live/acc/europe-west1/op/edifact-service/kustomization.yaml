@@ -12,10 +12,10 @@ commonLabels:
 images:
 - name: edifact-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/edifact-service-cron
-  newTag: 20250902.2-239554b2b2f432b77b0a0c16ee08896c3f7b768d
+  newTag: 20250912.1-368eb280f52b21089a1f5d2bc45de7d4714fb1d1
 - name: edifact-service-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/edifact-service-fpm
-  newTag: 20250902.2-239554b2b2f432b77b0a0c16ee08896c3f7b768d
+  newTag: 20250912.1-368eb280f52b21089a1f5d2bc45de7d4714fb1d1
 - name: edifact-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/edifact-service-web
-  newTag: 20250902.2-239554b2b2f432b77b0a0c16ee08896c3f7b768d
+  newTag: 20250912.1-368eb280f52b21089a1f5d2bc45de7d4714fb1d1
