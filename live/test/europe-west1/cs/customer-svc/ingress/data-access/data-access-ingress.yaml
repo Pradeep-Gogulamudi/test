@@ -582,3 +582,63 @@ spec:
     secretName: cs-tracking-api-service-ingress
     options:
       name: tls13
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: cs-ai-http
+  namespace: customer-svc
+spec:
+  entryPoints:
+    - web
+  routes:
+    - kind: Rule
+      match: Host(`cs-ai-test.vidaxl.net`) && PathPrefix(`/`)
+      middlewares:
+        - name: https-only
+          namespace: default
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: cs-ai
+          passHostHeader: true
+          port: 80
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRoute
+metadata:
+  name: cs-ai
+  namespace: customer-svc
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - kind: Rule
+      match: Host(`cs-ai-test.vidaxl.net`) && PathPrefix(`/`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: cs-ai
+          passHostHeader: true
+          port: 80
+  tls:
+    secretName: cs-ai-ingress
+    options:
+      name: tls13
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: cs-ai-ingress
+  namespace: customer-svc
+spec:
+  secretName: cs-ai-ingress
+  issuerRef:
+    name: letsencrypt-staging
+    kind: ClusterIssuer
+  commonName: cs-ai-test.vidaxl.net
+  dnsNames:
+    - cs-ai-test.vidaxl.net
+  rotationPolicy: Always
+  revisionHistoryLimit: 3
