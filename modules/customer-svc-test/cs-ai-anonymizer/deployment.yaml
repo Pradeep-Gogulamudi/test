@@ -1,0 +1,36 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels: &labels
+    domain: customer-svc
+    app: cs-ai-anonymizer
+    tags.datadoghq.com/env: test
+    tags.datadoghq.com/service: cs-ai-anonymizer
+    tags.datadoghq.com/version: 1.0.0
+  name: cs-ai-anonymizer
+  namespace: customer-svc
+spec:
+  replicas: 1
+  selector:
+    matchLabels: *labels
+  template:
+    metadata:
+      labels: *labels
+    spec:
+      containers:
+        - image: mcr.microsoft.com/presidio-anonymizer:latest
+          name: cs-ai-anonymizer
+          resources:
+            requests:
+              cpu: 150m
+              memory: 256Mi
+          ports:
+            - containerPort: 3000
+      nodeSelector:
+        domain: customer-svc
+      tolerations:
+        - key: "customer-svc"
+          operator: "Equal"
+          value: "true"
+          effect: "NoSchedule"
