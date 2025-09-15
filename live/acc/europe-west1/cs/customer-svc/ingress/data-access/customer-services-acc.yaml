@@ -12,6 +12,9 @@ spec:
   commonName: customer-services-acc.vidaxl.org
   dnsNames:
     - customer-services-acc.vidaxl.org
+  privateKey:
+    rotationPolicy: Never
+  revisionHistoryLimit: 3
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
@@ -562,4 +565,3 @@ spec:
   replacePathRegex:
     regex: ^/order-status-tracking-service/(.*)
     replacement: /$1
----

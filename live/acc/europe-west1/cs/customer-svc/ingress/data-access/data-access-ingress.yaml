@@ -56,6 +56,9 @@ spec:
   commonName: tracking-service-acc.vidaxl.org
   dnsNames:
     - tracking-service-acc.vidaxl.org
+  privateKey:
+    rotationPolicy: Never
+  revisionHistoryLimit: 3
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
@@ -114,6 +117,9 @@ spec:
   commonName: sap-service-acc.vidaxl.org
   dnsNames:
     - sap-service-acc.vidaxl.org
+  privateKey:
+    rotationPolicy: Never
+  revisionHistoryLimit: 3
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
@@ -172,6 +178,9 @@ spec:
   commonName: elasticsearch-db-service-acc.vidaxl.org
   dnsNames:
     - elasticsearch-db-service-acc.vidaxl.org
+  privateKey:
+    rotationPolicy: Never
+  revisionHistoryLimit: 3
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
@@ -230,6 +239,9 @@ spec:
   commonName: user-data-couchbase-service-acc.vidaxl.org
   dnsNames:
     - user-data-couchbase-service-acc.vidaxl.org
+  privateKey:
+    rotationPolicy: Never
+  revisionHistoryLimit: 3
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
@@ -288,3 +300,6 @@ spec:
   commonName: order-service-acc.vidaxl.org
   dnsNames:
     - order-service-acc.vidaxl.org
+  privateKey:
+    rotationPolicy: Never
+  revisionHistoryLimit: 3

@@ -1,4 +1,3 @@
----
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
@@ -57,3 +56,6 @@ spec:
   commonName: cs-banner-management-portal-acc.vidaxl.net
   dnsNames:
     - cs-banner-management-portal-acc.vidaxl.net
+  privateKey:
+    rotationPolicy: Never
+  revisionHistoryLimit: 3
