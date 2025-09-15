@@ -17,6 +17,7 @@ spec:
     metadata:
       labels: *labels
     spec:
+      serviceAccountName: customer-svc
       containers:
         - image: order-service
           name: order-service
