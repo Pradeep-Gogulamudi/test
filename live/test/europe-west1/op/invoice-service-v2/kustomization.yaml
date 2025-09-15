@@ -1,0 +1,18 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+- invoice-service-helm.yaml
+
+commonLabels:
+  domain: order-processing
+  env: test
+  region: europe-west1
+
+images:
+- name: invoice-service-v2-fpm
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/invoice-service-v2-fpm
+  newTag: 20250904.1-b61092309ce87ee92eae9068ba82c3d4d5e8ad67
+- name: invoice-service-v2-web
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/invoice-service-v2-fpm
+  newTag: 20250904.1-b61092309ce87ee92eae9068ba82c3d4d5e8ad67
