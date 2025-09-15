@@ -35,6 +35,7 @@ resources:
 - vusiongroup-data-sync-service.yaml
 - secret-manager-service.yaml
 - vusiongroup-data-sync-service-v2.yaml
+- invoice-service-v2.yaml
 
 
 patches:
