@@ -4,3 +4,4 @@ kind: Kustomization
 resources:
   - customer-services-test.yaml
   - cs-services-test-vidaxl-net.yaml
+  - cs-ai-ingress.yaml
