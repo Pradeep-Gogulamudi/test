@@ -388,7 +388,7 @@ images:
   newTag: 20250905.1-5055ca2256b18f93ad89fd51b729aa821d4f47a8
 - name: zendesk-helpcenter-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/zendesk-helpcenter-api-service
-  newTag: 20250916.3-4499cddbe7ab8b809a76dd92174a26f05ee2d850
+  newTag: 20250916.10-69018e421f40a4151406595e99d20dfac526aa0f
 - name: zendesk-nl-search-app
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/zendesk-nl-search-app
   newTag: 72bf24d9e3b5f7f63d62e6e30d608866fc72696b
