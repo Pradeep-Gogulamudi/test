@@ -1,0 +1,17 @@
+---
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - ../../../../../modules/content-creation-ai-hub
+  - ingress
+
+commonLabels:
+  domain: product-content
+  env: test
+  region: europe-west1
+
+images:
+  - name: hub-ui
+    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/hub-ui
+    newTag: latest
