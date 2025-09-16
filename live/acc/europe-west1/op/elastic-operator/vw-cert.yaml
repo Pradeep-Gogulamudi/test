@@ -19,3 +19,6 @@ spec:
     kind: Issuer
     name: selfsigned-issuer
   secretName: op-elastic-es-cert
+  privateKey:
+    rotationPolicy: Never
+  revisionHistoryLimit: 3

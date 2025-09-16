@@ -33,3 +33,6 @@ spec:
   commonName: comm-op-acc.vidaxl.beer
   dnsNames:
     - comm-op-acc.vidaxl.beer
+  revisionHistoryLimit: 3
+  privateKey:
+    rotationPolicy: Never

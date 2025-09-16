@@ -55,3 +55,6 @@ spec:
   commonName: op-cerebro-acc.vidaxl.org
   dnsNames:
     - op-cerebro-acc.vidaxl.org
+  privateKey:
+    rotationPolicy: Never
+  revisionHistoryLimit: 3

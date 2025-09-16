@@ -1,4 +1,3 @@
----
 apiVersion: traefik.io/v1alpha1
 kind: TLSOption
 metadata:
@@ -66,6 +65,9 @@ spec:
   commonName: op-esb-acc.vidaxl.org
   dnsNames:
     - op-esb-acc.vidaxl.org
+  privateKey:
+    rotationPolicy: Never
+  revisionHistoryLimit: 3
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
@@ -127,3 +129,6 @@ spec:
   commonName: op-management-acc.vidaxl.org
   dnsNames:
     - op-management-acc.vidaxl.org
+  privateKey:
+    rotationPolicy: Never
+  revisionHistoryLimit: 3
