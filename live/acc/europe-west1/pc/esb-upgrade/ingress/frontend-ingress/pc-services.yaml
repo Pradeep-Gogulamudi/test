@@ -1,4 +1,3 @@
----
 apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
@@ -20,7 +19,7 @@ spec:
   routes:
     - kind: Rule
       match: Host(`pc-services-upgrade.vidaxl.org`) && PathPrefix(`/connector`)
-      middlewares: 
+      middlewares:
         - name: ipwhitelist
           namespace: default
       services:
@@ -63,3 +62,6 @@ spec:
   commonName: pc-services-upgrade.vidaxl.org
   dnsNames:
     - pc-services-upgrade.vidaxl.org
+  revisionHistoryLimit: 3
+  privateKey:
+    rotationPolicy: Never
