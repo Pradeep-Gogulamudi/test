@@ -28,6 +28,6 @@ spec:
         - name: ipwhitelist
           namespace: default
       services:
-        - name: hub-ui
+        - name: kafka-ui
           passHostHeader: true
           port: 8080
