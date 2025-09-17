@@ -35,10 +35,14 @@ spec:
             # JWT settings. Needs to implement secret manager later
             - name: SECURITY_JWT_TOKEN_ISSUER
               value: "vidaxl"
-            - name: SECURITY_JWT_TOKEN_SECRET
+            - name: SECURITY_JWT_TOKEN_SIGNING_KEY
               value: "vdxlsupersecretkey"
             - name: SECURITY_JWT_TOKEN_EXPIRATION_HOURS
               value: "24"
+
+            # CORS settings
+            - name: SECURITY_CORS_ALLOWED_ORIGINS
+              value: "*"
 
       nodeSelector:
         node_pool: product-content-default
