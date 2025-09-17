@@ -25,7 +25,7 @@ spec:
               value: kraft-cluster
             - name: KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS
               value: kafka:19092
-            - name: KAFKA_UI_PATH
-              value: /kafka-ui
+            # - name: KAFKA_UI_PATH
+            #   value: /kafka-ui
       nodeSelector:
         node_pool: product-content-default

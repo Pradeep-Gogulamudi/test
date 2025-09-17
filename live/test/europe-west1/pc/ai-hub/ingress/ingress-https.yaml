@@ -26,6 +26,8 @@ spec:
           namespace: default
         - name: ai-hub-api-cors
           namespace: ai-hub
+        - name: strip-kafka-ui
+          namespace: ai-hub
       services:
         - name: kafka-ui
           passHostHeader: true

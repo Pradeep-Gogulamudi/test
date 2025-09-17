@@ -31,3 +31,12 @@ spec:
       - "*"
     accessControlMaxAge: 100
     addVaryHeader: true
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: strip-kafka-ui
+spec:
+  stripPrefix:
+      prefixes:
+        - /kafka-ui

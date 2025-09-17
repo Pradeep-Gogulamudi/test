@@ -27,6 +27,8 @@ spec:
           namespace: default
         - name: ipwhitelist
           namespace: default
+        - name: strip-kafka-ui
+          namespace: ai-hub
       services:
         - name: kafka-ui
           passHostHeader: true
