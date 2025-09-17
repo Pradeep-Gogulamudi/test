@@ -52,5 +52,21 @@ spec:
             - name: AZURE_STORAGE_TRANSLATIONS_URL_EXPIRATION_DAYS
               value: "7"
 
+            # Kafka settings
+            - name: KAFKA_HOST
+              value: kafka
+            - name: KAFKA_PORT
+              value: "19092"
+            - name: KAFKA_GROUP
+              value: hub-api-group
+            - name: KAFKA_USERNAME
+              value: ""
+            - name: KAFKA_PASSWORD
+              value: ""
+            - name: KAFKA_REDELIVERY_MAX
+              value: "0"
+            - name: KAFKA_REDELIVERY_DELAY
+              value: "5"
+
       nodeSelector:
         node_pool: product-content-default
