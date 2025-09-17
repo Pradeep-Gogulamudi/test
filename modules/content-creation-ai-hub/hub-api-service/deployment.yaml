@@ -44,5 +44,13 @@ spec:
             - name: SECURITY_CORS_ALLOWED_ORIGINS
               value: "*"
 
+            # Azure Blob Storage settings.
+            - name: AZURE_STORAGE_TRANSLATIONS_CONNECTION_URL
+              value: "dummy"
+            - name: AZURE_STORAGE_TRANSLATIONS_CONTAINER_NAME
+              value: "dummy-container"
+            - name: AZURE_STORAGE_TRANSLATIONS_URL_EXPIRATION_DAYS
+              value: "7"
+
       nodeSelector:
         node_pool: product-content-default
