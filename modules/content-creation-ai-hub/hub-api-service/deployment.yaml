@@ -28,5 +28,10 @@ spec:
           env:
             - name: TZ
               value: "Europe/Amsterdam"
+            - name: MONGO_DB_URI
+              value: mongodb://mongodb-hub:27017
+            - name: MONGO_DB_NAME
+              value: ai-hub
+
       nodeSelector:
         node_pool: product-content-default
