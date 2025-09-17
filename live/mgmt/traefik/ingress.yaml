@@ -48,3 +48,6 @@ spec:
   commonName: cts-hcv.vidaxl.beer
   dnsNames:
     - cts-hcv.vidaxl.beer
+  revisionHistoryLimit: 3
+  privateKey:
+    rotationPolicy: Never

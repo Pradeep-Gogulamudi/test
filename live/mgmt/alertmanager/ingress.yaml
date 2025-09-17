@@ -46,3 +46,6 @@ spec:
   commonName: alertmanager.vidaxl.beer
   dnsNames:
     - alertmanager.vidaxl.beer
+  revisionHistoryLimit: 3
+  privateKey:
+    rotationPolicy: Never

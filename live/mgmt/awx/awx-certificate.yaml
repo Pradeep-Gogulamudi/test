@@ -10,4 +10,7 @@ spec:
   issuerRef:
     kind: ClusterIssuer
     name: letsencrypt-prod
-  secretName: awx-cert-secret  # Secret where the certificate will be stored
+  secretName: awx-cert-secret # Secret where the certificate will be stored
+  revisionHistoryLimit: 3
+  privateKey:
+    rotationPolicy: Never

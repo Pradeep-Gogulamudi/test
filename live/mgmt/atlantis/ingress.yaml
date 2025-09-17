@@ -46,3 +46,6 @@ spec:
   commonName: atlantis.vidaxl.beer
   dnsNames:
     - atlantis.vidaxl.beer
+  revisionHistoryLimit: 3
+  privateKey:
+    rotationPolicy: Never

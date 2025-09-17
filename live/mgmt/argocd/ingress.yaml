@@ -46,3 +46,6 @@ spec:
   commonName: argocd.vidaxl.beer
   dnsNames:
     - argocd.vidaxl.beer
+  revisionHistoryLimit: 3
+  privateKey:
+    rotationPolicy: Never
