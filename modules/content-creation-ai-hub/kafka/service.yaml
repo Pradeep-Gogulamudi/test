@@ -12,6 +12,9 @@ spec:
     - name: kafka-9092
       port: 9092
       targetPort: 9092
+    - name: kafka-9093
+      port: 9093
+      targetPort: 9093
     - name: kafka-19092
       port: 19092
       targetPort: 19092

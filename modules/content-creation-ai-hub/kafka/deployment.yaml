@@ -22,17 +22,20 @@ spec:
             - containerPort: 9092
             - containerPort: 19092
             - containerPort: 29092
+            - containerPort: 9093 # Controller port
           env:
             - name: KAFKA_CFG_NODE_ID
               value: "1"
             - name: KAFKA_CFG_PROCESS_ROLES
               value: broker,controller
             - name: KAFKA_CFG_CONTROLLER_QUORUM_VOTERS
-              value: "1@kafka:9093"
+              # value: "1@kafka:9093"
+              value: "1@localhost:9093"
             - name: KAFKA_CFG_LISTENERS
               value: LISTENER_DOCKER_INTERNAL://:19092,LISTENER_DOCKER_EXTERNAL://:29092,PLAINTEXT://:9092,CONTROLLER://:9093
             - name: KAFKA_CFG_ADVERTISED_LISTENERS
-              value: LISTENER_DOCKER_INTERNAL://kafka:19092,LISTENER_DOCKER_EXTERNAL://kafka:29092,PLAINTEXT://kafka:9092
+              # value: LISTENER_DOCKER_INTERNAL://kafka:19092,LISTENER_DOCKER_EXTERNAL://kafka:29092,PLAINTEXT://kafka:9092
+              value: LISTENER_DOCKER_INTERNAL://localhost:19092,LISTENER_DOCKER_EXTERNAL://localhost:29092,PLAINTEXT://localhost:9092
             - name: KAFKA_CFG_LISTENER_SECURITY_PROTOCOL_MAP
               value: LISTENER_DOCKER_INTERNAL:PLAINTEXT,LISTENER_DOCKER_EXTERNAL:PLAINTEXT,PLAINTEXT:PLAINTEXT,CONTROLLER:PLAINTEXT
             - name: KAFKA_CFG_CONTROLLER_LISTENER_NAMES
