@@ -32,6 +32,13 @@ spec:
               value: mongodb://mongodb-hub:27017
             - name: MONGO_DB_NAME
               value: ai-hub
+            # JWT settings. Needs to implement secret manager later
+            - name: SECURITY_JWT_TOKEN_ISSUER
+              value: "vidaxl"
+            - name: SECURITY_JWT_TOKEN_SECRET
+              value: "vdxlsupersecretkey"
+            - name: SECURITY_JWT_TOKEN_EXPIRATION_HOURS
+              value: "24"
 
       nodeSelector:
         node_pool: product-content-default
