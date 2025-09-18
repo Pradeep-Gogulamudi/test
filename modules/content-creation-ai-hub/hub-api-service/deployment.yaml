@@ -74,5 +74,9 @@ spec:
             - name: SALSIFY_CLIENT_LOGGING
               value: "BODY" #  NONE, BASIC, HEADERS, BODY
 
+            # OpenAI
+            - name: OPEN_AI_API_TOKEN
+              value: "token123"
+
       nodeSelector:
         node_pool: product-content-default
