@@ -5,6 +5,7 @@ kind: Kustomization
 resources:
   - ../../../../../modules/content-creation-ai-hub
   - ingress
+  - secrets
 
 commonLabels:
   domain: product-content

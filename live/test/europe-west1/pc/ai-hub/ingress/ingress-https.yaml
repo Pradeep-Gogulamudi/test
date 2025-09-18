@@ -19,6 +19,19 @@ spec:
         - name: hub-ui
           passHostHeader: true
           port: 80
+
+    - kind: Rule
+      match: Host(`ai-hub-test.vidaxl.org`) && PathPrefix(`/api`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+        - name: ai-hub-api-cors
+          namespace: ai-hub
+      services:
+        - name: hub-api-service
+          passHostHeader: true
+          port: 80
+
     - kind: Rule
       match: Host(`ai-hub-test.vidaxl.org`) && PathPrefix(`/kafka-ui`)
       middlewares:
@@ -26,8 +39,6 @@ spec:
           namespace: default
         - name: ai-hub-api-cors
           namespace: ai-hub
-        # - name: strip-kafka-ui
-        #   namespace: ai-hub
       services:
         - name: kafka-ui
           passHostHeader: true
