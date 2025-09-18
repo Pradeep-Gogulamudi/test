@@ -71,6 +71,8 @@ spec:
             # Salsify
             - name: SALSIFY_API_TOKENS
               value: "token1,token2,token3"
+            - name: SALSIFY_CLIENT_LOGGING
+              value: "INFO"
 
       nodeSelector:
         node_pool: product-content-default
