@@ -68,5 +68,9 @@ spec:
             - name: KAFKA_REDELIVERY_DELAY
               value: "5"
 
+            # Salsify
+            - name: SALSIFY_API_TOKENS
+              value: "token1,token2,token3"
+
       nodeSelector:
         node_pool: product-content-default
