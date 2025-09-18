@@ -1,0 +1,16 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: not-important
+spec:
+  template:
+    spec:
+      containers:
+        - name: hub-api-service
+          env:
+            - name: SALSIFY_API_TOKENS
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: SALSIFY_API_TOKENS

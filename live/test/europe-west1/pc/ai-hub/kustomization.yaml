@@ -12,6 +12,12 @@ commonLabels:
   env: test
   region: europe-west1
 
+patches:
+  - path: patches/hub-api-service.yaml
+    target:
+      kind: Deployment
+      name: hub-api-service
+
 images:
   - name: hub-api-service
     newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/hub-api-service

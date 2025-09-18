@@ -69,8 +69,8 @@ spec:
               value: "5"
 
             # Salsify
-            - name: SALSIFY_API_TOKENS
-              value: "token1,token2,token3"
+            # - name: SALSIFY_API_TOKENS
+            #   value: "token1,token2,token3"
             - name: SALSIFY_CLIENT_LOGGING
               value: "BODY" #  NONE, BASIC, HEADERS, BODY
 
