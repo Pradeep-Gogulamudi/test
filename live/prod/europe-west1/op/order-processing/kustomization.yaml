@@ -23,11 +23,11 @@ resources:
 - esb-focal-listener
 - esb-focal-transformer
 - monitoring-service
-- error-service
+# - error-service
 - gln-service
 - esb-gui
 - esb-redis
-- salesoffice-service
+# - salesoffice-service
 - vusiongroup-data-sync-service
 
 patches:

@@ -391,75 +391,75 @@ spec:
     secretName: op-services-cert
     options:
       name: tls13
----
+# ---
 
----
-apiVersion: traefik.io/v1alpha1
-kind: IngressRoute
-metadata:
-  name: error-service-http
-  namespace: order-processing
-spec:
-  entryPoints:
-    - web
-  routes:
-    - kind: Rule
-      match: Host(`op-services.vidaxl.org`) && PathPrefix(`/error-service`)
-      middlewares:
-        - name: https-only
-          namespace: default
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: error-service
-          passHostHeader: true
-          port: 80
----
-apiVersion: traefik.io/v1alpha1
-kind: IngressRoute
-metadata:
-  name: error-service-https
-  namespace: order-processing
-spec:
-  entryPoints:
-    - websecure
-  routes:
-    - kind: Rule
-      match: Host(`op-services.vidaxl.org`) && PathPrefix(`/error-service`)
-      middlewares:
-        - name: error-service-redirect
-        - name: error-service-rewrite
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: error-service
-          passHostHeader: true
-          port: 80
-  tls:
-    secretName: op-services-cert
-    options:
-      name: tls13
----
-apiVersion: traefik.io/v1alpha1
-kind: Middleware
-metadata:
-  name: error-service-rewrite
-  namespace: order-processing
-spec:
-  replacePathRegex:
-    regex: ^/error-service/(.*)
-    replacement: /$1
----
-apiVersion: traefik.containo.us/v1alpha1
-kind: Middleware
-metadata:
-  name: error-service-redirect
-  namespace: order-processing
-spec:
-  redirectRegex:
-    permanent: true
-    regex: https://op-services.vidaxl.org/error-service$
-    replacement: https://op-services.vidaxl.org/error-service/
+# ---
+# apiVersion: traefik.io/v1alpha1
+# kind: IngressRoute
+# metadata:
+#   name: error-service-http
+#   namespace: order-processing
+# spec:
+#   entryPoints:
+#     - web
+#   routes:
+#     - kind: Rule
+#       match: Host(`op-services.vidaxl.org`) && PathPrefix(`/error-service`)
+#       middlewares:
+#         - name: https-only
+#           namespace: default
+#         - name: ipwhitelist
+#           namespace: default
+#       services:
+#         - name: error-service
+#           passHostHeader: true
+#           port: 80
+# ---
+# apiVersion: traefik.io/v1alpha1
+# kind: IngressRoute
+# metadata:
+#   name: error-service-https
+#   namespace: order-processing
+# spec:
+#   entryPoints:
+#     - websecure
+#   routes:
+#     - kind: Rule
+#       match: Host(`op-services.vidaxl.org`) && PathPrefix(`/error-service`)
+#       middlewares:
+#         - name: error-service-redirect
+#         - name: error-service-rewrite
+#         - name: ipwhitelist
+#           namespace: default
+#       services:
+#         - name: error-service
+#           passHostHeader: true
+#           port: 80
+#   tls:
+#     secretName: op-services-cert
+#     options:
+#       name: tls13
+# ---
+# apiVersion: traefik.io/v1alpha1
+# kind: Middleware
+# metadata:
+#   name: error-service-rewrite
+#   namespace: order-processing
+# spec:
+#   replacePathRegex:
+#     regex: ^/error-service/(.*)
+#     replacement: /$1
+# ---
+# apiVersion: traefik.containo.us/v1alpha1
+# kind: Middleware
+# metadata:
+#   name: error-service-redirect
+#   namespace: order-processing
+# spec:
+#   redirectRegex:
+#     permanent: true
+#     regex: https://op-services.vidaxl.org/error-service$
+#     replacement: https://op-services.vidaxl.org/error-service/
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
@@ -594,61 +594,61 @@ spec:
     permanent: true
     regex: https://op-services.vidaxl.org/gln-service$
     replacement: https://op-services.vidaxl.org/gln-service/
----
-apiVersion: traefik.io/v1alpha1
-kind: IngressRoute
-metadata:
-  name: salesoffice-service-http
-  namespace: order-processing
-spec:
-  entryPoints:
-    - web
-  routes:
-    - kind: Rule
-      match: Host(`op-services.vidaxl.org`) && PathPrefix(`/salesoffice-service`)
-      middlewares:
-        - name: https-only
-          namespace: default
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: salesoffice-service
-          passHostHeader: true
-          port: 80
----
-apiVersion: traefik.io/v1alpha1
-kind: IngressRoute
-metadata:
-  name: salesoffice-service-https
-  namespace: order-processing
-spec:
-  entryPoints:
-    - websecure
-  routes:
-    - kind: Rule
-      match: Host(`op-services.vidaxl.org`) && PathPrefix(`/salesoffice-service`)
-      middlewares:
-        - name: salesoffice-service-rewrite
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: salesoffice-service
-          passHostHeader: true
-          port: 80
-  tls:
-    secretName: op-services-cert
-    options:
-      name: tls13
----
-apiVersion: traefik.io/v1alpha1
-kind: Middleware
-metadata:
-  name: salesoffice-service-rewrite
-  namespace: order-processing
-spec:
-  replacePathRegex:
-    regex: ^/salesoffice-service/(.*)
-    replacement: /$1
+# ---
+# apiVersion: traefik.io/v1alpha1
+# kind: IngressRoute
+# metadata:
+#   name: salesoffice-service-http
+#   namespace: order-processing
+# spec:
+#   entryPoints:
+#     - web
+#   routes:
+#     - kind: Rule
+#       match: Host(`op-services.vidaxl.org`) && PathPrefix(`/salesoffice-service`)
+#       middlewares:
+#         - name: https-only
+#           namespace: default
+#         - name: ipwhitelist
+#           namespace: default
+#       services:
+#         - name: salesoffice-service
+#           passHostHeader: true
+#           port: 80
+# ---
+# apiVersion: traefik.io/v1alpha1
+# kind: IngressRoute
+# metadata:
+#   name: salesoffice-service-https
+#   namespace: order-processing
+# spec:
+#   entryPoints:
+#     - websecure
+#   routes:
+#     - kind: Rule
+#       match: Host(`op-services.vidaxl.org`) && PathPrefix(`/salesoffice-service`)
+#       middlewares:
+#         - name: salesoffice-service-rewrite
+#         - name: ipwhitelist
+#           namespace: default
+#       services:
+#         - name: salesoffice-service
+#           passHostHeader: true
+#           port: 80
+#   tls:
+#     secretName: op-services-cert
+#     options:
+#       name: tls13
+# ---
+# apiVersion: traefik.io/v1alpha1
+# kind: Middleware
+# metadata:
+#   name: salesoffice-service-rewrite
+#   namespace: order-processing
+# spec:
+#   replacePathRegex:
+#     regex: ^/salesoffice-service/(.*)
+#     replacement: /$1
 # ---
 # apiVersion: traefik.io/v1alpha1
 # kind: IngressRoute
