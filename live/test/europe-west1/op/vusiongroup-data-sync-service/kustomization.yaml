@@ -13,10 +13,10 @@ commonLabels:
 images:
 - name: vusiongroup-data-sync-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/vusiongroup-data-sync-service-cron
-  newTag: test-24
+  newTag: 20250923.1-65febf7d1905fc73814385023c8448c1344ba114
 - name: vusiongroup-data-sync-service-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/vusiongroup-data-sync-service-fpm
-  newTag: test-24
+  newTag: 20250923.1-65febf7d1905fc73814385023c8448c1344ba114
 - name: vusiongroup-data-sync-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/vusiongroup-data-sync-service-web
-  newTag: test-24
+  newTag: 20250923.1-65febf7d1905fc73814385023c8448c1344ba114
