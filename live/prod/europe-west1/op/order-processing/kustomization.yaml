@@ -170,10 +170,10 @@ images:
   newTag: 20250912.3-0d3ead569691b8ad142057a58eddc77a25617bf1
 - name: vusiongroup-data-sync-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/vusiongroup-data-sync-service-cron
-  newTag: test-21
+  newTag: 20250923.3-54aca59e1e0b721bffbe88eb46404ef523ff9603
 - name: vusiongroup-data-sync-service-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/vusiongroup-data-sync-service-fpm
-  newTag: test-21
+  newTag: 20250923.3-54aca59e1e0b721bffbe88eb46404ef523ff9603
 - name: vusiongroup-data-sync-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/vusiongroup-data-sync-service-web
-  newTag: test-21
+  newTag: 20250923.3-54aca59e1e0b721bffbe88eb46404ef523ff9603
