@@ -42,9 +42,6 @@ spec:
           - name: config
             secret:
               secretName: cs-suggestions-api-service
-              items:
-              - key: config
-                path: .env
           - name: server-ca
             secret:
               secretName: cs-suggestions-api-service
