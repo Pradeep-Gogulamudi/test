@@ -2,6 +2,8 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
 #- order-service
+# - error-service
+# - salesoffice-service
 resources:
 - ../../../../../modules/order-processing
 - ingress
@@ -23,11 +25,9 @@ resources:
 - esb-focal-listener
 - esb-focal-transformer
 - monitoring-service
-# - error-service
 - gln-service
 - esb-gui
 - esb-redis
-# - salesoffice-service
 - vusiongroup-data-sync-service
 
 patches:
@@ -107,7 +107,7 @@ images:
   newTag: prod-6
 - name: esb
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb
-  newTag: prod-4250
+  newTag: prod-4961
 - name: esb-data-scrambler
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-data-scrambler
   newTag: prod-2
