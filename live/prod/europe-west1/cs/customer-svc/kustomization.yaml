@@ -252,7 +252,7 @@ images:
   newTag: 20250911.7-ca0adafb2f4b56e02159e2cf6ebecaae0e316667
 - name: cs-tracking-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-tracking-api-service
-  newTag: 20250924.1-0ffd1f2d9af2f6ecf412ecff661b36309e61f280
+  newTag: 20250911.1-a69de5f88a8c88f1399c547902fad638f138f91b
 - name: cs-warranty-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-warranty-service
   newTag: 20250924.1-b7869870133ba4ae34a33c41024a333921642c87
@@ -267,7 +267,7 @@ images:
   newTag: v0.1
 - name: fps-order-sync-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/fps-order-sync-service
-  newTag: 20250924.3-f2b36e7bc98aed2b13ce90ef4fb5896df49d9a9e
+  newTag: 1af47faeab0b18eeeeb7732d2ecb41bc4d671fa9
 - name: gdpr-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/gdpr-service
   newTag: af996bb613941c5c5c565cc91e856ef7a3e86e37
@@ -279,7 +279,7 @@ images:
   newTag: 56da2c5cbcaf0910b92aa0ff20bbd68f9309ce7d
 - name: my-account-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/my-account-api-service
-  newTag: 20250924.1-312a4171df2f580d2493d6e850b55295ae4fa4c4
+  newTag: 4baf093935ffa3fff642ef9fd3042efe55586639
 - name: nexus-portal
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/nexus-portal
   newTag: prod-20250924.16-928f6469046f703cad44b109806d96daf086dec2
