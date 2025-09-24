@@ -28,7 +28,7 @@ spec:
             volumeMounts:
             - name: config
               mountPath: "/app/.env"
-              subPath: .env
+              subPath: test.json
             - name: client-cert
               mountPath: "/app/certs/client-cert.pem"
               subPath: client-cert.pem
