@@ -9,31 +9,6 @@ spec:
     spec:
       template:
         spec:
-          volumes:
-          - name: config
-            secret:
-              secretName: cs-suggestions-api-service
-              items:
-              - key: config
-                path: .env
-          - name: server-ca
-            secret:
-              secretName: cs-suggestions-api-service
-              items:
-              - key: server-ca.pem
-                path: server-ca.pem
-          - name: client-cert
-            secret:
-              secretName: cs-suggestions-api-service
-              items:
-              - key: client-cert.pem
-                path: client-cert.pem
-          - name: client-key
-            secret:
-              secretName: cs-suggestions-api-service
-              items:
-              - key: client-key.pem
-                path: client-key.pem
           serviceAccountName: customer-svc
           containers:
           - name: db-sync-daily
@@ -63,4 +38,29 @@ spec:
             - name: client-key
               mountPath: "/app/certs/client-key.pem"
               subPath: client-key.pem
+          volumes:
+          - name: config
+            secret:
+              secretName: cs-suggestions-api-service
+              items:
+              - key: config
+                path: .env
+          - name: server-ca
+            secret:
+              secretName: cs-suggestions-api-service
+              items:
+              - key: server-ca.pem
+                path: server-ca.pem
+          - name: client-cert
+            secret:
+              secretName: cs-suggestions-api-service
+              items:
+              - key: client-cert.pem
+                path: client-cert.pem
+          - name: client-key
+            secret:
+              secretName: cs-suggestions-api-service
+              items:
+              - key: client-key.pem
+                path: client-key.pem
           restartPolicy: OnFailure
