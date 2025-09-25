@@ -61,6 +61,9 @@ spec:
   commonName: shops-services.vidaxl.org
   dnsNames:
     - shops-services.vidaxl.org
+  privateKey:
+    rotationPolicy: Never
+  revisionHistoryLimit: 3
 ---
 apiVersion: traefik.io/v1alpha1
 kind: Middleware
