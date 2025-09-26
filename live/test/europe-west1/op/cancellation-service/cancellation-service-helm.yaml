@@ -11,9 +11,9 @@ metadata:
 spec:
   type: ClusterIP
   ports:
-    - name: cancellation-service
-      port: 80
-      targetPort: 80
+  - name: cancellation-service
+    port: 80
+    targetPort: 80
   selector:
     domain: order-processing
     app: cancellation-service
@@ -38,97 +38,97 @@ spec:
     spec:
       serviceAccountName: order-processing
       containers:
-        - image: cancellation-service-web
-          name: cancellation-service-web
-          env:
-            - name: FPM_HOST
-              value: 127.0.0.1:9000
-          resources:
-            limits:
-              cpu: 0.5
-              memory: 1Gi
-            requests:
-              cpu: 150m
-              memory: 256Mi
-          ports:
-            - containerPort: 80
-        - image: cancellation-service-fpm
-          name: cancellation-service-fpm
-          env:
-            - name: LOGFORMAT
-              value: json
-          resources:
-            limits:
-              cpu: 0.5
-              memory: 1Gi
-            requests:
-              cpu: 150m
-              memory: 256Mi
-          volumeMounts:
-            - name: config
-              mountPath: "/opt/apps/cancellation-service/.env"
-              subPath: config
-            - name: server-ca
-              mountPath: /certs/server-ca.pem
-              subPath: server-ca.pem
-            - name: client-cert
-              mountPath: /certs/client-cert.pem
-              subPath: client-cert.pem
-            - name: client-key
-              mountPath: /certs/client-key.pem
-              subPath: client-key.pem
-          ports:
-            - containerPort: 9000
+      - image: cancellation-service-web
+        name: cancellation-service-web
+        env:
+        - name: FPM_HOST
+          value: 127.0.0.1:9000
+        resources:
+          limits:
+            cpu: 0.5
+            memory: 1Gi
+          requests:
+            cpu: 150m
+            memory: 256Mi
+        ports:
+        - containerPort: 80
+      - image: cancellation-service-fpm
+        name: cancellation-service-fpm
+        env:
+        - name: LOGFORMAT
+          value: json
+        resources:
+          limits:
+            cpu: 0.5
+            memory: 1Gi
+          requests:
+            cpu: 150m
+            memory: 256Mi
+        volumeMounts:
+        - name: config
+          mountPath: "/opt/apps/cancellation-service/.env"
+          subPath: config
+        - name: server-ca
+          mountPath: /certs/server-ca.pem
+          subPath: server-ca.pem
+        - name: client-cert
+          mountPath: /certs/client-cert.pem
+          subPath: client-cert.pem
+        - name: client-key
+          mountPath: /certs/client-key.pem
+          subPath: client-key.pem
+        ports:
+        - containerPort: 9000
       initContainers:
-        - image: cancellation-service-fpm
-          name: cancellation-service-migrations
-          command: ["php", "artisan", "migrate"]
-          env:
-            - name: LOGFORMAT
-              value: "json"
-          resources:
-            requests:
-              cpu: 150m
-              memory: 256Mi
-            limits:
-              cpu: 0.5
-              memory: 1Gi
-          volumeMounts:
-            - name: config
-              mountPath: "/opt/apps/cancellation-service/.env"
-              subPath: config
-            - name: server-ca
-              mountPath: /certs/server-ca.pem
-              subPath: server-ca.pem
-            - name: client-cert
-              mountPath: /certs/client-cert.pem
-              subPath: client-cert.pem
-            - name: client-key
-              mountPath: /certs/client-key.pem
-              subPath: client-key.pem
+      - image: cancellation-service-fpm
+        name: cancellation-service-migrations
+        command: [ "php", "artisan", "migrate" ]
+        env:
+        - name: LOGFORMAT
+          value: "json"
+        resources:
+          requests:
+            cpu: 150m
+            memory: 256Mi
+          limits:
+            cpu: 0.5
+            memory: 1Gi
+        volumeMounts:
+        - name: config
+          mountPath: "/opt/apps/cancellation-service/.env"
+          subPath: config
+        - name: server-ca
+          mountPath: /certs/server-ca.pem
+          subPath: server-ca.pem
+        - name: client-cert
+          mountPath: /certs/client-cert.pem
+          subPath: client-cert.pem
+        - name: client-key
+          mountPath: /certs/client-key.pem
+          subPath: client-key.pem
 
       volumes:
-        - name: config
-          secret:
-            secretName: cancellation-service
-        - name: server-ca
-          secret:
-            secretName: cancellation-service
-            items:
-              - key: server-ca.pem
-                path: server-ca.pem
-        - name: client-cert
-          secret:
-            secretName: cancellation-service
-            items:
-              - key: client-cert.pem
-                path: client-cert.pem
-        - name: client-key
-          secret:
-            secretName: cancellation-service
-            items:
-              - key: client-key.pem
-                path: client-key.pem
+      - name: config
+        secret:
+          secretName: cancellation-service
+      - name: server-ca
+        secret:
+          secretName: cancellation-service
+          items:
+          - key: server-ca.pem
+            path: server-ca.pem
+      - name: client-cert
+        secret:
+          secretName: cancellation-service
+          items:
+          - key: client-cert.pem
+            path: client-cert.pem
+      - name: client-key
+        secret:
+          secretName: cancellation-service
+          items:
+          - key: client-key.pem
+            path: client-key.pem
       nodeSelector:
         node_pool: esb
 ---
@@ -152,56 +152,56 @@ spec:
     spec:
       serviceAccountName: order-processing
       containers:
-        - image: cancellation-service-cron
-          name: cancellation-error-consumer
-          command:
-            - php
-            - artisan
-            - queue:work
-            - --queue=error-service-consumer
-          env:
-            - name: LOGFORMAT
-              value: "json"
-          resources:
-            requests:
-              cpu: 50m
-              memory: 256Mi
-          volumeMounts:
-            - name: config
-              mountPath: "/opt/apps/cancellation-service/.env"
-              subPath: config
-            - name: server-ca
-              mountPath: /certs/server-ca.pem
-              subPath: server-ca.pem
-            - name: client-cert
-              mountPath: /certs/client-cert.pem
-              subPath: client-cert.pem
-            - name: client-key
-              mountPath: /certs/client-key.pem
-              subPath: client-key.pem
+      - image: cancellation-service-cron
+        name: cancellation-error-consumer
+        command:
+        - php
+        - artisan
+        - queue:work
+        - --queue=error-service-consumer
+        env:
+        - name: LOGFORMAT
+          value: "json"
+        resources:
+          requests:
+            cpu: 50m
+            memory: 256Mi
+        volumeMounts:
+        - name: config
+          mountPath: "/opt/apps/cancellation-service/.env"
+          subPath: config
+        - name: server-ca
+          mountPath: /certs/server-ca.pem
+          subPath: server-ca.pem
+        - name: client-cert
+          mountPath: /certs/client-cert.pem
+          subPath: client-cert.pem
+        - name: client-key
+          mountPath: /certs/client-key.pem
+          subPath: client-key.pem
 
       volumes:
-        - name: config
-          secret:
-            secretName: cancellation-service
-        - name: server-ca
-          secret:
-            secretName: cancellation-service
-            items:
-              - key: server-ca.pem
-                path: server-ca.pem
-        - name: client-cert
-          secret:
-            secretName: cancellation-service
-            items:
-              - key: client-cert.pem
-                path: client-cert.pem
-        - name: client-key
-          secret:
-            secretName: cancellation-service
-            items:
-              - key: client-key.pem
-                path: client-key.pem
+      - name: config
+        secret:
+          secretName: cancellation-service
+      - name: server-ca
+        secret:
+          secretName: cancellation-service
+          items:
+          - key: server-ca.pem
+            path: server-ca.pem
+      - name: client-cert
+        secret:
+          secretName: cancellation-service
+          items:
+          - key: client-cert.pem
+            path: client-cert.pem
+      - name: client-key
+        secret:
+          secretName: cancellation-service
+          items:
+          - key: client-key.pem
+            path: client-key.pem
       nodeSelector:
         node_pool: esb
 ---
@@ -225,56 +225,129 @@ spec:
     spec:
       serviceAccountName: order-processing
       containers:
-        - image: cancellation-service-cron
-          name: cancellation-forward-response
-          command:
-            - php
-            - artisan
-            - queue:work
-            - --queue=forward-response
-          env:
-            - name: LOGFORMAT
-              value: "json"
-          resources:
-            requests:
-              cpu: 50m
-              memory: 256Mi
-          volumeMounts:
-            - name: config
-              mountPath: "/opt/apps/cancellation-service/.env"
-              subPath: config
-            - name: server-ca
-              mountPath: /certs/server-ca.pem
-              subPath: server-ca.pem
-            - name: client-cert
-              mountPath: /certs/client-cert.pem
-              subPath: client-cert.pem
-            - name: client-key
-              mountPath: /certs/client-key.pem
-              subPath: client-key.pem
+      - image: cancellation-service-cron
+        name: cancellation-forward-response
+        command:
+        - php
+        - artisan
+        - queue:work
+        - --queue=forward-response
+        env:
+        - name: LOGFORMAT
+          value: "json"
+        resources:
+          requests:
+            cpu: 50m
+            memory: 256Mi
+        volumeMounts:
+        - name: config
+          mountPath: "/opt/apps/cancellation-service/.env"
+          subPath: config
+        - name: server-ca
+          mountPath: /certs/server-ca.pem
+          subPath: server-ca.pem
+        - name: client-cert
+          mountPath: /certs/client-cert.pem
+          subPath: client-cert.pem
+        - name: client-key
+          mountPath: /certs/client-key.pem
+          subPath: client-key.pem
 
       volumes:
+      - name: config
+        secret:
+          secretName: cancellation-service
+      - name: server-ca
+        secret:
+          secretName: cancellation-service
+          items:
+          - key: server-ca.pem
+            path: server-ca.pem
+      - name: client-cert
+        secret:
+          secretName: cancellation-service
+          items:
+          - key: client-cert.pem
+            path: client-cert.pem
+      - name: client-key
+        secret:
+          secretName: cancellation-service
+          items:
+          - key: client-key.pem
+            path: client-key.pem
+      nodeSelector:
+        node_pool: esb
+---
+# Source: template-service/templates/queue-deployments.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels: &labels
+    domain: order-processing
+    app: cancellation-order
+    tags.datadoghq.com/service: "cancellation-order-rest"
+  name: cancellation-order
+  namespace: order-processing
+spec:
+  replicas: 1
+  selector:
+    matchLabels: *labels
+  template:
+    metadata:
+      labels: *labels
+    spec:
+      serviceAccountName: order-processing
+      containers:
+      - image: cancellation-service-cron
+        name: cancellation-order
+        command:
+        - php
+        - artisan
+        - queue:work
+        - --queue=order-cancellation-rest
+        env:
+        - name: LOGFORMAT
+          value: "json"
+        resources:
+          requests:
+            cpu: 50m
+            memory: 256Mi
+        volumeMounts:
         - name: config
-          secret:
-            secretName: cancellation-service
+          mountPath: "/opt/apps/cancellation-service/.env"
+          subPath: config
         - name: server-ca
-          secret:
-            secretName: cancellation-service
-            items:
-              - key: server-ca.pem
-                path: server-ca.pem
+          mountPath: /certs/server-ca.pem
+          subPath: server-ca.pem
         - name: client-cert
-          secret:
-            secretName: cancellation-service
-            items:
-              - key: client-cert.pem
-                path: client-cert.pem
+          mountPath: /certs/client-cert.pem
+          subPath: client-cert.pem
         - name: client-key
-          secret:
-            secretName: cancellation-service
-            items:
-              - key: client-key.pem
-                path: client-key.pem
+          mountPath: /certs/client-key.pem
+          subPath: client-key.pem
+
+      volumes:
+      - name: config
+        secret:
+          secretName: cancellation-service
+      - name: server-ca
+        secret:
+          secretName: cancellation-service
+          items:
+          - key: server-ca.pem
+            path: server-ca.pem
+      - name: client-cert
+        secret:
+          secretName: cancellation-service
+          items:
+          - key: client-cert.pem
+            path: client-cert.pem
+      - name: client-key
+        secret:
+          secretName: cancellation-service
+          items:
+          - key: client-key.pem
+            path: client-key.pem
       nodeSelector:
         node_pool: esb
 ---
@@ -298,56 +371,56 @@ spec:
     spec:
       serviceAccountName: order-processing
       containers:
-        - image: cancellation-service-cron
-          name: cancellation-order
-          command:
-            - php
-            - artisan
-            - queue:work
-            - --queue=order-cancellation
-          env:
-            - name: LOGFORMAT
-              value: "json"
-          resources:
-            requests:
-              cpu: 50m
-              memory: 256Mi
-          volumeMounts:
-            - name: config
-              mountPath: "/opt/apps/cancellation-service/.env"
-              subPath: config
-            - name: server-ca
-              mountPath: /certs/server-ca.pem
-              subPath: server-ca.pem
-            - name: client-cert
-              mountPath: /certs/client-cert.pem
-              subPath: client-cert.pem
-            - name: client-key
-              mountPath: /certs/client-key.pem
-              subPath: client-key.pem
+      - image: cancellation-service-cron
+        name: cancellation-order
+        command:
+        - php
+        - artisan
+        - queue:work
+        - --queue=order-cancellation
+        env:
+        - name: LOGFORMAT
+          value: "json"
+        resources:
+          requests:
+            cpu: 50m
+            memory: 256Mi
+        volumeMounts:
+        - name: config
+          mountPath: "/opt/apps/cancellation-service/.env"
+          subPath: config
+        - name: server-ca
+          mountPath: /certs/server-ca.pem
+          subPath: server-ca.pem
+        - name: client-cert
+          mountPath: /certs/client-cert.pem
+          subPath: client-cert.pem
+        - name: client-key
+          mountPath: /certs/client-key.pem
+          subPath: client-key.pem
 
       volumes:
-        - name: config
-          secret:
-            secretName: cancellation-service
-        - name: server-ca
-          secret:
-            secretName: cancellation-service
-            items:
-              - key: server-ca.pem
-                path: server-ca.pem
-        - name: client-cert
-          secret:
-            secretName: cancellation-service
-            items:
-              - key: client-cert.pem
-                path: client-cert.pem
-        - name: client-key
-          secret:
-            secretName: cancellation-service
-            items:
-              - key: client-key.pem
-                path: client-key.pem
+      - name: config
+        secret:
+          secretName: cancellation-service
+      - name: server-ca
+        secret:
+          secretName: cancellation-service
+          items:
+          - key: server-ca.pem
+            path: server-ca.pem
+      - name: client-cert
+        secret:
+          secretName: cancellation-service
+          items:
+          - key: client-cert.pem
+            path: client-cert.pem
+      - name: client-key
+        secret:
+          secretName: cancellation-service
+          items:
+          - key: client-key.pem
+            path: client-key.pem
       nodeSelector:
         node_pool: esb
 ---
@@ -370,56 +443,56 @@ spec:
       template:
         spec:
           containers:
-            - name: cancellation-delete-cron
-              image: cancellation-service-cron
-              command:
-                - php
-                - artisan
-                - requests:delete-old
-              imagePullPolicy: Always
-              env:
-                - name: LOGFORMAT
-                  value: "json"
-              resources:
-                requests:
-                  cpu: 50m
-                  memory: 256Mi
-              volumeMounts:
-                - name: config
-                  mountPath: "/opt/apps/cancellation-service/.env"
-                  subPath: config
-                - name: server-ca
-                  mountPath: /certs/server-ca.pem
-                  subPath: server-ca.pem
-                - name: client-cert
-                  mountPath: /certs/client-cert.pem
-                  subPath: client-cert.pem
-                - name: client-key
-                  mountPath: /certs/client-key.pem
-                  subPath: client-key.pem
+          - name: cancellation-delete-cron
+            image: cancellation-service-cron
+            command:
+            - php
+            - artisan
+            - requests:delete-old
+            imagePullPolicy: Always
+            env:
+            - name: LOGFORMAT
+              value: "json"
+            resources:
+              requests:
+                cpu: 50m
+                memory: 256Mi
+            volumeMounts:
+            - name: config
+              mountPath: "/opt/apps/cancellation-service/.env"
+              subPath: config
+            - name: server-ca
+              mountPath: /certs/server-ca.pem
+              subPath: server-ca.pem
+            - name: client-cert
+              mountPath: /certs/client-cert.pem
+              subPath: client-cert.pem
+            - name: client-key
+              mountPath: /certs/client-key.pem
+              subPath: client-key.pem
           restartPolicy: OnFailure
           volumes:
-            - name: config
-              secret:
-                secretName: cancellation-service
-            - name: server-ca
-              secret:
-                secretName: cancellation-service
-                items:
-                  - key: server-ca.pem
-                    path: server-ca.pem
-            - name: client-cert
-              secret:
-                secretName: cancellation-service
-                items:
-                  - key: client-cert.pem
-                    path: client-cert.pem
-            - name: client-key
-              secret:
-                secretName: cancellation-service
-                items:
-                  - key: client-key.pem
-                    path: client-key.pem
+          - name: config
+            secret:
+              secretName: cancellation-service
+          - name: server-ca
+            secret:
+              secretName: cancellation-service
+              items:
+              - key: server-ca.pem
+                path: server-ca.pem
+          - name: client-cert
+            secret:
+              secretName: cancellation-service
+              items:
+              - key: client-cert.pem
+                path: client-cert.pem
+          - name: client-key
+            secret:
+              secretName: cancellation-service
+              items:
+              - key: client-key.pem
+                path: client-key.pem
 ---
 # Source: template-service/templates/cronjobs.yaml
 apiVersion: batch/v1
@@ -440,56 +513,56 @@ spec:
       template:
         spec:
           containers:
-            - name: cancellation-service-cron
-              image: cancellation-service-cron
-              command:
-                - php
-                - artisan
-                - schedule:run
-              imagePullPolicy: Always
-              env:
-                - name: LOGFORMAT
-                  value: "json"
-              resources:
-                requests:
-                  cpu: 50m
-                  memory: 256Mi
-              volumeMounts:
-                - name: config
-                  mountPath: "/opt/apps/cancellation-service/.env"
-                  subPath: config
-                - name: server-ca
-                  mountPath: /certs/server-ca.pem
-                  subPath: server-ca.pem
-                - name: client-cert
-                  mountPath: /certs/client-cert.pem
-                  subPath: client-cert.pem
-                - name: client-key
-                  mountPath: /certs/client-key.pem
-                  subPath: client-key.pem
+          - name: cancellation-service-cron
+            image: cancellation-service-cron
+            command:
+            - php
+            - artisan
+            - schedule:run
+            imagePullPolicy: Always
+            env:
+            - name: LOGFORMAT
+              value: "json"
+            resources:
+              requests:
+                cpu: 50m
+                memory: 256Mi
+            volumeMounts:
+            - name: config
+              mountPath: "/opt/apps/cancellation-service/.env"
+              subPath: config
+            - name: server-ca
+              mountPath: /certs/server-ca.pem
+              subPath: server-ca.pem
+            - name: client-cert
+              mountPath: /certs/client-cert.pem
+              subPath: client-cert.pem
+            - name: client-key
+              mountPath: /certs/client-key.pem
+              subPath: client-key.pem
           restartPolicy: OnFailure
           volumes:
-            - name: config
-              secret:
-                secretName: cancellation-service
-            - name: server-ca
-              secret:
-                secretName: cancellation-service
-                items:
-                  - key: server-ca.pem
-                    path: server-ca.pem
-            - name: client-cert
-              secret:
-                secretName: cancellation-service
-                items:
-                  - key: client-cert.pem
-                    path: client-cert.pem
-            - name: client-key
-              secret:
-                secretName: cancellation-service
-                items:
-                  - key: client-key.pem
-                    path: client-key.pem
+          - name: config
+            secret:
+              secretName: cancellation-service
+          - name: server-ca
+            secret:
+              secretName: cancellation-service
+              items:
+              - key: server-ca.pem
+                path: server-ca.pem
+          - name: client-cert
+            secret:
+              secretName: cancellation-service
+              items:
+              - key: client-cert.pem
+                path: client-cert.pem
+          - name: client-key
+            secret:
+              secretName: cancellation-service
+              items:
+              - key: client-key.pem
+                path: client-key.pem
 ---
 # Source: template-service/templates/external-secret.yaml
 apiVersion: external-secrets.io/v1beta1
@@ -506,18 +579,18 @@ spec:
     name: cancellation-service
     creationPolicy: Owner
   data:
-    - secretKey: config
-      remoteRef:
-        key: cancellation-service-config
-    - secretKey: server-ca.pem
-      remoteRef:
-        key: cancellation-service-server-ca
-    - secretKey: client-cert.pem
-      remoteRef:
-        key: cancellation-service-client-cert
-    - secretKey: client-key.pem
-      remoteRef:
-        key: cancellation-service-client-key
+  - secretKey: config
+    remoteRef:
+      key: cancellation-service-config
+  - secretKey: server-ca.pem
+    remoteRef:
+      key: cancellation-service-server-ca
+  - secretKey: client-cert.pem
+    remoteRef:
+      key: cancellation-service-client-cert
+  - secretKey: client-key.pem
+    remoteRef:
+      key: cancellation-service-client-key
 ---
 # Source: template-service/templates/ingress.yaml
 apiVersion: traefik.io/v1alpha1
@@ -527,18 +600,18 @@ metadata:
   namespace: order-processing
 spec:
   entryPoints:
-    - websecure
+  - websecure
   routes:
-    - kind: Rule
-      match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/cancellation-service`)
-      middlewares:
-        - name: cancellation-service-rewrite
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: cancellation-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/cancellation-service`)
+    middlewares:
+    - name: cancellation-service-rewrite
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: cancellation-service
+      passHostHeader: true
+      port: 80
   tls:
     secretName: op-services-cert
     options:
