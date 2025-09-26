@@ -284,7 +284,7 @@ kind: Deployment
 metadata:
   labels: &labels
     domain: order-processing
-    app: cancellation-order
+    app: cancellation-order-rest
     tags.datadoghq.com/service: "cancellation-order-rest"
   name: cancellation-order-rest
   namespace: order-processing
