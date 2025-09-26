@@ -15,7 +15,7 @@ commonLabels:
 images:
 - name: adyenspeed-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/adyenspeed-service
-  newTag: 20250923.1-2fc44f5bcf8cbc91aa09c048b5a5066a9d5b1724
+  newTag: 20250926.1-057e098abf2b65b733be99949b7be5c43beabc99
 - name: vusiongroup-data-sync-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/vusiongroup-data-sync-service-cron
   newTag: test-24
