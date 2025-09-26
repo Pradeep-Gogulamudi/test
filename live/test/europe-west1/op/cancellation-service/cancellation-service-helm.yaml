@@ -286,7 +286,7 @@ metadata:
     domain: order-processing
     app: cancellation-order
     tags.datadoghq.com/service: "cancellation-order-rest"
-  name: cancellation-order
+  name: cancellation-order-rest
   namespace: order-processing
 spec:
   replicas: 1
@@ -351,6 +351,7 @@ spec:
       nodeSelector:
         node_pool: esb
 ---
+
 
 # Source: template-service/templates/queue-deployments.yaml
 # apiVersion: apps/v1
