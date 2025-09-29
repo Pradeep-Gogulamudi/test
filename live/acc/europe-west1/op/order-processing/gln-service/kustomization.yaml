@@ -6,10 +6,10 @@ resources:
 images:
 - name: gln-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/gln-service-cron
-  newTag: 20250912.2-6783f0955bc28ac989cd235a4a70d7fa2c9a3f93
+  newTag: 20250929.2-567cdfba13231b2033310692a9b30ac61550532a
 - name: gln-service-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/gln-service-fpm
-  newTag: 20250912.2-6783f0955bc28ac989cd235a4a70d7fa2c9a3f93
+  newTag: 20250929.2-567cdfba13231b2033310692a9b30ac61550532a
 - name: gln-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/gln-service-web
-  newTag: 20250912.2-6783f0955bc28ac989cd235a4a70d7fa2c9a3f93
+  newTag: 20250929.2-567cdfba13231b2033310692a9b30ac61550532a
