@@ -12,10 +12,10 @@ patches:
 images:
 - name: gln-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/gln-service-cron
-  newTag: 20250911.6-687fd842ab18de28af1eaf66a872b3d98a2d169d
+  newTag: 20250929.1-4bd7510d5bd814850cc704ce70141859c01a299e
 - name: gln-service-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/gln-service-fpm
-  newTag: 20250911.6-687fd842ab18de28af1eaf66a872b3d98a2d169d
+  newTag: 20250929.1-4bd7510d5bd814850cc704ce70141859c01a299e
 - name: gln-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/gln-service-web
-  newTag: 20250911.6-687fd842ab18de28af1eaf66a872b3d98a2d169d
+  newTag: 20250929.1-4bd7510d5bd814850cc704ce70141859c01a299e
