@@ -2,6 +2,7 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
 resources:
+- gln-service-helm.yaml
 - edifact-service-helm.yaml
 - ../../../../../modules/order-processing-test-2
 - ingress
