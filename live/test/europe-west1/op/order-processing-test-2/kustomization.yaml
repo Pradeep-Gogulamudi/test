@@ -32,6 +32,18 @@ commonLabels:
   region: europe-west1
 
 images:
+- name: edifact-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/edifact-service
+  newTag: test-2
+- name: edifact-service-cron
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/edifact-service-cron
+  newTag: test-deploy-5360
+- name: edifact-service-fpm
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/edifact-service-fpm
+  newTag: test-deploy-5360
+- name: edifact-service-web
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/edifact-service-web
+  newTag: test-deploy-5360
 - name: esb
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb
   newTag: OP-5986-5336
@@ -41,15 +53,3 @@ images:
 - name: gce-proxy
   newName: gcr.io/cloudsql-docker/gce-proxy
   newTag: 1.33.2
-- name: edifact-service
-  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/edifact-service
-  newTag: test-2
-- name: edifact-service-cron
-  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/edifact-service-cron
-  newTag: 20250930.1-7e8f35ed7e704dea5c99581dfed0d14662a15458
-- name: edifact-service-fpm
-  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/edifact-service-fpm
-  newTag: 20250930.1-7e8f35ed7e704dea5c99581dfed0d14662a15458
-- name: edifact-service-web
-  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/edifact-service-web
-  newTag: 20250930.1-7e8f35ed7e704dea5c99581dfed0d14662a15458
