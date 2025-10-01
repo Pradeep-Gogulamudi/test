@@ -1,0 +1,846 @@
+---
+# Source: template-service/templates/service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    domain: order-processing
+    app: edifact-service
+  name: edifact-service
+  namespace: order-processing-test-3
+spec:
+  type: ClusterIP
+  ports:
+    - name: edifact-service
+      port: 80
+      targetPort: 80
+  selector:
+    domain: order-processing
+    app: edifact-service
+---
+# Source: template-service/templates/deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels: &labels
+    domain: order-processing
+    app: edifact-service
+    tags.datadoghq.com/service: "edifact-service"
+  name: edifact-service
+  namespace: order-processing-test-3
+spec:
+  replicas: 1
+  selector:
+    matchLabels: *labels
+  template:
+    metadata:
+      labels: *labels
+    spec:
+      serviceAccountName: order-processing-test-3
+      containers:
+        - image: edifact-service-web
+          name: edifact-service-web
+          env:
+            - name: FPM_HOST
+              value: 127.0.0.1:9000
+          resources:
+            limits:
+              cpu: 0.5
+              memory: 1Gi
+            requests:
+              cpu: 150m
+              memory: 256Mi
+          ports:
+            - containerPort: 80
+        - image: edifact-service-fpm
+          name: edifact-service-fpm
+          env:
+            - name: LOGFORMAT
+              value: json
+          resources:
+            limits:
+              cpu: 0.5
+              memory: 1Gi
+            requests:
+              cpu: 150m
+              memory: 256Mi
+          volumeMounts:
+            - name: config
+              mountPath: "/opt/apps/edifact-service/.env"
+              subPath: config
+            - name: server-ca
+              mountPath: /certs/server-ca.pem
+              subPath: server-ca.pem
+            - name: client-cert
+              mountPath: /certs/client-cert.pem
+              subPath: client-cert.pem
+            - name: client-key
+              mountPath: /certs/client-key.pem
+              subPath: client-key.pem
+          ports:
+            - containerPort: 9000
+      initContainers:
+        - image: edifact-service-fpm
+          name: edifact-service-migrations
+          command: ["php", "artisan", "migrate", "--force"]
+          env:
+            - name: LOGFORMAT
+              value: "json"
+          resources:
+            requests:
+              cpu: 150m
+              memory: 256Mi
+            limits:
+              cpu: 0.5
+              memory: 1Gi
+          volumeMounts:
+            - name: config
+              mountPath: "/opt/apps/edifact-service/.env"
+              subPath: config
+            - name: server-ca
+              mountPath: /certs/server-ca.pem
+              subPath: server-ca.pem
+            - name: client-cert
+              mountPath: /certs/client-cert.pem
+              subPath: client-cert.pem
+            - name: client-key
+              mountPath: /certs/client-key.pem
+              subPath: client-key.pem
+      
+      volumes:
+        - name: config
+          secret:
+            secretName: edifact-service
+        - name: server-ca
+          secret:
+            secretName: cancellation-service
+            items:
+              - key: server-ca.pem
+                path: server-ca.pem
+        - name: client-cert
+          secret:
+            secretName: cancellation-service
+            items:
+              - key: client-cert.pem
+                path: client-cert.pem
+        - name: client-key
+          secret:
+            secretName: cancellation-service
+            items:
+              - key: client-key.pem
+                path: client-key.pem
+      nodeSelector:
+        node_pool: esb
+---
+# Source: template-service/templates/queue-deployments.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels: &labels
+    domain: order-processing
+    app: edifact-error
+    tags.datadoghq.com/service: "edifact-error"
+  name: edifact-error
+  namespace: order-processing-test-3
+spec:
+  replicas: 1
+  selector:
+    matchLabels: *labels
+  template:
+    metadata:
+      labels: *labels
+    spec:
+      serviceAccountName: order-processing-test-3
+      containers:
+        - image: edifact-service-cron
+          name: edifact-error
+          command:
+            - php
+            - artisan
+            - queue:work
+            - --queue=error-service-consumer
+          env:
+            - name: LOGFORMAT
+              value: "json"
+          resources:
+            requests:
+              cpu: 50m
+              memory: 256Mi
+          volumeMounts:
+            - name: config
+              mountPath: "/opt/apps/edifact-service/.env"
+              subPath: config
+            - name: server-ca
+              mountPath: /certs/server-ca.pem
+              subPath: server-ca.pem
+            - name: client-cert
+              mountPath: /certs/client-cert.pem
+              subPath: client-cert.pem
+            - name: client-key
+              mountPath: /certs/client-key.pem
+              subPath: client-key.pem
+      
+      volumes:
+        - name: config
+          secret:
+            secretName: edifact-service
+        - name: server-ca
+          secret:
+            secretName: cancellation-service
+            items:
+              - key: server-ca.pem
+                path: server-ca.pem
+        - name: client-cert
+          secret:
+            secretName: cancellation-service
+            items:
+              - key: client-cert.pem
+                path: client-cert.pem
+        - name: client-key
+          secret:
+            secretName: cancellation-service
+            items:
+              - key: client-key.pem
+                path: client-key.pem      
+      nodeSelector:
+        node_pool: esb
+---
+# Source: template-service/templates/queue-deployments.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels: &labels
+    domain: order-processing
+    app: edifact-esb-parser
+    tags.datadoghq.com/service: "edifact-esb-parser"
+  name: edifact-esb-parser
+  namespace: order-processing-test-3
+spec:
+  replicas: 1
+  selector:
+    matchLabels: *labels
+  template:
+    metadata:
+      labels: *labels
+    spec:
+      serviceAccountName: order-processing-test-3
+      containers:
+        - image: edifact-service-cron
+          name: edifact-esb-parser
+          command:
+            - php
+            - artisan
+            - queue:work
+            - --queue=message-esb-parser
+          env:
+            - name: LOGFORMAT
+              value: "json"
+          resources:
+            requests:
+              cpu: 50m
+              memory: 256Mi
+          volumeMounts:
+            - name: config
+              mountPath: "/opt/apps/edifact-service/.env"
+              subPath: config
+            - name: server-ca
+              mountPath: /certs/server-ca.pem
+              subPath: server-ca.pem
+            - name: client-cert
+              mountPath: /certs/client-cert.pem
+              subPath: client-cert.pem
+            - name: client-key
+              mountPath: /certs/client-key.pem
+              subPath: client-key.pem
+      
+      volumes:
+        - name: config
+          secret:
+            secretName: edifact-service
+        - name: server-ca
+          secret:
+            secretName: cancellation-service
+            items:
+              - key: server-ca.pem
+                path: server-ca.pem
+        - name: client-cert
+          secret:
+            secretName: cancellation-service
+            items:
+              - key: client-cert.pem
+                path: client-cert.pem
+        - name: client-key
+          secret:
+            secretName: cancellation-service
+            items:
+              - key: client-key.pem
+                path: client-key.pem      
+      nodeSelector:
+        node_pool: esb
+---
+# Source: template-service/templates/queue-deployments.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels: &labels
+    domain: order-processing
+    app: edifact-message-consumer
+    tags.datadoghq.com/service: "edifact-message-consumer"
+  name: edifact-message-consumer
+  namespace: order-processing-test-3
+spec:
+  replicas: 1
+  selector:
+    matchLabels: *labels
+  template:
+    metadata:
+      labels: *labels
+    spec:
+      serviceAccountName: order-processing-test-3
+      containers:
+        - image: edifact-service-cron
+          name: edifact-message-consumer
+          command:
+            - php
+            - artisan
+            - queue:work
+            - --queue=message-consumer
+          env:
+            - name: LOGFORMAT
+              value: "json"
+          resources:
+            requests:
+              cpu: 50m
+              memory: 256Mi
+          volumeMounts:
+            - name: config
+              mountPath: "/opt/apps/edifact-service/.env"
+              subPath: config
+            - name: server-ca
+              mountPath: /certs/server-ca.pem
+              subPath: server-ca.pem
+            - name: client-cert
+              mountPath: /certs/client-cert.pem
+              subPath: client-cert.pem
+            - name: client-key
+              mountPath: /certs/client-key.pem
+              subPath: client-key.pem
+      
+      volumes:
+        - name: config
+          secret:
+            secretName: edifact-service
+        - name: server-ca
+          secret:
+            secretName: cancellation-service
+            items:
+              - key: server-ca.pem
+                path: server-ca.pem
+        - name: client-cert
+          secret:
+            secretName: cancellation-service
+            items:
+              - key: client-cert.pem
+                path: client-cert.pem
+        - name: client-key
+          secret:
+            secretName: cancellation-service
+            items:
+              - key: client-key.pem
+                path: client-key.pem      
+      nodeSelector:
+        node_pool: esb
+---
+# Source: template-service/templates/queue-deployments.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels: &labels
+    domain: order-processing
+    app: edifact-order-consumer
+    tags.datadoghq.com/service: "edifact-order-consumer"
+  name: edifact-order-consumer
+  namespace: order-processing-test-3
+spec:
+  replicas: 1
+  selector:
+    matchLabels: *labels
+  template:
+    metadata:
+      labels: *labels
+    spec:
+      serviceAccountName: order-processing-test-3
+      containers:
+        - image: edifact-service-cron
+          name: edifact-order-consumer
+          command:
+            - php
+            - artisan
+            - queue:work
+            - --queue=order-consumer
+          env:
+            - name: LOGFORMAT
+              value: "json"
+          resources:
+            requests:
+              cpu: 50m
+              memory: 256Mi
+          volumeMounts:
+            - name: config
+              mountPath: "/opt/apps/edifact-service/.env"
+              subPath: config
+            - name: server-ca
+              mountPath: /certs/server-ca.pem
+              subPath: server-ca.pem
+            - name: client-cert
+              mountPath: /certs/client-cert.pem
+              subPath: client-cert.pem
+            - name: client-key
+              mountPath: /certs/client-key.pem
+              subPath: client-key.pem
+      
+      volumes:
+        - name: config
+          secret:
+            secretName: edifact-service
+        - name: server-ca
+          secret:
+            secretName: cancellation-service
+            items:
+              - key: server-ca.pem
+                path: server-ca.pem
+        - name: client-cert
+          secret:
+            secretName: cancellation-service
+            items:
+              - key: client-cert.pem
+                path: client-cert.pem
+        - name: client-key
+          secret:
+            secretName: cancellation-service
+            items:
+              - key: client-key.pem
+                path: client-key.pem      
+      nodeSelector:
+        node_pool: esb
+---
+# Source: template-service/templates/queue-deployments.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels: &labels
+    domain: order-processing
+    app: edifact-parser
+    tags.datadoghq.com/service: "edifact-parser"
+  name: edifact-parser
+  namespace: order-processing-test-3
+spec:
+  replicas: 1
+  selector:
+    matchLabels: *labels
+  template:
+    metadata:
+      labels: *labels
+    spec:
+      serviceAccountName: order-processing-test-3
+      containers:
+        - image: edifact-service-cron
+          name: edifact-parser
+          command:
+            - php
+            - artisan
+            - queue:work
+            - --queue=message-edi-parser
+          env:
+            - name: LOGFORMAT
+              value: "json"
+          resources:
+            requests:
+              cpu: 50m
+              memory: 256Mi
+          volumeMounts:
+            - name: config
+              mountPath: "/opt/apps/edifact-service/.env"
+              subPath: config
+            - name: server-ca
+              mountPath: /certs/server-ca.pem
+              subPath: server-ca.pem
+            - name: client-cert
+              mountPath: /certs/client-cert.pem
+              subPath: client-cert.pem
+            - name: client-key
+              mountPath: /certs/client-key.pem
+              subPath: client-key.pem
+      
+      volumes:
+        - name: config
+          secret:
+            secretName: edifact-service
+        - name: server-ca
+          secret:
+            secretName: cancellation-service
+            items:
+              - key: server-ca.pem
+                path: server-ca.pem
+        - name: client-cert
+          secret:
+            secretName: cancellation-service
+            items:
+              - key: client-cert.pem
+                path: client-cert.pem
+        - name: client-key
+          secret:
+            secretName: cancellation-service
+            items:
+              - key: client-key.pem
+                path: client-key.pem      
+      nodeSelector:
+        node_pool: esb
+---
+# Source: template-service/templates/cronjobs.yaml
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: edifact-parse-edi-message
+  namespace: order-processing-test-3
+  labels:
+    domain: order-processing
+    app: edifact-parse-edi-message
+spec:
+  concurrencyPolicy: Forbid
+  schedule: "*/5 * * * *"
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 1
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+            - name: edifact-parse-edi-message
+              image: edifact-service-cron
+              command:
+                - php
+                - artisan
+                - parse:edi-provider-messages
+              imagePullPolicy: Always
+              env:
+                - name: LOGFORMAT
+                  value: "json"
+              resources:
+                requests:
+                  cpu: 50m
+                  memory: 256Mi
+              volumeMounts:
+                - name: config
+                  mountPath: "/opt/apps/edifact-service/.env"
+                  subPath: config
+                - name: server-ca
+                  mountPath: /certs/server-ca.pem
+                  subPath: server-ca.pem
+                - name: client-cert
+                  mountPath: /certs/client-cert.pem
+                  subPath: client-cert.pem
+                - name: client-key
+                  mountPath: /certs/client-key.pem
+                  subPath: client-key.pem
+          restartPolicy: OnFailure
+          volumes:
+            - name: config
+              secret:
+                secretName: edifact-service
+            - name: server-ca
+              secret:
+                secretName: cancellation-service
+                items:
+                  - key: server-ca.pem
+                    path: server-ca.pem
+            - name: client-cert
+              secret:
+                secretName: cancellation-service
+                items:
+                  - key: client-cert.pem
+                    path: client-cert.pem
+            - name: client-key
+              secret:
+                secretName: cancellation-service
+                items:
+                  - key: client-key.pem
+                    path: client-key.pem
+---
+# Source: template-service/templates/cronjobs.yaml
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: edifact-parse-esb-message
+  namespace: order-processing-test-3
+  labels:
+    domain: order-processing
+    app: edifact-parse-esb-message
+spec:
+  concurrencyPolicy: Forbid
+  schedule: "*/5 * * * *"
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 1
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+            - name: edifact-parse-esb-message
+              image: edifact-service-cron
+              command:
+                - php
+                - artisan
+                - parse:esb-messages
+              imagePullPolicy: Always
+              env:
+                - name: LOGFORMAT
+                  value: "json"
+              resources:
+                requests:
+                  cpu: 50m
+                  memory: 256Mi
+              volumeMounts:
+                - name: config
+                  mountPath: "/opt/apps/edifact-service/.env"
+                  subPath: config
+                - name: server-ca
+                  mountPath: /certs/server-ca.pem
+                  subPath: server-ca.pem
+                - name: client-cert
+                  mountPath: /certs/client-cert.pem
+                  subPath: client-cert.pem
+                - name: client-key
+                  mountPath: /certs/client-key.pem
+                  subPath: client-key.pem
+          restartPolicy: OnFailure
+          volumes:
+            - name: config
+              secret:
+                secretName: edifact-service
+            - name: server-ca
+              secret:
+                secretName: cancellation-service
+                items:
+                  - key: server-ca.pem
+                    path: server-ca.pem
+            - name: client-cert
+              secret:
+                secretName: cancellation-service
+                items:
+                  - key: client-cert.pem
+                    path: client-cert.pem
+            - name: client-key
+              secret:
+                secretName: cancellation-service
+                items:
+                  - key: client-key.pem
+                    path: client-key.pem
+---
+# Source: template-service/templates/cronjobs.yaml
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: edifact-send-message-edi
+  namespace: order-processing-test-3
+  labels:
+    domain: order-processing
+    app: edifact-send-message-edi
+spec:
+  concurrencyPolicy: Forbid
+  schedule: "*/8 * * * *"
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 1
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+            - name: edifact-send-message-edi
+              image: edifact-service-cron
+              command:
+                - php
+                - artisan
+                - send:messages-to-edi-provider
+              imagePullPolicy: Always
+              env:
+                - name: LOGFORMAT
+                  value: "json"
+              resources:
+                requests:
+                  cpu: 50m
+                  memory: 256Mi
+              volumeMounts:
+                - name: config
+                  mountPath: "/opt/apps/edifact-service/.env"
+                  subPath: config
+                - name: server-ca
+                  mountPath: /certs/server-ca.pem
+                  subPath: server-ca.pem
+                - name: client-cert
+                  mountPath: /certs/client-cert.pem
+                  subPath: client-cert.pem
+                - name: client-key
+                  mountPath: /certs/client-key.pem
+                  subPath: client-key.pem
+          restartPolicy: OnFailure
+          volumes:
+            - name: config
+              secret:
+                secretName: edifact-service
+            - name: server-ca
+              secret:
+                secretName: cancellation-service
+                items:
+                  - key: server-ca.pem
+                    path: server-ca.pem
+            - name: client-cert
+              secret:
+                secretName: cancellation-service
+                items:
+                  - key: client-cert.pem
+                    path: client-cert.pem
+            - name: client-key
+              secret:
+                secretName: cancellation-service
+                items:
+                  - key: client-key.pem
+                    path: client-key.pem
+---
+# Source: template-service/templates/cronjobs.yaml
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: edifact-send-order-esb
+  namespace: order-processing-test-3
+  labels:
+    domain: order-processing
+    app: edifact-send-order-esb
+spec:
+  concurrencyPolicy: Forbid
+  schedule: "*/8 * * * *"
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 1
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+            - name: edifact-send-order-esb
+              image: edifact-service-cron
+              command:
+                - php
+                - artisan
+                - send:orders-to-esb
+              imagePullPolicy: Always
+              env:
+                - name: LOGFORMAT
+                  value: "json"
+              resources:
+                requests:
+                  cpu: 50m
+                  memory: 256Mi
+              volumeMounts:
+                - name: config
+                  mountPath: "/opt/apps/edifact-service/.env"
+                  subPath: config
+                - name: server-ca
+                  mountPath: /certs/server-ca.pem
+                  subPath: server-ca.pem
+                - name: client-cert
+                  mountPath: /certs/client-cert.pem
+                  subPath: client-cert.pem
+                - name: client-key
+                  mountPath: /certs/client-key.pem
+                  subPath: client-key.pem
+          restartPolicy: OnFailure
+          volumes:
+            - name: config
+              secret:
+                secretName: edifact-service
+            - name: server-ca
+              secret:
+                secretName: cancellation-service
+                items:
+                  - key: server-ca.pem
+                    path: server-ca.pem
+            - name: client-cert
+              secret:
+                secretName: cancellation-service
+                items:
+                  - key: client-cert.pem
+                    path: client-cert.pem
+            - name: client-key
+              secret:
+                secretName: cancellation-service
+                items:
+                  - key: client-key.pem
+                    path: client-key.pem
+---
+# Source: template-service/templates/external-secret.yaml
+apiVersion: external-secrets.io/v1beta1
+kind: ExternalSecret
+metadata:
+  name: edifact-service-eso
+  namespace: order-processing-test-3
+spec:
+  refreshInterval: 10m
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: op-secretstore
+  target:
+    name: edifact-service
+    creationPolicy: Owner
+  data:
+    - secretKey: config
+      remoteRef:
+        key: edifact-service-test-3-config
+---
+# Source: template-service/templates/ingress.yaml
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: edifact-service-https
+  namespace: order-processing-test-3
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - kind: Rule
+      match: Host(`op-esb-test-3.vidaxl.org`) && PathPrefix(`/edifact-service`)
+      middlewares:
+        - name: edifact-service-redirect
+        - name: edifact-service-rewrite
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: edifact-service
+          passHostHeader: true
+          port: 80
+  tls:
+    secretName: op-services-cert
+    options:
+      name: tls13
+---
+# Source: template-service/templates/ingress.yaml
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: edifact-service-redirect
+  namespace: order-processing-test-3
+spec:
+  redirectRegex:
+    permanent: true
+    regex: https://op-esb-test-3.vidaxl.org/edifact-service$
+    replacement: https://op-esb-test-3.vidaxl.org/edifact-service/
+---
+# Source: template-service/templates/ingress.yaml
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: edifact-service-rewrite
+  namespace: order-processing-test-3
+spec:
+  replacePathRegex:
+    regex: ^/edifact-service/(.*)
+    replacement: /$1
