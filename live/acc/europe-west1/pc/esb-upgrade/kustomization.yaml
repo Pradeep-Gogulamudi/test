@@ -33,8 +33,8 @@ commonLabels:
   region: europe-west1
 images:
 - name: esb
-  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/pc-esb
-  newTag: php-upgrade-8
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/esb
+  newTag: 20250919.1-6498cae3be3901c6ae8b95c36e0d66a32561530f
 - name: gce-proxy
   newName: gcr.io/cloudsql-docker/gce-proxy
   newTag: 1.33.2
