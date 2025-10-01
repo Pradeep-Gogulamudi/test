@@ -43,7 +43,7 @@ commonLabels:
 images:
 - name: cms
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/cms
-  newTag: 20250910.1-debf879f7a42499a93c38ad757e27481681cfa61
+  newTag: 20251001.2-40aa003672d0266273c346e23e3cfe8a16e2b62a
 - name: cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/cms
   newTag: dev-12
