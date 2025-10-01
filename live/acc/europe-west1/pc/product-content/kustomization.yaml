@@ -98,7 +98,7 @@ images:
   newTag: dev-7
 - name: product-catalog-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-catalog-service
-  newTag: dev-40
+  newTag: 20251001.1-4ce7ab680cff312a4e0e95aead4eb4b32960c9a4
 - name: product-categories-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-categories-service
   newTag: dev-8
