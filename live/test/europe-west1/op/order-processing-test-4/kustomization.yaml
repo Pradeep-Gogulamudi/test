@@ -31,6 +31,15 @@ commonLabels:
   region: europe-west1
 
 images:
+- name: edifact-service-cron
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/edifact-service-cron
+  newTag: test-deploy-5387
+- name: edifact-service-fpm
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/edifact-service-fpm
+  newTag: test-deploy-5387
+- name: edifact-service-web
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/edifact-service-web
+  newTag: test-deploy-5387
 - name: esb
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb
   newTag: OP-6031-deploy-5331
