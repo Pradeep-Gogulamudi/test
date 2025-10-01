@@ -12,10 +12,10 @@ commonLabels:
 images:
 - name: order-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/order-service-cron
-  newTag: 20251001.1-2293869ddab182c6ff928f1f7c9c51a3ef7e0d41
+  newTag: 20251001.2-74932ab1645bf01c079355be0f085cca6c195048
 - name: order-service-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/order-service-fpm
-  newTag: 20251001.1-2293869ddab182c6ff928f1f7c9c51a3ef7e0d41
+  newTag: 20251001.2-74932ab1645bf01c079355be0f085cca6c195048
 - name: order-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/order-service-web
-  newTag: 20251001.1-2293869ddab182c6ff928f1f7c9c51a3ef7e0d41
+  newTag: 20251001.2-74932ab1645bf01c079355be0f085cca6c195048
