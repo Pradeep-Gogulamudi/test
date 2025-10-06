@@ -1,10 +1,10 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
+#- ingress.yaml
 resources:
 - svc.yaml
 - secret.yaml
-#- ingress.yaml
 - deployment.yaml
 
 
@@ -17,7 +17,7 @@ commonLabels:
 images:
 - name: caddy-invoice-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/caddy-invoice-service
-  newTag: a2f9d427e09ea44ce979b4440e8d3a26118f1536
+  newTag: test-20251006.1-b9675a70971bc8d324ba7c4ebd4158a7a3437577
 - name: php-invoice-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/php-invoice-service
-  newTag: a2f9d427e09ea44ce979b4440e8d3a26118f1536
+  newTag: test-20251006.1-b9675a70971bc8d324ba7c4ebd4158a7a3437577
