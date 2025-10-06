@@ -56,3 +56,6 @@ spec:
   commonName: pc-cerebro.vidaxl.org
   dnsNames:
     - pc-cerebro.vidaxl.org
+  privateKey:
+    rotationPolicy: Never
+  revisionHistoryLimit: 3

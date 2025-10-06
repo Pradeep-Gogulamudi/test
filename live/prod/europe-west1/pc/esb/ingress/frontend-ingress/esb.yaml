@@ -149,3 +149,6 @@ spec:
   commonName: pc-esb.vidaxl.org
   dnsNames:
     - pc-esb.vidaxl.org
+  privateKey:
+    rotationPolicy: Never
+  revisionHistoryLimit: 3

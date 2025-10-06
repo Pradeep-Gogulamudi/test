@@ -329,3 +329,6 @@ spec:
     - product-offers-service.vidaxl.org
     - product-parent-service.vidaxl.org
     - product-stocks-service.vidaxl.org
+  privateKey:
+    rotationPolicy: Never
+  revisionHistoryLimit: 3

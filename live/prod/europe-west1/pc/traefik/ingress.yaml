@@ -33,3 +33,6 @@ spec:
   commonName: traefik-pc.vidaxl.beer
   dnsNames:
     - traefik-pc.vidaxl.beer
+  privateKey:
+    rotationPolicy: Never
+  revisionHistoryLimit: 3

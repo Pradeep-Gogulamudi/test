@@ -37,3 +37,6 @@ spec:
   commonName: cms.vidaxl.org
   dnsNames:
     - cms.vidaxl.org
+  privateKey:
+    rotationPolicy: Never
+  revisionHistoryLimit: 3

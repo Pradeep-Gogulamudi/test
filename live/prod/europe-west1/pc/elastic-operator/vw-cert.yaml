@@ -15,6 +15,9 @@ spec:
     - pc-elastic-es-http
     - pc-elastic-es-http.default.svc
     - pc-elastic-es-http.default.svc.cluster.local
+  privateKey:
+    rotationPolicy: Never
+  revisionHistoryLimit: 3
   issuerRef:
     kind: Issuer
     name: selfsigned-issuer

@@ -62,6 +62,9 @@ spec:
   commonName: pc-services-cts.vidaxl.org
   dnsNames:
     - pc-services-cts.vidaxl.org
+  privateKey:
+    rotationPolicy: Never
+  revisionHistoryLimit: 3
 ---
 apiVersion: traefik.io/v1alpha1
 kind: Middleware
