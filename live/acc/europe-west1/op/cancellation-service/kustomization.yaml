@@ -14,10 +14,10 @@ commonLabels:
 images:
 - name: cancellation-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/cancellation-service-cron
-  newTag: 20250930.1-587f85a5a6cfae4f0f14ddba30467b9178c78f5a
+  newTag: 20251006.1-beb5021a72a6b022195ace8e664d3c27dd1dac72
 - name: cancellation-service-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/cancellation-service-fpm
-  newTag: 20250930.1-587f85a5a6cfae4f0f14ddba30467b9178c78f5a
+  newTag: 20251006.1-beb5021a72a6b022195ace8e664d3c27dd1dac72
 - name: cancellation-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/cancellation-service-web
-  newTag: 20250930.1-587f85a5a6cfae4f0f14ddba30467b9178c78f5a
+  newTag: 20251006.1-beb5021a72a6b022195ace8e664d3c27dd1dac72
