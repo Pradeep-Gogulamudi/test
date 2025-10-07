@@ -1,0 +1,48 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+#- ingress
+resources:
+- ../../../../../modules/order-processing-test-1
+- ingress
+- config
+- cron
+- connector
+- listener
+- transformer
+- secrets
+- esb-gui
+- invoice-service
+
+patches:
+- path: patches/sa-patch.yaml
+  target:
+    kind: ServiceAccount
+    name: order-processing-test-1
+- path: patches/esb.yaml
+  target:
+    kind: Deployment
+    name: esb
+
+commonLabels:
+  domain: order-processing
+  env: test
+  region: europe-west1
+
+images:
+- name: esb
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb
+  newTag: OP-5228-5077
+- name: filebeat
+  newName: docker.elastic.co/beats/filebeat
+  newTag: 7.14.0
+- name: gce-proxy
+  newName: gcr.io/cloudsql-docker/gce-proxy
+  newTag: 1.33.2
+commonAnnotations:
+  azure.deployment/branch: azure-pipelines-evironment-view
+  azure.deployment/build-id: "3532"
+  azure.deployment/commit: b8ef5fdb229446fb73b83232ca300709035a2f36
+  azure.deployment/mode: full-build
+  azure.deployment/timestamp: 20250903-202113
+  azure.deployment/triggered-by: Lazar Boskovic

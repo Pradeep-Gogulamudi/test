@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: env-cm
+  namespace: order-processing-test-1
+  labels:
+    app: order-processing
+data:
+  NODE_ENV: test-1
+  CONFIG: test-1

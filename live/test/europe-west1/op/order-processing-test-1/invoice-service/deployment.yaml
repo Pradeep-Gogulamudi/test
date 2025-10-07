@@ -1,0 +1,80 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: invoice-service
+  namespace: order-processing-test-1
+  labels: &Labels
+    app: invoice-service
+    domain: order-processing
+    tags.datadoghq.com/service: "invoice-service"
+spec:
+  replicas: 1
+  selector:
+    matchLabels: *Labels
+  template:
+    metadata:
+      labels: *Labels
+    spec:
+      serviceAccountName: order-processing-test-1
+      containers:
+        - name: php-invoice-service
+          image: php-invoice-service
+          imagePullPolicy: IfNotPresent
+          resources:
+            requests:
+              cpu: 50m
+              memory: 256Mi
+            limits:
+              cpu: 2
+              memory: 2Gi
+          livenessProbe:
+            exec:
+              command:
+                - echo
+                - test
+            initialDelaySeconds: 30
+            periodSeconds: 30
+            timeoutSeconds: 5
+          ports:
+            - containerPort: 80
+          readinessProbe:
+            exec:
+              command:
+                - echo
+                - test
+            initialDelaySeconds: 15
+            periodSeconds: 30
+            timeoutSeconds: 5
+          volumeMounts:
+            - name: config
+              mountPath: "/srv/app/.env"
+              subPath: test.php
+            - mountPath: /var/run/php
+              name: php-socket
+        - name: caddy-invoice-service
+          image: caddy-invoice-service
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 80
+          resources:
+            requests:
+              cpu: 150m
+              memory: 256Mi
+            limits:
+              cpu: 0.5
+              memory: 1Gi
+          volumeMounts:
+            - mountPath: /var/run/php
+              name: php-socket
+      volumes:
+        - name: config
+          secret:
+            secretName: invoice-service
+            items:
+              - key: test.php
+                path: test.php
+        - name: php-socket
+          emptyDir: {}
+      nodeSelector:
+        node_pool: esb
+

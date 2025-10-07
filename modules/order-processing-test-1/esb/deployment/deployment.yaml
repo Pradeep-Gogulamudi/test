@@ -2,7 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: esb
-  namespace: order-processing-test
+  namespace: order-processing-test-1
   labels: &Labels
     app: esb
     domain: order-processing
@@ -14,7 +14,7 @@ spec:
     metadata:
       labels: *Labels
     spec:
-      serviceAccountName: order-processing-test
+      serviceAccountName: order-processing-test-1
       containers:
         - name: cloudsql-proxy
           image: gce-proxy

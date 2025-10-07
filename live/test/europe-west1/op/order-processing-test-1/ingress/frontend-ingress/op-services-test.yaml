@@ -1,0 +1,54 @@
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: esb-connector-https
+  namespace: order-processing-test-1
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - kind: Rule
+      match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/esb/connector`)
+      middlewares:
+        - name: esb-test-rewrite
+        - name: ipwhitelist
+          namespace: default
+      namespace: order-processing-test-1
+      services:
+        - name: esb-connector
+          passHostHeader: true
+          port: 80
+  tls:
+    secretName: op-services-cert
+    options:
+      name: tls13
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: esb-connector-http
+  namespace: order-processing-test-1
+spec:
+  entryPoints:
+    - web
+  routes:
+    - kind: Rule
+      match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/esb/connector`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: esb-connector
+          passHostHeader: true
+          port: 80
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: esb-test-rewrite
+  namespace: order-processing-test-1
+spec:
+  replacePathRegex:
+    regex: ^/esb/connector/(.*)
+    replacement: /$1

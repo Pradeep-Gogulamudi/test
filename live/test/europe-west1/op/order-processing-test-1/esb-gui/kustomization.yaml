@@ -1,0 +1,28 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+- ../../../../../../modules/order-processing-test-1/esb-gui
+- cm.yaml
+- secret.yaml
+- ingress.yaml
+
+
+commonLabels:
+  app: esb-gui
+  domain: order-processing
+  env: test
+  region: europe-west1
+
+
+patches:
+- path: patch/deployment.yaml
+  target:
+    kind: Deployment
+    name: esb-gui
+
+
+images:
+- name: esb-gui
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-gui
+  newTag: OP-5434-20250821.4-3fece6997d60542afe3ca08f6879a4d01297079c

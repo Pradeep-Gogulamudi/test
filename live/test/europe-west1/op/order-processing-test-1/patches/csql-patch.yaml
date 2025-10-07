@@ -1,0 +1,13 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: not-important
+spec:
+  template:
+    spec:
+      containers:
+        - name: cloudsql-proxy
+          envFrom:
+            - secretRef:
+                name: csql
+                key: CLOUDSQL_PROXY_CONN_ST

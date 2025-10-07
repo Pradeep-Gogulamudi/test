@@ -2,7 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: esb-gui
-  namespace: order-processing-test
+  namespace: order-processing-test-1
   labels: &Labels
     app: esb-gui
     domain: order-processing

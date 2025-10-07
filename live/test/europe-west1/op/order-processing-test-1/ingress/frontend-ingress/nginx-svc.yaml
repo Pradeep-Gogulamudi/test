@@ -1,0 +1,70 @@
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: nginx-http
+  namespace: order-processing
+spec:
+  entryPoints:
+    - web
+  routes:
+    - kind: Rule
+      match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/`)
+      middlewares:
+        - name: https-only
+          namespace: default
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: nginx-svc
+          passHostHeader: true
+          port: 80
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: nginx
+  namespace: order-processing
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - kind: Rule
+      match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: nginx-svc
+          passHostHeader: true
+          port: 80
+    - kind: Rule
+      match: Host(`op-services-test.vidaxl.org`) && PathPrefix (`/v1`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: nginx-service
+          passHostHeader: true
+          port: 80
+  tls:
+    secretName: nginx-ingress
+    options:
+      name: tls13
+---
+# Certificates for svc
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: nginxingress
+  namespace: order-processing
+spec:
+  secretName: nginx-ingress
+  issuerRef:
+    name: letsencrypt-prod
+    kind: ClusterIssuer
+  commonName: op-services-test.vidaxl.org
+  dnsNames:
+    - op-services-test.vidaxl.org
+  privateKey:
+    rotationPolicy: Never
+  revisionHistoryLimit: 3
