@@ -192,6 +192,10 @@ patches:
   target:
     kind: Deployment
     name: cs-banner-management-portal
+- path: patches/zendesk-retention-service-script.yaml
+  target:
+    kind: Deployment
+    name: zendesk-retention-service-script
 
 commonLabels:
   domain: customer-svc
