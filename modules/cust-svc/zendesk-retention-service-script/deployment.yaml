@@ -19,7 +19,7 @@ spec:
     spec:
       serviceAccountName: customer-svc
       containers:
-      - image: zendesk-retention-service-script
+      - image: zendesk-retention-service
         name: zendesk-retention-service-script
         resources:
           requests:
