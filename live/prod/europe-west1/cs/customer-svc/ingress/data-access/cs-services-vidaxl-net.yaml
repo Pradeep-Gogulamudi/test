@@ -1466,3 +1466,13 @@ spec:
     secretName: zendesk-retention-service-script-net-cert
     options:
       name: tls13
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: zendesk-retention-service-script-net-rewrite
+  namespace: customer-svc
+spec:
+  replacePathRegex:
+    regex: ^/zendesk-retention-service-script/(.*)
+    replacement: /$1
