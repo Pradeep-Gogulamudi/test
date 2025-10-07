@@ -3,6 +3,8 @@ kind: Kustomization
 
 #- ingress
 resources:
+- gln-service-helm.yaml
+- edifact-service-helm.yaml
 - ../../../../../modules/order-processing-test-1
 - ingress
 - config
