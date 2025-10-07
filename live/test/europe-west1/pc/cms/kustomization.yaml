@@ -49,7 +49,7 @@ images:
   newTag: dev-12
 - name: drupal
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/drupal
-  newTag: 20251007.1-981d3f380e29fb520ea664a71732984ed87e42fa
+  newTag: 20251007.2-eeea8e6d783abad450a461422d152367564bf1de
 - name: gce-proxy
   newName: gcr.io/cloudsql-docker/gce-proxy
   newTag: 1.33.7
