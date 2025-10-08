@@ -11,6 +11,9 @@ metadata:
   name: op-elastic-es-cert
 spec:
   isCA: true
+  privateKey:
+    rotationPolicy: Never
+  revisionHistoryLimit: 3
   dnsNames:
     - op-elastic-es-http
     - op-elastic-es-http.default.svc

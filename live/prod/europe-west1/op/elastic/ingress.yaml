@@ -57,6 +57,9 @@ spec:
   commonName: op-services.vidaxl.org
   dnsNames:
     - op-services.vidaxl.org
+  privateKey:
+    rotationPolicy: Never
+  revisionHistoryLimit: 3
 ---
 apiVersion: traefik.io/v1alpha1
 kind: Middleware

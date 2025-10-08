@@ -66,3 +66,6 @@ spec:
   commonName: op-services-acc.vidaxl.org
   dnsNames:
     - op-services-acc.vidaxl.org
+  privateKey:
+    rotationPolicy: Never
+  revisionHistoryLimit: 3

@@ -33,3 +33,6 @@ spec:
   commonName: comm-op-prod.vidaxl.beer
   dnsNames:
     - comm-op-prod.vidaxl.beer
+  privateKey:
+    rotationPolicy: Never
+  revisionHistoryLimit: 3 # Keeps 3 versions of the cert
