@@ -39,7 +39,7 @@ spec:
           value: cod-aftership-service
     esb-1:
       # namespace to listen events within
-      namespace: order-processing-test
+      namespace: order-processing-test-1
       # resource group
       group: ""
       # resource version
@@ -339,7 +339,7 @@ spec:
           value: cancellation-service
     esb-gui-1:
       # namespace to listen events within
-      namespace: order-processing-test
+      namespace: order-processing-test-1
       # resource group
       group: ""
       # resource version
