@@ -12,6 +12,9 @@ spec:
   commonName: customer-services.vidaxl.org
   dnsNames:
     - customer-services.vidaxl.org
+  privateKey:
+    rotationPolicy: Never
+  revisionHistoryLimit: 3
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
