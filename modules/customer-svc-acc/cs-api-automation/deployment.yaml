@@ -16,7 +16,7 @@ spec:
       - name: results
         emptyDir: {}
       initContainers:
-      - name: cypress
+      - name: cypress-tests
         image: cs-api-automation
         volumeMounts:
         - name: results
@@ -27,33 +27,21 @@ spec:
           value: /root/.cache/Cypress
         - name: NODE_ENV
           value: development
-        - name: AUTH_API_COREA_SERVICE_API_KEY_ACC
-          value: "emVuZGVzazo5YTZCWUxFdnAyOmNzLWNvcmVhLXNlcnZpY2U6dGVzdA=="
-        command: [ "sh", "-c", "npm run test-corea-service --detectOpenHandles && chmod 644 /app/results/test-report.html" ]
+        command:
+        - "sh"
+        - "-c"
+        - |
+          npm run test || true
+          chmod 644 /app/results/test-report.html || true
+          exit 0
         resources:
           requests:
-            cpu: "500m"
-            memory: "200Mi"
+            cpu: "150m"
+            memory: "500Mi"
           limits:
-            cpu: "1000m"
-            memory: "350Mi"
+            cpu: "2500m"
+            memory: "1500Mi"
       containers:
-      # - name: cypress
-      #   image: cs-api-automation
-      #   volumeMounts:
-      #   - name: results
-      #     mountPath: /app/results
-      #   workingDir: /app
-      #   env:
-      #   - name: CYPRESS_CACHE_FOLDER
-      #     value: /root/.cache/Cypress
-      #   - name: NODE_ENV
-      #     value: development
-      #   command: [ "sh", "-c", "npm run test-corea-service --detectOpenHandles && chmod 644 /app/results/test-report.html" ]
-      #   resources:
-      #     requests:
-      #       cpu: "1500m"
-      #       memory: "350Mi"
       - name: nginx
         image: nginx:alpine
         volumeMounts:
@@ -61,6 +49,13 @@ spec:
           mountPath: /usr/share/nginx/html
         ports:
         - containerPort: 80
+        resources:
+          requests:
+            cpu: "100m"
+            memory: "64Mi"
+          limits:
+            cpu: "200m"
+            memory: "128Mi"
       nodeSelector:
         domain: customer-svc
       tolerations:
