@@ -27,7 +27,7 @@ resources:
 - cs-tracking-api-service
 - cs-documents-search-service
 - cs-documents-service
-# - cs-api-automation
+- cs-api-automation
 - cs-firestore-db-service
 - cs-elastic
 - cs-convo-service
@@ -62,4 +62,5 @@ resources:
 - cs-ai
 - cs-ai-anonymizer
 - cs-ai-analyzer
+
 # - grafana-cs
