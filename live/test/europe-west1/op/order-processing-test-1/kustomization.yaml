@@ -32,15 +32,6 @@ commonLabels:
   region: europe-west1
 
 images:
-- name: esb
-  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb
-  newTag: OP-5228-5077
-- name: filebeat
-  newName: docker.elastic.co/beats/filebeat
-  newTag: 7.14.0
-- name: gce-proxy
-  newName: gcr.io/cloudsql-docker/gce-proxy
-  newTag: 1.33.2
 - name: edifact-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/edifact-service
   newTag: test-2
@@ -53,6 +44,15 @@ images:
 - name: edifact-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/edifact-service-web
   newTag: test-deploy-5360
+- name: esb
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb
+  newTag: OP-6013-5750
+- name: filebeat
+  newName: docker.elastic.co/beats/filebeat
+  newTag: 7.14.0
+- name: gce-proxy
+  newName: gcr.io/cloudsql-docker/gce-proxy
+  newTag: 1.33.2
 - name: gln-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/gln-service-cron
   newTag: test-5363
