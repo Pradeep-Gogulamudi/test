@@ -14,10 +14,10 @@ commonLabels:
 images:
 - name: process-management-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/process-management-service-cron
-  newTag: 20251003.1-b55d84ccc4b4eac165c42f769066909b2a939b66
+  newTag: 20251008.1-207e41b8e1a34683cbaad8b100730f81b9cc4df3
 - name: process-management-service-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/process-management-service-fpm
-  newTag: 20251003.1-b55d84ccc4b4eac165c42f769066909b2a939b66
+  newTag: 20251008.1-207e41b8e1a34683cbaad8b100730f81b9cc4df3
 - name: process-management-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/process-management-service-web
-  newTag: 20251003.1-b55d84ccc4b4eac165c42f769066909b2a939b66
+  newTag: 20251008.1-207e41b8e1a34683cbaad8b100730f81b9cc4df3
