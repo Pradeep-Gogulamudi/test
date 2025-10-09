@@ -6,6 +6,7 @@ metadata:
 spec:
   accessModes:
   - ReadWriteMany # Multiple pods can read/write
+  storageClassName: standard-rwx # GKE Filestore storage class
   resources:
     requests:
       storage: 1Gi
