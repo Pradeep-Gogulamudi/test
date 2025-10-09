@@ -13,6 +13,8 @@
 ## @param global.redis.password Global Redis&reg; password (overrides `auth.password`)
 ##
 global:
+  security:
+    allowInsecureImages: true
   imageRegistry: ""
   ## E.g.
   ## imagePullSecrets:
@@ -99,8 +101,8 @@ diagnosticMode:
 ##
 image:
   registry: docker.io
-  repository: bitnami/redis
-  tag: latest
+  repository: bitnamilegacy/redis
+  tag: 7.2.4-debian-12-r9
   digest: ""
   ## Specify a imagePullPolicy
   ## Defaults to 'Always' if image tag is 'latest', else set to 'IfNotPresent'
