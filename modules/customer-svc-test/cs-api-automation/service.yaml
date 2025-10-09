@@ -2,15 +2,15 @@ apiVersion: v1
 kind: Service
 metadata:
   labels:
-    app: cs-api-automation
+    app: cs-api-automation-nginx
     domain: customer-svc
-  name: cs-api-automation
+  name: cs-api-automation-nginx
   namespace: customer-svc
 spec:
   ports:
   - port: 80
     targetPort: 80
   selector:
-    app: cs-api-automation
+    app: cs-api-automation-nginx
     domain: customer-svc
   type: NodePort

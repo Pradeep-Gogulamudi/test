@@ -1,0 +1,12 @@
+# PersistentVolumeClaim to share results between CronJob and Nginx
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: test-results-pvc
+spec:
+  accessModes:
+  - ReadWriteMany # Multiple pods can read/write
+  resources:
+    requests:
+      storage: 1Gi
+  # storageClassName: your-storage-class  # Uncomment and set if needed
