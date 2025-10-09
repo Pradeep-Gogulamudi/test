@@ -101,7 +101,7 @@ diagnosticMode:
 ##
 image:
   registry: docker.io
-  repository: bitnamilegacy/redis
+  repository: "bitnamilegacy/redis"
   tag: 7.2.4-debian-12-r9
   digest: ""
   ## Specify a imagePullPolicy
@@ -1120,7 +1120,7 @@ sentinel:
   ##
   image:
     registry: docker.io
-    repository: bitnamilegacy/redis-sentinel
+    repository: "bitnamilegacy/redis-sentinel"
     tag: 7.2.4-debian-12-r7
     digest: ""
     ## Specify a imagePullPolicy
@@ -1618,7 +1618,7 @@ metrics:
   ##
   image:
     registry: docker.io
-    repository: bitnamilegacy/redis-exporter
+    repository: "bitnamilegacy/redis-exporter"
     tag: 1.58.0-debian-12-r4
     digest: ""
     pullPolicy: IfNotPresent
@@ -1990,7 +1990,7 @@ volumePermissions:
   ##
   image:
     registry: docker.io
-    repository: bitnamilegacy/os-shell
+    repository: "bitnamilegacy/os-shell"
     tag: 12-debian-12-r16
     digest: ""
     pullPolicy: IfNotPresent
@@ -2046,7 +2046,7 @@ kubectl:
   ##
   image:
     registry: docker.io
-    repository: bitnamilegacy/kubectl
+    repository: "bitnamilegacy/kubectl"
     tag: 1.29.2-debian-12-r3
     digest: ""
     ## Specify a imagePullPolicy
@@ -2092,7 +2092,7 @@ sysctl:
   ##
   image:
     registry: docker.io
-    repository: bitnamilegacy/os-shell
+    repository: "bitnamilegacy/os-shell"
     tag: 12-debian-12-r16
     digest: ""
     pullPolicy: IfNotPresent
