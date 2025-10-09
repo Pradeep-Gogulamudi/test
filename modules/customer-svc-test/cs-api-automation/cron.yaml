@@ -72,10 +72,10 @@ spec:
               limits:
                 cpu: "2500m"
                 memory: "1500Mi"
-          nodeSelector:
-            domain: customer-svc
-          tolerations:
-          - key: "customer-svc"
-            operator: "Equal"
-            value: "true"
-            effect: "NoSchedule"
+          # nodeSelector:
+          #   domain: customer-svc
+          # tolerations:
+          # - key: "customer-svc"
+          #   operator: "Equal"
+          #   value: "true"
+          #   effect: "NoSchedule"
