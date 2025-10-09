@@ -74,8 +74,8 @@ spec:
                 memory: "1500Mi"
           nodeSelector:
             domain: customer-svc
-          # tolerations:
-          # - key: "customer-svc"
-          #   operator: "Equal"
-          #   value: "true"
-          #   effect: "NoSchedule"
+          tolerations:
+          - key: "customer-svc"
+            operator: "Equal"
+            value: "true"
+            effect: "NoSchedule"
