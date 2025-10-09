@@ -13,7 +13,7 @@ spec:
       template:
         metadata:
           labels:
-            app: my-api-automation
+            app: cs-api-automation
         spec:
           restartPolicy: Never
           volumes:
@@ -22,7 +22,7 @@ spec:
               claimName: test-results-pvc
           containers:
           - name: test-runner
-            image: my-api-automation
+            image: cs-api-automation
             volumeMounts:
             - name: results
               mountPath: /app/results
