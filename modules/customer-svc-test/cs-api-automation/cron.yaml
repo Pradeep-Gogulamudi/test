@@ -1,0 +1,81 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: cs-api-automation
+spec:
+  schedule: "0 2 * * *" # Every day at 2 AM UTC (adjust as needed)
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  concurrencyPolicy: Replace # Cancel old job if still running when new one starts
+  jobTemplate:
+    spec:
+      backoffLimit: 0 # Don't retry on failure
+      template:
+        metadata:
+          labels:
+            app: my-api-automation
+        spec:
+          restartPolicy: Never
+          volumes:
+          - name: results
+            persistentVolumeClaim:
+              claimName: test-results-pvc
+          containers:
+          - name: test-runner
+            image: my-api-automation
+            volumeMounts:
+            - name: results
+              mountPath: /app/results
+            workingDir: /app
+            env:
+            - name: CYPRESS_CACHE_FOLDER
+              value: /root/.cache/Cypress
+            - name: NODE_ENV
+              value: development
+            # Add your API key here
+            # - name: API_KEY
+            #   valueFrom:
+            #     secretKeyRef:
+            #       name: api-secrets
+            #       key: api-key
+            # Or hardcode for testing:
+            # - name: API_KEY
+            #   value: "your-api-key-here"
+            command:
+            - "sh"
+            - "-c"
+            - |
+              echo "Starting tests at $(date)"
+              npm run test || true
+
+              # Add timestamp to report
+              TIMESTAMP=$(date +"%Y-%m-%d_%H-%M-%S")
+
+              # Save current report with timestamp
+              if [ -f /app/results/test-report.html ]; then
+                cp /app/results/test-report.html /app/results/test-report-${TIMESTAMP}.html
+                chmod 644 /app/results/test-report-${TIMESTAMP}.html
+              fi
+
+              # Ensure main report is accessible
+              chmod 644 /app/results/test-report.html || true
+
+              # Keep only last 7 days of reports
+              find /app/results -name "test-report-*.html" -mtime +7 -delete || true
+
+              echo "Tests completed at $(date)"
+              exit 0
+            resources:
+              requests:
+                cpu: "1500m"
+                memory: "500Mi"
+              limits:
+                cpu: "2500m"
+                memory: "1500Mi"
+          nodeSelector:
+            domain: customer-svc
+          tolerations:
+          - key: "customer-svc"
+            operator: "Equal"
+            value: "true"
+            effect: "NoSchedule"
