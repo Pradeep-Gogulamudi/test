@@ -3,6 +3,12 @@ kind: CronJob
 metadata:
   name: db-sync-daily
   namespace: customer-svc
+  labels:
+    tags.datadoghq.com/env: acc
+    tags.datadoghq.com/service: db-sync-daily
+    tags.datadoghq.com/version: 1.0.0
+  annotations:
+    ad.datadoghq.com/db-sync-daily.logs: '[{"source":"js", "service":"db-sync-daily", "tags":["service: db-sync-daily", "domain_name:customer_service", "env: acc"]}]'
 spec:
   schedule: "0 8 * * *"
   jobTemplate:
@@ -20,6 +26,22 @@ spec:
                 configMapKeyRef:
                   name: env-cm
                   key: NODE_ENV
+            - name: DD_ENV
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.labels['tags.datadoghq.com/env']
+            - name: DD_SERVICE
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.labels['tags.datadoghq.com/service']
+            - name: DD_VERSION
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.labels['tags.datadoghq.com/version']
+            - name: DD_AGENT_HOST
+              valueFrom:
+                fieldRef:
+                  fieldPath: status.hostIP
             imagePullPolicy: Always
             resources:
               requests:
