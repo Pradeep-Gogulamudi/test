@@ -13,6 +13,8 @@
 ## @param global.redis.password Global Redis&reg; password (overrides `auth.password`)
 ##
 global:
+  security:
+    allowInsecureImages: true
   imageRegistry: ""
   ## E.g.
   ## imagePullSecrets:
@@ -79,11 +81,11 @@ diagnosticMode:
   ## @param diagnosticMode.command Command to override all containers in the deployment
   ##
   command:
-    - sleep
+  - sleep
   ## @param diagnosticMode.args Args to override all containers in the deployment
   ##
   args:
-    - infinity
+  - infinity
 ## @section Redis&reg; Image parameters
 ##
 
@@ -99,7 +101,7 @@ diagnosticMode:
 ##
 image:
   registry: docker.io
-  repository: bitnami/redis
+  repository: "bitnamilegacy/redis"
   tag: 7.2.4-debian-12-r9
   digest: ""
   ## Specify a imagePullPolicy
@@ -181,8 +183,8 @@ master:
   ## ref: https://redis.io/topics/security#disabling-of-specific-commands
   ##
   disableCommands:
-    - FLUSHDB
-    - FLUSHALL
+  - FLUSHDB
+  - FLUSHALL
   ## @param master.command Override default container command (useful when using custom images)
   ##
   command: []
@@ -326,7 +328,7 @@ master:
     seccompProfile:
       type: RuntimeDefault
     capabilities:
-      drop: ["ALL"]
+      drop: [ "ALL" ]
   ## @param master.kind Use either Deployment, StatefulSet (default) or DaemonSet
   ## ref: https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/
   ##
@@ -412,7 +414,6 @@ master:
     operator: "Equal"
     value: "true"
     effect: "NoSchedule"
-
   ## @param master.topologySpreadConstraints Spread Constraints for Redis&reg; master pod assignment
   ## ref: https://kubernetes.io/docs/concepts/workloads/pods/pod-topology-spread-constraints/
   ## E.g.
@@ -501,7 +502,7 @@ master:
     ## @param master.persistence.accessModes Persistent Volume access modes
     ##
     accessModes:
-      - ReadWriteOnce
+    - ReadWriteOnce
     ## @param master.persistence.size Persistent Volume size
     ##
     size: 8Gi
@@ -641,8 +642,8 @@ replica:
   ## ref: https://redis.io/topics/security#disabling-of-specific-commands
   ##
   disableCommands:
-    - FLUSHDB
-    - FLUSHALL
+  - FLUSHDB
+  - FLUSHALL
   ## @param replica.command Override default container command (useful when using custom images)
   ##
   command: []
@@ -794,7 +795,7 @@ replica:
     seccompProfile:
       type: RuntimeDefault
     capabilities:
-      drop: ["ALL"]
+      drop: [ "ALL" ]
   ## @param replica.schedulerName Alternate scheduler for Redis&reg; replicas pods
   ## ref: https://kubernetes.io/docs/tasks/administer-cluster/configure-multiple-schedulers/
   ##
@@ -968,7 +969,7 @@ replica:
     ## @param replica.persistence.accessModes Persistent Volume access modes
     ##
     accessModes:
-      - ReadWriteOnce
+    - ReadWriteOnce
     ## @param replica.persistence.size Persistent Volume size
     ##
     size: 8Gi
@@ -1120,7 +1121,7 @@ sentinel:
   ##
   image:
     registry: docker.io
-    repository: bitnami/redis-sentinel
+    repository: "bitnamilegacy/redis-sentinel"
     tag: 7.2.4-debian-12-r7
     digest: ""
     ## Specify a imagePullPolicy
@@ -1278,7 +1279,7 @@ sentinel:
     ## @param sentinel.persistence.accessModes Persistent Volume access modes
     ##
     accessModes:
-      - ReadWriteOnce
+    - ReadWriteOnce
     ## @param sentinel.persistence.size Persistent Volume size
     ##
     size: 100Mi
@@ -1354,7 +1355,7 @@ sentinel:
     seccompProfile:
       type: RuntimeDefault
     capabilities:
-      drop: ["ALL"]
+      drop: [ "ALL" ]
   ## @param sentinel.lifecycleHooks for the Redis&reg; sentinel container(s) to automate configuration before or after startup
   ##
   lifecycleHooks: {}
@@ -1618,7 +1619,7 @@ metrics:
   ##
   image:
     registry: docker.io
-    repository: bitnami/redis-exporter
+    repository: "bitnamilegacy/redis-exporter"
     tag: 1.58.0-debian-12-r4
     digest: ""
     pullPolicy: IfNotPresent
@@ -1730,7 +1731,7 @@ metrics:
     seccompProfile:
       type: RuntimeDefault
     capabilities:
-      drop: ["ALL"]
+      drop: [ "ALL" ]
   ## @param metrics.extraVolumes Optionally specify extra list of additional volumes for the Redis&reg; metrics sidecar
   ##
   extraVolumes: []
@@ -1862,10 +1863,10 @@ metrics:
     #   metricRelabelings:
     #     - targetLabel: "app"
     #       replacement: "sentinel"
-  ## Prometheus Pod Monitor
-  ## ref: https://github.com/coreos/prometheus-operator
-  ##      https://github.com/coreos/prometheus-operator/blob/master/Documentation/api.md#podmonitor
-  ##
+    ## Prometheus Pod Monitor
+    ## ref: https://github.com/coreos/prometheus-operator
+    ##      https://github.com/coreos/prometheus-operator/blob/master/Documentation/api.md#podmonitor
+    ##
   podMonitor:
     ## @param metrics.podMonitor.port the pod port to scrape metrics from
     ##
@@ -1919,9 +1920,9 @@ metrics:
     #   metricRelabelings:
     #     - targetLabel: "app"
     #       replacement: "sentinel"
-  ## Custom PrometheusRule to be defined
-  ## ref: https://github.com/coreos/prometheus-operator#customresourcedefinitions
-  ##
+    ## Custom PrometheusRule to be defined
+    ## ref: https://github.com/coreos/prometheus-operator#customresourcedefinitions
+    ##
   prometheusRule:
     ## @param metrics.prometheusRule.enabled Create a custom prometheusRule Resource for scraping metrics using PrometheusOperator
     ##
@@ -1990,8 +1991,8 @@ volumePermissions:
   ##
   image:
     registry: docker.io
-    repository: bitnami/os-shell
-    tag: 12-debian-12-r16
+    repository: "bitnamilegacy/os-shell"
+    tag: 12-debian-12-r51
     digest: ""
     pullPolicy: IfNotPresent
     ## Optionally specify an array of imagePullSecrets.
@@ -2046,7 +2047,7 @@ kubectl:
   ##
   image:
     registry: docker.io
-    repository: bitnami/kubectl
+    repository: "bitnamilegacy/kubectl"
     tag: 1.29.2-debian-12-r3
     digest: ""
     ## Specify a imagePullPolicy
@@ -2064,7 +2065,7 @@ kubectl:
     pullSecrets: []
   ## @param kubectl.command kubectl command to execute
   ##
-  command: ["/opt/bitnami/scripts/kubectl-scripts/update-master-label.sh"]
+  command: [ "/opt/bitnami/scripts/kubectl-scripts/update-master-label.sh" ]
   ## Bitnami Kubectl resource requests and limits
   ## ref: https://kubernetes.io/docs/concepts/configuration/manage-compute-resources-container/
   ## @param kubectl.resources.limits The resources limits for the kubectl containers
@@ -2092,8 +2093,8 @@ sysctl:
   ##
   image:
     registry: docker.io
-    repository: bitnami/os-shell
-    tag: 12-debian-12-r16
+    repository: "bitnamilegacy/os-shell"
+    tag: 12-debian-12-r51
     digest: ""
     pullPolicy: IfNotPresent
     ## Optionally specify an array of imagePullSecrets.
