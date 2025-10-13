@@ -361,7 +361,7 @@ images:
   newTag: 20250807.1-6fd305efb31fa14e0a0da41ea0197a910ec62bee
 - name: pii-masking-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/pii-masking-service
-  newTag: dafd6dc230ef5a03e4f9c5cf455fc2ae16e0717e
+  newTag: 20251013.4-dc07b948037ffcce9125bd2f648242b42daebe64
 - name: quality-pictures-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/quality-pictures-service
   newTag: 20250916.4-be73b5f077a9bcf0dff87e143aa0aecc128ba523
