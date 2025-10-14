@@ -42,14 +42,18 @@ repos:
     hooks:
       - id: kustomize-build
         name: Kustomize build sanity check
-        entry: python3 scripts/precommit_kustomize.py
+        entry: python3 -u scripts/precommit_kustomize.py
         language: system
         files: \.(yaml|yml)$
+        pass_filenames: true
+        verbose: true
 
-  # - repo: local
-  #   hooks:
-  #     - id: kustomize-validate
-  #       name: Kustomize build + kubeconform validate
-  #       entry: python3 scripts/precommit_kustomize_validate.py
-  #       language: system
-  #       files: \.(yaml|yml)$
+  - repo: local
+    hooks:
+      - id: kustomize-validate
+        name: Kustomize build + kubeconform validate
+        entry: python3 -u scripts/precommit_kustomize_validate_docker.py
+        language: system
+        files: \.(yaml|yml)$
+        pass_filenames: true
+        verbose: true
