@@ -150,6 +150,7 @@ spec:
     spec:
       template:
         spec:
+          serviceAccountName: order-processing
           containers:
             - name: vusiongroup-syncall-cron
               image: vusiongroup-data-sync-service-cron
