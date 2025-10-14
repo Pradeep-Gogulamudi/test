@@ -62,7 +62,6 @@ def run_kustomize_build(directory: str) -> Tuple[bool, str, str]:
     Run `kustomize build --enable-helm` in directory.
     Returns (success, stdout, stderr).
     """
-# print(f"[pre-commit] Running kustomize build in: {d}")
     try:
         proc = subprocess.run(
             ["kustomize", "build", "--enable-helm", "."],
@@ -140,7 +139,7 @@ def main(filenames: List[str]) -> int:
     skipped_dirs = []  # directories where kubeconform was skipped due to docker absence
 
     for d in directories_to_check:
-        # print(f"[pre-commit] Checking: {d}")
+        print(f"[pre-commit] Running Kustomize build in: {d}")
 
         # Run kustomize build
         ok, rendered_stdout, rendered_stderr = run_kustomize_build(d)
