@@ -28,7 +28,6 @@ resources:
 - gln-service
 - esb-gui
 - esb-redis
-- vusiongroup-data-sync-service
 
 patches:
 - path: patches/sa-patch.yaml
