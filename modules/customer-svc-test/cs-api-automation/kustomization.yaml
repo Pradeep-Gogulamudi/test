@@ -3,6 +3,7 @@ kind: Kustomization
 resources:
 - deployment.yaml
 - service.yaml
-- cron.yaml
-- pvc.yaml
-- sc.yaml
+
+# - cron.yaml
+# - pvc.yaml
+# - sc.yaml

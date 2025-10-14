@@ -1,21 +1,46 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: cs-api-automation-nginx
+  name: cs-api-automation
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: cs-api-automation-nginx
+      app: cs-api-automation
   template:
     metadata:
       labels:
-        app: cs-api-automation-nginx
+        app: cs-api-automation
     spec:
       volumes:
       - name: results
-        persistentVolumeClaim:
-          claimName: test-results-pvc
+        emptyDir: {}
+      initContainers:
+      - name: cypress-tests
+        image: cs-api-automation
+        volumeMounts:
+        - name: results
+          mountPath: /app/results
+        workingDir: /app
+        env:
+        - name: CYPRESS_CACHE_FOLDER
+          value: /root/.cache/Cypress
+        - name: NODE_ENV
+          value: development
+        command:
+        - "sh"
+        - "-c"
+        - |
+          npm run test || true
+          chmod 644 /app/results/test-report.html || true
+          exit 0
+        resources:
+          requests:
+            cpu: "150m"
+            memory: "500Mi"
+          limits:
+            cpu: "2500m"
+            memory: "1500Mi"
       containers:
       - name: nginx
         image: nginx:alpine
@@ -31,3 +56,10 @@ spec:
           limits:
             cpu: "200m"
             memory: "128Mi"
+      nodeSelector:
+        domain: customer-svc
+      tolerations:
+      - key: "customer-svc"
+        operator: "Equal"
+        value: "true"
+        effect: "NoSchedule"
