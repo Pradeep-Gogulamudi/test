@@ -1,0 +1,17 @@
+apiVersion: external-secrets.io/v1beta1
+kind: ExternalSecret
+metadata:
+  name: cs-api-automation-eso
+  namespace: customer-svc
+spec:
+  refreshInterval: 10m
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: cs-secretstore
+  target:
+    name: cs-api-automation
+    creationPolicy: Owner
+  data:
+  - secretKey: .env
+    remoteRef:
+      key: cs-api-automation

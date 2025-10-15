@@ -27,6 +27,126 @@ spec:
           value: /root/.cache/Cypress
         - name: NODE_ENV
           value: development
+        - name: ZENDESK_WEBHOOK_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: cs-api-automation
+              key: ZENDESK_WEBHOOK_TOKEN
+        - name: AUTH_API_SUGGESTIONS_API_SERVICE_API_KEY_ACC
+          valueFrom:
+            secretKeyRef:
+              name: cs-api-automation
+              key: AUTH_API_SUGGESTIONS_API_SERVICE_API_KEY_ACC
+        - name: AUTH_API_CONVO_SERVICE_IVR_API_KEY_ACC
+          valueFrom:
+            secretKeyRef:
+              name: cs-api-automation
+              key: AUTH_API_CONVO_SERVICE_IVR_API_KEY_ACC
+        - name: AUTH_API_CONVO_SERVICE_CHATBOT_API_KEY_ACC
+          valueFrom:
+            secretKeyRef:
+              name: cs-api-automation
+              key: AUTH_API_CONVO_SERVICE_CHATBOT_API_KEY_ACC
+        - name: AUTH_API_TRACKING_API_SERVICE_API_KEY_ACC
+          valueFrom:
+            secretKeyRef:
+              name: cs-api-automation
+              key: AUTH_API_TRACKING_API_SERVICE_API_KEY_ACC
+        - name: INVALID_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: cs-api-automation
+              key: INVALID_TOKEN
+        - name: AUTH_API_MEMO_API_KEY_ACC
+          valueFrom:
+            secretKeyRef:
+              name: cs-api-automation
+              key: AUTH_API_MEMO_API_KEY_ACC
+        - name: AUTH_API_ORDER_SEARCH_API_KEY_ACC
+          valueFrom:
+            secretKeyRef:
+              name: cs-api-automation
+              key: AUTH_API_ORDER_SEARCH_API_KEY_ACC
+        - name: AUTH_API_MAAPI_KEY_ACC
+          valueFrom:
+            secretKeyRef:
+              name: cs-api-automation
+              key: AUTH_API_MAAPI_KEY_ACC
+        - name: AUTH_API_COREA_SERVICE_API_KEY_ACC
+          valueFrom:
+            secretKeyRef:
+              name: cs-api-automation
+              key: AUTH_API_COREA_SERVICE_API_KEY_ACC
+        - name: AUTH_API_ORDER_RETURN_API_KEY_ACC
+          valueFrom:
+            secretKeyRef:
+              name: cs-api-automation
+              key: AUTH_API_ORDER_RETURN_API_KEY_ACC
+        - name: AUTH_API_ORDER_REFUND_API_SERVICE_API_KEY_ACC
+          valueFrom:
+            secretKeyRef:
+              name: cs-api-automation
+              key: AUTH_API_ORDER_REFUND_API_SERVICE_API_KEY_ACC
+        - name: AUTH_API_ORDER_REPLACEMENT_API_SERVICE_API_KEY_ACC
+          valueFrom:
+            secretKeyRef:
+              name: cs-api-automation
+              key: AUTH_API_ORDER_REPLACEMENT_API_SERVICE_API_KEY_ACC
+        - name: AUTH_API_DSS_API_KEY_ACC
+          valueFrom:
+            secretKeyRef:
+              name: cs-api-automation
+              key: AUTH_API_DSS_API_KEY_ACC
+        - name: AUTH_API_ORDER_CANCELLATION_API_SERVICE_API_KEY_ACC
+          valueFrom:
+            secretKeyRef:
+              name: cs-api-automation
+              key: AUTH_API_ORDER_CANCELLATION_API_SERVICE_API_KEY_ACC
+        - name: AUTH_API_ZENDESK_RETENTION_SERVICE_API_KEY_ACC
+          valueFrom:
+            secretKeyRef:
+              name: cs-api-automation
+              key: AUTH_API_ZENDESK_RETENTION_SERVICE_API_KEY_ACC
+        - name: AUTH_API_PRODUCT_STATE_SERVICE_API_KEY_ACC_R
+          valueFrom:
+            secretKeyRef:
+              name: cs-api-automation
+              key: AUTH_API_PRODUCT_STATE_SERVICE_API_KEY_ACC_R
+        - name: AUTH_API_PRODUCT_STATE_SERVICE_API_KEY_ACC_RW
+          valueFrom:
+            secretKeyRef:
+              name: cs-api-automation
+              key: AUTH_API_PRODUCT_STATE_SERVICE_API_KEY_ACC_RW
+        - name: AUTH_API_ORDER_SERVICE_V2_API_KEY_ACC_RW
+          valueFrom:
+            secretKeyRef:
+              name: cs-api-automation
+              key: AUTH_API_ORDER_SERVICE_V2_API_KEY_ACC_RW
+        - name: AUTH_API_ORDER_SEARCH_API_KEY_AI_R_ACC
+          valueFrom:
+            secretKeyRef:
+              name: cs-api-automation
+              key: AUTH_API_ORDER_SEARCH_API_KEY_AI_R_ACC
+        - name: AUTH_API_ORDER_SEARCH_API_KEY_AI_RW_ACC
+          valueFrom:
+            secretKeyRef:
+              name: cs-api-automation
+              key: AUTH_API_ORDER_SEARCH_API_KEY_AI_RW_ACC
+        - name: AUTH_API_BANNER_API_SERVICE_API_KEY_ACC_RW
+          valueFrom:
+            secretKeyRef:
+              name: cs-api-automation
+              key: AUTH_API_BANNER_API_SERVICE_API_KEY_ACC_RW
+        - name: AUTH_API_OTP_API_SERVICE_API_KEY_ACC_RW
+          valueFrom:
+            secretKeyRef:
+              name: cs-api-automation
+              key: AUTH_API_OTP_API_SERVICE_API_KEY_ACC_RW
+        - name: AUTH_API_OTP_API_SERVICE_API_KEY_ACC_R
+          valueFrom:
+            secretKeyRef:
+              name: cs-api-automation
+              key: AUTH_API_OTP_API_SERVICE_API_KEY_ACC_R
         command:
         - "sh"
         - "-c"
@@ -56,10 +176,10 @@ spec:
           limits:
             cpu: "200m"
             memory: "128Mi"
-      nodeSelector:
-        domain: customer-svc
-      tolerations:
-      - key: "customer-svc"
-        operator: "Equal"
-        value: "true"
-        effect: "NoSchedule"
+      # nodeSelector:
+      #   domain: customer-svc
+      # tolerations:
+      # - key: "customer-svc"
+      #   operator: "Equal"
+      #   value: "true"
+      #   effect: "NoSchedule"

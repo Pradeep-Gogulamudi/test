@@ -5,7 +5,7 @@ metadata:
   name: test-results-pvc
 spec:
   accessModes:
-  - ReadWriteOnce # Multiple pods can read/write
+  - ReadWriteMany # Multiple pods can read/write
   # storageClassName: standard-rwx # GKE Filestore storage class
   resources:
     requests:
