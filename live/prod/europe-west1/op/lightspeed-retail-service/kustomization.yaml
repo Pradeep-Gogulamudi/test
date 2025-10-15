@@ -3,10 +3,8 @@ kind: Kustomization
 
 resources:
 - ../../../../../modules/order-processing/lightspeed-retail-service
-- ../../../../../modules/order-processing/adyenspeed-service
 - ingress
 - secrets
-- adyenspeed-cm.yaml
 
 # patches:
 # - path: patches/make-ready.yaml

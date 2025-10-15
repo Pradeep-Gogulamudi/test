@@ -1,0 +1,151 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: adyenspeed-service
+  namespace: order-processing
+  labels: &Labels
+    app: adyenspeed-service
+    domain: order-processing
+    tags.datadoghq.com/service: "adyenspeed-service"
+spec:
+  replicas: 1
+  selector:
+    matchLabels: *Labels
+  template:
+    metadata:
+      labels: *Labels
+    spec:
+      serviceAccountName: order-processing
+      containers:
+      - image: adyenspeed-service
+        name: adyenspeed-service
+        envFrom:
+        - configMapRef:
+            name: adyenspeed-service-cm
+        resources:
+          requests:
+            cpu: 150m
+            memory: 256Mi
+          limits:
+            cpu: 0.5
+            memory: 1Gi
+        ports:
+        - containerPort: 3000
+        # livenessProbe:
+        #   httpGet:
+        #     port: 80
+        #     path: /api/healthcheck
+        #   initialDelaySeconds: 30
+        #   periodSeconds: 30
+        #   timeoutSeconds: 5
+        # readinessProbe:
+        #   httpGet:
+        #     port: 80
+        #     path: /api/healthcheck
+        #   initialDelaySeconds: 15
+        #   periodSeconds: 30
+        #   timeoutSeconds: 5
+        # volumeMounts:
+        #   - name: config
+        #     mountPath: "/opt/apps/edifact-service/.env"
+        #     subPath: config
+        # - name: server-ca
+        #   mountPath: /certs/server-ca.pem
+        #   subPath: server-ca.pem
+        # - name: client-cert
+        #   mountPath: /certs/client-cert.pem
+        #   subPath: client-cert.pem
+        # - name: client-key
+        #   mountPath: /certs/client-key.pem
+        #   subPath: client-key.pem
+        # volumes:
+        #   - name: config
+        #     secret:
+        #       secretName: adyenspeed-service
+        # - name: server-ca
+        #   secret:
+        #     secretName: cancellation-service
+        #     items:
+        #       - key: server-ca.pem
+        #         path: server-ca.pem
+        # - name: client-cert
+        #   secret:
+        #     secretName: cancellation-service
+        #     items:
+        #       - key: client-cert.pem
+        #         path: client-cert.pem
+        # - name: client-key
+        #   secret:
+        #     secretName: cancellation-service
+        #     items:
+        #       - key: client-key.pem
+        #         path: client-key.pem
+
+        #          livenessProbe:
+        #            httpGet:
+        #              port: 3000
+        #              path: /v1/status
+        #            initialDelaySeconds: 30
+        #            periodSeconds: 30
+        #            timeoutSeconds: 5
+        #          readinessProbe:
+        #            httpGet:
+        #              port: 3000
+        #              path: /v1/status
+        #            initialDelaySeconds: 15
+        #            periodSeconds: 30
+        #            timeoutSeconds: 5
+      nodeSelector:
+        node_pool: esb
+---
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    domain: order-processing
+    app: adyenspeed-service
+  name: adyenspeed-service
+  namespace: order-processing
+spec:
+  type: NodePort
+  ports:
+  - name: cerebro
+    port: 80
+    targetPort: 3000
+  selector:
+    domain: order-processing
+    app: adyenspeed-service
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: adyenspeed-service-https
+  namespace: order-processing
+spec:
+  entryPoints:
+  - websecure
+  routes:
+  - kind: Rule
+    match: Host(`op-services.vidaxl.org`) && PathPrefix(`/adyenspeed-service`)
+    middlewares:
+    - name: adyenspeed-service-rewrite
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: adyenspeed-service
+      passHostHeader: true
+      port: 80
+  tls:
+    secretName: op-services-cert
+    options:
+      name: tls13
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: adyenspeed-service-rewrite
+  namespace: order-processing
+spec:
+  replacePathRegex:
+    regex: ^/adyenspeed-service/(.*)
+    replacement: /$1

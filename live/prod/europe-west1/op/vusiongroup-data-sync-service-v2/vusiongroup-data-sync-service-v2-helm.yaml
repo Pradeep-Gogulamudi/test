@@ -143,7 +143,7 @@ metadata:
     app: vusiongroup-syncall-cron-v2
 spec:
   concurrencyPolicy: Forbid
-  schedule: "0 5 1 1 *"
+  schedule: "0 5 * * *"
   successfulJobsHistoryLimit: 1
   failedJobsHistoryLimit: 1
   jobTemplate:
