@@ -241,7 +241,7 @@ images:
   newTag: 20251010.3-2b5dd91e5cd46db1781c14ecc4189f09872cbbf2
 - name: cs-convo-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-convo-service
-  newTag: 20251008.1-492e3122b73479c120b06092212207114d7ac5f4
+  newTag: 20251015.2-b38116251bb366981c9fad7e6e684f3a288d23a1
 - name: cs-convo-service-azure
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-convo-service-azure
   newTag: e297d5c1e4bda067cd091689a94398e11fc9882c
