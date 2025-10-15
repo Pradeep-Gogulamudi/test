@@ -39,7 +39,6 @@ spec:
                 - name: config
                   mountPath: "/app/refresh-auth-api-token/config/prod.json"
                   subPath: prod.json
-              enableServiceLinks:
           restartPolicy: OnFailure
           volumes:
             - name: config

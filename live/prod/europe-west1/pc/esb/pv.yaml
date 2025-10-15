@@ -5,7 +5,7 @@ metadata:
 spec:
   storageClassName: ""
   capacity:
-    storage: 1Ti
+    storage: 2Ti
   accessModes:
     - ReadWriteMany
   persistentVolumeReclaimPolicy: Retain
@@ -16,6 +16,7 @@ spec:
     volumeAttributes:
       ip: 10.2.9.90
       volume: prod_filemanager
+
 ---
 kind: PersistentVolumeClaim
 apiVersion: v1

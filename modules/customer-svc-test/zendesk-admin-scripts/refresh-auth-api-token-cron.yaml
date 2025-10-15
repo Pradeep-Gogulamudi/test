@@ -36,7 +36,6 @@ spec:
                 - name: config
                   mountPath: "/app/refresh-auth-api-token/config/test.json"
                   subPath: .env
-              enableServiceLinks:
           restartPolicy: OnFailure
           volumes:
             - name: config

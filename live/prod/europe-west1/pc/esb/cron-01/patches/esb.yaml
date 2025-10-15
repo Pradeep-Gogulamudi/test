@@ -10,7 +10,8 @@ metadata:
     tags.datadoghq.com/version: 1.0.0
 spec:
   template:
-    metadata: *labels
+    metadata:
+      labels: *labels
     spec:
       containers:
         - name: esb
@@ -38,7 +39,7 @@ spec:
           volumeMounts:
             - mountPath: /var/www/data/log
               name: varwwwdatalog
-        
+
         - name: fluentbit
           env:
             - name: SERVICE
