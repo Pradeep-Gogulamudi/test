@@ -13,10 +13,10 @@ commonLabels:
 images:
 - name: salesoffice-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/salesoffice-service-cron
-  newTag: 20251015.1-b8d58e4870245c1fe9d113f0ac305259c1384423
+  newTag: 20251015.2-a6392871a52df918ac0aab193bb058892872d206
 - name: salesoffice-service-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/salesoffice-service-fpm
-  newTag: 20251015.1-b8d58e4870245c1fe9d113f0ac305259c1384423
+  newTag: 20251015.2-a6392871a52df918ac0aab193bb058892872d206
 - name: salesoffice-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/salesoffice-service-web
-  newTag: 20251015.1-b8d58e4870245c1fe9d113f0ac305259c1384423
+  newTag: 20251015.2-a6392871a52df918ac0aab193bb058892872d206
