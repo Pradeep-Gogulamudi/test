@@ -12,6 +12,103 @@ spec:
     name: cs-api-automation
     creationPolicy: Owner
   data:
-  - secretKey: .env
+  - secretKey: OPEN_AI_API_TOKEN
     remoteRef:
       key: cs-api-automation
+      property: OPEN_AI_API_TOKEN
+  - secretKey: ZENDESK_WEBHOOK_TOKEN
+    remoteRef:
+      key: cs-api-automation
+      property: ZENDESK_WEBHOOK_TOKEN
+  - secretKey: AUTH_API_SUGGESTIONS_API_SERVICE_API_KEY_ACC
+    remoteRef:
+      key: cs-api-automation
+      property: AUTH_API_SUGGESTIONS_API_SERVICE_API_KEY_ACC
+  - secretKey: AUTH_API_CONVO_SERVICE_IVR_API_KEY_ACC
+    remoteRef:
+      key: cs-api-automation
+      property: AUTH_API_CONVO_SERVICE_IVR_API_KEY_ACC
+  - secretKey: AUTH_API_CONVO_SERVICE_CHATBOT_API_KEY_ACC
+    remoteRef:
+      key: cs-api-automation
+      property: AUTH_API_CONVO_SERVICE_CHATBOT_API_KEY_ACC
+  - secretKey: AUTH_API_TRACKING_API_SERVICE_API_KEY_ACC
+    remoteRef:
+      key: cs-api-automation
+      property: AUTH_API_TRACKING_API_SERVICE_API_KEY_ACC
+  - secretKey: INVALID_TOKEN
+    remoteRef:
+      key: cs-api-automation
+      property: INVALID_TOKEN
+  - secretKey: AUTH_API_MEMO_API_KEY_ACC
+    remoteRef:
+      key: cs-api-automation
+      property: AUTH_API_MEMO_API_KEY_ACC
+  - secretKey: AUTH_API_ORDER_SEARCH_API_KEY_ACC
+    remoteRef:
+      key: cs-api-automation
+      property: AUTH_API_ORDER_SEARCH_API_KEY_ACC
+  - secretKey: AUTH_API_MAAPI_KEY_ACC
+    remoteRef:
+      key: cs-api-automation
+      property: AUTH_API_MAAPI_KEY_ACC
+  - secretKey: AUTH_API_COREA_SERVICE_API_KEY_ACC
+    remoteRef:
+      key: cs-api-automation
+      property: AUTH_API_COREA_SERVICE_API_KEY_ACC
+  - secretKey: AUTH_API_ORDER_RETURN_API_KEY_ACC
+    remoteRef:
+      key: cs-api-automation
+      property: AUTH_API_ORDER_RETURN_API_KEY_ACC
+  - secretKey: AUTH_API_ORDER_REFUND_API_SERVICE_API_KEY_ACC
+    remoteRef:
+      key: cs-api-automation
+      property: AUTH_API_ORDER_REFUND_API_SERVICE_API_KEY_ACC
+  - secretKey: AUTH_API_ORDER_REPLACEMENT_API_SERVICE_API_KEY_ACC
+    remoteRef:
+      key: cs-api-automation
+      property: AUTH_API_ORDER_REPLACEMENT_API_SERVICE_API_KEY_ACC
+  - secretKey: AUTH_API_DSS_API_KEY_ACC
+    remoteRef:
+      key: cs-api-automation
+      property: AUTH_API_DSS_API_KEY_ACC
+  - secretKey: AUTH_API_ORDER_CANCELLATION_API_SERVICE_API_KEY_ACC
+    remoteRef:
+      key: cs-api-automation
+      property: AUTH_API_ORDER_CANCELLATION_API_SERVICE_API_KEY_ACC
+  - secretKey: AUTH_API_ZENDESK_RETENTION_SERVICE_API_KEY_ACC
+    remoteRef:
+      key: cs-api-automation
+      property: AUTH_API_ZENDESK_RETENTION_SERVICE_API_KEY_ACC
+  - secretKey: AUTH_API_PRODUCT_STATE_SERVICE_API_KEY_ACC_R
+    remoteRef:
+      key: cs-api-automation
+      property: AUTH_API_PRODUCT_STATE_SERVICE_API_KEY_ACC_R
+  - secretKey: AUTH_API_PRODUCT_STATE_SERVICE_API_KEY_ACC_RW
+    remoteRef:
+      key: cs-api-automation
+      property: AUTH_API_PRODUCT_STATE_SERVICE_API_KEY_ACC_RW
+  - secretKey: AUTH_API_ORDER_SERVICE_V2_API_KEY_ACC_RW
+    remoteRef:
+      key: cs-api-automation
+      property: AUTH_API_ORDER_SERVICE_V2_API_KEY_ACC_RW
+  - secretKey: AUTH_API_ORDER_SEARCH_API_KEY_AI_R_ACC
+    remoteRef:
+      key: cs-api-automation
+      property: AUTH_API_ORDER_SEARCH_API_KEY_AI_R_ACC
+  - secretKey: AUTH_API_ORDER_SEARCH_API_KEY_AI_RW_ACC
+    remoteRef:
+      key: cs-api-automation
+      property: AUTH_API_ORDER_SEARCH_API_KEY_AI_RW_ACC
+  - secretKey: AUTH_API_BANNER_API_SERVICE_API_KEY_ACC_RW
+    remoteRef:
+      key: cs-api-automation
+      property: AUTH_API_BANNER_API_SERVICE_API_KEY_ACC_RW
+  - secretKey: AUTH_API_OTP_API_SERVICE_API_KEY_ACC_RW
+    remoteRef:
+      key: cs-api-automation
+      property: AUTH_API_OTP_API_SERVICE_API_KEY_ACC_RW
+  - secretKey: AUTH_API_OTP_API_SERVICE_API_KEY_ACC_R
+    remoteRef:
+      key: cs-api-automation
+      property: AUTH_API_OTP_API_SERVICE_API_KEY_ACC_R
