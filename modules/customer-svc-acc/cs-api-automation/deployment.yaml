@@ -157,10 +157,10 @@ spec:
         resources:
           requests:
             cpu: "150m"
-            memory: "500Mi"
+            memory: "256Mi"
           limits:
-            cpu: "2500m"
-            memory: "1500Mi"
+            cpu: "500m"
+            memory: "900Mi"
       containers:
       - name: nginx
         image: nginx:alpine
@@ -176,10 +176,10 @@ spec:
           limits:
             cpu: "200m"
             memory: "128Mi"
-      # nodeSelector:
-      #   domain: customer-svc
-      # tolerations:
-      # - key: "customer-svc"
-      #   operator: "Equal"
-      #   value: "true"
-      #   effect: "NoSchedule"
+      nodeSelector:
+        domain: customer-svc
+      tolerations:
+      - key: "customer-svc"
+        operator: "Equal"
+        value: "true"
+        effect: "NoSchedule"
