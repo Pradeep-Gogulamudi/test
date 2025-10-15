@@ -12,10 +12,6 @@ spec:
     name: cs-api-automation
     creationPolicy: Owner
   data:
-  - secretKey: OPEN_AI_API_TOKEN
-    remoteRef:
-      key: cs-api-automation
-      property: OPEN_AI_API_TOKEN
   - secretKey: ZENDESK_WEBHOOK_TOKEN
     remoteRef:
       key: cs-api-automation
