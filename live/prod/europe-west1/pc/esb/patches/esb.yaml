@@ -7,7 +7,7 @@ spec:
     spec:
       containers:
         - name: fluentbit
-          image: fluent/fluent-bit:latest
+          image: fluent/fluent-bit:4.0.8
           env:
             - name: DD_API_KEY
               valueFrom:
