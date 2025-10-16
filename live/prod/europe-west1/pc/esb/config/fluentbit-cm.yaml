@@ -15,7 +15,6 @@ data:
         Path_Key           filename
         Buffer_Max_Size    5MB
         Buffer_Chunk_Size  400k
-        Parser             docker
         Tag                pc-esb
 
     [OUTPUT]
