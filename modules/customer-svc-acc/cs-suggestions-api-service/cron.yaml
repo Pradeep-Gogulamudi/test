@@ -83,3 +83,10 @@ spec:
               - key: client-key.pem
                 path: client-key.pem
           restartPolicy: OnFailure
+          nodeSelector:
+            domain: customer-svc
+          tolerations:
+          - key: "customer-svc"
+            operator: "Equal"
+            value: "true"
+            effect: "NoSchedule"
