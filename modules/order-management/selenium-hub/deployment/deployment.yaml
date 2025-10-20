@@ -19,7 +19,7 @@ spec:
     spec:
       serviceAccountName: order-management
       containers:
-      - image: selenium/hub:4.0
+      - image: selenium/hub
         imagePullPolicy: IfNotPresent
         livenessProbe:
           failureThreshold: 3
