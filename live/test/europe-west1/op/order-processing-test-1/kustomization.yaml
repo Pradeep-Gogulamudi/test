@@ -3,6 +3,9 @@ kind: Kustomization
 
 #- ingress
 resources:
+- secret-manager-service-helm.yaml
+- process-management-service-helm.yaml
+- order-service-helm.yaml
 - gln-service-helm.yaml
 - edifact-service-helm.yaml
 - ../../../../../modules/order-processing-test-1
