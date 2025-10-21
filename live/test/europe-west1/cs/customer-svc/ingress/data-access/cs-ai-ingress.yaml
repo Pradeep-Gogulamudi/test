@@ -11,7 +11,7 @@ spec:
     kind: ClusterIssuer
   commonName: cs-ai-test.vidaxl.net
   dnsNames:
-    - cs-ai-test.vidaxl.net
+  - cs-ai-test.vidaxl.net
   rotationPolicy: Always
   revisionHistoryLimit: 3
 ---
@@ -22,19 +22,19 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - web
+  - web
   routes:
-    - kind: Rule
-      match: Host(`cs-ai-test.vidaxl.net`) && PathPrefix(`/`)
-      middlewares:
-        - name: https-only
-          namespace: default
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: cs-ai
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`cs-ai-test.vidaxl.net`) && PathPrefix(`/`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: cs-ai
+      passHostHeader: true
+      port: 80
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
@@ -43,18 +43,18 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - websecure
+  - websecure
   routes:
-    - kind: Rule
-      match: Host(`cs-ai-test.vidaxl.net`) && PathPrefix(`/`)
-      middlewares:
-        - name: cs-ai-vidaxl-net-rewrite
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: cs-ai
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`cs-ai-test.vidaxl.net`) && PathPrefix(`/`)
+    middlewares:
+    - name: cs-ai-vidaxl-net-rewrite
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: cs-ai
+      passHostHeader: true
+      port: 80
   tls:
     secretName: cs-ai-vidaxl-net-cert
     options:
