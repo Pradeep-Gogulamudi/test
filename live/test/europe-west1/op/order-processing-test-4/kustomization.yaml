@@ -45,7 +45,7 @@ images:
   newTag: test-deploy-5486
 - name: esb
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb
-  newTag: OP-5374-deploy-6333
+  newTag: OP-6055-deploy-6574
 - name: filebeat
   newName: docker.elastic.co/beats/filebeat
   newTag: 7.14.0
@@ -61,24 +61,6 @@ images:
 - name: gln-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/gln-service-web
   newTag: test-deploy-5485
-- name: secret-manager-service-cron
-  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/secret-manager-service-cron
-  newTag: 20251017.2-df18259a25199db26524a5d6723821088b48c105
-- name: secret-manager-service-fpm
-  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/secret-manager-service-fpm
-  newTag: 20251017.2-df18259a25199db26524a5d6723821088b48c105
-- name: secret-manager-service-web
-  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/secret-manager-service-web
-  newTag: 20251017.2-df18259a25199db26524a5d6723821088b48c105
-- name: process-management-service-cron
-  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/process-management-service-cron
-  newTag: 20251016.3-c3e04c7bee73354a47ed34aecd035663ba6e457c
-- name: process-management-service-fpm
-  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/process-management-service-fpm
-  newTag: 20251016.3-c3e04c7bee73354a47ed34aecd035663ba6e457c
-- name: process-management-service-web
-  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/process-management-service-web
-  newTag: 20251016.3-c3e04c7bee73354a47ed34aecd035663ba6e457c
 - name: order-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/order-service-cron
   newTag: 20251013.1-84d5f9fe2b7150220e8d89db9615b71bcdbbbea4
@@ -88,3 +70,21 @@ images:
 - name: order-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/order-service-web
   newTag: 20251013.1-84d5f9fe2b7150220e8d89db9615b71bcdbbbea4
+- name: process-management-service-cron
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/process-management-service-cron
+  newTag: 20251016.3-c3e04c7bee73354a47ed34aecd035663ba6e457c
+- name: process-management-service-fpm
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/process-management-service-fpm
+  newTag: 20251016.3-c3e04c7bee73354a47ed34aecd035663ba6e457c
+- name: process-management-service-web
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/process-management-service-web
+  newTag: 20251016.3-c3e04c7bee73354a47ed34aecd035663ba6e457c
+- name: secret-manager-service-cron
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/secret-manager-service-cron
+  newTag: 20251017.2-df18259a25199db26524a5d6723821088b48c105
+- name: secret-manager-service-fpm
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/secret-manager-service-fpm
+  newTag: 20251017.2-df18259a25199db26524a5d6723821088b48c105
+- name: secret-manager-service-web
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/secret-manager-service-web
+  newTag: 20251017.2-df18259a25199db26524a5d6723821088b48c105
