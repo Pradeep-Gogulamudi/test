@@ -1,0 +1,13 @@
+apiVersion: "policy/v1beta1"
+kind: PodDisruptionBudget
+metadata:
+  name: jira-service-v2
+  namespace: customer-svc
+  labels:
+    app: jira-service-v2
+
+spec:
+  selector:
+    matchLabels:
+      app: jira-service-v2
+  maxUnavailable: 1
