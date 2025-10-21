@@ -66,5 +66,5 @@ spec:
   dnsNames:
     - tracking.vidaxl.com
   privateKey:
-    rotationPol icy: Never
+    rotationPolicy: Never
   revisionHistoryLimit: 3
