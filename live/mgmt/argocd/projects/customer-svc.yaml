@@ -31,7 +31,7 @@ spec:
     # - group: "rbac.authorization.k8s.io"
     #   kind: "*"
     - namespace: customer-svc
-      server: https://35.195.207.124
+      server: https://34.38.10.24
     # - group: "rbac.authorization.k8s.io"
     #   kind: "*"
     - namespace: couchbase
