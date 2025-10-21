@@ -15,17 +15,17 @@ spec:
   # Only permit applications to deploy to the namespace
   destinations:
     - namespace: customer-svc
-      server: https://34.78.190.246
+      server: https://35.195.115.172
     - namespace: customer-svc
       server: https://104.155.33.242
     # - group: "rbac.authorization.k8s.io"
     #   kind: "*"
     # - namespace: customer-svc
-    #   server: https://34.78.190.246
+    #   server: https://35.195.115.172
     # - group: "rbac.authorization.k8s.io"
     #   kind: "*"
     # - namespace: customer-svc
-    #   server: https://34.78.190.246
+    #   server: https://35.195.115.172
     # - namespace: customer-svc
     #   server: https://104.155.33.242
     # - group: "rbac.authorization.k8s.io"
@@ -35,15 +35,15 @@ spec:
     # - group: "rbac.authorization.k8s.io"
     #   kind: "*"
     - namespace: couchbase
-      server: https://34.78.190.246
+      server: https://35.195.115.172
     # - namespace: couchbase
-    #   server: https://34.78.190.246
+    #   server: https://35.195.115.172
     # - group: "rbac.authorization.k8s.io"
     #   kind: "*"
     - namespace: elastic
-      server: https://34.78.190.246
+      server: https://35.195.115.172
     # - namespace: elastic
-    #   server: https://34.78.190.246
+    #   server: https://35.195.115.172
     # - group: "rbac.authorization.k8s.io"
     #   kind: "*"
 
