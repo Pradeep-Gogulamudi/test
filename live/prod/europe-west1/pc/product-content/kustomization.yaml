@@ -124,7 +124,7 @@ images:
   newTag: master-2
 - name: pc-design-fs-storage-transfer
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/pc-design-fs-storage-transfer
-  newTag: 20251022.1-8bf20fa37f7acafb12781e81619e577b6603fb06
+  newTag: 20251022.2-6b90a381f9b22fa298e9efcfc640d3488d61ed6e
 - name: pc-excess-stock
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/pc-excess-stock
   newTag: master-5
