@@ -133,7 +133,7 @@ images:
   newTag: master-5
 - name: product-catalog-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-catalog-service
-  newTag: master-19
+  newTag: 20251022.7-3a4d1d7863e33a12f92b856bb0ce55b26db77f34
 - name: product-categories-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-categories-service
   newTag: dev-4
