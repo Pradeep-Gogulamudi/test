@@ -12,10 +12,17 @@ spec:
           containers:
           - name: prp-cron
             image: elasticsearch-db-service
-            command: ["node", "/app/scripts/flagOrdersForPRP.js", "https://cs-services-acc.vidaxl.net/elasticsearch/"]
+            command: [ "node", "/app/scripts/flagOrdersForPRP.js", "https://cs-services-acc.vidaxl.net/elasticsearch/" ]
             imagePullPolicy: Always
             resources:
               requests:
                 cpu: 150m
                 memory: 256Mi
           restartPolicy: OnFailure
+          nodeSelector:
+            domain: customer-svc
+          tolerations:
+          - key: "customer-svc"
+            operator: "Equal"
+            value: "true"
+            effect: "NoSchedule"
