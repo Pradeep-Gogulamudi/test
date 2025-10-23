@@ -5,6 +5,7 @@ resources:
 - deployment.yaml
 
 - process-attachments-cron.yaml
-- fetch-comment-attachments-cron.yaml
+
+# - fetch-comment-attachments-cron.yaml # Disabled due to error Cannot find module '/app/src/tasks/fetchCommentAttachments.js'
 # - fetch-zendesk-nl-tickets-cron.yaml
 # - zendesk-tickets-deletion-cron.yaml
