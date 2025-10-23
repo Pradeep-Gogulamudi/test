@@ -43,7 +43,7 @@ spec:
           containers:
           - name: fetch-comment-attachments
             image: zendesk-retention-service
-            command: [ "node", "/app/src/tasks/fetchCommentAttachments.js", "100" ]
+            command: [ "node", "/app/src/tasks/fetchAndProcessedTickets.js", "100" ]
             imagePullPolicy: Always
             resources:
               requests:
