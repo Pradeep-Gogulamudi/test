@@ -11,9 +11,9 @@ metadata:
 spec:
   type: ClusterIP
   ports:
-    - name: process-management-service
-      port: 80
-      targetPort: 80
+  - name: process-management-service
+    port: 80
+    targetPort: 80
   selector:
     domain: order-processing
     app: process-management-service
@@ -38,97 +38,97 @@ spec:
     spec:
       serviceAccountName: order-processing
       containers:
-        - image: process-management-service-web
-          name: process-management-service-web
-          env:
-            - name: FPM_HOST
-              value: 127.0.0.1:9000
-          resources:
-            limits:
-              cpu: 0.5
-              memory: 1Gi
-            requests:
-              cpu: 150m
-              memory: 256Mi
-          ports:
-            - containerPort: 80
-        - image: process-management-service-fpm
-          name: process-management-service-fpm
-          env:
-            - name: LOGFORMAT
-              value: json
-          resources:
-            limits:
-              cpu: 0.5
-              memory: 1Gi
-            requests:
-              cpu: 150m
-              memory: 256Mi
-          volumeMounts:
-            - name: config
-              mountPath: "/opt/apps/process-management-service/.env"
-              subPath: config
-            - name: server-ca
-              mountPath: /certs/server-ca.pem
-              subPath: server-ca.pem
-            - name: client-cert
-              mountPath: /certs/client-cert.pem
-              subPath: client-cert.pem
-            - name: client-key
-              mountPath: /certs/client-key.pem
-              subPath: client-key.pem
-          ports:
-            - containerPort: 9000
-      initContainers:
-        - image: process-management-service-fpm
-          name: process-management-service-migrations
-          command: ["php", "artisan", "migrate", "--force"]
-          env:
-            - name: LOGFORMAT
-              value: "json"
-          resources:
-            requests:
-              cpu: 150m
-              memory: 256Mi
-            limits:
-              cpu: 0.5
-              memory: 1Gi
-          volumeMounts:
-            - name: config
-              mountPath: "/opt/apps/process-management-service/.env"
-              subPath: config
-            - name: server-ca
-              mountPath: /certs/server-ca.pem
-              subPath: server-ca.pem
-            - name: client-cert
-              mountPath: /certs/client-cert.pem
-              subPath: client-cert.pem
-            - name: client-key
-              mountPath: /certs/client-key.pem
-              subPath: client-key.pem
-      
-      volumes:
+      - image: process-management-service-web
+        name: process-management-service-web
+        env:
+        - name: FPM_HOST
+          value: 127.0.0.1:9000
+        resources:
+          limits:
+            cpu: 0.5
+            memory: 1Gi
+          requests:
+            cpu: 150m
+            memory: 256Mi
+        ports:
+        - containerPort: 80
+      - image: process-management-service-fpm
+        name: process-management-service-fpm
+        env:
+        - name: LOGFORMAT
+          value: json
+        resources:
+          limits:
+            cpu: 0.5
+            memory: 1Gi
+          requests:
+            cpu: 150m
+            memory: 256Mi
+        volumeMounts:
         - name: config
-          secret:
-            secretName: process-management-service
+          mountPath: "/opt/apps/process-management-service/.env"
+          subPath: config
         - name: server-ca
-          secret:
-            secretName: cancellation-service
-            items:
-              - key: server-ca.pem
-                path: server-ca.pem
+          mountPath: /certs/server-ca.pem
+          subPath: server-ca.pem
         - name: client-cert
-          secret:
-            secretName: cancellation-service
-            items:
-              - key: client-cert.pem
-                path: client-cert.pem
+          mountPath: /certs/client-cert.pem
+          subPath: client-cert.pem
         - name: client-key
-          secret:
-            secretName: cancellation-service
-            items:
-              - key: client-key.pem
-                path: client-key.pem
+          mountPath: /certs/client-key.pem
+          subPath: client-key.pem
+        ports:
+        - containerPort: 9000
+      initContainers:
+      - image: process-management-service-fpm
+        name: process-management-service-migrations
+        command: [ "php", "artisan", "migrate", "--force" ]
+        env:
+        - name: LOGFORMAT
+          value: "json"
+        resources:
+          requests:
+            cpu: 150m
+            memory: 256Mi
+          limits:
+            cpu: 0.5
+            memory: 1Gi
+        volumeMounts:
+        - name: config
+          mountPath: "/opt/apps/process-management-service/.env"
+          subPath: config
+        - name: server-ca
+          mountPath: /certs/server-ca.pem
+          subPath: server-ca.pem
+        - name: client-cert
+          mountPath: /certs/client-cert.pem
+          subPath: client-cert.pem
+        - name: client-key
+          mountPath: /certs/client-key.pem
+          subPath: client-key.pem
+
+      volumes:
+      - name: config
+        secret:
+          secretName: process-management-service
+      - name: server-ca
+        secret:
+          secretName: cancellation-service
+          items:
+          - key: server-ca.pem
+            path: server-ca.pem
+      - name: client-cert
+        secret:
+          secretName: cancellation-service
+          items:
+          - key: client-cert.pem
+            path: client-cert.pem
+      - name: client-key
+        secret:
+          secretName: cancellation-service
+          items:
+          - key: client-key.pem
+            path: client-key.pem
       nodeSelector:
         node_pool: esb
 ---
@@ -147,11 +147,33 @@ spec:
     name: process-management-service
     creationPolicy: Owner
   data:
-    - secretKey: config
-      remoteRef:
-        key: process-management-service-config
+  - secretKey: config
+    remoteRef:
+      key: process-management-service-config
 ---
-# Source: template-service/templates/ingress.yaml
+ # Source: template-service/templates/ingress.yaml
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: process-management-service-http
+  namespace: order-processing
+spec:
+  entryPoints:
+  - web
+  routes:
+  - kind: Rule
+    match: Host(`op-services-acc.vidaxl.org`) && PathPrefix(`/process-management-service`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: process-management-service
+      passHostHeader: true
+      port: 80
+---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
@@ -159,18 +181,23 @@ metadata:
   namespace: order-processing
 spec:
   entryPoints:
-    - websecure
+  - websecure
+
   routes:
-    - kind: Rule
-      match: Host(`op-services-acc.vidaxl.org`) && PathPrefix(`/process-management-service`)
-      middlewares:
-        - name: process-management-service-rewrite
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: process-management-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`op-services-acc.vidaxl.org`) && PathPrefix(`/process-management-service`)
+
+    middlewares:
+    - name: process-management-service-redirect
+    - name: process-management-service-rewrite
+    - name: ipwhitelist
+      namespace: default
+
+    services:
+    - name: process-management-service
+      passHostHeader: true
+      port: 80
+
   tls:
     secretName: op-services-cert
     options:
@@ -186,3 +213,14 @@ spec:
   replacePathRegex:
     regex: ^/process-management-service/(.*)
     replacement: /$1
+---
+apiVersion: traefik.containo.us/v1alpha1
+kind: Middleware
+metadata:
+  name: process-management-service-redirect
+  namespace: order-processing
+spec:
+  redirectRegex:
+    permanent: true
+    regex: https://op-services-acc.vidaxl.org/process-management-service$
+    replacement: https://op-services-acc.vidaxl.org/process-management-service/
