@@ -65,5 +65,6 @@ spec:
   commonName: tracking.vidaxl.org
   dnsNames:
     - tracking.vidaxl.org
-  rotationPolicy: Never
+  privateKey:
+    rotationPolicy: Never
   revisionHistoryLimit: 3

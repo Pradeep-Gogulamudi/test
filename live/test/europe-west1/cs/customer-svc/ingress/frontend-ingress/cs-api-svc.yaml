@@ -6,41 +6,41 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - web
+  - web
   routes:
-    - kind: Rule
-      match: Host(`cs-api-test.vidaxl.net`) && PathPrefix(`/1/6e5e62e0735c927f01356628bbe0dc2d/orderservice/customerportal`)
-      middlewares:
-        - name: https-only
-          namespace: default
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: order-service
-          passHostHeader: true
-          port: 80
-    - kind: Rule
-      match: Host(`cs-api-test.vidaxl.net`) && PathPrefix(`/1/6e5e62e0735c927f01356628bbe0dc2d/qualitypicturesservice/customerportal`)
-      middlewares:
-        - name: https-only
-          namespace: default
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: quality-pictures-service
-          passHostHeader: true
-          port: 80
-    - kind: Rule
-      match: Host(`cs-api-test.vidaxl.net`) && PathPrefix(`/1/6e5e62e0735c927f01356628bbe0dc2d/trackingservice/customerportal`)
-      middlewares:
-        - name: https-only
-          namespace: default
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: tracking-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`cs-api-test.vidaxl.net`) && PathPrefix(`/1/6e5e62e0735c927f01356628bbe0dc2d/orderservice/customerportal`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: order-service
+      passHostHeader: true
+      port: 80
+  - kind: Rule
+    match: Host(`cs-api-test.vidaxl.net`) && PathPrefix(`/1/6e5e62e0735c927f01356628bbe0dc2d/qualitypicturesservice/customerportal`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: quality-pictures-service
+      passHostHeader: true
+      port: 80
+  - kind: Rule
+    match: Host(`cs-api-test.vidaxl.net`) && PathPrefix(`/1/6e5e62e0735c927f01356628bbe0dc2d/trackingservice/customerportal`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: tracking-service
+      passHostHeader: true
+      port: 80
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
@@ -49,38 +49,38 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - websecure
+  - websecure
   routes:
-    - kind: Rule
-      match: Host(`cs-api-test.vidaxl.net`) && PathPrefix(`/1/6e5e62e0735c927f01356628bbe0dc2d/orderservice/customerportal`)
-      middlewares:
-        - name: replacepathregex-order-service
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: order-service
-          passHostHeader: true
-          port: 80
-    - kind: Rule
-      match: Host(`cs-api-test.vidaxl.net`) && PathPrefix(`/1/6e5e62e0735c927f01356628bbe0dc2d/qualitypicturesservice/customerportal`)
-      middlewares:
-        - name: replacepathregex-qps-service
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: quality-pictures-service
-          passHostHeader: true
-          port: 80
-    - kind: Rule
-      match: Host(`cs-api-test.vidaxl.net`) && PathPrefix(`/1/6e5e62e0735c927f01356628bbe0dc2d/trackingservice/customerportal`)
-      middlewares:
-        - name: replacepathregex-tracking-service
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: tracking-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`cs-api-test.vidaxl.net`) && PathPrefix(`/1/6e5e62e0735c927f01356628bbe0dc2d/orderservice/customerportal`)
+    middlewares:
+    - name: replacepathregex-order-service
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: order-service
+      passHostHeader: true
+      port: 80
+  - kind: Rule
+    match: Host(`cs-api-test.vidaxl.net`) && PathPrefix(`/1/6e5e62e0735c927f01356628bbe0dc2d/qualitypicturesservice/customerportal`)
+    middlewares:
+    - name: replacepathregex-qps-service
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: quality-pictures-service
+      passHostHeader: true
+      port: 80
+  - kind: Rule
+    match: Host(`cs-api-test.vidaxl.net`) && PathPrefix(`/1/6e5e62e0735c927f01356628bbe0dc2d/trackingservice/customerportal`)
+    middlewares:
+    - name: replacepathregex-tracking-service
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: tracking-service
+      passHostHeader: true
+      port: 80
   tls:
     secretName: cs-api-ingress
     options:
@@ -129,6 +129,7 @@ spec:
     kind: ClusterIssuer
   commonName: cs-api-test.vidaxl.net
   dnsNames:
-    - cs-api-test.vidaxl.net
-  rotationPolicy: Always
+  - cs-api-test.vidaxl.net
+  privateKey:
+    rotationPolicy: Always
   revisionHistoryLimit: 3

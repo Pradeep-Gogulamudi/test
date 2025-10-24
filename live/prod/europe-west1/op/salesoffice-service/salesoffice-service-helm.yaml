@@ -29,7 +29,7 @@ metadata:
   name: salesoffice-service
   namespace: order-processing
 spec:
-  replicas: 1
+  replicas: 3
   selector:
     matchLabels: *labels
   template:
@@ -172,6 +172,11 @@ spec:
         - name: salesoffice-service
           passHostHeader: true
           port: 80
+          sticky:
+            cookie:
+              name: "traefik-session"
+              httpOnly: true
+              secure: true
   tls:
     secretName: op-services-cert
     options:

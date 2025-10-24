@@ -124,7 +124,7 @@ images:
   newTag: master-2
 - name: pc-design-fs-storage-transfer
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/pc-design-fs-storage-transfer
-  newTag: 20251013.1-d686742f402bda46200cc0aa1d5f7b1987371688
+  newTag: 20251022.2-6b90a381f9b22fa298e9efcfc640d3488d61ed6e
 - name: pc-excess-stock
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/pc-excess-stock
   newTag: master-5
@@ -133,7 +133,7 @@ images:
   newTag: master-5
 - name: product-catalog-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-catalog-service
-  newTag: master-19
+  newTag: 20251022.7-3a4d1d7863e33a12f92b856bb0ce55b26db77f34
 - name: product-categories-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-categories-service
   newTag: dev-4

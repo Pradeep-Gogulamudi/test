@@ -8,7 +8,7 @@ spec:
     repoURL: "ssh://git@github.com/Cloud-Technology-Solutions/vidaxl-k8s.git"
     targetRevision: master
   destination:
-    server: https://35.195.207.124
+    server: https://34.38.10.24
   syncPolicy:
     automated:
       prune: true

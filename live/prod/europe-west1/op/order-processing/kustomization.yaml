@@ -76,7 +76,7 @@ images:
   newTag: prod-3
 - name: caddy-invoice-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/caddy-invoice-service
-  newTag: 11b386a877f2bada1840e539cd8bcdc40e0bb95b
+  newTag: prod-20251022.1-31628ce6ea28dc001bafc5cf23a0ba10566ab2e7
 - name: cancellation-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/cancellation-service-cron
   newTag: prod-2
@@ -106,7 +106,7 @@ images:
   newTag: prod-6
 - name: esb
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb
-  newTag: prod-6046
+  newTag: prod-6812
 - name: esb-data-scrambler
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-data-scrambler
   newTag: prod-2
@@ -157,7 +157,7 @@ images:
   newTag: main-9
 - name: php-invoice-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/php-invoice-service
-  newTag: 11b386a877f2bada1840e539cd8bcdc40e0bb95b
+  newTag: prod-20251022.1-31628ce6ea28dc001bafc5cf23a0ba10566ab2e7
 - name: sales-offices-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/sales-offices-service
   newTag: cba022d033ddfbf4d3f6a06e5842225ec357a4d7

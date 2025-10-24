@@ -4,7 +4,6 @@ kind: Kustomization
 resources:
 - secret-manager-service-helm.yaml
 
-
 commonLabels:
   domain: order-processing
   env: prod
@@ -12,10 +11,10 @@ commonLabels:
 images:
 - name: secret-manager-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/secret-manager-service-cron
-  newTag: acc-1
+  newTag: 20251024.3-b941a589612da03eacc765c8af3e70d8f08ab184
 - name: secret-manager-service-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/secret-manager-service-fpm
-  newTag: acc-1
+  newTag: 20251024.3-b941a589612da03eacc765c8af3e70d8f08ab184
 - name: secret-manager-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/secret-manager-service-web
-  newTag: acc-1
+  newTag: 20251024.3-b941a589612da03eacc765c8af3e70d8f08ab184
