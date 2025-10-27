@@ -13,6 +13,7 @@ data:
   MYSQL_SSL_CERT: '/certs/client-cert.pem'
   MYSQL_SSL_SERVER_CA: '/certs/server-ca.pem'
   MYSQL_SSL_VERIFY: 'false'
+  DB_MMC_DSN: "mysql:dbname=mmc-4;host=10.67.0.205"
   APP_URL: 'https://op-management-test-4.vidaxl.org/admin/login/callback'
   OP_BASE_URL: 'http://esb-connector/connector/esb-op'
   ES_HOST: 'op-elastic-es-http.elastic.svc.cluster.local:9200'
