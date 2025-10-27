@@ -34,7 +34,7 @@ commonLabels:
 images:
 - name: esb
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/esb
-  newTag: 20251027.1-b89eed2cbebc88767dc31738dfb50e5e508e190b
+  newTag: 20251027.2-b89eed2cbebc88767dc31738dfb50e5e508e190b
 - name: gce-proxy
   newName: gcr.io/cloudsql-docker/gce-proxy
   newTag: 1.33.2
