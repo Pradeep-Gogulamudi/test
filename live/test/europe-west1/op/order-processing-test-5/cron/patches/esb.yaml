@@ -10,6 +10,8 @@ spec:
           command:  ["/bin/bash", "-c"]
           args: ["/phinx.sh; /start.sh"]
           env:
+            - name: PHINX_ENV
+              value: test-5
             - name: ESB_HOSTNAME
               value: esb-cron-test-5
             - $patch: delete
