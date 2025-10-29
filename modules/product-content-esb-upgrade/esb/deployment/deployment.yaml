@@ -97,4 +97,3 @@ spec:
             secretName: esb
       nodeSelector:
         node_pool: product-content-default
-
