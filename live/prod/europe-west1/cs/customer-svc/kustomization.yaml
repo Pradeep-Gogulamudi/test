@@ -196,6 +196,10 @@ patches:
   target:
     kind: Deployment
     name: zendesk-retention-service-script
+- path: patches/jira-service-v2.yaml
+  target:
+    kind: Deployment
+    name: jira-service-v2
 
 commonLabels:
   domain: customer-svc
