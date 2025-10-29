@@ -220,6 +220,10 @@ patches:
   target:
     kind: Deployment
     name: zendesk-helpcenter-api-service
+- path: patches/jira-service-v2.yaml
+  target:
+    kind: Deployment
+    name: jira-service-v2
 
 commonLabels:
   domain: customer-svc
