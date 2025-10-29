@@ -11,7 +11,7 @@ spec:
     kind: ClusterIssuer
   commonName: cs-services-acc.vidaxl.net
   dnsNames:
-    - cs-services-acc.vidaxl.net
+  - cs-services-acc.vidaxl.net
   privateKey:
     rotationPolicy: Never
   revisionHistoryLimit: 3
@@ -23,19 +23,19 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - web
+  - web
   routes:
-    - kind: Rule
-      match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/auth-api-service`)
-      middlewares:
-        - name: https-only
-          namespace: default
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: auth-api-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/auth-api-service`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: auth-api-service
+      passHostHeader: true
+      port: 80
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
@@ -44,18 +44,18 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - websecure
+  - websecure
   routes:
-    - kind: Rule
-      match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/auth-api-service`)
-      middlewares:
-        - name: auth-api-service-vidaxl-net-rewrite
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: auth-api-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/auth-api-service`)
+    middlewares:
+    - name: auth-api-service-vidaxl-net-rewrite
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: auth-api-service
+      passHostHeader: true
+      port: 80
   tls:
     secretName: customer-services-vidaxl-net-cert
     options:
@@ -78,19 +78,19 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - web
+  - web
   routes:
-    - kind: Rule
-      match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/cs-documents-search-service`)
-      middlewares:
-        - name: https-only
-          namespace: default
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: cs-documents-search-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/cs-documents-search-service`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: cs-documents-search-service
+      passHostHeader: true
+      port: 80
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
@@ -99,18 +99,18 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - websecure
+  - websecure
   routes:
-    - kind: Rule
-      match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/cs-documents-search-service`)
-      middlewares:
-        - name: cs-documents-search-service-vidaxl-net-rewrite
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: cs-documents-search-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/cs-documents-search-service`)
+    middlewares:
+    - name: cs-documents-search-service-vidaxl-net-rewrite
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: cs-documents-search-service
+      passHostHeader: true
+      port: 80
   tls:
     secretName: customer-services-vidaxl-net-cert
     options:
@@ -133,19 +133,19 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - web
+  - web
   routes:
-    - kind: Rule
-      match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/cs-tracking-api-service`)
-      middlewares:
-        - name: https-only
-          namespace: default
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: cs-tracking-api-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/cs-tracking-api-service`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: cs-tracking-api-service
+      passHostHeader: true
+      port: 80
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
@@ -154,18 +154,18 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - websecure
+  - websecure
   routes:
-    - kind: Rule
-      match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/cs-tracking-api-service`)
-      middlewares:
-        - name: cs-tracking-api-service-vidaxl-net-rewrite
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: cs-tracking-api-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/cs-tracking-api-service`)
+    middlewares:
+    - name: cs-tracking-api-service-vidaxl-net-rewrite
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: cs-tracking-api-service
+      passHostHeader: true
+      port: 80
   tls:
     secretName: customer-services-vidaxl-net-cert
     options:
@@ -188,19 +188,19 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - web
+  - web
   routes:
-    - kind: Rule
-      match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/elasticsearch-db-service`)
-      middlewares:
-        - name: https-only
-          namespace: default
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: elasticsearch-db-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/elasticsearch-db-service`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: elasticsearch-db-service
+      passHostHeader: true
+      port: 80
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
@@ -209,18 +209,18 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - websecure
+  - websecure
   routes:
-    - kind: Rule
-      match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/elasticsearch-db-service`)
-      middlewares:
-        - name: elasticsearch-db-service-vidaxl-net-rewrite
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: elasticsearch-db-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/elasticsearch-db-service`)
+    middlewares:
+    - name: elasticsearch-db-service-vidaxl-net-rewrite
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: elasticsearch-db-service
+      passHostHeader: true
+      port: 80
   tls:
     secretName: customer-services-vidaxl-net-cert
     options:
@@ -243,19 +243,19 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - web
+  - web
   routes:
-    - kind: Rule
-      match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/es-api-service`)
-      middlewares:
-        - name: https-only
-          namespace: default
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: es-api-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/es-api-service`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: es-api-service
+      passHostHeader: true
+      port: 80
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
@@ -264,18 +264,18 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - websecure
+  - websecure
   routes:
-    - kind: Rule
-      match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/es-api-service`)
-      middlewares:
-        - name: es-api-service-vidaxl-net-rewrite
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: es-api-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/es-api-service`)
+    middlewares:
+    - name: es-api-service-vidaxl-net-rewrite
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: es-api-service
+      passHostHeader: true
+      port: 80
   tls:
     secretName: customer-services-vidaxl-net-cert
     options:
@@ -298,19 +298,19 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - web
+  - web
   routes:
-    - kind: Rule
-      match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/fps-order-sync-service`)
-      middlewares:
-        - name: https-only
-          namespace: default
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: fps-order-sync-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/fps-order-sync-service`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: fps-order-sync-service
+      passHostHeader: true
+      port: 80
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
@@ -319,18 +319,18 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - websecure
+  - websecure
   routes:
-    - kind: Rule
-      match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/fps-order-sync-service`)
-      middlewares:
-        - name: fps-order-sync-service-vidaxl-net-rewrite
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: fps-order-sync-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/fps-order-sync-service`)
+    middlewares:
+    - name: fps-order-sync-service-vidaxl-net-rewrite
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: fps-order-sync-service
+      passHostHeader: true
+      port: 80
   tls:
     secretName: customer-services-vidaxl-net-cert
     options:
@@ -353,19 +353,19 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - web
+  - web
   routes:
-    - kind: Rule
-      match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/memo-api-service`)
-      middlewares:
-        - name: https-only
-          namespace: default
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: memo-api-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/memo-api-service`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: memo-api-service
+      passHostHeader: true
+      port: 80
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
@@ -374,18 +374,18 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - websecure
+  - websecure
   routes:
-    - kind: Rule
-      match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/memo-api-service`)
-      middlewares:
-        - name: memo-api-service-vidaxl-net-rewrite
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: memo-api-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/memo-api-service`)
+    middlewares:
+    - name: memo-api-service-vidaxl-net-rewrite
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: memo-api-service
+      passHostHeader: true
+      port: 80
   tls:
     secretName: customer-services-vidaxl-net-cert
     options:
@@ -408,19 +408,19 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - web
+  - web
   routes:
-    - kind: Rule
-      match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/my-account-api-service`)
-      middlewares:
-        - name: https-only
-          namespace: default
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: my-account-api-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/my-account-api-service`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: my-account-api-service
+      passHostHeader: true
+      port: 80
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
@@ -429,18 +429,18 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - websecure
+  - websecure
   routes:
-    - kind: Rule
-      match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/my-account-api-service`)
-      middlewares:
-        - name: my-account-api-service-vidaxl-net-rewrite
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: my-account-api-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/my-account-api-service`)
+    middlewares:
+    - name: my-account-api-service-vidaxl-net-rewrite
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: my-account-api-service
+      passHostHeader: true
+      port: 80
   tls:
     secretName: customer-services-vidaxl-net-cert
     options:
@@ -463,19 +463,19 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - web
+  - web
   routes:
-    - kind: Rule
-      match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/order-search-api-service`)
-      middlewares:
-        - name: https-only
-          namespace: default
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: order-search-api-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/order-search-api-service`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: order-search-api-service
+      passHostHeader: true
+      port: 80
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
@@ -484,18 +484,18 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - websecure
+  - websecure
   routes:
-    - kind: Rule
-      match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/order-search-api-service`)
-      middlewares:
-        - name: order-search-api-service-vidaxl-net-rewrite
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: order-search-api-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/order-search-api-service`)
+    middlewares:
+    - name: order-search-api-service-vidaxl-net-rewrite
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: order-search-api-service
+      passHostHeader: true
+      port: 80
   tls:
     secretName: customer-services-vidaxl-net-cert
     options:
@@ -518,19 +518,19 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - web
+  - web
   routes:
-    - kind: Rule
-      match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/order-service`)
-      middlewares:
-        - name: https-only
-          namespace: default
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: order-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/order-service`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: order-service
+      passHostHeader: true
+      port: 80
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
@@ -539,18 +539,18 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - websecure
+  - websecure
   routes:
-    - kind: Rule
-      match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/order-service`)
-      middlewares:
-        - name: order-service-vidaxl-net-rewrite
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: order-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/order-service`)
+    middlewares:
+    - name: order-service-vidaxl-net-rewrite
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: order-service
+      passHostHeader: true
+      port: 80
   tls:
     secretName: customer-services-vidaxl-net-cert
     options:
@@ -573,19 +573,19 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - web
+  - web
   routes:
-    - kind: Rule
-      match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/order-status-tracking-service`)
-      middlewares:
-        - name: https-only
-          namespace: default
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: order-status-tracking-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/order-status-tracking-service`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: order-status-tracking-service
+      passHostHeader: true
+      port: 80
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
@@ -594,18 +594,18 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - websecure
+  - websecure
   routes:
-    - kind: Rule
-      match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/order-status-tracking-service`)
-      middlewares:
-        - name: order-status-tracking-service-vidaxl-net-rewrite
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: order-status-tracking-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/order-status-tracking-service`)
+    middlewares:
+    - name: order-status-tracking-service-vidaxl-net-rewrite
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: order-status-tracking-service
+      passHostHeader: true
+      port: 80
   tls:
     secretName: customer-services-vidaxl-net-cert
     options:
@@ -628,19 +628,19 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - web
+  - web
   routes:
-    - kind: Rule
-      match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/quality-pictures-service`)
-      middlewares:
-        - name: https-only
-          namespace: default
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: quality-pictures-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/quality-pictures-service`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: quality-pictures-service
+      passHostHeader: true
+      port: 80
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
@@ -649,18 +649,18 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - websecure
+  - websecure
   routes:
-    - kind: Rule
-      match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/quality-pictures-service`)
-      middlewares:
-        - name: quality-pictures-service-vidaxl-net-rewrite
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: quality-pictures-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/quality-pictures-service`)
+    middlewares:
+    - name: quality-pictures-service-vidaxl-net-rewrite
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: quality-pictures-service
+      passHostHeader: true
+      port: 80
   tls:
     secretName: customer-services-vidaxl-net-cert
     options:
@@ -683,19 +683,19 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - web
+  - web
   routes:
-    - kind: Rule
-      match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/jira-service`)
-      middlewares:
-        - name: https-only
-          namespace: default
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: jira-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/jira-service`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: jira-service
+      passHostHeader: true
+      port: 80
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
@@ -704,18 +704,18 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - websecure
+  - websecure
   routes:
-    - kind: Rule
-      match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/jira-service`)
-      middlewares:
-        - name: jira-service-vidaxl-net-rewrite
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: jira-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/jira-service`)
+    middlewares:
+    - name: jira-service-vidaxl-net-rewrite
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: jira-service
+      passHostHeader: true
+      port: 80
   tls:
     secretName: customer-services-vidaxl-net-cert
     options:
@@ -732,6 +732,7 @@ spec:
     replacement: /$1
 ---
 
+
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
@@ -740,19 +741,19 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - web
+  - web
   routes:
-    - kind: Rule
-      match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/sap-service`)
-      middlewares:
-        - name: https-only
-          namespace: default
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: sap-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/sap-service`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: sap-service
+      passHostHeader: true
+      port: 80
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
@@ -761,18 +762,18 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - websecure
+  - websecure
   routes:
-    - kind: Rule
-      match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/sap-service`)
-      middlewares:
-        - name: sap-service-vidaxl-net-rewrite
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: sap-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/sap-service`)
+    middlewares:
+    - name: sap-service-vidaxl-net-rewrite
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: sap-service
+      passHostHeader: true
+      port: 80
   tls:
     secretName: customer-services-vidaxl-net-cert
     options:
@@ -795,19 +796,19 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - web
+  - web
   routes:
-    - kind: Rule
-      match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/tracking-service`)
-      middlewares:
-        - name: https-only
-          namespace: default
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: tracking-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/tracking-service`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: tracking-service
+      passHostHeader: true
+      port: 80
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
@@ -816,18 +817,18 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - websecure
+  - websecure
   routes:
-    - kind: Rule
-      match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/tracking-service`)
-      middlewares:
-        - name: tracking-service-vidaxl-net-rewrite
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: tracking-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/tracking-service`)
+    middlewares:
+    - name: tracking-service-vidaxl-net-rewrite
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: tracking-service
+      passHostHeader: true
+      port: 80
   tls:
     secretName: customer-services-vidaxl-net-cert
     options:
@@ -850,19 +851,19 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - web
+  - web
   routes:
-    - kind: Rule
-      match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/user-data-couchbase-service`)
-      middlewares:
-        - name: https-only
-          namespace: default
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: user-data-couchbase-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/user-data-couchbase-service`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: user-data-couchbase-service
+      passHostHeader: true
+      port: 80
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
@@ -871,18 +872,18 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - websecure
+  - websecure
   routes:
-    - kind: Rule
-      match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/user-data-couchbase-service`)
-      middlewares:
-        - name: user-data-couchbase-service-vidaxl-net-rewrite
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: user-data-couchbase-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/user-data-couchbase-service`)
+    middlewares:
+    - name: user-data-couchbase-service-vidaxl-net-rewrite
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: user-data-couchbase-service
+      passHostHeader: true
+      port: 80
   tls:
     secretName: customer-services-vidaxl-net-cert
     options:
@@ -905,19 +906,19 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - web
+  - web
   routes:
-    - kind: Rule
-      match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/elasticsearch`)
-      middlewares:
-        - name: https-only
-          namespace: default
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: elasticsearch
-          passHostHeader: true
-          port: 9200
+  - kind: Rule
+    match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/elasticsearch`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: elasticsearch
+      passHostHeader: true
+      port: 9200
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
@@ -926,18 +927,18 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - websecure
+  - websecure
   routes:
-    - kind: Rule
-      match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/elasticsearch`)
-      middlewares:
-        - name: elasticsearch-vidaxl-net-rewrite
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: elasticsearch
-          passHostHeader: true
-          port: 9200
+  - kind: Rule
+    match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/elasticsearch`)
+    middlewares:
+    - name: elasticsearch-vidaxl-net-rewrite
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: elasticsearch
+      passHostHeader: true
+      port: 9200
   tls:
     secretName: customer-services-vidaxl-net-cert
     options:
@@ -960,19 +961,19 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - web
+  - web
   routes:
-    - kind: Rule
-      match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/cs-firestore-db-service`)
-      middlewares:
-        - name: https-only
-          namespace: default
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: cs-firestore-db-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/cs-firestore-db-service`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: cs-firestore-db-service
+      passHostHeader: true
+      port: 80
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
@@ -981,18 +982,18 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - websecure
+  - websecure
   routes:
-    - kind: Rule
-      match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/cs-firestore-db-service`)
-      middlewares:
-        - name: cs-firestore-db-service-vidaxl-net-rewrite
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: cs-firestore-db-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/cs-firestore-db-service`)
+    middlewares:
+    - name: cs-firestore-db-service-vidaxl-net-rewrite
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: cs-firestore-db-service
+      passHostHeader: true
+      port: 80
   tls:
     secretName: customer-services-vidaxl-net-cert
     options:
@@ -1015,19 +1016,19 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - web
+  - web
   routes:
-    - kind: Rule
-      match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/cs-convo-service`)
-      middlewares:
-        - name: https-only
-          namespace: default
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: cs-convo-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/cs-convo-service`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: cs-convo-service
+      passHostHeader: true
+      port: 80
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
@@ -1036,18 +1037,18 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - websecure
+  - websecure
   routes:
-    - kind: Rule
-      match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/cs-convo-service`)
-      middlewares:
-        - name: cs-convo-service-vidaxl-net-rewrite
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: cs-convo-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/cs-convo-service`)
+    middlewares:
+    - name: cs-convo-service-vidaxl-net-rewrite
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: cs-convo-service
+      passHostHeader: true
+      port: 80
   tls:
     secretName: customer-services-vidaxl-net-cert
     options:
@@ -1070,19 +1071,19 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - web
+  - web
   routes:
-    - kind: Rule
-      match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/picture-portal-service`)
-      middlewares:
-        - name: https-only
-          namespace: default
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: picture-portal-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/picture-portal-service`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: picture-portal-service
+      passHostHeader: true
+      port: 80
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
@@ -1091,18 +1092,18 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - websecure
+  - websecure
   routes:
-    - kind: Rule
-      match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/picture-portal-service`)
-      middlewares:
-        - name: picture-portal-service-vidaxl-net-rewrite
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: picture-portal-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/picture-portal-service`)
+    middlewares:
+    - name: picture-portal-service-vidaxl-net-rewrite
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: picture-portal-service
+      passHostHeader: true
+      port: 80
   tls:
     secretName: customer-services-vidaxl-net-cert
     options:
@@ -1125,19 +1126,19 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - web
+  - web
   routes:
-    - kind: Rule
-      match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/cs-suggestions-api-service`)
-      middlewares:
-        - name: https-only
-          namespace: default
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: cs-suggestions-api-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/cs-suggestions-api-service`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: cs-suggestions-api-service
+      passHostHeader: true
+      port: 80
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
@@ -1146,19 +1147,19 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - websecure
+  - websecure
   routes:
-    - kind: Rule
-      match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/cs-suggestions-api-service`)
-      middlewares:
-        - name: cs-suggestions-api-service-vidaxl-net-rewrite
-        - name: ipwhitelist
-          #- name: cors-suggestions-acc
-          namespace: default
-      services:
-        - name: cs-suggestions-api-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/cs-suggestions-api-service`)
+    middlewares:
+    - name: cs-suggestions-api-service-vidaxl-net-rewrite
+    - name: ipwhitelist
+      #- name: cors-suggestions-acc
+      namespace: default
+    services:
+    - name: cs-suggestions-api-service
+      passHostHeader: true
+      port: 80
   tls:
     secretName: customer-services-vidaxl-net-cert
     options:
@@ -1181,14 +1182,14 @@ metadata:
 spec:
   headers:
     accessControlAllowMethods:
-      - "GET"
-      - "POST"
-      - "PUT"
+    - "GET"
+    - "POST"
+    - "PUT"
     accessControlAllowHeaders:
-      - "*"
+    - "*"
     accessControlAllowOriginList:
-      - "https://vidaxl1576064211.zendesk.com/"
-      - "https://1013828.apps.zdusercontent.com/"
+    - "https://vidaxl1576064211.zendesk.com/"
+    - "https://1013828.apps.zdusercontent.com/"
     accessControlMaxAge: 100
     addVaryHeader: true
 ---
@@ -1199,19 +1200,19 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - web
+  - web
   routes:
-    - kind: Rule
-      match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/cs-intent-detection-service`)
-      middlewares:
-        - name: https-only
-          namespace: default
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: cs-intent-detection-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/cs-intent-detection-service`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: cs-intent-detection-service
+      passHostHeader: true
+      port: 80
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
@@ -1220,18 +1221,18 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - websecure
+  - websecure
   routes:
-    - kind: Rule
-      match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/cs-intent-detection-service`)
-      middlewares:
-        - name: cs-intent-detection-service-vidaxl-net-rewrite
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: cs-intent-detection-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/cs-intent-detection-service`)
+    middlewares:
+    - name: cs-intent-detection-service-vidaxl-net-rewrite
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: cs-intent-detection-service
+      passHostHeader: true
+      port: 80
   tls:
     secretName: customer-services-vidaxl-net-cert
     options:
@@ -1254,19 +1255,19 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - web
+  - web
   routes:
-    - kind: Rule
-      match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/pii-masking-service`)
-      middlewares:
-        - name: https-only
-          namespace: default
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: pii-masking-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/pii-masking-service`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: pii-masking-service
+      passHostHeader: true
+      port: 80
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
@@ -1275,18 +1276,18 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - websecure
+  - websecure
   routes:
-    - kind: Rule
-      match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/pii-masking-service`)
-      middlewares:
-        - name: pii-masking-service-vidaxl-net-rewrite
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: pii-masking-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/pii-masking-service`)
+    middlewares:
+    - name: pii-masking-service-vidaxl-net-rewrite
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: pii-masking-service
+      passHostHeader: true
+      port: 80
   tls:
     secretName: customer-services-vidaxl-net-cert
     options:
@@ -1309,19 +1310,19 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - web
+  - web
   routes:
-    - kind: Rule
-      match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/zendesk-retention-service`)
-      middlewares:
-        - name: https-only
-          namespace: default
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: zendesk-retention-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/zendesk-retention-service`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: zendesk-retention-service
+      passHostHeader: true
+      port: 80
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
@@ -1330,18 +1331,18 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - websecure
+  - websecure
   routes:
-    - kind: Rule
-      match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/zendesk-retention-service`)
-      middlewares:
-        - name: zendesk-retention-service-vidaxl-net-rewrite
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: zendesk-retention-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/zendesk-retention-service`)
+    middlewares:
+    - name: zendesk-retention-service-vidaxl-net-rewrite
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: zendesk-retention-service
+      passHostHeader: true
+      port: 80
   tls:
     secretName: customer-services-vidaxl-net-cert
     options:
@@ -1364,19 +1365,19 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - web
+  - web
   routes:
-    - kind: Rule
-      match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/cs-corea-service`)
-      middlewares:
-        - name: https-only
-          namespace: default
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: cs-corea-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/cs-corea-service`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: cs-corea-service
+      passHostHeader: true
+      port: 80
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
@@ -1385,18 +1386,18 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - websecure
+  - websecure
   routes:
-    - kind: Rule
-      match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/cs-corea-service`)
-      middlewares:
-        - name: cs-corea-service-vidaxl-net-rewrite
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: cs-corea-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/cs-corea-service`)
+    middlewares:
+    - name: cs-corea-service-vidaxl-net-rewrite
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: cs-corea-service
+      passHostHeader: true
+      port: 80
   tls:
     secretName: customer-services-vidaxl-net-cert
     options:
@@ -1419,19 +1420,19 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - web
+  - web
   routes:
-    - kind: Rule
-      match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/cs-order-return-api-service`)
-      middlewares:
-        - name: https-only
-          namespace: default
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: cs-order-return-api-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/cs-order-return-api-service`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: cs-order-return-api-service
+      passHostHeader: true
+      port: 80
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
@@ -1440,18 +1441,18 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - websecure
+  - websecure
   routes:
-    - kind: Rule
-      match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/cs-order-return-api-service`)
-      middlewares:
-        - name: cs-order-return-api-service-vidaxl-net-rewrite
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: cs-order-return-api-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/cs-order-return-api-service`)
+    middlewares:
+    - name: cs-order-return-api-service-vidaxl-net-rewrite
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: cs-order-return-api-service
+      passHostHeader: true
+      port: 80
   tls:
     secretName: customer-services-vidaxl-net-cert
     options:
@@ -1474,19 +1475,19 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - web
+  - web
   routes:
-    - kind: Rule
-      match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/cs-order-refund-api-service`)
-      middlewares:
-        - name: https-only
-          namespace: default
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: cs-order-refund-api-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/cs-order-refund-api-service`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: cs-order-refund-api-service
+      passHostHeader: true
+      port: 80
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
@@ -1495,18 +1496,18 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - websecure
+  - websecure
   routes:
-    - kind: Rule
-      match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/cs-order-refund-api-service`)
-      middlewares:
-        - name: cs-order-refund-api-service-vidaxl-net-rewrite
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: cs-order-refund-api-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/cs-order-refund-api-service`)
+    middlewares:
+    - name: cs-order-refund-api-service-vidaxl-net-rewrite
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: cs-order-refund-api-service
+      passHostHeader: true
+      port: 80
   tls:
     secretName: customer-services-vidaxl-net-cert
     options:
@@ -1529,19 +1530,19 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - web
+  - web
   routes:
-    - kind: Rule
-      match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/cs-order-cancellation-api-service`)
-      middlewares:
-        - name: https-only
-          namespace: default
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: cs-order-cancellation-api-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/cs-order-cancellation-api-service`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: cs-order-cancellation-api-service
+      passHostHeader: true
+      port: 80
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
@@ -1550,18 +1551,18 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - websecure
+  - websecure
   routes:
-    - kind: Rule
-      match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/cs-order-cancellation-api-service`)
-      middlewares:
-        - name: cs-order-cancellation-api-service-vidaxl-net-rewrite
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: cs-order-cancellation-api-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/cs-order-cancellation-api-service`)
+    middlewares:
+    - name: cs-order-cancellation-api-service-vidaxl-net-rewrite
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: cs-order-cancellation-api-service
+      passHostHeader: true
+      port: 80
   tls:
     secretName: customer-services-vidaxl-net-cert
     options:
@@ -1584,19 +1585,19 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - web
+  - web
   routes:
-    - kind: Rule
-      match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/cs-order-replacement-api-service`)
-      middlewares:
-        - name: https-only
-          namespace: default
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: cs-order-replacement-api-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/cs-order-replacement-api-service`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: cs-order-replacement-api-service
+      passHostHeader: true
+      port: 80
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
@@ -1605,18 +1606,18 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - websecure
+  - websecure
   routes:
-    - kind: Rule
-      match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/cs-order-replacement-api-service`)
-      middlewares:
-        - name: cs-order-replacement-api-service-vidaxl-net-rewrite
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: cs-order-replacement-api-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/cs-order-replacement-api-service`)
+    middlewares:
+    - name: cs-order-replacement-api-service-vidaxl-net-rewrite
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: cs-order-replacement-api-service
+      passHostHeader: true
+      port: 80
   tls:
     secretName: customer-services-vidaxl-net-cert
     options:
@@ -1639,19 +1640,19 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - web
+  - web
   routes:
-    - kind: Rule
-      match: "Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/test-result`)"
-      services:
-        - name: cs-api-automation
-          passHostHeader: true
-          port: 80
-      middlewares:
-        - name: https-only
-          namespace: default
-        - name: ipwhitelist
-          namespace: default
+  - kind: Rule
+    match: "Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/test-result`)"
+    services:
+    - name: cs-api-automation
+      passHostHeader: true
+      port: 80
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
@@ -1660,18 +1661,18 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - websecure
+  - websecure
   routes:
-    - kind: Rule
-      match: "Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/test-result`)"
-      middlewares:
-        - name: strip-test-result-prefix
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: cs-api-automation
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: "Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/test-result`)"
+    middlewares:
+    - name: strip-test-result-prefix
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: cs-api-automation
+      passHostHeader: true
+      port: 80
   tls:
     secretName: customer-services-vidaxl-net-cert
     options:
@@ -1694,19 +1695,19 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - web
+  - web
   routes:
-    - kind: Rule
-      match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/cs-invoice-sender-service`)
-      middlewares:
-        - name: https-only
-          namespace: default
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: cs-invoice-sender-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/cs-invoice-sender-service`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: cs-invoice-sender-service
+      passHostHeader: true
+      port: 80
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
@@ -1715,18 +1716,18 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - websecure
+  - websecure
   routes:
-    - kind: Rule
-      match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/cs-invoice-sender-service`)
-      middlewares:
-        - name: cs-invoice-sender-service-vidaxl-net-rewrite
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: cs-invoice-sender-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/cs-invoice-sender-service`)
+    middlewares:
+    - name: cs-invoice-sender-service-vidaxl-net-rewrite
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: cs-invoice-sender-service
+      passHostHeader: true
+      port: 80
   tls:
     secretName: customer-services-vidaxl-net-cert
     options:
@@ -1749,19 +1750,19 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - web
+  - web
   routes:
-    - kind: Rule
-      match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/cs-product-state-service`)
-      middlewares:
-        - name: https-only
-          namespace: default
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: cs-product-state-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/cs-product-state-service`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: cs-product-state-service
+      passHostHeader: true
+      port: 80
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
@@ -1770,18 +1771,18 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - websecure
+  - websecure
   routes:
-    - kind: Rule
-      match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/cs-product-state-service`)
-      middlewares:
-        - name: cs-product-state-service-vidaxl-net-rewrite
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: cs-product-state-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/cs-product-state-service`)
+    middlewares:
+    - name: cs-product-state-service-vidaxl-net-rewrite
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: cs-product-state-service
+      passHostHeader: true
+      port: 80
   tls:
     secretName: customer-services-vidaxl-net-cert
     options:
@@ -1804,19 +1805,19 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - web
+  - web
   routes:
-    - kind: Rule
-      match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/cs-warranty-service`)
-      middlewares:
-        - name: https-only
-          namespace: default
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: cs-warranty-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/cs-warranty-service`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: cs-warranty-service
+      passHostHeader: true
+      port: 80
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
@@ -1825,18 +1826,18 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - websecure
+  - websecure
   routes:
-    - kind: Rule
-      match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/cs-warranty-service`)
-      middlewares:
-        - name: cs-warranty-service-vidaxl-net-rewrite
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: cs-warranty-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/cs-warranty-service`)
+    middlewares:
+    - name: cs-warranty-service-vidaxl-net-rewrite
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: cs-warranty-service
+      passHostHeader: true
+      port: 80
   tls:
     secretName: customer-services-vidaxl-net-cert
     options:
@@ -1859,19 +1860,19 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - web
+  - web
   routes:
-    - kind: Rule
-      match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/cs-cooling-off-period-service`)
-      middlewares:
-        - name: https-only
-          namespace: default
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: cs-cooling-off-period-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/cs-cooling-off-period-service`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: cs-cooling-off-period-service
+      passHostHeader: true
+      port: 80
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
@@ -1880,18 +1881,18 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - websecure
+  - websecure
   routes:
-    - kind: Rule
-      match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/cs-cooling-off-period-service`)
-      middlewares:
-        - name: cs-cooling-off-period-service-vidaxl-net-rewrite
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: cs-cooling-off-period-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/cs-cooling-off-period-service`)
+    middlewares:
+    - name: cs-cooling-off-period-service-vidaxl-net-rewrite
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: cs-cooling-off-period-service
+      passHostHeader: true
+      port: 80
   tls:
     secretName: customer-services-vidaxl-net-cert
     options:
@@ -1914,19 +1915,19 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - web
+  - web
   routes:
-    - kind: Rule
-      match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/zendesk-api-service`)
-      middlewares:
-        - name: https-only
-          namespace: default
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: zendesk-api-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/zendesk-api-service`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: zendesk-api-service
+      passHostHeader: true
+      port: 80
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
@@ -1935,18 +1936,18 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - websecure
+  - websecure
   routes:
-    - kind: Rule
-      match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/zendesk-api-service`)
-      middlewares:
-        - name: zendesk-api-service-vidaxl-net-rewrite
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: zendesk-api-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/zendesk-api-service`)
+    middlewares:
+    - name: zendesk-api-service-vidaxl-net-rewrite
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: zendesk-api-service
+      passHostHeader: true
+      port: 80
   tls:
     secretName: customer-services-vidaxl-net-cert
     options:
@@ -1969,19 +1970,19 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - web
+  - web
   routes:
-    - kind: Rule
-      match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/cs-performance-automation`)
-      middlewares:
-        - name: https-only
-          namespace: default
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: cs-performance-automation
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/cs-performance-automation`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: cs-performance-automation
+      passHostHeader: true
+      port: 80
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
@@ -1990,18 +1991,18 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - websecure
+  - websecure
   routes:
-    - kind: Rule
-      match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/cs-performance-automation`)
-      middlewares:
-        - name: cs-performance-automation-vidaxl-net-rewrite
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: cs-performance-automation
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/cs-performance-automation`)
+    middlewares:
+    - name: cs-performance-automation-vidaxl-net-rewrite
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: cs-performance-automation
+      passHostHeader: true
+      port: 80
   tls:
     secretName: customer-services-vidaxl-net-cert
     options:
@@ -2024,19 +2025,19 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - web
+  - web
   routes:
-    - kind: Rule
-      match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/cs-user-service`)
-      middlewares:
-        - name: https-only
-          namespace: default
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: cs-user-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/cs-user-service`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: cs-user-service
+      passHostHeader: true
+      port: 80
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
@@ -2045,18 +2046,18 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - websecure
+  - websecure
   routes:
-    - kind: Rule
-      match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/cs-user-service`)
-      middlewares:
-        - name: cs-user-service-vidaxl-net-rewrite
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: cs-user-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/cs-user-service`)
+    middlewares:
+    - name: cs-user-service-vidaxl-net-rewrite
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: cs-user-service
+      passHostHeader: true
+      port: 80
   tls:
     secretName: customer-services-vidaxl-net-cert
     options:
@@ -2079,19 +2080,19 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - web
+  - web
   routes:
-    - kind: Rule
-      match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/cs-banner-api-service`)
-      middlewares:
-        - name: https-only
-          namespace: default
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: cs-banner-api-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/cs-banner-api-service`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: cs-banner-api-service
+      passHostHeader: true
+      port: 80
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
@@ -2100,18 +2101,18 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - websecure
+  - websecure
   routes:
-    - kind: Rule
-      match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/cs-banner-api-service`)
-      middlewares:
-        - name: cs-banner-api-service-vidaxl-net-rewrite
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: cs-banner-api-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/cs-banner-api-service`)
+    middlewares:
+    - name: cs-banner-api-service-vidaxl-net-rewrite
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: cs-banner-api-service
+      passHostHeader: true
+      port: 80
   tls:
     secretName: customer-services-vidaxl-net-cert
     options:
@@ -2134,19 +2135,19 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - web
+  - web
   routes:
-    - kind: Rule
-      match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/order-service/v2`)
-      middlewares:
-        - name: https-only
-          namespace: default
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: order-service-v2
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/order-service/v2`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: order-service-v2
+      passHostHeader: true
+      port: 80
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
@@ -2155,18 +2156,18 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - websecure
+  - websecure
   routes:
-    - kind: Rule
-      match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/order-service/v2`)
-      middlewares:
-        - name: order-service-v2-vidaxl-net-rewrite
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: order-service-v2
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/order-service/v2`)
+    middlewares:
+    - name: order-service-v2-vidaxl-net-rewrite
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: order-service-v2
+      passHostHeader: true
+      port: 80
   tls:
     secretName: customer-services-vidaxl-net-cert
     options:
@@ -2189,19 +2190,19 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - web
+  - web
   routes:
-    - kind: Rule
-      match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/otp-api-service`)
-      middlewares:
-        - name: https-only
-          namespace: default
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: otp-api-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/otp-api-service`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: otp-api-service
+      passHostHeader: true
+      port: 80
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
@@ -2210,18 +2211,18 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - websecure
+  - websecure
   routes:
-    - kind: Rule
-      match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/otp-api-service`)
-      middlewares:
-        - name: otp-api-service-vidaxl-net-rewrite
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: otp-api-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/otp-api-service`)
+    middlewares:
+    - name: otp-api-service-vidaxl-net-rewrite
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: otp-api-service
+      passHostHeader: true
+      port: 80
   tls:
     secretName: customer-services-vidaxl-net-cert
     options:
@@ -2244,19 +2245,19 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - web
+  - web
   routes:
-    - kind: Rule
-      match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/zendesk-helpcenter-api-service`)
-      middlewares:
-        - name: https-only
-          namespace: default
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: zendesk-helpcenter-api-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/zendesk-helpcenter-api-service`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: zendesk-helpcenter-api-service
+      passHostHeader: true
+      port: 80
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
@@ -2265,18 +2266,18 @@ metadata:
   namespace: customer-svc
 spec:
   entryPoints:
-    - websecure
+  - websecure
   routes:
-    - kind: Rule
-      match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/zendesk-helpcenter-api-service`)
-      middlewares:
-        - name: zendesk-helpcenter-api-service-vidaxl-net-rewrite
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: zendesk-helpcenter-api-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/zendesk-helpcenter-api-service`)
+    middlewares:
+    - name: zendesk-helpcenter-api-service-vidaxl-net-rewrite
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: zendesk-helpcenter-api-service
+      passHostHeader: true
+      port: 80
   tls:
     secretName: customer-services-vidaxl-net-cert
     options:
@@ -2291,3 +2292,60 @@ spec:
   replacePathRegex:
     regex: ^/zendesk-helpcenter-api-service/(.*)
     replacement: /$1
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: jira-service-v2-vidaxl-net-http
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - web
+  routes:
+  - kind: Rule
+    match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/jira-service-v2`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: jira-service-v2
+      passHostHeader: true
+      port: 80
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: jira-service-v2-vidaxl-net-https
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - websecure
+  routes:
+  - kind: Rule
+    match: Host(`cs-services-acc.vidaxl.net`) && PathPrefix(`/jira-service-v2`)
+    middlewares:
+    - name: jira-service-v2-vidaxl-net-rewrite
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: jira-service-v2
+      passHostHeader: true
+      port: 80
+  tls:
+    secretName: customer-services-vidaxl-net-cert
+    options:
+      name: tls13
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: jira-service-v2-vidaxl-net-rewrite
+  namespace: customer-svc
+spec:
+  replacePathRegex:
+    regex: ^/jira-service-v2/(.*)
+    replacement: /$1
+---
+
