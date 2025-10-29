@@ -27,7 +27,7 @@ spec:
             ]
           env:
             - name: CLOUDSQL_PROXY_CONN_STR
-              value: "vdxl-acc-product-content-01:europe-west1:acc-product-content-esb-mysql"
+              value: "vdxl-acc-product-content-01:europe-west1:acc-product-content-esb-mysql-php-upgrade"
               # valueFrom:
               #   secretKeyRef:
               #     name: csql
@@ -97,3 +97,4 @@ spec:
             secretName: esb
       nodeSelector:
         node_pool: product-content-default
+
