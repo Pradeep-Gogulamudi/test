@@ -14,10 +14,10 @@ patches:
     name: mailing-service
 
 commonLabels:
+  application: mailing-service
   domain: order-processing
   env: prod
   region: europe-west1
-  application: mailing-service
 
 images:
 - name: mailing-service
@@ -25,10 +25,10 @@ images:
   newTag: prod-2
 - name: mailing-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/mailing-service-cron
-  newTag: prod-4
+  newTag: 20251029.2-22735e042366cad07c2b7204d737c388398782a5
 - name: mailing-service-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/mailing-service-fpm
-  newTag: prod-4
+  newTag: 20251029.2-22735e042366cad07c2b7204d737c388398782a5
 - name: mailing-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/mailing-service-web
-  newTag: prod-4
+  newTag: 20251029.2-22735e042366cad07c2b7204d737c388398782a5
