@@ -380,7 +380,7 @@ images:
   newTag: 20251002.3-e077df3dd50a7853bd45b2a06b328adf2ae754ae
 - name: tracking-portal
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/tracking-portal
-  newTag: 20251028.3-e3a776b3f7001915708bb80995a50a11fe6f93c8
+  newTag: 20251030.1-d1c677c535f835c041bf1b2899c1babb249bdf61
 - name: tracking-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/tracking-service
   newTag: 20251030.1-f0e4424837756bffb884934868607ae829916344
