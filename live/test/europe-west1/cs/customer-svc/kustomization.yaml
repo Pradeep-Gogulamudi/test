@@ -377,7 +377,7 @@ images:
   newTag: 7a14c70a2a59c15ceeeb9e4c80af3fe844436a34
 - name: sap-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/sap-service
-  newTag: 20251002.4-e03e20873eb321dd00bfe09a871431d213a105e3
+  newTag: 20251030.4-e49dc8ba56fb49085cffd89d1605d715a3693c9a
 - name: ss-feedback-report-app
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/ss-feedback-report-app
   newTag: 20250729.1-9eea11c60943a22ac4a4e05835dc5db6996f640c
