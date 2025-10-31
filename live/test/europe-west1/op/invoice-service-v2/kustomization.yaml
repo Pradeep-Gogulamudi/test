@@ -12,7 +12,7 @@ commonLabels:
 images:
 - name: invoice-service-v2-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/invoice-service-v2-fpm
-  newTag: 20251030.1-be196a581f4a86647ebb407c90b8b8f08b360c55
+  newTag: 20251031.1-73a7262ae4590c48b333adc3ce59306a3290b4a3
 - name: invoice-service-v2-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/invoice-service-v2-web
-  newTag: 20251030.1-be196a581f4a86647ebb407c90b8b8f08b360c55
+  newTag: 20251031.1-73a7262ae4590c48b333adc3ce59306a3290b4a3
