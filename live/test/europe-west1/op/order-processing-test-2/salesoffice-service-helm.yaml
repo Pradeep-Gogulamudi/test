@@ -1,0 +1,201 @@
+---
+# Source: template-service/templates/service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    domain: order-processing
+    app: salesoffice-service
+  name: salesoffice-service
+  namespace: order-processing-test-2
+spec:
+  type: ClusterIP
+  ports:
+    - name: salesoffice-service
+      port: 80
+      targetPort: 80
+  selector:
+    domain: order-processing
+    app: salesoffice-service
+---
+# Source: template-service/templates/deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels: &labels
+    domain: order-processing
+    app: salesoffice-service
+    tags.datadoghq.com/service: "salesoffice-service"
+  name: salesoffice-service
+  namespace: order-processing-test-2
+spec:
+  replicas: 1
+  selector:
+    matchLabels: *labels
+  template:
+    metadata:
+      labels: *labels
+    spec:
+      serviceAccountName: order-processing-test-2
+      containers:
+        - image: salesoffice-service-web
+          name: salesoffice-service-web
+          env:
+            - name: FPM_HOST
+              value: 127.0.0.1:9000
+          resources:
+            limits:
+              cpu: 0.5
+              memory: 1Gi
+            requests:
+              cpu: 150m
+              memory: 256Mi
+          ports:
+            - containerPort: 80
+        - image: salesoffice-service-fpm
+          name: salesoffice-service-fpm
+          env:
+            - name: LOGFORMAT
+              value: json
+          resources:
+            limits:
+              cpu: 0.5
+              memory: 1Gi
+            requests:
+              cpu: 150m
+              memory: 256Mi
+          volumeMounts:
+            - name: config
+              mountPath: "/opt/apps/salesoffice-service/.env"
+              subPath: config
+            - name: server-ca
+              mountPath: /certs/server-ca.pem
+              subPath: server-ca.pem
+            - name: client-cert
+              mountPath: /certs/client-cert.pem
+              subPath: client-cert.pem
+            - name: client-key
+              mountPath: /certs/client-key.pem
+              subPath: client-key.pem
+          ports:
+            - containerPort: 9000
+      initContainers:
+        - image: salesoffice-service-fpm
+          name: salesoffice-service-migrations
+          command: ["php", "artisan", "migrate", "--force"]
+          env:
+            - name: LOGFORMAT
+              value: "json"
+          resources:
+            requests:
+              cpu: 150m
+              memory: 256Mi
+            limits:
+              cpu: 0.5
+              memory: 1Gi
+          volumeMounts:
+            - name: config
+              mountPath: "/opt/apps/salesoffice-service/.env"
+              subPath: config
+            - name: server-ca
+              mountPath: /certs/server-ca.pem
+              subPath: server-ca.pem
+            - name: client-cert
+              mountPath: /certs/client-cert.pem
+              subPath: client-cert.pem
+            - name: client-key
+              mountPath: /certs/client-key.pem
+              subPath: client-key.pem
+      
+      volumes:
+        - name: config
+          secret:
+            secretName: salesoffice-service
+        - name: server-ca
+          secret:
+            secretName: cancellation-service
+            items:
+              - key: server-ca.pem
+                path: server-ca.pem
+        - name: client-cert
+          secret:
+            secretName: cancellation-service
+            items:
+              - key: client-cert.pem
+                path: client-cert.pem
+        - name: client-key
+          secret:
+            secretName: cancellation-service
+            items:
+              - key: client-key.pem
+                path: client-key.pem
+      nodeSelector:
+        node_pool: esb
+---
+# Source: template-service/templates/external-secret.yaml
+apiVersion: external-secrets.io/v1beta1
+kind: ExternalSecret
+metadata:
+  name: salesoffice-service-eso
+  namespace: order-processing-test-2
+spec:
+  refreshInterval: 10m
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: op-secretstore
+  target:
+    name: salesoffice-service
+    creationPolicy: Owner
+  data:
+    - secretKey: config
+      remoteRef:
+        key: salesoffice-service-test-2-config
+---
+# Source: template-service/templates/ingress.yaml
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: salesoffice-service-https
+  namespace: order-processing-test-2
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - kind: Rule
+      match: Host(`op-esb-test-2.vidaxl.org`) && PathPrefix(`/salesoffice-service`)
+      middlewares:
+        - name: salesoffice-service-redirect
+        - name: salesoffice-service-rewrite
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: salesoffice-service
+          passHostHeader: true
+          port: 80
+  tls:
+    secretName: op-services-cert
+    options:
+      name: tls13
+---
+# Source: template-service/templates/ingress.yaml
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: salesoffice-service-redirect
+  namespace: order-processing-test-2
+spec:
+  redirectRegex:
+    permanent: true
+    regex: https://op-esb-test-2.vidaxl.org/salesoffice-service$
+    replacement: https://op-esb-test-2.vidaxl.org/salesoffice-service/
+---
+# Source: template-service/templates/ingress.yaml
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: salesoffice-service-rewrite
+  namespace: order-processing-test-2
+spec:
+  replacePathRegex:
+    regex: ^/salesoffice-service/(.*)
+    replacement: /$1
