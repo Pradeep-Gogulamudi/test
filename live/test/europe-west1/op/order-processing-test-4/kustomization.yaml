@@ -46,7 +46,7 @@ images:
   newTag: OP-6156-deploy-7165
 - name: esb
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb
-  newTag: OP-5657-deploy-7358
+  newTag: OP-6127-deploy-7380
 - name: filebeat
   newName: docker.elastic.co/beats/filebeat
   newTag: 7.14.0
@@ -80,15 +80,6 @@ images:
 - name: process-management-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/process-management-service-web
   newTag: 20251016.3-c3e04c7bee73354a47ed34aecd035663ba6e457c
-- name: secret-manager-service-cron
-  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/secret-manager-service-cron
-  newTag: 20251017.2-df18259a25199db26524a5d6723821088b48c105
-- name: secret-manager-service-fpm
-  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/secret-manager-service-fpm
-  newTag: 20251017.2-df18259a25199db26524a5d6723821088b48c105
-- name: secret-manager-service-web
-  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/secret-manager-service-web
-  newTag: 20251017.2-df18259a25199db26524a5d6723821088b48c105
 - name: salesoffice-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/salesoffice-service-cron
   newTag: 20251017.1-9853114bab99f62f1d67e6d98cbec05d243cb12b
@@ -98,3 +89,12 @@ images:
 - name: salesoffice-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/salesoffice-service-web
   newTag: 20251017.1-9853114bab99f62f1d67e6d98cbec05d243cb12b
+- name: secret-manager-service-cron
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/secret-manager-service-cron
+  newTag: 20251017.2-df18259a25199db26524a5d6723821088b48c105
+- name: secret-manager-service-fpm
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/secret-manager-service-fpm
+  newTag: 20251017.2-df18259a25199db26524a5d6723821088b48c105
+- name: secret-manager-service-web
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/secret-manager-service-web
+  newTag: 20251017.2-df18259a25199db26524a5d6723821088b48c105
