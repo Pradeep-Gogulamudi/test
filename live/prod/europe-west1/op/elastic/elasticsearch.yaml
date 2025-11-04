@@ -68,7 +68,7 @@ spec:
               - ReadWriteOnce
             resources:
               requests:
-                storage: 50Gi
+                storage: 80Gi
             storageClassName: standard
       config:
         node.roles: ["data"]
