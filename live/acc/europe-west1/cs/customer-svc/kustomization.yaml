@@ -275,7 +275,7 @@ images:
   newTag: 20250930.1-c61af947ba4972264dff5dfeb12ae6df4c57d880
 - name: cs-order-cancellation-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-order-cancellation-api-service
-  newTag: 20250918.4-30e06f4a2a9bab1a958a992cc143b2115a010064
+  newTag: 20251104.2-493159cf6daf75a79fc39292f998b2032bdaa777
 - name: cs-order-refund-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-order-refund-api-service
   newTag: 20251009.13-41a326672b33d57de5dd5b6fdc2fa5cff5f3994d
