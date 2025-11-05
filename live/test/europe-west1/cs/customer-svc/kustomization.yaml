@@ -350,7 +350,7 @@ images:
   newTag: 20251013.4-b69fa570a83b6b692470544e136fe19e2caea339
 - name: order-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/order-service
-  newTag: 20251008.1-49f0601b76b13c7859049047d63bc51952055f5d
+  newTag: 20251105.1-d9d2b311731980afbffcc0ac54f839e69c524e84
 - name: order-service-v2
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/order-service-v2
   newTag: 20250806.1-4f8bfb883524deb5f46abf0c8ee5a485b42580e4
