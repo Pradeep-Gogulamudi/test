@@ -281,7 +281,7 @@ images:
   newTag: 20251104.2-191f9254a6231e8f1a8643a4e31b864ea275b738
 - name: cs-order-replacement-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-order-replacement-api-service
-  newTag: 20251105.8-5ed3c0213df156f876f9561a8262bf8a7ff0d96d
+  newTag: 20251105.12-346a0bafdc30da3dcb43f8de9a33a8e040253b7a
 - name: cs-order-return-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-order-return-api-service
   newTag: 20251030.4-15188fdc325659b943ce396faf71aca80d86671e
