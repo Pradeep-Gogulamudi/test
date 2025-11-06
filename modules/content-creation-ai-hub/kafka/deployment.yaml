@@ -1,11 +1,12 @@
 ---
 apiVersion: apps/v1
-kind: Deployment
+kind: StatefulSet
 metadata:
   name: kafka
   labels:
     app: kafka
 spec:
+  serviceName: "kafka-service"
   replicas: 1
   selector:
     matchLabels:
@@ -38,7 +39,15 @@ spec:
               value: "LISTENER_DOCKER_INTERNAL:PLAINTEXT,LISTENER_DOCKER_EXTERNAL:PLAINTEXT,PLAINTEXT:PLAINTEXT,CONTROLLER:PLAINTEXT"
             - name: KAFKA_CONTROLLER_LISTENER_NAMES
               value: "CONTROLLER"
-            - name: KAFKA_INTER_BROKER_LISTENER_
+            - name: KAFKA_INTER_BROKER_LISTENER_NAME
+              value: "LISTENER_DOCKER_INTERNAL"
+          volumeMounts:
+            - name: kafka-storage
+              mountPath: /var/lib/kafka/data
 
+      volumes:
+        - name: kafka-storage
+          persistentVolumeClaim:
+            claimName: kafka-pvc
       nodeSelector:
         node_pool: product-content-default
