@@ -9,18 +9,6 @@ spec:
     - websecure
   routes:
     - kind: Rule
-      match: Host(`ai-hub-test.vidaxl.org`) && PathPrefix(`/`)
-      middlewares:
-        - name: ipwhitelist
-          namespace: default
-        - name: ai-hub-api-cors
-          namespace: ai-hub
-      services:
-        - name: hub-ui
-          passHostHeader: true
-          port: 80
-
-    - kind: Rule
       match: Host(`ai-hub-test.vidaxl.org`) && PathPrefix(`/api`)
       middlewares:
         - name: ipwhitelist
@@ -29,6 +17,18 @@ spec:
           namespace: ai-hub
       services:
         - name: hub-api-service
+          passHostHeader: true
+          port: 80
+
+    - kind: Rule
+      match: Host(`ai-hub-test.vidaxl.org`) && PathPrefix(`/`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+        - name: ai-hub-api-cors
+          namespace: ai-hub
+      services:
+        - name: hub-ui
           passHostHeader: true
           port: 80
 
