@@ -338,7 +338,7 @@ images:
   newTag: 20251023.1-e525623f2b2b610fe24613159df8d8d0fb5bca7d
 - name: tracking-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/tracking-service
-  newTag: 20250902.1-7770cdffe82d5c63a8f3d752cec45999563247db
+  newTag: 20251106.1-f0ca1320adb69e19ec5d10d857d17b9f0c5df20c
 - name: user-data-couchbase-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/user-data-couchbase-service
   newTag: 20250911.3-e7f9eb8789c41fdd0503e45cfbdf441f9c665acc
