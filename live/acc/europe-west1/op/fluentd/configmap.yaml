@@ -20,6 +20,8 @@ data:
     @include pods-edifact.conf
     #@include file-fluent.conf
     @include elastic-fluent.conf
+    @include pods-pms.conf
+    @include pods-invoice-v2.conf
   pods-amazon.conf: |-
     <source>
       @type tail
@@ -31,7 +33,7 @@ data:
         @type none
       </parse>
     </source>
-    
+
     <filter kubernetes.**>
       @type record_transformer
       <record>
@@ -49,7 +51,7 @@ data:
         @type none
       </parse>
     </source>
-    
+
     <filter cancellation.**>
       @type record_transformer
       <record>
@@ -67,7 +69,7 @@ data:
         @type none
       </parse>
     </source>
-    
+
     <filter mailing.**>
       @type record_transformer
       <record>
@@ -86,7 +88,7 @@ data:
         @type none
       </parse>
     </source>
-    
+
     <filter error.**>
       @type record_transformer
       <record>
@@ -105,7 +107,7 @@ data:
         @type none
       </parse>
     </source>
-    
+
     <filter auth.**>
       @type record_transformer
       <record>
@@ -123,7 +125,7 @@ data:
         @type none
       </parse>
     </source>
-    
+
     <filter edifact.**>
       @type record_transformer
       <record>
@@ -142,7 +144,7 @@ data:
         @type none
       </parse>
     </source>
-    
+
     <filter cod.**>
       @type record_transformer
       <record>
@@ -161,7 +163,7 @@ data:
         @type none
       </parse>
     </source>
-    
+
     <filter gln.**>
       @type record_transformer
       <record>
@@ -180,7 +182,7 @@ data:
         @type none
       </parse>
     </source>
-    
+
     <filter lightspeed.**>
       @type record_transformer
       <record>
@@ -199,25 +201,25 @@ data:
         @type none
       </parse>
     </source>
-    
+
     <filter esb-gui.**>
       @type record_transformer
       <record>
       service esb-gui
       </record>
     </filter>
-#
-#    <filter kubernetes.**>
-#      @type kubernetes_metadata
-#      @id filter_kube_metadata
-#      kubernetes_url "#{ENV['FLUENT_FILTER_KUBERNETES_URL'] || 'https://' + ENV.fetch('KUBERNETES_SERVICE_HOST') + ':' + ENV.fetch('KUBERNETES_SERVICE_PORT') + '/api'}"
-#      verify_ssl "#{ENV['KUBERNETES_VERIFY_SSL'] || true}"
-#      ca_file "#{ENV['KUBERNETES_CA_FILE']}"
-#      skip_labels "#{ENV['FLUENT_KUBERNETES_METADATA_SKIP_LABELS'] || 'false'}"
-#      skip_container_metadata "#{ENV['FLUENT_KUBERNETES_METADATA_SKIP_CONTAINER_METADATA'] || 'false'}"
-#      skip_master_url "#{ENV['FLUENT_KUBERNETES_METADATA_SKIP_MASTER_URL'] || 'false'}"
-#      skip_namespace_metadata "#{ENV['FLUENT_KUBERNETES_METADATA_SKIP_NAMESPACE_METADATA'] || 'false'}"
-#    </filter>
+  #
+  #    <filter kubernetes.**>
+  #      @type kubernetes_metadata
+  #      @id filter_kube_metadata
+  #      kubernetes_url "#{ENV['FLUENT_FILTER_KUBERNETES_URL'] || 'https://' + ENV.fetch('KUBERNETES_SERVICE_HOST') + ':' + ENV.fetch('KUBERNETES_SERVICE_PORT') + '/api'}"
+  #      verify_ssl "#{ENV['KUBERNETES_VERIFY_SSL'] || true}"
+  #      ca_file "#{ENV['KUBERNETES_CA_FILE']}"
+  #      skip_labels "#{ENV['FLUENT_KUBERNETES_METADATA_SKIP_LABELS'] || 'false'}"
+  #      skip_container_metadata "#{ENV['FLUENT_KUBERNETES_METADATA_SKIP_CONTAINER_METADATA'] || 'false'}"
+  #      skip_master_url "#{ENV['FLUENT_KUBERNETES_METADATA_SKIP_MASTER_URL'] || 'false'}"
+  #      skip_namespace_metadata "#{ENV['FLUENT_KUBERNETES_METADATA_SKIP_NAMESPACE_METADATA'] || 'false'}"
+  #    </filter>
 
   elastic-fluent.conf: |-
     <match **>
@@ -228,3 +230,41 @@ data:
       type_name fluentd
       include_timestamp true
     </match>
+
+  pods-pms.conf: |-
+    <source>
+      @type tail
+      read_from_head true
+      tag process-management-service.*
+      path /var/log/pods/process-management-service*/*/*.log
+      pos_file /var/log/fluentd-process-management-service.log.pos
+      <parse>
+        @type none
+      </parse>
+    </source>
+
+    <filter process-management-service.**>
+      @type record_transformer
+      <record>
+      service process-management-service
+      </record>
+    </filter>
+
+  pods-invoice-v2.conf: |-
+    <source>
+      @type tail
+      read_from_head true
+      tag invoice-service-v2.*
+      path /var/log/pods/invoice-service-v2*/*/*.log
+      pos_file /var/log/fluentd-invoice-service-v2.log.pos
+      <parse>
+        @type none
+      </parse>
+    </source>
+
+    <filter invoice-service-v2.**>
+      @type record_transformer
+      <record>
+      service invoice-service-v2
+      </record>
+    </filter>
