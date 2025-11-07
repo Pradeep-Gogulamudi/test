@@ -244,7 +244,7 @@ data:
     </source>
 
     <filter process-management-service.**>
-      @type stdout
+      @type record_transformer
       <record>
       service process-management-service
       </record>
