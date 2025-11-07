@@ -236,7 +236,7 @@ data:
       @type tail
       read_from_head true
       tag process-management-service.*
-      path /var/log/pods/process-management-service*/*/*.log
+      path /var/log/pods/order-processing_process-management-service*/*/*.log
       pos_file /var/log/fluentd-process-management-service.log.pos
       <parse>
         @type none
@@ -255,7 +255,7 @@ data:
       @type tail
       read_from_head true
       tag invoice-service-v2.*
-      path /var/log/pods/invoice-service-v2*/*/*.log
+      path /var/log/pods/order-processing_invoice-service-v2*/*/*.log
       pos_file /var/log/fluentd-invoice-service-v2.log.pos
       <parse>
         @type none
