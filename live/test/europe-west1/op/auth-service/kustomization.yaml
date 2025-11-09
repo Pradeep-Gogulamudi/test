@@ -15,10 +15,10 @@ images:
   newTag: test-2
 - name: auth-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/auth-service-cron
-  newTag: 20251109.1-3b2cc389d4c21974544d8e837cd0d89c8af84f85
+  newTag: 20251109.2-9367171ad692fc5a82b38ac6871742fe9f986392
 - name: auth-service-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/auth-service-fpm
-  newTag: 20251109.1-3b2cc389d4c21974544d8e837cd0d89c8af84f85
+  newTag: 20251109.2-9367171ad692fc5a82b38ac6871742fe9f986392
 - name: auth-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/auth-service-web
-  newTag: 20251109.1-3b2cc389d4c21974544d8e837cd0d89c8af84f85
+  newTag: 20251109.2-9367171ad692fc5a82b38ac6871742fe9f986392
