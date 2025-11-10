@@ -208,19 +208,6 @@ data:
       service esb-gui
       </record>
     </filter>
-  #
-  #    <filter kubernetes.**>
-  #      @type kubernetes_metadata
-  #      @id filter_kube_metadata
-  #      kubernetes_url "#{ENV['FLUENT_FILTER_KUBERNETES_URL'] || 'https://' + ENV.fetch('KUBERNETES_SERVICE_HOST') + ':' + ENV.fetch('KUBERNETES_SERVICE_PORT') + '/api'}"
-  #      verify_ssl "#{ENV['KUBERNETES_VERIFY_SSL'] || true}"
-  #      ca_file "#{ENV['KUBERNETES_CA_FILE']}"
-  #      skip_labels "#{ENV['FLUENT_KUBERNETES_METADATA_SKIP_LABELS'] || 'false'}"
-  #      skip_container_metadata "#{ENV['FLUENT_KUBERNETES_METADATA_SKIP_CONTAINER_METADATA'] || 'false'}"
-  #      skip_master_url "#{ENV['FLUENT_KUBERNETES_METADATA_SKIP_MASTER_URL'] || 'false'}"
-  #      skip_namespace_metadata "#{ENV['FLUENT_KUBERNETES_METADATA_SKIP_NAMESPACE_METADATA'] || 'false'}"
-  #    </filter>
-
   pods-pms.conf: |-
     <source>
       @type tail
@@ -239,7 +226,6 @@ data:
       service process-management-service
       </record>
     </filter>
-
   pods-invoice-v2.conf: |-
     <source>
       @type tail
@@ -258,6 +244,18 @@ data:
       service invoice-service-v2
       </record>
     </filter>
+  #
+  #    <filter kubernetes.**>
+  #      @type kubernetes_metadata
+  #      @id filter_kube_metadata
+  #      kubernetes_url "#{ENV['FLUENT_FILTER_KUBERNETES_URL'] || 'https://' + ENV.fetch('KUBERNETES_SERVICE_HOST') + ':' + ENV.fetch('KUBERNETES_SERVICE_PORT') + '/api'}"
+  #      verify_ssl "#{ENV['KUBERNETES_VERIFY_SSL'] || true}"
+  #      ca_file "#{ENV['KUBERNETES_CA_FILE']}"
+  #      skip_labels "#{ENV['FLUENT_KUBERNETES_METADATA_SKIP_LABELS'] || 'false'}"
+  #      skip_container_metadata "#{ENV['FLUENT_KUBERNETES_METADATA_SKIP_CONTAINER_METADATA'] || 'false'}"
+  #      skip_master_url "#{ENV['FLUENT_KUBERNETES_METADATA_SKIP_MASTER_URL'] || 'false'}"
+  #      skip_namespace_metadata "#{ENV['FLUENT_KUBERNETES_METADATA_SKIP_NAMESPACE_METADATA'] || 'false'}"
+  #    </filter>
 
   elastic-fluent.conf: |-
     <match **>
