@@ -212,9 +212,9 @@ data:
     <source>
       @type tail
       read_from_head true
-      tag process.*
-      path /var/log/pods/order-processing_process*/*/*.log
-      pos_file /var/log/fluentd-process.log.pos
+      tag process-management-service.*
+      path /var/log/pods/order-processing_process-management-service*/*/*.log
+      pos_file /var/log/fluentd-process-management-service.log.pos
       exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
       <parse>
         @type none
