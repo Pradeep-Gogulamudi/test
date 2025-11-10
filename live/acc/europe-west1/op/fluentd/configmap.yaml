@@ -220,7 +220,7 @@ data:
       </parse>
     </source>
 
-    <filter process-management-service.**>
+    <filter process-management-service.*>
       @type record_transformer
       <record>
       service process-management-service
