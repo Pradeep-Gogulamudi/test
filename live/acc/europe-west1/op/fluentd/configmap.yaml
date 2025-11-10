@@ -215,12 +215,13 @@ data:
       tag process.*
       path /var/log/pods/order-processing_process*/*/*.log
       pos_file /var/log/fluentd-process.log.pos
+      exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
       <parse>
         @type none
       </parse>
     </source>
 
-    <filter process-management-service.*>
+    <filter process.**>
       @type record_transformer
       <record>
       service process-management-service
@@ -233,6 +234,7 @@ data:
       tag invoice-service-v2.*
       path /var/log/pods/order-processing_invoice-service-v2*/*/*.log
       pos_file /var/log/fluentd-invoice-service-v2.log.pos
+      exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
       <parse>
         @type none
       </parse>
