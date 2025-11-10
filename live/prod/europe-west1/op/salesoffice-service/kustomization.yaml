@@ -3,7 +3,7 @@ kind: Kustomization
 
 resources:
 - salesoffice-service-helm.yaml
-
+- hpa.yaml
 
 commonLabels:
   domain: order-processing
