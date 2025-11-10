@@ -221,16 +221,6 @@ data:
   #      skip_namespace_metadata "#{ENV['FLUENT_KUBERNETES_METADATA_SKIP_NAMESPACE_METADATA'] || 'false'}"
   #    </filter>
 
-  elastic-fluent.conf: |-
-    <match **>
-      @type elasticsearch
-      host op-elastic-es-http.elastic.svc.cluster.local
-      port 9200
-      index_name acc-services-logs
-      type_name fluentd
-      include_timestamp true
-    </match>
-
   pods-pms.conf: |-
     <source>
       @type tail
@@ -268,3 +258,13 @@ data:
       service invoice-service-v2
       </record>
     </filter>
+
+  elastic-fluent.conf: |-
+    <match **>
+      @type elasticsearch
+      host op-elastic-es-http.elastic.svc.cluster.local
+      port 9200
+      index_name acc-services-logs
+      type_name fluentd
+      include_timestamp true
+    </match>
