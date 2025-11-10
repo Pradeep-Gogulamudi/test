@@ -19,9 +19,9 @@ data:
     @include pods-lightspeed.conf
     @include pods-edifact.conf
     #@include file-fluent.conf
-    @include elastic-fluent.conf
     @include pods-pms.conf
     @include pods-invoice-v2.conf
+    @include elastic-fluent.conf
   pods-amazon.conf: |-
     <source>
       @type tail
