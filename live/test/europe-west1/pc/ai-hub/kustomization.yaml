@@ -5,6 +5,7 @@ kind: Kustomization
 resources:
   - ../../../../../modules/content-creation-ai-hub
   - ingress
+  - pvc
   - secrets
 
 commonLabels:
