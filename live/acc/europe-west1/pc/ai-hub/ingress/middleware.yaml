@@ -1,0 +1,33 @@
+---
+apiVersion: traefik.io/v1alpha1
+kind: TLSOption
+metadata:
+  name: ai-hub-tls13
+  namespace: ai-hub
+spec:
+  minVersion: VersionTLS13
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: ai-hub-api-cors
+spec:
+  headers:
+    accessControlAllowMethods:
+      - "GET"
+      - "OPTIONS"
+      - "PUT"
+      - "POST"
+      - "PATCH"
+      - "DELETE"
+    accessControlAllowCredentials: true
+    accessControlAllowHeaders:
+      - "Content-Type"
+      - "Authorization"
+      - "Origin"
+      - "prodept"
+      - "X-Request-With"
+    accessControlAllowOriginList:
+      - "*"
+    accessControlMaxAge: 100
+    addVaryHeader: true
