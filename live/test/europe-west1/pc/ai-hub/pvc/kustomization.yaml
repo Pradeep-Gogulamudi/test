@@ -5,3 +5,4 @@ namespace: ai-hub
 
 resources:
   - kafka.yaml
+  - mongodb.yaml
