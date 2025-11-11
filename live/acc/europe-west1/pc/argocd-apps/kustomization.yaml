@@ -3,6 +3,7 @@ kind: Kustomization
 nameSuffix: -acc-pc-eu1
 
 resources:
+  - ai-hub.yaml
   - cert-manager.yaml
   - cluster.yaml
   - cms.yaml

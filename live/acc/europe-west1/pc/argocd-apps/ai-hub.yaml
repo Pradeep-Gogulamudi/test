@@ -1,0 +1,16 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: content-creation-ai-hub
+  namespace: argocd
+spec:
+  destination:
+    namespace: ai-hub
+  source:
+    path: live/acc/europe-west1/pc/ai-hub
+  syncPolicy:
+    automated:
+      prune: true
+    syncOptions:
+      - CreateNamespace=true
