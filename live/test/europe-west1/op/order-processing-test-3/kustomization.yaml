@@ -48,6 +48,9 @@ images:
 - name: esb
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb
   newTag: OP-6110-8152
+- name: esb-gui
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-gui
+  newTag: azure-pipeline-template-8475
 - name: filebeat
   newName: docker.elastic.co/beats/filebeat
   newTag: 7.14.0
