@@ -1,12 +1,11 @@
----
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
 resources:
-  - ../../../../../modules/content-creation-ai-hub
-  - ingress
-  - pvc
-  - secrets
+- ../../../../../modules/content-creation-ai-hub
+- ingress
+- pvc
+- secrets
 
 commonLabels:
   domain: product-content
@@ -14,15 +13,15 @@ commonLabels:
   region: europe-west1
 
 patches:
-  - path: patches/hub-api-service.yaml
-    target:
-      kind: Deployment
-      name: hub-api-service
+- path: patches/hub-api-service.yaml
+  target:
+    kind: Deployment
+    name: hub-api-service
 
 images:
-  - name: hub-api-service
-    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/hub-api-service
-    newTag: latest
-  - name: hub-ui
-    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/hub-ui
-    newTag: latest
+- name: hub-api-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/hub-api-service
+  newTag: "8410"
+- name: hub-ui
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/hub-ui
+  newTag: latest
