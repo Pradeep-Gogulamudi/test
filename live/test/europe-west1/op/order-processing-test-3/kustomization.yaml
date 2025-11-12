@@ -47,7 +47,7 @@ images:
   newTag: test-deploy-5389
 - name: esb
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb
-  newTag: azure-pipeline-template-8476
+  newTag: OP-6184-8555
 - name: esb-gui
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-gui
   newTag: azure-pipeline-template-8475
