@@ -110,6 +110,16 @@ spec:
                 secretKeyRef:
                   name: ai-hub
                   key: SALSIFY_API_TOKENS
+            - name: SALSIFY_API_LOGGING_ENABLED
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: SALSIFY_API_LOGGING_ENABLED
+            - name: SALSIFY_SANDBOX_API_ORG_ID
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: SALSIFY_SANDBOX_API_ORG_ID
 
             # OpenAI
             - name: OPEN_AI_API_TOKEN
@@ -117,3 +127,83 @@ spec:
                 secretKeyRef:
                   name: ai-hub
                   key: OPEN_AI_API_TOKEN
+
+            # FluxAI
+            - name: FLUX_AI_API_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: FLUX_AI_API_TOKEN
+
+            # Cloudinary
+            - name: CLOUDINARY_CLOUD_NAME
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: CLOUDINARY_CLOUD_NAME
+            - name: CLOUDINARY_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: CLOUDINARY_API_KEY
+            - name: CLOUDINARY_API_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: CLOUDINARY_API_SECRET
+            - name: CLOUDINARY_ENV
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: CLOUDINARY_ENV
+
+            # Cloudflare
+            - name: CLOUDFLARE_API_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: CLOUDFLARE_API_TOKEN
+            - name: CLOUDFLARE_ZONE_ID
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: CLOUDFLARE_ZONE_ID
+
+            # GEMINI_VERTAX_AI_TOKEN
+            - name: GEMINI_VERTAX_AI_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: GEMINI_VERTAX_AI_TOKEN
+
+            # Google
+            - name: GOOGLE_CLOUD_PROJECT
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: GOOGLE_CLOUD_PROJECT
+            - name: GOOGLE_CLOUD_LOCATION
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: GOOGLE_CLOUD_LOCATION
+            - name: GOOGLE_GENAI_USE_VERTEXAI
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: GOOGLE_GENAI_USE_VERTEXAI
+            - name: GOOGLE_APPLICATION_CREDENTIALS
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: GOOGLE_APPLICATION_CREDENTIALS
+            - name: GOOGLE_AI_VERTEX_API_LOGGING_ENABLED
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: GOOGLE_AI_VERTEX_API_LOGGING_ENABLED
+            - name: GOOGLE_AI_VERTEX_API_ACCOUNT_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: GOOGLE_AI_VERTEX_API_ACCOUNT_KEY
