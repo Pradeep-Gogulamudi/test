@@ -27,6 +27,5 @@ spec:
               value: "Europe/Amsterdam"
             - name: HUB_API
               value: "hub-api-service:80"
-              # value: "ai-hub-test.vidaxl.org/api"
       nodeSelector:
         node_pool: product-content-default
