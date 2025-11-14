@@ -1,7 +1,7 @@
 apiVersion: monitoring.coreos.com/v1
 kind: ServiceMonitor
 metadata:
-  name: prometheus-invoice
+  name: prometheus-invoice-v2
   namespace: prometheus
   labels:
     app: prometheus
@@ -15,4 +15,4 @@ spec:
     - order-processing
   selector:
     matchLabels:
-      app: invoice-service
+      app: invoice-service-v2
