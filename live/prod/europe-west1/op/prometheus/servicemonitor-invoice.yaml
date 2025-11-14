@@ -1,0 +1,18 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: prometheus-invoice
+  namespace: prometheus
+  labels:
+    app: prometheus
+spec:
+  endpoints:
+  - interval: 30s
+    targetPort: 80
+    path: /metrics
+  namespaceSelector:
+    matchNames:
+    - order-processing
+  selector:
+    matchLabels:
+      app: invoice-service
