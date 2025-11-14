@@ -1,12 +1,13 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
-  - ../../../../../modules/prometheus
-  - prometheus.yaml
-  - servicemonitor-self.yaml
-  - servicemonitor-canc.yaml
-  - servicemonitor-error.yaml
-  - servicemonitor-auth.yaml
-  - servicemonitor-mailing.yaml
-  - servicemonitor-aftership.yaml
-  - servicemonitor-salesoffice.yaml
+- ../../../../../modules/prometheus
+- prometheus.yaml
+- servicemonitor-self.yaml
+- servicemonitor-canc.yaml
+- servicemonitor-error.yaml
+- servicemonitor-auth.yaml
+- servicemonitor-mailing.yaml
+- servicemonitor-aftership.yaml
+- servicemonitor-salesoffice.yaml
+- servicemonitor-invoice.yaml
