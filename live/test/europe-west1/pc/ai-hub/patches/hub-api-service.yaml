@@ -120,6 +120,11 @@ spec:
                 secretKeyRef:
                   name: ai-hub
                   key: SALSIFY_SANDBOX_API_ORG_ID
+            - name: SALSIFY_API_ORG_ID
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: SALSIFY_API_ORG_ID
 
             # OpenAI
             - name: OPEN_AI_API_TOKEN
