@@ -24,7 +24,7 @@ data:
   STOCK_SERVICE_BASE_URL: 'https://pc-services-acc.vidaxl.org/stocks-service/v1/inventory'
   PRODUCT_OFFERS_SERVICE_BASE_URL: 'https://pc-services-acc.vidaxl.org/product-offers-service/v1/product-offers'
   OAUTH_APP_ID: '2c078e4c-9822-4dc7-9257-ada16f7e57b6'
-  OAUTH_APP_SECRET: 'BDi8Q~yxd9nYa2tYDEsJU7.mb5EPEjfdmnb_pdnY'
+  OAUTH_APP_SECRET: '5y08Q~IBmrW8n1n43ElNyoyQhdd4eK66kblMnaHT'
   OAUTH_REDIRECT_URI: '/admin/login/callback'
   OAUTH_SCOPES: 'openid profile offline_access user.read'
   OAUTH_AUTHORITY: 'https://login.microsoftonline.com'
@@ -33,5 +33,3 @@ data:
   OAUTH_TENANT: '6feff241-ea3f-45be-baf7-bf752c5b8ec8'
   OATH_RESOURCE: 'https://graph.microsoft.com/'
   REDIS_HOST: 'esb-redis.order-processing.svc.cluster.local'
-
-
