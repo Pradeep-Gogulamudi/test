@@ -1,0 +1,69 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels: &labels
+    domain: order-processing
+    app: mailing-refund-notification
+    tags.datadoghq.com/service: "mailing-refund-notification"
+  name: mailing-refund-notification
+  namespace: mailing-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels: *labels
+  template:
+    metadata:
+      labels: *labels
+    spec:
+      serviceAccountName: mailing-service
+      containers:
+        - image: mailing-service-cron
+          name: mailing-refund-notification
+          command: ["php", "artisan", "queue:work", "--queue=refund-notification"]
+          env:
+            - name: LOGFORMAT
+              value: json
+          resources:
+            requests:
+              cpu: 150m
+              memory: 256Mi
+            limits:
+              cpu: 0.5
+              memory: 1Gi
+          volumeMounts:
+            - name: server-ca
+              mountPath: /certs/server-ca.pem
+              subPath: server-ca.pem
+            - name: client-cert
+              mountPath: /certs/client-cert.pem
+              subPath: client-cert.pem
+            - name: client-key
+              mountPath: /certs/client-key.pem
+              subPath: client-key.pem
+            - name: config
+              mountPath: "/opt/apps/mailing-service/.env"
+              subPath: config
+      volumes:
+        - name: server-ca
+          secret:
+            secretName: cancellation-service
+            items:
+              - key: server-ca.pem
+                path: server-ca.pem
+        - name: client-cert
+          secret:
+            secretName: cancellation-service
+            items:
+              - key: client-cert.pem
+                path: client-cert.pem
+        - name: client-key
+          secret:
+            secretName: cancellation-service
+            items:
+              - key: client-key.pem
+                path: client-key.pem
+        - name: config
+          secret:
+            secretName: mailing-service
+      nodeSelector:
+        node_pool: esb
