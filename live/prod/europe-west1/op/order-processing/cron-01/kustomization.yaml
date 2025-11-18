@@ -13,8 +13,3 @@ patches:
     target:
       kind: Deployment
       name: esb
-
-images:
-  - name: esb
-    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb
-    newTag: prod-9106  # Current tag - this won't be updated by CI
