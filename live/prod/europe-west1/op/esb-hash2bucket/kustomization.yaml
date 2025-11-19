@@ -23,7 +23,7 @@ commonLabels:
 images:
 - name: esb-data-scrambler
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-data-scrambler
-  newTag: prod-2
+  newTag: 20251119.1-700b8a99fff11e82595b15f7972438a81371f819
 - name: esb-hash2bucket
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-hash2bucket
   newTag: d3c5126ea5e1f907f33d9a526ee78ed0ee3157dd
