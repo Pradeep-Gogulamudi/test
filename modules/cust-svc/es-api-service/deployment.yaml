@@ -16,7 +16,7 @@ spec:
     spec:
       serviceAccountName: customer-svc
       containers:
-      - image: es-api-service
+      - image: cs-es-api-service
         name: es-api-service
         resources:
           requests:
