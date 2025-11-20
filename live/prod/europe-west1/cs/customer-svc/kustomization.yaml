@@ -215,13 +215,13 @@ images:
   newTag: 6820b31f6608b947ab27b3c3243ac00d23ecca77
 - name: cs-banner-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-banner-api-service
-  newTag: 20251023.1-d033f0e665ab370fcda988f99f41ef73f7a9b70d
+  newTag: 20251120.1-490eb8c6f787fc3c2bc92cb771fc6d6954edf321
 - name: cs-banner-management-portal
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-banner-management-portal
-  newTag: 20251023.1-d57c7582af85ca921b8dc56e2f50e571aabe67ac
+  newTag: 20251120.3-8fe0f8afc4b350d4a30ba8b57e88442f34cc2e73
 - name: cs-convo-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-convo-service
-  newTag: 20251016.2-0866095f2feaf1b2221a46496376a6aeedc02a48
+  newTag: 20251120.1-825bde5cd24f0f2b3ac8b463bf3a855424a61796
 - name: cs-cooling-off-period-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-cooling-off-period-service
   newTag: 20251009.1-a8215ff34bfe3585b98505783831e897d258f16f
@@ -234,6 +234,9 @@ images:
 - name: cs-documents-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-documents-service
   newTag: 20251009.1-6689975a43d4018791c516ad3e006c7849471214
+- name: cs-es-api-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-es-api-service
+  newTag: 20251120.1-864b68f73b9eeecb20fc20bfcbf7f18daa6c658e
 - name: cs-firestore-db-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-firestore-db-service
   newTag: 48812c8a2f878abd5f86fcad414fae088f023d91
@@ -257,7 +260,7 @@ images:
   newTag: 20250924.1-e72347a73a0b3da8234b0f1e58c99f13191e0d4e
 - name: cs-suggestions-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-suggestions-api-service
-  newTag: 20251106.5-59eda7a17fb4d8c224eed2dab071898e02f235e9
+  newTag: 20251120.1-a489a5b01e600c7dad95ab3cf03af7122eeed021
 - name: cs-tracking-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-tracking-api-service
   newTag: 20251106.1-83abcf24a55005d2fe95b2bdc969b1dc5d87bc6d
@@ -269,7 +272,7 @@ images:
   newTag: 20251113.1-9966b4572958f7d7b61e2ef6688847126ef05de0
 - name: es-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/es-api-service
-  newTag: d077c25d25ac24a2a54c995d99e75ef040c52ccc
+  newTag: 20250930.4-4c61b0e9d64c52d1b5aa113e6be5d29796f02fdd
 - name: firestore-backup
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/firestore-backup
   newTag: v0.1
