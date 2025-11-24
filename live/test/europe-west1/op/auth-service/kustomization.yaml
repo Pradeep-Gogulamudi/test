@@ -18,7 +18,7 @@ images:
   newTag: 20251109.2-9367171ad692fc5a82b38ac6871742fe9f986392
 - name: auth-service-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/auth-service-fpm
-  newTag: azure-pipelines-template-9166
+  newTag: test-9791
 - name: auth-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/auth-service-web
-  newTag: azure-pipelines-template-9166
+  newTag: test-9791
