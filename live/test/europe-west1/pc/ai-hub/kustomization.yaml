@@ -25,3 +25,6 @@ images:
 - name: hub-ui
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/hub-ui
   newTag: test-9096
+- name: hub-ui-new
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/hub-ui
+  newTag: test-9096

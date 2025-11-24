@@ -15,8 +15,6 @@ spec:
           namespace: default
         - name: ai-hub-api-cors
           namespace: ai-hub
-        # - name: strip-hub-api
-        #   namespace: ai-hub
       services:
         - name: hub-api-service
           passHostHeader: true
@@ -31,6 +29,18 @@ spec:
           namespace: ai-hub
       services:
         - name: hub-ui
+          passHostHeader: true
+          port: 80
+
+    - kind: Rule
+      match: Host(`ai-hub-test-new.vidaxl.org`) && PathPrefix(`/`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+        - name: ai-hub-api-cors
+          namespace: ai-hub
+      services:
+        - name: hub-ui-new
           passHostHeader: true
           port: 80
 
