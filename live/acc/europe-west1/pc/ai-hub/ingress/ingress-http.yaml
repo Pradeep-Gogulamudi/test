@@ -21,18 +21,6 @@ spec:
           port: 80
 
     - kind: Rule
-      match: Host(`ai-hub-acc-new.vidaxl.org`) && PathPrefix(`/`)
-      middlewares:
-        - name: https-only
-          namespace: default
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: hub-ui-new
-          passHostHeader: true
-          port: 80
-
-    - kind: Rule
       match: Host(`ai-hub-acc.vidaxl.org`) && PathPrefix(`/api`)
       middlewares:
         - name: https-only

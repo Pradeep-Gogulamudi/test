@@ -33,18 +33,6 @@ spec:
           port: 80
 
     - kind: Rule
-      match: Host(`ai-hub-acc-new.vidaxl.org`) && PathPrefix(`/`)
-      middlewares:
-        - name: ipwhitelist
-          namespace: default
-        - name: ai-hub-api-cors
-          namespace: ai-hub
-      services:
-        - name: hub-ui-new
-          passHostHeader: true
-          port: 80
-
-    - kind: Rule
       match: Host(`ai-hub-acc.vidaxl.org`) && PathPrefix(`/kafka-ui`)
       middlewares:
         - name: ipwhitelist
@@ -73,7 +61,6 @@ spec:
   commonName: ai-hub-acc.vidaxl.org
   dnsNames:
     - ai-hub-acc.vidaxl.org
-    - ai-hub-acc-new.vidaxl.org
   privateKey:
     rotationPolicy: Never
   revisionHistoryLimit: 3
