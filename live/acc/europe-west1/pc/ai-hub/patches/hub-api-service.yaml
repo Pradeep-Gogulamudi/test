@@ -197,11 +197,6 @@ spec:
                 secretKeyRef:
                   name: ai-hub
                   key: GOOGLE_GENAI_USE_VERTEXAI
-            - name: GOOGLE_APPLICATION_CREDENTIALS
-              valueFrom:
-                secretKeyRef:
-                  name: ai-hub
-                  key: GOOGLE_APPLICATION_CREDENTIALS
             - name: GOOGLE_AI_VERTEX_API_LOGGING_ENABLED
               valueFrom:
                 secretKeyRef:
