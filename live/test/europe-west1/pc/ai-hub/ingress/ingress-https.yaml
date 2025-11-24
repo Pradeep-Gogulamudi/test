@@ -73,6 +73,7 @@ spec:
   commonName: ai-hub-test.vidaxl.org
   dnsNames:
     - ai-hub-test.vidaxl.org
+    - ai-hub-test-new.vidaxl.org
   privateKey:
     rotationPolicy: Never
   revisionHistoryLimit: 3
