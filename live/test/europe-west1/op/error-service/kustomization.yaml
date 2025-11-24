@@ -15,10 +15,10 @@ images:
   newTag: feature-op-3192-2
 - name: error-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/error-service-cron
-  newTag: 20250904.1-90fd54659e851b6e83437d571b12c9224262f2b7
+  newTag: test-9792
 - name: error-service-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/error-service-fpm
-  newTag: 20250904.1-90fd54659e851b6e83437d571b12c9224262f2b7
+  newTag: test-9792
 - name: error-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/error-service-web
-  newTag: 20250904.1-90fd54659e851b6e83437d571b12c9224262f2b7
+  newTag: test-9792
