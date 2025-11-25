@@ -68,20 +68,20 @@ spec:
             secretKeyRef:
               name: cs-ai
               key: PRESIDIO_API_LOG_ENABLED
-        # livenessProbe:
-        #   httpGet:
-        #     port: 3000
-        #     path: /v1/cs-ai/status
-        #   initialDelaySeconds: 30
-        #   periodSeconds: 30
-        #   timeoutSeconds: 5
-        # readinessProbe:
-        #   httpGet:
-        #     port: 3000
-        #     path: /v1/cs-ai/status
-        #   initialDelaySeconds: 15
-        #   periodSeconds: 30
-        #   timeoutSeconds: 5
+        livenessProbe:
+          httpGet:
+            port: 7080
+            path: /health
+          initialDelaySeconds: 30
+          periodSeconds: 30
+          timeoutSeconds: 5
+        readinessProbe:
+          httpGet:
+            port: 7080
+            path: /health
+          initialDelaySeconds: 15
+          periodSeconds: 30
+          timeoutSeconds: 5
       nodeSelector:
         domain: customer-svc
       tolerations:
