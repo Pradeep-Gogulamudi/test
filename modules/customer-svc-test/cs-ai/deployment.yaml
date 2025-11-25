@@ -72,16 +72,18 @@ spec:
           httpGet:
             port: 7080
             path: /health
-          initialDelaySeconds: 30
+          initialDelaySeconds: 45
           periodSeconds: 30
           timeoutSeconds: 5
+          failureThreshold: 3
         readinessProbe:
           httpGet:
             port: 7080
             path: /health
-          initialDelaySeconds: 15
-          periodSeconds: 30
+          initialDelaySeconds: 40
+          periodSeconds: 10
           timeoutSeconds: 5
+          failureThreshold: 3
       nodeSelector:
         domain: customer-svc
       tolerations:
