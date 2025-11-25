@@ -1,0 +1,91 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels: &labels
+    domain: customer-svc
+    app: cs-ai
+    tags.datadoghq.com/env: prod
+    tags.datadoghq.com/service: cs-ai
+    tags.datadoghq.com/version: 1.0.0
+  name: cs-ai
+  namespace: customer-svc
+spec:
+  replicas: 1
+  selector:
+    matchLabels: *labels
+  template:
+    metadata:
+      labels: *labels
+    spec:
+      containers:
+      - image: cs-ai
+        name: cs-ai
+        resources:
+          requests:
+            cpu: 150m
+            memory: 256Mi
+        ports:
+        - containerPort: 7080
+        env:
+        - name: OPEN_AI_API_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: cs-ai
+              key: OPEN_AI_API_TOKEN
+        - name: ZENDESK_API_USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: cs-ai
+              key: ZENDESK_API_USERNAME
+        - name: ZENDESK_API_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: cs-ai
+              key: ZENDESK_API_PASSWORD
+        - name: ZENDESK_API_URL
+          valueFrom:
+            secretKeyRef:
+              name: cs-ai
+              key: ZENDESK_API_URL
+        - name: ZENDESK_API_LOG_ENABLED
+          valueFrom:
+            secretKeyRef:
+              name: cs-ai
+              key: ZENDESK_API_LOG_ENABLED
+        - name: PRESIDIO_API_ANALYZE_URL
+          valueFrom:
+            secretKeyRef:
+              name: cs-ai
+              key: PRESIDIO_API_ANALYZE_URL
+        - name: PRESIDIO_API_ANONYMIZE_URL
+          valueFrom:
+            secretKeyRef:
+              name: cs-ai
+              key: PRESIDIO_API_ANONYMIZE_URL
+        - name: PRESIDIO_API_LOG_ENABLED
+          valueFrom:
+            secretKeyRef:
+              name: cs-ai
+              key: PRESIDIO_API_LOG_ENABLED
+        # livenessProbe:
+        #   httpGet:
+        #     port: 3000
+        #     path: /v1/cs-ai/status
+        #   initialDelaySeconds: 30
+        #   periodSeconds: 30
+        #   timeoutSeconds: 5
+        # readinessProbe:
+        #   httpGet:
+        #     port: 3000
+        #     path: /v1/cs-ai/status
+        #   initialDelaySeconds: 15
+        #   periodSeconds: 30
+        #   timeoutSeconds: 5
+      nodeSelector:
+        domain: customer-svc
+      tolerations:
+      - key: "customer-svc"
+        operator: "Equal"
+        value: "true"
+        effect: "NoSchedule"
