@@ -15,7 +15,7 @@ spec:
     - web
   routes:
     - kind: Rule
-      match: Host(`op-esb-test-4.vidaxl.org`) && !PathPrefix(`ui/login`)
+      match: Host(`op-esb-test-4.vidaxl.org`)
       middlewares:
         - name: https-only
           namespace: default
@@ -36,7 +36,7 @@ spec:
     - websecure
   routes:
     - kind: Rule
-      match: Host(`op-esb-test-4.vidaxl.org`) && !PathPrefix(`ui/login`)
+      match: Host(`op-esb-test-4.vidaxl.org`)
       middlewares:
         - name: ipwhitelist
           namespace: default
