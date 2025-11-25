@@ -210,6 +210,9 @@ images:
 - name: auth-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/auth-api-service
   newTag: 20250902.1-72d7d62cbf98360a63066e55d1b5d79cb5f486c3
+- name: cs-ai
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-ai
+  newTag: 20251125.5-4ac8e12958cad26b70f1d8a95d2a1c669a14a6be
 - name: cs-api-automation
   newName: gcr.io/vdxl-mgmt-01/cs-api-automation
   newTag: 6820b31f6608b947ab27b3c3243ac00d23ecca77
