@@ -46,7 +46,7 @@ images:
   newTag: OP-6247-deploy-9217
 - name: esb
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb
-  newTag: OP-6263-deploy-10082
+  newTag: OP-6263-10178
 - name: filebeat
   newName: docker.elastic.co/beats/filebeat
   newTag: 7.14.0
