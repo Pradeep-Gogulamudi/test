@@ -27,7 +27,7 @@ resources:
 - vusiongroup-data-sync-service.yaml
 - error-service.yaml
 - salesoffice-service.yaml
-#- process-management-service.yaml
+- process-management-service.yaml
 
 patches:
 - target:
