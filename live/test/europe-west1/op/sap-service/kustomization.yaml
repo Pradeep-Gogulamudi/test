@@ -2,9 +2,19 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
 resources:
-  - sap-service-helm.yaml
+- sap-service-helm.yaml
 
 commonLabels:
   domain: order-processing
   env: test
   region: europe-west1
+images:
+- name: sap-service-cron
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/sap-service-cron
+  newTag: 20251126.1-2b16f53a9a8cebf5869c0ccb62d99d3ca0a18bbe
+- name: sap-service-fpm
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/sap-service-fpm
+  newTag: 20251126.1-2b16f53a9a8cebf5869c0ccb62d99d3ca0a18bbe
+- name: sap-service-web
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/sap-service-web
+  newTag: 20251126.1-2b16f53a9a8cebf5869c0ccb62d99d3ca0a18bbe
