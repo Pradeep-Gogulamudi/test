@@ -1,0 +1,32 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels: &labels
+    app: content-api-service
+  name: content-api-service
+spec:
+  selector:
+    matchLabels: *labels
+  template:
+    metadata:
+      labels: *labels
+    spec: 
+      containers:
+        - name: content-api-service
+          image: content-api-service:latest
+          imagePullPolicy: IfNotPresent
+          resources:
+            requests:
+              cpu: 150m
+              memory: 256Mi
+          ports:
+            - containerPort: 8080
+              name: http
+            - containerPort: 6000
+              name: jmx          
+          env:
+            - name: TZ
+              value: "Europe/Amsterdam"
+      nodeSelector:
+        node_pool: product-content-default #TBD
