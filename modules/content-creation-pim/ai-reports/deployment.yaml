@@ -1,0 +1,39 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels: &labels
+    app: ai-reports
+  name: ai-reports
+spec:
+  selector:
+    matchLabels: *labels
+  template:
+    metadata:
+      labels: *labels
+    spec: 
+      containers:
+        - name: ai-reports
+          image: ai-reports:latest
+          imagePullPolicy: IfNotPresent
+          resources:
+            requests:
+              cpu: 150m
+              memory: 256Mi
+          ports:
+            - containerPort: 8099
+              name: http
+            - containerPort: 6000
+              name: jmx          
+          env:
+            - name: TZ
+              value: "Europe/Amsterdam"
+          volumeMounts:
+            - name: ai-reports-data-files
+              mountPath: /app/data/files
+      volumes:
+        - name: ai-reports-data-files
+          persistentVolumeClaim:
+            claimName: ai-reports-data-files-pvc
+      nodeSelector:
+        node_pool: product-content-default #TBD
