@@ -68,6 +68,16 @@ spec:
             secretKeyRef:
               name: cs-ai
               key: PRESIDIO_API_LOG_ENABLED
+        - name: TRACKING_API_URL
+          valueFrom:
+            secretKeyRef:
+              name: cs-ai
+              key: TRACKING_API_URL
+        - name: TRACKING_API_LOG_ENABLED
+          valueFrom:
+            secretKeyRef:
+              name: cs-ai
+              key: TRACKING_API_LOG_ENABLED
         livenessProbe:
           httpGet:
             port: 7080
