@@ -4,20 +4,18 @@ kind: Kustomization
 resources:
 - process-management-service-helm.yaml
 
-
 commonLabels:
   domain: order-processing
   env: test
   region: europe-west1
 
-
 images:
 - name: process-management-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/process-management-service-cron
-  newTag: 20251121.3-91d316e7c6a22dacebe6a307a268ac6b5d608991
+  newTag: test-10316
 - name: process-management-service-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/process-management-service-fpm
-  newTag: 20251121.3-91d316e7c6a22dacebe6a307a268ac6b5d608991
+  newTag: test-10316
 - name: process-management-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/process-management-service-web
-  newTag: 20251121.3-91d316e7c6a22dacebe6a307a268ac6b5d608991
+  newTag: test-10316
