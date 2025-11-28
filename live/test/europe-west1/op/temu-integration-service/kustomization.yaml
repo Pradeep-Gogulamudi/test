@@ -2,9 +2,19 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
 resources:
-  - temu-integration-service-helm.yaml
+- temu-integration-service-helm.yaml
 
 commonLabels:
   domain: order-processing
   env: test
   region: europe-west1
+images:
+- name: temu-integration-service-cron
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/temu-integration-service-cron
+  newTag: test-10503
+- name: temu-integration-service-fpm
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/temu-integration-service-fpm
+  newTag: test-10503
+- name: temu-integration-service-web
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/temu-integration-service-web
+  newTag: test-10503
