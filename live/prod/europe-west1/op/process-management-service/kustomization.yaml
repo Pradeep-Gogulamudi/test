@@ -10,12 +10,12 @@ commonLabels:
   region: europe-west1
 
 images:
-  - name: process-management-service-cron
-    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/process-management-service-cron
-    newTag: 20251031.1-4d13eae50d5c0e10a5174e1b15a4b167fb5c868d
-  - name: process-management-service-fpm
-    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/process-management-service-fpm
-    newTag: 20251031.1-4d13eae50d5c0e10a5174e1b15a4b167fb5c868d
-  - name: process-management-service-web
-    newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/process-management-service-web
-    newTag: 20251031.1-4d13eae50d5c0e10a5174e1b15a4b167fb5c868d
+- name: process-management-service-cron
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/process-management-service-cron
+  newTag: 20251128.1-4d13eae50d5c0e10a5174e1b15a4b167fb5c868d
+- name: process-management-service-fpm
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/process-management-service-fpm
+  newTag: 20251128.1-4d13eae50d5c0e10a5174e1b15a4b167fb5c868d
+- name: process-management-service-web
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/process-management-service-web
+  newTag: 20251128.1-4d13eae50d5c0e10a5174e1b15a4b167fb5c868d
