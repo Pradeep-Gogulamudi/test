@@ -2,7 +2,7 @@
 apiVersion: batch/v1
 kind: CronJob
 metadata:
-  name: -fs-storage-transfer-pause
+  name: pc-design-fs-storage-transfer-pause
 spec:
   schedule: "30 01 * * 1-5" # Start of China office working day
   jobTemplate:
