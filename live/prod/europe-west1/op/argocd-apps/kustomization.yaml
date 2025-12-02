@@ -28,6 +28,7 @@ resources:
 - error-service.yaml
 - salesoffice-service.yaml
 - process-management-service.yaml
+- invoice-service-v2.yaml
 
 patches:
 - target:
