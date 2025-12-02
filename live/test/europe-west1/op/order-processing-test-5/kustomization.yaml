@@ -2,6 +2,7 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
 resources:
+- temu-integration-service-helm.yaml
 - salesoffice-service-helm.yaml
 - secret-manager-service-helm.yaml
 - process-management-service-helm.yaml
