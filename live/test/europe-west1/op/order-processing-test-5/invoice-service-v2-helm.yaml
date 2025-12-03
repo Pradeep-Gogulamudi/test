@@ -1,0 +1,174 @@
+---
+# Source: template-service/templates/service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    domain: order-processing
+    app: invoice-service-v2
+  name: invoice-service-v2
+  namespace: order-processing-test-5
+spec:
+  type: ClusterIP
+  ports:
+    - name: invoice-service-v2
+      port: 80
+      targetPort: 80
+  selector:
+    domain: order-processing
+    app: invoice-service-v2
+---
+# Source: template-service/templates/deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels: &labels
+    domain: order-processing
+    app: invoice-service-v2
+    tags.datadoghq.com/service: "invoice-service-v2"
+  name: invoice-service-v2
+  namespace: order-processing-test-5
+spec:
+  replicas: 1
+  selector:
+    matchLabels: *labels
+  template:
+    metadata:
+      labels: *labels
+    spec:
+      serviceAccountName: order-processing-test-5
+      containers:
+        - image: invoice-service-v2-web
+          name: invoice-service-v2-web
+          env:
+            - name: FPM_HOST
+              value: 127.0.0.1:9000
+          resources:
+            limits:
+              cpu: 0.5
+              memory: 1Gi
+            requests:
+              cpu: 100m
+              memory: 256Mi
+          ports:
+            - containerPort: 80
+        - image: invoice-service-v2-fpm
+          name: invoice-service-v2-fpm
+          env:
+            - name: LOGFORMAT
+              value: json
+          resources:
+            limits:
+              cpu: 0.5
+              memory: 1Gi
+            requests:
+              cpu: 150m
+              memory: 256Mi
+          volumeMounts:
+            - name: config
+              mountPath: "/opt/apps/invoice-service-v2/.env"
+              subPath: config
+            - name: server-ca
+              mountPath: /certs/server-ca.pem
+              subPath: server-ca.pem
+            - name: client-cert
+              mountPath: /certs/client-cert.pem
+              subPath: client-cert.pem
+            - name: client-key
+              mountPath: /certs/client-key.pem
+              subPath: client-key.pem
+          ports:
+            - containerPort: 9000
+      
+      volumes:
+        - name: config
+          secret:
+            secretName: invoice-service-v2
+        - name: server-ca
+          secret:
+            secretName: cancellation-service
+            items:
+              - key: server-ca.pem
+                path: server-ca.pem
+        - name: client-cert
+          secret:
+            secretName: cancellation-service
+            items:
+              - key: client-cert.pem
+                path: client-cert.pem
+        - name: client-key
+          secret:
+            secretName: cancellation-service
+            items:
+              - key: client-key.pem
+                path: client-key.pem
+      nodeSelector:
+        node_pool: esb
+---
+# Source: template-service/templates/external-secret.yaml
+apiVersion: external-secrets.io/v1beta1
+kind: ExternalSecret
+metadata:
+  name: invoice-service-v2-eso
+  namespace: order-processing-test-5
+spec:
+  refreshInterval: 10m
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: op-secretstore
+  target:
+    name: invoice-service-v2
+    creationPolicy: Owner
+  data:
+    - secretKey: config
+      remoteRef:
+        key: invoice-service-v2-test-5-config
+---
+# Source: template-service/templates/ingress.yaml
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: invoice-service-v2-https
+  namespace: order-processing-test-5
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - kind: Rule
+      match: Host(`op-esb-test-5.vidaxl.org`) && PathPrefix(`/invoice-service-v2`)
+      middlewares:
+        - name: invoice-service-v2-redirect
+        - name: invoice-service-v2-rewrite
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: invoice-service-v2
+          passHostHeader: true
+          port: 80
+  tls:
+    secretName: op-services-cert
+    options:
+      name: tls13
+---
+# Source: template-service/templates/ingress.yaml
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: invoice-service-v2-redirect
+  namespace: order-processing-test-5
+spec:
+  redirectRegex:
+    permanent: true
+    regex: https://op-esb-test-5.vidaxl.org/invoice-service-v2$
+    replacement: https://op-esb-test-5.vidaxl.org/invoice-service-v2/
+---
+# Source: template-service/templates/ingress.yaml
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: invoice-service-v2-rewrite
+  namespace: order-processing-test-5
+spec:
+  replacePathRegex:
+    regex: ^/invoice-service-v2/(.*)
+    replacement: /$1
