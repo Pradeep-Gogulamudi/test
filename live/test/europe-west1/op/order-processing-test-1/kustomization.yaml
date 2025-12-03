@@ -3,6 +3,7 @@ kind: Kustomization
 
 #- ingress
 resources:
+- invoice-service-v2-helm.yaml
 - salesoffice-service-helm.yaml
 - secret-manager-service-helm.yaml
 - process-management-service-helm.yaml
