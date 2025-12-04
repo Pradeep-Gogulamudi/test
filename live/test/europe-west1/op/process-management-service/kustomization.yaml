@@ -12,10 +12,10 @@ commonLabels:
 images:
 - name: process-management-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/process-management-service-cron
-  newTag: test-11089
+  newTag: OP-5262-php-settings-revert-from-test-revert-from-test-deploy-11186
 - name: process-management-service-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/process-management-service-fpm
-  newTag: test-11089
+  newTag: OP-5262-php-settings-revert-from-test-revert-from-test-deploy-11186
 - name: process-management-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/process-management-service-web
-  newTag: test-11089
+  newTag: OP-5262-php-settings-revert-from-test-revert-from-test-deploy-11186
