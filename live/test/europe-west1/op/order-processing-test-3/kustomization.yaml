@@ -2,6 +2,7 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
 resources:
+- invoice-service-v2-helm.yaml
 - temu-integration-service-helm.yaml
 - salesoffice-service-helm.yaml
 - secret-manager-service-helm.yaml
@@ -48,7 +49,7 @@ images:
   newTag: test-deploy-5389
 - name: esb
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb
-  newTag: OP-5777-10103
+  newTag: OP-5665-11065
 - name: esb-gui
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-gui
   newTag: azure-pipeline-template-8475
@@ -67,6 +68,15 @@ images:
 - name: gln-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/gln-service-web
   newTag: test-deploy-5386
+- name: invoice-service-v2-cron
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/invoice-service-v2-cron
+  newTag: test-10855
+- name: invoice-service-v2-fpm
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/invoice-service-v2-fpm
+  newTag: test-10855
+- name: invoice-service-v2-web
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/invoice-service-v2-web
+  newTag: test-10855
 - name: order-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/order-service-cron
   newTag: 20251013.1-84d5f9fe2b7150220e8d89db9615b71bcdbbbea4

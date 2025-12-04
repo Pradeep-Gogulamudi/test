@@ -10,9 +10,12 @@ commonLabels:
   region: europe-west1
 
 images:
+- name: invoice-service-v2-cron
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/invoice-service-v2-cron
+  newTag: test-10841
 - name: invoice-service-v2-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/invoice-service-v2-fpm
-  newTag: 20251201.1-e360705946f153d0aba673829957036baf1bf9f4
+  newTag: test-10841
 - name: invoice-service-v2-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/invoice-service-v2-web
-  newTag: 20251201.1-e360705946f153d0aba673829957036baf1bf9f4
+  newTag: test-10841
