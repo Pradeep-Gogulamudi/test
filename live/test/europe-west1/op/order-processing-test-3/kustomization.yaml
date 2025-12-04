@@ -39,6 +39,15 @@ commonLabels:
   region: europe-west1
 
 images:
+- name: cod-aftership-service-cron
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/cod-aftership-service-cron
+  newTag: test-11156
+- name: cod-aftership-service-fpm
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/cod-aftership-service-fpm
+  newTag: test-11156
+- name: cod-aftership-service-web
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/cod-aftership-service-web
+  newTag: test-11156
 - name: edifact-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/edifact-service-cron
   newTag: test-deploy-5389
