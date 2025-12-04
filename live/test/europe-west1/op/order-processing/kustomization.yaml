@@ -172,7 +172,7 @@ images:
   newTag: 5c8bc6f76fd586bc1c8210d2d0307b4540ac576b
 - name: load-testing-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/load-testing-service
-  newTag: 20251204.1-c67b374349f5caae653e0c8b19659428352e3f05
+  newTag: 20251204.2-a058f9db1e8f7bff8e0c89da864b759964f023be
 - name: mailing-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/monitoring-service
   newTag: test-1
