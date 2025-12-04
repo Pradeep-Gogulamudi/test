@@ -73,7 +73,7 @@ images:
   newTag: dev-11110
 - name: image-backup-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/image-backup-service
-  newTag: dev-6
+  newTag: dev-11125
 - name: linked-products-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/linked-products-service
   newTag: 20250911.2-aab3d0b83ad3dd1d65af92b314769eb689e2228d
