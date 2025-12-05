@@ -113,7 +113,7 @@ images:
   newTag: dev-12
 - name: product-offers-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-offers-service
-  newTag: dev-51
+  newTag: acc-11281
 - name: product-parent-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-parent-service
   newTag: acc-11253
