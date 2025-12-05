@@ -119,7 +119,7 @@ images:
   newTag: dev-17
 - name: productsup-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/productsup-service
-  newTag: dev-15
+  newTag: acc-11233
 - name: stocks-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/stocks-service
   newTag: acc-11227
