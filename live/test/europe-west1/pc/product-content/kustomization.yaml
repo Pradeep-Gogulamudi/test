@@ -82,7 +82,7 @@ images:
   newTag: dev-10
 - name: middleman
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/middleman
-  newTag: 20250825.1-442de2ca15f730bca4410f686b1f7af79c0c78b2
+  newTag: dev-11333
 - name: middleman-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/middleman
   newTag: dev-10
