@@ -347,7 +347,7 @@ images:
   newTag: 73f0b34fdf7b58ac76b1ca22bc112dea80949227
 - name: order-search-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/order-search-api-service
-  newTag: 20251205.4-33cb268707fc4e2d24d84b406433ac998fb0caf0
+  newTag: 20251205.7-beec0242013debd020018a9603ae0c915031d810
 - name: order-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/order-service
   newTag: 20251105.1-d9d2b311731980afbffcc0ac54f839e69c524e84
