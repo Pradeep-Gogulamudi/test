@@ -43,10 +43,10 @@ images:
   newTag: acc-11521
 - name: cancellation-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/cancellation-service-cron
-  newTag: test-11532
+  newTag: test-11533
 - name: cancellation-service-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/cancellation-service-fpm
-  newTag: test-11532
+  newTag: test-11533
 - name: cancellation-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/cancellation-service-web
-  newTag: test-11532
+  newTag: test-11533
