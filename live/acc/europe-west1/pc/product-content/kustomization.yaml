@@ -104,7 +104,7 @@ images:
   newTag: acc-11492
 - name: product-categories-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-categories-service
-  newTag: dev-8
+  newTag: acc-11500
 - name: product-contents-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-contents-service
   newTag: dev-14
