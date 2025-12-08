@@ -382,6 +382,8 @@ spec:
           env:
             - name: LOGFORMAT
               value: "json"
+            - name: QUEUE_CONNECTION
+              value: redis
           resources:
             requests:
               cpu: 50m
