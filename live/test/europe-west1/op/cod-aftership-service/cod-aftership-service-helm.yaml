@@ -379,14 +379,9 @@ spec:
             - queue:work
             - redis
             - --queue=aftership_store_queue
-            - --max-jobs=1
-            - --sleep=3
-            - --tries=3
           env:
             - name: LOGFORMAT
               value: "json"
-            - name: QUEUE_CONNECTION
-              value: redis
           resources:
             requests:
               cpu: 50m
