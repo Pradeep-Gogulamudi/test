@@ -2,6 +2,8 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
 resources:
+- sap-service-helm.yaml
+- cod-aftership-service-helm.yaml
 - invoice-service-v2-helm.yaml
 - temu-integration-service-helm.yaml
 - salesoffice-service-helm.yaml
@@ -38,6 +40,15 @@ commonLabels:
   region: europe-west1
 
 images:
+- name: cod-aftership-service-cron
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/cod-aftership-service-cron
+  newTag: test-11156
+- name: cod-aftership-service-fpm
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/cod-aftership-service-fpm
+  newTag: test-11156
+- name: cod-aftership-service-web
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/cod-aftership-service-web
+  newTag: test-11156
 - name: edifact-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/edifact-service-cron
   newTag: test-deploy-5389
@@ -49,7 +60,7 @@ images:
   newTag: test-deploy-5389
 - name: esb
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb
-  newTag: OP-5777-10788
+  newTag: OP-6317-11748
 - name: esb-gui
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-gui
   newTag: azure-pipeline-template-8475
@@ -104,6 +115,15 @@ images:
 - name: salesoffice-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/salesoffice-service-web
   newTag: 20251017.1-9853114bab99f62f1d67e6d98cbec05d243cb12b
+- name: sap-service-cron
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/sap-service-cron
+  newTag: test-11642
+- name: sap-service-fpm
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/sap-service-fpm
+  newTag: test-11642
+- name: sap-service-web
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/sap-service-web
+  newTag: test-11642
 - name: secret-manager-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/secret-manager-service-cron
   newTag: 20251017.2-df18259a25199db26524a5d6723821088b48c105

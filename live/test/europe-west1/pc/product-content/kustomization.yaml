@@ -52,7 +52,7 @@ commonLabels:
 images:
 - name: couchbase
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/couchbase
-  newTag: 20250911.2-0d2ecc0ca788205a51b230d6472e5ff8c1d122b6
+  newTag: dev-11059
 - name: couchbase-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/couchbase-service
   newTag: dev-33
@@ -70,19 +70,19 @@ images:
   newTag: 1.33.7
 - name: image-api
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/image-api
-  newTag: 20250911.2-62c8f39b7bc4b9e3654435058812a712cb4afb40
+  newTag: dev-11110
 - name: image-backup-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/image-backup-service
-  newTag: dev-6
+  newTag: dev-11125
 - name: linked-products-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/linked-products-service
-  newTag: 20250911.2-aab3d0b83ad3dd1d65af92b314769eb689e2228d
+  newTag: dev-11341
 - name: logstash
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/logstash-sync-jobs
   newTag: dev-10
 - name: middleman
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/middleman
-  newTag: 20250825.1-442de2ca15f730bca4410f686b1f7af79c0c78b2
+  newTag: dev-11333
 - name: middleman-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/middleman
   newTag: dev-10
@@ -94,31 +94,31 @@ images:
   newTag: 20250911.2-aab3d0b83ad3dd1d65af92b314769eb689e2228d
 - name: product-attributes-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-attributes-service
-  newTag: 20250911.2-aab3d0b83ad3dd1d65af92b314769eb689e2228d
+  newTag: dev-11479
 - name: product-catalog-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-catalog-service
-  newTag: 20251022.7-3a4d1d7863e33a12f92b856bb0ce55b26db77f34
+  newTag: dev-11490
 - name: product-categories-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-categories-service
-  newTag: 20250911.3-aab3d0b83ad3dd1d65af92b314769eb689e2228d
+  newTag: dev-11499
 - name: product-contents-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-contents-service
-  newTag: dev-14
+  newTag: dev-11566
 - name: product-documents-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-documents-service
-  newTag: dev-15
+  newTag: dev-11571
 - name: product-finder-service
-  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-finder
-  newTag: dev-12
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-finder-service
+  newTag: dev-11323
 - name: product-offers-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-offers-service
-  newTag: dev-51
+  newTag: dev-11272
 - name: product-parent-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-parent-service
-  newTag: dev-17
+  newTag: dev-11251
 - name: productsup-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/productsup-service
-  newTag: dev-14
+  newTag: dev-11230
 - name: stocks-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/stocks-service
-  newTag: 20250911.3-5856a14fa6c7b672a290984f4a9375916ffaf83e
+  newTag: dev-11225

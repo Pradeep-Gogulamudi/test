@@ -16,7 +16,7 @@ resources:
 - elastic.yaml
 - elastic-operator.yaml
 - eso-secrets.yaml
-- redis.yaml
+#- redis.yaml
 - amazon-integration.yaml
 - prometheus.yaml
 - esb-cron.yaml

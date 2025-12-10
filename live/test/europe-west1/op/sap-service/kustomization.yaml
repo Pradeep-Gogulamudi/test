@@ -11,10 +11,10 @@ commonLabels:
 images:
 - name: sap-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/sap-service-cron
-  newTag: 20251201.2-38fa13a08e4c0796525638e7b864b909ab3189ad
+  newTag: test-11627
 - name: sap-service-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/sap-service-fpm
-  newTag: 20251201.2-38fa13a08e4c0796525638e7b864b909ab3189ad
+  newTag: test-11627
 - name: sap-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/sap-service-web
-  newTag: 20251201.2-38fa13a08e4c0796525638e7b864b909ab3189ad
+  newTag: test-11627

@@ -233,19 +233,19 @@ commonLabels:
 images:
 - name: auth-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/auth-api-service
-  newTag: 20250825.4-feb90f4f241875d30b36c4dad9586e0294443de3
+  newTag: 20251204.1-546cc3256e9113d93a46d21f86f7d7a09cfc2860
 - name: cs-api-automation
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-api-automation
   newTag: 20251201.4-561f8f51e69f6e6bbfb00b1b31344b3401e0bc82
 - name: cs-banner-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-banner-api-service
-  newTag: 20251128.6-4a0d62e462965cc4db59b7ebf2c5e078499d1cf7
+  newTag: 20251209.2-5742206fb4945dd29760ca7f64953ec7eea9da8c
 - name: cs-banner-management-portal
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-banner-management-portal
   newTag: 20251128.6-2e48e06a025c4c4811909f854a7c68b89f078218
 - name: cs-convo-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-convo-service
-  newTag: 20251017.1-b38116251bb366981c9fad7e6e684f3a288d23a1
+  newTag: 20251209.5-7f9e5e27d744fb117e0b68e814bc570db32ac3a8
 - name: cs-convo-service-azure
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-convo-service-azure
   newTag: e297d5c1e4bda067cd091689a94398e11fc9882c
@@ -275,10 +275,10 @@ images:
   newTag: 20250930.1-c61af947ba4972264dff5dfeb12ae6df4c57d880
 - name: cs-order-cancellation-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-order-cancellation-api-service
-  newTag: 20251201.3-780e9f7717269d3fc9c1a0dc68800ddda4e55ff5
+  newTag: 20251204.3-9aed4b5c6936ec16ae3e2371f43051c654075fca
 - name: cs-order-refund-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-order-refund-api-service
-  newTag: 20251126.1-15e5bb0ec8e1836c297425ed1edc329d098eb62c
+  newTag: 20251209.3-87c19ed2d10ba001979ed573a85e950b4d90baed
 - name: cs-order-replacement-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-order-replacement-api-service
   newTag: 20251106.2-facf71cad60fb09822cad9313a20e73c504828da
@@ -335,7 +335,7 @@ images:
   newTag: 20251001.4-b105eb06a0658c8ba3c33351acd16134a8a96e6e
 - name: nexus-portal
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/nexus-portal
-  newTag: acc-20251127.3-e1b243911f24465d48e6678969d0604ccf8fb131
+  newTag: acc-20251204.1-2f1ea867ab9fc3759dfb5785d1ed5c728b302f8b
 - name: nexus-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/nexus-service
   newTag: 20251103.8-91cf0921745f25ae2621b48a86ea81f2bfb1f8ec
@@ -344,7 +344,7 @@ images:
   newTag: 63c0c4b46b164a11bc889a4eee39ad4e8fcc2152
 - name: order-search-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/order-search-api-service
-  newTag: 20251201.1-8765c56edc7774234a25d88391b699844605f7bf
+  newTag: 20251205.6-d4d172f0c00c864dbb42ffe19084bae21b1fe368
 - name: order-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/order-service
   newTag: 20251106.1-e87235ebcb4eb1f8b07df4b7aec91cf7ffb3bb52
@@ -371,7 +371,7 @@ images:
   newTag: 97c9ae5a5f4d29ce6710f15fd8c339ec3eb1d19c
 - name: quality-pictures-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/quality-pictures-service
-  newTag: 20251022.3-0615b241dd9239a4dea188fd0c84790c0d655934
+  newTag: 20251209.4-7741ed98b909ebdb9c856434404dffc0a49af463
 - name: return-self-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/return-self-service
   newTag: 3595577af8e31dff4abd71e4390b54d4ff5962b4
@@ -380,7 +380,7 @@ images:
   newTag: 20251031.2-e20be4ca72eab6ffc44a9cad1b456987cca15668
 - name: tracking-portal
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/tracking-portal
-  newTag: 20251119.4-429418b0909d90843d5861a55726a8cf755744f4
+  newTag: 20251208.3-b74ccba74a05359f54b1b9838d4699c490078bdf
 - name: tracking-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/tracking-service
   newTag: 20251113.3-17a3cdeb40dd81af64fc84a4203a278cbb5dd6e5
