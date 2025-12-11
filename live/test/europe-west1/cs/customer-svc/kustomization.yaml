@@ -234,6 +234,9 @@ images:
 - name: auth-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/auth-api-service
   newTag: 20251204.2-aa238ef9f4db17273db8d6178a6e0250a5fadc11
+- name: copy-memo-api-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/copy-memo-api-service
+  newTag: 20251210.1-c5684887b2af3044e4a0f62bbbae5c2375febea3
 - name: cs-ai
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-ai
   newTag: 20251211.4-c7b751b73169d7d561c0dcd308b4c58b3e13b8c9
