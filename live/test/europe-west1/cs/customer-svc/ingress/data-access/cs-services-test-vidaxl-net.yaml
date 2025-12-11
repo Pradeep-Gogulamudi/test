@@ -425,6 +425,27 @@ spec:
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
+  name: copy-memo-api-service-vidaxl-net-http
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - web
+  routes:
+  - kind: Rule
+    match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/copy-memo-api-service`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: copy-memo-api-service
+      passHostHeader: true
+      port: 80
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
   name: memo-api-service-vidaxl-net-https
   namespace: customer-svc
 spec:
@@ -447,6 +468,30 @@ spec:
       name: tls13
 ---
 apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: copy-memo-api-service-vidaxl-net-https
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - websecure
+  routes:
+  - kind: Rule
+    match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/copy-memo-api-service`)
+    middlewares:
+    - name: copy-memo-api-service-vidaxl-net-rewrite
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: copy-memo-api-service
+      passHostHeader: true
+      port: 80
+  tls:
+    secretName: customer-services-vidaxl-net-cert
+    options:
+      name: tls13
+---
+apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
   name: memo-api-service-vidaxl-net-rewrite
@@ -454,6 +499,16 @@ metadata:
 spec:
   replacePathRegex:
     regex: ^/memo-api-service/(.*)
+    replacement: /$1
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: copy-memo-api-service-vidaxl-net-rewrite
+  namespace: customer-svc
+spec:
+  replacePathRegex:
+    regex: ^/copy-memo-api-service/(.*)
     replacement: /$1
 ---
 apiVersion: traefik.io/v1alpha1
