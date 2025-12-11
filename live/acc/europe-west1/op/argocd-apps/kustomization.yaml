@@ -30,6 +30,7 @@ resources:
 - process-management-service.yaml
 - vusiongroup-data-sync-service-v2.yaml
 - invoice-service-v2.yaml
+- temu-integration-service.yaml
 
 patches:
 - target:
