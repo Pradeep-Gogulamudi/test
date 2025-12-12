@@ -39,10 +39,6 @@ patches:
   target:
     kind: Deployment
     name: cerebro
-- path: patches/sales-offices-service.yaml
-  target:
-    kind: Deployment
-    name: sales-offices-service
 - path: patches/esb.yaml
   target:
     kind: Deployment
