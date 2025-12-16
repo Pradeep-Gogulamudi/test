@@ -4,6 +4,8 @@ kind: Kustomization
 #- order-service
 # - error-service
 # - salesoffice-service
+#- esb-focal-listener
+#- esb-focal-transformer
 resources:
 - ../../../../../modules/order-processing
 - ingress
@@ -22,8 +24,6 @@ resources:
 - transformer-01
 - transformer-02
 - transformer-03
-#- esb-focal-listener
-#- esb-focal-transformer
 - monitoring-service
 - gln-service
 - esb-gui
@@ -106,7 +106,7 @@ images:
   newTag: prod-6
 - name: esb
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb
-  newTag: prod-10796
+  newTag: prod-deploy-12553
 - name: esb-data-scrambler
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-data-scrambler
   newTag: prod-2
