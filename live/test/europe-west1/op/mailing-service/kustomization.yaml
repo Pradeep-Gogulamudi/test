@@ -71,10 +71,10 @@ images:
   newTag: test-1
 - name: mailing-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/mailing-service-cron
-  newTag: 20250729.2-717e9e9a18a489911182bd231393fef9a3a6ceeb
+  newTag: test-12583
 - name: mailing-service-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/mailing-service-fpm
-  newTag: 20250729.2-717e9e9a18a489911182bd231393fef9a3a6ceeb
+  newTag: test-12583
 - name: mailing-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/mailing-service-web
-  newTag: 20250729.2-717e9e9a18a489911182bd231393fef9a3a6ceeb
+  newTag: test-12583
