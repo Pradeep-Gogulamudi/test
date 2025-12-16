@@ -3,6 +3,7 @@ kind: Kustomization
 
 #- ingress
 resources:
+- mailing-service-helm.yaml
 - cancellation-service-helm.yaml
 - sap-service-helm.yaml
 - cod-aftership-service-helm.yaml
