@@ -48,7 +48,7 @@ spec:
               cpu: 0.5
               memory: 1Gi
             requests:
-              cpu: 100m
+              cpu: 150m
               memory: 256Mi
           ports:
             - containerPort: 80
@@ -284,9 +284,9 @@ kind: Deployment
 metadata:
   labels: &labels
     domain: order-processing
-    app: cancellation-order-rest
-    tags.datadoghq.com/service: "cancellation-order-rest"
-  name: cancellation-order-rest
+    app: order-cancellation-rest
+    tags.datadoghq.com/service: "order-cancellation-rest"
+  name: order-cancellation-rest
   namespace: order-processing-test-1
 spec:
   replicas: 1
@@ -299,7 +299,7 @@ spec:
       serviceAccountName: order-processing-test-1
       containers:
         - image: cancellation-service-cron
-          name: cancellation-order-rest
+          name: order-cancellation-rest
           command:
             - php
             - artisan
