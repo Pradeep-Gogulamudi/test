@@ -157,7 +157,7 @@ images:
   newTag: master-12719
 - name: product-parent-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-parent-service
-  newTag: master-10
+  newTag: master-12722
 - name: productsup-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/productsup-service
   newTag: master-6
