@@ -145,7 +145,7 @@ images:
   newTag: master-12715
 - name: product-contents-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-contents-service
-  newTag: master-8
+  newTag: master-12716
 - name: product-documents-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/product-documents-service
   newTag: master-5
