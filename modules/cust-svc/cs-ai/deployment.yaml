@@ -78,6 +78,16 @@ spec:
             secretKeyRef:
               name: cs-ai
               key: TRACKING_API_LOG_ENABLED
+        - name: ELASTIC_DB_SAP_CLIENT_URL
+          valueFrom:
+            secretKeyRef:
+              name: cs-ai
+              key: ELASTIC_DB_SAP_CLIENT_URL
+        - name: SPRING_PROFILES_ACTIVE
+          valueFrom:
+            secretKeyRef:
+              name: cs-ai
+              key: SPRING_PROFILES_ACTIVE
         livenessProbe:
           httpGet:
             port: 7080
