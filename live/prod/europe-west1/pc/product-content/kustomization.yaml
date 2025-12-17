@@ -98,6 +98,9 @@ commonLabels:
   region: europe-west1
 
 images:
+- name: couchbase
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/couchbase
+  newTag: master-12706
 - name: couchbase-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/couchbase-service
   newTag: master-15
