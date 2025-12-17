@@ -9,6 +9,9 @@ spec:
   routes:
     - kind: Rule
       match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/phpmyadmin`)
+      middlewares:
+        - name: phpmyadmin-strip
+          namespace: order-processing
       services:
         - name: phpmyadmin
           port: 80
