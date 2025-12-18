@@ -41,13 +41,13 @@ commonLabels:
 images:
 - name: cod-aftership-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/cod-aftership-service-cron
-  newTag: OP-6223-11750
+  newTag: OP-6223-12584
 - name: cod-aftership-service-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/cod-aftership-service-fpm
-  newTag: OP-6223-11750
+  newTag: OP-6223-12584
 - name: cod-aftership-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/cod-aftership-service-web
-  newTag: OP-6223-11750
+  newTag: OP-6223-12584
 - name: edifact-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/edifact-service-cron
   newTag: test-10261
@@ -59,7 +59,7 @@ images:
   newTag: test-10261
 - name: esb
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb
-  newTag: OP-6317-11751
+  newTag: OP-6317-12619
 - name: filebeat
   newName: docker.elastic.co/beats/filebeat
   newTag: 7.14.0
@@ -86,49 +86,49 @@ images:
   newTag: test-11669
 - name: order-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/order-service-cron
-  newTag: OP-6132-deploy-10067
+  newTag: OP-5847-12204
 - name: order-service-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/order-service-fpm
-  newTag: OP-6132-deploy-10067
+  newTag: OP-5847-12204
 - name: order-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/order-service-web
-  newTag: OP-6132-deploy-10067
+  newTag: OP-5847-12204
 - name: process-management-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/process-management-service-cron
-  newTag: test-12019
+  newTag: OP-6382-deploy-12769
 - name: process-management-service-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/process-management-service-fpm
-  newTag: test-12019
+  newTag: OP-6382-deploy-12769
 - name: process-management-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/process-management-service-web
-  newTag: test-12019
+  newTag: OP-6382-deploy-12769
 - name: salesoffice-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/salesoffice-service-cron
   newTag: 20251017.1-9853114bab99f62f1d67e6d98cbec05d243cb12b
 - name: salesoffice-service-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/salesoffice-service-fpm
-  newTag: test-10416
+  newTag: test-12453
 - name: salesoffice-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/salesoffice-service-web
-  newTag: test-10416
+  newTag: test-12453
 - name: sap-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/sap-service-cron
-  newTag: test-11644
+  newTag: OP-6245-12210
 - name: sap-service-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/sap-service-fpm
-  newTag: test-11644
+  newTag: OP-6245-12210
 - name: sap-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/sap-service-web
-  newTag: test-11644
+  newTag: OP-6245-12210
 - name: secret-manager-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/secret-manager-service-cron
-  newTag: 20251017.2-df18259a25199db26524a5d6723821088b48c105
+  newTag: test-12758
 - name: secret-manager-service-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/secret-manager-service-fpm
-  newTag: 20251017.2-df18259a25199db26524a5d6723821088b48c105
+  newTag: test-12758
 - name: secret-manager-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/secret-manager-service-web
-  newTag: 20251017.2-df18259a25199db26524a5d6723821088b48c105
+  newTag: test-12758
 - name: temu-integration-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/temu-integration-service-cron
   newTag: test-10731

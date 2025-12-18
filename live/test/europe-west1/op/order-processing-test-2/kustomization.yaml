@@ -2,6 +2,7 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
 resources:
+- cancellation-service-helm.yaml
 - sap-service-helm.yaml
 - cod-aftership-service-helm.yaml
 - invoice-service-v2-helm.yaml
@@ -40,6 +41,15 @@ commonLabels:
   region: europe-west1
 
 images:
+- name: cancellation-service-cron
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/cancellation-service-cron
+  newTag: test-12695
+- name: cancellation-service-fpm
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/cancellation-service-fpm
+  newTag: test-12695
+- name: cancellation-service-web
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/cancellation-service-web
+  newTag: test-12695
 - name: cod-aftership-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/cod-aftership-service-cron
   newTag: test-11159
@@ -63,7 +73,7 @@ images:
   newTag: test-deploy-5360
 - name: esb
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb
-  newTag: OP-6202-11971
+  newTag: OP-6184-12776
 - name: filebeat
   newName: docker.elastic.co/beats/filebeat
   newTag: 7.14.0
@@ -135,10 +145,10 @@ images:
   newTag: 20251017.2-df18259a25199db26524a5d6723821088b48c105
 - name: temu-integration-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/temu-integration-service-cron
-  newTag: test-10727
+  newTag: OP-6277-12400
 - name: temu-integration-service-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/temu-integration-service-fpm
-  newTag: test-10727
+  newTag: OP-6277-12400
 - name: temu-integration-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/temu-integration-service-web
-  newTag: test-10727
+  newTag: OP-6277-12400

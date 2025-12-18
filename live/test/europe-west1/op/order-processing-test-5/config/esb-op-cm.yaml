@@ -4,7 +4,7 @@ metadata:
   name: esb-op-cm
   namespace: order-processing-test-5
 data:
-  DB_MMC_DSN: 'mysql:dbname=mmc-test-5;host=10.67.0.205'
+  DB_MMC_DSN: 'mysql:dbname=mmc-5;host=10.67.0.205'
   DB_HEIDLER_DSN: 'mysql:dbname=heidler_raw-test-5;host=10.67.0.205'
   DB_ORDER_DSN: 'mysql:dbname=order-test-5;host=10.67.0.205'
   DB_CLANG_DSN: 'mysql:dbname=clang-test-5;host=10.67.0.205'

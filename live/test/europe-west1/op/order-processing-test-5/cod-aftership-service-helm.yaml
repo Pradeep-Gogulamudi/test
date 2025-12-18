@@ -378,7 +378,7 @@ spec:
             - artisan
             - queue:work
             - redis
-            - --queue=aftership_store_queue
+            - --queue=subenv5_aftership_store_queue
           env:
             - name: LOGFORMAT
               value: "json"

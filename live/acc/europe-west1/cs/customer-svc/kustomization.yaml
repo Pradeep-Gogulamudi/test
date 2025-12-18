@@ -236,7 +236,7 @@ images:
   newTag: 20251204.1-546cc3256e9113d93a46d21f86f7d7a09cfc2860
 - name: cs-api-automation
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-api-automation
-  newTag: 20251201.4-561f8f51e69f6e6bbfb00b1b31344b3401e0bc82
+  newTag: 20251218.2-e50882b59391e5f8d6dfc77051cd0af1929b3de5
 - name: cs-banner-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-banner-api-service
   newTag: 20251209.2-5742206fb4945dd29760ca7f64953ec7eea9da8c
@@ -287,7 +287,7 @@ images:
   newTag: 20251211.1-8b7e9776e934bfb0a76b2e1e9ec0ed15baaea140
 - name: cs-performance-automation
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-performance-automation
-  newTag: 20251117.1-f147d2eeb362e90af086bb98d3ff210cb4c8a750
+  newTag: 20251215.1-20cbb565a0b7b2cd8857ce1972e26d17754c21d2
 - name: cs-pqs-portal
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-pqs-portal
   newTag: 20250930.3-6f9e8484198094c2173cf52e0e20607d7eecb82e
@@ -335,7 +335,7 @@ images:
   newTag: 20251001.4-b105eb06a0658c8ba3c33351acd16134a8a96e6e
 - name: nexus-portal
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/nexus-portal
-  newTag: acc-20251211.4-d3fae4047f827ff83e4fd68817dc8f747d506f37
+  newTag: acc-20251217.7-3102554b0daafcb22f201f8b185bb0da1bb8657f
 - name: nexus-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/nexus-service
   newTag: 20251103.8-91cf0921745f25ae2621b48a86ea81f2bfb1f8ec

@@ -11,9 +11,9 @@ metadata:
 spec:
   type: ClusterIP
   ports:
-    - name: order-service
-      port: 80
-      targetPort: 80
+  - name: order-service
+    port: 80
+    targetPort: 80
   selector:
     domain: order-processing
     app: order-service
@@ -38,97 +38,97 @@ spec:
     spec:
       serviceAccountName: order-processing
       containers:
-        - image: order-service-web
-          name: order-service-web
-          env:
-            - name: FPM_HOST
-              value: 127.0.0.1:9000
-          resources:
-            limits:
-              cpu: 0.5
-              memory: 1Gi
-            requests:
-              cpu: 150m
-              memory: 256Mi
-          ports:
-            - containerPort: 80
-        - image: order-service-fpm
-          name: order-service-fpm
-          env:
-            - name: LOGFORMAT
-              value: json
-          resources:
-            limits:
-              cpu: 0.5
-              memory: 1Gi
-            requests:
-              cpu: 150m
-              memory: 256Mi
-          volumeMounts:
-            - name: config
-              mountPath: "/opt/apps/order-service/.env"
-              subPath: config
-            - name: server-ca
-              mountPath: /certs/server-ca.pem
-              subPath: server-ca.pem
-            - name: client-cert
-              mountPath: /certs/client-cert.pem
-              subPath: client-cert.pem
-            - name: client-key
-              mountPath: /certs/client-key.pem
-              subPath: client-key.pem
-          ports:
-            - containerPort: 9000
-      initContainers:
-        - image: order-service-fpm
-          name: order-service-migrations
-          command: ["php", "artisan", "migrate", "--force"]
-          env:
-            - name: LOGFORMAT
-              value: "json"
-          resources:
-            requests:
-              cpu: 150m
-              memory: 256Mi
-            limits:
-              cpu: 0.5
-              memory: 1Gi
-          volumeMounts:
-            - name: config
-              mountPath: "/opt/apps/order-service/.env"
-              subPath: config
-            - name: server-ca
-              mountPath: /certs/server-ca.pem
-              subPath: server-ca.pem
-            - name: client-cert
-              mountPath: /certs/client-cert.pem
-              subPath: client-cert.pem
-            - name: client-key
-              mountPath: /certs/client-key.pem
-              subPath: client-key.pem
-      
-      volumes:
+      - image: order-service-web
+        name: order-service-web
+        env:
+        - name: FPM_HOST
+          value: 127.0.0.1:9000
+        resources:
+          limits:
+            cpu: 0.5
+            memory: 1Gi
+          requests:
+            cpu: 150m
+            memory: 256Mi
+        ports:
+        - containerPort: 80
+      - image: order-service-fpm
+        name: order-service-fpm
+        env:
+        - name: LOGFORMAT
+          value: json
+        resources:
+          limits:
+            cpu: 0.5
+            memory: 1Gi
+          requests:
+            cpu: 150m
+            memory: 256Mi
+        volumeMounts:
         - name: config
-          secret:
-            secretName: order-service
+          mountPath: "/opt/apps/order-service/.env"
+          subPath: config
         - name: server-ca
-          secret:
-            secretName: cancellation-service
-            items:
-              - key: server-ca.pem
-                path: server-ca.pem
+          mountPath: /certs/server-ca.pem
+          subPath: server-ca.pem
         - name: client-cert
-          secret:
-            secretName: cancellation-service
-            items:
-              - key: client-cert.pem
-                path: client-cert.pem
+          mountPath: /certs/client-cert.pem
+          subPath: client-cert.pem
         - name: client-key
-          secret:
-            secretName: cancellation-service
-            items:
-              - key: client-key.pem
-                path: client-key.pem
+          mountPath: /certs/client-key.pem
+          subPath: client-key.pem
+        ports:
+        - containerPort: 9000
+      initContainers:
+      - image: order-service-fpm
+        name: order-service-migrations
+        command: [ "php", "artisan", "migrate", "--force" ]
+        env:
+        - name: LOGFORMAT
+          value: "json"
+        resources:
+          requests:
+            cpu: 150m
+            memory: 256Mi
+          limits:
+            cpu: 0.5
+            memory: 1Gi
+        volumeMounts:
+        - name: config
+          mountPath: "/opt/apps/order-service/.env"
+          subPath: config
+        - name: server-ca
+          mountPath: /certs/server-ca.pem
+          subPath: server-ca.pem
+        - name: client-cert
+          mountPath: /certs/client-cert.pem
+          subPath: client-cert.pem
+        - name: client-key
+          mountPath: /certs/client-key.pem
+          subPath: client-key.pem
+
+      volumes:
+      - name: config
+        secret:
+          secretName: order-service
+      - name: server-ca
+        secret:
+          secretName: cancellation-service
+          items:
+          - key: server-ca.pem
+            path: server-ca.pem
+      - name: client-cert
+        secret:
+          secretName: cancellation-service
+          items:
+          - key: client-cert.pem
+            path: client-cert.pem
+      - name: client-key
+        secret:
+          secretName: cancellation-service
+          items:
+          - key: client-key.pem
+            path: client-key.pem
       nodeSelector:
         node_pool: esb
 ---
@@ -152,59 +152,59 @@ spec:
     spec:
       serviceAccountName: order-processing
       containers:
-        - image: order-service-cron
-          name: order-payload-processing
-          command:
-            - php
-            - artisan
-            - queue:work
-            - --queue=payload-processing
-          env:
-            - name: LOGFORMAT
-              value: "json"
-          resources:
-            limits:
-              cpu: 0.5
-              memory: 512Mi
-            requests:
-              cpu: 100m
-              memory: 128Mi
-          volumeMounts:
-            - name: config
-              mountPath: "/opt/apps/order-service/.env"
-              subPath: config
-            - name: server-ca
-              mountPath: /certs/server-ca.pem
-              subPath: server-ca.pem
-            - name: client-cert
-              mountPath: /certs/client-cert.pem
-              subPath: client-cert.pem
-            - name: client-key
-              mountPath: /certs/client-key.pem
-              subPath: client-key.pem
-      
-      volumes:
+      - image: order-service-cron
+        name: order-payload-processing
+        command:
+        - php
+        - artisan
+        - queue:work
+        - --queue=payload-processing
+        env:
+        - name: LOGFORMAT
+          value: "json"
+        resources:
+          limits:
+            cpu: 0.5
+            memory: 512Mi
+          requests:
+            cpu: 100m
+            memory: 128Mi
+        volumeMounts:
         - name: config
-          secret:
-            secretName: order-service
+          mountPath: "/opt/apps/order-service/.env"
+          subPath: config
         - name: server-ca
-          secret:
-            secretName: cancellation-service
-            items:
-              - key: server-ca.pem
-                path: server-ca.pem
+          mountPath: /certs/server-ca.pem
+          subPath: server-ca.pem
         - name: client-cert
-          secret:
-            secretName: cancellation-service
-            items:
-              - key: client-cert.pem
-                path: client-cert.pem
+          mountPath: /certs/client-cert.pem
+          subPath: client-cert.pem
         - name: client-key
-          secret:
-            secretName: cancellation-service
-            items:
-              - key: client-key.pem
-                path: client-key.pem      
+          mountPath: /certs/client-key.pem
+          subPath: client-key.pem
+
+      volumes:
+      - name: config
+        secret:
+          secretName: order-service
+      - name: server-ca
+        secret:
+          secretName: cancellation-service
+          items:
+          - key: server-ca.pem
+            path: server-ca.pem
+      - name: client-cert
+        secret:
+          secretName: cancellation-service
+          items:
+          - key: client-cert.pem
+            path: client-cert.pem
+      - name: client-key
+        secret:
+          secretName: cancellation-service
+          items:
+          - key: client-key.pem
+            path: client-key.pem
       nodeSelector:
         node_pool: esb
 ---
@@ -223,9 +223,9 @@ spec:
     name: order-service
     creationPolicy: Owner
   data:
-    - secretKey: config
-      remoteRef:
-        key: order-service-config
+  - secretKey: config
+    remoteRef:
+      key: order-service
 ---
 # Source: template-service/templates/ingress.yaml
 apiVersion: traefik.io/v1alpha1
@@ -235,19 +235,19 @@ metadata:
   namespace: order-processing
 spec:
   entryPoints:
-    - websecure
+  - websecure
   routes:
-    - kind: Rule
-      match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/order-service`)
-      middlewares:
-        - name: order-service-redirect
-        - name: order-service-rewrite
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: order-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/order-service`)
+    middlewares:
+    - name: order-service-redirect
+    - name: order-service-rewrite
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: order-service
+      passHostHeader: true
+      port: 80
   tls:
     secretName: op-services-cert
     options:

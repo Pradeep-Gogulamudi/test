@@ -35,6 +35,9 @@ spec:
             initialDelaySeconds: 15
             periodSeconds: 30
             timeoutSeconds: 5
+          volumeMounts:
+            - mountPath: /var/www/data/log
+              name: varwwwdatalog
         - name: fluentbit
           env:
             - name: SERVICE

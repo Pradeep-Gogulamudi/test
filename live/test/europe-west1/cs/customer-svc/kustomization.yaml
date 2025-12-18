@@ -244,7 +244,7 @@ images:
   newTag: 20251210.1-c5684887b2af3044e4a0f62bbbae5c2375febea3
 - name: cs-ai
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-ai
-  newTag: 20251211.12-b95dcb7f965858d028ce30db3fbdff44bd4fd48c
+  newTag: 20251218.2-3f5ebd8cbbbd77e0d70dcb7946f7a1d8b3f26643
 - name: cs-api-automation
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-api-automation
   newTag: 20251008.2-3dca493578013a64d4050d2d20c1f1ca20a305b2
@@ -283,7 +283,7 @@ images:
   newTag: 20250930.3-9e7f726ef5de943bbf1c4d06f3be83e4b3ce32f7
 - name: cs-order-cancellation-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-order-cancellation-api-service
-  newTag: 20251127.8-a50f2dcba35eb3f89d8293e46d2bf0752b1b09dd
+  newTag: 20251204.4-9e0b9a996958e63c2cbcbfa8c9ac85a7206a0e0f
 - name: cs-order-refund-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-order-refund-api-service
   newTag: 20251209.4-c7737034c2d4e6c10217e9c86c5b85f7b5bb8e41
@@ -346,7 +346,7 @@ images:
   newTag: 20251001.3-9cc3331c0c65123676a0e2c265f6b43a27bb487d
 - name: nexus-portal
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/nexus-portal
-  newTag: test-20251211.3-48c6b075ceb88f3c611eab8d6ce68557f4dc2c47
+  newTag: test-20251217.8-04e8f2bc0931386122d7acab353ee1ecc65624b2
 - name: nexus-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/nexus-service
   newTag: 20251104.3-dd651c815b2b628247ed721da6abdac4c64478f1

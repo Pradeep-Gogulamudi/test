@@ -3,6 +3,8 @@ kind: Kustomization
 
 #- ingress
 resources:
+- mailing-service-helm.yaml
+- cancellation-service-helm.yaml
 - sap-service-helm.yaml
 - cod-aftership-service-helm.yaml
 - invoice-service-v2-helm.yaml
@@ -40,6 +42,15 @@ commonLabels:
   region: europe-west1
 
 images:
+- name: cancellation-service-cron
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/cancellation-service-cron
+  newTag: test-12679
+- name: cancellation-service-fpm
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/cancellation-service-fpm
+  newTag: test-12679
+- name: cancellation-service-web
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/cancellation-service-web
+  newTag: test-12679
 - name: cod-aftership-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/cod-aftership-service-cron
   newTag: test-11148
@@ -63,7 +74,7 @@ images:
   newTag: test-deploy-5360
 - name: esb
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb
-  newTag: OP-6317-11749
+  newTag: OP-6415-12724
 - name: filebeat
   newName: docker.elastic.co/beats/filebeat
   newTag: 7.14.0
@@ -88,6 +99,15 @@ images:
 - name: invoice-service-v2-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/invoice-service-v2-web
   newTag: test-10845
+- name: mailing-service-cron
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/mailing-service-cron
+  newTag: test-12587
+- name: mailing-service-fpm
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/mailing-service-fpm
+  newTag: test-12587
+- name: mailing-service-web
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/mailing-service-web
+  newTag: test-12587
 - name: order-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/order-service-cron
   newTag: 20251013.1-84d5f9fe2b7150220e8d89db9615b71bcdbbbea4
