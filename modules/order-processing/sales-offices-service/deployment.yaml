@@ -36,15 +36,6 @@ spec:
             requests:
               cpu: 150m
               memory: 256Mi
-        - name: phpmyadmin
-          image: phpmyadmin/phpmyadmin
-          ports:
-            - containerPort: 80
-          env:
-            - name: PMA_HOST
-              value: 127.0.0.1
-            - name: PMA_PORT
-              value: "3306"
         - image: sales-offices-service
           name: sales-offices-service
           resources:
