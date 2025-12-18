@@ -122,13 +122,13 @@ images:
   newTag: test-11643
 - name: secret-manager-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/secret-manager-service-cron
-  newTag: 20251017.2-df18259a25199db26524a5d6723821088b48c105
+  newTag: test-deploy-12903
 - name: secret-manager-service-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/secret-manager-service-fpm
-  newTag: 20251017.2-df18259a25199db26524a5d6723821088b48c105
+  newTag: test-deploy-12903
 - name: secret-manager-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/secret-manager-service-web
-  newTag: 20251017.2-df18259a25199db26524a5d6723821088b48c105
+  newTag: test-deploy-12903
 - name: temu-integration-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/temu-integration-service-cron
   newTag: test-10729
