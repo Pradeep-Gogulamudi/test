@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: not-important
+spec:
+  template:
+    spec:
+      containers:
+        - name: sales-offices-service
+          env:
+            - name: NODE_ENV
+              value: test
+          volumeMounts:
+            - name: config
+              mountPath: "/app/src/config/test.json"
+              subPath: test.json
+        - name: phpmyadmin
+          env:
+            - name: PMA_ABSOLUTE_URI
+              value: "https://op-services-test.vidaxl.org/phpmyadmin/"
+      volumes:
+        - name: config
+          secret:
+            secretName: sales-offices-service
+            items:
+              - key: test.json
+                path: test.json      
