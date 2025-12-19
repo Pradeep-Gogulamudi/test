@@ -15,10 +15,10 @@ commonLabels:
 images:
 - name: cod-aftership-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/cod-aftership-service-cron
-  newTag: test-12112
+  newTag: test-13038
 - name: cod-aftership-service-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/cod-aftership-service-fpm
-  newTag: test-12112
+  newTag: test-13038
 - name: cod-aftership-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/cod-aftership-service-web
-  newTag: test-12112
+  newTag: test-13038
