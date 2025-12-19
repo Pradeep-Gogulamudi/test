@@ -12,10 +12,10 @@ commonLabels:
 images:
 - name: edifact-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/edifact-service-cron
-  newTag: acc-10074
+  newTag: acc-13084
 - name: edifact-service-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/edifact-service-fpm
-  newTag: acc-10074
+  newTag: acc-13084
 - name: edifact-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/edifact-service-web
-  newTag: acc-10074
+  newTag: acc-13084
