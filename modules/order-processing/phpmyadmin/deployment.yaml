@@ -48,7 +48,10 @@ spec:
             - name: PMA_ARBITRARY
               value: "1"
             - name: PMA_ABSOLUTE_URI
-              value: https://op-services-test.vidaxl.org/phpmyadmin/
+              valueFrom:
+                configMapKeyRef:
+                  name: phpmyadmin-env
+                  key: PMA_ABSOLUTE_URI
           resources:
             requests:
               cpu: 50m
