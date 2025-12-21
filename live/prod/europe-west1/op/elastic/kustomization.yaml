@@ -6,8 +6,7 @@ resources:
   - elasticsearch.yaml
   - secrets
   - ingress.yaml
-  - ../../../../../modules/elastic/cronjob-cleanup.yaml
-
+  - cronjob-cleanup.yaml
 
 commonLabels:
   domain: order-processing

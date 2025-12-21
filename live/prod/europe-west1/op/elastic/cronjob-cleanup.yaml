@@ -1,0 +1,61 @@
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: esb-error-queue-cleanup
+  namespace: elastic
+spec:
+  schedule: "0 2 * * *"  # Run at 2 AM daily
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 1  # Retry only once on failure
+      ttlSecondsAfterFinished: 86400  # Keep jobs for 24 hours
+      template:
+        spec:
+          containers:
+            - name: cleanup
+              image: curlimages/curl:latest
+              command:
+                - /bin/sh
+                - -c
+                - |
+                  set -e
+                  echo "=== ESB Error Queue Cleanup ==="
+                  echo "Date: $(date)"
+                  echo "Elasticsearch: $ELASTICSEARCH_URL"
+                  echo "Index: $INDEX_NAME"
+                  echo "Days to keep: $DAYS_TO_KEEP"
+                  
+                  # Calculate date threshold (BusyBox date format)
+                  DAYS_AGO=$((DAYS_TO_KEEP * 86400))
+                  TIMESTAMP=$(($(date +%s) - DAYS_AGO))
+                  DATE_THRESHOLD=$(date -u -d @${TIMESTAMP} +"%Y-%m-%d %H:%M:%S")
+                  echo "Deleting errors older than: $DATE_THRESHOLD"
+                  
+                  # Count before
+                  BEFORE_COUNT=$(curl -s "${ELASTICSEARCH_URL}/${INDEX_NAME}/_count" | grep -o '"count":[0-9]*' | cut -d: -f2)
+                  echo "Total errors before: $BEFORE_COUNT"
+                  
+                  # Delete old errors
+                  RESPONSE=$(curl -s -X POST "${ELASTICSEARCH_URL}/${INDEX_NAME}/_delete_by_query" \
+                    -H "Content-Type: application/json" \
+                    -d "{\"query\":{\"range\":{\"publish_time\":{\"lt\":\"${DATE_THRESHOLD}\"}}}}")
+                  
+                  DELETED=$(echo "$RESPONSE" | grep -o '"deleted":[0-9]*' | cut -d: -f2)
+                  echo "Deleted: $DELETED errors"
+                  
+                  # Count after
+                  AFTER_COUNT=$(curl -s "${ELASTICSEARCH_URL}/${INDEX_NAME}/_count" | grep -o '"count":[0-9]*' | cut -d: -f2)
+                  echo "Total errors after: $AFTER_COUNT"
+                  echo "Cleanup completed!"
+              env:
+                - name: ELASTICSEARCH_URL
+                  value: "http://op-elastic-es-http.elastic.svc.cluster.local:9200"
+                - name: INDEX_NAME
+                  value: "esb_error_queue"
+                - name: DAYS_TO_KEEP
+                  value: "30"
+          restartPolicy: OnFailure
