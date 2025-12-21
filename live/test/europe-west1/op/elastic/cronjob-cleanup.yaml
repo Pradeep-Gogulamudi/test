@@ -11,6 +11,7 @@ spec:
   failedJobsHistoryLimit: 3
   jobTemplate:
     spec:
+      backoffLimit: 1  # Retry only once on failure
       ttlSecondsAfterFinished: 86400  # Keep jobs for 24 hours
       template:
         spec:
@@ -52,7 +53,7 @@ spec:
                   echo "Cleanup completed!"
               env:
                 - name: ELASTICSEARCH_URL
-                  value: "http://op-elastic-es-test-http.elastic.svc.cluster.local:9200"
+                  value: "http://op-elastic-es-http.elastic.svc.cluster.local:9200"
                 - name: INDEX_NAME
                   value: "esb_error_queue"
                 - name: DAYS_TO_KEEP
