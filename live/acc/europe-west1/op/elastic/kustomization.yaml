@@ -7,6 +7,8 @@ resources:
   - secrets
   - ingress.yaml
   - kibana.yaml
+  - ../../../../../modules/elastic/cronjob-cleanup.yaml
+
 
 commonLabels:
   domain: order-processing
