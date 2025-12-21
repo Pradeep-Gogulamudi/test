@@ -28,8 +28,10 @@ spec:
                   echo "Index: $INDEX_NAME"
                   echo "Days to keep: $DAYS_TO_KEEP"
                   
-                  # Calculate date threshold
-                  DATE_THRESHOLD=$(date -u -d "${DAYS_TO_KEEP} days ago" +"%Y-%m-%d %H:%M:%S")
+                  # Calculate date threshold (BusyBox date format)
+                  DAYS_AGO=$((DAYS_TO_KEEP * 86400))
+                  TIMESTAMP=$(($(date +%s) - DAYS_AGO))
+                  DATE_THRESHOLD=$(date -u -d @${TIMESTAMP} +"%Y-%m-%d %H:%M:%S")
                   echo "Deleting errors older than: $DATE_THRESHOLD"
                   
                   # Count before
