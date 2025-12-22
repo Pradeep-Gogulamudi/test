@@ -39,6 +39,10 @@ patches:
   target:
     kind: Deployment
     name: cerebro
+- path: patches/sales-offices-service.yaml
+  target:
+    kind: Deployment
+    name: sales-offices-service
 - path: patches/esb.yaml
   target:
     kind: Deployment
@@ -150,6 +154,9 @@ images:
 - name: process-management-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/process-management-service-web
   newTag: test-13
+- name: sales-offices-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/sales-offices-service
+  newTag: 37e8d06758246e29ff689d77b74fe16f508f59aa
 - name: salesoffice-service-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/salesoffice-service-fpm
   newTag: acc-5
