@@ -4,4 +4,3 @@ resources:
   - ../../../../../modules/order-processing/phpmyadmin
   - ingress.yaml
   - middleware-strip.yaml
-  - configmap.yaml
