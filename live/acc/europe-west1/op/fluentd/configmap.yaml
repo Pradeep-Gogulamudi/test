@@ -74,7 +74,7 @@ data:
       @type tail
       read_from_head true
       tag adyenspeed.*
-      path /var/log/pods/order-processing_adyenspeed-service-v2/*/*.log
+      path /var/log/pods/order-processing_adyenspeed-service-v2*/*/*.log
       pos_file /var/log/fluentd-adyenspeedv2.log.pos
       exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
       <parse>
@@ -93,7 +93,7 @@ data:
       @type tail
       read_from_head true
       tag allure.*
-      path /var/log/pods/order-processing_allure/*/*.log
+      path /var/log/pods/order-processing_allure*/*/*.log
       pos_file /var/log/fluentd-allure.log.pos
       exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
       <parse>
@@ -112,7 +112,7 @@ data:
       @type tail
       read_from_head true
       tag esb-connector.*
-      path /var/log/pods/order-processing_esbconnector/*/*.log
+      path /var/log/pods/order-processing_esbconnector*/*/*.log
       pos_file /var/log/fluentd-esb-connector.log.pos
       exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
       <parse>
@@ -131,7 +131,7 @@ data:
       @type tail
       read_from_head true
       tag salesoffice-service.*
-      path /var/log/pods/order-processing_salesoffice-service/*/*.log
+      path /var/log/pods/order-processing_salesoffice-service*/*/*.log
       pos_file /var/log/fluentd-salesoffice-service.log.pos
       exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
       <parse>
@@ -150,7 +150,7 @@ data:
       @type tail
       read_from_head true
       tag secret-manager-service.*
-      path /var/log/pods/order-processing_secret-manager-service/*/*.log
+      path /var/log/pods/order-processing_secret-manager-service*/*/*.log
       pos_file /var/log/fluentd-secret-manager-service.log.pos
       exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
       <parse>
@@ -169,7 +169,7 @@ data:
       @type tail
       read_from_head true
       tag temu-integration-service.*
-      path /var/log/pods/order-processing_temu/*/*.log
+      path /var/log/pods/order-processing_temu*/*/*.log
       pos_file /var/log/fluentd-temu-integration-service.log.pos
       exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
       <parse>
@@ -188,7 +188,7 @@ data:
       @type tail
       read_from_head true
       tag vusiongroup-data-sync-service.*
-      path /var/log/pods/order-processing_vusiongroup-data-sync-service/*/*.log
+      path /var/log/pods/order-processing_vusiongroup-data-sync-service*/*/*.log
       pos_file /var/log/fluentd-vusiongroup-data-sync-service.log.pos
       exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
       <parse>
@@ -207,7 +207,7 @@ data:
       @type tail
       read_from_head true
       tag vusiongroup-data-sync-service-v2.*
-      path /var/log/pods/order-processing_vusiongroup-data-sync-service-v2/*/*.log
+      path /var/log/pods/order-processing_vusiongroup-data-sync-service-v2*/*/*.log
       pos_file /var/log/fluentd-vusiongroup-data-sync-service-v2.log.pos
       exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
       <parse>
