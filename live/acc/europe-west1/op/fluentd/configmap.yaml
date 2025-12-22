@@ -53,8 +53,8 @@ data:
     <source>
       @type tail
       read_from_head true
-      tag adyenspeed.*
-      path /var/log/pods/order-processing_adyenspeed*/*/*.log
+      tag adyenspeed-service.*
+      path /var/log/pods/order-processing_adyenspeed-service*/*/*.log
       pos_file /var/log/fluentd-adyenspeed.log.pos
       exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
       <parse>
@@ -62,17 +62,17 @@ data:
       </parse>
     </source>
 
-    <filter adyenspeed.**>
+    <filter adyenspeed-service.**>
       @type record_transformer
       <record>
-      service adyenspeed
+      service adyenspeed-service
       </record>
     </filter>
   pods-adyenspeed-v2.conf: |-
     <source>
       @type tail
       read_from_head true
-      tag adyenspeed.*
+      tag adyenspeed-service-v2.*
       path /var/log/pods/order-processing_adyenspeed-service-v2*/*/*.log
       pos_file /var/log/fluentd-adyenspeedv2.log.pos
       exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
@@ -84,14 +84,14 @@ data:
     <filter adyenspeed-service-v2.**>
       @type record_transformer
       <record>
-      service adyenspeed-v2
+      service adyenspeed-service-v2
       </record>
     </filter>
   pods-allure.conf: |-
     <source>
       @type tail
       read_from_head true
-      tag allure.*
+      tag allure-service.*
       path /var/log/pods/order-processing_allure*/*/*.log
       pos_file /var/log/fluentd-allure.log.pos
       exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
@@ -100,10 +100,10 @@ data:
       </parse>
     </source>
 
-    <filter allure.**>
+    <filter allure-service.**>
       @type record_transformer
       <record>
-      service allure
+      service allure-service
       </record>
     </filter>
   pods-salesoffice.conf: |-
