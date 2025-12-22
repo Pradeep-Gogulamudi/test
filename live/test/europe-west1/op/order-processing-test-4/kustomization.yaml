@@ -40,6 +40,15 @@ commonLabels:
   region: europe-west1
 
 images:
+- name: cancellation-service-cron
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/cancellation-service-cron
+  newTag: test-13326
+- name: cancellation-service-fpm
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/cancellation-service-fpm
+  newTag: test-13326
+- name: cancellation-service-web
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/cancellation-service-web
+  newTag: test-13326
 - name: cod-aftership-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/cod-aftership-service-cron
   newTag: OP-6223-13281
