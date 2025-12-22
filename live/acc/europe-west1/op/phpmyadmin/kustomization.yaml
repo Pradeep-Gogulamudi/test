@@ -6,3 +6,6 @@ resources:
   - middleware-strip.yaml
 patches:
   - path: patches/deployment-patch-acc.yaml
+    target:
+      kind: Deployment
+      name: phpmyadmin
