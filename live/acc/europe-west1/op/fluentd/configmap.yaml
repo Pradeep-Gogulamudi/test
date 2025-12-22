@@ -26,15 +26,16 @@ data:
     <source>
       @type tail
       read_from_head true
-      tag kubernetes.*
-      path /var/log/pods/amazon*/amazon*/*.log
+      tag amazon.*
+      path /var/log/pods/order-processing_*amazon*/*/*.log
       pos_file /var/log/fluentd-amazon.log.pos
+      exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
       <parse>
         @type none
       </parse>
     </source>
 
-    <filter kubernetes.**>
+    <filter amazon.**>
       @type record_transformer
       <record>
       service amazon
@@ -64,8 +65,9 @@ data:
       @type tail
       read_from_head true
       tag mailing.*
-      path /var/log/pods/mailing*/*/*.log
+      path /var/log/pods/order-processing_mailing*/*/*.log
       pos_file /var/log/fluentd-mailing.log.pos
+      exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
       <parse>
         @type none
       </parse>
@@ -120,8 +122,9 @@ data:
       @type tail
       read_from_head true
       tag edifact.*
-      path /var/log/pods/edifact*/*/*.log
+      path /var/log/pods/order-processing_edifact*/*/*.log
       pos_file /var/log/fluentd-edifact.log.pos
+      exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
       <parse>
         @type none
       </parse>
