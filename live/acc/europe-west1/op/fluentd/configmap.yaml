@@ -25,7 +25,6 @@ data:
     @include pods-adyenspeed.conf
     @include pods-adyenspeed-v2.conf
     @include pods-allure.conf
-    @include pods-esbconnector.conf
     @include pods-salesoffice.conf
     @include pods-secret-manager.conf
     @include pods-temu.conf
@@ -105,25 +104,6 @@ data:
       @type record_transformer
       <record>
       service allure
-      </record>
-    </filter>
-  pods-esbconnector.conf: |-
-    <source>
-      @type tail
-      read_from_head true
-      tag esb-connector.*
-      path /var/log/pods/order-processing_esbconnector*/*/*.log
-      pos_file /var/log/fluentd-esb-connector.log.pos
-      exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
-      <parse>
-        @type none
-      </parse>
-    </source>
-
-    <filter esb-connector.**>
-      @type record_transformer
-      <record>
-      service esb-connector
       </record>
     </filter>
   pods-salesoffice.conf: |-
