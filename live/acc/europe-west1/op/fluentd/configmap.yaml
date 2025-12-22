@@ -27,7 +27,7 @@ data:
       @type tail
       read_from_head true
       tag amazon.*
-      path /var/log/pods/order-processing_amazon*/*/*.log
+      path /var/log/pods/order-processing_*amazon*/*/*.log
       pos_file /var/log/fluentd-amazon.log.pos
       exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
       <parse>
