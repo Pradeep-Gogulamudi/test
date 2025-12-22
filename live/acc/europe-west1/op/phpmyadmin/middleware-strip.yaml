@@ -4,6 +4,6 @@ metadata:
   name: phpmyadmin-strip
   namespace: order-processing
 spec:
-  stripPrefixRegex:
-    regex:
-      - "^/phpmyadmin"
+  stripPrefix:
+    prefixes:
+      - /phpmyadmin
