@@ -26,15 +26,16 @@ data:
     <source>
       @type tail
       read_from_head true
-      tag kubernetes.*
-      path /var/log/pods/amazon*/amazon*/*.log
+      tag amazon.*
+      path /var/log/pods/order-processing_amazon*/*/*.log
       pos_file /var/log/fluentd-amazon.log.pos
+      exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
       <parse>
         @type none
       </parse>
     </source>
 
-    <filter kubernetes.**>
+    <filter amazon.**>
       @type record_transformer
       <record>
       service amazon
