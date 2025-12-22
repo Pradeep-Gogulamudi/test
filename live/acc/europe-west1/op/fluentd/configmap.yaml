@@ -22,6 +22,15 @@ data:
     @include pods-pms.conf
     @include pods-invoice-v2.conf
     @include elastic-fluent.conf
+    @include pods-adyenspeed.conf
+    @include pods-adyenspeed-v2.conf
+    @include pods-allure.conf
+    @include pods-esbconnector.conf
+    @include pods-salesoffice.conf
+    @include pods-secret-manager.conf
+    @include pods-temu.conf
+    @include pods-vusiongroup.conf
+    @include pods-vusiongroup-v2.conf
   pods-amazon.conf: |-
     <source>
       @type tail
@@ -39,6 +48,177 @@ data:
       @type record_transformer
       <record>
       service amazon
+      </record>
+    </filter>
+  pods-adyenspeed.conf: |-
+    <source>
+      @type tail
+      read_from_head true
+      tag adyenspeed.*
+      path /var/log/pods/order-processing_adyenspeed*/*/*.log
+      pos_file /var/log/fluentd-adyenspeed.log.pos
+      exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
+      <parse>
+        @type none
+      </parse>
+    </source>
+
+    <filter adyenspeed.**>
+      @type record_transformer
+      <record>
+      service adyenspeed
+      </record>
+    </filter>
+  pods-adyenspeed-v2.conf: |-
+    <source>
+      @type tail
+      read_from_head true
+      tag adyenspeed.*
+      path /var/log/pods/order-processing_adyenspeed-service-v2*/*/*.log
+      pos_file /var/log/fluentd-adyenspeedv2.log.pos
+      exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
+      <parse>
+        @type none
+      </parse>
+    </source>
+
+    <filter adyenspeed-service-v2.**>
+      @type record_transformer
+      <record>
+      service adyenspeed-v2
+      </record>
+    </filter>
+  pods-allure.conf: |-
+    <source>
+      @type tail
+      read_from_head true
+      tag allure.*
+      path /var/log/pods/order-processing_allure*/*/*.log
+      pos_file /var/log/fluentd-allure.log.pos
+      exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
+      <parse>
+        @type none
+      </parse>
+    </source>
+
+    <filter allure.**>
+      @type record_transformer
+      <record>
+      service allure
+      </record>
+    </filter>
+  pods-esbconnector.conf: |-
+    <source>
+      @type tail
+      read_from_head true
+      tag esb-connector.*
+      path /var/log/pods/order-processing_esbconnector*/*/*.log
+      pos_file /var/log/fluentd-esb-connector.log.pos
+      exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
+      <parse>
+        @type none
+      </parse>
+    </source>
+
+    <filter esb-connector.**>
+      @type record_transformer
+      <record>
+      service esb-connector
+      </record>
+    </filter>
+  pods-salesoffice.conf: |-
+    <source>
+      @type tail
+      read_from_head true
+      tag salesoffice-service.*
+      path /var/log/pods/order-processing_salesoffice-service*/*/*.log
+      pos_file /var/log/fluentd-salesoffice-service.log.pos
+      exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
+      <parse>
+        @type none
+      </parse>
+    </source>
+
+    <filter salesoffice-service.**>
+      @type record_transformer
+      <record>
+      service salesoffice-service
+      </record>
+    </filter>
+  pods-secret-manager.conf: |-
+    <source>
+      @type tail
+      read_from_head true
+      tag secret-manager-service.*
+      path /var/log/pods/order-processing_secret-manager-service*/*/*.log
+      pos_file /var/log/fluentd-secret-manager-service.log.pos
+      exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
+      <parse>
+        @type none
+      </parse>
+    </source>
+
+    <filter secret-manager-service.**>
+      @type record_transformer
+      <record>
+      service secret-manager-service
+      </record>
+    </filter>
+  pods-temu.conf: |-
+    <source>
+      @type tail
+      read_from_head true
+      tag temu-integration-service.*
+      path /var/log/pods/order-processing_temu*/*/*.log
+      pos_file /var/log/fluentd-temu-integration-service.log.pos
+      exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
+      <parse>
+        @type none
+      </parse>
+    </source>
+
+    <filter temu-integration-service.**>
+      @type record_transformer
+      <record>
+      service temu-integration-service
+      </record>
+    </filter>
+  pods-vusiongroup.conf: |-
+    <source>
+      @type tail
+      read_from_head true
+      tag vusiongroup-data-sync-service.*
+      path /var/log/pods/order-processing_vusiongroup-data-sync-service*/*/*.log
+      pos_file /var/log/fluentd-vusiongroup-data-sync-service.log.pos
+      exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
+      <parse>
+        @type none
+      </parse>
+    </source>
+
+    <filter vusiongroup-data-sync-service.**>
+      @type record_transformer
+      <record>
+      service vusiongroup-data-sync-service
+      </record>
+    </filter>
+  pods-vusiongroup-v2.conf: |-
+    <source>
+      @type tail
+      read_from_head true
+      tag vusiongroup-data-sync-service-v2.*
+      path /var/log/pods/order-processing_vusiongroup-data-sync-service-v2*/*/*.log
+      pos_file /var/log/fluentd-vusiongroup-data-sync-service-v2.log.pos
+      exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
+      <parse>
+        @type none
+      </parse>
+    </source>
+
+    <filter vusiongroup-data-sync-service-v2.**>
+      @type record_transformer
+      <record>
+      service vusiongroup-data-sync-service-v2
       </record>
     </filter>
   pods-cancellation.conf: |-
