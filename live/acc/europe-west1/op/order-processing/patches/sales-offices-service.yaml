@@ -1,24 +1,24 @@
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: not-important
-spec:
-  template:
-    spec:
-      containers:
-        - name: sales-offices-service
-          env:
-            - name: NODE_ENV
-              value: acc
-          volumeMounts:
-            - name: config
-              mountPath: "/app/src/config/acc.json"
-              subPath: acc.json
-        - name: phpmyadmin
-          env:
-            - name: PMA_ABSOLUTE_URI
-              value: "https://op-services-acc.vidaxl.org/phpmyadmin/"
-      volumes:
-        - name: config
-          secret:
-            secretName: sales-offices-service
+# apiVersion: apps/v1
+# kind: Deployment
+# metadata:
+#   name: not-important
+# spec:
+#   template:
+#     spec:
+#       containers:
+#         - name: sales-offices-service
+#           env:
+#             - name: NODE_ENV
+#               value: acc
+#           volumeMounts:
+#             - name: config
+#               mountPath: "/app/src/config/acc.json"
+#               subPath: acc.json
+#         - name: phpmyadmin
+#           env:
+#             - name: PMA_ABSOLUTE_URI
+#               value: "https://op-services-acc.vidaxl.org/phpmyadmin/"
+#       volumes:
+#         - name: config
+#           secret:
+#             secretName: sales-offices-service
