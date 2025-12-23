@@ -5,19 +5,19 @@ metadata:
   namespace: order-processing
 spec:
   entryPoints:
-    - web
+  - web
   routes:
-    - kind: Rule
-      match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/invoice-service`)
-      middlewares:
-        - name: https-only
-          namespace: default
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: invoice-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/invoice-service`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: invoice-service
+      passHostHeader: true
+      port: 80
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
@@ -26,18 +26,18 @@ metadata:
   namespace: order-processing
 spec:
   entryPoints:
-    - websecure
+  - websecure
   routes:
-    - kind: Rule
-      match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/invoice-service`)
-      middlewares:
-        - name: invoice-service-rewrite
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: invoice-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/invoice-service`)
+    middlewares:
+    - name: invoice-service-rewrite
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: invoice-service
+      passHostHeader: true
+      port: 80
   tls:
     secretName: invoice-service-ingress
     options:
@@ -56,7 +56,7 @@ spec:
     kind: ClusterIssuer
   commonName: op-services-test.vidaxl.org
   dnsNames:
-    - op-services-test.vidaxl.org
+  - op-services-test.vidaxl.org
   privateKey:
     rotationPolicy: Never
   revisionHistoryLimit: 3
@@ -69,7 +69,7 @@ metadata:
 spec:
   stripPrefix:
     prefixes:
-      - /invoice-service
+    - /invoice-service
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
@@ -78,17 +78,17 @@ metadata:
   namespace: order-processing
 spec:
   entryPoints:
-    - websecure
+  - websecure
   routes:
-    - kind: Rule
-      match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/connector`)
-      middlewares:
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: esb-connector
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/connector`)
+    middlewares:
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: esb-connector
+      passHostHeader: true
+      port: 80
   tls:
     secretName: op-services-cert
     options:
@@ -101,17 +101,17 @@ metadata:
   namespace: order-processing
 spec:
   entryPoints:
-    - web
+  - web
   routes:
-    - kind: Rule
-      match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/connector`)
-      middlewares:
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: esb-connector
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/connector`)
+    middlewares:
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: esb-connector
+      passHostHeader: true
+      port: 80
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
@@ -120,17 +120,17 @@ metadata:
   namespace: order-processing
 spec:
   entryPoints:
-    - websecure
+  - websecure
   routes:
-    - kind: Rule
-      match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/interfaces`)
-      middlewares:
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: esb-connector
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/interfaces`)
+    middlewares:
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: esb-connector
+      passHostHeader: true
+      port: 80
   tls:
     secretName: op-services-cert
     options:
@@ -143,17 +143,17 @@ metadata:
   namespace: order-processing
 spec:
   entryPoints:
-    - web
+  - web
   routes:
-    - kind: Rule
-      match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/interfaces`)
-      middlewares:
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: esb-connector
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/interfaces`)
+    middlewares:
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: esb-connector
+      passHostHeader: true
+      port: 80
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
@@ -162,18 +162,18 @@ metadata:
   namespace: order-processing
 spec:
   entryPoints:
-    - websecure
+  - websecure
   routes:
-    - kind: Rule
-      match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/phpmyadmin-reporting`)
-      middlewares:
-        - name: phpmyadmin-reporting-strip-prefix
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: cerebro
-          passHostHeader: true
-          port: 8080
+  - kind: Rule
+    match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/phpmyadmin-reporting`)
+    middlewares:
+    - name: phpmyadmin-reporting-strip-prefix
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: cerebro
+      passHostHeader: true
+      port: 8080
   tls:
     secretName: op-services-cert
     options:
@@ -187,7 +187,7 @@ metadata:
 spec:
   stripPrefix:
     prefixes:
-      - /phpmyadmin-reporting
+    - /phpmyadmin-reporting
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
@@ -196,22 +196,23 @@ metadata:
   namespace: order-processing
 spec:
   entryPoints:
-    - websecure
+  - websecure
   routes:
-    - kind: Rule
-      match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/api`)
-      middlewares:
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: monitoring-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/api`)
+    middlewares:
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: monitoring-service
+      passHostHeader: true
+      port: 80
   tls:
     secretName: op-services-cert
     options:
       name: tls13
 ---
+
 # apiVersion: traefik.io/v1alpha1
 # kind: IngressRoute
 # metadata:
@@ -464,19 +465,19 @@ metadata:
   namespace: order-processing
 spec:
   entryPoints:
-    - web
+  - web
   routes:
-    - kind: Rule
-      match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/load-testing-service`)
-      middlewares:
-        - name: https-only
-          namespace: default
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: load-testing-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/load-testing-service`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: load-testing-service
+      passHostHeader: true
+      port: 80
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
@@ -485,18 +486,18 @@ metadata:
   namespace: order-processing
 spec:
   entryPoints:
-    - websecure
+  - websecure
   routes:
-    - kind: Rule
-      match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/load-testing-service`)
-      middlewares:
-        - name: load-testing-service-rewrite
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: load-testing-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/load-testing-service`)
+    middlewares:
+    - name: load-testing-service-rewrite
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: load-testing-service
+      passHostHeader: true
+      port: 80
   tls:
     secretName: op-services-cert
     options:
@@ -653,19 +654,19 @@ metadata:
   namespace: order-processing
 spec:
   entryPoints:
-    - web
+  - web
   routes:
-    - kind: Rule
-      match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/gln-service`)
-      middlewares:
-        - name: https-only
-          namespace: default
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: gln-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/gln-service`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: gln-service
+      passHostHeader: true
+      port: 80
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
@@ -674,19 +675,19 @@ metadata:
   namespace: order-processing
 spec:
   entryPoints:
-    - websecure
+  - websecure
   routes:
-    - kind: Rule
-      match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/gln-service`)
-      middlewares:
-        - name: gln-service-redirect
-        - name: gln-service-rewrite
-        - name: ipwhitelist
-          namespace: default
-      services:
-        - name: gln-service
-          passHostHeader: true
-          port: 80
+  - kind: Rule
+    match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/gln-service`)
+    middlewares:
+    - name: gln-service-redirect
+    - name: gln-service-rewrite
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: gln-service
+      passHostHeader: true
+      port: 80
   tls:
     secretName: op-services-cert
     options:
@@ -780,5 +781,40 @@ spec:
     permanent: true
     regex: https://op-services-test.vidaxl.org/order-service$
     replacement: https://op-services-test.vidaxl.org/order-service/
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: kibana-https
+  namespace: elastic
+spec:
+  entryPoints:
+  - websecure
+  routes:
+  - kind: Rule
+    match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/kibana`)
+    middlewares:
+    - name: stripprefix-kibana
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: kibana
+      passHostHeader: true
+      port: 5601
+  tls:
+    secretName: op-services-cert
+    options:
+      name: tls13
+      namespace: order-processing
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: stripprefix-kibana
+  namespace: elastic
+spec:
+  stripPrefix:
+    prefixes:
+    - /kibana
 ---
 
