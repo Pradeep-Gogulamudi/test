@@ -16,18 +16,18 @@ spec:
         app: kibana
     spec:
       containers:
-        - name: kibana
-          image: kibana:7.17.7
-          imagePullPolicy: IfNotPresent
-          ports:
-            - containerPort: 5601
-          env:
-            - name: ELASTICSEARCH_URL
-              value: "http://op-elastic-es-http:9200"
-            - name: ELASTICSEARCH_HOSTS
-              value: "http://op-elastic-es-http:9200"
-            - name: SERVER_BASEPATH
-              value: "/kibana"
+      - name: kibana
+        image: kibana:7.13.0
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 5601
+        env:
+        - name: ELASTICSEARCH_URL
+          value: "http://op-elastic-es-http:9200"
+        - name: ELASTICSEARCH_HOSTS
+          value: "http://op-elastic-es-http:9200"
+        - name: SERVER_BASEPATH
+          value: "/kibana"
 ---
 apiVersion: v1
 kind: Service
@@ -41,7 +41,7 @@ spec:
   selector:
     app: kibana
   ports:
-    - protocol: TCP
-      name: http
-      port: 5601
-      targetPort: 5601
+  - protocol: TCP
+    name: http
+    port: 5601
+    targetPort: 5601
