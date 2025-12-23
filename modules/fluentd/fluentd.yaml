@@ -22,32 +22,32 @@ spec:
       nodeSelector:
         node_pool: esb
       containers:
-        - name: fluentd
-          imagePullPolicy: "Always"
-          image: fluent/fluentd-kubernetes-daemonset:v1-debian-elasticsearch
-          env:
-            - name:  FLUENT_ELASTICSEARCH_HOST
-              value: "op-elastic-es-http.elastic.svc.cluster.local"
-            - name:  FLUENT_ELASTICSEARCH_PORT
-              value: "9200"
-            - name: FLUENT_UID
-              value: "0"
-          resources:
-            limits:
-              memory: 200Mi
-            requests:
-              cpu: 100m
-              memory: 200Mi
-          volumeMounts:
-            - name: fluentd-config
-              mountPath: /fluentd/etc
-            - name: varlog
-              mountPath: /var/log/pods
+      - name: fluentd
+        imagePullPolicy: "Always"
+        image: fluent/fluentd-kubernetes-daemonset:v1-debian-elasticsearch
+        env:
+        - name: FLUENT_ELASTICSEARCH_HOST
+          value: "op-elastic-es-http.elastic.svc.cluster.local"
+        - name: FLUENT_ELASTICSEARCH_PORT
+          value: "9200"
+        - name: FLUENT_UID
+          value: "0"
+        resources:
+          limits:
+            memory: 1Gi
+          requests:
+            cpu: 100m
+            memory: 300Mi
+        volumeMounts:
+        - name: fluentd-config
+          mountPath: /fluentd/etc
+        - name: varlog
+          mountPath: /var/log/pods
       terminationGracePeriodSeconds: 30
       volumes:
-        - name: fluentd-config
-          configMap:
-            name: fluentd-config
-        - name: varlog
-          hostPath:
-            path: /var/log/pods
+      - name: fluentd-config
+        configMap:
+          name: fluentd-config
+      - name: varlog
+        hostPath:
+          path: /var/log/pods
