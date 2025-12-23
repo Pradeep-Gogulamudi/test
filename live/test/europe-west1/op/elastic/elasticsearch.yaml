@@ -19,89 +19,89 @@ spec:
       selfSignedCertificate:
         disabled: true
   secureSettings:
-    - secretName: elastic-backup
-      entries:
-        - key: gcs.client.default.credentials_file
+  - secretName: elastic-backup
+    entries:
+    - key: gcs.client.default.credentials_file
   nodeSets:
-    - name: test-master
-      count: 1
-      volumeClaimTemplates:
-        - metadata:
-            name: elasticsearch-data # Do not change this name unless you set up a volume mount for the data path.
-          spec:
-            accessModes:
-              - ReadWriteOnce
-            resources:
-              requests:
-                storage: 5Gi
-            storageClassName: standard
-      config:
-        node.roles: ["master"]
-        node.store.allow_mmap: false
-        xpack.security.enabled: false
-      podTemplate:
-        spec:
-          nodeSelector:
-            node_pool: esb
-          serviceAccountName: elastic
-          automountServiceAccountToken: true
-          containers:
-            - name: elasticsearch
-              env:
-                - name: ES_JAVA_OPTS
-                  value: -Xms1g -Xmx1g
-              resources:
-                requests:
-                  cpu: 0.2
-                  memory: 2Gi
-                limits:
-                  cpu: 1
-                  memory: 3Gi
-          initContainers:
-            - name: install-plugins
-              command:
-                - sh
-                - -c
-                - |
-                  bin/elasticsearch-plugin install --batch repository-gcs
-    - name: test-data
-      count: 2
-      volumeClaimTemplates:
-        - metadata:
-            name: elasticsearch-data # Do not change this name unless you set up a volume mount for the data path.
-          spec:
-            accessModes:
-              - ReadWriteOnce
-            resources:
-              requests:
-                storage: 10Gi
-            storageClassName: standard
-      config:
-        node.roles: ["data"]
-        node.store.allow_mmap: false
-        xpack.security.enabled: false
-      podTemplate:
-        spec:
-          nodeSelector:
-            node_pool: esb
-          serviceAccountName: elastic
-          automountServiceAccountToken: true
-          containers:
-            - name: elasticsearch
-              env:
-                - name: ES_JAVA_OPTS
-                  value: -Xms1g -Xmx1g
-              resources:
-                requests:
-                  cpu: 0.2
-                  memory: 2Gi
-                limits:
-                  cpu: 1
-                  memory: 3Gi
-          initContainers:
-            - name: install-plugins
-              command:
-                - sh
-                - -c
-                - |
-                  bin/elasticsearch-plugin install --batch repository-gcs
+  - name: test-master
+    count: 1
+    volumeClaimTemplates:
+    - metadata:
+        name: elasticsearch-data # Do not change this name unless you set up a volume mount for the data path.
+      spec:
+        accessModes:
+        - ReadWriteOnce
+        resources:
+          requests:
+            storage: 5Gi
+        storageClassName: standard
+    config:
+      node.roles: [ "master" ]
+      node.store.allow_mmap: false
+      xpack.security.enabled: false
+    podTemplate:
+      spec:
+        nodeSelector:
+          node_pool: esb
+        serviceAccountName: elastic
+        automountServiceAccountToken: true
+        containers:
+        - name: elasticsearch
+          env:
+          - name: ES_JAVA_OPTS
+            value: -Xms1g -Xmx1g
+          resources:
+            requests:
+              cpu: 1
+              memory: 2Gi
+            limits:
+              cpu: 1
+              memory: 4Gi
+        initContainers:
+        - name: install-plugins
+          command:
+          - sh
+          - -c
+          - |
+            bin/elasticsearch-plugin install --batch repository-gcs
+  - name: test-data
+    count: 2
+    volumeClaimTemplates:
+    - metadata:
+        name: elasticsearch-data # Do not change this name unless you set up a volume mount for the data path.
+      spec:
+        accessModes:
+        - ReadWriteOnce
+        resources:
+          requests:
+            storage: 100Gi
+        storageClassName: standard
+    config:
+      node.roles: [ "data" ]
+      node.store.allow_mmap: false
+      xpack.security.enabled: false
+    podTemplate:
+      spec:
+        nodeSelector:
+          node_pool: esb
+        serviceAccountName: elastic
+        automountServiceAccountToken: true
+        containers:
+        - name: elasticsearch
+          env:
+          - name: ES_JAVA_OPTS
+            value: -Xms1g -Xmx1g
+          resources:
+            requests:
+              cpu: 1
+              memory: 2Gi
+            limits:
+              cpu: 1
+              memory: 4Gi
+        initContainers:
+        - name: install-plugins
+          command:
+          - sh
+          - -c
+          - |
+            bin/elasticsearch-plugin install --batch repository-gcs
