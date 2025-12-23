@@ -1,12 +1,13 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
-  - ns.yaml
-  - sa.yaml
-  - elasticsearch.yaml
-  - secrets
-  - ingress.yaml
-  - cronjob-cleanup.yaml
+- ns.yaml
+- sa.yaml
+- elasticsearch.yaml
+- secrets
+- ingress.yaml
+- cronjob-cleanup.yaml
+- kibana.yaml
 
 commonLabels:
   domain: order-processing

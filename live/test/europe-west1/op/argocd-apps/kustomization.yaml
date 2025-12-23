@@ -39,7 +39,7 @@ resources:
 - sap-service.yaml
 - temu-integration-service.yaml
 - phpmyadmin.yaml
-
+- fluentd.yaml
 
 patches:
 - target:

@@ -1,0 +1,15 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: fluentd
+  namespace: argocd
+spec:
+  destination:
+    namespace: fluentd
+  source:
+    path: live/test/europe-west1/op/fluentd
+  syncPolicy:
+    automated:
+      prune: true
+      allowEmpty: true
+      # selfHeal: true
