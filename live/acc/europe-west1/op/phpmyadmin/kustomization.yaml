@@ -4,5 +4,4 @@ resources:
   - ../../../../../modules/order-processing/phpmyadmin
   - ingress.yaml
   - middleware-strip.yaml
-patches:
-  - path: patches/deployment-patch-acc.yaml
+  - deployment.yaml
