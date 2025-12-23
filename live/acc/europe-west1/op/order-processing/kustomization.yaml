@@ -1,6 +1,5 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
-
 #- cancellation-service
 #- mailing-service
 #- integration-amazon
@@ -25,7 +24,6 @@ resources:
 - gln-service
 - esb-gui
 - esb-redis
-
 patches:
 - path: patches/sa-patch.yaml
   target:
@@ -39,6 +37,10 @@ patches:
   target:
     kind: Deployment
     name: cerebro
+- path: patches/sales-offices-service.yaml
+  target:
+    kind: Deployment
+    name: sales-offices-service
 - path: patches/esb.yaml
   target:
     kind: Deployment
@@ -51,7 +53,6 @@ patches:
   target:
     kind: Deployment
     name: cod-aftership-service
-
 commonLabels:
   domain: order-processing
   env: acc
@@ -95,7 +96,7 @@ images:
   newTag: acc-13
 - name: esb
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb
-  newTag: acc-13107
+  newTag: acc-12779
 - name: esb-data-scrambler
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-data-scrambler
   newTag: acc-3
@@ -150,6 +151,9 @@ images:
 - name: process-management-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/process-management-service-web
   newTag: test-13
+- name: sales-offices-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/sales-offices-service
+  newTag: 37e8d06758246e29ff689d77b74fe16f508f59aa
 - name: salesoffice-service-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/salesoffice-service-fpm
   newTag: acc-5
