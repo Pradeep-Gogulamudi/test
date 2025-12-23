@@ -30,6 +30,9 @@ data:
     @include pods-temu.conf
     @include pods-vusiongroup.conf
     @include pods-vusiongroup-v2.conf
+    @include pods-invoice.conf
+    @include pods-monitoring.conf
+    @include pods-order.conf
   pods-amazon.conf: |-
     <source>
       @type tail
@@ -391,6 +394,25 @@ data:
       service process-management-service
       </record>
     </filter>
+  pods-invoice.conf: |-
+    <source>
+      @type tail
+      read_from_head true
+      tag invoice-service.*
+      path /var/log/pods/order-processing_invoice-service*/*/*.log
+      pos_file /var/log/fluentd-invoice-service.log.pos
+      exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
+      <parse>
+        @type none
+      </parse>
+    </source>
+
+    <filter invoice-service.**>
+      @type record_transformer
+      <record>
+      service invoice-service
+      </record>
+    </filter>
   pods-invoice-v2.conf: |-
     <source>
       @type tail
@@ -410,6 +432,43 @@ data:
       service invoice-service-v2
       </record>
     </filter>
+  pods-monitoring.conf: |-
+    <source>
+      @type tail
+      read_from_head true
+      tag monitoring-service.*
+      path /var/log/pods/order-processing_monitoring-service*/*/*.log
+      pos_file /var/log/fluentd-monitoring.log.pos
+      exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
+      <parse>
+        @type none
+      </parse>
+    </source>
+
+    <filter monitoring-service.**>
+      @type record_transformer
+      <record>
+      service monitoring-service
+      </record>
+    </filter>
+  pods-order.conf: |-
+    <source>
+      @type tail
+      read_from_head true
+      tag order-service.*
+      path /var/log/pods/order-processing_order-service*/*/*.log
+      pos_file /var/log/fluentd-order.log.pos
+      exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
+      <parse>
+        @type none
+      </parse>
+    </source>
+
+    <filter order-service.**>
+      @type record_transformer
+      <record>
+      service order-service
+      </record>
   #
   #    <filter kubernetes.**>
   #      @type kubernetes_metadata
