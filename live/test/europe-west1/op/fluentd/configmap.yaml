@@ -469,6 +469,7 @@ data:
       <record>
       service order-service
       </record>
+    </filter>
   #
   #    <filter kubernetes.**>
   #      @type kubernetes_metadata
