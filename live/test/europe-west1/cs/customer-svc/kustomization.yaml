@@ -325,7 +325,7 @@ images:
   newTag: v0.1
 - name: fps-order-sync-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/fps-order-sync-service
-  newTag: 20251219.4-6f8de1c1f7bcb3e3cf71eb74b08897e2def00bc6
+  newTag: 20251224.2-1abbd26f845aa9f8a86dbc63a3569406e627c897
 - name: gce-proxy
   newName: gcr.io/cloudsql-docker/gce-proxy
   newTag: 1.18.0
