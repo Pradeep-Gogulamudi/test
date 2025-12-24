@@ -15,10 +15,10 @@ images:
   newTag: acc-4
 - name: mailing-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/mailing-service-cron
-  newTag: acc-1
+  newTag: 20251224.1-0316868e8fd61c591cf1bdba084f5e35efae933f
 - name: mailing-service-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/mailing-service-fpm
-  newTag: acc-1
+  newTag: 20251224.1-0316868e8fd61c591cf1bdba084f5e35efae933f
 - name: mailing-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/mailing-service-web
-  newTag: acc-1
+  newTag: 20251224.1-0316868e8fd61c591cf1bdba084f5e35efae933f
