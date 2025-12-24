@@ -88,13 +88,13 @@ images:
   newTag: test-deploy-5485
 - name: invoice-service-v2-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/invoice-service-v2-cron
-  newTag: test-10857
+  newTag: OP-6363-downgrade-pdf-package-13735
 - name: invoice-service-v2-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/invoice-service-v2-fpm
-  newTag: test-10857
+  newTag: OP-6363-downgrade-pdf-package-13735
 - name: invoice-service-v2-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/invoice-service-v2-web
-  newTag: test-10857
+  newTag: OP-6363-downgrade-pdf-package-13735
 - name: mailing-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/mailing-service-cron
   newTag: test-13538
