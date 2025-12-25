@@ -323,7 +323,7 @@ data:
       @type tail
       read_from_head true
       tag gln.*
-      path /var/log/pods/order-processing_gln*/*/*.log
+      path /var/log/pods/order-processing_gln-service-*/*/*.log
       pos_file /var/log/fluentd-gln.log.pos
       exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
       <parse>
@@ -342,7 +342,7 @@ data:
       @type tail
       read_from_head true
       tag lightspeed.*
-      path /var/log/pods/order-processing_lightspeed*/*/*.log
+      path /var/log/pods/order-processing_lightspeed-*/*/*.log
       pos_file /var/log/fluentd-lightspeed.log.pos
       exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
       <parse>
@@ -399,7 +399,7 @@ data:
       @type tail
       read_from_head true
       tag invoice-service.*
-      path /var/log/pods/order-processing_invoice-service_*/*/*.log
+      path /var/log/pods/order-processing_invoice-service-*/*/*.log
       pos_file /var/log/fluentd-invoice-service.log.pos
       exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
       <parse>
@@ -437,7 +437,7 @@ data:
       @type tail
       read_from_head true
       tag monitoring-service.*
-      path /var/log/pods/order-processing_monitoring-service*/*/*.log
+      path /var/log/pods/order-processing_monitoring-service-*/*/*.log
       pos_file /var/log/fluentd-monitoring.log.pos
       exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
       <parse>
@@ -456,7 +456,7 @@ data:
       @type tail
       read_from_head true
       tag order-service.*
-      path /var/log/pods/order-processing_order-service*/*/*.log
+      path /var/log/pods/order-processing_order-service-*/*/*.log
       pos_file /var/log/fluentd-order.log.pos
       exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
       <parse>
