@@ -173,7 +173,7 @@ data:
       tag vusiongroup-data-sync-service.*
       path /var/log/pods/order-processing_vusiongroup-data-sync-service-*/*/*.log
       pos_file /var/log/fluentd-vusiongroup-data-sync-service.log.pos
-      exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*","/var/log/pods/order-processing_vusiongroup-data-sync-service-v2*"]
+      exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*","/var/log/pods/order-processing_vusiongroup-data-sync-service-v2-*"]
       <parse>
         @type none
       </parse>
@@ -342,7 +342,7 @@ data:
       @type tail
       read_from_head true
       tag lightspeed.*
-      path /var/log/pods/order-processing_lightspeed-*/*/*.log
+      path /var/log/pods/order-processing_lightspeed*/*/*.log
       pos_file /var/log/fluentd-lightspeed.log.pos
       exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
       <parse>
@@ -353,7 +353,7 @@ data:
     <filter lightspeed.**>
       @type record_transformer
       <record>
-      service lightspeed
+        service lightspeed
       </record>
     </filter>
   pods-esb-gui.conf: |-
@@ -361,7 +361,7 @@ data:
       @type tail
       read_from_head true
       tag esb-gui.*
-      path /var/log/pods/order-processing_esb_gui*/*/*.log
+      path /var/log/pods/order-processing_esb-gui*/*/*.log
       pos_file /var/log/fluentd-esb-gui.log.pos
       exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
       <parse>
@@ -467,7 +467,7 @@ data:
     <filter order-service.**>
       @type record_transformer
       <record>
-      service order-service
+        service order-service
       </record>
     </filter>
   #
