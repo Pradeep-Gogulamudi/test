@@ -399,7 +399,7 @@ data:
       @type tail
       read_from_head true
       tag invoice-service.*
-      path /var/log/pods/order-processing_invoice-service*/*/*.log
+      path /var/log/pods/order-processing_invoice-service_*/*/*.log
       pos_file /var/log/fluentd-invoice-service.log.pos
       exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
       <parse>
