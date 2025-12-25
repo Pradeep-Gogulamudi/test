@@ -173,7 +173,7 @@ data:
       tag vusiongroup-data-sync-service.*
       path /var/log/pods/order-processing_vusiongroup-data-sync-service-*/*/*.log
       pos_file /var/log/fluentd-vusiongroup-data-sync-service.log.pos
-      exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
+      exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*","/var/log/pods/order-processing_vusiongroup-data-sync-service-v2*"]
       <parse>
         @type none
       </parse>
@@ -182,7 +182,7 @@ data:
     <filter vusiongroup-data-sync-service.**>
       @type record_transformer
       <record>
-      service vusiongroup-data-sync-service
+        service vusiongroup-data-sync-service
       </record>
     </filter>
   pods-vusiongroup-v2.conf: |-
@@ -399,9 +399,9 @@ data:
       @type tail
       read_from_head true
       tag invoice-service.*
-      path /var/log/pods/order-processing_invoice-service-*/*/*.log
+      path /var/log/pods/order-processing_invoice-*/*/*.log
       pos_file /var/log/fluentd-invoice-service.log.pos
-      exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
+      exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*","/var/log/pods/order-processing_invoice-service-*"]
       <parse>
         @type none
       </parse>
@@ -410,7 +410,7 @@ data:
     <filter invoice-service.**>
       @type record_transformer
       <record>
-      service invoice-service
+        service invoice-service
       </record>
     </filter>
   pods-invoice-v2.conf: |-
