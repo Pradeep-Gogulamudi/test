@@ -171,7 +171,7 @@ data:
       @type tail
       read_from_head true
       tag vusiongroup-data-sync-service.*
-      path /var/log/pods/order-processing_vusiongroup-data-sync-service*/*/*.log
+      path /var/log/pods/order-processing_vusiongroup-data-sync-service-*/*/*.log
       pos_file /var/log/fluentd-vusiongroup-data-sync-service.log.pos
       exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
       <parse>
@@ -190,7 +190,7 @@ data:
       @type tail
       read_from_head true
       tag vusiongroup-data-sync-service-v2.*
-      path /var/log/pods/order-processing_vusiongroup-data-sync-service-v2*/*/*.log
+      path /var/log/pods/order-processing_vusiongroup-data-sync-service-v2-*/*/*.log
       pos_file /var/log/fluentd-vusiongroup-data-sync-service-v2.log.pos
       exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
       <parse>
