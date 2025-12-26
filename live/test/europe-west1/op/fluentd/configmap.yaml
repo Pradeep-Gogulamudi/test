@@ -37,9 +37,9 @@ data:
       @type record_transformer
       enable_ruby true
       <record>
-        namespace ${record["filepath"] ? record["filepath"].split("/")[3].split("_")[0] : "unknown"}
-        environment ${record["filepath"] ? record["filepath"].split("/")[3].split("_")[0].sub("order-processing-test-", "test-").sub("order-processing", "prod") : "unknown"}
-        pod_name ${record["filepath"] ? record["filepath"].split("/")[3].split("_")[1] : "unknown"}
+        namespace ${record["filepath"] ? record["filepath"].split("/")[4].split("_")[0] : "unknown"}
+        environment ${record["filepath"] ? record["filepath"].split("/")[4].split("_")[0].gsub("order-processing-test-", "test-").gsub("order-processing", "prod") : "unknown"}
+        pod_name ${record["filepath"] ? record["filepath"].split("/")[4].split("_")[1] : "unknown"}
       </record>
     </filter>
 
