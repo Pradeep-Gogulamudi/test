@@ -7,7 +7,6 @@ data:
   fluent.conf: |-
     ################################################################
     # This source gets all logs from local docker host
-    #@include pods-kind-fluent.conf
     @include pods-amazon.conf
     @include pods-cancellation.conf
     @include pods-mailing.conf
@@ -18,7 +17,6 @@ data:
     @include pods-esb-gui.conf
     @include pods-lightspeed.conf
     @include pods-edifact.conf
-    #@include file-fluent.conf
     @include pods-pms.conf
     @include pods-invoice-v2.conf
     @include pods-adyenspeed.conf
@@ -33,13 +31,27 @@ data:
     @include pods-monitoring.conf
     @include pods-order.conf
     @include pods-sap.conf
+
+    # Global filter to extract namespace and environment from filepath
+    <filter **>
+      @type record_transformer
+      enable_ruby true
+      <record>
+        namespace ${record["filepath"] ? record["filepath"].split("/")[3].split("_")[0] : "unknown"}
+        environment ${record["filepath"] ? record["filepath"].split("/")[3].split("_")[0].sub("order-processing-test-", "test-").sub("order-processing", "prod") : "unknown"}
+        pod_name ${record["filepath"] ? record["filepath"].split("/")[3].split("_")[1] : "unknown"}
+      </record>
+    </filter>
+
     @include elastic-fluent.conf
+
   pods-amazon.conf: |-
     <source>
       @type tail
       read_from_head true
       tag amazon.*
-      path /var/log/pods/order-processing_*amazon*/*/*.log
+      path /var/log/pods/order-processing*_*amazon*/*/*.log
+      path_key filepath
       pos_file /var/log/fluentd-amazon.log.pos
       exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
       <parse>
@@ -53,164 +65,14 @@ data:
       service amazon
       </record>
     </filter>
-  pods-adyenspeed.conf: |-
-    <source>
-      @type tail
-      read_from_head true
-      tag adyenspeed-service.*
-      path /var/log/pods/order-processing_adyenspeed-service*/*/*.log
-      pos_file /var/log/fluentd-adyenspeed.log.pos
-      exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
-      <parse>
-        @type none
-      </parse>
-    </source>
 
-    <filter adyenspeed-service.**>
-      @type record_transformer
-      <record>
-      service adyenspeed-service
-      </record>
-    </filter>
-  pods-adyenspeed-v2.conf: |-
-    <source>
-      @type tail
-      read_from_head true
-      tag adyenspeed-service-v2.*
-      path /var/log/pods/order-processing_adyenspeed-service-v2*/*/*.log
-      pos_file /var/log/fluentd-adyenspeedv2.log.pos
-      exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
-      <parse>
-        @type none
-      </parse>
-    </source>
-
-    <filter adyenspeed-service-v2.**>
-      @type record_transformer
-      <record>
-      service adyenspeed-service-v2
-      </record>
-    </filter>
-  pods-allure.conf: |-
-    <source>
-      @type tail
-      read_from_head true
-      tag allure-service.*
-      path /var/log/pods/order-processing_allure*/*/*.log
-      pos_file /var/log/fluentd-allure.log.pos
-      exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
-      <parse>
-        @type none
-      </parse>
-    </source>
-
-    <filter allure-service.**>
-      @type record_transformer
-      <record>
-      service allure-service
-      </record>
-    </filter>
-  pods-salesoffice.conf: |-
-    <source>
-      @type tail
-      read_from_head true
-      tag salesoffice-service.*
-      path /var/log/pods/order-processing_salesoffice-service*/*/*.log
-      pos_file /var/log/fluentd-salesoffice-service.log.pos
-      exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
-      <parse>
-        @type none
-      </parse>
-    </source>
-
-    <filter salesoffice-service.**>
-      @type record_transformer
-      <record>
-      service salesoffice-service
-      </record>
-    </filter>
-  pods-secret-manager.conf: |-
-    <source>
-      @type tail
-      read_from_head true
-      tag secret-manager-service.*
-      path /var/log/pods/order-processing_secret-manager-service*/*/*.log
-      pos_file /var/log/fluentd-secret-manager-service.log.pos
-      exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
-      <parse>
-        @type none
-      </parse>
-    </source>
-
-    <filter secret-manager-service.**>
-      @type record_transformer
-      <record>
-      service secret-manager-service
-      </record>
-    </filter>
-  pods-temu.conf: |-
-    <source>
-      @type tail
-      read_from_head true
-      tag temu-integration-service.*
-      path /var/log/pods/order-processing_temu*/*/*.log
-      pos_file /var/log/fluentd-temu-integration-service.log.pos
-      exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
-      <parse>
-        @type none
-      </parse>
-    </source>
-
-    <filter temu-integration-service.**>
-      @type record_transformer
-      <record>
-      service temu-integration-service
-      </record>
-    </filter>
-  pods-vusiongroup.conf: |-
-    <source>
-      @type tail
-      read_from_head true
-      tag vusiongroup-data-sync-service.*
-      path /var/log/pods/order-processing_vusiongroup-data-sync-service-*/*/*.log
-      pos_file /var/log/fluentd-vusiongroup-data-sync-service.log.pos
-      exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*","/var/log/pods/order-processing_vusiongroup-data-sync-service-v2-*"]
-      <parse>
-        @type none
-      </parse>
-    </source>
-
-    <filter vusiongroup-data-sync-service.**>
-      @type record_transformer
-      <record>
-        service vusiongroup-data-sync-service
-      </record>
-    </filter>
-  pods-vusiongroup-v2.conf: |-
-    <source>
-      @type tail
-      read_from_head true
-      tag vusiongroup-data-sync-service-v2.*
-      path /var/log/pods/order-processing_vusiongroup-data-sync-service-v2-*/*/*.log
-      pos_file /var/log/fluentd-vusiongroup-data-sync-service-v2.log.pos
-      exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
-      <parse>
-        @type none
-      </parse>
-    </source>
-
-    <filter vusiongroup-data-sync-service-v2.**>
-      @type record_transformer
-      <record>
-      service vusiongroup-data-sync-service-v2
-      </record>
-    </filter>
   pods-cancellation.conf: |-
     <source>
       @type tail
       read_from_head true
       tag cancellation.*
-      path /var/log/pods/order-processing_*cancellation*/*/*.log
+      path /var/log/pods/order-processing*_*cancellation*/*/*.log
+      path_key filepath
       pos_file /var/log/fluentd-cancellation.log.pos
       exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
       <parse>
@@ -224,12 +86,14 @@ data:
       service cancellation
       </record>
     </filter>
+
   pods-mailing.conf: |-
     <source>
       @type tail
       read_from_head true
       tag mailing.*
-      path /var/log/pods/order-processing_mailing*/*/*.log
+      path /var/log/pods/order-processing*_mailing*/*/*.log
+      path_key filepath
       pos_file /var/log/fluentd-mailing.log.pos
       exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
       <parse>
@@ -243,12 +107,14 @@ data:
       service mailing
       </record>
     </filter>
+
   pods-error.conf: |-
     <source>
       @type tail
       read_from_head true
       tag error.*
-      path /var/log/pods/order-processing_error*/*/*.log
+      path /var/log/pods/order-processing*_error*/*/*.log
+      path_key filepath
       pos_file /var/log/fluentd-error.log.pos
       exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
       <parse>
@@ -262,12 +128,14 @@ data:
       service error
       </record>
     </filter>
+
   pods-auth.conf: |-
     <source>
       @type tail
       read_from_head true
       tag auth.*
-      path /var/log/pods/order-processing_auth*/*/*.log
+      path /var/log/pods/order-processing*_auth*/*/*.log
+      path_key filepath
       pos_file /var/log/fluentd-auth.log.pos
       exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
       <parse>
@@ -281,31 +149,14 @@ data:
       service auth
       </record>
     </filter>
-  pods-edifact.conf: |-
-    <source>
-      @type tail
-      read_from_head true
-      tag edifact.*
-      path /var/log/pods/order-processing_edifact*/*/*.log
-      pos_file /var/log/fluentd-edifact.log.pos
-      exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
-      <parse>
-        @type none
-      </parse>
-    </source>
 
-    <filter edifact.**>
-      @type record_transformer
-      <record>
-      service edifact
-      </record>
-    </filter>
   pods-cod.conf: |-
     <source>
       @type tail
       read_from_head true
       tag cod.*
-      path /var/log/pods/order-processing_cod*/*/*.log
+      path /var/log/pods/order-processing*_cod*/*/*.log
+      path_key filepath
       pos_file /var/log/fluentd-cod.log.pos
       exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
       <parse>
@@ -319,12 +170,14 @@ data:
       service cod
       </record>
     </filter>
+
   pods-gln.conf: |-
     <source>
       @type tail
       read_from_head true
       tag gln.*
-      path /var/log/pods/order-processing_gln-service-*/*/*.log
+      path /var/log/pods/order-processing*_gln-service-*/*/*.log
+      path_key filepath
       pos_file /var/log/fluentd-gln.log.pos
       exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
       <parse>
@@ -338,31 +191,14 @@ data:
       service gln
       </record>
     </filter>
-  pods-lightspeed.conf: |-
-    <source>
-      @type tail
-      read_from_head true
-      tag lightspeed.*
-      path /var/log/pods/order-processing_lightspeed*/*/*.log
-      pos_file /var/log/fluentd-lightspeed.log.pos
-      exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
-      <parse>
-        @type none
-      </parse>
-    </source>
 
-    <filter lightspeed.**>
-      @type record_transformer
-      <record>
-        service lightspeed
-      </record>
-    </filter>
   pods-esb-gui.conf: |-
     <source>
       @type tail
       read_from_head true
       tag esb-gui.*
-      path /var/log/pods/order-processing_esb-gui*/*/*.log
+      path /var/log/pods/order-processing*_esb-gui*/*/*.log
+      path_key filepath
       pos_file /var/log/fluentd-esb-gui.log.pos
       exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
       <parse>
@@ -376,12 +212,56 @@ data:
       service esb-gui
       </record>
     </filter>
+
+  pods-lightspeed.conf: |-
+    <source>
+      @type tail
+      read_from_head true
+      tag lightspeed.*
+      path /var/log/pods/order-processing*_lightspeed*/*/*.log
+      path_key filepath
+      pos_file /var/log/fluentd-lightspeed.log.pos
+      exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
+      <parse>
+        @type none
+      </parse>
+    </source>
+
+    <filter lightspeed.**>
+      @type record_transformer
+      <record>
+        service lightspeed
+      </record>
+    </filter>
+
+  pods-edifact.conf: |-
+    <source>
+      @type tail
+      read_from_head true
+      tag edifact.*
+      path /var/log/pods/order-processing*_edifact*/*/*.log
+      path_key filepath
+      pos_file /var/log/fluentd-edifact.log.pos
+      exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
+      <parse>
+        @type none
+      </parse>
+    </source>
+
+    <filter edifact.**>
+      @type record_transformer
+      <record>
+      service edifact
+      </record>
+    </filter>
+
   pods-pms.conf: |-
     <source>
       @type tail
       read_from_head true
       tag process-management-service.*
-      path /var/log/pods/order-processing_process-management-service*/*/*.log
+      path /var/log/pods/order-processing*_process-management-service*/*/*.log
+      path_key filepath
       pos_file /var/log/fluentd-process-management-service.log.pos
       exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
       <parse>
@@ -395,31 +275,14 @@ data:
       service process-management-service
       </record>
     </filter>
-  pods-invoice.conf: |-
-    <source>
-      @type tail
-      read_from_head true
-      tag invoice-service.*
-      path /var/log/pods/order-processing_invoice-*/*/*.log
-      pos_file /var/log/fluentd-invoice-service.log.pos
-      exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*","/var/log/pods/order-processing_invoice-service-*"]
-      <parse>
-        @type none
-      </parse>
-    </source>
 
-    <filter invoice-service.**>
-      @type record_transformer
-      <record>
-        service invoice-service
-      </record>
-    </filter>
   pods-invoice-v2.conf: |-
     <source>
       @type tail
       read_from_head true
       tag invoice-service-v2.*
-      path /var/log/pods/order-processing_invoice-service-v2*/*/*.log
+      path /var/log/pods/order-processing*_invoice-service-v2*/*/*.log
+      path_key filepath
       pos_file /var/log/fluentd-invoice-service-v2.log.pos
       exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
       <parse>
@@ -433,12 +296,203 @@ data:
       service invoice-service-v2
       </record>
     </filter>
+
+  pods-adyenspeed.conf: |-
+    <source>
+      @type tail
+      read_from_head true
+      tag adyenspeed-service.*
+      path /var/log/pods/order-processing*_adyenspeed-service*/*/*.log
+      path_key filepath
+      pos_file /var/log/fluentd-adyenspeed.log.pos
+      exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*","/var/log/pods/order-processing*_adyenspeed-service-v2*"]
+      <parse>
+        @type none
+      </parse>
+    </source>
+
+    <filter adyenspeed-service.**>
+      @type record_transformer
+      <record>
+      service adyenspeed-service
+      </record>
+    </filter>
+
+  pods-adyenspeed-v2.conf: |-
+    <source>
+      @type tail
+      read_from_head true
+      tag adyenspeed-service-v2.*
+      path /var/log/pods/order-processing*_adyenspeed-service-v2*/*/*.log
+      path_key filepath
+      pos_file /var/log/fluentd-adyenspeedv2.log.pos
+      exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
+      <parse>
+        @type none
+      </parse>
+    </source>
+
+    <filter adyenspeed-service-v2.**>
+      @type record_transformer
+      <record>
+      service adyenspeed-service-v2
+      </record>
+    </filter>
+
+  pods-allure.conf: |-
+    <source>
+      @type tail
+      read_from_head true
+      tag allure-service.*
+      path /var/log/pods/order-processing*_allure*/*/*.log
+      path_key filepath
+      pos_file /var/log/fluentd-allure.log.pos
+      exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
+      <parse>
+        @type none
+      </parse>
+    </source>
+
+    <filter allure-service.**>
+      @type record_transformer
+      <record>
+      service allure-service
+      </record>
+    </filter>
+
+  pods-salesoffice.conf: |-
+    <source>
+      @type tail
+      read_from_head true
+      tag salesoffice-service.*
+      path /var/log/pods/order-processing*_salesoffice-service*/*/*.log
+      path_key filepath
+      pos_file /var/log/fluentd-salesoffice-service.log.pos
+      exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
+      <parse>
+        @type none
+      </parse>
+    </source>
+
+    <filter salesoffice-service.**>
+      @type record_transformer
+      <record>
+      service salesoffice-service
+      </record>
+    </filter>
+
+  pods-secret-manager.conf: |-
+    <source>
+      @type tail
+      read_from_head true
+      tag secret-manager-service.*
+      path /var/log/pods/order-processing*_secret-manager-service*/*/*.log
+      path_key filepath
+      pos_file /var/log/fluentd-secret-manager-service.log.pos
+      exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
+      <parse>
+        @type none
+      </parse>
+    </source>
+
+    <filter secret-manager-service.**>
+      @type record_transformer
+      <record>
+      service secret-manager-service
+      </record>
+    </filter>
+
+  pods-temu.conf: |-
+    <source>
+      @type tail
+      read_from_head true
+      tag temu-integration-service.*
+      path /var/log/pods/order-processing*_temu*/*/*.log
+      path_key filepath
+      pos_file /var/log/fluentd-temu-integration-service.log.pos
+      exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
+      <parse>
+        @type none
+      </parse>
+    </source>
+
+    <filter temu-integration-service.**>
+      @type record_transformer
+      <record>
+      service temu-integration-service
+      </record>
+    </filter>
+
+  pods-vusiongroup.conf: |-
+    <source>
+      @type tail
+      read_from_head true
+      tag vusiongroup-data-sync-service.*
+      path /var/log/pods/order-processing*_vusiongroup-data-sync-service-*/*/*.log
+      path_key filepath
+      pos_file /var/log/fluentd-vusiongroup-data-sync-service.log.pos
+      exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*","/var/log/pods/order-processing*_vusiongroup-data-sync-service-v2-*"]
+      <parse>
+        @type none
+      </parse>
+    </source>
+
+    <filter vusiongroup-data-sync-service.**>
+      @type record_transformer
+      <record>
+        service vusiongroup-data-sync-service
+      </record>
+    </filter>
+
+  pods-vusiongroup-v2.conf: |-
+    <source>
+      @type tail
+      read_from_head true
+      tag vusiongroup-data-sync-service-v2.*
+      path /var/log/pods/order-processing*_vusiongroup-data-sync-service-v2-*/*/*.log
+      path_key filepath
+      pos_file /var/log/fluentd-vusiongroup-data-sync-service-v2.log.pos
+      exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
+      <parse>
+        @type none
+      </parse>
+    </source>
+
+    <filter vusiongroup-data-sync-service-v2.**>
+      @type record_transformer
+      <record>
+      service vusiongroup-data-sync-service-v2
+      </record>
+    </filter>
+
+  pods-invoice.conf: |-
+    <source>
+      @type tail
+      read_from_head true
+      tag invoice-service.*
+      path /var/log/pods/order-processing*_invoice-*/*/*.log
+      path_key filepath
+      pos_file /var/log/fluentd-invoice-service.log.pos
+      exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*","/var/log/pods/order-processing*_invoice-service-v2*"]
+      <parse>
+        @type none
+      </parse>
+    </source>
+
+    <filter invoice-service.**>
+      @type record_transformer
+      <record>
+        service invoice-service
+      </record>
+    </filter>
+
   pods-monitoring.conf: |-
     <source>
       @type tail
       read_from_head true
       tag monitoring-service.*
-      path /var/log/pods/order-processing_monitoring-service-*/*/*.log
+      path /var/log/pods/order-processing*_monitoring-service-*/*/*.log
+      path_key filepath
       pos_file /var/log/fluentd-monitoring.log.pos
       exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
       <parse>
@@ -452,12 +506,14 @@ data:
       service monitoring-service
       </record>
     </filter>
+
   pods-order.conf: |-
     <source>
       @type tail
       read_from_head true
       tag order-service.*
-      path /var/log/pods/order-processing_order-service-*/*/*.log
+      path /var/log/pods/order-processing*_order-service-*/*/*.log
+      path_key filepath
       pos_file /var/log/fluentd-order.log.pos
       exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
       <parse>
@@ -471,24 +527,14 @@ data:
         service order-service
       </record>
     </filter>
-  #
-  #    <filter kubernetes.**>
-  #      @type kubernetes_metadata
-  #      @id filter_kube_metadata
-  #      kubernetes_url "#{ENV['FLUENT_FILTER_KUBERNETES_URL'] || 'https://' + ENV.fetch('KUBERNETES_SERVICE_HOST') + ':' + ENV.fetch('KUBERNETES_SERVICE_PORT') + '/api'}"
-  #      verify_ssl "#{ENV['KUBERNETES_VERIFY_SSL'] || true}"
-  #      ca_file "#{ENV['KUBERNETES_CA_FILE']}"
-  #      skip_labels "#{ENV['FLUENT_KUBERNETES_METADATA_SKIP_LABELS'] || 'false'}"
-  #      skip_container_metadata "#{ENV['FLUENT_KUBERNETES_METADATA_SKIP_CONTAINER_METADATA'] || 'false'}"
-  #      skip_master_url "#{ENV['FLUENT_KUBERNETES_METADATA_SKIP_MASTER_URL'] || 'false'}"
-  #      skip_namespace_metadata "#{ENV['FLUENT_KUBERNETES_METADATA_SKIP_NAMESPACE_METADATA'] || 'false'}"
-  #    </filter>
+
   pods-sap.conf: |-
     <source>
       @type tail
       read_from_head true
       tag sap-service.*
-      path /var/log/pods/order-processing_sap-service*/*/*.log
+      path /var/log/pods/order-processing*_sap-service*/*/*.log
+      path_key filepath
       pos_file /var/log/fluentd-sap.log.pos
       exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
       <parse>
@@ -502,12 +548,26 @@ data:
       service sap-service
       </record>
     </filter>
+
   elastic-fluent.conf: |-
     <match **>
       @type elasticsearch
       host op-elastic-es-http.elastic.svc.cluster.local
       port 9200
-      index_name test-services-logs
-      type_name fluentd
+      logstash_format true
+      logstash_prefix test-services-logs
+      logstash_dateformat %Y.%m.%d
       include_timestamp true
+      
+      <buffer>
+        @type memory
+        flush_mode interval
+        flush_interval 10s
+        flush_thread_count 2
+        chunk_limit_size 5M
+        total_limit_size 512M
+        overflow_action drop_oldest_chunk
+        retry_max_interval 30
+        retry_forever false
+      </buffer>
     </match>
