@@ -554,11 +554,10 @@ data:
       @type elasticsearch
       host op-elastic-es-http.elastic.svc.cluster.local
       port 9200
-      logstash_format true
-      logstash_prefix test-services-logs
-      logstash_dateformat %Y.%m.%d
+      index_name test-services-logs
+      type_name fluentd
       include_timestamp true
-      
+
       <buffer>
         @type memory
         flush_mode interval
