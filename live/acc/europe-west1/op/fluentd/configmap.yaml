@@ -21,7 +21,6 @@ data:
     #@include file-fluent.conf
     @include pods-pms.conf
     @include pods-invoice-v2.conf
-    @include elastic-fluent.conf
     @include pods-adyenspeed.conf
     @include pods-adyenspeed-v2.conf
     @include pods-allure.conf
@@ -30,6 +29,7 @@ data:
     @include pods-temu.conf
     @include pods-vusiongroup.conf
     @include pods-vusiongroup-v2.conf
+    @include elastic-fluent.conf
   pods-amazon.conf: |-
     <source>
       @type tail
