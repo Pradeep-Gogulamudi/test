@@ -29,6 +29,7 @@ data:
     @include pods-temu.conf
     @include pods-vusiongroup.conf
     @include pods-vusiongroup-v2.conf
+    @include pods-sap.conf
     @include elastic-fluent.conf
   pods-amazon.conf: |-
     <source>
@@ -423,6 +424,25 @@ data:
   #      skip_namespace_metadata "#{ENV['FLUENT_KUBERNETES_METADATA_SKIP_NAMESPACE_METADATA'] || 'false'}"
   #    </filter>
 
+  pods-sap.conf: |-
+    <source>
+      @type tail
+      read_from_head true
+      tag sap-service.*
+      path /var/log/pods/order-processing_sap-service*/*/*.log
+      pos_file /var/log/fluentd-sap.log.pos
+      exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*"]
+      <parse>
+        @type none
+      </parse>
+    </source>
+
+    <filter sap-service.**>
+      @type record_transformer
+      <record>
+      service sap-service
+      </record>
+    </filter>
   elastic-fluent.conf: |-
     <match **>
       @type elasticsearch
