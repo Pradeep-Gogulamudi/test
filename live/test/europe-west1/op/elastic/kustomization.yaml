@@ -7,7 +7,6 @@ resources:
 - secrets
 - ingress.yaml
 - cronjob-cleanup.yaml
-- kibana.yaml
 
 commonLabels:
   domain: order-processing

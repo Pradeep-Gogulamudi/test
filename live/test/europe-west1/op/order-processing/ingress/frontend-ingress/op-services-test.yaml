@@ -213,6 +213,7 @@ spec:
       name: tls13
 ---
 
+
 # apiVersion: traefik.io/v1alpha1
 # kind: IngressRoute
 # metadata:
@@ -782,39 +783,5 @@ spec:
     regex: https://op-services-test.vidaxl.org/order-service$
     replacement: https://op-services-test.vidaxl.org/order-service/
 ---
-apiVersion: traefik.io/v1alpha1
-kind: IngressRoute
-metadata:
-  name: kibana-https
-  namespace: elastic
-spec:
-  entryPoints:
-  - websecure
-  routes:
-  - kind: Rule
-    match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/kibana`)
-    middlewares:
-    - name: stripprefix-kibana
-    - name: ipwhitelist
-      namespace: default
-    services:
-    - name: kibana
-      passHostHeader: true
-      port: 5601
-  tls:
-    secretName: op-services-cert
-    options:
-      name: tls13
-      namespace: order-processing
----
-apiVersion: traefik.io/v1alpha1
-kind: Middleware
-metadata:
-  name: stripprefix-kibana
-  namespace: elastic
-spec:
-  stripPrefix:
-    prefixes:
-    - /kibana
----
+
 
