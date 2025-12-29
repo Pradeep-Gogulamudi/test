@@ -38,3 +38,6 @@ spec:
         - name: config
           secret:
             secretName: cs-documents-search-service
+            items:
+              - key: .env
+                path: .env
