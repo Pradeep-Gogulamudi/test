@@ -32,6 +32,7 @@ resources:
 - invoice-service-v2.yaml
 - temu-integration-service.yaml
 - phpmyadmin.yaml
+- sap-service.yaml
 
 patches:
 - target:
