@@ -30,6 +30,7 @@ resources:
 - process-management-service.yaml
 - temu-integration-service.yaml
 #- invoice-service-v2.yaml
+- sap-service.yaml
 
 patches:
 - target:
