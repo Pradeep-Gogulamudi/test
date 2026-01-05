@@ -42,7 +42,7 @@ generatorOptions:
 images:
   - name: atlantis
     newName: europe-docker.pkg.dev/cts-public-images-1/public-images/atlantis-tg
-    newTag: v0.33.0-tg0.73.14-tf1.8.5
+    newTag: v0.38.0-tg0.74.0-tf1.10.5
 
 patches:
   - path: serviceaccount-patch.yaml
