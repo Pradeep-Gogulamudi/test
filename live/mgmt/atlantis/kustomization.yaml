@@ -18,7 +18,7 @@ configMapGenerator:
       - ATLANTIS_LOG_LEVEL="info"
       - ATLANTIS_PORT="4141"
       - ATLANTIS_ATLANTIS_URL="https://atlantis.vidaxl.beer/"
-      - TG_TF_PATH="/usr/local/bin/terraform1.8.5"
+      - TG_TF_PATH="/usr/local/bin/terraform1.10.5"
       - ATLANTIS_WRITE_GIT_CREDS="true"
       - ATLANTIS_ENABLE_DIFF_MARKDOWN_FORMAT="true"
       - ATLANTIS_HIDE_PREV_PLAN_COMMENTS="true"
