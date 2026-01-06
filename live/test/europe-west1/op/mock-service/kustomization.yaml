@@ -1,0 +1,21 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+- mock-service-helm.yaml
+
+commonLabels:
+  domain: order-processing
+  env: test
+  region: europe-west1
+
+images:
+- name: mock-service-cron
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/mock-service-cron
+  newTag: 20251109.2-9367171ad692fc5a82b38ac6871742fe9f986392
+- name: mock-service-fpm
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/mock-service-fpm
+  newTag: test-9791
+- name: mock-service-web
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/mock-service-web
+  newTag: test-9791
