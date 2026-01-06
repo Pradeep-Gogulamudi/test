@@ -1,0 +1,66 @@
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: ai-hub-service-https
+  namespace: ai-hub
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - kind: Rule
+      match: Host(`ai-hub.vidaxl.org`) && PathPrefix(`/api`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+        - name: ai-hub-api-cors
+          namespace: ai-hub
+      services:
+        - name: hub-api-service
+          passHostHeader: true
+          port: 80
+
+    - kind: Rule
+      match: Host(`ai-hub.vidaxl.org`) && PathPrefix(`/`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+        - name: ai-hub-api-cors
+          namespace: ai-hub
+      services:
+        - name: hub-ui
+          passHostHeader: true
+          port: 80
+
+    - kind: Rule
+      match: Host(`ai-hub.vidaxl.org`) && PathPrefix(`/kafka-ui`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+        - name: ai-hub-api-cors
+          namespace: ai-hub
+      services:
+        - name: kafka-ui
+          passHostHeader: true
+          port: 8080
+  tls:
+    secretName: ai-hub-service-ingress-cert
+    options:
+      name: ai-hub-tls13
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: ai-hub-service-ingress-cert
+  namespace: ai-hub
+spec:
+  secretName: ai-hub-service-ingress-cert
+  issuerRef:
+    name: letsencrypt-prod
+    kind: ClusterIssuer
+  commonName: ai-hub.vidaxl.org
+  dnsNames:
+    - ai-hub.vidaxl.org
+  privateKey:
+    rotationPolicy: Never
+  revisionHistoryLimit: 3

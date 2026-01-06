@@ -1,0 +1,209 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: not-important
+spec:
+  template:
+    spec:
+      containers:
+        - name: hub-api-service
+          env:
+            # MongoDB
+            - name: MONGO_DB_URI
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: MONGO_DB_URI
+            - name: MONGO_DB_NAME
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: MONGO_DB_NAME
+
+            # JWT
+            - name: SECURITY_JWT_TOKEN_ISSUER
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: SECURITY_JWT_TOKEN_ISSUER
+            - name: SECURITY_JWT_TOKEN_SIGNING_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: SECURITY_JWT_TOKEN_SIGNING_KEY
+            - name: SECURITY_JWT_TOKEN_EXPIRATION_HOURS
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: SECURITY_JWT_TOKEN_EXPIRATION_HOURS
+
+            # CORS
+            - name: SECURITY_CORS_ALLOWED_ORIGINS
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: SECURITY_CORS_ALLOWED_ORIGINS
+
+            # Azure Blob Storage
+            - name: AZURE_STORAGE_TRANSLATIONS_CONNECTION_URL
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: AZURE_STORAGE_TRANSLATIONS_CONNECTION_URL
+            - name: AZURE_STORAGE_TRANSLATIONS_CONTAINER_NAME
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: AZURE_STORAGE_TRANSLATIONS_CONTAINER_NAME
+            - name: AZURE_STORAGE_TRANSLATIONS_URL_EXPIRATION_DAYS
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: AZURE_STORAGE_TRANSLATIONS_URL_EXPIRATION_DAYS
+
+            # Kafka
+            - name: KAFKA_HOST
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: KAFKA_HOST
+            - name: KAFKA_PORT
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: KAFKA_PORT
+            - name: KAFKA_GROUP
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: KAFKA_GROUP
+            - name: KAFKA_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: KAFKA_USERNAME
+            - name: KAFKA_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: KAFKA_PASSWORD
+            - name: KAFKA_REDELIVERY_MAX
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: KAFKA_REDELIVERY_MAX
+            - name: KAFKA_REDELIVERY_DELAY
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: KAFKA_REDELIVERY_DELAY
+
+            # Salsify
+            - name: SALSIFY_CLIENT_LOGGING
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: SALSIFY_CLIENT_LOGGING
+            - name: SALSIFY_API_TOKENS
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: SALSIFY_API_TOKENS
+            - name: SALSIFY_API_LOGGING_ENABLED
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: SALSIFY_API_LOGGING_ENABLED
+            - name: SALSIFY_SANDBOX_API_ORG_ID
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: SALSIFY_SANDBOX_API_ORG_ID
+            - name: SALSIFY_API_ORG_ID
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: SALSIFY_API_ORG_ID
+
+            # OpenAI
+            - name: OPEN_AI_API_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: OPEN_AI_API_TOKEN
+
+            # FluxAI
+            - name: FLUX_AI_API_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: FLUX_AI_API_TOKEN
+
+            # Cloudinary
+            - name: CLOUDINARY_CLOUD_NAME
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: CLOUDINARY_CLOUD_NAME
+            - name: CLOUDINARY_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: CLOUDINARY_API_KEY
+            - name: CLOUDINARY_API_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: CLOUDINARY_API_SECRET
+            - name: CLOUDINARY_ENV
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: CLOUDINARY_ENV
+
+            # Cloudflare
+            - name: CLOUDFLARE_API_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: CLOUDFLARE_API_TOKEN
+            - name: CLOUDFLARE_ZONE_ID
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: CLOUDFLARE_ZONE_ID
+
+            # GEMINI_VERTAX_AI_TOKEN
+            - name: GEMINI_VERTAX_AI_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: GEMINI_VERTAX_AI_TOKEN
+
+            # Google
+            - name: GOOGLE_CLOUD_PROJECT
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: GOOGLE_CLOUD_PROJECT
+            - name: GOOGLE_CLOUD_LOCATION
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: GOOGLE_CLOUD_LOCATION
+            - name: GOOGLE_GENAI_USE_VERTEXAI
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: GOOGLE_GENAI_USE_VERTEXAI
+            - name: GOOGLE_AI_VERTEX_API_LOGGING_ENABLED
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: GOOGLE_AI_VERTEX_API_LOGGING_ENABLED
+            - name: GOOGLE_AI_VERTEX_API_ACCOUNT_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: GOOGLE_AI_VERTEX_API_ACCOUNT_KEY

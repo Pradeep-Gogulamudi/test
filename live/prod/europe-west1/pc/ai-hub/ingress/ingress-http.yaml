@@ -1,0 +1,45 @@
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: ai-hub-service-http
+  namespace: ai-hub
+spec:
+  entryPoints:
+    - web
+  routes:
+    - kind: Rule
+      match: Host(`ai-hub.vidaxl.org`) && PathPrefix(`/`)
+      middlewares:
+        - name: https-only
+          namespace: default
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: hub-ui
+          passHostHeader: true
+          port: 80
+
+    - kind: Rule
+      match: Host(`ai-hub.vidaxl.org`) && PathPrefix(`/api`)
+      middlewares:
+        - name: https-only
+          namespace: default
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: hub-api-service
+          passHostHeader: true
+          port: 80
+
+    - kind: Rule
+      match: Host(`ai-hub.vidaxl.org`) && PathPrefix(`/kafka-ui`)
+      middlewares:
+        - name: https-only
+          namespace: default
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: kafka-ui
+          passHostHeader: true
+          port: 8080
