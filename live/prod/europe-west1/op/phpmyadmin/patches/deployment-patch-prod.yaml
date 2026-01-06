@@ -1,0 +1,13 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: phpmyadmin
+  namespace: order-processing
+spec:
+  template:
+    spec:
+      containers:
+        - name: phpmyadmin
+          env:
+            - name: PMA_ABSOLUTE_URI
+              value: "https://op-services.vidaxl.org/phpmyadmin/"

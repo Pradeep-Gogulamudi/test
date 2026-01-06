@@ -1,0 +1,9 @@
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: phpmyadmin-strip
+  namespace: order-processing
+spec:
+  stripPrefix:
+    prefixes:
+      - /phpmyadmin
