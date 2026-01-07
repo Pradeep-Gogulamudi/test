@@ -9,7 +9,7 @@ resources:
 
 commonLabels:
   domain: product-content
-  env: acc
+  env: prod
   region: europe-west1
 
 patches:
