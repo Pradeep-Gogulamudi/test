@@ -32,7 +32,7 @@ spec:
         spec:
           containers:
             - name: esb-cron
-              image: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-op:test-503
+              image: esb
               imagePullPolicy: IfNotPresent
               command:
                 - /usr/bin/php
