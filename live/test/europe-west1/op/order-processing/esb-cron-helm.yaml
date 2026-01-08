@@ -8,9 +8,10 @@ metadata:
   labels:
     app: esb-cron
     domain: order-processing
-    cron-name: "Order / Zooplus"
+    cron-name: order-zooplus
   annotations:
     argocd.argoproj.io/tracking-id: esb-cron:batch/CronJob:order-processing/order-zooplus
+    cron-full-name: "Order / Zooplus"
 spec:
   concurrencyPolicy: Forbid
   schedule: "0 6 31 2 *"
