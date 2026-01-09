@@ -4,7 +4,7 @@ resources:
   - ns.yaml
   - sa.yaml
   - invoice-service
-  - sales-offices-service
+  #- sales-offices-service
   - esb
   - cerebro
   - sap-mock-service
