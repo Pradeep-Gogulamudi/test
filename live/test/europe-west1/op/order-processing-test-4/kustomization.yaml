@@ -61,13 +61,13 @@ images:
   newTag: OP-6396-deploy-15215
 - name: edifact-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/edifact-service-cron
-  newTag: OP-3891-deploy-15266
+  newTag: OP-5446-deploy-15281
 - name: edifact-service-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/edifact-service-fpm
-  newTag: OP-3891-deploy-15266
+  newTag: OP-5446-deploy-15281
 - name: edifact-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/edifact-service-web
-  newTag: OP-3891-deploy-15266
+  newTag: OP-5446-deploy-15281
 - name: esb
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb
   newTag: OP-6413-deploy-15251
