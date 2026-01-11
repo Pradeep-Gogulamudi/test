@@ -31,7 +31,7 @@ data:
       path /var/log/pods/order-processing*_*/*/*.log
       path_key filepath
       pos_file /var/log/fluentd-all-services.log.pos
-      exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*","/var/log/pods/order-processing_esblistener-*","/var/log/pods/order-processing_esbtransformer-*","/var/log/pods/order-processing_esbconnector-*","/var/log/pods/order-processing_esbcron-*"]
+      exclude_path ["/var/log/pods/order-processing*/phpmyadmin*","/var/log/pods/order-processing*/cloudsql*","/var/log/pods/*/filebeat*","/var/log/pods/order-processing*_esblistener-*","/var/log/pods/order-processing*_esbtransformer-*","/var/log/pods/order-processing*_esbconnector-*","/var/log/pods/order-processing*_esbcron-*"]
       <parse>
         @type none
       </parse>
