@@ -45,3 +45,6 @@ images:
 - name: vidaxl-testing
   newName: gcr.io/vdxl-mgmt-01/vidaxl-testing
   newTag: 3ff37950133a5f311ca225d4478b18d843ee309d
+- name: webshop-crawler
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-ws-sf/webshop-crawler
+  newTag: 7a64c429d74eac98ea6bb1b2ee9589d93cbb6abd
