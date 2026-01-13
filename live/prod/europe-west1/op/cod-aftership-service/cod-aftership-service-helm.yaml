@@ -444,7 +444,7 @@ metadata:
     app: cod-aftership-delete-old
 spec:
   concurrencyPolicy: Forbid
-  schedule: "0 23 * * *"
+  schedule: "40 23 * * *"
   successfulJobsHistoryLimit: 1
   failedJobsHistoryLimit: 1
   jobTemplate:
@@ -514,7 +514,7 @@ metadata:
     app: cod-aftership-delete-sent
 spec:
   concurrencyPolicy: Forbid
-  schedule: "30 2 * * *"
+  schedule: "40 7 * * *"
   successfulJobsHistoryLimit: 1
   failedJobsHistoryLimit: 1
   jobTemplate:
