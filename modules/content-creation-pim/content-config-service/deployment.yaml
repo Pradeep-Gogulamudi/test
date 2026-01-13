@@ -11,7 +11,7 @@ spec:
   template:
     metadata:
       labels: *labels
-    spec: 
+    spec:
       containers:
         - name: content-config-service
           image: content-config-service:latest
@@ -22,7 +22,7 @@ spec:
               memory: 256Mi
           ports:
             - containerPort: 8088
-              name: http         
+              name: http
           env:
             - name: TZ
               value: "Europe/Amsterdam"

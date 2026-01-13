@@ -12,7 +12,7 @@ spec:
   template:
     metadata:
       labels: *labels
-    spec: 
+    spec:
       containers:
         - name: content-discovery-service
           image: content-discovery-service:latest
@@ -25,7 +25,7 @@ spec:
             - containerPort: 8761
               name: http
             - containerPort: 6000
-              name: jmx          
+              name: jmx
           env:
             - name: TZ
               value: "Europe/Amsterdam"

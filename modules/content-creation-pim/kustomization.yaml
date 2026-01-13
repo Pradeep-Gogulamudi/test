@@ -14,5 +14,5 @@ resources:
   - content-config-service
   - content-discovery-service
   - pim-monitoring-service
-  - mongodb
-  - redis
+  #- mongodb
+  #- redis
