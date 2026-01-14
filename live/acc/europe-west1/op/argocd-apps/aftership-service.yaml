@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: aftership-service
+  namespace: argocd
+  labels:
+    domain: order-processing
+spec:
+  project: order-processing
+  destination:
+    namespace: order-processing
+  source:
+    path: live/acc/europe-west1/op/aftership-service
+
+  # Sync policy automatic for test environment
+  syncPolicy:
+    automated:
+      prune: true
