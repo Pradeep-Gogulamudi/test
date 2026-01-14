@@ -33,6 +33,7 @@ resources:
 - temu-integration-service.yaml
 - phpmyadmin.yaml
 - sap-service.yaml
+- aftership-service.yaml
 
 patches:
 - target:
