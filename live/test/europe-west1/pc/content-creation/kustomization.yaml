@@ -8,7 +8,7 @@ resources:
 - ../../../../../modules/content-creation
 # - ingress
 # - pv
-# - secrets
+- secrets
 
 # patches:
 # - path: patches/sa-patch.yaml
