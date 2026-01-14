@@ -1,0 +1,33 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels: &labels
+    app: content-discovery-service
+  name: content-discovery-service
+  namespace: content-creation-pim
+spec:
+  selector:
+    matchLabels: *labels
+  template:
+    metadata:
+      labels: *labels
+    spec:
+      containers:
+        - name: content-discovery-service
+          image: content-discovery-service:latest
+          imagePullPolicy: IfNotPresent
+          resources:
+            requests:
+              cpu: 150m
+              memory: 256Mi
+          ports:
+            - containerPort: 8761
+              name: http
+            - containerPort: 6000
+              name: jmx
+          env:
+            - name: TZ
+              value: "Europe/Amsterdam"
+      nodeSelector:
+        node_pool: product-content-default #TBD

@@ -1,0 +1,32 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels: &labels
+    app: pim-monitoring-service
+  name: pim-monitoring-service
+spec:
+  selector:
+    matchLabels: *labels
+  template:
+    metadata:
+      labels: *labels
+    spec:
+      containers:
+        - name: pim-monitoring-service
+          image: pim-monitoring-service:latest
+          imagePullPolicy: IfNotPresent
+          resources:
+            requests:
+              cpu: 150m
+              memory: 256Mi
+          ports:
+            - containerPort: 8097
+              name: http
+            - containerPort: 6000
+              name: jmx
+          env:
+            - name: TZ
+              value: "Europe/Amsterdam"
+      nodeSelector:
+        node_pool: product-content-default #TBD
