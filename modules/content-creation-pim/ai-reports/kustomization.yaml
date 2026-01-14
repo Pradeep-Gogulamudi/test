@@ -5,4 +5,4 @@ resources:
   - deployment.yaml
   - service.yaml
   - ai-reports-pvc.yaml
-namespace: content-creation-pim
+namespace: content-creation

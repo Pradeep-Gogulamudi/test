@@ -2,13 +2,13 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: content-creation-pim
+  name: content-creation
   namespace: argocd
 spec:
   destination:
     namespace: content-creation
   source:
-    path: live/test/europe-west1/pc/pc-creation
+    path: live/test/europe-west1/pc/content-creation
   syncPolicy:
     automated:
       prune: true
