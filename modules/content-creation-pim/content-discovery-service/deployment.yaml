@@ -5,7 +5,7 @@ metadata:
   labels: &labels
     app: content-discovery-service
   name: content-discovery-service
-  namespace: content-creation-pim
+  namespace: content-creation
 spec:
   selector:
     matchLabels: *labels
