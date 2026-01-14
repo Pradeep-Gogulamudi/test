@@ -1,0 +1,29 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: content-creation
+
+
+# elasticsearch-service will need to be moved to the product-content module once it is ready to move to other environments
+resources:
+- ../../../../../modules/content-creation
+# - ingress
+# - pv
+# - secrets
+
+# patches:
+# - path: patches/sa-patch.yaml
+#   target:
+#     kind: ServiceAccount
+#     name: product-content
+
+
+commonLabels:
+  domain: content-creation
+  env: test
+  node_env: development
+  region: europe-west1
+
+images:
+- name: hello-world
+  newName: hello-world
+  newTag: latest
