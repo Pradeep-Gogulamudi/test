@@ -8,13 +8,15 @@ resources:
   - cert-manager.yaml
   - cluster.yaml
   - cms.yaml
+  - content-creation.yaml
   - elastic.yaml
   - elastic-operator.yaml
   - esb.yaml
+  - eso-secrets.yaml
   - product-content.yaml
   - rabbitmq.yaml
   - traefik.yaml
-  - eso-secrets.yaml
+
 
 patches:
   - target:

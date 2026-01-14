@@ -24,6 +24,6 @@ commonLabels:
   region: europe-west1
 
 images:
-- name: hello-world
-  newName: hello-world
-  newTag: latest
+- name: content-api-gateway-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/vidaxl-content-api-gateway-service
+  newTag: test-15850
