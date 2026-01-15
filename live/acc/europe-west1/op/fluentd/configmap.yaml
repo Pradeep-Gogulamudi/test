@@ -8,7 +8,7 @@ data:
     ################################################################
     # This source gets all logs from local docker host
     @include pods-all-services.conf
-    
+
     # Global filter to extract namespace, environment, pod_name, and service
     <filter **>
       @type record_transformer
