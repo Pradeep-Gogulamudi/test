@@ -32,7 +32,7 @@ resources:
 - phpmyadmin.yaml‎
 #- invoice-service-v2.yaml
 - sap-service.yaml
-- aftership-service.yaml
+#- aftership-service.yaml
 
 patches:
 - target:
