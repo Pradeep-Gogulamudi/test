@@ -1,7 +1,7 @@
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: esb-op-cm
+  name: esb2-op-cm
   namespace: order-processing
 data:
   DB_MMC_DSN: 'mysql:dbname=mmc-esb2;host=10.67.0.205'
