@@ -9,6 +9,18 @@ data:
     # This source gets all logs from local docker host
     @include pods-all-services.conf
     
+    # Parse JSON logs from the "log" field (Kubernetes wraps app logs in this field)
+    <filter services.**>
+      @type parser
+      key_name log
+      reserve_data true
+      remove_key_name_field true
+      emit_invalid_record_to_error false
+      <parse>
+        @type json
+      </parse>
+    </filter>
+    
     # Global filter to extract namespace, environment, pod_name, and service
     <filter **>
       @type record_transformer
