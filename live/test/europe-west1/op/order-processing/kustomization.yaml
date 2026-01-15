@@ -9,6 +9,7 @@ resources:
 - config
 - cron
 - cron-pdb
+- cron-esb2
 - connector
 - listener
 - listener-02
@@ -48,6 +49,10 @@ patches:
     kind: Deployment
     name: cerebro
 - path: patches/esb.yaml
+  target:
+    kind: Deployment
+    name: esb
+- path: patches/esb2.yaml
   target:
     kind: Deployment
     name: esb

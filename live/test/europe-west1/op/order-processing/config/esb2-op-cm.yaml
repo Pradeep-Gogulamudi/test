@@ -1,0 +1,26 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: esb-op-cm
+  namespace: order-processing
+data:
+  DB_MMC_DSN: 'mysql:dbname=mmc-esb2;host=10.67.0.205'
+  DB_HEIDLER_DSN: 'mysql:dbname=heidler_raw;host=10.67.0.205'
+  DB_ORDER_DSN: 'mysql:dbname=order;host=10.67.0.205'
+  DB_CLANG_DSN: 'mysql:dbname=clang;host=10.67.0.205'
+  MYSQL_SSL_KEY: '/certs/client-key.pem'
+  MYSQL_SSL_CERT: '/certs/client-cert.pem'
+  MYSQL_SSL_SERVER_CA: '/certs/server-ca.pem'
+  MYSQL_SSL_VERIFY: 'false'
+  IFRAME_URL: 'op-services-test.vidaxl.org/rabbitmq/dashboard/'
+  ORDER_NODEJS_SERVICE_BASE_URL: 'https://cs-services-acc.vidaxl.net/order-service/api/order'
+  ENVIRONMENT: 'development'
+  TEST_MODE: 'true'
+  SHOP_SERVICE_BASE_URL: 'https://qas-api.vidaxl.beer/shopservice/esb/api/shops'
+  ORDER_SERVICE_BASE_URL: 'https://qas-api.vidaxl.beer/orderservice/esb/api/order/'
+  TRACKING_SERVICE_BASE_URL: 'https://tracking-service-acc.vidaxl.org/api/tracking/'
+  STOCKS_SERVICE_BASE_URL: 'https://pc-services-acc.vidaxl.org/stocks-service/v1/inventory'
+  TRACKING_PORTAL_BASE_URL: 'https://tracking-acc.vidaxl.org/'
+  CORS_BASE_URL: 'Access-Control-Allow-Origin: https://tracking-acc.vidaxl.org/'
+  RMQ_VHOST: '/esb2'
+  ESB_GUI_URL: 'https://op-management-test.vidaxl.org'
