@@ -8,7 +8,7 @@ data:
     ################################################################
     # This source gets all logs from local docker host
     @include pods-all-services.conf
-    
+
     # Global filter to extract namespace, environment, pod_name, and service
     <filter **>
       @type record_transformer
@@ -46,21 +46,3 @@ data:
       type_name fluentd
       include_timestamp true
     </match>
-
-# Download the file
-gsutil cp gs://acc-comm-op-invoices/aftership-service.sql ./
-
-
-
-# Remove lines that specify the database name
-sed '/^USE /d' aftership-service.sql > aftership-service-fixed.sql
-
-
-
-# Upload back to GCS
-gsutil cp aftership-service-fixed.sql gs://acc-comm-op-invoices/
-
-
-
-# Import again
-gcloud sql import sql acc-comm-op-mysql-rj6w gs://acc-comm-op-invoices/aftership-service-fixed.sql --database=aftership-service
