@@ -9,7 +9,7 @@ commonLabels:
   app: esb2-cron
 
 patches:
-- path: patches/esb2.yaml
+- path: patches/esb.yaml
   target:
     kind: Deployment
     name: esb
