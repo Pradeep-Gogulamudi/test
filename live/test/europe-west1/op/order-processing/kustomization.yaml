@@ -55,7 +55,7 @@ patches:
 - path: patches/esb2.yaml
   target:
     kind: Deployment
-    name: esb
+    name: esb2
 - path: patches/esb-focal.yaml
   target:
     kind: Deployment
