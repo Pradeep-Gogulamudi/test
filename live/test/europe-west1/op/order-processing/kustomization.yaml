@@ -20,6 +20,10 @@ resources:
 - esb-redis
 - load-testing-service
 - gln-service
+- esb2-cron
+- esb2-connector
+- esb2-transformer
+- esb2-listener
 # - vusiongroup-data-sync-service
 # - order-service
 # - ../secret-manager-service
