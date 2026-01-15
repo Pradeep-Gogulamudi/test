@@ -4,10 +4,10 @@ namespace: content-creation
 
 
 # elasticsearch-service will need to be moved to the product-content module once it is ready to move to other environments
-resources:
-- ../../../../../modules/content-creation
 # - ingress
 # - pv
+resources:
+- ../../../../../modules/content-creation
 - secrets
 
 # patches:
@@ -27,3 +27,6 @@ images:
 - name: content-api-gateway-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/vidaxl-content-api-gateway-service
   newTag: test-15850
+- name: vidaxl-content-config-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/vidaxl-content-config-service
+  newTag: test-16018
