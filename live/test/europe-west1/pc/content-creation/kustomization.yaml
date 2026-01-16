@@ -3,7 +3,8 @@ kind: Kustomization
 namespace: content-creation
 
 
-# elasticsearch-service will need to be moved to the product-content module once it is ready to move to other environments
+resources:
+- ../../../../../modules/content-creation
 # - ingress
 # - pv
 resources:
