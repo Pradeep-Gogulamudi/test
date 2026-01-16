@@ -7,7 +7,6 @@ resources:
 - mailing-service-helm.yaml
 - cancellation-service-helm.yaml
 - sap-service-helm.yaml
-- cod-aftership-service-helm.yaml
 - invoice-service-v2-helm.yaml
 - salesoffice-service-helm.yaml
 - secret-manager-service-helm.yaml
@@ -61,15 +60,6 @@ images:
 - name: cancellation-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/cancellation-service-web
   newTag: test-12679
-- name: cod-aftership-service-cron
-  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/cod-aftership-service-cron
-  newTag: test-11148
-- name: cod-aftership-service-fpm
-  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/cod-aftership-service-fpm
-  newTag: test-11148
-- name: cod-aftership-service-web
-  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/cod-aftership-service-web
-  newTag: test-11148
 - name: edifact-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/edifact-service
   newTag: test-2

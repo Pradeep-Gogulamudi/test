@@ -31,7 +31,6 @@ resources:
 - order-service.yaml
 - salesoffice-service.yaml
 - edifact-service.yaml
-- cod-aftership-service.yaml
 - vusiongroup-data-sync-service.yaml
 - secret-manager-service.yaml
 - vusiongroup-data-sync-service-v2.yaml

@@ -6,7 +6,6 @@ resources:
 - cancellation-service-helm.yaml
 - mailing-service-helm.yaml
 - sap-service-helm.yaml
-- cod-aftership-service-helm.yaml
 - invoice-service-v2-helm.yaml
 - temu-integration-service-helm.yaml
 - salesoffice-service-helm.yaml
@@ -25,7 +24,6 @@ resources:
 - secrets
 - esb-gui
 - invoice-service
-
 
 patches:
 - path: patches/sa-patch.yaml
@@ -61,15 +59,6 @@ images:
 - name: cancellation-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/cancellation-service-web
   newTag: test-13346
-- name: cod-aftership-service-cron
-  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/cod-aftership-service-cron
-  newTag: test-11159
-- name: cod-aftership-service-fpm
-  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/cod-aftership-service-fpm
-  newTag: test-11159
-- name: cod-aftership-service-web
-  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/cod-aftership-service-web
-  newTag: test-11159
 - name: edifact-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/edifact-service
   newTag: test-2

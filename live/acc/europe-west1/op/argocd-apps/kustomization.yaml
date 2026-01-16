@@ -22,7 +22,6 @@ resources:
 - argo-events.yaml
 - automation-tests.yaml
 - vusiongroup-data-sync-service.yaml
-- cod-aftership-service.yaml
 - auth-service.yaml
 - error-service.yaml
 - secret-manager-service.yaml
