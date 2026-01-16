@@ -12,7 +12,7 @@ spec:
     path: /metrics
   namespaceSelector:
     matchNames:
-      - order-processing
+    - order-processing
   selector:
     matchLabels:
-      app: cod-aftership-service
+      app: aftership-service
