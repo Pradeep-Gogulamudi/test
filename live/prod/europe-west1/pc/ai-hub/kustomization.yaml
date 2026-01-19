@@ -17,6 +17,10 @@ patches:
   target:
     kind: Deployment
     name: hub-api-service
+- path: patches/mongodb-service.yaml
+  target:
+    kind: StatefulSet
+    name: mongodb-hub
 
 images:
 - name: hub-api-service
