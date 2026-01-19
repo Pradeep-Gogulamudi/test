@@ -22,18 +22,30 @@ commonLabels:
   region: europe-west1
 
 images:
-- name: content-api-gateway-service
-  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/content-api-gateway-service
-  newTag: test-15850
 - name: ai-couchbase
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/ai-couchbase
-  newTag: test-16165
+  newTag: test-16368
+- name: ai-descriptor-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/ai-descriptor-service
+  newTag: test-16368
+- name: ai-embedding-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/ai-embedding-service
+  newTag: test-16368
+- name: ai-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/ai-service
+  newTag: test-16368
+- name: content-api-cache-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/content-api-cache-service
+  newTag: test-16368
 - name: content-api-gateway-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/content-api-gateway-service
-  newTag: test-16165
+  newTag: test-16368
 - name: content-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/content-api-service
-  newTag: test-16359
+  newTag: test-16368
 - name: content-config-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/content-config-service
-  newTag: test-16359
+  newTag: test-16368
+- name: content-discovery-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/content-discovery-service
+  newTag: test-16368
