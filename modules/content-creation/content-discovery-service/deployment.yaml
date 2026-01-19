@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: content-discovery-service
-          image: content-discovery-service:latest
+          image: content-discovery-service
           imagePullPolicy: IfNotPresent
           resources:
             requests:

@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: ai-service
-          image: ai-service:latest
+          image: ai-service
           imagePullPolicy: IfNotPresent
           resources:
             requests:

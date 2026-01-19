@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: ai-descriptor-service
-          image: ai-descriptor-service:latest
+          image: ai-descriptor-service
           imagePullPolicy: IfNotPresent
           resources:
             requests:

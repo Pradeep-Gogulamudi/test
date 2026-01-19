@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: pim-monitoring-service
-          image: pim-monitoring-service:latest
+          image: pim-monitoring-service
           imagePullPolicy: IfNotPresent
           resources:
             requests:

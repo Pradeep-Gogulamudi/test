@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: content-api-service
-          image: content-api-service:latest
+          image: content-api-service
           imagePullPolicy: IfNotPresent
           resources:
             requests:
