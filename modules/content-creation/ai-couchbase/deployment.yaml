@@ -1,0 +1,33 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels: &labels
+    app: ai-couchbase-service
+  name: ai-couchbase-service
+spec:
+  selector:
+    matchLabels: *labels
+  template:
+    metadata:
+      labels: *labels
+    spec:
+      containers:
+        - name: ai-couchbase-service
+          image: ai-couchbase-service
+          imagePullPolicy: IfNotPresent
+          resources:
+            requests:
+              cpu: 150m
+              memory: 256Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+          ports:
+            - containerPort: 8003
+              name: http
+          env:
+            - name: TZ
+              value: "Europe/Amsterdam"
+      nodeSelector:
+        node_pool: product-content-default #TBD
