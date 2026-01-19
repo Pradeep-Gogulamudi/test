@@ -16,7 +16,7 @@ patches:
 - path: patches/ai-couchbase.yaml
   target:
     kind: Deployment
-    name: ai-couchbase-service
+    name: ai-couchbase
 
 commonLabels:
   domain: content-creation

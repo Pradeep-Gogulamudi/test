@@ -3,8 +3,8 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   labels: &labels
-    app: ai-couchbase-service
-  name: ai-couchbase-service
+    app: ai-couchbase
+  name: ai-couchbase
 spec:
   selector:
     matchLabels: *labels
@@ -13,8 +13,8 @@ spec:
       labels: *labels
     spec:
       containers:
-        - name: ai-couchbase-service
-          image: ai-couchbase-service
+        - name: ai-couchbase
+          image: ai-couchbase
           imagePullPolicy: IfNotPresent
           resources:
             requests:
