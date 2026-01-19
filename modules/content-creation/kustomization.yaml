@@ -9,7 +9,7 @@ resources:
   # - ai-descriptor-service
   # - ai-reports
   # - ai-service
-  # - content-api-cache-service
+  - content-api-cache-service
   # - content-api-gateway-service
   # - content-api-service
   - content-config-service
