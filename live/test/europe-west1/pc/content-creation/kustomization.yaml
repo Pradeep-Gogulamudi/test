@@ -8,11 +8,11 @@ resources:
 # - ingress
 # - pv
 
-# patches:
-# - path: patches/sa-patch.yaml
-#   target:
-#     kind: ServiceAccount
-#     name: product-content
+patches:
+- path: patches/content-config-service.yaml
+  target:
+    kind: Deployment
+    name: content-config-service
 
 
 commonLabels:
