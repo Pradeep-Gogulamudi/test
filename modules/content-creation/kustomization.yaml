@@ -6,14 +6,14 @@ resources:
   - ns.yaml
   - sa.yaml
   - ai-couchbase
-  - ai-descriptor-service
-  - ai-reports
-  - ai-service
-  - content-api-cache-service
-  - content-api-gateway-service
-  - content-api-service
+  # - ai-descriptor-service
+  # - ai-reports
+  # - ai-service
+  # - content-api-cache-service
+  # - content-api-gateway-service
+  # - content-api-service
   - content-config-service
-  - content-discovery-service
-  - pim-monitoring-service
+  # - content-discovery-service
+  # - pim-monitoring-service
   #- mongodb
   #- redis

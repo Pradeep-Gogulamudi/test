@@ -4,9 +4,9 @@ namespace: content-creation
 
 resources:
 - ../../../../../modules/content-creation
-- secrets
 # - ingress
-# - pv
+- pv
+- secrets
 
 patches:
 - path: patches/content-config-service.yaml
@@ -25,7 +25,7 @@ commonLabels:
   region: europe-west1
 
 images:
-- name: ai-couchbase-service
+- name: ai-couchbase
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/ai-couchbase-service
   newTag: test-16368
 - name: ai-descriptor-service
