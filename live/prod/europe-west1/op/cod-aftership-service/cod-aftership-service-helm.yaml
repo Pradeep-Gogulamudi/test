@@ -219,7 +219,7 @@ metadata:
   name: cod-aftership-database-store-queue
   namespace: order-processing
 spec:
-  replicas: 1
+  replicas: 2
   selector:
     matchLabels: *labels
   template:
