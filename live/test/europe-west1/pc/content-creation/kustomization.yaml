@@ -37,7 +37,7 @@ images:
   newTag: test-16165
 - name: vidaxl-content-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/vidaxl-content-api-service
-  newTag: merge-16355
+  newTag: test-16359
 - name: vidaxl-content-config-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/vidaxl-content-config-service
-  newTag: merge-16355
+  newTag: test-16359
