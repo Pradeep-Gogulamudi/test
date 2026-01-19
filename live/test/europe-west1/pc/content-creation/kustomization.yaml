@@ -2,9 +2,9 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 namespace: content-creation
 
+# - ingress
 resources:
 - ../../../../../modules/content-creation
-# - ingress
 - pv
 - secrets
 
@@ -26,29 +26,29 @@ commonLabels:
 
 images:
 - name: ai-couchbase
-  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/ai-couchbase-service
-  newTag: test-16368
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/ai-couchbase
+  newTag: test-16472
 - name: ai-descriptor-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/ai-descriptor-service
-  newTag: test-16368
+  newTag: test-16472
 - name: ai-embedding-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/ai-embedding-service
-  newTag: test-16368
+  newTag: test-16472
 - name: ai-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/ai-service
-  newTag: test-16368
+  newTag: test-16472
 - name: content-api-cache-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/content-api-cache-service
-  newTag: test-16368
+  newTag: test-16472
 - name: content-api-gateway-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/content-api-gateway-service
-  newTag: test-16368
+  newTag: test-16472
 - name: content-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/content-api-service
-  newTag: test-16368
+  newTag: test-16472
 - name: content-config-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/content-config-service
-  newTag: test-16467
+  newTag: test-16472
 - name: content-discovery-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/content-discovery-service
-  newTag: test-16368
+  newTag: test-16472
