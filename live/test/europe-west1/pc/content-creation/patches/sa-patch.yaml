@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: content-creation
+  namespace: content-creation
+  annotations:
+    iam.gke.io/gcp-service-account: vdxl-test-content-creation-sa@vdxl-test-content-creation-01.iam.gserviceaccount.com

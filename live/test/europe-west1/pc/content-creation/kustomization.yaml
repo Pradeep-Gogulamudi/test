@@ -9,6 +9,11 @@ resources:
 - secrets
 
 patches:
+# Service Account
+- path: patches/sa-patch.yaml
+  target:
+    kind: ServiceAccount
+    name: content-creation
 # AI Couchbase
 - path: patches/ai-couchbase.yaml
   target:
