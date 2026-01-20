@@ -66,6 +66,11 @@ spec:
                   key: JWT_SIGNING_KEY
 
             # MONGODB
+            - name: SPRING_DATA_MONGODB_URI
+              valueFrom:
+                secretKeyRef:
+                  name: ai-descriptor-eso
+                  key: MONGO_DB_URI
             - name: MONGO_DB_URI
               valueFrom:
                 secretKeyRef:
@@ -112,7 +117,7 @@ spec:
                 secretKeyRef:
                   name: ai-descriptor-eso
                   key: SALSIFY_API_TOKENS
-            - name: SALSIFY_API_ORG_ID
+            - name: SALSIFY_API_ORGID
               valueFrom:
                 secretKeyRef:
                   name: ai-descriptor-eso
