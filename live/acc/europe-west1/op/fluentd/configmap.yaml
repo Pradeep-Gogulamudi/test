@@ -8,7 +8,43 @@ data:
     ################################################################
     # This source gets all logs from local docker host
     @include pods-all-services.conf
-
+    
+    # Parse Laravel log format from 'message' field (CRI renames 'log' to 'message')
+    <filter services.**>
+      @type parser
+      key_name message
+      reserve_data true
+      remove_key_name_field true
+      emit_invalid_record_to_error false
+      <parse>
+        @type regexp
+        expression /^\[(?<datetime>[^\]]+)\] (?<channel>[^.]+)\.(?<level_name>[^:]+):\s*(?<log_message>[^\{]+?)\s*(?<context>\{.*\})?\s*$/
+        types context:string
+      </parse>
+    </filter>
+    
+    # Parse the JSON context if exists
+    <filter services.**>
+      @type parser
+      key_name context
+      reserve_data true
+      remove_key_name_field false
+      emit_invalid_record_to_error false
+      <parse>
+        @type json
+      </parse>
+    </filter>
+    
+    # Rename log_message to message for clarity
+    <filter services.**>
+      @type record_transformer
+      enable_ruby true
+      <record>
+        message ${record["log_message"] || record["message"]}
+      </record>
+      remove_keys log_message
+    </filter>
+    
     # Global filter to extract namespace, environment, pod_name, and service
     <filter **>
       @type record_transformer
@@ -20,9 +56,7 @@ data:
         service ${record["filepath"] ? record["filepath"].split("/")[4].split("_")[1].gsub(/-[a-z0-9]{9,10}-[a-z0-9]{5}$/, '') : "unknown"}
       </record>
     </filter>
-
     @include elastic-fluent.conf
-
   pods-all-services.conf: |-
     <source>
       @type tail
@@ -33,10 +67,9 @@ data:
       pos_file /var/log/fluentd-all-services.log.pos
       exclude_path ["/var/log/pods/order-processing_phpmyadmin*/*/*","/var/log/pods/order-processing_cloudsql*/*/*","/var/log/pods/*/*/filebeat/*","/var/log/pods/order-processing_esblistener-*/*/*","/var/log/pods/order-processing_esbtransformer-*/*/*","/var/log/pods/order-processing_esbconnector-*/*/*","/var/log/pods/order-processing_esbcron-*/*/*"]
       <parse>
-        @type none
+        @type cri
       </parse>
     </source>
-
   elastic-fluent.conf: |-
     <match **>
       @type elasticsearch
