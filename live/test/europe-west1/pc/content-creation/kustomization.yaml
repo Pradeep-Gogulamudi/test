@@ -8,53 +8,53 @@ resources:
 - pv
 - secrets
 
-patches:
 # Service Account
+# AI Couchbase
+# AI Descriptor Service
+# AI Service
+# Content API Cache Service
+# Content API Gateway Service
+# Content API Service
+# Content Config Service
+# Content Discovery Service
+# PIM Monitoring Service
+patches:
 - path: patches/sa-patch.yaml
   target:
     kind: ServiceAccount
     name: content-creation
-# AI Couchbase
 - path: patches/ai-couchbase.yaml
   target:
     kind: Deployment
     name: ai-couchbase
-# AI Descriptor Service
 - path: patches/ai-descriptor-service.yaml
   target:
     kind: Deployment
     name: ai-descriptor-service
-# AI Service
 - path: patches/ai-service.yaml
   target:
     kind: Deployment
     name: ai-service
-# Content API Cache Service
 - path: patches/content-api-cache-service.yaml
   target:
     kind: Deployment
     name: content-api-cache-service
-# Content API Gateway Service
 - path: patches/content-api-gateway-service.yaml
   target:
     kind: Deployment
     name: content-api-gateway-service
-# Content API Service
 - path: patches/content-api-service.yaml
   target:
     kind: Deployment
     name: content-api-service
-# Content Config Service
 - path: patches/content-config-service.yaml
   target:
     kind: Deployment
     name: content-config-service
-# Content Discovery Service
 - path: patches/content-discovery-service.yaml
   target:
     kind: Deployment
     name: content-discovery-service
-# PIM Monitoring Service
 - path: patches/pim-monitoring.yaml
   target:
     kind: Deployment
@@ -69,28 +69,28 @@ commonLabels:
 images:
 - name: ai-couchbase
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/ai-couchbase
-  newTag: test-16472
+  newTag: test-16689
 - name: ai-descriptor-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/ai-descriptor-service
-  newTag: test-16472
+  newTag: test-16689
 - name: ai-embedding-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/ai-embedding-service
-  newTag: test-16472
+  newTag: test-16689
 - name: ai-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/ai-service
-  newTag: test-16472
+  newTag: test-16689
 - name: content-api-cache-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/content-api-cache-service
-  newTag: test-16472
+  newTag: test-16689
 - name: content-api-gateway-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/content-api-gateway-service
-  newTag: test-16472
+  newTag: test-16689
 - name: content-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/content-api-service
-  newTag: test-16472
+  newTag: test-16689
 - name: content-config-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/content-config-service
-  newTag: test-16472
+  newTag: test-16689
 - name: content-discovery-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/content-discovery-service
-  newTag: test-16472
+  newTag: test-16689
