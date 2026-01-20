@@ -9,18 +9,27 @@ resources:
 - secrets
 
 patches:
-- path: patches/content-config-service.yaml
-  target:
-    kind: Deployment
-    name: content-config-service
+# AI Couchbase
 - path: patches/ai-couchbase.yaml
   target:
     kind: Deployment
     name: ai-couchbase
+# AI Descriptor Service
+- path: patches/ai-descriptor-service.yaml
+  target:
+    kind: Deployment
+    name: ai-descriptor-service
+# Content API Cache Service
 - path: patches/content-api-cache-service.yaml
   target:
     kind: Deployment
     name: content-api-cache-service
+# Content Config Service
+- path: patches/content-config-service.yaml
+  target:
+    kind: Deployment
+    name: content-config-service
+
 
 commonLabels:
   domain: content-creation
