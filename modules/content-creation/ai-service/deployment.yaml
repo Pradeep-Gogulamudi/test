@@ -32,5 +32,9 @@ spec:
           env:
             - name: TZ
               value: "Europe/Amsterdam"
+            - nameL: CONFIG_PROFILE
+              value: "default"
+            - name: SPRING_CLOUD_CONFIG_URI
+              value: "http://content-config-service:8088"
       nodeSelector:
         node_pool: product-content-default

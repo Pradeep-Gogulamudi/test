@@ -134,3 +134,15 @@ spec:
                 secretKeyRef:
                   name: ai-descriptor-eso
                   key: BLOB_NOTIFICATION_AUTH_CODE
+
+            # CONFIG SERVICE
+            - name: CONFIG_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: content-config-service-eso
+                  key: CONTENT_CONFIG_USERNAME
+            - name: CONFIG_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: content-config-service-eso
+                  key: CONTENT_CONFIG_PASSWORD

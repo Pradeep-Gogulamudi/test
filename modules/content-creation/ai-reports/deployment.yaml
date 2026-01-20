@@ -34,6 +34,8 @@ spec:
               value: "Europe/Amsterdam"
             - name: CONFIG_PROFILE
               value: "default"
+            - name: SPRING_CLOUD_CONFIG_URI
+              value: "http://content-config-service:8088"
           volumeMounts:
             - name: ai-reports-data-files
               mountPath: /app/data/files

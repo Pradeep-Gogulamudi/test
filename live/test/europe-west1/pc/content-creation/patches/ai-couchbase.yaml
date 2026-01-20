@@ -97,3 +97,15 @@ spec:
                 secretKeyRef:
                   name: ai-couchbase-eso
                   key: SECURITY_CORS_ALLOWED_ORIGINS
+
+          # CONFIG SERVICE
+            - name: CONFIG_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: content-config-service-eso
+                  key: CONTENT_CONFIG_USERNAME
+            - name: CONFIG_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: content-config-service-eso
+                  key: CONTENT_CONFIG_PASSWORD
