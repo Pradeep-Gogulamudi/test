@@ -10,12 +10,14 @@ spec:
         - name: ai-service
           env:
             # MONGODB
-            - name: MONGO_DB_URI
+            # - name: MONGO_DB_URI
+            - name: SPRING_DATA_MONGODB_URI
               valueFrom:
                 secretKeyRef:
                   name: ai-service-eso
                   key: MONGO_DB_URI
-            - name: MONGO_DB_NAME
+            # - name: MONGO_DB_NAME
+            - name: SPRING_DATA_MONGODB_DATABASE
               valueFrom:
                 secretKeyRef:
                   name: ai-service-eso
@@ -56,11 +58,11 @@ spec:
                   key: SMTP_PASSWORD
 
             # JWT
-            - name: JWT_SIGNING_KEY
+            - name: SECURITY_JWT_SIGNING_KEY
               valueFrom:
                 secretKeyRef:
                   name: ai-service-eso
-                  key: JWT_SIGNING_KEY
+                  key: SECURITY_JWT_SIGNING_KEY
 
             # CORS
             - name: SECURITY_CORS_ALLOWED_ORIGINS
