@@ -13,6 +13,7 @@ spec:
     metadata:
       labels: *labels
     spec:
+      serviceAccountName: content-creation
       containers:
         - name: content-discovery-service
           image: content-discovery-service

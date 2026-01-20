@@ -12,6 +12,7 @@ spec:
     metadata:
       labels: *labels
     spec:
+      serviceAccountName: content-creation
       containers:
         - name: ai-reports
           image: ai-reports
@@ -31,6 +32,8 @@ spec:
           env:
             - name: TZ
               value: "Europe/Amsterdam"
+            - name: CONTENT_PROFILE
+              value: "default"
           volumeMounts:
             - name: ai-reports-data-files
               mountPath: /app/data/files
@@ -39,4 +42,4 @@ spec:
           persistentVolumeClaim:
             claimName: ai-reports-data-files-pvc
       nodeSelector:
-        node_pool: product-content-default #TBD
+        node_pool: product-content-default

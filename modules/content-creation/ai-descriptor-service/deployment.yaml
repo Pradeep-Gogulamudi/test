@@ -12,6 +12,7 @@ spec:
     metadata:
       labels: *labels
     spec:
+      serviceAccountName: content-creation
       containers:
         - name: ai-descriptor-service
           image: ai-descriptor-service
@@ -31,5 +32,7 @@ spec:
           env:
             - name: TZ
               value: "Europe/Amsterdam"
+            - name: CONTENT_PROFILE
+              value: "default"
       nodeSelector:
-        node_pool: product-content-default #TBD
+        node_pool: product-content-default

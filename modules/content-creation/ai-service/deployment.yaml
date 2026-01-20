@@ -12,6 +12,7 @@ spec:
     metadata:
       labels: *labels
     spec:
+      serviceAccountName: content-creation
       containers:
         - name: ai-service
           image: ai-service
@@ -32,4 +33,4 @@ spec:
             - name: TZ
               value: "Europe/Amsterdam"
       nodeSelector:
-        node_pool: product-content-default #TBD
+        node_pool: product-content-default
