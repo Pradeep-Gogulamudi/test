@@ -36,5 +36,7 @@ spec:
               value: "default"
             - name: SPRING_CLOUD_CONFIG_URI
               value: "http://content-config-service:8088"
+            - name: SALSIFY_CLIENT_LOGGING
+              value: "true"
       nodeSelector:
         node_pool: product-content-default

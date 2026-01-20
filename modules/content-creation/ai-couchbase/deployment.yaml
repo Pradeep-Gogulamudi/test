@@ -34,5 +34,17 @@ spec:
               value: "default"
             - name: SPRING_CLOUD_CONFIG_URI
               value: "http://content-config-service:8088"
+          volumeMounts:
+            - name: couchbase-cert-volume
+              mountPath: /couchbase
+
+      volumes:
+        - name: couchbase-cert-volume
+          secret:
+            secretName: ai-couchbase-eso
+            items:
+              - key: couchbase-root-cert
+                path: product-content-cms-test-root-certificate.txt # This should not be needed in the future.
+
       nodeSelector:
         node_pool: product-content-default
