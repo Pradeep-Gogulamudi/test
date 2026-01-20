@@ -38,5 +38,7 @@ spec:
               value: "http://content-config-service:8088"
             - name: SALSIFY_CLIENT_LOGGING
               value: "true"
+            - name: KAFKA_PROTOCOL
+              value: "SASL_SSL"
       nodeSelector:
         node_pool: product-content-default

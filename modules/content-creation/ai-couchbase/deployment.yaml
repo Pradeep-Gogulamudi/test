@@ -34,6 +34,8 @@ spec:
               value: "default"
             - name: SPRING_CLOUD_CONFIG_URI
               value: "http://content-config-service:8088"
+            - name: KAFKA_PROTOCOL
+              value: "SASL_SSL"
           volumeMounts:
             - name: couchbase-cert-volume
               mountPath: /couchbase

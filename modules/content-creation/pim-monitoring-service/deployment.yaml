@@ -34,5 +34,7 @@ spec:
               value: "Europe/Amsterdam"
             - name: CONFIG_PROFILE
               value: "default"
+            - name: KAFKA_PROTOCOL
+              value: "SASL_SSL"
       nodeSelector:
         node_pool: product-content-default

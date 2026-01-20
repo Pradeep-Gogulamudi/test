@@ -5,6 +5,7 @@ namespace: content-creation
 # - ingress
 resources:
 - ../../../../../modules/content-creation
+- ingress
 - pv
 - secrets
 
