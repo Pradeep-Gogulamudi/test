@@ -73,6 +73,11 @@ spec:
                 secretKeyRef:
                   name: ai-service-eso
                   key: SECURITY_JWT_SIGNING_KEY
+            - name: VIDAXL_AI_AUTHORIZATION_SIGNING_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: ai-report-service-eso
+                  key: SECURITY_JWT_SIGNING_KEY
 
             # CORS
             - name: SECURITY_CORS_ALLOWED_ORIGINS
