@@ -1,0 +1,105 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: not-important
+spec:
+  template:
+    spec:
+      containers:
+        - name: pim-monitoring-service
+          env:
+            # SMTP
+            - name: SMTP_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: pim-monitoring-eso
+                  key: SMTP_USERNAME
+            - name: SMTP_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: pim-monitoring-eso
+                  key: SMTP_PASSWORD
+
+            # MONGODB
+            - name: MONGO_DB_URI
+              valueFrom:
+                secretKeyRef:
+                  name: pim-monitoring-eso
+                  key: MONGO_DB_URI
+            - name: MONGO_DB_NAME
+              valueFrom:
+                secretKeyRef:
+                  name: pim-monitoring-eso
+                  key: MONGO_DB_NAME
+
+            # AZURE STORAGE
+            - name: AZURE_STORAGE_CONTAINER_NAME
+              valueFrom:
+                secretKeyRef:
+                  name: pim-monitoring-eso
+                  key: AZURE_STORAGE_CONTAINER_NAME
+            - name: AZURE_STORAGE_CONTAINER_SALSIFY_SANDBOX_NAME
+              valueFrom:
+                secretKeyRef:
+                  name: pim-monitoring-eso
+                  key: AZURE_STORAGE_CONTAINER_SALSIFY_SANDBOX_NAME
+            - name: AZURE_STORAGE_CONTAINER_SALSIFY_PRODUCTION_NAME
+              valueFrom:
+                secretKeyRef:
+                  name: pim-monitoring-eso
+                  key: AZURE_STORAGE_CONTAINER_SALSIFY_PRODUCTION_NAME
+            - name: AZURE_STORAGE_CONNECTION_URL
+              valueFrom:
+                secretKeyRef:
+                  name: pim-monitoring-eso
+                  key: AZURE_STORAGE_CONNECTION_URL
+            - name: AZURE_STORAGE_SALSIFY_CONTAINER_NAME
+              valueFrom:
+                secretKeyRef:
+                  name: pim-monitoring-eso
+                  key: AZURE_STORAGE_SALSIFY_CONTAINER_NAME
+            - name: AZURE_STORAGE_SALSIFY_CONNECTION_URL
+              valueFrom:
+                secretKeyRef:
+                  name: pim-monitoring-eso
+                  key: AZURE_STORAGE_SALSIFY_CONNECTION_URL
+
+            # KAFKA
+            - name: KAFKA_HOST
+              valueFrom:
+                secretKeyRef:
+                  name: pim-monitoring-eso
+                  key: KAFKA_HOST
+            - name: KAFKA_PORT
+              valueFrom:
+                secretKeyRef:
+                  name: pim-monitoring-eso
+                  key: KAFKA_PORT
+            - name: KAFKA_GROUP
+              valueFrom:
+                secretKeyRef:
+                  name: pim-monitoring-eso
+                  key: KAFKA_GROUP
+            - name: KAFKA_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: pim-monitoring-eso
+                  key: KAFKA_USERNAME
+            - name: KAFKA_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: pim-monitoring-eso
+                  key: KAFKA_PASSWORD
+
+            # CONFIG SERVICE
+            - name: CONFIG_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: content-config-service-eso
+                  key: CONTENT_CONFIG_USERNAME
+            - name: CONFIG_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: content-config-service-eso
+                  key: CONTENT_CONFIG_PASSWORD

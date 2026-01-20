@@ -24,17 +24,41 @@ patches:
   target:
     kind: Deployment
     name: ai-descriptor-service
+# AI Service
+- path: patches/ai-service.yaml
+  target:
+    kind: Deployment
+    name: ai-service
 # Content API Cache Service
 - path: patches/content-api-cache-service.yaml
   target:
     kind: Deployment
     name: content-api-cache-service
+# Content API Gateway Service
+- path: patches/content-api-gateway-service.yaml
+  target:
+    kind: Deployment
+    name: content-api-gateway-service
+# Content API Service
+- path: patches/content-api-service.yaml
+  target:
+    kind: Deployment
+    name: content-api-service
 # Content Config Service
 - path: patches/content-config-service.yaml
   target:
     kind: Deployment
     name: content-config-service
-
+# Content Discovery Service
+- path: patches/content-discovery-service.yaml
+  target:
+    kind: Deployment
+    name: content-discovery-service
+# PIM Monitoring Service
+- path: patches/pim-monitoring.yaml
+  target:
+    kind: Deployment
+    name: pim-monitoring-service
 
 commonLabels:
   domain: content-creation

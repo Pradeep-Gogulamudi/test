@@ -8,10 +8,10 @@ resources:
   - ai-couchbase
   - ai-descriptor-service
   # - ai-reports
-  # - ai-service
+  - ai-service
   - content-api-cache-service
-  # - content-api-gateway-service
-  # - content-api-service
+  - content-api-gateway-service
+  - content-api-service
   - content-config-service
-  # - content-discovery-service
-  # - pim-monitoring-service
+  - content-discovery-service
+  - pim-monitoring-service

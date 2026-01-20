@@ -1,0 +1,37 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: not-important
+spec:
+  template:
+    spec:
+      containers:
+        - name: content-discovery-service
+          env:
+            # CONTENT
+            - name: CONTENT_DISCOVERY_SERVICE_HOST
+              valueFrom:
+                secretKeyRef:
+                  name: content-discovery-eso
+                  key: CONTENT_DISCOVERY_SERVICE_HOST
+            - name: CONTENT_CONFIG_URI
+              valueFrom:
+                secretKeyRef:
+                  name: content-discovery-eso
+                  key: CONTENT_CONFIG_URI
+            - name: CONTENT_CONFIG_PROFILE
+              valueFrom:
+                secretKeyRef:
+                  name: content-discovery-eso
+                  key: CONTENT_CONFIG_PROFILE
+            - name: CONTENT_CONFIG_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: content-discovery-eso
+                  key: CONTENT_CONFIG_USERNAME
+            - name: CONTENT_CONFIG_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: content-discovery-eso
+                  key: CONTENT_CONFIG_PASSWORD
