@@ -37,7 +37,7 @@ spec:
             - name: SPRING_CLOUD_CONFIG_URI
               value: "http://content-config-service:8088"
             - name: SALSIFY_CLIENT_LOGGING
-              value: "true"
+              value: "BODY"
             - name: KAFKA_PROTOCOL
               value: "SASL_SSL"
       nodeSelector:
