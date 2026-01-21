@@ -23,7 +23,7 @@ spec:
               memory: 256Mi
             limits:
               cpu: 500m
-              memory: 512Mi
+              memory: 1Gi
           ports:
             - containerPort: 8097
               name: http
