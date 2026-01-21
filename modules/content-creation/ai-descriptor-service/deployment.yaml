@@ -42,5 +42,11 @@ spec:
               value: "SASL_SSL"
             - name: JAVA_TOOL_OPTIONS
               value: "-Dio.lettuce.core.skipSetClientName=true"
+            - name: SPRING_DATA_REDIS_LETTUCE_CLIENT_NAME
+              value: ""  # Overwrites the default client name 'Lettuce'
+            - name: SPRING_REDIS_CLIENT_NAME
+              value: ""  # Legacy version of the same property
+            - name: SPRING_DATA_REDIS_LETTUCE_POOL_ENABLED
+              value: "false" # Disabling pooling often stops the 'CLIENT' command checks
       nodeSelector:
         node_pool: product-content-default
