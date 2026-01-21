@@ -7,7 +7,7 @@ spec:
   template:
     spec:
       containers:
-        - name: ai-descriptor-service
+        - name: pim-descriptor-service
           env:
             # REDIS
             - name: REDIS_HOST

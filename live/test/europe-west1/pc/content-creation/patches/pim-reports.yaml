@@ -1,12 +1,12 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: ai-reports-service
+  name: not-important
 spec:
   template:
     spec:
       containers:
-        - name: ai-reports
+        - name: pim-reports
           env:
             # MONGODB
             - name: MONGO_DB_URI
