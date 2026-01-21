@@ -14,7 +14,7 @@ spec:
         - name: ipwhitelist
           namespace: default
         - name: ai-service-api-cors
-          namespace: ai-service
+          namespace: content-creation
       services:
         - name: ai-service
           passHostHeader: true
@@ -29,7 +29,7 @@ apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata:
   name: ai-service-ingress-cert
-  namespace: ai-service
+  namespace: content-creation
 spec:
   secretName: ai-service-ingress-cert
   issuerRef:
