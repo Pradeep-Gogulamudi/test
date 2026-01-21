@@ -9,16 +9,7 @@ resources:
 - pv
 - secrets
 
-# Service Account
-# AI Couchbase
-# AI Descriptor Service
-# AI Service
-# Content API Cache Service
-# Content API Gateway Service
-# Content API Service
-# Content Config Service
-# Content Discovery Service
-# PIM Monitoring Service
+
 patches:
 - path: patches/sa-patch.yaml
   target:
@@ -32,6 +23,14 @@ patches:
   target:
     kind: Deployment
     name: ai-descriptor-service
+- path: patches/ai-embedding.yaml
+  target:
+    kind: Deployment
+    name: ai-embedding-service
+- path: patches/ai-reports.yaml
+  target:
+    kind: Deployment
+    name: ai-reports
 - path: patches/ai-service.yaml
   target:
     kind: Deployment
