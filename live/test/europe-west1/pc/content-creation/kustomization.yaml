@@ -70,19 +70,19 @@ commonLabels:
 images:
 - name: ai-couchbase
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/ai-couchbase
-  newTag: test-16795
+  newTag: test-16805
 - name: ai-descriptor-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/ai-descriptor-service
-  newTag: test-16795
+  newTag: test-16805
 - name: ai-embedding-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/ai-embedding-service
-  newTag: test-16795
+  newTag: test-16805
 - name: ai-reports
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/ai-reports
-  newTag: test-16795
+  newTag: test-16805
 - name: ai-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/ai-service
-  newTag: test-16795
+  newTag: test-16805
 - name: content-api-cache-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/content-api-cache-service
   newTag: test-16689
