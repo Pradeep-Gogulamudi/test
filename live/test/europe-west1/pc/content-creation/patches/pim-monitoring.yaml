@@ -100,8 +100,7 @@ spec:
             - name: KAFKA_PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: pim-monitoring-eso
-                  key: KAFKA_PASSWORD
+                  name: sa-key-b64-temp
 
             # CONFIG SERVICE
             - name: CONFIG_USERNAME
