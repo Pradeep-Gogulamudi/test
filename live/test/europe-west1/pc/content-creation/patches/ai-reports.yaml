@@ -13,7 +13,7 @@ spec:
               valueFrom:
                 secretKeyRef:
                   name: ai-reports-service-eso
-                  key: MONGO_DB_URI2
+                  key: MONGO_DB_URI
             - name: MONGO_DB_NAME
               valueFrom:
                 secretKeyRef:
@@ -176,6 +176,17 @@ spec:
                   name: content-config-service-eso
                   key: CONTENT_CONFIG_USERNAME
             - name: CONFIG_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: content-config-service-eso
+                  key: CONTENT_CONFIG_PASSWORD
+
+            - name: SPRING_CLOUD_CONFIG_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: content-config-service-eso
+                  key: CONTENT_CONFIG_USERNAME
+            - name: SPRING_CLOUD_CONFIG_PASSWORD
               valueFrom:
                 secretKeyRef:
                   name: content-config-service-eso
