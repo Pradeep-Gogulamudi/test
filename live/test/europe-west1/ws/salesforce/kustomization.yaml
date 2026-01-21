@@ -23,6 +23,10 @@ patches:
   target:
     kind: Deployment
     name: auctions-service
+- path: patches/webshop-crawler.yaml
+  target:
+    kind: Deployment
+    name: webshop-crawler
 - path: patches/csql-patch.yaml
   target:
     kind: Deployment
