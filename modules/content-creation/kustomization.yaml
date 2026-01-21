@@ -5,11 +5,11 @@ namespace: content-creation
 resources:
   - ns.yaml
   - sa.yaml
-  - ai-couchbase
-  - ai-descriptor-service
-  - ai-embedding-service
-  - ai-reports
-  - ai-service
+  - pim-couchbase
+  - pim-descriptor-service
+  - pim-embedding-service
+  - pim-reports
+  - pim-service
   - content-api-cache-service
   - content-api-gateway-service
   - content-api-service
