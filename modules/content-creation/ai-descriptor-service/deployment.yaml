@@ -40,13 +40,18 @@ spec:
               value: "BODY"
             - name: KAFKA_PROTOCOL
               value: "SASL_SSL"
+
+            # --- REDIS FIX FOR GCP MEMORYSTORE ---
             - name: JAVA_TOOL_OPTIONS
               value: "-Dio.lettuce.core.skipSetClientName=true"
             - name: SPRING_DATA_REDIS_LETTUCE_CLIENT_NAME
-              value: ""  # Overwrites the default client name 'Lettuce'
+              value: ""  # Force empty to avoid SETINFO command
             - name: SPRING_REDIS_CLIENT_NAME
-              value: ""  # Legacy version of the same property
+              value: ""  # Legacy version for older Spring deps
             - name: SPRING_DATA_REDIS_LETTUCE_POOL_ENABLED
-              value: "false" # Disabling pooling often stops the 'CLIENT' command checks
+              value: "false" # Disabling pooling stops extra CLIENT health-checks
+            - name: SPRING_DATA_REDIS_CLIENT_TYPE
+              value: "lettuce" # Ensures we are explicitly configuring the Lettuce driver
+
       nodeSelector:
         node_pool: product-content-default
