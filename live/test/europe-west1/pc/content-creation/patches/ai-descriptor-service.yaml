@@ -122,7 +122,7 @@ spec:
                 secretKeyRef:
                   name: ai-descriptor-eso
                   key: SALSIFY_API_TOKENS
-            - name: SALSIFY_API_ORGID
+            - name: SALSIFY_API_ORG_ID
               valueFrom:
                 secretKeyRef:
                   name: ai-descriptor-eso
