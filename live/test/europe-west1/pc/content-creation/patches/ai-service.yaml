@@ -58,21 +58,21 @@ spec:
                   key: SMTP_PASSWORD
 
             # JWT
-            - name: SECURITY_JWT_TOKEN_SIGNING_KEY
+            - name: JWT_TOKEN_SIGNING_KEY
               valueFrom:
                 secretKeyRef:
                   name: ai-service-eso
-                  key: SECURITY_JWT_TOKEN_SIGNING_KEY
-            - name: SECURITY_JWT_TOKEN_ISSUER
-              valueFrom:
-                secretKeyRef:
-                  name: ai-service-eso
-                  key: SECURITY_JWT_TOKEN_ISSUER
-            - name: SECURITY_JWT_TOKEN_EXPIRATION_TIME
-              valueFrom:
-                secretKeyRef:
-                  name: ai-service-eso
-                  key: SECURITY_JWT_TOKEN_EXPIRATION_TIME
+                  key: JWT_TOKEN_SIGNING_KEY
+            # - name: JWT_TOKEN_ISSUER
+            #   valueFrom:
+            #     secretKeyRef:
+            #       name: ai-service-eso
+            #       key: JWT_TOKEN_ISSUER
+            # - name: JWT_TOKEN_EXPIRATION_TIME
+            #   valueFrom:
+            #     secretKeyRef:
+            #       name: ai-service-eso
+            #       key: JWT_TOKEN_EXPIRATION_TIME
 
             # CORS
             - name: SECURITY_CORS_ALLOWED_ORIGINS
