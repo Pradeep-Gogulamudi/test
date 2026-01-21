@@ -58,11 +58,11 @@ spec:
                   key: SMTP_PASSWORD
 
             # JWT
-            - name: JWT_TOKEN_SIGNING_KEY
+            - name: JWT_SIGNING_KEY
               valueFrom:
                 secretKeyRef:
                   name: ai-service-eso
-                  key: JWT_TOKEN_SIGNING_KEY
+                  key: JWT_SIGNING_KEY
             # - name: JWT_TOKEN_ISSUER
             #   valueFrom:
             #     secretKeyRef:
