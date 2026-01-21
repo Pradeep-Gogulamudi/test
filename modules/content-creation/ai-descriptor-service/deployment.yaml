@@ -40,5 +40,7 @@ spec:
               value: "BODY"
             - name: KAFKA_PROTOCOL
               value: "SASL_SSL"
+            - name: JAVA_TOOL_OPTIONS
+              value: "-Dio.lettuce.core.skipSetClientName=true"
       nodeSelector:
         node_pool: product-content-default
