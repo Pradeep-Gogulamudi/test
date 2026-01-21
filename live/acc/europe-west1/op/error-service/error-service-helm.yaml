@@ -82,7 +82,12 @@ spec:
       initContainers:
         - image: error-service-fpm
           name: error-service-migrations
-          command: ["php", "artisan", "migrate", "--force"]
+          command: 
+            - php
+            - artisan
+            - migrate
+            - --force
+            - --seed
           env:
             - name: LOGFORMAT
               value: "json"
@@ -448,6 +453,7 @@ spec:
     - kind: Rule
       match: Host(`op-services-acc.vidaxl.org`) && PathPrefix(`/error-service`)
       middlewares:
+        - name: error-service-redirect
         - name: error-service-rewrite
         - name: ipwhitelist
           namespace: default
@@ -459,6 +465,18 @@ spec:
     secretName: op-services-cert
     options:
       name: tls13
+---
+# Source: template-service/templates/ingress.yaml
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: error-service-redirect
+  namespace: order-processing
+spec:
+  redirectRegex:
+    permanent: true
+    regex: https://op-services-acc.vidaxl.org/error-service$
+    replacement: https://op-services-acc.vidaxl.org/error-service/
 ---
 # Source: template-service/templates/ingress.yaml
 apiVersion: traefik.io/v1alpha1

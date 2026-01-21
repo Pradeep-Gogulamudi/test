@@ -82,7 +82,12 @@ spec:
       initContainers:
         - image: invoice-service-v2-fpm
           name: invoice-service-v2-migrations
-          command: ["php", "artisan", "migrate", "--force"]
+          command: 
+            - php
+            - artisan
+            - migrate
+            - --force
+            - --seed
           env:
             - name: LOGFORMAT
               value: "json"

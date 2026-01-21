@@ -82,7 +82,12 @@ spec:
       initContainers:
         - image: sap-service-fpm
           name: sap-service-migrations
-          command: ["php", "artisan", "migrate", "--force"]
+          command: 
+            - php
+            - artisan
+            - migrate
+            - --force
+            - --seed
           env:
             - name: LOGFORMAT
               value: "json"

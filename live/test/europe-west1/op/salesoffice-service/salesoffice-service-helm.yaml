@@ -82,7 +82,12 @@ spec:
       initContainers:
         - image: salesoffice-service-fpm
           name: salesoffice-service-migrations
-          command: ["php", "artisan", "migrate"]
+          command: 
+            - php
+            - artisan
+            - migrate
+            - --force
+            - --seed
           env:
             - name: LOGFORMAT
               value: "json"
@@ -160,25 +165,34 @@ metadata:
 spec:
   entryPoints:
     - websecure
-  
   routes:
     - kind: Rule
       match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/salesoffice-service`)
-      
       middlewares:
+        - name: salesoffice-service-redirect
         - name: salesoffice-service-rewrite
         - name: ipwhitelist
           namespace: default
-      
       services:
         - name: salesoffice-service
           passHostHeader: true
           port: 80
-  
   tls:
     secretName: op-services-cert
     options:
       name: tls13
+---
+# Source: template-service/templates/ingress.yaml
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: salesoffice-service-redirect
+  namespace: order-processing
+spec:
+  redirectRegex:
+    permanent: true
+    regex: https://op-services-test.vidaxl.org/salesoffice-service$
+    replacement: https://op-services-test.vidaxl.org/salesoffice-service/
 ---
 # Source: template-service/templates/ingress.yaml
 apiVersion: traefik.io/v1alpha1
