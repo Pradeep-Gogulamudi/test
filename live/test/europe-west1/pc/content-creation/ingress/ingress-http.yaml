@@ -2,7 +2,7 @@
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
-  name: ai-service-http
+  name: pim-service-http
   namespace: content-creation
 spec:
   entryPoints:
@@ -16,6 +16,6 @@ spec:
         - name: ipwhitelist
           namespace: default
       services:
-        - name: ai-service
+        - name: pim-service
           passHostHeader: true
           port: 80

@@ -2,7 +2,7 @@
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
-  name: ai-service-https
+  name: pim-service-https
   namespace: content-creation
 spec:
   entryPoints:
@@ -13,25 +13,25 @@ spec:
       middlewares:
         - name: ipwhitelist
           namespace: default
-        - name: ai-service-api-cors
+        - name: pim-service-api-cors
           namespace: content-creation
       services:
-        - name: ai-service
+        - name: pim-service
           passHostHeader: true
           port: 80
 
   tls:
-    secretName: ai-service-ingress-cert
+    secretName: pim-service-ingress-cert
     options:
-      name: ai-service-tls13
+      name: pim-service-tls13
 ---
 apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata:
-  name: ai-service-ingress-cert
+  name: pim-service-ingress-cert
   namespace: content-creation
 spec:
-  secretName: ai-service-ingress-cert
+  secretName: pim-service-ingress-cert
   issuerRef:
     name: letsencrypt-prod
     kind: ClusterIssuer

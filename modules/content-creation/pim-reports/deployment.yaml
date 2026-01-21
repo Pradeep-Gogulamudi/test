@@ -3,8 +3,8 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   labels: &labels
-    app: ai-descriptor-service
-  name: ai-descriptor-service
+    app: pim-reports
+  name: pim-reports
 spec:
   selector:
     matchLabels: *labels
@@ -14,8 +14,8 @@ spec:
     spec:
       serviceAccountName: content-creation
       containers:
-        - name: ai-descriptor-service
-          image: ai-descriptor-service
+        - name: pim-reports
+          image: pim-reports
           imagePullPolicy: IfNotPresent
           resources:
             requests:
@@ -36,22 +36,12 @@ spec:
               value: "default"
             - name: SPRING_CLOUD_CONFIG_URI
               value: "http://content-config-service:8088"
-            - name: SALSIFY_CLIENT_LOGGING
-              value: "BODY"
-            - name: KAFKA_PROTOCOL
-              value: "SASL_SSL"
-
-            # --- JEDIS CONFIGURATION (GCP COMPATIBLE) ---
-            - name: SPRING_DATA_REDIS_CLIENT_TYPE
-              value: "jedis"
-            - name: SPRING_REDIS_CLIENT_TYPE
-              value: "jedis"
-
-            # Jedis Pool settings for better performance
-            - name: SPRING_DATA_REDIS_JEDIS_POOL_MAX_ACTIVE
-              value: "20"
-            - name: SPRING_DATA_REDIS_JEDIS_POOL_MAX_IDLE
-              value: "10"
-
+          volumeMounts:
+            - name: pim-reports-data-files
+              mountPath: /app/data/files
+      volumes:
+        - name: pim-reports-data-files
+          persistentVolumeClaim:
+            claimName: pim-reports-data-files-pvc
       nodeSelector:
         node_pool: product-content-default

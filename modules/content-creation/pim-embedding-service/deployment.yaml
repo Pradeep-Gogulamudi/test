@@ -3,8 +3,8 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   labels: &labels
-    app: ai-couchbase
-  name: ai-couchbase
+    app: pim-embedding-service
+  name: pim-embedding-service
 spec:
   selector:
     matchLabels: *labels
@@ -14,8 +14,8 @@ spec:
     spec:
       serviceAccountName: content-creation
       containers:
-        - name: ai-couchbase
-          image: ai-couchbase
+        - name: pim-embedding-service
+          image: pim-embedding-service
           imagePullPolicy: IfNotPresent
           resources:
             requests:
@@ -25,8 +25,10 @@ spec:
               cpu: 500m
               memory: 512Mi
           ports:
-            - containerPort: 8003
+            - containerPort: 8099
               name: http
+            - containerPort: 6000
+              name: jmx
           env:
             - name: TZ
               value: "Europe/Amsterdam"
@@ -36,17 +38,5 @@ spec:
               value: "http://content-config-service:8088"
             - name: KAFKA_PROTOCOL
               value: "SASL_SSL"
-          volumeMounts:
-            - name: couchbase-cert-volume
-              mountPath: /couchbase
-
-      volumes:
-        - name: couchbase-cert-volume
-          secret:
-            secretName: ai-couchbase-eso
-            items:
-              - key: couchbase-root-cert
-                path: product-content-cms-test-root-certificate.txt # This should not be needed in the future.
-
       nodeSelector:
         node_pool: product-content-default

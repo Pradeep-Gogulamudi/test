@@ -4,4 +4,4 @@ kind: Kustomization
 namespace: content-creation
 
 resources:
-- ai-reports-pvc.yaml
+- pim-reports-pvc.yaml

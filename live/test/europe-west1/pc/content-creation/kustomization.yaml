@@ -15,26 +15,26 @@ patches:
   target:
     kind: ServiceAccount
     name: content-creation
-- path: patches/ai-couchbase.yaml
+- path: patches/pim-couchbase.yaml
   target:
     kind: Deployment
-    name: ai-couchbase
-- path: patches/ai-descriptor-service.yaml
+    name: pim-couchbase
+- path: patches/pim-descriptor-service.yaml
   target:
     kind: Deployment
-    name: ai-descriptor-service
-- path: patches/ai-embedding.yaml
+    name: pim-descriptor-service
+- path: patches/pim-embedding.yaml
   target:
     kind: Deployment
-    name: ai-embedding-service
-- path: patches/ai-reports.yaml
+    name: pim-embedding-service
+- path: patches/pim-reports.yaml
   target:
     kind: Deployment
-    name: ai-reports
-- path: patches/ai-service.yaml
+    name: pim-reports
+- path: patches/pim-service.yaml
   target:
     kind: Deployment
-    name: ai-service
+    name: pim-service
 - path: patches/content-api-cache-service.yaml
   target:
     kind: Deployment
@@ -67,20 +67,20 @@ commonLabels:
   region: europe-west1
 
 images:
-- name: ai-couchbase
-  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/ai-couchbase
+- name: pim-couchbase
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/pim-couchbase
   newTag: test-16805
-- name: ai-descriptor-service
-  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/ai-descriptor-service
+- name: pim-descriptor-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/pim-descriptor-service
   newTag: test-16826
-- name: ai-embedding-service
-  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/ai-embedding-service
+- name: pim-embedding-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/pim-embedding-service
   newTag: test-16805
-- name: ai-reports
-  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/ai-reports
+- name: pim-reports
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/pim-reports
   newTag: test-16805
-- name: ai-service
-  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/ai-service
+- name: pim-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/pim-service
   newTag: test-16805
 - name: content-api-cache-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/content-api-cache-service

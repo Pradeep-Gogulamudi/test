@@ -1,7 +1,7 @@
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: ai-reports-data-files-pvc
+  name: pim-reports-data-files-pvc
 spec:
   accessModes:
     - ReadWriteOnce

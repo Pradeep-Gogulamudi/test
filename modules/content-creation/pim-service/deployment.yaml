@@ -3,8 +3,8 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   labels: &labels
-    app: ai-service
-  name: ai-service
+    app: pim-service
+  name: pim-service
 spec:
   selector:
     matchLabels: *labels
@@ -14,8 +14,8 @@ spec:
     spec:
       serviceAccountName: content-creation
       containers:
-        - name: ai-service
-          image: ai-service
+        - name: pim-service
+          image: pim-service
           imagePullPolicy: IfNotPresent
           resources:
             requests:
