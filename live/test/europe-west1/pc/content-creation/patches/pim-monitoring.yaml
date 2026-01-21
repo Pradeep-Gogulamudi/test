@@ -33,6 +33,17 @@ spec:
                   name: pim-monitoring-eso
                   key: MONGO_DB_NAME
 
+            - name: SPRING_DATA_MONGODB_URI
+              valueFrom:
+                secretKeyRef:
+                  name: pim-monitoring-eso
+                  key: MONGO_DB_URI
+            - name: SPRING_DATA_MONGODB_DATABASE
+              valueFrom:
+                secretKeyRef:
+                  name: pim-monitoring-eso
+                  key: MONGO_DB_NAME
+
             # AZURE STORAGE
             - name: AZURE_STORAGE_CONTAINER_NAME
               valueFrom:
@@ -103,3 +114,20 @@ spec:
                 secretKeyRef:
                   name: content-config-service-eso
                   key: CONTENT_CONFIG_PASSWORD
+
+            # EMAIL MAPPING
+            - name: VIDAXL_MAIL_FROM
+              valueFrom:
+                secretKeyRef:
+                  name: pim-monitoring-eso
+                  key: SMTP_USERNAME
+            - name: SPRING_MAIL_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: pim-monitoring-eso
+                  key: SMTP_USERNAME
+            - name: SPRING_MAIL_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: pim-monitoring-eso
+                  key: SMTP_PASSWORD
