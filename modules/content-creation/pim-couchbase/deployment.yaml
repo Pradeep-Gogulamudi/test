@@ -43,7 +43,7 @@ spec:
       volumes:
         - name: couchbase-cert-volume
           secret:
-            secretName: ai-couchbase-eso
+            secretName: pim-couchbase-eso
             items:
               - key: couchbase-root-cert
                 path: product-content-cms-test-root-certificate.txt # This should not be needed in the future.
