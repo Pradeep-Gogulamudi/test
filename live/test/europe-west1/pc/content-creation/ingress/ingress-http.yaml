@@ -19,3 +19,14 @@ spec:
         - name: pim-service
           passHostHeader: true
           port: 80
+    - kind: Rule
+      match: Host(`pim-content-test.vidaxl.org`)
+      middlewares:
+        - name: https-only
+          namespace: default
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: pim-api-gateway-service
+          passHostHeader: true
+          port: 80

@@ -19,6 +19,17 @@ spec:
         - name: pim-service
           passHostHeader: true
           port: 80
+    - kind: Rule
+      match: Host(`pim-content-test.vidaxl.org`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+        - name: pim-service-api-cors
+          namespace: content-creation
+      services:
+        - name: pim-api-gateway-service
+          passHostHeader: true
+          port: 80
 
   tls:
     secretName: pim-service-ingress-cert
@@ -38,6 +49,7 @@ spec:
   commonName: pim-test.vidaxl.org
   dnsNames:
     - pim-test.vidaxl.org
+    - pim-content-test.vidaxl.org
   privateKey:
     rotationPolicy: Never
   revisionHistoryLimit: 3
