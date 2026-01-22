@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    domain: order-processing
+    app: esb2-gui
+  name: esb2-gui
+  namespace: order-processing
+spec:
+  type: NodePort
+  ports:
+  - name: esb2-gui
+    port: 80
+    targetPort: 80
+  selector:
+    domain: order-processing
+    app: esb2-gui

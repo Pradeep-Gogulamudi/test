@@ -1,0 +1,81 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: esb2-gui
+  namespace: order-processing
+  labels: &Labels
+    app: esb2-gui
+    domain: order-processing
+    tags.datadoghq.com/service: "esb2-gui"
+spec:
+  replicas: 1
+  selector:
+    matchLabels: *Labels
+  template:
+    metadata:
+      labels: *Labels
+    spec:
+      serviceAccountName: order-processing
+      containers:
+        - name: esb2-gui
+          command: ["apachectl","-DFOREGROUND"]
+          envFrom:
+          - configMapRef:
+              name: esb2-gui-cm
+          env:
+            - name: LOGFILE
+              value: php://stdout
+          image: esb-gui
+          livenessProbe:
+            exec:
+              command:
+                - echo
+                - test
+            initialDelaySeconds: 30
+            periodSeconds: 30
+            timeoutSeconds: 5
+          ports:
+            - containerPort: 80
+          readinessProbe:
+            exec:
+              command:
+                - echo
+                - test
+            initialDelaySeconds: 15
+            periodSeconds: 30
+            timeoutSeconds: 5
+          resources:
+            requests:
+              cpu: 150m
+              memory: 256Mi
+          volumeMounts:
+            - name: server-ca
+              mountPath: /certs/server-ca.pem
+              subPath: server-ca.pem
+            - name: client-cert
+              mountPath: /certs/client-cert.pem
+              subPath: client-cert.pem
+            - name: client-key
+              mountPath: /certs/client-key.pem
+              subPath: client-key.pem
+      volumes:
+        - name: server-ca
+          secret:
+            secretName: cancellation-service
+            items:
+              - key: server-ca.pem
+                path: server-ca.pem
+        - name: client-cert
+          secret:
+            secretName: cancellation-service
+            items:
+              - key: client-cert.pem
+                path: client-cert.pem
+        - name: client-key
+          secret:
+            secretName: cancellation-service
+            items:
+              - key: client-key.pem
+                path: client-key.pem
+      nodeSelector:
+        node_pool: esb
