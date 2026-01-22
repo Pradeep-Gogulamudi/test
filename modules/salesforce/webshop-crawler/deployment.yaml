@@ -1,0 +1,69 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: webshop-crawler
+  namespace: salesforce
+  labels: &Labels
+    app: webshop-crawler
+    domain: salesforce
+spec:
+  replicas: 1
+  selector:
+    matchLabels: *Labels
+  template:
+    metadata:
+      labels: *Labels
+    spec:
+      # Workload Identity service account
+      serviceAccountName: web-crawler-sa
+
+      containers:
+        - name: webshop-crawler
+          image: europe-west1-docker.pkg.dev/vdxl-test-shared-ws-01/webshop-crawler/webshop-crawler:latest
+          imagePullPolicy: Always
+
+          ports:
+            - containerPort: 8080
+
+          resources:
+            requests:
+              memory: "1Gi"
+              cpu: "1000m"
+            limits:
+              memory: "2Gi"
+              cpu: "2000m"
+
+          env:
+            - name: GCS_KEY_FILE_PATH
+              value: /secrets/gcs-key.json
+            - name: GCS_BUCKET_NAME
+              value: webshop-crawler
+            - name: API_KEY
+              value: zKUM4E2rsoobrmX2qUjOnVT1MWJC2AdHT4sTARePJeSb8eImH8K
+            - name: MAX_PRODUCT_COUNT
+              value: "10000"
+            - name: MIN_PRODUCT_COUNT
+              value: "1"
+            - name: MAX_BATCH_SIZE
+              value: "500"
+            - name: MIN_BATCH_SIZE
+              value: "20"
+
+          volumeMounts:
+            - name: gcs-key
+              mountPath: /secrets
+              readOnly: true
+
+      volumes:
+        - name: gcs-key
+          secret:
+            secretName: gcs-key
+
+      nodeSelector:
+        domain: salesforce
+
+      tolerations:
+        - key: "salesforce"
+          operator: "Equal"
+          value: "true"
+          effect: "NoSchedule"
