@@ -13,89 +13,89 @@ spec:
             - name: COUCHBASE_CONNECTION_STRING
               valueFrom:
                 secretKeyRef:
-                  name: ai-couchbase-eso
+                  name: pim-couchbase-eso
                   key: COUCHBASE_CONNECTION_STRING
             - name: COUCHBASE_USERNAME
               valueFrom:
                 secretKeyRef:
-                  name: ai-couchbase-eso
+                  name: pim-couchbase-eso
                   key: COUCHBASE_USERNAME
             - name: COUCHBASE_PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: ai-couchbase-eso
+                  name: pim-couchbase-eso
                   key: COUCHBASE_PASSWORD
             - name: COUCHBASE_BUCKETNAME
               valueFrom:
                 secretKeyRef:
-                  name: ai-couchbase-eso
+                  name: pim-couchbase-eso
                   key: COUCHBASE_BUCKETNAME
 
           # REDIS
             - name: REDIS_HOST
               valueFrom:
                 secretKeyRef:
-                  name: ai-couchbase-eso
+                  name: pim-couchbase-eso
                   key: REDIS_HOST
             - name: REDIS_PORT
               valueFrom:
                 secretKeyRef:
-                  name: ai-couchbase-eso
+                  name: pim-couchbase-eso
                   key: REDIS_PORT
             - name: REDIS_USERNAME
               valueFrom:
                 secretKeyRef:
-                  name: ai-couchbase-eso
+                  name: pim-couchbase-eso
                   key: REDIS_USERNAME
             - name: REDIS_PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: ai-couchbase-eso
+                  name: pim-couchbase-eso
                   key: REDIS_PASSWORD
 
           # KAFKA
             - name: KAFKA_HOST
               valueFrom:
                 secretKeyRef:
-                  name: ai-couchbase-eso
+                  name: pim-couchbase-eso
                   key: KAFKA_HOST
             - name: KAFKA_PORT
               valueFrom:
                 secretKeyRef:
-                  name: ai-couchbase-eso
+                  name: pim-couchbase-eso
                   key: KAFKA_PORT
             - name: KAFKA_USERNAME
               valueFrom:
                 secretKeyRef:
-                  name: ai-couchbase-eso
+                  name: pim-couchbase-eso
                   key: KAFKA_USERNAME
             - name: KAFKA_PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: ai-couchbase-eso
+                  name: pim-couchbase-eso
                   key: KAFKA_PASSWORD
             - name: KAFKA_GROUP
               valueFrom:
                 secretKeyRef:
-                  name: ai-couchbase-eso
+                  name: pim-couchbase-eso
                   key: KAFKA_GROUP
           # JWT
             - name: JWT_SIGNING_KEY
               valueFrom:
                 secretKeyRef:
-                  name: ai-couchbase-eso
+                  name: pim-couchbase-eso
                   key: JWT_SIGNING_KEY
           # SALSIFY
             - name: SALSIFY_API_TOKENS
               valueFrom:
                 secretKeyRef:
-                  name: ai-couchbase-eso
+                  name: pim-couchbase-eso
                   key: SALSIFY_API_TOKENS
           # CORS
             - name: SECURITY_CORS_ALLOWED_ORIGINS
               valueFrom:
                 secretKeyRef:
-                  name: ai-couchbase-eso
+                  name: pim-couchbase-eso
                   key: SECURITY_CORS_ALLOWED_ORIGINS
 
           # CONFIG SERVICE

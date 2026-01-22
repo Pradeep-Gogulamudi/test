@@ -11,279 +11,277 @@ spec:
           env:
             # MONGODB
             - name: MONGO_DB_URI
-            # - name: SPRING_DATA_MONGODB_URI
               valueFrom:
                 secretKeyRef:
-                  name: ai-service-eso
+                  name: pim-service-eso
                   key: MONGO_DB_URI
             - name: MONGO_DB_NAME
-            # - name: SPRING_DATA_MONGODB_DATABASE
               valueFrom:
                 secretKeyRef:
-                  name: ai-service-eso
+                  name: pim-service-eso
                   key: MONGO_DB_NAME
 
             # REDIS
             - name: REDIS_HOST
               valueFrom:
                 secretKeyRef:
-                  name: ai-service-eso
+                  name: pim-service-eso
                   key: REDIS_HOST
             - name: REDIS_PORT
               valueFrom:
                 secretKeyRef:
-                  name: ai-service-eso
+                  name: pim-service-eso
                   key: REDIS_PORT
             - name: REDIS_USERNAME
               valueFrom:
                 secretKeyRef:
-                  name: ai-service-eso
+                  name: pim-service-eso
                   key: REDIS_USERNAME
             - name: REDIS_PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: ai-service-eso
+                  name: pim-service-eso
                   key: REDIS_PASSWORD
 
             # SMTP
             - name: SMTP_USERNAME
               valueFrom:
                 secretKeyRef:
-                  name: ai-service-eso
+                  name: pim-service-eso
                   key: SMTP_USERNAME
             - name: SMTP_PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: ai-service-eso
+                  name: pim-service-eso
                   key: SMTP_PASSWORD
 
             # JWT
             - name: JWT_SIGNING_KEY
               valueFrom:
                 secretKeyRef:
-                  name: ai-service-eso
+                  name: pim-service-eso
                   key: JWT_SIGNING_KEY
             # - name: JWT_TOKEN_ISSUER
             #   valueFrom:
             #     secretKeyRef:
-            #       name: ai-service-eso
+            #       name: pim-service-eso
             #       key: JWT_TOKEN_ISSUER
             # - name: JWT_TOKEN_EXPIRATION_TIME
             #   valueFrom:
             #     secretKeyRef:
-            #       name: ai-service-eso
+            #       name: pim-service-eso
             #       key: JWT_TOKEN_EXPIRATION_TIME
 
             # CORS
             - name: SECURITY_CORS_ALLOWED_ORIGINS
               valueFrom:
                 secretKeyRef:
-                  name: ai-service-eso
+                  name: pim-service-eso
                   key: SECURITY_CORS_ALLOWED_ORIGINS
 
             # OPENAI
             - name: OPEN_AI_API_TOKEN
               valueFrom:
                 secretKeyRef:
-                  name: ai-service-eso
+                  name: pim-service-eso
                   key: OPEN_AI_API_TOKEN
             - name: OPEN_AI_API_ASSISTANT_DESCRIPTOR_ID
               valueFrom:
                 secretKeyRef:
-                  name: ai-service-eso
+                  name: pim-service-eso
                   key: OPEN_AI_API_ASSISTANT_DESCRIPTOR_ID
 
             # SALSIFY
             - name: SALSIFY_API_TOKEN
               valueFrom:
                 secretKeyRef:
-                  name: ai-service-eso
+                  name: pim-service-eso
                   key: SALSIFY_API_TOKEN
             - name: SALSIFY_API_LOGGING_ENABLED
               valueFrom:
                 secretKeyRef:
-                  name: ai-service-eso
+                  name: pim-service-eso
                   key: SALSIFY_API_LOGGING_ENABLED
             - name: SALSIFY_API_ORG_ID
               valueFrom:
                 secretKeyRef:
-                  name: ai-service-eso
+                  name: pim-service-eso
                   key: SALSIFY_API_ORG_ID
             - name: SALSIFY_API_TOKENS
               valueFrom:
                 secretKeyRef:
-                  name: ai-service-eso
+                  name: pim-service-eso
                   key: SALSIFY_API_TOKENS
             - name: SALSIFY_SANDBOX_API_ORG_ID
               valueFrom:
                 secretKeyRef:
-                  name: ai-service-eso
+                  name: pim-service-eso
                   key: SALSIFY_SANDBOX_API_ORG_ID
 
             # BLOB NOTIFICATION
             - name: BLOB_NOTIFICATION_AUTH_CODE
               valueFrom:
                 secretKeyRef:
-                  name: ai-service-eso
+                  name: pim-service-eso
                   key: BLOB_NOTIFICATION_AUTH_CODE
 
             # KAFKA
             - name: KAFKA_HOST
               valueFrom:
                 secretKeyRef:
-                  name: ai-service-eso
+                  name: pim-service-eso
                   key: KAFKA_HOST
             - name: KAFKA_PORT
               valueFrom:
                 secretKeyRef:
-                  name: ai-service-eso
+                  name: pim-service-eso
                   key: KAFKA_PORT
             - name: KAFKA_GROUP
               valueFrom:
                 secretKeyRef:
-                  name: ai-service-eso
+                  name: pim-service-eso
                   key: KAFKA_GROUP
             - name: KAFKA_USERNAME
               valueFrom:
                 secretKeyRef:
-                  name: ai-service-eso
+                  name: pim-service-eso
                   key: KAFKA_USERNAME
             - name: KAFKA_PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: ai-service-eso
+                  name: pim-service-eso
                   key: KAFKA_PASSWORD
 
             # FTP PIM
             - name: FTP_PIM_HOST
               valueFrom:
                 secretKeyRef:
-                  name: ai-service-eso
+                  name: pim-service-eso
                   key: FTP_PIM_HOST
             - name: FTP_PIM_PORT
               valueFrom:
                 secretKeyRef:
-                  name: ai-service-eso
+                  name: pim-service-eso
                   key: FTP_PIM_PORT
             - name: FTP_PIM_USERNAME
               valueFrom:
                 secretKeyRef:
-                  name: ai-service-eso
+                  name: pim-service-eso
                   key: FTP_PIM_USERNAME
             - name: FTP_PIM_PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: ai-service-eso
+                  name: pim-service-eso
                   key: FTP_PIM_PASSWORD
             - name: FTP_PIM_KEY
               valueFrom:
                 secretKeyRef:
-                  name: ai-service-eso
+                  name: pim-service-eso
                   key: FTP_PIM_KEY
             - name: FTP_PIM_GPSR_DIRECTORY
               valueFrom:
                 secretKeyRef:
-                  name: ai-service-eso
+                  name: pim-service-eso
                   key: FTP_PIM_GPSR_DIRECTORY
             - name: FTP_PIM_SERVER_URL
               valueFrom:
                 secretKeyRef:
-                  name: ai-service-eso
+                  name: pim-service-eso
                   key: FTP_PIM_SERVER_URL
 
             # AZURE STORAGE
             - name: AZURE_STORAGE_CONTAINER_NAME
               valueFrom:
                 secretKeyRef:
-                  name: ai-service-eso
+                  name: pim-service-eso
                   key: AZURE_STORAGE_CONTAINER_NAME
             - name: AZURE_STORAGE_CONTAINER_SALSIFY_SANDBOX_NAME
               valueFrom:
                 secretKeyRef:
-                  name: ai-service-eso
+                  name: pim-service-eso
                   key: AZURE_STORAGE_CONTAINER_SALSIFY_SANDBOX_NAME
             - name: AZURE_STORAGE_CONTAINER_SALSIFY_PRODUCTION_NAME
               valueFrom:
                 secretKeyRef:
-                  name: ai-service-eso
+                  name: pim-service-eso
                   key: AZURE_STORAGE_CONTAINER_SALSIFY_PRODUCTION_NAME
             - name: AZURE_STORAGE_CONNECTION_URL
               valueFrom:
                 secretKeyRef:
-                  name: ai-service-eso
+                  name: pim-service-eso
                   key: AZURE_STORAGE_CONNECTION_URL
             - name: AZURE_STORAGE_SALSIFY_CONTAINER_NAME
               valueFrom:
                 secretKeyRef:
-                  name: ai-service-eso
+                  name: pim-service-eso
                   key: AZURE_STORAGE_SALSIFY_CONTAINER_NAME
             - name: AZURE_STORAGE_SALSIFY_CONNECTION_URL
               valueFrom:
                 secretKeyRef:
-                  name: ai-service-eso
+                  name: pim-service-eso
                   key: AZURE_STORAGE_SALSIFY_CONNECTION_URL
 
             # CLOUDINARY
             - name: CLOUDINARY_CLOUD_NAME
               valueFrom:
                 secretKeyRef:
-                  name: ai-service-eso
+                  name: pim-service-eso
                   key: CLOUDINARY_CLOUD_NAME
             - name: CLOUDINARY_API_KEY
               valueFrom:
                 secretKeyRef:
-                  name: ai-service-eso
+                  name: pim-service-eso
                   key: CLOUDINARY_API_KEY
             - name: CLOUDINARY_API_SECRET
               valueFrom:
                 secretKeyRef:
-                  name: ai-service-eso
+                  name: pim-service-eso
                   key: CLOUDINARY_API_SECRET
             - name: CLOUDINARY_ENV
               valueFrom:
                 secretKeyRef:
-                  name: ai-service-eso
+                  name: pim-service-eso
                   key: CLOUDINARY_ENV
 
             # CLOUDFLARE
             - name: CLOUDFLARE_ZONE_ID
               valueFrom:
                 secretKeyRef:
-                  name: ai-service-eso
+                  name: pim-service-eso
                   key: CLOUDFLARE_ZONE_ID
             - name: CLOUDFLARE_API_TOKEN
               valueFrom:
                 secretKeyRef:
-                  name: ai-service-eso
+                  name: pim-service-eso
                   key: CLOUDFLARE_API_TOKEN
 
             # GCP REPORTING
             - name: GCP_REPORT_PROJECT_ID
               valueFrom:
                 secretKeyRef:
-                  name: ai-service-eso
+                  name: pim-service-eso
                   key: GCP_REPORT_PROJECT_ID
             - name: GCP_REPORT_BUCKET_ID
               valueFrom:
                 secretKeyRef:
-                  name: ai-service-eso
+                  name: pim-service-eso
                   key: GCP_REPORT_BUCKET_ID
             - name: GCP_REPORT_DIRECTORY_NAME
               valueFrom:
                 secretKeyRef:
-                  name: ai-service-eso
+                  name: pim-service-eso
                   key: GCP_REPORT_DIRECTORY_NAME
             - name: GCP_REPORT_CONFIG_FILE_STRING
               valueFrom:
                 secretKeyRef:
-                  name: ai-service-eso
+                  name: pim-service-eso
                   key: GCP_REPORT_CONFIG_FILE_STRING
 
             # ELASTICSEARCH
             - name: ELASTICSEARCH_SERVICE_HOST
               valueFrom:
                 secretKeyRef:
-                  name: ai-service-eso
+                  name: pim-service-eso
                   key: ELASTICSEARCH_SERVICE_HOST
 
             # CONFIG SERVICE
