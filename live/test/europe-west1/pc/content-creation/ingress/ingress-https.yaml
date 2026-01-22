@@ -27,7 +27,7 @@ spec:
         - name: pim-service-api-cors
           namespace: content-creation
       services:
-        - name: pim-api-gateway-service
+        - name: content-api-gateway-service
           passHostHeader: true
           port: 80
 

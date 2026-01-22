@@ -27,6 +27,6 @@ spec:
         - name: ipwhitelist
           namespace: default
       services:
-        - name: pim-api-gateway-service
+        - name: content-api-gateway-service
           passHostHeader: true
           port: 80
