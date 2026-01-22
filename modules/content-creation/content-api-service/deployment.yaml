@@ -35,4 +35,4 @@ spec:
             - name: CONFIG_PROFILE
               value: "default"
       nodeSelector:
-        node_pool: product-content-default #TBD
+        node_pool: product-content-default

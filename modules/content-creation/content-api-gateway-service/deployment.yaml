@@ -32,5 +32,9 @@ spec:
           env:
             - name: TZ
               value: "Europe/Amsterdam"
+            - name: MANAGEMENT_HEALTH_EUREKA_ENABLED
+              value: "false"
+            - name : MANAGEMENT_ENDPOINT_HEALTH_SHOW_DETAILS
+              value : "always"
       nodeSelector:
-        node_pool: product-content-default #TBD
+        node_pool: product-content-default
