@@ -236,7 +236,7 @@ spec:
             - php
             - artisan
             - queue:work
-            - --queue=subenv2_aftership_store_queue
+            - --queue=aftership_store_queue
             - --tries=3
             - --backoff=5
           env:
