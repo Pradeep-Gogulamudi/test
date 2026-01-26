@@ -17,6 +17,10 @@ patches:
   target:
     kind: Deployment
     name: hub-api-service
+- path: patches/hub-api-service-hpa.yaml
+  target:
+    kind: HorizontalPodAutoscaler
+    name: hub-api-service
 # - path: patches/mongodb-service.yaml
 #   target:
 #     kind: StatefulSet
