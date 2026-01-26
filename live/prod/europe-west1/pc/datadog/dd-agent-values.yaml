@@ -828,8 +828,8 @@ datadog:
   # datadog.containerExclude -- Exclude containers from Agent Autodiscovery, as a space-separated list
 
   ## ref: https://docs.datadoghq.com/agent/guide/autodiscovery-management/?tab=containerizedagent#exclude-containers
-  containerExclude: "image:.*" # Exclude all images by default. Images that are needed can be added in containerInclude
-
+  #containerExclude: "image:.*" # Exclude all images by default. Images that are needed can be added in containerInclude
+  containerExclude:
   # datadog.containerInclude -- Include containers in Agent Autodiscovery, as a space-separated list.
   # If a container matches an include rule, it’s always included in Autodiscovery
 
