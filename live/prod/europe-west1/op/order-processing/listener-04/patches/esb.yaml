@@ -23,6 +23,13 @@ spec:
           volumeMounts:
             - mountPath: /var/www/data/log
               name: varwwwdatalog
+          resources:
+            requests:
+              cpu: 150m
+              memory: 256Mi
+            limits:
+              cpu: 2
+              memory: 4Gi
         - name: fluentbit
           env:
             - name: SERVICE
