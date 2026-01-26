@@ -15,10 +15,10 @@ patches:
       kind: ServiceAccount
       name: external-secrets
 
-  - patch: |-
-      - op: add
-        path: /metadata/annotations/iam.gke.io~1gcp-service-account
-        value: external-secrets-europe-west1@vdxl-test-content-creation-01.iam.gserviceaccount.com
-    target:
-      kind: ServiceAccount
-      name: external-secrets
+  # - patch: |-
+  #     - op: add
+  #       path: /metadata/annotations/iam.gke.io~1gcp-service-account
+  #       value: external-secrets-europe-west1@vdxl-test-content-creation-01.iam.gserviceaccount.com
+  #   target:
+  #     kind: ServiceAccount
+  #     name: external-secrets
