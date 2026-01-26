@@ -472,7 +472,7 @@ datadog:
       enabled: true
 
       # datadog.apm.instrumentation.enabledNamespaces -- Enable injecting the Datadog APM libraries into pods in specific namespaces (beta).
-      enabledNamespaces: []
+      enabledNamespaces: ["ai-hub"]
 
       # datadog.apm.instrumentation.disabledNamespaces -- Disable injecting the Datadog APM libraries into pods in specific namespaces (beta).
       disabledNamespaces: []
