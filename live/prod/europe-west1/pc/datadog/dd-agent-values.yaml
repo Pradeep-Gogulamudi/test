@@ -469,7 +469,7 @@ datadog:
     # This feature is in beta. It requires Cluster Agent 7.49+.
     instrumentation:
       # datadog.apm.instrumentation.enabled -- Enable injecting the Datadog APM libraries into all pods in the cluster (beta).
-      enabled: true
+      enabled: false
 
       # datadog.apm.instrumentation.enabledNamespaces -- Enable injecting the Datadog APM libraries into pods in specific namespaces (beta).
       enabledNamespaces: ["ai-hub"]

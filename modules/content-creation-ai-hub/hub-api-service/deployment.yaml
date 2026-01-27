@@ -14,6 +14,7 @@ spec:
       annotations:
         # This forces Datadog to ONLY pull/install the Java library
         admission.datadoghq.com/java-lib.version: "v1"
+        admission.datadoghq.com/java-lib.enabled: "true"
     spec:
       containers:
         - name: hub-api-service
