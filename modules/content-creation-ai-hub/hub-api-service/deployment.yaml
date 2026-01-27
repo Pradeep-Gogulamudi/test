@@ -11,6 +11,9 @@ spec:
   template:
     metadata:
       labels: *labels
+      annotations:
+        # This forces Datadog to ONLY pull/install the Java library
+        admission.datadoghq.com/java-lib.version: "v1"
     spec:
       containers:
         - name: hub-api-service
