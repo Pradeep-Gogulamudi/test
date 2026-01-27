@@ -20,7 +20,20 @@ spec:
           passHostHeader: true
           port: 80
     - kind: Rule
-      match: Host(`pim-content-test.vidaxl.org`)
+      match: Host(`pim-content-test.vidaxl.org`) && PathPrefix(`/content`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+        - name: pim-service-api-cors
+          namespace: content-creation
+        - name: content-api-gateway-service-rewrite
+          namespace: content-creation
+      services:
+        - name: content-api-gateway-service
+          passHostHeader: true
+          port: 80
+    - kind: Rule
+      match: Host(`pim-content-test.vidaxl.org`) && PathPrefix(`/actuator`)
       middlewares:
         - name: ipwhitelist
           namespace: default
