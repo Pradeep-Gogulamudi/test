@@ -1,7 +1,7 @@
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: cs-perf-config
+  name: cs-performance-automation-trigger-config
   namespace: customer-svc
 data:
   PERF_TEST_URL: "http://cs-performance-automation/run"
