@@ -31,3 +31,12 @@ spec:
       - "*"
     accessControlMaxAge: 100
     addVaryHeader: true
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: content-api-gateway-service-rewrite
+spec:
+  replacePathRegex:
+    regex: ^/content/(.*)
+    replacement: /$1
