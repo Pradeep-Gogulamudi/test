@@ -39,8 +39,6 @@ spec:
           namespace: default
         - name: pim-service-api-cors
           namespace: content-creation
-        - name: content-api-gateway-service-rewrite
-          namespace: content-creation
       services:
         - name: content-api-gateway-service
           passHostHeader: true

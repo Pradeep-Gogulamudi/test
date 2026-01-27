@@ -40,8 +40,6 @@ spec:
           namespace: default
         - name: ipwhitelist
           namespace: default
-        - name: content-api-gateway-service-rewrite
-          namespace: content-creation
       services:
         - name: content-api-gateway-service
           passHostHeader: true
