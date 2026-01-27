@@ -36,7 +36,7 @@ spec:
               value: "false"
             - name : MANAGEMENT_ENDPOINT_HEALTH_SHOW_DETAILS
               value : "always"
-            - name: "SPRING_CLOUD_GATEWAY_ROUTES_0_FILTERS_0"
-              value: "StripPrefix=1"
+            # - name: "SPRING_CLOUD_GATEWAY_ROUTES_0_FILTERS_0"
+            #   value: "StripPrefix=1"
       nodeSelector:
         node_pool: product-content-default
