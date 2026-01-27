@@ -1,0 +1,36 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: cs-performance-automation-trigger
+  namespace: customer-svc
+spec:
+  schedule: "0 21 * * *"  # daily at 02:00 UTC
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: Never
+          dnsPolicy: ClusterFirst
+          nodeSelector:
+            domain: customer-svc
+          tolerations:
+            - key: customer-svc
+              operator: Exists
+              effect: NoSchedule
+            - key: databases
+              operator: Exists
+              effect: NoSchedule
+          serviceAccountName: customer-svc
+          containers:
+            - name: cs-performance-automation-trigger
+              image: curlimages/curl:8.6.0
+              env:
+                - name: PERF_TEST_URL
+                  valueFrom:
+                    configMapKeyRef:
+                      name: cs-performance-automation-trigger-config
+                      key: PERF_TEST_URL
+              args:
+                - -X
+                - GET
+                - "$(PERF_TEST_URL)"
