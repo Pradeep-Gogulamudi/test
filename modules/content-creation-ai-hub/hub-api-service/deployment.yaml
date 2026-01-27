@@ -10,10 +10,11 @@ spec:
     matchLabels: *labels
   template:
     metadata:
-      labels: *labels
+      labels:
+        admission.datadoghq.com/enabled: "true"
+        <<: *labels
       annotations:
         # This forces Datadog to ONLY pull/install the Java library
-        admission.datadoghq.com/enabled: "true"
         admission.datadoghq.com/java-lib.version: "v1"
         admission.datadoghq.com/java-lib.enabled: "true"
     spec:
