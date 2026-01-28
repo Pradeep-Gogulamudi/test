@@ -2,6 +2,7 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
 resources:
+- esb-cron-helm.yaml
 - aftership-service-helm.yaml
 - mailing-service-helm.yaml
 - cancellation-service-helm.yaml

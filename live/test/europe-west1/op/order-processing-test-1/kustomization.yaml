@@ -3,6 +3,7 @@ kind: Kustomization
 
 #- ingress
 resources:
+- esb-cron-helm.yaml
 - aftership-service-helm.yaml
 - mailing-service-helm.yaml
 - cancellation-service-helm.yaml
