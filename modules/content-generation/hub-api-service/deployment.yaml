@@ -1,0 +1,38 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels: &labels
+    app: hub-api-service
+  name: hub-api-service
+spec:
+  selector:
+    matchLabels: *labels
+  template:
+    metadata:
+      labels:
+        admission.datadoghq.com/enabled: "true"
+        <<: *labels
+      annotations:
+        # This forces Datadog to ONLY pull/install the Java library
+        admission.datadoghq.com/java-lib.version: "v1"
+        admission.datadoghq.com/java-lib.enabled: "true"
+    spec:
+      containers:
+        - name: hub-api-service
+          image: hub-api-service
+          imagePullPolicy: IfNotPresent
+          resources:
+            requests:
+              cpu: 150m
+              memory: 256Mi
+          ports:
+            - containerPort: 7080
+              name: http
+            - containerPort: 6000
+              name: jmx
+          env:
+            - name: TZ
+              value: "Europe/Amsterdam"
+      nodeSelector:
+        node_pool: product-content-default

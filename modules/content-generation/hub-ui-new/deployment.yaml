@@ -1,0 +1,31 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels: &labels
+    app: hub-ui-new
+  name: hub-ui-new
+spec:
+  selector:
+    matchLabels: *labels
+  template:
+    metadata:
+      labels: *labels
+    spec:
+      containers:
+        - name: hub-ui-new
+          image: hub-ui-new
+          imagePullPolicy: IfNotPresent
+          resources:
+            requests:
+              cpu: 150m
+              memory: 256Mi
+          ports:
+            - containerPort: 80
+          env:
+            - name: TZ
+              value: "Europe/Amsterdam"
+            - name: HUB_API
+              value: "hub-api-service:80"
+      nodeSelector:
+        node_pool: product-content-default

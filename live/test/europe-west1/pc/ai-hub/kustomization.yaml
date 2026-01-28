@@ -2,7 +2,7 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
 resources:
-- ../../../../../modules/content-creation-ai-hub
+- ../../../../../modules/content-generation
 - ingress
 - pvc
 - secrets
