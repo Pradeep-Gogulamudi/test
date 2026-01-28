@@ -26,6 +26,9 @@ spec:
             - name: fluentbit-config
               mountPath: /fluent-bit/etc/
         - name: esb
+          envFrom:
+            - configMapRef:
+                name: esb-op-cm
           env:
             - name: ESB_GUI_URL 
               value: 'https://op-management.vidaxl.org'
@@ -76,7 +79,35 @@ spec:
                 secretKeyRef:
                   name: esb
                   key: PHINX_DB_USER
+          volumeMounts:
+            - name: server-ca
+              mountPath: /certs/server-ca.pem
+              subPath: server-ca.pem
+            - name: client-cert
+              mountPath: /certs/client-cert.pem
+              subPath: client-cert.pem
+            - name: client-key
+              mountPath: /certs/client-key.pem
+              subPath: client-key.pem
       volumes:
         - name: fluentbit-config
           configMap:
             name: fluentbit-configmap
+        - name: server-ca
+          secret:
+            secretName: cancellation-service
+            items:
+              - key: server-ca.pem
+                path: server-ca.pem
+        - name: client-cert
+          secret:
+            secretName: cancellation-service
+            items:
+              - key: client-cert.pem
+                path: client-cert.pem
+        - name: client-key
+          secret:
+            secretName: cancellation-service
+            items:
+              - key: client-key.pem
+                path: client-key.pem

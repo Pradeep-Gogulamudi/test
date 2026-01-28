@@ -4,3 +4,4 @@ kind: Kustomization
 resources:
   - env-cm.yaml
   - fluent-bit-cm.yaml
+  - esb-op-cm.yaml
