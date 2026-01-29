@@ -1,0 +1,358 @@
+---
+# Source: template-service/templates/service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    domain: order-processing
+    app: order-service
+  name: order-service
+  namespace: order-processing
+spec:
+  type: ClusterIP
+  ports:
+    - name: order-service
+      port: 80
+      targetPort: 80
+  selector:
+    domain: order-processing
+    app: order-service
+---
+# Source: template-service/templates/deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels: &labels
+    domain: order-processing
+    app: order-service
+    tags.datadoghq.com/service: "order-service"
+  name: order-service
+  namespace: order-processing
+spec:
+  replicas: 1
+  selector:
+    matchLabels: *labels
+  template:
+    metadata:
+      labels: *labels
+    spec:
+      serviceAccountName: order-processing
+      containers:
+        - image: order-service-web
+          name: order-service-web
+          env:
+            - name: FPM_HOST
+              value: 127.0.0.1:9000
+          resources:
+            limits:
+              cpu: 0.5
+              memory: 1Gi
+            requests:
+              cpu: 150m
+              memory: 256Mi
+          ports:
+            - containerPort: 80
+        - image: order-service-fpm
+          name: order-service-fpm
+          env:
+            - name: LOGFORMAT
+              value: json
+          resources:
+            limits:
+              cpu: 0.5
+              memory: 1Gi
+            requests:
+              cpu: 150m
+              memory: 256Mi
+          volumeMounts:
+            - name: config
+              mountPath: "/opt/apps/order-service/.env"
+              subPath: config
+            - name: server-ca
+              mountPath: /certs/server-ca.pem
+              subPath: server-ca.pem
+            - name: client-cert
+              mountPath: /certs/client-cert.pem
+              subPath: client-cert.pem
+            - name: client-key
+              mountPath: /certs/client-key.pem
+              subPath: client-key.pem
+          ports:
+            - containerPort: 9000
+      initContainers:
+        - image: order-service-fpm
+          name: order-service-migrations
+          command: 
+            - php
+            - artisan
+            - migrate
+            - --force
+            - --seed
+          env:
+            - name: LOGFORMAT
+              value: "json"
+          resources:
+            requests:
+              cpu: 150m
+              memory: 256Mi
+            limits:
+              cpu: 0.5
+              memory: 1Gi
+          volumeMounts:
+            - name: config
+              mountPath: "/opt/apps/order-service/.env"
+              subPath: config
+            - name: server-ca
+              mountPath: /certs/server-ca.pem
+              subPath: server-ca.pem
+            - name: client-cert
+              mountPath: /certs/client-cert.pem
+              subPath: client-cert.pem
+            - name: client-key
+              mountPath: /certs/client-key.pem
+              subPath: client-key.pem
+      
+      volumes:
+        - name: config
+          secret:
+            secretName: order-service
+        - name: server-ca
+          secret:
+            secretName: cancellation-service
+            items:
+              - key: server-ca.pem
+                path: server-ca.pem
+        - name: client-cert
+          secret:
+            secretName: cancellation-service
+            items:
+              - key: client-cert.pem
+                path: client-cert.pem
+        - name: client-key
+          secret:
+            secretName: cancellation-service
+            items:
+              - key: client-key.pem
+                path: client-key.pem
+      nodeSelector:
+        node_pool: esb
+---
+# Source: template-service/templates/queue-deployments.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels: &labels
+    domain: order-processing
+    app: order-payload-processing
+    tags.datadoghq.com/service: "order-payload-processing"
+  name: order-payload-processing
+  namespace: order-processing
+spec:
+  replicas: 1
+  selector:
+    matchLabels: *labels
+  template:
+    metadata:
+      labels: *labels
+    spec:
+      serviceAccountName: order-processing
+      containers:
+        - image: order-service-cron
+          name: order-payload-processing
+          command:
+            - php
+            - artisan
+            - queue:work
+            - --queue=payload-processing
+          env:
+            - name: LOGFORMAT
+              value: "json"
+          resources:
+            limits:
+              cpu: 0.5
+              memory: 512Mi
+            requests:
+              cpu: 100m
+              memory: 128Mi
+          volumeMounts:
+            - name: config
+              mountPath: "/opt/apps/order-service/.env"
+              subPath: config
+            - name: server-ca
+              mountPath: /certs/server-ca.pem
+              subPath: server-ca.pem
+            - name: client-cert
+              mountPath: /certs/client-cert.pem
+              subPath: client-cert.pem
+            - name: client-key
+              mountPath: /certs/client-key.pem
+              subPath: client-key.pem
+      
+      volumes:
+        - name: config
+          secret:
+            secretName: order-service
+        - name: server-ca
+          secret:
+            secretName: cancellation-service
+            items:
+              - key: server-ca.pem
+                path: server-ca.pem
+        - name: client-cert
+          secret:
+            secretName: cancellation-service
+            items:
+              - key: client-cert.pem
+                path: client-cert.pem
+        - name: client-key
+          secret:
+            secretName: cancellation-service
+            items:
+              - key: client-key.pem
+                path: client-key.pem      
+      nodeSelector:
+        node_pool: esb
+---
+# Source: template-service/templates/queue-deployments.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels: &labels
+    domain: order-processing
+    app: sap-transformation
+    tags.datadoghq.com/service: "sap-transformation"
+  name: sap-transformation
+  namespace: order-processing
+spec:
+  replicas: 1
+  selector:
+    matchLabels: *labels
+  template:
+    metadata:
+      labels: *labels
+    spec:
+      serviceAccountName: order-processing
+      containers:
+        - image: order-service-cron
+          name: sap-transformation
+          command:
+            - php
+            - artisan
+            - queue:work
+            - --queue=sap-transformation
+          env:
+            - name: LOGFORMAT
+              value: "json"
+          resources:
+            limits:
+              cpu: 0.5
+              memory: 512Mi
+            requests:
+              cpu: 100m
+              memory: 128Mi
+          volumeMounts:
+            - name: config
+              mountPath: "/opt/apps/order-service/.env"
+              subPath: config
+            - name: server-ca
+              mountPath: /certs/server-ca.pem
+              subPath: server-ca.pem
+            - name: client-cert
+              mountPath: /certs/client-cert.pem
+              subPath: client-cert.pem
+            - name: client-key
+              mountPath: /certs/client-key.pem
+              subPath: client-key.pem
+      
+      volumes:
+        - name: config
+          secret:
+            secretName: order-service
+        - name: server-ca
+          secret:
+            secretName: cancellation-service
+            items:
+              - key: server-ca.pem
+                path: server-ca.pem
+        - name: client-cert
+          secret:
+            secretName: cancellation-service
+            items:
+              - key: client-cert.pem
+                path: client-cert.pem
+        - name: client-key
+          secret:
+            secretName: cancellation-service
+            items:
+              - key: client-key.pem
+                path: client-key.pem      
+      nodeSelector:
+        node_pool: esb
+---
+# Source: template-service/templates/external-secret.yaml
+apiVersion: external-secrets.io/v1beta1
+kind: ExternalSecret
+metadata:
+  name: order-service-eso
+  namespace: order-processing
+spec:
+  refreshInterval: 10m
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: op-secretstore
+  target:
+    name: order-service
+    creationPolicy: Owner
+  data:
+    - secretKey: config
+      remoteRef:
+        key: order-service-config
+---
+# Source: template-service/templates/ingress.yaml
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: order-service-https
+  namespace: order-processing
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - kind: Rule
+      match: Host(`op-services.vidaxl.org`) && PathPrefix(`/order-service`)
+      middlewares:
+        - name: order-service-redirect
+        - name: order-service-rewrite
+        - name: ipwhitelist
+          namespace: default
+      services:
+        - name: order-service
+          passHostHeader: true
+          port: 80
+  tls:
+    secretName: op-services-cert
+    options:
+      name: tls13
+---
+# Source: template-service/templates/ingress.yaml
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: order-service-redirect
+  namespace: order-processing
+spec:
+  redirectRegex:
+    permanent: true
+    regex: https://op-services.vidaxl.org/order-service$
+    replacement: https://op-services.vidaxl.org/order-service/
+---
+# Source: template-service/templates/ingress.yaml
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: order-service-rewrite
+  namespace: order-processing
+spec:
+  replacePathRegex:
+    regex: ^/order-service/(.*)
+    replacement: /$1
