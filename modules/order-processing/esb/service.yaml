@@ -18,3 +18,21 @@ spec:
   selector:
     domain: order-processing
     app: esb-connector
+---
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    domain: order-processing
+    app: esb2-connector
+  name: esb2-connector
+  namespace: order-processing
+spec:
+  type: NodePort
+  ports:
+  - name: esb
+    port: 80
+    targetPort: 80
+  selector:
+    domain: order-processing
+    app: esb2-connector
