@@ -148,6 +148,151 @@ spec:
 apiVersion: batch/v1
 kind: CronJob
 metadata:
+  name: order-castorama
+  namespace: order-processing
+  labels:
+    app: esb-cron
+    domain: order-processing
+    cron-name: order-castorama
+  annotations:
+    argocd.argoproj.io/tracking-id: esb-cron:batch/CronJob:order-processing/order-castorama
+    cron-full-name: "Order / Castorama"
+spec:
+  concurrencyPolicy: Forbid
+  schedule: "35 * * * *"
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 1
+  jobTemplate:
+    metadata:
+      labels:
+        app: esb-cron
+        domain: order-processing
+    spec:
+      backoffLimit: 2
+      template:
+        metadata:
+          labels:
+            app: esb-cron
+            domain: order-processing
+        spec:
+          containers:
+            - name: esb-cron
+              image: esb
+              imagePullPolicy: IfNotPresent
+              command:
+                - /usr/bin/php
+                - /var/www/public/index.php
+                - cron_v2
+                - start
+                - "Order / Castorama"
+              env:
+                - name: LOGFILE
+                  value: "php://stdout"
+                - name: LOGFORMAT
+                  value: "json"
+                - name: RMQ_PASSWORD
+                  valueFrom:
+                    secretKeyRef:
+                      key: RMQ_PASSWORD
+                      name: esb
+                - name: RMQ_USER
+                  valueFrom:
+                    secretKeyRef:
+                      key: RMQ_USER
+                      name: esb
+                - name: RMQ_HOST
+                  valueFrom:
+                    secretKeyRef:
+                      key: RMQ_HOST
+                      name: esb
+                - name: DB_PASSWORD
+                  valueFrom:
+                    secretKeyRef:
+                      key: DB_PASSWORD
+                      name: esb
+                - name: DB_USER
+                  valueFrom:
+                    secretKeyRef:
+                      key: DB_USER
+                      name: esb
+                - name: ES_HOST
+                  valueFrom:
+                    secretKeyRef:
+                      key: ES_HOST
+                      name: esb
+                - name: SALES_OFFICES_HOST
+                  valueFrom:
+                    secretKeyRef:
+                      key: SALES_OFFICES_HOST
+                      name: esb
+                - name: PHINX_DB_PASSWORD
+                  valueFrom:
+                    secretKeyRef:
+                      key: PHINX_DB_PASSWORD
+                      name: esb
+                - name: PHINX_DB_USER
+                  valueFrom:
+                    secretKeyRef:
+                      key: PHINX_DB_USER
+                      name: esb
+                - name: ESB_LOG_LEVEL
+                  valueFrom:
+                    secretKeyRef:
+                      key: ESB_LOG_LEVEL
+                      name: esb
+              envFrom:
+                - configMapRef:
+                    name: esb-op-cm
+              resources:
+                requests:
+                  cpu: 150m
+                  memory: 256Mi
+                limits:
+                  cpu: "1"
+                  memory: 4Gi
+              volumeMounts:
+                - mountPath: /certs/server-ca.pem
+                  name: server-ca
+                  subPath: server-ca.pem
+                - mountPath: /certs/client-cert.pem
+                  name: client-cert
+                  subPath: client-cert.pem
+                - mountPath: /certs/client-key.pem
+                  name: client-key
+                  subPath: client-key.pem
+          nodeSelector:
+            node_pool: esb
+          restartPolicy: OnFailure
+          serviceAccount: order-processing
+          serviceAccountName: order-processing
+          terminationGracePeriodSeconds: 30
+          volumes:
+            - name: server-ca
+              secret:
+                defaultMode: 420
+                secretName: cancellation-service
+                items:
+                  - key: server-ca.pem
+                    path: server-ca.pem
+            - name: client-cert
+              secret:
+                defaultMode: 420
+                secretName: cancellation-service
+                items:
+                  - key: client-cert.pem
+                    path: client-cert.pem
+            - name: client-key
+              secret:
+                defaultMode: 420
+                secretName: cancellation-service
+                items:
+                  - key: client-key.pem
+                    path: client-key.pem
+---
+# Source: template-service/templates/esbcrons.yaml
+apiVersion: batch/v1
+kind: CronJob
+metadata:
   name: order-zooplus
   namespace: order-processing
   labels:
