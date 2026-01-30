@@ -1,0 +1,26 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - ns.yaml
+  - sa.yaml
+  - secrets
+
+helmCharts:
+  # Percona MongoDB Operator
+  - name: psmdb-operator
+    includeCRDs: true
+    repo: https://percona.github.io/percona-helm-charts
+    version: 1.21.1
+    namespace: mongodb
+    releaseName: psmdb-operator
+    valuesFile: operator-values.yaml
+
+  # Percona Server MongoDB Database Cluster
+  - name: psmdb-db
+    includeCRDs: false
+    repo: https://percona.github.io/percona-helm-charts
+    version: 1.21.1
+    namespace: mongodb
+    releaseName: mongodb-cluster
+    valuesFile: psmdb-values.yaml
