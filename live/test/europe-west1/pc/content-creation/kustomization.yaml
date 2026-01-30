@@ -67,6 +67,36 @@ commonLabels:
   region: europe-west1
 
 images:
+- name: ai-couchbase
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/ai-couchbase
+  newTag: test-17940
+- name: ai-descriptor-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/ai-descriptor-service
+  newTag: test-17940
+- name: ai-embedding-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/ai-embedding-service
+  newTag: test-17940
+- name: ai-reports
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/ai-reports
+  newTag: test-17940
+- name: ai-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/ai-service
+  newTag: test-17940
+- name: content-api-cache-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/content-api-cache-service
+  newTag: test-17940
+- name: content-api-gateway-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/content-api-gateway-service
+  newTag: test-17940
+- name: content-api-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/content-api-service
+  newTag: test-17940
+- name: content-config-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/content-config-service
+  newTag: test-17940
+- name: content-discovery-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/content-discovery-service
+  newTag: test-17940
 - name: pim-couchbase
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/ai-couchbase
   newTag: test-16805
@@ -76,27 +106,12 @@ images:
 - name: pim-embedding-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/ai-embedding-service
   newTag: test-16805
+- name: pim-monitoring-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/pim-monitoring-service
+  newTag: test-17940
 - name: pim-reports
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/ai-reports
   newTag: test-16805
 - name: pim-service
-  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/ai-service
-  newTag: test-16805
-- name: content-api-cache-service
-  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/content-api-cache-service
-  newTag: test-16689
-- name: content-api-gateway-service
-  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/content-api-gateway-service
-  newTag: test-16689
-- name: content-api-service
-  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/content-api-service
-  newTag: test-16689
-- name: content-config-service
-  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/content-config-service
-  newTag: test-16776
-- name: content-discovery-service
-  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/content-discovery-service
-  newTag: test-16689
-- name: pim-monitoring-service
-  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/pim-monitoring-service
-  newTag: test-16870
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/pim-service
+  newTag: test-17957
