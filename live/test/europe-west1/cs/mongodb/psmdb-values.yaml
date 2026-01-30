@@ -1,0 +1,81 @@
+# Percona Server MongoDB Database Cluster - TEST Environment
+
+fullnameOverride: mongodb-cluster
+
+image:
+  repository: percona/percona-server-mongodb
+  tag: 8.0.4-1
+  pullPolicy: IfNotPresent
+
+# Disable sharding - replica set only
+sharding:
+  enabled: false
+
+allowUnsafeConfigurations: false
+updateStrategy: SmartUpdate
+
+upgradeOptions:
+  versionServiceEndpoint: https://check.percona.com
+  apply: disabled
+  schedule: "0 2 * * *"
+
+# Secrets from ESO
+secrets:
+  users: mongodb-users-secret
+
+# Replica Set Configuration
+replsets:
+  - name: rs0
+    size: 3
+
+    affinity:
+      antiAffinityTopologyKey: "kubernetes.io/hostname"
+
+    podDisruptionBudget:
+      maxUnavailable: 1
+
+    expose:
+      enabled: false
+      exposeType: ClusterIP
+
+    # Deploy only on mongodb nodes
+    nodeSelector:
+      node_pool: mongodb
+
+    tolerations:
+      - key: "mongodb"
+        operator: "Equal"
+        value: "true"
+        effect: "NoSchedule"
+
+    # TEST environment resources
+    resources:
+      limits:
+        cpu: "1"
+        memory: 2Gi
+      requests:
+        cpu: "250m"
+        memory: 512Mi
+
+    # TEST environment storage
+    volumeSpec:
+      pvc:
+        storageClassName: "standard-rwo"
+        accessModes:
+          - ReadWriteOnce
+        resources:
+          requests:
+            storage: 20Gi
+
+    nonvoting:
+      enabled: false
+
+    arbiter:
+      enabled: false
+
+# Backup configuration - disabled for now
+backup:
+  enabled: false
+
+pmm:
+  enabled: false

@@ -15,6 +15,7 @@ resources:
 - grafana.yaml
 - prometheus.yaml
 - argo-events.yaml
+- mongodb.yaml
 
 patches:
 - target:
