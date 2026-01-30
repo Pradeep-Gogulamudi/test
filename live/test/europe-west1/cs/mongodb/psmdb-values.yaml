@@ -76,6 +76,8 @@ replsets:
 # Backup configuration - disabled for now
 backup:
   enabled: false
+  storages: {}
+  tasks: []
 
 pmm:
   enabled: false
