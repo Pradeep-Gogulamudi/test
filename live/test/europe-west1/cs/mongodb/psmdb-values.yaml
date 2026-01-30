@@ -25,7 +25,7 @@ secrets:
 
 # Replica Set Configuration
 replsets:
-  - name: rs0
+  rs0:
     size: 3
 
     affinity:
