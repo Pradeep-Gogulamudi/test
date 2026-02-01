@@ -29,7 +29,7 @@ metadata:
   name: aftership-service
   namespace: order-processing
 spec:
-  replicas: 5
+  replicas: 3
   selector:
     matchLabels: *labels
   template:
