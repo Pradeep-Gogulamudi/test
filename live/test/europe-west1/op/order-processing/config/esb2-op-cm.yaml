@@ -22,5 +22,5 @@ data:
   STOCKS_SERVICE_BASE_URL: 'https://pc-services-acc.vidaxl.org/stocks-service/v1/inventory'
   TRACKING_PORTAL_BASE_URL: 'https://tracking-acc.vidaxl.org/'
   CORS_BASE_URL: 'Access-Control-Allow-Origin: https://tracking-acc.vidaxl.org/'
-  RMQ_VHOST: '/esb2'
+  RMQ_VHOST: 'esb2'
   ESB_GUI_URL: 'https://op-management-test.vidaxl.org'
