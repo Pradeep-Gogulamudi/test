@@ -79,7 +79,7 @@ images:
   newTag: acc-13
 - name: esb
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb
-  newTag: acc-18289
+  newTag: acc-18443
 - name: esb-data-scrambler
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-data-scrambler
   newTag: acc-3
@@ -88,7 +88,7 @@ images:
   newTag: acc-20
 - name: esb-gui
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-gui
-  newTag: 1.0.0.98
+  newTag: main-latest
 - name: filebeat
   newName: docker.elastic.co/beats/filebeat
   newTag: 7.14.0

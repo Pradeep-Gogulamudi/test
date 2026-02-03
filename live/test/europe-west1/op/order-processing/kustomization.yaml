@@ -23,7 +23,6 @@ resources:
 - esb2-connector
 - esb2-transformer
 - esb2-listener
-- esb2-gui
 # - vusiongroup-data-sync-service
 # - order-service
 # - ../secret-manager-service
@@ -127,7 +126,7 @@ images:
   newTag: 20250728.1-6f7db8ed5160c24193958cf9768850e9eead5aa8
 - name: esb
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb
-  newTag: test-18290
+  newTag: OP-6161-18347
 - name: esb-data-scrambler
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-data-scrambler
   newTag: main-16
@@ -139,7 +138,7 @@ images:
   newTag: 20250811.1-3e878f4a54f5a213dbb5bd21ebb2850335346786
 - name: esb-gui
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-gui
-  newTag: main-1.0.0.101
+  newTag: main-latest
 - name: esb-hash-2-bucket
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-hash-2-bucket
   newTag: test-1
