@@ -78,6 +78,7 @@ backup:
   enabled: false
   storages: {}
   tasks: []
+  volumeMounts: []
 
 pmm:
   enabled: false

@@ -89,6 +89,16 @@ spec:
             secretKeyRef:
               name: cs-ai
               key: GEMINI_API_URL
+        - name: ORDER_SEARCH_API_LOG_ENABLED
+          valueFrom:
+            secretKeyRef:
+              name: cs-ai
+              key: ORDER_SEARCH_API_LOG_ENABLED
+        - name: GEMINI_API_LOG_ENABLED
+          valueFrom:
+            secretKeyRef:
+              name: cs-ai
+              key: GEMINI_API_LOG_ENABLED
         livenessProbe:
           httpGet:
             port: 7080
