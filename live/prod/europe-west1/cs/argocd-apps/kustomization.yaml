@@ -12,6 +12,7 @@ resources:
   - redis.yaml
   - redis-auth.yaml
   - eso-secrets.yaml
+  - mongodb.yaml
 
 patches:
   - target:
