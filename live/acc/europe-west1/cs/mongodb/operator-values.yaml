@@ -15,6 +15,15 @@ resources:
     cpu: 100m
     memory: 128Mi
 
+nodeSelector:
+  node_pool: mongodb
+
+tolerations:
+  - key: "mongodb"
+    operator: "Equal"
+    value: "true"
+    effect: "NoSchedule"
+
 watchAllNamespaces: false
 watchNamespace: mongodb
 
