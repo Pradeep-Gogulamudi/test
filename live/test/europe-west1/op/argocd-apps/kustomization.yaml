@@ -41,6 +41,7 @@ resources:
 - fluentd.yaml
 - mock-service.yaml
 - aftership-service.yaml
+- grafana-helm.yaml
 
 patches:
 - target:
