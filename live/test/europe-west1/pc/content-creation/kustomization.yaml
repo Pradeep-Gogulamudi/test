@@ -69,34 +69,34 @@ commonLabels:
 images:
 - name: content-api-cache-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/content-api-cache-service
-  newTag: test-18520
+  newTag: test-18540
 - name: content-api-gateway-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/content-api-gateway-service
-  newTag: test-18520
+  newTag: test-18540
 - name: content-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/content-api-service
-  newTag: test-18520
+  newTag: test-18540
 - name: content-config-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/content-config-service
-  newTag: test-18520
+  newTag: test-18540
 - name: content-discovery-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/content-discovery-service
-  newTag: test-18520
+  newTag: test-18540
 - name: pim-couchbase
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/pim-couchbase
-  newTag: test-18520
+  newTag: test-18540
 - name: pim-descriptor-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/pim-descriptor-service
-  newTag: test-18520
+  newTag: test-18540
 - name: pim-embedding-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/pim-embedding-service
-  newTag: test-18520
+  newTag: test-18540
 - name: pim-monitoring-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/pim-monitoring-service
-  newTag: test-18520
+  newTag: test-18540
 - name: pim-reports
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/pim-reports
-  newTag: test-18520
+  newTag: test-18540
 - name: pim-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/pim-service
-  newTag: test-18520
+  newTag: test-18540
