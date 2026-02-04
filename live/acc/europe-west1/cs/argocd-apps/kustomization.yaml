@@ -12,7 +12,6 @@ resources:
   - redis.yaml
   - redis-auth.yaml
   - datadog.yaml
-  - mongodb.yaml
 
 
 patches:
