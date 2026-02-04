@@ -116,22 +116,22 @@ images:
   newTag: test-13542
 - name: order-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/order-service-cron
-  newTag: test-deploy-17692
+  newTag: OP-6513-18466
 - name: order-service-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/order-service-fpm
-  newTag: test-deploy-17692
+  newTag: OP-6513-18466
 - name: order-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/order-service-web
-  newTag: test-deploy-17692
+  newTag: OP-6513-18466
 - name: process-management-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/process-management-service-cron
-  newTag: OP-6324-deploy-18263
+  newTag: OP-6324-deploy-18357
 - name: process-management-service-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/process-management-service-fpm
-  newTag: OP-6324-deploy-18263
+  newTag: OP-6324-deploy-18357
 - name: process-management-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/process-management-service-web
-  newTag: OP-6324-deploy-18263
+  newTag: OP-6324-deploy-18357
 - name: salesoffice-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/salesoffice-service-cron
   newTag: 20251017.1-9853114bab99f62f1d67e6d98cbec05d243cb12b
