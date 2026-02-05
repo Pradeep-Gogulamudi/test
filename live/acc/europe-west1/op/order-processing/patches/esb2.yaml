@@ -70,11 +70,6 @@ spec:
                 secretKeyRef:
                   name: esb
                   key: ESB_LOG_LEVEL
-            - name: TOKEN
-              valueFrom:
-                secretKeyRef:
-                  name: esb
-                  key: TOKEN
           volumeMounts:
             - name: server-ca
               mountPath: /certs/server-ca.pem
