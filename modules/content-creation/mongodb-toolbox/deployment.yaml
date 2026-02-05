@@ -14,7 +14,7 @@ spec:
     spec:
       serviceAccountName: content-creation
       containers:
-        - name: mongo-toolbox
+        - name: mongodb-toolbox
           image: mongodb/mongodb-community-server:latest
           imagePullPolicy: IfNotPresent
           command: ["/bin/sh", "-c"]
