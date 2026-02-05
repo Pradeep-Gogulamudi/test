@@ -25,8 +25,8 @@ spec:
         ports:
         - containerPort: 27017
         env:
-            - name: TZ
-              value: "Europe/Amsterdam"
+        - name: TZ
+          value: "Europe/Amsterdam"
 
       nodeSelector:
         node_pool: product-content-default
