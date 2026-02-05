@@ -44,13 +44,13 @@ commonLabels:
 images:
 - name: aftership-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/aftership-service-cron
-  newTag: test-18556
+  newTag: OP-6342-fetch-sales-office-18609
 - name: aftership-service-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/aftership-service-fpm
-  newTag: test-18556
+  newTag: OP-6342-fetch-sales-office-18609
 - name: aftership-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/aftership-service-web
-  newTag: test-18556
+  newTag: OP-6342-fetch-sales-office-18609
 - name: cancellation-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/cancellation-service-cron
   newTag: test-13297

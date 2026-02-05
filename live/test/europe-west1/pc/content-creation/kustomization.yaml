@@ -59,6 +59,10 @@ patches:
   target:
     kind: Deployment
     name: pim-monitoring-service
+- path: patches/mongodb-toolbox.yaml
+  target:
+    kind: Deployment
+    name: mongodb-toolbox
 
 commonLabels:
   domain: content-creation

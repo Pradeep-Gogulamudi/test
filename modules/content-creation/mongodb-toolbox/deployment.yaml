@@ -1,0 +1,32 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels: &labels
+    app: mongodb-toolbox
+  name: mongodb-toolbox
+spec:
+  selector:
+    matchLabels: *labels
+  template:
+    metadata:
+      labels: *labels
+    spec:
+      serviceAccountName: content-creation
+      containers:
+      - name: mongo-toolbox
+        image: mongodb/mongodb-community-server:latest
+        command: ["/bin/sh", "-c"]
+        args:
+          - |
+            apt-get update && apt-get install -y socat
+            socat TCP4-LISTEN:27017,fork,reuseaddr TCP4:${MONGO_DB_ENDPOINT}:27017 &
+            tail -f /dev/null
+        ports:
+        - containerPort: 27017
+        env:
+        - name: TZ
+          value: "Europe/Amsterdam"
+
+      nodeSelector:
+        node_pool: product-content-default
