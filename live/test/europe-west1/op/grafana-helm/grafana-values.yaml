@@ -17,7 +17,7 @@ admin:
   passwordKey: GF_SECURITY_ADMIN_PASSWORD
 
 env:
-  GF_SERVER_DOMAIN: op-services.vidaxl.org
+  GF_SERVER_DOMAIN: op-services-test.vidaxl.org
   GF_SERVER_ROOT_URL: "https://%(domain)s/grafana-helm"
   GF_SERVER_SERVE_FROM_SUB_PATH: "true"
 
