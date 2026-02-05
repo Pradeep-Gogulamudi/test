@@ -24,6 +24,10 @@ resources:
 - gln-service
 - esb-gui
 - esb-redis
+- esb2-cron
+- esb2-connector
+- esb2-transformer
+- esb2-listener
 patches:
 - path: patches/sa-patch.yaml
   target:
@@ -45,6 +49,10 @@ patches:
   target:
     kind: Deployment
     name: esb-focal
+- path: patches/esb2.yaml
+  target:
+    kind: Deployment
+    name: esb2
 commonLabels:
   domain: order-processing
   env: acc

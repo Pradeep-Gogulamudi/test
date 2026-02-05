@@ -19,9 +19,6 @@ spec:
       containers:
         - name: esb2-gui
           command: ["apachectl","-DFOREGROUND"]
-          envFrom:
-          - configMapRef:
-              name: esb2-gui-cm
           env:
             - name: LOGFILE
               value: php://stdout

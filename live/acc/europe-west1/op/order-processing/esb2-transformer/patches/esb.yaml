@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: not-important
+spec:
+  template:  
+    spec:
+      containers:
+        - name: esb
+          command: ["/usr/bin/php", "/var/www/public/index.php", "master", "start"]
+          env:
+            - name: ESB_HOSTNAME
+              value: esb2-transformer
+            - $patch: delete
+              name: LOGFILE
+            - name: STACK_ENV
+              value: acc
+          volumeMounts:
+            - mountPath: /var/www/data/log
+              name: varwwwdatalog
+        - name: filebeat
+          command: ["filebeat","-e"]
+          image: filebeat
+          env:
+            - name: HOSTNAME
+              value: acc
+          resources:
+            requests:
+              cpu: 50m
+              memory: 256Mi
+          volumeMounts:
+            - name: filebeat
+              mountPath: "/usr/share/filebeat/filebeat.yml"
+              subPath: filebeat
+            - mountPath: /var/www/data/log
+              name: varwwwdatalog
+      volumes:
+        - name: varwwwdatalog
+          emptyDir: {}
+        - name: filebeat
+          secret:
+            secretName: esb
