@@ -38,7 +38,8 @@ spec:
               value: "http://content-config-service:8088"
           volumeMounts:
             - name: pim-reports-data-files
-              mountPath: /app/data/files
+              # mountPath: /app/data/files
+              mountPath: /data/storage
       volumes:
         - name: pim-reports-data-files
           persistentVolumeClaim:
