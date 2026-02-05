@@ -9,7 +9,7 @@ resources:
   - content-api-service
   - content-config-service
   - content-discovery-service
-  - mongodb-proxy
+  - mongodb-toolbox
   - ns.yaml
   - pim-couchbase
   - pim-descriptor-service

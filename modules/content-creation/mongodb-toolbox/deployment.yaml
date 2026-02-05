@@ -3,8 +3,8 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   labels: &labels
-    app: mongodb-proxy
-  name: mongodb-proxy
+    app: mongodb-toolbox
+  name: mongodb-toolbox
 spec:
   selector:
     matchLabels: *labels
@@ -14,12 +14,14 @@ spec:
     spec:
       serviceAccountName: content-creation
       containers:
-      - name: mongodb-proxy
-        image: alpine/socat
+      - name: mongo-toolbox
+        image: mongodb/mongodb-community-server:latest
         command: ["/bin/sh", "-c"]
         args:
           - |
-            socat TCP4-LISTEN:27017,fork,reuseaddr TCP4:$MONGO_DB_ENDPOINT:27017
+            apt-get update && apt-get install -y socat
+            socat TCP4-LISTEN:27017,fork,reuseaddr TCP4:${MONGO_DB_ENDPOINT}:27017 &
+            tail -f /dev/null
         ports:
         - containerPort: 27017
         env:

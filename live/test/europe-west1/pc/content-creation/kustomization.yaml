@@ -59,10 +59,10 @@ patches:
   target:
     kind: Deployment
     name: pim-monitoring-service
-- path: patches/mongodb-proxy.yaml
+- path: patches/mongodb-toolbox.yaml
   target:
     kind: Deployment
-    name: mongodb-proxy
+    name: mongodb-toolbox
 
 commonLabels:
   domain: content-creation
