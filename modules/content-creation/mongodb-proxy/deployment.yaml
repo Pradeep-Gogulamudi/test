@@ -1,0 +1,30 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels: &labels
+    app: mongodb-proxy
+  name: mongodb-proxy
+spec:
+  selector:
+    matchLabels: *labels
+  template:
+    metadata:
+      labels: *labels
+    spec:
+      serviceAccountName: content-creation
+      containers:
+      - name: mongodb-proxy
+        image: alpine/socat
+        command: ["/bin/sh", "-c"]
+        args:
+          - |
+            socat TCP4-LISTEN:27017,fork,reuseaddr TCP4:$MONGO_DB_ENDPOINT:27017
+        ports:
+        - containerPort: 27017
+        env:
+            - name: TZ
+              value: "Europe/Amsterdam"
+
+      nodeSelector:
+        node_pool: product-content-default

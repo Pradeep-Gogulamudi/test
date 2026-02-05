@@ -3,16 +3,18 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 namespace: content-creation
 resources:
-  - ns.yaml
-  - sa.yaml
-  - pim-couchbase
-  - pim-descriptor-service
-  - pim-embedding-service
-  - pim-reports
-  - pim-service
+
   - content-api-cache-service
   - content-api-gateway-service
   - content-api-service
   - content-config-service
   - content-discovery-service
+  - mongodb-proxy
+  - ns.yaml
+  - pim-couchbase
+  - pim-descriptor-service
+  - pim-embedding-service
+  - pim-reports
+  - pim-service
   - pim-monitoring-service
+  - sa.yaml
