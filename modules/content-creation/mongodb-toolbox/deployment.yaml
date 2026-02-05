@@ -19,12 +19,6 @@ spec:
           imagePullPolicy: IfNotPresent
           securityContext:
             runAsUser: 0
-          command: ["/bin/sh", "-c"]
-          args:
-            - |
-              apt-get update && apt-get install -y socat
-              socat TCP4-LISTEN:27017,fork,reuseaddr TCP4:${MONGO_DB_ENDPOINT}:27017 &
-              tail -f /dev/null
           ports:
             - containerPort: 27017
           env:
