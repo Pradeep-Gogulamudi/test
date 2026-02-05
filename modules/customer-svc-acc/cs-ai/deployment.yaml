@@ -28,57 +28,9 @@ spec:
             memory: 256Mi
         ports:
         - containerPort: 7080
-        env:
-        - name: OPEN_AI_API_TOKEN
-          valueFrom:
-            secretKeyRef:
+        envFrom:
+          - secretRef:
               name: cs-ai
-              key: OPEN_AI_API_TOKEN
-        - name: ZENDESK_API_USERNAME
-          valueFrom:
-            secretKeyRef:
-              name: cs-ai
-              key: ZENDESK_API_USERNAME
-        - name: ZENDESK_API_PASSWORD
-          valueFrom:
-            secretKeyRef:
-              name: cs-ai
-              key: ZENDESK_API_PASSWORD
-        - name: ZENDESK_API_URL
-          valueFrom:
-            secretKeyRef:
-              name: cs-ai
-              key: ZENDESK_API_URL
-        - name: ZENDESK_API_LOG_ENABLED
-          valueFrom:
-            secretKeyRef:
-              name: cs-ai
-              key: ZENDESK_API_LOG_ENABLED
-        - name: PRESIDIO_API_ANALYZE_URL
-          valueFrom:
-            secretKeyRef:
-              name: cs-ai
-              key: PRESIDIO_API_ANALYZE_URL
-        - name: PRESIDIO_API_ANONYMIZE_URL
-          valueFrom:
-            secretKeyRef:
-              name: cs-ai
-              key: PRESIDIO_API_ANONYMIZE_URL
-        - name: PRESIDIO_API_LOG_ENABLED
-          valueFrom:
-            secretKeyRef:
-              name: cs-ai
-              key: PRESIDIO_API_LOG_ENABLED
-        - name: TRACKING_API_URL
-          valueFrom:
-            secretKeyRef:
-              name: cs-ai
-              key: TRACKING_API_URL
-        - name: TRACKING_API_LOG_ENABLED
-          valueFrom:
-            secretKeyRef:
-              name: cs-ai
-              key: TRACKING_API_LOG_ENABLED
         livenessProbe:
           httpGet:
             port: 7080
