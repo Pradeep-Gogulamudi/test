@@ -10,8 +10,8 @@ helmCharts:
     includeCRDs: true
     repo: https://grafana.github.io/helm-charts
     version: 10.5.15
-    namespace: grafana-helm
-    releaseName: grafana-helm
+    namespace: grafana
+    releaseName: grafana
     valuesFile: grafana-values.yaml
 
 commonLabels:
