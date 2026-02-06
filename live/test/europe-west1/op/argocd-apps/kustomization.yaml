@@ -21,7 +21,6 @@ resources:
 - prometheus.yaml
 - esb-cron.yaml
 - argo-events.yaml
-- grafana.yaml
 - lightspeed-retail-service.yaml
 - cancellation-service.yaml
 - auth-service.yaml
