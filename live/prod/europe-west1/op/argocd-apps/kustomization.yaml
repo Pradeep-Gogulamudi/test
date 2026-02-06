@@ -10,7 +10,6 @@ resources:
 - elastic-operator.yaml
 - elastic.yaml
 - rabbitmq.yaml
-- grafana.yaml
 - datadog.yaml
 - cancellation-service.yaml
 - mailing-service.yaml
