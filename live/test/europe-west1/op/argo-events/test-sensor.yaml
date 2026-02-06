@@ -137,7 +137,7 @@ spec:
 
   - template:
       name: trigger-teams-esb-5-pod
-      conditions: "esb-update"
+      conditions: "esb-5-update"
       k8s:
         operation: create
         source:
