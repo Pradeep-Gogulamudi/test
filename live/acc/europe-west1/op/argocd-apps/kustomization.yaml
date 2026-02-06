@@ -17,7 +17,6 @@ resources:
 - edifact-service.yaml
 - eso-secrets.yaml
 - lightspeed-retail-service.yaml
-- grafana.yaml
 - prometheus.yaml
 - argo-events.yaml
 - automation-tests.yaml
