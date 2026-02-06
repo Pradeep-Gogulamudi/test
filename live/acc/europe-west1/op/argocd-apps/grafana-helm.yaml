@@ -7,7 +7,7 @@ spec:
   destination:
     namespace: grafana-helm
   source:
-    path: live/test/europe-west1/op/grafana-helm
+    path: live/acc/europe-west1/op/grafana-helm
   syncPolicy:
     automated:
       prune: true
