@@ -155,10 +155,10 @@ images:
   newTag: test-17988
 - name: temu-integration-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/temu-integration-service-cron
-  newTag: OP-6525-17245
+  newTag: OP-6555-18875
 - name: temu-integration-service-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/temu-integration-service-fpm
-  newTag: OP-6525-17245
+  newTag: OP-6555-18875
 - name: temu-integration-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/temu-integration-service-web
-  newTag: OP-6525-17245
+  newTag: OP-6555-18875
