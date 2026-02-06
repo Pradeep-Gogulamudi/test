@@ -30,3 +30,4 @@ data:
   OAUTH_AUTHORIZE_ENDPOINT: '/oauth2/v2.0/authorize'
   OAUTH_TOKEN_ENDPOINT: '/oauth2/v2.0/token'
   OATH_RESOURCE: 'https://graph.microsoft.com/'
+  ESB_VERSION: 'PROD_ESB1'

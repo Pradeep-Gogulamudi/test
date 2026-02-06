@@ -24,3 +24,4 @@ data:
   CORS_BASE_URL: 'Access-Control-Allow-Origin: https://tracking-acc.vidaxl.org/'
   RMQ_VHOST: 'esb2'
   ESB_GUI_URL: 'https://op-management2-acc.vidaxl.org'
+  ESB_VERSION: 'ACC_ESB2'

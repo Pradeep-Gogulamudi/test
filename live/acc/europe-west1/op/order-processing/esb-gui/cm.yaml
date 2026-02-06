@@ -31,3 +31,5 @@ data:
   OAUTH_TOKEN_ENDPOINT: '/oauth2/v2.0/token'
   OATH_RESOURCE: 'https://graph.microsoft.com/'
   REDIS_HOST: '10.3.1.20'
+  ESB_VERSION: 'ACC_ESB1'
+  
