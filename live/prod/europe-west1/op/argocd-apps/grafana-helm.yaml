@@ -1,0 +1,13 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: grafana-helm
+  namespace: argocd
+spec:
+  destination:
+    namespace: grafana-helm
+  source:
+    path: live/prod/europe-west1/op/grafana-helm
+  syncPolicy:
+    automated:
+      prune: true

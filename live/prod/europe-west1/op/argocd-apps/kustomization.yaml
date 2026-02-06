@@ -33,6 +33,7 @@ resources:
 #- invoice-service-v2.yaml
 - sap-service.yaml
 - aftership-service.yaml
+- grafana-helm.yaml
 
 patches:
 - target:
