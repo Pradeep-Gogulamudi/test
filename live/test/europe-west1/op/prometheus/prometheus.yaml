@@ -25,3 +25,12 @@ spec:
   - native-histograms
   additionalArgs:
   - name: web.enable-remote-write-receiver
+  storage:
+    volumeClaimTemplate:
+      spec:
+        storageClassName: standard-rwo
+        accessModes:
+          - ReadWriteOnce
+        resources:
+          requests:
+            storage: 40Gi
