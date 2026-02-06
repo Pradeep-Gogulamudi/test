@@ -13,7 +13,7 @@ spec:
     name: grafana-users
     creationPolicy: Owner
   data:
-    # GCP project: vdxl-prod-comm-op-01
+    # GCP project: vdxl-test-comm-op-01
     - secretKey: GF_SECURITY_ADMIN_USER
       remoteRef:
         key: grafana
