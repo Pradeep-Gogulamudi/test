@@ -3,7 +3,7 @@ apiVersion: external-secrets.io/v1beta1
 kind: ExternalSecret
 metadata:
   name: grafana-users-eso
-  namespace: grafana
+  namespace: grafana-helm
 spec:
   refreshInterval: 10m
   secretStoreRef:

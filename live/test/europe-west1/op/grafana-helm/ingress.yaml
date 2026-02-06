@@ -2,8 +2,8 @@
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
-  name: grafana-https
-  namespace: grafana
+  name: grafana-helm-https
+  namespace: grafana-helm
 spec:
   entryPoints:
     - websecure
@@ -14,7 +14,7 @@ spec:
         - name: ipwhitelist
           namespace: default
       services:
-        - name: grafana
+        - name: grafana-helm
           passHostHeader: true
           port: 3000
   tls:
