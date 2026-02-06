@@ -80,7 +80,7 @@ images:
   newTag: test-16891
 - name: esb
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb
-  newTag: test-17337
+  newTag: OP-6569-18951
 - name: filebeat
   newName: docker.elastic.co/beats/filebeat
   newTag: 7.14.0
