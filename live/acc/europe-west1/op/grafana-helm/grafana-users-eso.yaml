@@ -1,0 +1,28 @@
+---
+apiVersion: external-secrets.io/v1beta1
+kind: ExternalSecret
+metadata:
+  name: grafana-users-eso
+  namespace: grafana-helm
+spec:
+  refreshInterval: 10m
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: op-secretstore
+  target:
+    name: grafana-users
+    creationPolicy: Owner
+  data:
+    # GCP project: vdxl-acc-comm-op-01
+    - secretKey: GF_SECURITY_ADMIN_USER
+      remoteRef:
+        key: grafana
+        property: GF_SECURITY_ADMIN_USER
+    - secretKey: GF_SECURITY_ADMIN_PASSWORD
+      remoteRef:
+        key: grafana
+        property: GF_SECURITY_ADMIN_PASSWORD
+    - secretKey: defaults.ini
+      remoteRef:
+        key: grafana
+        property: defaults.ini

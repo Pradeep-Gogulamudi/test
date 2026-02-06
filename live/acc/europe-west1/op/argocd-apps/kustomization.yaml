@@ -34,6 +34,7 @@ resources:
 - sap-service.yaml
 - aftership-service.yaml
 - order-service.yaml
+- grafana-helm.yaml
 
 patches:
 - target:

@@ -1,0 +1,19 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ns.yaml
+  - grafana-users-eso.yaml
+  - ingress.yaml
+
+helmCharts:
+  - name: grafana
+    includeCRDs: true
+    repo: https://grafana.github.io/helm-charts
+    version: 10.5.15
+    namespace: grafana-helm
+    releaseName: grafana-helm
+    valuesFile: grafana-values.yaml
+
+commonLabels:
+  env: acc
+  region: europe-west1
