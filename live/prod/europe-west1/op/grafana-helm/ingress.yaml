@@ -9,7 +9,7 @@ spec:
     - websecure
   routes:
     - kind: Rule
-      match: Host(`op-services.vidaxl.org`) && PathPrefix(`/grafana-helm`)
+      match: Host(`op-services.vidaxl.org`) && PathPrefix(`/grafana`)
       middlewares:
         - name: ipwhitelist
           namespace: default

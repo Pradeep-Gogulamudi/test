@@ -15,5 +15,5 @@ helmCharts:
     valuesFile: grafana-values.yaml
 
 commonLabels:
-  env: acc
+  env: prod
   region: europe-west1
