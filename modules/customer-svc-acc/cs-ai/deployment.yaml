@@ -45,8 +45,6 @@ spec:
           valueFrom:
             fieldRef:
               fieldPath: status.hostIP
-        - name: DD_METRICS_ENABLED
-          value: "true"
         envFrom:
           - secretRef:
               name: cs-ai
