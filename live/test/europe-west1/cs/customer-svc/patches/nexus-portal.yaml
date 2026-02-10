@@ -10,6 +10,13 @@ spec:
     spec:
       containers:
         - name: nexus-portal
+          command: ["/bin/sh", "-c"]
+          args:
+            - |
+              set -a
+              source /app/.env
+              set +a
+              exec /entrypoint.sh
           volumeMounts:
             - name: config
               mountPath: "/app/.env"
