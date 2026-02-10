@@ -410,7 +410,7 @@ datadog:
     # datadog.logs.enabled -- Enables this to activate Datadog Agent log collection
 
     ## ref: https://docs.datadoghq.com/agent/basic_agent_usage/kubernetes/#log-collection-setup
-    enabled: false
+    enabled: true
 
     # datadog.logs.containerCollectAll -- Enable this to allow log collection for all containers
 
@@ -840,7 +840,8 @@ datadog:
   containerExcludeLogs:
 
   # datadog.containerIncludeLogs -- Include logs in Agent Autodiscovery, as a space-separated list
-  containerIncludeLogs:
+  # Only collect logs from cs-ai service
+  containerIncludeLogs: "name:cs-ai"
 
   # datadog.containerExcludeMetrics -- Exclude metrics from Agent Autodiscovery, as a space-separated list
   containerExcludeMetrics:
