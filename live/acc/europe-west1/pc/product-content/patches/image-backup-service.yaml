@@ -14,3 +14,19 @@ spec:
               value: "https://pc-esb-acc.vidaxl.org/filemanager/download/productsuppublic/nid-sku-images-mapping.csv"
             - name: CSV_FILENAME
               value: "nid-sku-images-mapping.csv"
+      containers:
+        - name: cloudsql-proxy
+          image: gce-proxy
+          imagePullPolicy: IfNotPresent
+          command:
+            [
+              "/cloud_sql_proxy",
+              "-instances=$(CLOUDSQL_PROXY_CONN_STR)=tcp:3306",
+              "-ip_address_types=PRIVATE",
+            ]
+          env:
+            - name: CLOUDSQL_PROXY_CONN_STR
+              valueFrom:
+                secretKeyRef:
+                  name: csql
+                  key: CLOUDSQL_PROXY_CONN_STR
