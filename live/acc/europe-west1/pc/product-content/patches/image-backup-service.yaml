@@ -26,20 +26,20 @@ spec:
             - name: DB_HOST
               valueFrom:
                 secretKeyRef:
-                  name: csql-cms-db-host
+                  name: cms-db
                   key: DB_HOST
             - name: DB_USER
               valueFrom:
                 secretKeyRef:
-                  name: csql-cms-db-user
+                  name: cms-db
                   key: DB_USER
             - name: DB_PASSWORD
               valueFrom:
                 secretKeyRef:
-                  name: csql-cms-db-password
+                  name: cms-db
                   key: DB_PASSWORD
             - name: DB_NAME
               valueFrom:
                 secretKeyRef:
-                  name: csql-cms-db-name
+                  name: cms-db
                   key: DB_NAME
