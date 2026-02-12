@@ -41,11 +41,9 @@ spec:
           echo "Running tests..."
           npm run test || true
           chmod 644 /app/results/test-report.html || true
-          
           echo "Uploading report to GCS..."
           TIMESTAMP=$(date +%Y%m%d-%H%M%S)
           gsutil cp /app/results/test-report.html ${GCS_BUCKET}/test-report-${TIMESTAMP}.html || echo "GCS upload failed"
-          
           echo "Tests completed. Container staying alive..."
           tail -f /dev/null
         resources:
