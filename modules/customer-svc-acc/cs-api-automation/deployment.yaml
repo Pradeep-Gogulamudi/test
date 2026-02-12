@@ -30,7 +30,7 @@ spec:
         - name: NODE_ENV
           value: development
         - name: GCS_BUCKET
-          value: "gs://customer-service-api-test-reports-bucket/
+          value: "gs://customer-service-api-test-reports-bucket"
         envFrom:
         - secretRef:
             name: cs-api-automation
