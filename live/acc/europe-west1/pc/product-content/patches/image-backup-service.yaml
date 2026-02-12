@@ -20,9 +20,9 @@ spec:
           imagePullPolicy: IfNotPresent
           command:
             [
-              "/cloud_sql_proxy",
-              "-instances=$(CLOUDSQL_PROXY_CONN_STR)=tcp:3306",
-              "-ip_address_types=PRIVATE",
+              "/cloud-sql-proxy",
+              "$(CLOUDSQL_PROXY_CONN_STR)",
+              "--private-ip",
             ]
           env:
             - name: CLOUDSQL_PROXY_CONN_STR
