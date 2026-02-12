@@ -18,12 +18,10 @@ spec:
         - name: cloudsql-proxy
           image: gce-proxy-2
           imagePullPolicy: IfNotPresent
-          command:
-            [
-              "/cloud-sql-proxy",
-              "$(CLOUDSQL_PROXY_CONN_STR)",
-              "--private-ip",
-            ]
+          args:
+            - "$(CLOUDSQL_PROXY_CONN_STR)"
+            - "--private-ip"
+            - "--port=3306"
           env:
             - name: CLOUDSQL_PROXY_CONN_STR
               valueFrom:
