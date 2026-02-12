@@ -18,37 +18,10 @@ spec:
         - name: cloudsql-proxy
           image: gce-proxy-2
           imagePullPolicy: IfNotPresent
-          command:
-            - /bin/sh
-            - -c
           args:
-            - /cloud-sql-proxy $CLOUDSQL_PROXY_CONN_STR --private-ip --port=3306
-          env:
-            - name: CLOUDSQL_PROXY_CONN_STR
-              valueFrom:
-                secretKeyRef:
-                  name: csql
-                  key: CLOUDSQL_PROXY_CONN_STR
-            - name: DB_HOST
-              valueFrom:
-                secretKeyRef:
-                  name: cms-db
-                  key: DB_HOST
-            - name: DB_USER
-              valueFrom:
-                secretKeyRef:
-                  name: cms-db
-                  key: DB_USER
-            - name: DB_PASSWORD
-              valueFrom:
-                secretKeyRef:
-                  name: cms-db
-                  key: DB_PASSWORD
-            - name: DB_NAME
-              valueFrom:
-                secretKeyRef:
-                  name: cms-db
-                  key: DB_NAME
+            - vdxl-acc-product-content-01:europe-west1:acc-product-content-cms-mysql
+            - --private-ip
+            - --port=3306
           resources:
             requests:
               cpu: 100m
