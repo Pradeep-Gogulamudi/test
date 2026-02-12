@@ -18,10 +18,11 @@ spec:
         - name: cloudsql-proxy
           image: gce-proxy-2
           imagePullPolicy: IfNotPresent
+          command:
+            - /bin/sh
+            - -c
           args:
-            - "$(CLOUDSQL_PROXY_CONN_STR)"
-            - "--private-ip"
-            - "--port=3306"
+            - /cloud-sql-proxy $CLOUDSQL_PROXY_CONN_STR --private-ip --port=3306
           env:
             - name: CLOUDSQL_PROXY_CONN_STR
               valueFrom:
@@ -58,14 +59,14 @@ spec:
           livenessProbe:
             tcpSocket:
               port: 3306
-            initialDelaySeconds: 30
+            initialDelaySeconds: 60
             periodSeconds: 10
             timeoutSeconds: 5
             failureThreshold: 3
           readinessProbe:
             tcpSocket:
               port: 3306
-            initialDelaySeconds: 10
+            initialDelaySeconds: 30
             periodSeconds: 5
             timeoutSeconds: 3
             failureThreshold: 2
