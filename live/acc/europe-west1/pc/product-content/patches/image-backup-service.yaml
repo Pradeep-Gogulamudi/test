@@ -16,7 +16,7 @@ spec:
               value: "nid-sku-images-mapping.csv"
       containers:
         - name: cloudsql-proxy
-          image: gcr.io/cloudsql-docker/cloud-sql-proxy:1.33.2
+          image: gcr.io/cloudsql-docker/cloud-sql-proxy:1.33.8
           imagePullPolicy: IfNotPresent
           command:
             [
