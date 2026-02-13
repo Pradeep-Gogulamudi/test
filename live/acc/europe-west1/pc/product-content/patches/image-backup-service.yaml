@@ -18,38 +18,10 @@ spec:
         - name: cloudsql-proxy
           image: gce-proxy-2
           imagePullPolicy: IfNotPresent
-          command:
-            [
-              "/cloud-sql-proxy",
-              "$(CLOUDSQL_PROXY_CONN_STR)",
-              "--private-ip",
-            ]
-          env:
-            - name: CLOUDSQL_PROXY_CONN_STR
-              valueFrom:
-                secretKeyRef:
-                  name: csql
-                  key: CLOUDSQL_PROXY_CONN_STR
-            - name: DB_HOST
-              valueFrom:
-                secretKeyRef:
-                  name: cms-db
-                  key: DB_HOST
-            - name: DB_USER
-              valueFrom:
-                secretKeyRef:
-                  name: cms-db
-                  key: DB_USER
-            - name: DB_PASSWORD
-              valueFrom:
-                secretKeyRef:
-                  name: cms-db
-                  key: DB_PASSWORD
-            - name: DB_NAME
-              valueFrom:
-                secretKeyRef:
-                  name: cms-db
-                  key: DB_NAME
+          args:
+            - vdxl-acc-product-content-01:europe-west1:acc-product-content-cms-mysql
+            - --private-ip
+            - --port=3306
           resources:
             requests:
               cpu: 100m
@@ -60,14 +32,14 @@ spec:
           livenessProbe:
             tcpSocket:
               port: 3306
-            initialDelaySeconds: 30
+            initialDelaySeconds: 60
             periodSeconds: 10
             timeoutSeconds: 5
             failureThreshold: 3
           readinessProbe:
             tcpSocket:
               port: 3306
-            initialDelaySeconds: 10
+            initialDelaySeconds: 30
             periodSeconds: 5
             timeoutSeconds: 3
             failureThreshold: 2
