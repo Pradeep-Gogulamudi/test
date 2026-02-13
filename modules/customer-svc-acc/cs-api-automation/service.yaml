@@ -4,13 +4,14 @@ metadata:
   labels:
     app: cs-api-automation
     domain: customer-svc
-  name: cs-api-automation
+  name: api-automation
   namespace: customer-svc
 spec:
   ports:
   - name: http
-    port: 8080
-    targetPort: 8080
+    port: 80
+    targetPort: 3000
   selector:
     app: cs-api-automation
-  type: ClusterIP
+    domain: customer-svc
+  type: NodePort

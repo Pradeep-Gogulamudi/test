@@ -12,17 +12,17 @@ spec:
       labels:
         app: cs-api-automation
     spec:
-      serviceAccountName: customer-svc  # For Workload Identity (GCS access)
+      serviceAccountName: customer-svc
       volumes:
       - name: results
         emptyDir: {}
       containers:
-      # Test container with HTTP server to trigger tests via curl
       - name: cypress-tests
         image: cs-api-automation
         ports:
-        - containerPort: 8080
-          name: http
+        - name: api-automation
+          containerPort: 80
+          protocol: TCP
         volumeMounts:
         - name: results
           mountPath: /app/results
@@ -38,16 +38,10 @@ spec:
         - secretRef:
             name: cs-api-automation
         command:
-        - "sh"
+        - sh
         - "-c"
-        - |
-          echo "Running tests..."
-          npm run test || true
-          chmod 644 /app/results/test-report.html || true
-          echo "Uploading report to GCS..."
-          TIMESTAMP=$(date +%Y%m%d-%H%M%S)
-          gsutil cp /app/results/test-report.html ${GCS_BUCKET}/test-report-${TIMESTAMP}.html || echo "GCS upload failed"
-          echo "Tests completed. Container staying alive..."
+        - >
+          node server.js
           tail -f /dev/null
         resources:
           requests:
