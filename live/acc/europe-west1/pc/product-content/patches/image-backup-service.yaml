@@ -15,6 +15,10 @@ spec:
             - name: CSV_FILENAME
               value: "nid-sku-images-mapping.csv"
       containers:
+        - name: image-backup-service
+          envFrom:
+            - secretRef:
+                name: cms-db
         - name: cloudsql-proxy
           image: gce-proxy-2
           imagePullPolicy: IfNotPresent
@@ -29,17 +33,3 @@ spec:
             limits:
               cpu: 200m
               memory: 256Mi
-          livenessProbe:
-            tcpSocket:
-              port: 3306
-            initialDelaySeconds: 60
-            periodSeconds: 10
-            timeoutSeconds: 5
-            failureThreshold: 3
-          readinessProbe:
-            tcpSocket:
-              port: 3306
-            initialDelaySeconds: 30
-            periodSeconds: 5
-            timeoutSeconds: 3
-            failureThreshold: 2
