@@ -15,6 +15,10 @@ spec:
             - name: CSV_FILENAME
               value: "nid-sku-images-mapping.csv"
       containers:
+        - name: image-backup-service
+          envFrom:
+            - secretRef:
+                name: cms-db
         - name: cloudsql-proxy
           image: gce-proxy-2
           imagePullPolicy: IfNotPresent
