@@ -15,11 +15,11 @@ spec:
       labels: *Labels
     spec:
       # Workload Identity service account
-      serviceAccountName: web-crawler-sa
+      serviceAccountName: salesforce
 
       containers:
         - name: webshop-crawler
-          image: europe-west1-docker.pkg.dev/vdxl-test-shared-ws-01/webshop-crawler/webshop-crawler:latest
+          image: webshop-crawler
           imagePullPolicy: Always
 
           ports:
@@ -38,8 +38,6 @@ spec:
               value: /secrets/gcs-key.json
             - name: GCS_BUCKET_NAME
               value: webshop-crawler
-            - name: API_KEY
-              value: zKUM4E2rsoobrmX2qUjOnVT1MWJC2AdHT4sTARePJeSb8eImH8K
             - name: MAX_PRODUCT_COUNT
               value: "10000"
             - name: MIN_PRODUCT_COUNT
@@ -53,6 +51,21 @@ spec:
             - name: gcs-key
               mountPath: /secrets
               readOnly: true
+
+          livenessProbe:
+            httpGet:
+              port: 8080
+              path: /v2/status
+            initialDelaySeconds: 30
+            periodSeconds: 30
+            timeoutSeconds: 5
+          readinessProbe:
+            httpGet:
+              port: 8080
+              path: /v2/status
+            initialDelaySeconds: 15
+            periodSeconds: 30
+            timeoutSeconds: 5    
 
       volumes:
         - name: gcs-key
