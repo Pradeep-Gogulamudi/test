@@ -8,6 +8,9 @@ metadata:
     app: elastic-search
 spec:
   version: 7.17.7
+  podDisruptionBudget:
+    spec:
+      minAvailable: 2
   http:
     tls:
       selfSignedCertificate:
