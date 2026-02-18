@@ -5,6 +5,7 @@ metadata:
   labels:
     tags.datadoghq.com/service: "esb-cron-01"
 spec:
+  replicas: 2
   template:
     metadata:
       labels:
