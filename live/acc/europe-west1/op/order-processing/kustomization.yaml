@@ -150,7 +150,7 @@ images:
   newTag: acc-5
 - name: satis
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/satis
-  newTag: 20251224.2-a1a32b88cdb50092a374565db55a006cadc9ce14
+  newTag: 20260218.1-70272f93b5cd3d1f039f51411e078a4ac2001860
 - name: vusiongroup-data-sync-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/vusiongroup-data-sync-service-cron
   newTag: main-10
