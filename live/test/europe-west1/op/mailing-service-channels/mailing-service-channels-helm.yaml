@@ -142,9 +142,9 @@ kind: Deployment
 metadata:
   labels: &labels
     domain: order-processing
-    app: error-notification
-    tags.datadoghq.com/service: "error-notification"
-  name: error-notification
+    app: error-notification-channels
+    tags.datadoghq.com/service: "error-notification-channels"
+  name: error-notification-channels
   namespace: order-processing
 spec:
   replicas: 1
@@ -157,7 +157,7 @@ spec:
       serviceAccountName: order-processing
       containers:
         - image: mailing-service-cron
-          name: error-notification
+          name: error-notification-channels
           command:
             - php
             - artisan
@@ -215,9 +215,9 @@ kind: Deployment
 metadata:
   labels: &labels
     domain: order-processing
-    app: full-replacement
-    tags.datadoghq.com/service: "full-replacement"
-  name: full-replacement
+    app: full-replacement-channels
+    tags.datadoghq.com/service: "full-replacement-channels"
+  name: full-replacement-channels
   namespace: order-processing
 spec:
   replicas: 1
@@ -230,7 +230,7 @@ spec:
       serviceAccountName: order-processing
       containers:
         - image: mailing-service-cron
-          name: full-replacement
+          name: full-replacement-channels
           command:
             - php
             - artisan
@@ -288,9 +288,9 @@ kind: Deployment
 metadata:
   labels: &labels
     domain: order-processing
-    app: invoice
-    tags.datadoghq.com/service: "invoice"
-  name: invoice
+    app: invoice-channels
+    tags.datadoghq.com/service: "invoice-channels"
+  name: invoice-channels
   namespace: order-processing
 spec:
   replicas: 1
@@ -303,7 +303,7 @@ spec:
       serviceAccountName: order-processing
       containers:
         - image: mailing-service-cron
-          name: invoice
+          name: invoice-channels
           command:
             - php
             - artisan
@@ -361,9 +361,9 @@ kind: Deployment
 metadata:
   labels: &labels
     domain: order-processing
-    app: order-confirmation
-    tags.datadoghq.com/service: "order-confirmation"
-  name: order-confirmation
+    app: order-confirmation-channels
+    tags.datadoghq.com/service: "order-confirmation-channels"
+  name: order-confirmation-channels
   namespace: order-processing
 spec:
   replicas: 1
@@ -376,7 +376,7 @@ spec:
       serviceAccountName: order-processing
       containers:
         - image: mailing-service-cron
-          name: order-confirmation
+          name: order-confirmation-channels
           command:
             - php
             - artisan
@@ -434,9 +434,9 @@ kind: Deployment
 metadata:
   labels: &labels
     domain: order-processing
-    app: partial-replacement
-    tags.datadoghq.com/service: "partial-replacement"
-  name: partial-replacement
+    app: partial-replacement-channels
+    tags.datadoghq.com/service: "partial-replacement-channels"
+  name: partial-replacement-channels
   namespace: order-processing
 spec:
   replicas: 1
@@ -449,7 +449,7 @@ spec:
       serviceAccountName: order-processing
       containers:
         - image: mailing-service-cron
-          name: partial-replacement
+          name: partial-replacement-channels
           command:
             - php
             - artisan
@@ -507,9 +507,9 @@ kind: Deployment
 metadata:
   labels: &labels
     domain: order-processing
-    app: payment-instructions
-    tags.datadoghq.com/service: "payment-instructions"
-  name: payment-instructions
+    app: payment-instructions-channels
+    tags.datadoghq.com/service: "payment-instructions-channels"
+  name: payment-instructions-channels
   namespace: order-processing
 spec:
   replicas: 1
@@ -522,7 +522,7 @@ spec:
       serviceAccountName: order-processing
       containers:
         - image: mailing-service-cron
-          name: payment-instructions
+          name: payment-instructions-channels
           command:
             - php
             - artisan
@@ -580,9 +580,9 @@ kind: Deployment
 metadata:
   labels: &labels
     domain: order-processing
-    app: picture-upload
-    tags.datadoghq.com/service: "picture-upload"
-  name: picture-upload
+    app: picture-upload-channels
+    tags.datadoghq.com/service: "picture-upload-channels"
+  name: picture-upload-channels
   namespace: order-processing
 spec:
   replicas: 1
@@ -595,7 +595,7 @@ spec:
       serviceAccountName: order-processing
       containers:
         - image: mailing-service-cron
-          name: picture-upload
+          name: picture-upload-channels
           command:
             - php
             - artisan
@@ -653,9 +653,9 @@ kind: Deployment
 metadata:
   labels: &labels
     domain: order-processing
-    app: refund-notification
-    tags.datadoghq.com/service: "refund-notification"
-  name: refund-notification
+    app: refund-notification-channels
+    tags.datadoghq.com/service: "refund-notification-channels"
+  name: refund-notification-channels
   namespace: order-processing
 spec:
   replicas: 1
@@ -668,7 +668,7 @@ spec:
       serviceAccountName: order-processing
       containers:
         - image: mailing-service-cron
-          name: refund-notification
+          name: refund-notification-channels
           command:
             - php
             - artisan
@@ -726,9 +726,9 @@ kind: Deployment
 metadata:
   labels: &labels
     domain: order-processing
-    app: return-notification
-    tags.datadoghq.com/service: "return-notification"
-  name: return-notification
+    app: return-notification-channels
+    tags.datadoghq.com/service: "return-notification-channels"
+  name: return-notification-channels
   namespace: order-processing
 spec:
   replicas: 1
@@ -741,7 +741,7 @@ spec:
       serviceAccountName: order-processing
       containers:
         - image: mailing-service-cron
-          name: return-notification
+          name: return-notification-channels
           command:
             - php
             - artisan
@@ -799,9 +799,9 @@ kind: Deployment
 metadata:
   labels: &labels
     domain: order-processing
-    app: shipping-confirmation
-    tags.datadoghq.com/service: "shipping-confirmation"
-  name: shipping-confirmation
+    app: shipping-confirmation-channels
+    tags.datadoghq.com/service: "shipping-confirmation-channels"
+  name: shipping-confirmation-channels
   namespace: order-processing
 spec:
   replicas: 1
@@ -814,7 +814,7 @@ spec:
       serviceAccountName: order-processing
       containers:
         - image: mailing-service-cron
-          name: shipping-confirmation
+          name: shipping-confirmation-channels
           command:
             - php
             - artisan
@@ -870,11 +870,11 @@ spec:
 apiVersion: batch/v1
 kind: CronJob
 metadata:
-  name: mailing-delete-cron
+  name: mailing-delete-cron-channels
   namespace: order-processing
   labels:
     domain: order-processing
-    app: mailing-delete-cron
+    app: mailing-delete-cron-channels
 spec:
   concurrencyPolicy: Forbid
   schedule: "10 7 * * *"
@@ -885,7 +885,7 @@ spec:
       template:
         spec:
           containers:
-            - name: mailing-delete-cron
+            - name: mailing-delete-cron-channels
               image: mailing-service-cron
               command:
                 - php
