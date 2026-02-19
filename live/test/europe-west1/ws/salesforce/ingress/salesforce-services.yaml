@@ -64,6 +64,21 @@ spec:
         - name: auctions-service
           passHostHeader: true
           port: 80
+          
+    - kind: Rule
+      match: Host(`shops-services-test.vidaxl.org`) && PathPrefix(`/webshop-crawler`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+        - name: webshop-crawler-rewrite
+          namespace: salesforce
+        - name: api-cors
+          namespace: salesforce
+      services:
+        - name: webshop-crawler
+          passHostHeader: true
+          port: 8080
+      
     - kind: Rule
       match: Host(`shops-services-test.vidaxl.org`) && PathPrefix(`/dropshippers-service`)
       middlewares:
