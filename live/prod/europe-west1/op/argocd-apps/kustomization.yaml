@@ -33,6 +33,7 @@ resources:
 - sap-service.yaml
 - aftership-service.yaml
 - grafana-helm.yaml
+- mailing-service-channels.yaml
 
 patches:
 - target:
