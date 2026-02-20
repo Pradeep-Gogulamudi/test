@@ -12,7 +12,7 @@ spec:
   source:
     path: live/prod/europe-west1/op/mailing-service-channels
 
-  # Sync policy automatic for test environment
+  # Sync policy automatic for prod environment
   syncPolicy:
     automated:
       prune: true
