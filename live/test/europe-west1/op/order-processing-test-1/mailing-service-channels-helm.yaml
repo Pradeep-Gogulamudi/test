@@ -38,7 +38,7 @@ spec:
     spec:
       serviceAccountName: order-processing-test-1
       containers:
-        - image: mailing-service-channels-web
+        - image: mailing-service-web
           name: mailing-service-channels-web
           env:
             - name: FPM_HOST
@@ -52,7 +52,7 @@ spec:
               memory: 256Mi
           ports:
             - containerPort: 80
-        - image: mailing-service-channels-fpm
+        - image: mailing-service-fpm
           name: mailing-service-channels-fpm
           env:
             - name: LOGFORMAT
@@ -80,7 +80,7 @@ spec:
           ports:
             - containerPort: 9000
       initContainers:
-        - image: mailing-service-channels-fpm
+        - image: mailing-service-cron
           name: mailing-service-channels-migrations
           command: 
             - php
@@ -156,7 +156,7 @@ spec:
     spec:
       serviceAccountName: order-processing-test-1
       containers:
-        - image: mailing-service-channels-cron
+        - image: mailing-service-cron
           name: error-notification-channels
           command:
             - php
@@ -229,7 +229,7 @@ spec:
     spec:
       serviceAccountName: order-processing-test-1
       containers:
-        - image: mailing-service-channels-cron
+        - image: mailing-service-cron
           name: full-replacement-channels
           command:
             - php
@@ -302,7 +302,7 @@ spec:
     spec:
       serviceAccountName: order-processing-test-1
       containers:
-        - image: mailing-service-channels-cron
+        - image: mailing-service-cron
           name: invoice-channels
           command:
             - php
@@ -375,7 +375,7 @@ spec:
     spec:
       serviceAccountName: order-processing-test-1
       containers:
-        - image: mailing-service-channels-cron
+        - image: mailing-service-cron
           name: order-confirmation-channels
           command:
             - php
@@ -448,7 +448,7 @@ spec:
     spec:
       serviceAccountName: order-processing-test-1
       containers:
-        - image: mailing-service-channels-cron
+        - image: mailing-service-cron
           name: partial-replacement-channels
           command:
             - php
@@ -521,7 +521,7 @@ spec:
     spec:
       serviceAccountName: order-processing-test-1
       containers:
-        - image: mailing-service-channels-cron
+        - image: mailing-service-cron
           name: payment-instructions-channels
           command:
             - php
@@ -594,7 +594,7 @@ spec:
     spec:
       serviceAccountName: order-processing-test-1
       containers:
-        - image: mailing-service-channels-cron
+        - image: mailing-service-cron
           name: picture-upload-channels
           command:
             - php
@@ -667,7 +667,7 @@ spec:
     spec:
       serviceAccountName: order-processing-test-1
       containers:
-        - image: mailing-service-channels-cron
+        - image: mailing-service-cron
           name: refund-confirmation-channels
           command:
             - php
@@ -740,7 +740,7 @@ spec:
     spec:
       serviceAccountName: order-processing-test-1
       containers:
-        - image: mailing-service-channels-cron
+        - image: mailing-service-cron
           name: refund-notification-channels
           command:
             - php
@@ -813,7 +813,7 @@ spec:
     spec:
       serviceAccountName: order-processing-test-1
       containers:
-        - image: mailing-service-channels-cron
+        - image: mailing-service-cron
           name: return-notification-channels
           command:
             - php
@@ -886,7 +886,7 @@ spec:
     spec:
       serviceAccountName: order-processing-test-1
       containers:
-        - image: mailing-service-channels-cron
+        - image: mailing-service-cron
           name: shipping-confirmation-channels
           command:
             - php
@@ -959,7 +959,7 @@ spec:
         spec:
           containers:
             - name: mailing-delete-cron-channels
-              image: mailing-service-channels-cron
+              image: mailing-service-cron
               command:
                 - php
                 - artisan
