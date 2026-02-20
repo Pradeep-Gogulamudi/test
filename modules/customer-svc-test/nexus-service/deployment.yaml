@@ -50,6 +50,8 @@ spec:
           valueFrom:
             fieldRef:
               fieldPath: status.hostIP
+        - name: DD_TAGS
+          value: "domain_name:customer_service"
         livenessProbe:
           httpGet:
             port: 3000
