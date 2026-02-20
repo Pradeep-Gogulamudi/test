@@ -5,18 +5,18 @@ kind: Service
 metadata:
   labels:
     domain: order-processing
-    app: mailing-service
-  name: mailing-service
+    app: mailing-service-channels
+  name: mailing-service-channels
   namespace: order-processing-test-4
 spec:
   type: ClusterIP
   ports:
-    - name: mailing-service
+    - name: mailing-service-channels
       port: 80
       targetPort: 80
   selector:
     domain: order-processing
-    app: mailing-service
+    app: mailing-service-channels
 ---
 # Source: template-service/templates/deployment.yaml
 apiVersion: apps/v1
@@ -24,9 +24,9 @@ kind: Deployment
 metadata:
   labels: &labels
     domain: order-processing
-    app: mailing-service
-    tags.datadoghq.com/service: "mailing-service"
-  name: mailing-service
+    app: mailing-service-channels
+    tags.datadoghq.com/service: "mailing-service-channels"
+  name: mailing-service-channels
   namespace: order-processing-test-4
 spec:
   replicas: 1
@@ -38,8 +38,8 @@ spec:
     spec:
       serviceAccountName: order-processing-test-4
       containers:
-        - image: mailing-service-web
-          name: mailing-service-web
+        - image: mailing-service-channels-web
+          name: mailing-service-channels-web
           env:
             - name: FPM_HOST
               value: 127.0.0.1:9000
@@ -52,8 +52,8 @@ spec:
               memory: 256Mi
           ports:
             - containerPort: 80
-        - image: mailing-service-fpm
-          name: mailing-service-fpm
+        - image: mailing-service-channels-fpm
+          name: mailing-service-channels-fpm
           env:
             - name: LOGFORMAT
               value: json
@@ -80,8 +80,8 @@ spec:
           ports:
             - containerPort: 9000
       initContainers:
-        - image: mailing-service-fpm
-          name: mailing-service-migrations
+        - image: mailing-service-channels-fpm
+          name: mailing-service-channels-migrations
           command: 
             - php
             - artisan
@@ -114,7 +114,7 @@ spec:
       volumes:
         - name: config
           secret:
-            secretName: mailing-service
+            secretName: mailing-service-channels
         - name: server-ca
           secret:
             secretName: cancellation-service
@@ -156,7 +156,7 @@ spec:
     spec:
       serviceAccountName: order-processing-test-4
       containers:
-        - image: mailing-service-cron
+        - image: mailing-service-channels-cron
           name: error-notification-channels
           command:
             - php
@@ -187,7 +187,7 @@ spec:
       volumes:
         - name: config
           secret:
-            secretName: mailing-service
+            secretName: mailing-service-channels
         - name: server-ca
           secret:
             secretName: cancellation-service
@@ -229,7 +229,7 @@ spec:
     spec:
       serviceAccountName: order-processing-test-4
       containers:
-        - image: mailing-service-cron
+        - image: mailing-service-channels-cron
           name: full-replacement-channels
           command:
             - php
@@ -260,7 +260,7 @@ spec:
       volumes:
         - name: config
           secret:
-            secretName: mailing-service
+            secretName: mailing-service-channels
         - name: server-ca
           secret:
             secretName: cancellation-service
@@ -302,7 +302,7 @@ spec:
     spec:
       serviceAccountName: order-processing-test-4
       containers:
-        - image: mailing-service-cron
+        - image: mailing-service-channels-cron
           name: invoice-channels
           command:
             - php
@@ -333,7 +333,7 @@ spec:
       volumes:
         - name: config
           secret:
-            secretName: mailing-service
+            secretName: mailing-service-channels
         - name: server-ca
           secret:
             secretName: cancellation-service
@@ -375,7 +375,7 @@ spec:
     spec:
       serviceAccountName: order-processing-test-4
       containers:
-        - image: mailing-service-cron
+        - image: mailing-service-channels-cron
           name: order-confirmation-channels
           command:
             - php
@@ -406,7 +406,7 @@ spec:
       volumes:
         - name: config
           secret:
-            secretName: mailing-service
+            secretName: mailing-service-channels
         - name: server-ca
           secret:
             secretName: cancellation-service
@@ -448,7 +448,7 @@ spec:
     spec:
       serviceAccountName: order-processing-test-4
       containers:
-        - image: mailing-service-cron
+        - image: mailing-service-channels-cron
           name: partial-replacement-channels
           command:
             - php
@@ -479,7 +479,7 @@ spec:
       volumes:
         - name: config
           secret:
-            secretName: mailing-service
+            secretName: mailing-service-channels
         - name: server-ca
           secret:
             secretName: cancellation-service
@@ -521,7 +521,7 @@ spec:
     spec:
       serviceAccountName: order-processing-test-4
       containers:
-        - image: mailing-service-cron
+        - image: mailing-service-channels-cron
           name: payment-instructions-channels
           command:
             - php
@@ -552,7 +552,7 @@ spec:
       volumes:
         - name: config
           secret:
-            secretName: mailing-service
+            secretName: mailing-service-channels
         - name: server-ca
           secret:
             secretName: cancellation-service
@@ -594,7 +594,7 @@ spec:
     spec:
       serviceAccountName: order-processing-test-4
       containers:
-        - image: mailing-service-cron
+        - image: mailing-service-channels-cron
           name: picture-upload-channels
           command:
             - php
@@ -625,7 +625,7 @@ spec:
       volumes:
         - name: config
           secret:
-            secretName: mailing-service
+            secretName: mailing-service-channels
         - name: server-ca
           secret:
             secretName: cancellation-service
@@ -667,7 +667,7 @@ spec:
     spec:
       serviceAccountName: order-processing-test-4
       containers:
-        - image: mailing-service-cron
+        - image: mailing-service-channels-cron
           name: refund-notification-channels
           command:
             - php
@@ -698,7 +698,7 @@ spec:
       volumes:
         - name: config
           secret:
-            secretName: mailing-service
+            secretName: mailing-service-channels
         - name: server-ca
           secret:
             secretName: cancellation-service
@@ -740,7 +740,7 @@ spec:
     spec:
       serviceAccountName: order-processing-test-4
       containers:
-        - image: mailing-service-cron
+        - image: mailing-service-channels-cron
           name: return-notification-channels
           command:
             - php
@@ -771,7 +771,7 @@ spec:
       volumes:
         - name: config
           secret:
-            secretName: mailing-service
+            secretName: mailing-service-channels
         - name: server-ca
           secret:
             secretName: cancellation-service
@@ -813,7 +813,7 @@ spec:
     spec:
       serviceAccountName: order-processing-test-4
       containers:
-        - image: mailing-service-cron
+        - image: mailing-service-channels-cron
           name: shipping-confirmation-channels
           command:
             - php
@@ -844,7 +844,7 @@ spec:
       volumes:
         - name: config
           secret:
-            secretName: mailing-service
+            secretName: mailing-service-channels
         - name: server-ca
           secret:
             secretName: cancellation-service
@@ -886,7 +886,7 @@ spec:
         spec:
           containers:
             - name: mailing-delete-cron-channels
-              image: mailing-service-cron
+              image: mailing-service-channels-cron
               command:
                 - php
                 - artisan
@@ -916,7 +916,7 @@ spec:
           volumes:
             - name: config
               secret:
-                secretName: mailing-service
+                secretName: mailing-service-channels
             - name: server-ca
               secret:
                 secretName: cancellation-service
@@ -940,7 +940,7 @@ spec:
 apiVersion: external-secrets.io/v1beta1
 kind: ExternalSecret
 metadata:
-  name: mailing-service-eso
+  name: mailing-service-channels-eso
   namespace: order-processing-test-4
 spec:
   refreshInterval: 10m
@@ -948,32 +948,32 @@ spec:
     kind: ClusterSecretStore
     name: op-secretstore
   target:
-    name: mailing-service
+    name: mailing-service-channels
     creationPolicy: Owner
   data:
     - secretKey: config
       remoteRef:
-        key: mailing-service-test-4-config
+        key: mailing-service-channels-test-4-config
 ---
 # Source: template-service/templates/ingress.yaml
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
-  name: mailing-service-https
+  name: mailing-service-channels-https
   namespace: order-processing-test-4
 spec:
   entryPoints:
     - websecure
   routes:
     - kind: Rule
-      match: Host(`op-esb-test-4.vidaxl.org`) && PathPrefix(`/mailing-service`)
+      match: Host(`op-esb-test-4.vidaxl.org`) && PathPrefix(`/mailing-service-channels`)
       middlewares:
-        - name: mailing-service-redirect
-        - name: mailing-service-rewrite
+        - name: mailing-service-channels-redirect
+        - name: mailing-service-channels-rewrite
         - name: ipwhitelist
           namespace: default
       services:
-        - name: mailing-service
+        - name: mailing-service-channels
           passHostHeader: true
           port: 80
   tls:
@@ -985,21 +985,21 @@ spec:
 apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
-  name: mailing-service-redirect
+  name: mailing-service-channels-redirect
   namespace: order-processing-test-4
 spec:
   redirectRegex:
     permanent: true
-    regex: https://op-esb-test-4.vidaxl.org/mailing-service$
-    replacement: https://op-esb-test-4.vidaxl.org/mailing-service/
+    regex: https://op-esb-test-4.vidaxl.org/mailing-service-channels$
+    replacement: https://op-esb-test-4.vidaxl.org/mailing-service-channels/
 ---
 # Source: template-service/templates/ingress.yaml
 apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
-  name: mailing-service-rewrite
+  name: mailing-service-channels-rewrite
   namespace: order-processing-test-4
 spec:
   replacePathRegex:
-    regex: ^/mailing-service/(.*)
+    regex: ^/mailing-service-channels/(.*)
     replacement: /$1
