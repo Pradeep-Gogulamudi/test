@@ -45,6 +45,8 @@ spec:
           valueFrom:
             fieldRef:
               fieldPath: status.hostIP
+        - name: DD_TAGS
+          value: "domain_name:customer_service"
         envFrom:
           - secretRef:
               name: cs-ai
