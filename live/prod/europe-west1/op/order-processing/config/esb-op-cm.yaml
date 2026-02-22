@@ -20,7 +20,7 @@ data:
   ORDER_SERVICE_BASE_URL: 'https://customer-services.vidaxl.beer/order-service/api/order'
   TRACKING_SERVICE_BASE_URL: 'https://customer-services.vidaxl.beer/tracking-service/api/tracking'
   STOCKS_SERVICE_BASE_URL: 'https://pc-services-cts.vidaxl.org/stocks-service/v1/inventory'
-  TRACKING_PORTAL_BASE_URL: 'https://tracking.vidaxl.org/'
+  TRACKING_PORTAL_BASE_URL: 'https://tracking.vidaxl.com/'
   CORS_BASE_URL: 'Access-Control-Allow-Origin: https://tracking.vidaxl.org/'
   RMQ_VHOST: '/'
   ESB_GUI_URL: 'https://op-management.vidaxl.org'
