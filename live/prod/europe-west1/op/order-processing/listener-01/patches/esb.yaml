@@ -12,7 +12,7 @@ spec:
     spec:
       containers:
         - name: esb
-          command: ["/usr/bin/php", "/var/www/public/index.php", "master", "start"]
+          command: ["/start.sh"]
           env:
             - name: ESB_HOSTNAME
               value: esb-listener-01
