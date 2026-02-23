@@ -7,7 +7,8 @@ spec:
     spec:
       containers:
         - name: esb
-          command: ["/usr/bin/php", "/var/www/public/index.php", "master", "start"]
+          command: ["sh", "-c"]
+          args: ["haproxy -D -f /var/www/docker_configs/haproxy.cfg && /usr/bin/php /var/www/public/index.php master start"]
           env:
             - name: ESB_HOSTNAME
               value: esb-listener
