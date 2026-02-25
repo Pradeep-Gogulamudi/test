@@ -11,10 +11,10 @@ commonLabels:
 images:
 - name: aftership-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/aftership-service-cron
-  newTag: prod-deploy-20968
+  newTag: prod-deploy-21121
 - name: aftership-service-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/aftership-service-fpm
-  newTag: prod-deploy-20968
+  newTag: prod-deploy-21121
 - name: aftership-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/aftership-service-web
-  newTag: prod-deploy-20968
+  newTag: prod-deploy-21121
