@@ -48,7 +48,7 @@ spec:
               value: "true"
           volumeMounts:
             - mountPath: /var/www/data/log
-              name: varwwwdatalog  
+              name: varwwwdatalog
       volumes:
         - name: varwwwdatalog
           emptyDir: {}
