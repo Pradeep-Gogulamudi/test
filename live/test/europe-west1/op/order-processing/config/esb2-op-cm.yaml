@@ -25,3 +25,5 @@ data:
   RMQ_VHOST: 'esb2'
   ESB_GUI_URL: 'https://op-management-test.vidaxl.org'
   ESB_VERSION: 'TEST_ESB2'
+  ES_INDEX_AUDIT_LOG: 'esb2_audit_log'
+  ES_INDEX_ERROR_QUEUE_DAILY_COUNT: 'esb2_error_queue_daily_count'
