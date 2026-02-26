@@ -13,6 +13,8 @@ spec:
               cpu: 50m
               memory: 256Mi
           env:
+            - name: RMQ_HOST
+              value: rabbitmq-instance.rabbitmq-system.svc.cluster.local
             - name: ESB_HOSTNAME
               value: esb-connector
             - name: STACK_ENV
