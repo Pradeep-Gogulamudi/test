@@ -30,11 +30,6 @@ spec:
                 secretKeyRef:
                   name: esb
                   key: RMQ_USER
-            - name: RMQ_HOST
-              valueFrom:
-                secretKeyRef:
-                  name: esb
-                  key: RMQ_HOST
             - name: DB_PASSWORD
               valueFrom:
                 secretKeyRef:
