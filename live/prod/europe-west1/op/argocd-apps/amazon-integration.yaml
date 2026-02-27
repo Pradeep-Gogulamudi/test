@@ -1,7 +1,7 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: integration-amazon
+  name: amazon-integration
   namespace: argocd
   labels:
     domain: order-processing
