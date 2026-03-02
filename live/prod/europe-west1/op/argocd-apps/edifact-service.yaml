@@ -8,6 +8,6 @@ metadata:
 spec:
   project: order-processing
   destination:
-    namespace: edifact-service
+    namespace: order-processing
   source:
     path: live/prod/europe-west1/op/edifact-service
