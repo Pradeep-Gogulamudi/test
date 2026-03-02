@@ -82,7 +82,11 @@ spec:
       initContainers:
         - image: integration-amazon-fpm
           name: integration-amazon-migrations
-          command: ["php", "artisan", "migrate", "--force"]
+          command: 
+            - php
+            - artisan
+            - migrate
+            - --force
           env:
             - name: LOGFORMAT
               value: "json"
@@ -860,7 +864,7 @@ metadata:
     app: amazon-monthly-orders-fe
 spec:
   concurrencyPolicy: Forbid
-  schedule: "5 * * * *"
+  schedule: "10 * * * *"
   successfulJobsHistoryLimit: 1
   failedJobsHistoryLimit: 1
   jobTemplate:
@@ -932,7 +936,7 @@ metadata:
     app: amazon-monthly-orders-na
 spec:
   concurrencyPolicy: Forbid
-  schedule: "10 * * * *"
+  schedule: "5 * * * *"
   successfulJobsHistoryLimit: 1
   failedJobsHistoryLimit: 1
   jobTemplate:
@@ -948,76 +952,6 @@ spec:
                 - amz:orders
                 - na
                 - --monthly
-              imagePullPolicy: Always
-              env:
-                - name: LOGFORMAT
-                  value: "json"
-              resources:
-                requests:
-                  cpu: 50m
-                  memory: 256Mi
-              volumeMounts:
-                - name: config
-                  mountPath: "/opt/apps/integration-amazon/.env"
-                  subPath: config
-                - name: server-ca
-                  mountPath: /certs/server-ca.pem
-                  subPath: server-ca.pem
-                - name: client-cert
-                  mountPath: /certs/client-cert.pem
-                  subPath: client-cert.pem
-                - name: client-key
-                  mountPath: /certs/client-key.pem
-                  subPath: client-key.pem
-          restartPolicy: OnFailure
-          volumes:
-            - name: config
-              secret:
-                secretName: integration-amazon
-            - name: server-ca
-              secret:
-                secretName: cancellation-service
-                items:
-                  - key: server-ca.pem
-                    path: server-ca.pem
-            - name: client-cert
-              secret:
-                secretName: cancellation-service
-                items:
-                  - key: client-cert.pem
-                    path: client-cert.pem
-            - name: client-key
-              secret:
-                secretName: cancellation-service
-                items:
-                  - key: client-key.pem
-                    path: client-key.pem
----
-# Source: template-service/templates/cronjobs.yaml
-apiVersion: batch/v1
-kind: CronJob
-metadata:
-  name: amazon-process-cancellations
-  namespace: order-processing
-  labels:
-    domain: order-processing
-    app: amazon-process-cancellations
-spec:
-  concurrencyPolicy: Forbid
-  schedule: "*/1 * * * *"
-  successfulJobsHistoryLimit: 3
-  failedJobsHistoryLimit: 1
-  jobTemplate:
-    spec:
-      template:
-        spec:
-          containers:
-            - name: amazon-process-cancellations
-              image: integration-amazon-cron
-              command:
-                - php
-                - artisan
-                - amz:process-cancellations
               imagePullPolicy: Always
               env:
                 - name: LOGFORMAT

@@ -320,7 +320,7 @@ images:
   newTag: v0.1
 - name: fps-order-sync-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/fps-order-sync-service
-  newTag: 20260226.3-1953be48bcca1cc830d59c74f24952c8e9c51a16
+  newTag: 20260227.1-4fbfc304b9c07f1533f8c627a0981aec78ce1741
 - name: gdpr-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/gdpr-service
   newTag: 20251001.2-3608f4eccf500c082ac8c32d89edbeee62a88c02
@@ -338,16 +338,16 @@ images:
   newTag: 20251001.4-b105eb06a0658c8ba3c33351acd16134a8a96e6e
 - name: nexus-portal
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/nexus-portal
-  newTag: acc-20260224.6-67b6cb1fc7a46a401b44b73091da85e76440f4e5
+  newTag: acc-20260227.13-96c34de713d5d8e48ec8c289880efecbe82af880
 - name: nexus-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/nexus-service
-  newTag: 20260224.3-bb85d6ebc36246a4cc5a8397544428a66de12c8e
+  newTag: 20260227.1-c658fed4a3258518f823a33b0eb017220e7acbb0
 - name: oauth-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/oauth-service
   newTag: 63c0c4b46b164a11bc889a4eee39ad4e8fcc2152
 - name: order-search-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/order-search-api-service
-  newTag: 20260224.11-395e50832474cfde2160247e5024690e0a32353c
+  newTag: 20260226.3-c35d06653008783645f06807c41a17ebfac3be3f
 - name: order-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/order-service
   newTag: 20251226.1-927520488039610fdda7e86560fd0049a96d9b31
