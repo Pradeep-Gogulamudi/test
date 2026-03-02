@@ -7,12 +7,9 @@ spec:
     spec:
       containers:
         - name: esb-gui
-          env:  
+          env:
             - name: MESSAGEBUSAPICLIENT_HOST
-              valueFrom:
-                secretKeyRef:
-                  name: esb
-                  key: RMQ_HOST
+              value: "rabbitmq-instance.rabbitmq-system.svc.cluster.local"
             - name: MESSAGEBUSAPICLIENT_USERNAME
               valueFrom:
                 secretKeyRef:
