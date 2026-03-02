@@ -54,6 +54,42 @@ patches:
   target:
     kind: Deployment
     name: image-api
+- path: patches/product-catalog-service.yaml
+  target:
+    kind: Deployment
+    name: product-catalog-service
+- path: patches/product-categories-service.yaml
+  target:
+    kind: Deployment
+    name: product-categories-service
+- path: patches/product-contents-service.yaml
+  target:
+    kind: Deployment
+    name: product-contents-service
+- path: patches/product-documents-service.yaml
+  target:
+    kind: Deployment
+    name: product-documents-service
+- path: patches/product-offers-service.yaml
+  target:
+    kind: Deployment
+    name: product-offers-service
+- path: patches/product-parent-service.yaml
+  target:
+    kind: Deployment
+    name: product-parent-service
+- path: patches/product-attributes-service.yaml
+  target:
+    kind: Deployment
+    name: product-attributes-service
+- path: patches/linked-products-service.yaml
+  target:
+    kind: Deployment
+    name: linked-products-service
+- path: patches/stocks-service.yaml
+  target:
+    kind: Deployment
+    name: stocks-service
 - path: patches/minreplicas-hpa.yaml
   target:
     kind: HorizontalPodAutoscaler
