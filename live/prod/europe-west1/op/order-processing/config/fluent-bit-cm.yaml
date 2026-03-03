@@ -5,18 +5,28 @@ metadata:
 data:
   fluent-bit.conf: |
     [SERVICE]
-        Flush        1
-        Daemon       off
-        Log_Level    info
+        Flush             5
+        Daemon            off
+        Log_Level         info
+        storage.max_chunks_up  128
 
     [INPUT]
-        Name               tail
-        Path               /var/www/data/log/*.log
-        Path_Key           filename
-        Buffer_Max_Size    5MB
-        Buffer_Chunk_Size  400k
-        Parser             docker
-        Tag                op-esb
+        Name              tail
+        Path              /var/www/data/log/*.log
+        Path_Key          filename
+        Buffer_Max_Size   10MB
+        Buffer_Chunk_Size 1MB
+        Skip_Long_Lines   On
+        Parser            docker
+        Tag               op-esb
+
+    [FILTER]
+        Name              throttle
+        Match             *
+        Rate              1000
+        Window            5
+        Print_Status      true
+        Interval          1s
 
     [OUTPUT]
         Name              datadog
@@ -28,4 +38,4 @@ data:
         log_level         info
         dd_service        ${SERVICE}
         dd_source         fluentbit
-        dd_tags           env:prod, service:${SERVICE}
+        dd_tags           env:prod,service:${SERVICE}
