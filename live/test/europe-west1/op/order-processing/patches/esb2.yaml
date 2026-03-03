@@ -15,8 +15,8 @@ spec:
               cpu: 1
               memory: 4Gi
           envFrom:
-            - configMapRef:
-                name: esb2-op-cm
+            - secretRef:
+                name: esb2-config
           env:
             - name: LOGFORMAT
               value: json
