@@ -12,7 +12,7 @@ spec:
     path: /metrics
   namespaceSelector:
     matchNames:
-      - cancellation-service
+      - order-processing
   selector:
     matchLabels:
       app: cancellation-service
