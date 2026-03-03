@@ -12,7 +12,7 @@ spec:
     path: /metrics
   namespaceSelector:
     matchNames:
-      - order-processing
+      - mailing-service
   selector:
     matchLabels:
       app: mailing-service
