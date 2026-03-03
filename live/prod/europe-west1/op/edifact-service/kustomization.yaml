@@ -3,15 +3,15 @@ kind: Kustomization
 
 resources:
 - edifact-service-helm.yaml
-- ../../../../../modules/order-processing/edifact-service
-- ingress
-- secrets
+# - ../../../../../modules/order-processing/edifact-service
+# - ingress
+# - secrets
 
-patches:
-- path: patches/sa-patch.yaml
-  target:
-    kind: ServiceAccount
-    name: edifact-service
+# patches:
+# - path: patches/sa-patch.yaml
+#   target:
+#     kind: ServiceAccount
+#     name: edifact-service
 
 commonLabels:
   domain: order-processing
