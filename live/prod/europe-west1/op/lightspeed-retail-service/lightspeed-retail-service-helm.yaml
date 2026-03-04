@@ -82,7 +82,11 @@ spec:
       initContainers:
         - image: lightspeed-retail-service-fpm
           name: lightspeed-retail-service-migrations
-          command: ["php", "artisan", "migrate", "--force"]
+          command: 
+            - php
+            - artisan
+            - migrate
+            - --force
           env:
             - name: LOGFORMAT
               value: "json"
@@ -443,7 +447,7 @@ spec:
               command:
                 - php
                 - artisan
-                - lightspeed:process-make-ready
+                - lightspeed:make-ready
               imagePullPolicy: Always
               env:
                 - name: LOGFORMAT
