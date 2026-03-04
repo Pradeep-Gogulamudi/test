@@ -2,9 +2,10 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
 resources:
-- ../../../../../modules/order-processing/lightspeed-retail-service
-- ingress
-- secrets
+- lightspeed-retail-service-helm.yaml
+# - ../../../../../modules/order-processing/lightspeed-retail-service
+# - ingress
+# - secrets
 
 # patches:
 # - path: patches/make-ready.yaml
