@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: redis-csai
+  namespace: argocd
+spec:
+  destination:
+    namespace: redis-csai
+  source:
+    path: live/test/europe-west1/cs/redis-csai
+  syncPolicy:
+    automated:
+      prune: true
+  ignoreDifferences:
+    - group: apps
+      kind: Deployment
+      jsonPointers:
+        - /spec/replicas
