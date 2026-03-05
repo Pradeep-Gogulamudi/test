@@ -83,10 +83,10 @@ spec:
         - image: temu-integration-service-fpm
           name: temu-integration-service-migrations
           command: 
-            - php
-            - artisan
-            - migrate
-            - --force
+            - sh
+            - -c
+            - |
+              php artisan migrate --force
           env:
             - name: LOGFORMAT
               value: "json"
@@ -213,11 +213,11 @@ spec:
 apiVersion: batch/v1
 kind: CronJob
 metadata:
-  name: temu-delete-orders-data
+  name: temu-delete-orders-data-order-requests
   namespace: order-processing-test-3
   labels:
     domain: order-processing
-    app: temu-delete-orders-data
+    app: temu-delete-orders-data-order-requests
 spec:
   concurrencyPolicy: Forbid
   schedule: "*/5 * * * *"
@@ -228,12 +228,84 @@ spec:
       template:
         spec:
           containers:
-            - name: temu-delete-orders-data
+            - name: temu-delete-orders-data-order-requests
               image: temu-integration-service-cron
               command:
                 - php
                 - artisan
                 - temu:delete-orders-data
+                - order_requests
+              imagePullPolicy: Always
+              env:
+                - name: LOGFORMAT
+                  value: "json"
+              resources:
+                requests:
+                  cpu: 50m
+                  memory: 256Mi
+              volumeMounts:
+                - name: config
+                  mountPath: "/opt/apps/temu-integration-service/.env"
+                  subPath: config
+                - name: server-ca
+                  mountPath: /certs/server-ca.pem
+                  subPath: server-ca.pem
+                - name: client-cert
+                  mountPath: /certs/client-cert.pem
+                  subPath: client-cert.pem
+                - name: client-key
+                  mountPath: /certs/client-key.pem
+                  subPath: client-key.pem
+          restartPolicy: OnFailure
+          volumes:
+            - name: config
+              secret:
+                secretName: temu-integration-service
+            - name: server-ca
+              secret:
+                secretName: cancellation-service
+                items:
+                  - key: server-ca.pem
+                    path: server-ca.pem
+            - name: client-cert
+              secret:
+                secretName: cancellation-service
+                items:
+                  - key: client-cert.pem
+                    path: client-cert.pem
+            - name: client-key
+              secret:
+                secretName: cancellation-service
+                items:
+                  - key: client-key.pem
+                    path: client-key.pem
+---
+# Source: template-service/templates/cronjobs.yaml
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: temu-delete-orders-data-order-snapshots
+  namespace: order-processing-test-3
+  labels:
+    domain: order-processing
+    app: temu-delete-orders-data-order-snapshots
+spec:
+  concurrencyPolicy: Forbid
+  schedule: "*/5 * * * *"
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 1
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+            - name: temu-delete-orders-data-order-snapshots
+              image: temu-integration-service-cron
+              command:
+                - php
+                - artisan
+                - temu:delete-orders-data
+                - order_snapshots
               imagePullPolicy: Always
               env:
                 - name: LOGFORMAT
@@ -423,11 +495,11 @@ spec:
 apiVersion: batch/v1
 kind: CronJob
 metadata:
-  name: temu-order-shipment
+  name: temu-order-shipments
   namespace: order-processing-test-3
   labels:
     domain: order-processing
-    app: temu-order-shipment
+    app: temu-order-shipments
 spec:
   concurrencyPolicy: Forbid
   schedule: "*/5 * * * *"
@@ -438,12 +510,12 @@ spec:
       template:
         spec:
           containers:
-            - name: temu-order-shipment
+            - name: temu-order-shipments
               image: temu-integration-service-cron
               command:
                 - php
                 - artisan
-                - temu:order-shipment
+                - temu:order-shipments
               imagePullPolicy: Always
               env:
                 - name: LOGFORMAT
@@ -584,6 +656,7 @@ spec:
                 - php
                 - artisan
                 - temu:process-orders
+                - '{{ .Values.processOrdersLimit | default 200 }}'
               imagePullPolicy: Always
               env:
                 - name: LOGFORMAT
@@ -654,6 +727,7 @@ spec:
                 - php
                 - artisan
                 - temu:ready
+                - '{{ .Values.readyLimit | default 200 }}'
               imagePullPolicy: Always
               env:
                 - name: LOGFORMAT
