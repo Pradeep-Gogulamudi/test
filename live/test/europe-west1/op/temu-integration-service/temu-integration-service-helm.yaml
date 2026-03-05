@@ -82,7 +82,11 @@ spec:
       initContainers:
         - image: temu-integration-service-fpm
           name: temu-integration-service-migrations
-          command: ["php", "artisan", "migrate", "--force"]
+          command: 
+            - php
+            - artisan
+            - migrate
+            - --force
           env:
             - name: LOGFORMAT
               value: "json"
@@ -131,6 +135,639 @@ spec:
                 path: client-key.pem
       nodeSelector:
         node_pool: esb
+---
+# Source: template-service/templates/queue-deployments.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels: &labels
+    domain: order-processing
+    app: shipment-queue
+    tags.datadoghq.com/service: "shipment-queue"
+  name: shipment-queue
+  namespace: order-processing
+spec:
+  replicas: 1
+  selector:
+    matchLabels: *labels
+  template:
+    metadata:
+      labels: *labels
+    spec:
+      serviceAccountName: order-processing
+      containers:
+        - image: temu-integration-service-cron
+          name: shipment-queue
+          command:
+            - php
+            - artisan
+            - queue:work
+            - --queue=shipment
+          env:
+            - name: LOGFORMAT
+              value: "json"
+          resources:
+            requests:
+              cpu: 50m
+              memory: 256Mi
+          volumeMounts:
+            - name: config
+              mountPath: "/opt/apps/temu-integration-service/.env"
+              subPath: config
+            - name: server-ca
+              mountPath: /certs/server-ca.pem
+              subPath: server-ca.pem
+            - name: client-cert
+              mountPath: /certs/client-cert.pem
+              subPath: client-cert.pem
+            - name: client-key
+              mountPath: /certs/client-key.pem
+              subPath: client-key.pem
+      
+      volumes:
+        - name: config
+          secret:
+            secretName: temu-integration-service
+        - name: server-ca
+          secret:
+            secretName: cancellation-service
+            items:
+              - key: server-ca.pem
+                path: server-ca.pem
+        - name: client-cert
+          secret:
+            secretName: cancellation-service
+            items:
+              - key: client-cert.pem
+                path: client-cert.pem
+        - name: client-key
+          secret:
+            secretName: cancellation-service
+            items:
+              - key: client-key.pem
+                path: client-key.pem      
+      nodeSelector:
+        node_pool: esb
+---
+# Source: template-service/templates/cronjobs.yaml
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: temu-delete-orders-data
+  namespace: order-processing
+  labels:
+    domain: order-processing
+    app: temu-delete-orders-data
+spec:
+  concurrencyPolicy: Forbid
+  schedule: "*/5 * * * *"
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 1
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+            - name: temu-delete-orders-data
+              image: temu-integration-service-cron
+              command:
+                - php
+                - artisan
+                - temu:delete-orders-data
+              imagePullPolicy: Always
+              env:
+                - name: LOGFORMAT
+                  value: "json"
+              resources:
+                requests:
+                  cpu: 50m
+                  memory: 256Mi
+              volumeMounts:
+                - name: config
+                  mountPath: "/opt/apps/temu-integration-service/.env"
+                  subPath: config
+                - name: server-ca
+                  mountPath: /certs/server-ca.pem
+                  subPath: server-ca.pem
+                - name: client-cert
+                  mountPath: /certs/client-cert.pem
+                  subPath: client-cert.pem
+                - name: client-key
+                  mountPath: /certs/client-key.pem
+                  subPath: client-key.pem
+          restartPolicy: OnFailure
+          volumes:
+            - name: config
+              secret:
+                secretName: temu-integration-service
+            - name: server-ca
+              secret:
+                secretName: cancellation-service
+                items:
+                  - key: server-ca.pem
+                    path: server-ca.pem
+            - name: client-cert
+              secret:
+                secretName: cancellation-service
+                items:
+                  - key: client-cert.pem
+                    path: client-cert.pem
+            - name: client-key
+              secret:
+                secretName: cancellation-service
+                items:
+                  - key: client-key.pem
+                    path: client-key.pem
+---
+# Source: template-service/templates/cronjobs.yaml
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: temu-order-amount
+  namespace: order-processing
+  labels:
+    domain: order-processing
+    app: temu-order-amount
+spec:
+  concurrencyPolicy: Forbid
+  schedule: "*/5 * * * *"
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 1
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+            - name: temu-order-amount
+              image: temu-integration-service-cron
+              command:
+                - php
+                - artisan
+                - temu:order-amount
+              imagePullPolicy: Always
+              env:
+                - name: LOGFORMAT
+                  value: "json"
+              resources:
+                requests:
+                  cpu: 50m
+                  memory: 256Mi
+              volumeMounts:
+                - name: config
+                  mountPath: "/opt/apps/temu-integration-service/.env"
+                  subPath: config
+                - name: server-ca
+                  mountPath: /certs/server-ca.pem
+                  subPath: server-ca.pem
+                - name: client-cert
+                  mountPath: /certs/client-cert.pem
+                  subPath: client-cert.pem
+                - name: client-key
+                  mountPath: /certs/client-key.pem
+                  subPath: client-key.pem
+          restartPolicy: OnFailure
+          volumes:
+            - name: config
+              secret:
+                secretName: temu-integration-service
+            - name: server-ca
+              secret:
+                secretName: cancellation-service
+                items:
+                  - key: server-ca.pem
+                    path: server-ca.pem
+            - name: client-cert
+              secret:
+                secretName: cancellation-service
+                items:
+                  - key: client-cert.pem
+                    path: client-cert.pem
+            - name: client-key
+              secret:
+                secretName: cancellation-service
+                items:
+                  - key: client-key.pem
+                    path: client-key.pem
+---
+# Source: template-service/templates/cronjobs.yaml
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: temu-order-details
+  namespace: order-processing
+  labels:
+    domain: order-processing
+    app: temu-order-details
+spec:
+  concurrencyPolicy: Forbid
+  schedule: "*/5 * * * *"
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 1
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+            - name: temu-order-details
+              image: temu-integration-service-cron
+              command:
+                - php
+                - artisan
+                - temu:order-details
+              imagePullPolicy: Always
+              env:
+                - name: LOGFORMAT
+                  value: "json"
+              resources:
+                requests:
+                  cpu: 50m
+                  memory: 256Mi
+              volumeMounts:
+                - name: config
+                  mountPath: "/opt/apps/temu-integration-service/.env"
+                  subPath: config
+                - name: server-ca
+                  mountPath: /certs/server-ca.pem
+                  subPath: server-ca.pem
+                - name: client-cert
+                  mountPath: /certs/client-cert.pem
+                  subPath: client-cert.pem
+                - name: client-key
+                  mountPath: /certs/client-key.pem
+                  subPath: client-key.pem
+          restartPolicy: OnFailure
+          volumes:
+            - name: config
+              secret:
+                secretName: temu-integration-service
+            - name: server-ca
+              secret:
+                secretName: cancellation-service
+                items:
+                  - key: server-ca.pem
+                    path: server-ca.pem
+            - name: client-cert
+              secret:
+                secretName: cancellation-service
+                items:
+                  - key: client-cert.pem
+                    path: client-cert.pem
+            - name: client-key
+              secret:
+                secretName: cancellation-service
+                items:
+                  - key: client-key.pem
+                    path: client-key.pem
+---
+# Source: template-service/templates/cronjobs.yaml
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: temu-order-shipment
+  namespace: order-processing
+  labels:
+    domain: order-processing
+    app: temu-order-shipment
+spec:
+  concurrencyPolicy: Forbid
+  schedule: "*/5 * * * *"
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 1
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+            - name: temu-order-shipment
+              image: temu-integration-service-cron
+              command:
+                - php
+                - artisan
+                - temu:order-shipment
+              imagePullPolicy: Always
+              env:
+                - name: LOGFORMAT
+                  value: "json"
+              resources:
+                requests:
+                  cpu: 50m
+                  memory: 256Mi
+              volumeMounts:
+                - name: config
+                  mountPath: "/opt/apps/temu-integration-service/.env"
+                  subPath: config
+                - name: server-ca
+                  mountPath: /certs/server-ca.pem
+                  subPath: server-ca.pem
+                - name: client-cert
+                  mountPath: /certs/client-cert.pem
+                  subPath: client-cert.pem
+                - name: client-key
+                  mountPath: /certs/client-key.pem
+                  subPath: client-key.pem
+          restartPolicy: OnFailure
+          volumes:
+            - name: config
+              secret:
+                secretName: temu-integration-service
+            - name: server-ca
+              secret:
+                secretName: cancellation-service
+                items:
+                  - key: server-ca.pem
+                    path: server-ca.pem
+            - name: client-cert
+              secret:
+                secretName: cancellation-service
+                items:
+                  - key: client-cert.pem
+                    path: client-cert.pem
+            - name: client-key
+              secret:
+                secretName: cancellation-service
+                items:
+                  - key: client-key.pem
+                    path: client-key.pem
+---
+# Source: template-service/templates/cronjobs.yaml
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: temu-orders
+  namespace: order-processing
+  labels:
+    domain: order-processing
+    app: temu-orders
+spec:
+  concurrencyPolicy: Forbid
+  schedule: "*/5 * * * *"
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 1
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+            - name: temu-orders
+              image: temu-integration-service-cron
+              command:
+                - php
+                - artisan
+                - temu:orders
+              imagePullPolicy: Always
+              env:
+                - name: LOGFORMAT
+                  value: "json"
+              resources:
+                requests:
+                  cpu: 50m
+                  memory: 256Mi
+              volumeMounts:
+                - name: config
+                  mountPath: "/opt/apps/temu-integration-service/.env"
+                  subPath: config
+                - name: server-ca
+                  mountPath: /certs/server-ca.pem
+                  subPath: server-ca.pem
+                - name: client-cert
+                  mountPath: /certs/client-cert.pem
+                  subPath: client-cert.pem
+                - name: client-key
+                  mountPath: /certs/client-key.pem
+                  subPath: client-key.pem
+          restartPolicy: OnFailure
+          volumes:
+            - name: config
+              secret:
+                secretName: temu-integration-service
+            - name: server-ca
+              secret:
+                secretName: cancellation-service
+                items:
+                  - key: server-ca.pem
+                    path: server-ca.pem
+            - name: client-cert
+              secret:
+                secretName: cancellation-service
+                items:
+                  - key: client-cert.pem
+                    path: client-cert.pem
+            - name: client-key
+              secret:
+                secretName: cancellation-service
+                items:
+                  - key: client-key.pem
+                    path: client-key.pem
+---
+# Source: template-service/templates/cronjobs.yaml
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: temu-process-orders
+  namespace: order-processing
+  labels:
+    domain: order-processing
+    app: temu-process-orders
+spec:
+  concurrencyPolicy: Forbid
+  schedule: "*/5 * * * *"
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 1
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+            - name: temu-process-orders
+              image: temu-integration-service-cron
+              command:
+                - php
+                - artisan
+                - temu:process-orders
+              imagePullPolicy: Always
+              env:
+                - name: LOGFORMAT
+                  value: "json"
+              resources:
+                requests:
+                  cpu: 50m
+                  memory: 256Mi
+              volumeMounts:
+                - name: config
+                  mountPath: "/opt/apps/temu-integration-service/.env"
+                  subPath: config
+                - name: server-ca
+                  mountPath: /certs/server-ca.pem
+                  subPath: server-ca.pem
+                - name: client-cert
+                  mountPath: /certs/client-cert.pem
+                  subPath: client-cert.pem
+                - name: client-key
+                  mountPath: /certs/client-key.pem
+                  subPath: client-key.pem
+          restartPolicy: OnFailure
+          volumes:
+            - name: config
+              secret:
+                secretName: temu-integration-service
+            - name: server-ca
+              secret:
+                secretName: cancellation-service
+                items:
+                  - key: server-ca.pem
+                    path: server-ca.pem
+            - name: client-cert
+              secret:
+                secretName: cancellation-service
+                items:
+                  - key: client-cert.pem
+                    path: client-cert.pem
+            - name: client-key
+              secret:
+                secretName: cancellation-service
+                items:
+                  - key: client-key.pem
+                    path: client-key.pem
+---
+# Source: template-service/templates/cronjobs.yaml
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: temu-ready
+  namespace: order-processing
+  labels:
+    domain: order-processing
+    app: temu-ready
+spec:
+  concurrencyPolicy: Forbid
+  schedule: "*/5 * * * *"
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 1
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+            - name: temu-ready
+              image: temu-integration-service-cron
+              command:
+                - php
+                - artisan
+                - temu:ready
+              imagePullPolicy: Always
+              env:
+                - name: LOGFORMAT
+                  value: "json"
+              resources:
+                requests:
+                  cpu: 50m
+                  memory: 256Mi
+              volumeMounts:
+                - name: config
+                  mountPath: "/opt/apps/temu-integration-service/.env"
+                  subPath: config
+                - name: server-ca
+                  mountPath: /certs/server-ca.pem
+                  subPath: server-ca.pem
+                - name: client-cert
+                  mountPath: /certs/client-cert.pem
+                  subPath: client-cert.pem
+                - name: client-key
+                  mountPath: /certs/client-key.pem
+                  subPath: client-key.pem
+          restartPolicy: OnFailure
+          volumes:
+            - name: config
+              secret:
+                secretName: temu-integration-service
+            - name: server-ca
+              secret:
+                secretName: cancellation-service
+                items:
+                  - key: server-ca.pem
+                    path: server-ca.pem
+            - name: client-cert
+              secret:
+                secretName: cancellation-service
+                items:
+                  - key: client-cert.pem
+                    path: client-cert.pem
+            - name: client-key
+              secret:
+                secretName: cancellation-service
+                items:
+                  - key: client-key.pem
+                    path: client-key.pem
+---
+# Source: template-service/templates/cronjobs.yaml
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: temu-shipping-details
+  namespace: order-processing
+  labels:
+    domain: order-processing
+    app: temu-shipping-details
+spec:
+  concurrencyPolicy: Forbid
+  schedule: "*/5 * * * *"
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 1
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+            - name: temu-shipping-details
+              image: temu-integration-service-cron
+              command:
+                - php
+                - artisan
+                - temu:shipping-details
+              imagePullPolicy: Always
+              env:
+                - name: LOGFORMAT
+                  value: "json"
+              resources:
+                requests:
+                  cpu: 50m
+                  memory: 256Mi
+              volumeMounts:
+                - name: config
+                  mountPath: "/opt/apps/temu-integration-service/.env"
+                  subPath: config
+                - name: server-ca
+                  mountPath: /certs/server-ca.pem
+                  subPath: server-ca.pem
+                - name: client-cert
+                  mountPath: /certs/client-cert.pem
+                  subPath: client-cert.pem
+                - name: client-key
+                  mountPath: /certs/client-key.pem
+                  subPath: client-key.pem
+          restartPolicy: OnFailure
+          volumes:
+            - name: config
+              secret:
+                secretName: temu-integration-service
+            - name: server-ca
+              secret:
+                secretName: cancellation-service
+                items:
+                  - key: server-ca.pem
+                    path: server-ca.pem
+            - name: client-cert
+              secret:
+                secretName: cancellation-service
+                items:
+                  - key: client-cert.pem
+                    path: client-cert.pem
+            - name: client-key
+              secret:
+                secretName: cancellation-service
+                items:
+                  - key: client-key.pem
+                    path: client-key.pem
 ---
 # Source: template-service/templates/external-secret.yaml
 apiVersion: external-secrets.io/v1beta1
