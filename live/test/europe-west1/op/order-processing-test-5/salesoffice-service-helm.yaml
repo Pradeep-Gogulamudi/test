@@ -83,11 +83,10 @@ spec:
         - image: salesoffice-service-fpm
           name: salesoffice-service-migrations
           command: 
-            - php
-            - artisan
-            - migrate
-            - --force
-            - --seed
+            - sh
+            - -c
+            - |
+              php artisan migrate --force --seed && php artisan cache:flush-all
           env:
             - name: LOGFORMAT
               value: "json"
