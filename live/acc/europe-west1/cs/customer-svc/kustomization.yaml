@@ -254,7 +254,7 @@ images:
   newTag: e297d5c1e4bda067cd091689a94398e11fc9882c
 - name: cs-cooling-off-period-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-cooling-off-period-service
-  newTag: 20250930.3-a4c86f0ab4d01cdbdb47309213a1e0615b67adf9
+  newTag: 20260304.7-32b4e149eed50445ab1c04a4214bcf8f1efe9393
 - name: cs-corea-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-corea-service
   newTag: de9fdc9a0deaf8a59465fedff3c5d7d68218fca0
@@ -308,10 +308,10 @@ images:
   newTag: 20250812.3-a7035fe425daeff2502f825d6845142f0e887528
 - name: cs-warranty-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-warranty-service
-  newTag: 20250909.2-148e37bfb70eda4080124f113f37d52dd3fda895
+  newTag: 20260305.1-699017b7ea7097682c6da4ba06c356a6f7acab52
 - name: elasticsearch-db-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/elasticsearch-db-service
-  newTag: 20251106.1-1bb769295316d2660fa441e3b6f82c33bcefcf82
+  newTag: 20260306.5-c241c632e22c122b61a152bef4afa4fad29697af
 - name: es-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/es-api-service
   newTag: d3b58a192434fd3a24ab6a3e6e4c9c9be1aa28ae
@@ -338,10 +338,10 @@ images:
   newTag: 20251001.4-b105eb06a0658c8ba3c33351acd16134a8a96e6e
 - name: nexus-portal
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/nexus-portal
-  newTag: acc-20260302.3-d768273f71e61e10ff3944abbadaf7ac82bd10a7
+  newTag: acc-20260306.2-ee957b672febe915bc0afd8397b905037f4b31dc
 - name: nexus-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/nexus-service
-  newTag: 20260227.1-c658fed4a3258518f823a33b0eb017220e7acbb0
+  newTag: 20260306.1-101076f7bd0a87410825b3cf5162c80beef5c81b
 - name: oauth-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/oauth-service
   newTag: 63c0c4b46b164a11bc889a4eee39ad4e8fcc2152
@@ -350,7 +350,7 @@ images:
   newTag: 20260226.3-c35d06653008783645f06807c41a17ebfac3be3f
 - name: order-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/order-service
-  newTag: 20251226.1-927520488039610fdda7e86560fd0049a96d9b31
+  newTag: 20260306.1-cdf2ba848e41a62135a9fd491b3ed541277e5014
 - name: order-service-v2
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/order-service-v2
   newTag: 20250806.2-4af6ca6f8d9ce83215e9ed62ca3b7ce311f3d08a

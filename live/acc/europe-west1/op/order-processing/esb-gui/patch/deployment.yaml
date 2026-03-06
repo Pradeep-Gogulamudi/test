@@ -7,51 +7,10 @@ spec:
     spec:
       containers:
         - name: esb-gui
-          env:
-            - name: MESSAGEBUSAPICLIENT_HOST
-              value: "rabbitmq-instance.rabbitmq-system.svc.cluster.local"
-            - name: MESSAGEBUSAPICLIENT_USERNAME
-              valueFrom:
-                secretKeyRef:
-                  name: esb
-                  key: RMQ_USER
-            - name: MESSAGEBUSAPICLIENT_PASSWORD
-              valueFrom:
-                secretKeyRef:
-                  name: esb
-                  key: RMQ_PASSWORD
-            - name: DB_MMC_PASSWORD
-              valueFrom:
-                secretKeyRef:
-                  name: esb
-                  key: DB_PASSWORD
-            - name: DB_MMC_USERNAME
-              valueFrom:
-                secretKeyRef:
-                  name: esb
-                  key: DB_USER
-            - name: PHINX_DB_PASSWORD
-              valueFrom:
-                secretKeyRef:
-                  name: esb
-                  key: DB_PASSWORD
-            - name: PHINX_DB_USER
-              valueFrom:
-                secretKeyRef:
-                  name: esb
-                  key: DB_USER
-            - name: OAUTH_APP_ID
-              valueFrom:
-                secretKeyRef:
-                  name: esb-gui
-                  key: OAUTH_APP_ID
-            - name: OAUTH_APP_SECRET
-              valueFrom:
-                secretKeyRef:
-                  name: esb-gui
-                  key: OAUTH_APP_SECRET
-            - name: OAUTH_TENANT
-              valueFrom:
-                secretKeyRef:
-                  name: esb-gui
-                  key: OAUTH_TENANT
+          resources:
+            requests:
+              cpu: 50m
+              memory: 256Mi
+          envFrom:
+            - secretRef:
+                name: esb-gui

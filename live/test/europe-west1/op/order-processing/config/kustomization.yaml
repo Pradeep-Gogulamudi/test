@@ -3,5 +3,3 @@ kind: Kustomization
 
 resources:
   - env-cm.yaml
-  - esb-op-cm.yaml
-  - esb2-op-cm.yaml
