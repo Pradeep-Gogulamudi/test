@@ -13,6 +13,7 @@ resources:
   - redis-auth.yaml
   - datadog.yaml
   - mongodb.yaml
+  - redis-csai.yaml
 
 
 patches:
