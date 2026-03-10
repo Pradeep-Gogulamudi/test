@@ -86,7 +86,7 @@ spec:
             - sh
             - -c
             - |
-              php artisan migrate --force --seed && php artisan cache:flush-all
+              php artisan migrate --force --seed && php artisan cache:flush-all && php artisan scribe:generate
           env:
             - name: LOGFORMAT
               value: "json"
