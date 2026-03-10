@@ -1,0 +1,86 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: esb-data-scrambler-customer-address-anonymize-job
+spec:
+  concurrencyPolicy: Forbid
+  schedule: "0 2 * * *"  # Daily at 2 AM
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          serviceAccountName: order-processing
+          containers:
+            - name: esb-data-scrambler-customer-address-anonymize
+              image: esb-data-scrambler
+              imagePullPolicy: IfNotPresent
+              command: ["/bin/sh", "-c"]
+              args: ["php anonymize_customer_address.php"]
+              volumeMounts:
+                - name: server-ca
+                  mountPath: /certs/server-ca.pem
+                  subPath: server-ca.pem
+                - name: client-cert
+                  mountPath: /certs/client-cert.pem
+                  subPath: client-cert.pem
+                - name: client-key
+                  mountPath: /certs/client-key.pem
+                  subPath: client-key.pem
+              env:
+                - name: SOURCE_MYSQL_HOST
+                  valueFrom:
+                    secretKeyRef:
+                      name: esb-data-scrambler
+                      key: SOURCE_MYSQL_HOST
+                - name: SOURCE_MYSQL_DATABASE
+                  valueFrom:
+                    secretKeyRef:
+                      name: esb-data-scrambler
+                      key: SOURCE_MYSQL_ORDER_DATABASE
+                - name: SOURCE_MYSQL_USER
+                  valueFrom:
+                    secretKeyRef:
+                      name: esb-data-scrambler
+                      key: SOURCE_MYSQL_USER
+                - name: SOURCE_MYSQL_PASSWORD
+                  valueFrom:
+                    secretKeyRef:
+                      name: esb-data-scrambler
+                      key: SOURCE_MYSQL_PASSWORD
+                - name: SALT_FOR_CRYPT
+                  valueFrom:
+                    secretKeyRef:
+                      name: esb-data-scrambler
+                      key: SALT_FOR_CRYPT
+                - name: CRYPT_ITERATIONS
+                  valueFrom:
+                    secretKeyRef:
+                      name: esb-data-scrambler
+                      key: CRYPT_ITERATIONS
+                - name: QUERY_LIMIT
+                  valueFrom:
+                    secretKeyRef:
+                      name: esb-data-scrambler
+                      key: QUERY_LIMIT
+                - name: USE_SOURCE_CERTS
+                  value: "true"
+          restartPolicy: OnFailure
+          volumes:
+            - name: server-ca
+              secret:
+                secretName: esb-data-scrambler
+                items:
+                  - key: server-ca.pem
+                    path: server-ca.pem
+            - name: client-cert
+              secret:
+                secretName: esb-data-scrambler
+                items:
+                  - key: client-cert.pem
+                    path: client-cert.pem
+            - name: client-key
+              secret:
+                secretName: esb-data-scrambler
+                items:
+                  - key: client-key.pem
+                    path: client-key.pem

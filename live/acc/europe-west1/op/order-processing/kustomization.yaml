@@ -28,6 +28,7 @@ resources:
 - esb2-connector
 - esb2-transformer
 - esb2-listener
+- esb-data-scrambler
 patches:
 - path: patches/sa-patch.yaml
   target:
@@ -90,7 +91,7 @@ images:
   newTag: acc-deploy-22311
 - name: esb-data-scrambler
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-data-scrambler
-  newTag: acc-3
+  newTag: 20260310.1-73390abdb7ffb890d3aafe2df53b4de35e63c98c
 - name: esb-focal
   newName: gcr.io/vdxl-mgmt-01/esb-op-focal
   newTag: acc-20

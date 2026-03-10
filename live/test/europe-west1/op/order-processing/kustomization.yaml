@@ -23,6 +23,7 @@ resources:
 - esb2-connector
 - esb2-transformer
 - esb2-listener
+- esb-data-scrambler
 # - vusiongroup-data-sync-service
 # - order-service
 # - ../secret-manager-service
@@ -129,7 +130,7 @@ images:
   newTag: OP-6627-22350
 - name: esb-data-scrambler
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-data-scrambler
-  newTag: main-16
+  newTag: 20260310.1-73390abdb7ffb890d3aafe2df53b4de35e63c98c
 - name: esb-focal
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-op-focal
   newTag: test-11
