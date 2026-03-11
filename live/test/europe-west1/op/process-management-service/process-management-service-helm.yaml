@@ -82,11 +82,11 @@ spec:
       initContainers:
         - image: process-management-service-fpm
           name: process-management-service-migrations
-          command: 
+          command:
             - sh
             - -c
             - |
-              php artisan migrate --force --seed && php artisan cache:flush-all && php artisan l5-swagger:generate
+              php artisan migrate --force --seed && php artisan cache:flush-all
           env:
             - name: LOGFORMAT
               value: "json"
@@ -110,7 +110,7 @@ spec:
             - name: client-key
               mountPath: /certs/client-key.pem
               subPath: client-key.pem
-      
+
       volumes:
         - name: config
           secret:
