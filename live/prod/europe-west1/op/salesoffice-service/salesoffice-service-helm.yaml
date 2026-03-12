@@ -29,7 +29,7 @@ metadata:
   name: salesoffice-service
   namespace: order-processing
 spec:
-  replicas: 3
+  replicas: 5
   selector:
     matchLabels: *labels
   template:
@@ -59,8 +59,8 @@ spec:
               value: json
           resources:
             limits:
-              cpu: 0.5
-              memory: 1Gi
+              cpu: 2
+              memory: 2Gi
             requests:
               cpu: 150m
               memory: 256Mi
@@ -82,11 +82,11 @@ spec:
       initContainers:
         - image: salesoffice-service-fpm
           name: salesoffice-service-migrations
-          command: 
-            - php
-            - artisan
-            - migrate
-            - --force
+          command:
+            - sh
+            - -c
+            - |
+              php artisan migrate --force
           env:
             - name: LOGFORMAT
               value: "json"
@@ -110,7 +110,7 @@ spec:
             - name: client-key
               mountPath: /certs/client-key.pem
               subPath: client-key.pem
-      
+
       volumes:
         - name: config
           secret:
