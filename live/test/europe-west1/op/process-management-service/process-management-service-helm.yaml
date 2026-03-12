@@ -77,16 +77,18 @@ spec:
             - name: client-key
               mountPath: /certs/client-key.pem
               subPath: client-key.pem
+            - name: swagger-shared
+              mountPath: "/opt/apps/process-management-service/storage/api-docs"
           ports:
             - containerPort: 9000
       initContainers:
         - image: process-management-service-fpm
           name: process-management-service-migrations
-          command: 
+          command:
             - sh
             - -c
             - |
-              php artisan migrate --force --seed && php artisan cache:flush-all && php artisan scribe:generate
+              php artisan migrate --force --seed && php artisan cache:flush-all && php artisan l5-swagger:generate
           env:
             - name: LOGFORMAT
               value: "json"
@@ -110,7 +112,9 @@ spec:
             - name: client-key
               mountPath: /certs/client-key.pem
               subPath: client-key.pem
-      
+            - name: swagger-shared
+              mountPath: "/opt/apps/process-management-service/storage/api-docs"
+
       volumes:
         - name: config
           secret:
@@ -133,6 +137,8 @@ spec:
             items:
               - key: client-key.pem
                 path: client-key.pem
+        - name: swagger-shared
+          emptyDir: {}
       nodeSelector:
         node_pool: esb
 ---

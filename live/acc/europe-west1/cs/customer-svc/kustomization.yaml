@@ -236,7 +236,7 @@ images:
   newTag: 20251204.1-546cc3256e9113d93a46d21f86f7d7a09cfc2860
 - name: cs-ai
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-ai
-  newTag: 20260310.7-5070970e299fc0817270bc34ffd8eb1bf733a3b9
+  newTag: 20260311.3-a9912e6819a1b516a51e54f5662d81c865448435
 - name: cs-api-automation
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-api-automation
   newTag: 20260224.2-145d40a3fe559e3d1e7ab5db7b60688053b409c0
@@ -311,7 +311,7 @@ images:
   newTag: 20260305.1-699017b7ea7097682c6da4ba06c356a6f7acab52
 - name: elasticsearch-db-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/elasticsearch-db-service
-  newTag: 20260309.2-6e47b0c98a83dc4b2834e4c7283406c9a3525624
+  newTag: 20260312.1-fd9d2f60cc512af0fe262ab551da48df2e5f5a56
 - name: es-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/es-api-service
   newTag: d3b58a192434fd3a24ab6a3e6e4c9c9be1aa28ae
@@ -338,7 +338,7 @@ images:
   newTag: 20251001.4-b105eb06a0658c8ba3c33351acd16134a8a96e6e
 - name: nexus-portal
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/nexus-portal
-  newTag: acc-20260310.3-eceee3f1d672e353e7f416156c25f8b08c3c7a45
+  newTag: acc-20260312.4-e99649446d9a5ab1789e4b88939e9c1076c74fdc
 - name: nexus-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/nexus-service
   newTag: 20260306.4-7f1b288e54e3aeca250a774b45c8a04b328d2392
@@ -347,7 +347,7 @@ images:
   newTag: 63c0c4b46b164a11bc889a4eee39ad4e8fcc2152
 - name: order-search-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/order-search-api-service
-  newTag: 20260310.8-89943db56fa20658fd0c0c31681a3f2de23d7857
+  newTag: 20260311.5-9670db916fbd2708d3028c283c7511089563a0f1
 - name: order-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/order-service
   newTag: 20260309.4-2f691f6a5bddfa4b24ecd639b7733a57c167fe44
