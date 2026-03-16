@@ -82,7 +82,11 @@ spec:
       initContainers:
         - image: mailing-service-fpm
           name: mailing-service-migrations
-          command: ["php", "artisan", "migrate", "--force"]
+          command:
+            - sh
+            - -c
+            - |
+              php artisan migrate --force
           env:
             - name: LOGFORMAT
               value: "json"
@@ -106,7 +110,7 @@ spec:
             - name: client-key
               mountPath: /certs/client-key.pem
               subPath: client-key.pem
-      
+
       volumes:
         - name: config
           secret:
@@ -862,6 +866,79 @@ spec:
       nodeSelector:
         node_pool: esb
 ---
+# Source: template-service/templates/queue-deployments.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels: &labels
+    domain: order-processing
+    app: shipping-status
+    tags.datadoghq.com/service: "shipping-status"
+  name: shipping-status
+  namespace: order-processing
+spec:
+  replicas: 1
+  selector:
+    matchLabels: *labels
+  template:
+    metadata:
+      labels: *labels
+    spec:
+      serviceAccountName: order-processing
+      containers:
+        - image: mailing-service-cron
+          name: shipping-status
+          command:
+            - php
+            - artisan
+            - queue:work
+            - --queue=shipping-status
+          env:
+            - name: LOGFORMAT
+              value: "json"
+          resources:
+            requests:
+              cpu: 50m
+              memory: 256Mi
+          volumeMounts:
+            - name: config
+              mountPath: "/opt/apps/mailing-service/.env"
+              subPath: config
+            - name: server-ca
+              mountPath: /certs/server-ca.pem
+              subPath: server-ca.pem
+            - name: client-cert
+              mountPath: /certs/client-cert.pem
+              subPath: client-cert.pem
+            - name: client-key
+              mountPath: /certs/client-key.pem
+              subPath: client-key.pem
+      
+      volumes:
+        - name: config
+          secret:
+            secretName: mailing-service
+        - name: server-ca
+          secret:
+            secretName: cancellation-service
+            items:
+              - key: server-ca.pem
+                path: server-ca.pem
+        - name: client-cert
+          secret:
+            secretName: cancellation-service
+            items:
+              - key: client-cert.pem
+                path: client-cert.pem
+        - name: client-key
+          secret:
+            secretName: cancellation-service
+            items:
+              - key: client-key.pem
+                path: client-key.pem      
+      nodeSelector:
+        node_pool: esb
+---
 # Source: template-service/templates/cronjobs.yaml
 apiVersion: batch/v1
 kind: CronJob
@@ -964,6 +1041,7 @@ spec:
     - kind: Rule
       match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/mailing-service`)
       middlewares:
+        - name: mailing-service-redirect
         - name: mailing-service-rewrite
         - name: ipwhitelist
           namespace: default
@@ -975,7 +1053,18 @@ spec:
     secretName: op-services-cert
     options:
       name: tls13
-      namespace: order-processing
+---
+# Source: template-service/templates/ingress.yaml
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: mailing-service-redirect
+  namespace: order-processing
+spec:
+  redirectRegex:
+    permanent: true
+    regex: https://op-services-test.vidaxl.org/mailing-service$
+    replacement: https://op-services-test.vidaxl.org/mailing-service/
 ---
 # Source: template-service/templates/ingress.yaml
 apiVersion: traefik.io/v1alpha1
