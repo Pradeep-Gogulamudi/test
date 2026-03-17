@@ -82,7 +82,7 @@ spec:
       initContainers:
         - image: temu-integration-service-fpm
           name: temu-integration-service-migrations
-          command: 
+          command:
             - sh
             - -c
             - |
@@ -110,7 +110,7 @@ spec:
             - name: client-key
               mountPath: /certs/client-key.pem
               subPath: client-key.pem
-      
+
       volumes:
         - name: config
           secret:
@@ -142,9 +142,9 @@ kind: Deployment
 metadata:
   labels: &labels
     domain: order-processing
-    app: shipment-queue
-    tags.datadoghq.com/service: "shipment-queue"
-  name: shipment-queue
+    app: temu-shipment-queue
+    tags.datadoghq.com/service: "temu-shipment-queue"
+  name: temu-shipment-queue
   namespace: order-processing-test-2
 spec:
   replicas: 1
@@ -157,7 +157,7 @@ spec:
       serviceAccountName: order-processing-test-2
       containers:
         - image: temu-integration-service-cron
-          name: shipment-queue
+          name: temu-shipment-queue
           command:
             - php
             - artisan
