@@ -50,18 +50,6 @@ patches:
   target:
     kind: Deployment
     name: image-backup-service
-- path: patches/couchbase-service.yaml
-  target:
-    kind: Deployment
-    name: couchbase-service
-- path: patches/middleman-service.yaml
-  target:
-    kind: Deployment
-    name: middleman-service
-- path: patches/image-api.yaml
-  target:
-    kind: Deployment
-    name: image-api
 
 commonLabels:
   domain: product-content
