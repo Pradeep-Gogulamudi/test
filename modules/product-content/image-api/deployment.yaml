@@ -3,6 +3,7 @@ kind: Deployment
 metadata:
   labels: &labels
     app: image-api
+    tags.datadoghq.com/service: image-api
   name: image-api
 spec:
   selector:

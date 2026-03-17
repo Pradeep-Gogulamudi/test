@@ -3,6 +3,7 @@ kind: Deployment
 metadata:
   labels: &labels
     app: stocks-service
+    tags.datadoghq.com/service: stocks-service
   name: stocks-service
 spec:
   selector:

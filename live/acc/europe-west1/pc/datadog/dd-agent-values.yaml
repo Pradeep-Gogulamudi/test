@@ -234,7 +234,9 @@ datadog:
   #   <KUBERNETES_NODE_LABEL>: <DATADOG_TAG_KEY>
 
   # datadog.podLabelsAsTags -- Provide a mapping of Kubernetes Labels to Datadog Tags
-  podLabelsAsTags: {}
+  # Propagate pod label to Datadog so each workload gets correct domain_name (content_creation).
+  podLabelsAsTags:
+    tags.datadoghq.com/domain_name: domain_name
   #   app: kube_app
   #   release: helm_release
   #   <KUBERNETES_LABEL>: <DATADOG_TAG_KEY>
@@ -252,9 +254,10 @@ datadog:
   # datadog.tags -- List of static tags to attach to every metric, event and service check collected by this Agent.
 
   ## Learn more about tagging: https://docs.datadoghq.com/tagging/
+  ## env + domain_name so all telemetry from this cluster has one tag set.
   tags:
-    - "domain_name:content_creation"
     - "env:acc"
+    - "domain_name:content_creation"
 
   # datadog.checksCardinality -- Sets the tag cardinality for the checks run by the Agent.
 
