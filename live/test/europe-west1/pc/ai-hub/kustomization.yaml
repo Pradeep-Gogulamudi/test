@@ -11,14 +11,8 @@ commonLabels:
   domain: product-content
   env: test
   region: europe-west1
-  tags.datadoghq.com/env: test
-  tags.datadoghq.com/domain_name: content_creation
 
 patches:
-- path: patches/datadog-env.yaml
-  target:
-    kind: Deployment
-    labelSelector: tags.datadoghq.com/env
 - path: patches/hub-api-service.yaml
   target:
     kind: Deployment

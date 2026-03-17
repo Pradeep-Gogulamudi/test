@@ -4,7 +4,6 @@ kind: Deployment
 metadata:
   labels: &labels
     app: content-api-cache-service
-    tags.datadoghq.com/service: content-api-cache-service
   name: content-api-cache-service
 spec:
   selector:

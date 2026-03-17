@@ -3,7 +3,6 @@ kind: Deployment
 metadata:
   labels: &labels
     app: couchbase-service
-    tags.datadoghq.com/service: couchbase-service
   name: couchbase-service
 spec:
   selector:

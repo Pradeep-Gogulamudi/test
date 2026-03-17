@@ -7,7 +7,6 @@ resources:
 
 commonLabels:
   app: esb-cron
-  tags.datadoghq.com/service: "esb-cron-02"
 
 patches:
   - path: patches/esb.yaml

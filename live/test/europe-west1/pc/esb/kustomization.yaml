@@ -17,10 +17,6 @@ resources:
 - pv.yaml
 
 patches:
-- path: patches/datadog-env.yaml
-  target:
-    kind: Deployment
-    labelSelector: tags.datadoghq.com/env
 - path: patches/sa-patch.yaml
   target:
     kind: ServiceAccount
@@ -34,8 +30,6 @@ commonLabels:
   domain: product-content
   env: test
   region: europe-west1
-  tags.datadoghq.com/env: test
-  tags.datadoghq.com/domain_name: content_creation
 images:
 - name: esb
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/pc-esb

@@ -4,7 +4,6 @@ kind: Deployment
 metadata:
   labels: &labels
     app: pim-couchbase
-    tags.datadoghq.com/service: pim-couchbase
   name: pim-couchbase
 spec:
   selector:
@@ -44,7 +43,7 @@ spec:
       volumes:
         - name: couchbase-cert-volume
           secret:
-            secretName: pim-couchbase-eso  # pragma: allowlist secret
+            secretName: pim-couchbase-eso
             items:
               - key: couchbase-root-cert
                 path: product-content-cms-test-root-certificate.txt # This should not be needed in the future.
