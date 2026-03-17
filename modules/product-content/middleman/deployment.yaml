@@ -3,6 +3,7 @@ kind: Deployment
 metadata:
   labels: &labels
     app: middleman-service
+    tags.datadoghq.com/service: middleman-service
   name: middleman-service
 spec:
   replicas: 1

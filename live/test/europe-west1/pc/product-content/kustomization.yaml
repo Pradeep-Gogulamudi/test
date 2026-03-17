@@ -14,6 +14,10 @@ resources:
 - secrets
 
 patches:
+- path: patches/datadog-env.yaml
+  target:
+    kind: Deployment
+    labelSelector: tags.datadoghq.com/env
 - path: patches/sa-patch.yaml
   target:
     kind: ServiceAccount
@@ -48,6 +52,8 @@ commonLabels:
   env: test
   node_env: development
   region: europe-west1
+  tags.datadoghq.com/env: test
+  tags.datadoghq.com/domain_name: content_creation
 
 images:
 - name: couchbase

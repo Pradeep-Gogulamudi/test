@@ -3,6 +3,7 @@ kind: Deployment
 metadata:
   labels: &labels
     app: product-categories-service
+    tags.datadoghq.com/service: product-categories-service
   name: product-categories-service
 spec:
   selector:

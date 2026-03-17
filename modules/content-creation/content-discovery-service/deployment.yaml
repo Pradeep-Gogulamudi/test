@@ -4,6 +4,7 @@ kind: Deployment
 metadata:
   labels: &labels
     app: content-discovery-service
+    tags.datadoghq.com/service: content-discovery-service
   name: content-discovery-service
   namespace: content-creation
 spec:

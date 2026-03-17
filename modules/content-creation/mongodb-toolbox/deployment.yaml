@@ -4,6 +4,7 @@ kind: Deployment
 metadata:
   labels: &labels
     app: mongodb-toolbox
+    tags.datadoghq.com/service: mongodb-toolbox
   name: mongodb-toolbox
 spec:
   selector:

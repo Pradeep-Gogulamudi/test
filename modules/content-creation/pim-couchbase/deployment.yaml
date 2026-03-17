@@ -4,6 +4,7 @@ kind: Deployment
 metadata:
   labels: &labels
     app: pim-couchbase
+    tags.datadoghq.com/service: pim-couchbase
   name: pim-couchbase
 spec:
   selector:

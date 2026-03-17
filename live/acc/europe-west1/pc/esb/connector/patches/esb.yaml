@@ -2,22 +2,9 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: not-important
-  labels:
-    tags.datadoghq.com/app: "esb"
-    tags.datadoghq.com/service: "esb-connector-01"
-    tags.datadoghq.com/domain: "product-content"
-    tags.datadoghq.com/env: acc
-    tags.datadoghq.com/version: 1.0.0
 spec:
   replicas: 3
   template:
-    metadata:
-      labels:
-        tags.datadoghq.com/app: "esb"
-        tags.datadoghq.com/service: "esb-connector-01"
-        tags.datadoghq.com/domain: "product-content"
-        tags.datadoghq.com/env: acc
-        tags.datadoghq.com/version: 1.0.0
     spec:
       containers:
         - name: esb
@@ -27,24 +14,6 @@ spec:
               value: esb-connector
             - name: STACK_ENV
               value: acc
-            - name: DD_ENV
-              valueFrom:
-                fieldRef:
-                  fieldPath: metadata.labels['tags.datadoghq.com/env']
-            - name: DD_SERVICE
-              valueFrom:
-                fieldRef:
-                  fieldPath: metadata.labels['tags.datadoghq.com/service']
-            - name: DD_VERSION
-              valueFrom:
-                fieldRef:
-                  fieldPath: metadata.labels['tags.datadoghq.com/version']
-            - name: DD_AGENT_HOST
-              valueFrom:
-                fieldRef:
-                  fieldPath: status.hostIP
-            - name: DD_LOGS_INJECTION
-              value: "true"
           livenessProbe:
             $patch: replace
             httpGet:

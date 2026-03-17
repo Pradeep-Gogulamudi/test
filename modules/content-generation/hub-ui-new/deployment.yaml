@@ -4,6 +4,7 @@ kind: Deployment
 metadata:
   labels: &labels
     app: hub-ui-new
+    tags.datadoghq.com/service: hub-ui-new
   name: hub-ui-new
 spec:
   selector:

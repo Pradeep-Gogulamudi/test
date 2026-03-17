@@ -14,6 +14,10 @@ resources:
 - pv
 
 patches:
+- path: patches/datadog-env.yaml
+  target:
+    kind: Deployment
+    labelSelector: tags.datadoghq.com/env
 - path: patches/sa-patch.yaml
   target:
     kind: ServiceAccount
@@ -46,50 +50,6 @@ patches:
   target:
     kind: Deployment
     name: image-backup-service
-- path: patches/product-catalog-service.yaml
-  target:
-    kind: Deployment
-    name: product-catalog-service
-- path: patches/product-categories-service.yaml
-  target:
-    kind: Deployment
-    name: product-categories-service
-- path: patches/product-contents-service.yaml
-  target:
-    kind: Deployment
-    name: product-contents-service
-- path: patches/product-documents-service.yaml
-  target:
-    kind: Deployment
-    name: product-documents-service
-- path: patches/product-offers-service.yaml
-  target:
-    kind: Deployment
-    name: product-offers-service
-- path: patches/product-parent-service.yaml
-  target:
-    kind: Deployment
-    name: product-parent-service
-- path: patches/product-attributes-service.yaml
-  target:
-    kind: Deployment
-    name: product-attributes-service
-- path: patches/linked-products-service.yaml
-  target:
-    kind: Deployment
-    name: linked-products-service
-- path: patches/stocks-service.yaml
-  target:
-    kind: Deployment
-    name: stocks-service
-- path: patches/product-finder-service.yaml
-  target:
-    kind: Deployment
-    name: product-finder-service
-- path: patches/productsup-service.yaml
-  target:
-    kind: Deployment
-    name: productsup-service
 - path: patches/couchbase-service.yaml
   target:
     kind: Deployment
@@ -108,6 +68,8 @@ commonLabels:
   env: acc
   node_env: development
   region: europe-west1
+  tags.datadoghq.com/env: acc
+  tags.datadoghq.com/domain_name: content_creation
 
 images:
 - name: couchbase
