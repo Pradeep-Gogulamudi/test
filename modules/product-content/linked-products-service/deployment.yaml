@@ -3,7 +3,6 @@ kind: Deployment
 metadata:
   labels: &labels
     app: linked-products-service
-    tags.datadoghq.com/service: linked-products-service
   name: linked-products-service
 spec:
   selector:

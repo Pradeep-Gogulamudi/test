@@ -2,11 +2,19 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: not-important
+  labels: &dd-labels
+    tags.datadoghq.com/env: acc
+    tags.datadoghq.com/service: image-api
+    tags.datadoghq.com/version: 1.0.0
 spec:
   template:
+    metadata:
+      labels:
+        <<: *dd-labels
     spec:
       containers:
-        - env:
+        - name: image-api
+          env:
             - name: DD_ENV
               valueFrom:
                 fieldRef:
@@ -15,11 +23,13 @@ spec:
               valueFrom:
                 fieldRef:
                   fieldPath: metadata.labels['tags.datadoghq.com/service']
+            - name: DD_VERSION
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.labels['tags.datadoghq.com/version']
             - name: DD_AGENT_HOST
               valueFrom:
                 fieldRef:
                   fieldPath: status.hostIP
             - name: DD_LOGS_INJECTION
               value: "true"
-            - name: DD_TAGS
-              value: "domain_name:content_creation"

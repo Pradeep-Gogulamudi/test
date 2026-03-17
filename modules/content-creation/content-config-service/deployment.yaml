@@ -4,7 +4,6 @@ kind: Deployment
 metadata:
   labels: &labels
     app: content-config-service
-    tags.datadoghq.com/service: content-config-service
   name: content-config-service
 spec:
   selector:

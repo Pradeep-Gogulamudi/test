@@ -7,7 +7,6 @@ resources:
 
 commonLabels:
   app: esb-connector-02
-  tags.datadoghq.com/service: "esb-connector-02"
 
 patches:
   - path: patches/esb.yaml

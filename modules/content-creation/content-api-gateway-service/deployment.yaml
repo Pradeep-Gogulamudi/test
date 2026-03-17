@@ -4,7 +4,6 @@ kind: Deployment
 metadata:
   labels: &labels
     app: content-api-gateway-service
-    tags.datadoghq.com/service: content-api-gateway-service
   name: content-api-gateway-service
 spec:
   selector:

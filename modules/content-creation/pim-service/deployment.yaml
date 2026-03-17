@@ -4,7 +4,6 @@ kind: Deployment
 metadata:
   labels: &labels
     app: pim-service
-    tags.datadoghq.com/service: pim-service
   name: pim-service
 spec:
   selector:

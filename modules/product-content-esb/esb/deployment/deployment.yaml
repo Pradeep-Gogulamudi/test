@@ -7,7 +7,6 @@ metadata:
   labels: &Labels
     app: esb
     domain: product-content
-    tags.datadoghq.com/service: esb
 spec:
   replicas: 1
   selector:
