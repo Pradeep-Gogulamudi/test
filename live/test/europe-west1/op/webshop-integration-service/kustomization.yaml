@@ -13,10 +13,10 @@ commonLabels:
 images:
 - name: webshop-integration-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/webshop-integration-service-cron
-  newTag: 20250923.2-699f9859cdb605c2a78c1b5a5578b10a55fc9e6e
+  newTag: test-24127
 - name: webshop-integration-service-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/webshop-integration-service-fpm
-  newTag: 20250923.2-699f9859cdb605c2a78c1b5a5578b10a55fc9e6e
+  newTag: test-24127
 - name: webshop-integration-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/webshop-integration-service-web
-  newTag: 20250923.2-699f9859cdb605c2a78c1b5a5578b10a55fc9e6e
+  newTag: test-24127
