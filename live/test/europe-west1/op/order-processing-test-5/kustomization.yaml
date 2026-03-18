@@ -1,9 +1,9 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
+# - postalcode-lookup-service-helm.yaml
 resources:
 - webshop-integration-service-helm.yaml
-# - postalcode-lookup-service-helm.yaml
 - mailing-service-channels-helm.yaml
 - esb-cron-helm.yaml
 - aftership-service-helm.yaml
@@ -175,3 +175,12 @@ images:
 - name: temu-integration-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/temu-integration-service-web
   newTag: OP-6681-deploy-23176
+- name: webshop-integration-service-cron
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/webshop-integration-service-cron
+  newTag: test-deploy-24191
+- name: webshop-integration-service-fpm
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/webshop-integration-service-fpm
+  newTag: test-deploy-24191
+- name: webshop-integration-service-web
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/webshop-integration-service-web
+  newTag: test-deploy-24191
