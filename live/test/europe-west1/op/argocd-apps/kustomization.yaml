@@ -42,6 +42,7 @@ resources:
 - aftership-service.yaml
 - grafana-helm.yaml
 - mailing-service-channels.yaml
+- webshop-integration-service.yaml
 
 patches:
 - target:
