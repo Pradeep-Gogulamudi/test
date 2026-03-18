@@ -108,13 +108,13 @@ images:
   newTag: test-10855
 - name: mailing-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/mailing-service-cron
-  newTag: OP-6749-add-tracking-link-to-mulesoft-payload-deploy-24210
+  newTag: test-24212
 - name: mailing-service-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/mailing-service-fpm
-  newTag: OP-6749-add-tracking-link-to-mulesoft-payload-deploy-24210
+  newTag: test-24212
 - name: mailing-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/mailing-service-web
-  newTag: OP-6749-add-tracking-link-to-mulesoft-payload-deploy-24210
+  newTag: test-24212
 - name: order-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/order-service-cron
   newTag: OP-6711-enable-XML-transformation-functions-23745
