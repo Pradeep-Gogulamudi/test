@@ -10,9 +10,9 @@ spec:
         - name: pim-service
           resources:
             requests:
-              memory: "1Gi"
+              memory: "2Gi"
             limits:
-              memory: "4Gi"
+              memory: "5Gi"
           env:
             # MONGODB
             - name: MONGO_DB_URI
