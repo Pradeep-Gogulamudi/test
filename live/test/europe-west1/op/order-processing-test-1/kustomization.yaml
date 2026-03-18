@@ -3,6 +3,8 @@ kind: Kustomization
 
 #- ingress
 resources:
+- webshop-integration-service-helm.yaml
+- postalcode-lookup-service-helm.yaml
 - mailing-service-channels-helm.yaml
 - esb-cron-helm.yaml
 - aftership-service-helm.yaml
