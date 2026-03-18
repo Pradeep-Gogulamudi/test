@@ -8,6 +8,11 @@ spec:
     spec:
       containers:
         - name: pim-service
+          resources:
+            requests:
+              memory: "1Gi"
+            limits:
+              memory: "4Gi"
           env:
             # MONGODB
             - name: MONGO_DB_URI
