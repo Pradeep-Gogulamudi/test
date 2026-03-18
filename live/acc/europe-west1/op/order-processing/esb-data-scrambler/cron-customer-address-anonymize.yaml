@@ -4,7 +4,7 @@ metadata:
   name: esb-data-scrambler-customer-address-anonymize-job
 spec:
   concurrencyPolicy: Forbid
-  schedule: "30 2 30 2 *"  # Daily at 2 AM
+  schedule: "0 2 * * *"  # Daily at 2 AM
   jobTemplate:
     spec:
       template:
@@ -68,19 +68,19 @@ spec:
           volumes:
             - name: server-ca
               secret:
-                secretName: esb-data-scrambler
+                secretName: cancellation-service
                 items:
                   - key: server-ca.pem
                     path: server-ca.pem
             - name: client-cert
               secret:
-                secretName: esb-data-scrambler
+                secretName: cancellation-service
                 items:
                   - key: client-cert.pem
                     path: client-cert.pem
             - name: client-key
               secret:
-                secretName: esb-data-scrambler
+                secretName: cancellation-service
                 items:
                   - key: client-key.pem
                     path: client-key.pem
