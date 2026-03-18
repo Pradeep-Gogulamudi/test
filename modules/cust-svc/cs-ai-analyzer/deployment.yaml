@@ -19,7 +19,7 @@ spec:
       labels: *labels
     spec:
       containers:
-      - image: mcr.microsoft.com/presidio-analyzer:latest
+      - image: mcr.microsoft.com/presidio-analyzer:2.2.361
         name: cs-ai-analyzer
         resources:
           requests:
