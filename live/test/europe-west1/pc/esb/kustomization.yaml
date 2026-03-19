@@ -21,12 +21,11 @@ patches:
     kind: Namespace
     name: product-content
   patch: |
+    $patch: delete
     apiVersion: v1
     kind: Namespace
     metadata:
       name: product-content
-      annotations:
-        argocd.argoproj.io/managed-by: argocd/product-content-svcs-test-pc-eu1
 - target:
     kind: ServiceAccount
     name: product-content
