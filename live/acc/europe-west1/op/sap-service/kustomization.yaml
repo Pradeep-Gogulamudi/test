@@ -12,10 +12,10 @@ commonLabels:
 images:
 - name: sap-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/sap-service-cron
-  newTag: acc-21902
+  newTag: fix-trace-id-issue-deploy-24383
 - name: sap-service-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/sap-service-fpm
-  newTag: acc-21902
+  newTag: fix-trace-id-issue-deploy-24383
 - name: sap-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/sap-service-web
-  newTag: acc-21902
+  newTag: fix-trace-id-issue-deploy-24383
