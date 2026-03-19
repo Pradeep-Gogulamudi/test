@@ -17,6 +17,8 @@ resources:
 - pv.yaml
 
 patches:
+# Remove ns and sa to avoid SharedResourceWarning in ArgoCD.
+# Before applying this block, check ownership of resource
 - target:
     kind: Namespace
     name: product-content
