@@ -15,4 +15,4 @@ spec:
       - order-processing
   selector:
     matchLabels:
-      app: cod-aftership-service
+      app: aftership-service
