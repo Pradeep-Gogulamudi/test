@@ -17,6 +17,26 @@ resources:
 - pv.yaml
 
 patches:
+- target:
+    kind: Namespace
+    name: product-content
+  patch: |
+    apiVersion: v1
+    kind: Namespace
+    metadata:
+      name: product-content
+      annotations:
+        argocd.argoproj.io/compare-options: IgnoreExtraneous
+- target:
+    kind: ServiceAccount
+    name: product-content
+  patch: |
+    apiVersion: v1
+    kind: ServiceAccount
+    metadata:
+      name: product-content
+      annotations:
+        argocd.argoproj.io/compare-options: IgnoreExtraneous
 - path: patches/sa-patch.yaml
   target:
     kind: ServiceAccount
