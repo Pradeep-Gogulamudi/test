@@ -3,6 +3,7 @@ kind: Kustomization
 
 # - postalcode-lookup-service-helm.yaml
 resources:
+- postalcode-lookup-service-helm.yaml
 - webshop-integration-service-helm.yaml
 - mailing-service-channels-helm.yaml
 - esb-cron-helm.yaml
