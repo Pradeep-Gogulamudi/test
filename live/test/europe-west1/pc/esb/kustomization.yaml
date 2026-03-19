@@ -31,16 +31,12 @@ patches:
     kind: ServiceAccount
     name: product-content
   patch: |
+    $patch: delete
     apiVersion: v1
     kind: ServiceAccount
     metadata:
       name: product-content
-      annotations:
-        argocd.argoproj.io/managed-by: argocd/product-content-svcs-test-pc-eu1
-- path: patches/sa-patch.yaml
-  target:
-    kind: ServiceAccount
-    name: product-content
+      namespace: product-content
 - path: patches/esb.yaml
   target:
     kind: Deployment
