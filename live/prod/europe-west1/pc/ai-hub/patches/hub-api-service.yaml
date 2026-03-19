@@ -18,7 +18,7 @@ spec:
           resources:
             requests:
               cpu: 250m
-              memory: 2.5Gi
+              memory: 5Gi
           env:
             # Datadog
             - name: DD_ENV
@@ -238,3 +238,85 @@ spec:
                 secretKeyRef:
                   name: ai-hub
                   key: GOOGLE_AI_VERTEX_API_ACCOUNT_KEY
+
+            # Google AI Projects
+            - name: GOOGLE_AI_PROJECT_PROD_NAME
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: GOOGLE_AI_PROJECT_PROD_NAME
+            - name: GOOGLE_AI_PROJECT_PROD_LOCATION
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: GOOGLE_AI_PROJECT_PROD_LOCATION
+            - name: GOOGLE_AI_PROJECT_PROD_ID
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: GOOGLE_AI_PROJECT_PROD_ID
+            - name: GOOGLE_AI_PROJECT_PROD_JSON_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: GOOGLE_AI_PROJECT_PROD_JSON_KEY
+            - name: GOOGLE_AI_PROJECT_ACC_NAME
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: GOOGLE_AI_PROJECT_ACC_NAME
+            - name: GOOGLE_AI_PROJECT_ACC_LOCATION
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: GOOGLE_AI_PROJECT_ACC_LOCATION
+            - name: GOOGLE_AI_PROJECT_ACC_ID
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: GOOGLE_AI_PROJECT_ACC_ID
+            - name: GOOGLE_AI_PROJECT_ACC_JSON_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: GOOGLE_AI_PROJECT_ACC_JSON_KEY
+            - name: GOOGLE_AI_PROJECT_TEST_NAME
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: GOOGLE_AI_PROJECT_TEST_NAME
+            - name: GOOGLE_AI_PROJECT_TEST_LOCATION
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: GOOGLE_AI_PROJECT_TEST_LOCATION
+            - name: GOOGLE_AI_PROJECT_TEST_ID
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: GOOGLE_AI_PROJECT_TEST_ID
+            - name: GOOGLE_AI_PROJECT_TEST_JSON_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: GOOGLE_AI_PROJECT_TEST_JSON_KEY
+            - name: GOOGLE_AI_PROJECT_TEST_OLD_NAME
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: GOOGLE_AI_PROJECT_TEST_OLD_NAME
+            - name: GOOGLE_AI_PROJECT_TEST_OLD_LOCATION
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: GOOGLE_AI_PROJECT_TEST_OLD_LOCATION
+            - name: GOOGLE_AI_PROJECT_TEST_OLD_ID
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: GOOGLE_AI_PROJECT_TEST_OLD_ID
+            - name: GOOGLE_AI_PROJECT_TEST_OLD_JSON_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: GOOGLE_AI_PROJECT_TEST_OLD_JSON_KEY
