@@ -6,7 +6,7 @@ metadata:
 spec:
   replicas: 5
   persistence:
-    storage: 25Gi
+    storage: 75Gi
   resources:
     limits:
       memory: 10Gi 
