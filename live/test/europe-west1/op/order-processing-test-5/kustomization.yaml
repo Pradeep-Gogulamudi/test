@@ -130,6 +130,9 @@ images:
 - name: order-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/order-service-web
   newTag: OP-6712-23961
+- name: postalcode-lookup-service-node
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/postalcode-lookup-service-node
+  newTag: test-deploy-24271
 - name: process-management-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/process-management-service-cron
   newTag: OP-6389-deploy-23666
