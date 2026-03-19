@@ -43,6 +43,7 @@ resources:
 - grafana-helm.yaml
 - mailing-service-channels.yaml
 - webshop-integration-service.yaml
+- postalcode-lookup-service.yaml
 
 patches:
 - target:
