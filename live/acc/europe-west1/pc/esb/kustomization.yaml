@@ -21,6 +21,15 @@ patches:
 # Remove ns and sa to avoid SharedResourceWarning in ArgoCD.
 # Before applying this block, check ownership of resource
 - target:
+    kind: Namespace
+    name: product-content
+  patch: |
+    $patch: delete
+    apiVersion: v1
+    kind: Namespace
+    metadata:
+      name: product-content
+- target:
     kind: ServiceAccount
     name: product-content
   patch: |
