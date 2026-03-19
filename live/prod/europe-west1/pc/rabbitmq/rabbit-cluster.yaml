@@ -6,10 +6,10 @@ metadata:
 spec:
   replicas: 5
   persistence:
-    storage: 25Gi
+    storage: 75Gi
   resources:
     limits:
-      memory: 10Gi 
+      memory: 10Gi
   rabbitmq:
     additionalConfig: |
       vm_memory_high_watermark.absolute = 8GB
