@@ -38,6 +38,10 @@ patches:
   target:
     kind: HorizontalPodAutoscaler
     name: elasticsearch-service
+- path: patches/image-backup-service.yaml
+  target:
+    kind: Deployment
+    name: image-backup-service
 - path: patches/redis-backup-job.yaml
   target:
     kind: CronJob
@@ -68,6 +72,9 @@ images:
 - name: gce-proxy
   newName: gcr.io/cloudsql-docker/gce-proxy
   newTag: 1.33.7
+- name: gce-proxy-2
+  newName: gcr.io/cloud-sql-connectors/cloud-sql-proxy
+  newTag: 2.8.0
 - name: image-api
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/image-api
   newTag: dev-11110

@@ -6,7 +6,6 @@ resources:
 - ../../../../../modules/product-content
 - ../../../../../modules/product-content-tools/image-backup-service
 - ../../../../../modules/product-content-tools/elasticsearch-service
-- ../../../../../modules/product-content-tools/pc-data-export-manual
 - ../../../../../modules/product-content-tools/pc-excess-stock
 - ../../../../../modules/product-content-tools/redis-backup-job
 - secrets
@@ -145,9 +144,6 @@ images:
   newTag: acc-11335
 - name: middleman-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/middleman
-  newTag: dev-10
-- name: pc-data-export
-  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/pc-data-export
   newTag: dev-10
 - name: pc-excess-stock
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/pc-excess-stock

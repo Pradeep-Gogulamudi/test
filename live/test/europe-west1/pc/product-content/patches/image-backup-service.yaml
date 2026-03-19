@@ -1,0 +1,36 @@
+---
+# deployment patch file (for test environment)
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: image-backup-service
+spec:
+  template:
+    spec:
+      serviceAccountName: pc-cms
+      initContainers:
+        - name: download-csv
+          env:
+            - name: CSV_URL
+              value: "https://pc-esb-test.vidaxl.org/filemanager/download/productsuppublic/nid-sku-images-mapping.csv"
+            - name: CSV_FILENAME
+              value: "nid-sku-images-mapping.csv"
+      containers:
+        - name: image-backup-service
+          envFrom:
+            - secretRef:
+                name: cms
+        - name: cloudsql-proxy
+          image: gce-proxy-2
+          imagePullPolicy: IfNotPresent
+          args:
+            - vdxl-test-product-content-01:europe-west1:test-product-content-cms-mysql
+            - --private-ip
+            - --port=3306
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 200m
+              memory: 256Mi
