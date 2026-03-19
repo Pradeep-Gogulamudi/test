@@ -18,10 +18,18 @@ resources:
 - pv.yaml
 
 patches:
-- path: patches/sa-patch.yaml
-  target:
+# Remove ns and sa to avoid SharedResourceWarning in ArgoCD.
+# Before applying this block, check ownership of resource
+- target:
     kind: ServiceAccount
     name: product-content
+  patch: |
+    $patch: delete
+    apiVersion: v1
+    kind: ServiceAccount
+    metadata:
+      name: product-content
+      namespace: product-content
 - path: patches/esb.yaml
   target:
     kind: Deployment
