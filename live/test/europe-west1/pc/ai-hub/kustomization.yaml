@@ -25,7 +25,7 @@ patches:
 images:
 - name: hub-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/hub-api-service
-  newTag: test-23725
+  newTag: test-24379
 - name: hub-ui
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/hub-ui
   newTag: test-23725
