@@ -18,7 +18,7 @@ spec:
           resources:
             requests:
               cpu: 150m
-              memory: 2Gi
+              memory: 3Gi
           env:
             # Datadog
             - name: DD_ENV
@@ -238,3 +238,25 @@ spec:
                 secretKeyRef:
                   name: ai-hub
                   key: GOOGLE_AI_VERTEX_API_ACCOUNT_KEY
+
+            # Google AI Project
+            - name: GOOGLE_AI_PROJECT_ACC_NAME
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: GOOGLE_AI_PROJECT_ACC_NAME
+            - name: GOOGLE_AI_PROJECT_ACC_LOCATION
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: GOOGLE_AI_PROJECT_ACC_LOCATION
+            - name: GOOGLE_AI_PROJECT_ACC_ID
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: GOOGLE_AI_PROJECT_ACC_ID
+            - name: GOOGLE_AI_PROJECT_ACC_JSON_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: GOOGLE_AI_PROJECT_ACC_JSON_KEY
