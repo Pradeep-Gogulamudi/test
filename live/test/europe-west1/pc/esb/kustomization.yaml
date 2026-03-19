@@ -26,7 +26,7 @@ patches:
     metadata:
       name: product-content
       annotations:
-        argocd.argoproj.io/compare-options: IgnoreExtraneous
+        argocd.argoproj.io/managed-by: argocd/product-content-svcs-test-pc-eu1
 - target:
     kind: ServiceAccount
     name: product-content
@@ -36,7 +36,7 @@ patches:
     metadata:
       name: product-content
       annotations:
-        argocd.argoproj.io/compare-options: IgnoreExtraneous
+        argocd.argoproj.io/managed-by: argocd/product-content-svcs-test-pc-eu1
 - path: patches/sa-patch.yaml
   target:
     kind: ServiceAccount
