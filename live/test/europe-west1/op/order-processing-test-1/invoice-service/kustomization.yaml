@@ -17,7 +17,7 @@ commonLabels:
 images:
 - name: caddy-invoice-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/caddy-invoice-service
-  newTag: a2f9d427e09ea44ce979b4440e8d3a26118f1536
+  newTag: OP-6533-latest
 - name: php-invoice-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/php-invoice-service
-  newTag: a2f9d427e09ea44ce979b4440e8d3a26118f1536
+  newTag: OP-6533-latest
