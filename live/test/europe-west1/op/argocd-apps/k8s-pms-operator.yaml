@@ -1,0 +1,19 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: k8s-pms-operator-test
+  namespace: argocd
+spec:
+  destination:
+    name: test-europe-west1
+  project: order-processing-test
+  source:
+    path: modules/k8s-pms-operator
+    repoURL: https://github.com/vidaxl/vidaxl-k8s
+    targetRevision: HEAD
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+    - CreateNamespace=true
