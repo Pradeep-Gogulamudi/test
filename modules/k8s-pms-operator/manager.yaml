@@ -35,7 +35,7 @@ spec:
           - --sync-namespace=order-processing
           - --sync-interval=60s
           - --api-url=http://process-management-service.order-processing.svc.cluster.local:8080
-        image: controller:latest
+        image: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/k8s-pms-operator:latest
         imagePullPolicy: Always
         name: manager
         ports: []
