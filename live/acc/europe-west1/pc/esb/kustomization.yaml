@@ -17,28 +17,28 @@ resources:
 - transformer-02
 - pv.yaml
 
-patches:
 # Remove ns and sa to avoid SharedResourceWarning in ArgoCD.
 # Before applying this block, check ownership of resource
-- target:
-    kind: Namespace
-    name: product-content
-  patch: |
+patches:
+- patch: |
     $patch: delete
     apiVersion: v1
     kind: Namespace
     metadata:
       name: product-content
-- target:
-    kind: ServiceAccount
+  target:
+    kind: Namespace
     name: product-content
-  patch: |
+- patch: |
     $patch: delete
     apiVersion: v1
     kind: ServiceAccount
     metadata:
       name: product-content
       namespace: product-content
+  target:
+    kind: ServiceAccount
+    name: product-content
 - path: patches/esb.yaml
   target:
     kind: Deployment
@@ -51,7 +51,7 @@ commonLabels:
 images:
 - name: esb
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/esb
-  newTag: acc-12730
+  newTag: acc-24780
 - name: esb-pc
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/esb-pc
   newTag: 20250828.3-41039fa1aeeb66476d1c9348127e34158b1d0444
