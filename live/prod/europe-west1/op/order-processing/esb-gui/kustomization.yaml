@@ -3,9 +3,13 @@ kind: Kustomization
 
 resources:
 - ../../../../../../modules/order-processing/esb-gui
+- ../../../../../../modules/order-processing/esb2-gui
 - cm.yaml
 - secret.yaml
 - ingress.yaml
+- cm-esb2.yaml
+- secret-esb2.yaml
+- ingress-esb2.yaml
 
 
 commonLabels:
@@ -20,6 +24,10 @@ patches:
   target:
     kind: Deployment
     name: esb-gui
+- path: patch-esb2/deployment.yaml
+  target:
+    kind: Deployment
+    name: esb2-gui
 
 
 images:
