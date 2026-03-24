@@ -13,7 +13,6 @@ resources:
 
 
 commonLabels:
-  app: esb-gui
   domain: order-processing
   env: prod
   region: europe-west1
