@@ -364,7 +364,7 @@ images:
   newTag: 20250806.1-4f8bfb883524deb5f46abf0c8ee5a485b42580e4
 - name: order-status-tracking-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/order-status-tracking-service
-  newTag: 20250806.1-43c6805259453ea8671a0b7ced408b7e0a7f150b
+  newTag: 20260325.1-78ffe0e93357d8e536f3b67b874251bac441919b
 - name: otp-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/otp-api-service
   newTag: 20251030.6-ffccb1360b67c13dac030bc96b02e67b4feec666
