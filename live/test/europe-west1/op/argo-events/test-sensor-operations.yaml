@@ -1,0 +1,932 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Sensor
+metadata:
+  name: deployment-notification-sensor-operations
+  namespace: argo-events
+spec:
+  dependencies:
+  - eventName: mailing
+    eventSourceName: test-event-source
+    name: mailing-update
+  - eventName: cancellation
+    eventSourceName: test-event-source
+    name: cancellation-update
+  - eventName: salesoffices
+    eventSourceName: test-event-source
+    name: salesoffices-update
+  - eventName: sap-mock
+    eventSourceName: test-event-source
+    name: sap-mock-update
+  - eventName: vusiongroup
+    eventSourceName: test-event-source
+    name: vusiongroup-update
+  - eventName: mailing-1
+    eventSourceName: test-event-source
+    name: mailing-1-update
+  - eventName: cancellation-1
+    eventSourceName: test-event-source
+    name: cancellation-1-update
+  - eventName: salesoffices-1
+    eventSourceName: test-event-source
+    name: salesoffices-1-update
+  - eventName: sap-mock-1
+    eventSourceName: test-event-source
+    name: sap-mock-1-update
+  - eventName: vusiongroup-1
+    eventSourceName: test-event-source
+    name: vusiongroup-1-update
+  - eventName: mailing-2
+    eventSourceName: test-event-source
+    name: mailing-2-update
+  - eventName: cancellation-2
+    eventSourceName: test-event-source
+    name: cancellation-2-update
+  - eventName: salesoffices-2
+    eventSourceName: test-event-source
+    name: salesoffices-2-update
+  - eventName: sap-mock-2
+    eventSourceName: test-event-source
+    name: sap-mock-2-update
+  - eventName: vusiongroup-2
+    eventSourceName: test-event-source
+    name: vusiongroup-2-update
+  - eventName: mailing-3
+    eventSourceName: test-event-source
+    name: mailing-3-update
+  - eventName: cancellation-3
+    eventSourceName: test-event-source
+    name: cancellation-3-update
+  - eventName: salesoffices-3
+    eventSourceName: test-event-source
+    name: salesoffices-3-update
+  - eventName: sap-mock-3
+    eventSourceName: test-event-source
+    name: sap-mock-3-update
+  - eventName: vusiongroup-3
+    eventSourceName: test-event-source
+    name: vusiongroup-3-update
+  - eventName: mailing-4
+    eventSourceName: test-event-source
+    name: mailing-4-update
+  - eventName: cancellation-4
+    eventSourceName: test-event-source
+    name: cancellation-4-update
+  - eventName: salesoffices-4
+    eventSourceName: test-event-source
+    name: salesoffices-4-update
+  - eventName: sap-mock-4
+    eventSourceName: test-event-source
+    name: sap-mock-4-update
+  - eventName: vusiongroup-4
+    eventSourceName: test-event-source
+    name: vusiongroup-4-update
+  - eventName: mailing-5
+    eventSourceName: test-event-source
+    name: mailing-5-update
+  - eventName: cancellation-5
+    eventSourceName: test-event-source
+    name: cancellation-5-update
+  - eventName: salesoffices-5
+    eventSourceName: test-event-source
+    name: salesoffices-5-update
+  - eventName: sap-mock-5
+    eventSourceName: test-event-source
+    name: sap-mock-5-update
+  - eventName: vusiongroup-5
+    eventSourceName: test-event-source
+    name: vusiongroup-5-update
+  - eventName: sap
+    eventSourceName: test-event-source
+    name: sap-update
+  - eventName: sap-1
+    eventSourceName: test-event-source
+    name: sap-1-update
+  - eventName: sap-2
+    eventSourceName: test-event-source
+    name: sap-2-update
+  - eventName: sap-3
+    eventSourceName: test-event-source
+    name: sap-3-update
+  - eventName: sap-4
+    eventSourceName: test-event-source
+    name: sap-4-update
+  - eventName: sap-5
+    eventSourceName: test-event-source
+    name: sap-5-update
+  template:
+    serviceAccountName: argo-events-sa
+  triggers:
+  - template:
+      conditions: mailing-update
+      k8s:
+        operation: create
+        source:
+          resource:
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              generateName: teams-notify-mailing-
+              namespace: default
+            spec:
+              containers:
+              - args:
+                - "curl -X POST -H \"Content-Type: application/json\" -d '{\n      \"@type\": \"MessageCard\",\n      \"@context\": \"http://schema.org/extensions\",\n      \"themeColor\": \"0078D4\",\n      \"summary\": \"Deployment Notification\",\n      \"sections\": [\n        {\n          \"activityTitle\": \"**Deployment Updated**\",\n          \"facts\": [\n            {\n              \"name\": \"Deployment Name\",\n              \"value\": \"Mailing Service\"\n            },\n            {\n              \"name\": \"Updated At\",\n              \"value\": \"`{{ .Input.body.metadata.creationTimestamp }}`\"\n            }\n          ],\n          \"markdown\": true\n        },\n        {\n          \"text\": \"\U0001F680 Mailing Service has been successfully updated in TEST. Please check the logs for any potential issues.\",\n          \"markdown\": true\n        }\n      ],\n    }' \"https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41\"\
+                  \n"
+                command:
+                - /bin/sh
+                - -c
+                image: curlimages/curl:latest
+                name: notifier
+              restartPolicy: Never
+      name: trigger-teams-mailing-pod
+  - template:
+      conditions: cancellation-update
+      k8s:
+        operation: create
+        source:
+          resource:
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              generateName: teams-notify-cancellation-
+              namespace: default
+            spec:
+              containers:
+              - args:
+                - "curl -X POST -H \"Content-Type: application/json\" -d '{\n      \"@type\": \"MessageCard\",\n      \"@context\": \"http://schema.org/extensions\",\n      \"themeColor\": \"0078D4\",\n      \"summary\": \"Deployment Notification\",\n      \"sections\": [\n        {\n          \"activityTitle\": \"**Deployment Updated**\",\n          \"facts\": [\n            {\n              \"name\": \"Deployment Name\",\n              \"value\": \"Cancellation Service\"\n            },\n            {\n              \"name\": \"Updated At\",\n              \"value\": \"`{{ .Input.body.metadata.creationTimestamp }}`\"\n            }\n          ],\n          \"markdown\": true\n        },\n        {\n          \"text\": \"\U0001F680 Cancellation Service has been successfully updated in TEST. Please check the logs for any potential issues.\",\n          \"markdown\": true\n        }\n      ],\n    }' \"https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41\"\
+                  \n"
+                command:
+                - /bin/sh
+                - -c
+                image: curlimages/curl:latest
+                name: notifier
+              restartPolicy: Never
+      name: trigger-teams-cancellation-pod
+  - template:
+      conditions: salesoffices-update
+      k8s:
+        operation: create
+        source:
+          resource:
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              generateName: teams-notify-salesoffices-
+              namespace: default
+            spec:
+              containers:
+              - args:
+                - "curl -X POST -H \"Content-Type: application/json\" -d '{\n      \"@type\": \"MessageCard\",\n      \"@context\": \"http://schema.org/extensions\",\n      \"themeColor\": \"0078D4\",\n      \"summary\": \"Deployment Notification\",\n      \"sections\": [\n        {\n          \"activityTitle\": \"**Deployment Updated**\",\n          \"facts\": [\n            {\n              \"name\": \"Deployment Name\",\n              \"value\": \"Salesoffice Service\"\n            },\n            {\n              \"name\": \"Updated At\",\n              \"value\": \"`{{ .Input.body.metadata.creationTimestamp }}`\"\n            }\n          ],\n          \"markdown\": true\n        },\n        {\n          \"text\": \"\U0001F680 Salesoffice Service has been successfully updated in TEST. Please check the logs for any potential issues.\",\n          \"markdown\": true\n        }\n      ],\n    }' \"https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41\"\
+                  \n"
+                command:
+                - /bin/sh
+                - -c
+                image: curlimages/curl:latest
+                name: notifier
+              restartPolicy: Never
+      name: trigger-teams-salesoffices-pod
+  - template:
+      conditions: sap-mock-update
+      k8s:
+        operation: create
+        source:
+          resource:
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              generateName: teams-notify-sap-mock-
+              namespace: default
+            spec:
+              containers:
+              - args:
+                - "curl -X POST -H \"Content-Type: application/json\" -d '{\n      \"@type\": \"MessageCard\",\n      \"@context\": \"http://schema.org/extensions\",\n      \"themeColor\": \"0078D4\",\n      \"summary\": \"Deployment Notification\",\n      \"sections\": [\n        {\n          \"activityTitle\": \"**Deployment Updated**\",\n          \"facts\": [\n            {\n              \"name\": \"Deployment Name\",\n              \"value\": \"Sap Mock Service\"\n            },\n            {\n              \"name\": \"Updated At\",\n              \"value\": \"`{{ .Input.body.metadata.creationTimestamp }}`\"\n            }\n          ],\n          \"markdown\": true\n        },\n        {\n          \"text\": \"\U0001F680 Sap Mock Service has been successfully updated in TEST. Please check the logs for any potential issues.\",\n          \"markdown\": true\n        }\n      ],\n    }' \"https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41\"\
+                  \n"
+                command:
+                - /bin/sh
+                - -c
+                image: curlimages/curl:latest
+                name: notifier
+              restartPolicy: Never
+      name: trigger-teams-sap-mock-pod
+  - template:
+      conditions: vusiongroup-update
+      k8s:
+        operation: create
+        source:
+          resource:
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              generateName: teams-notify-vusiongroup-
+              namespace: default
+            spec:
+              containers:
+              - args:
+                - "curl -X POST -H \"Content-Type: application/json\" -d '{\n      \"@type\": \"MessageCard\",\n      \"@context\": \"http://schema.org/extensions\",\n      \"themeColor\": \"0078D4\",\n      \"summary\": \"Deployment Notification\",\n      \"sections\": [\n        {\n          \"activityTitle\": \"**Deployment Updated**\",\n          \"facts\": [\n            {\n              \"name\": \"Deployment Name\",\n              \"value\": \"Vusiongroup Data Sync Service\"\n            },\n            {\n              \"name\": \"Updated At\",\n              \"value\": \"`{{ .Input.body.metadata.creationTimestamp }}`\"\n            }\n          ],\n          \"markdown\": true\n        },\n        {\n          \"text\": \"\U0001F680 Vusiongroup Data Sync Service has been successfully updated in TEST. Please check the logs for any potential issues.\",\n          \"markdown\": true\n        }\n      ],\n    }' \"https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41\"\
+                  \n"
+                command:
+                - /bin/sh
+                - -c
+                image: curlimages/curl:latest
+                name: notifier
+              restartPolicy: Never
+      name: trigger-teams-vusiongroup-pod
+  - template:
+      conditions: mailing-1-update
+      k8s:
+        operation: create
+        source:
+          resource:
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              generateName: teams-notify-mailing-
+              namespace: default
+            spec:
+              containers:
+              - args:
+                - "curl -X POST -H \"Content-Type: application/json\" -d '{\n      \"@type\": \"MessageCard\",\n      \"@context\": \"http://schema.org/extensions\",\n      \"themeColor\": \"0078D4\",\n      \"summary\": \"Deployment Notification\",\n      \"sections\": [\n        {\n          \"activityTitle\": \"**Deployment Updated**\",\n          \"facts\": [\n            {\n              \"name\": \"Deployment Name\",\n              \"value\": \"Mailing Service\"\n            }\n          ],\n          \"markdown\": true\n        },\n        {\n          \"text\": \"\U0001F680 Mailing Service has been successfully updated in TEST-1. Please check the logs for any potential issues.\",\n          \"markdown\": true\n        }\n      ],\n    }' \"https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41\"\
+                  \n"
+                command:
+                - /bin/sh
+                - -c
+                image: curlimages/curl:latest
+                name: notifier
+              restartPolicy: Never
+      name: trigger-teams-mailing-1-pod
+  - template:
+      conditions: cancellation-1-update
+      k8s:
+        operation: create
+        source:
+          resource:
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              generateName: teams-notify-cancellation-
+              namespace: default
+            spec:
+              containers:
+              - args:
+                - "curl -X POST -H \"Content-Type: application/json\" -d '{\n      \"@type\": \"MessageCard\",\n      \"@context\": \"http://schema.org/extensions\",\n      \"themeColor\": \"0078D4\",\n      \"summary\": \"Deployment Notification\",\n      \"sections\": [\n        {\n          \"activityTitle\": \"**Deployment Updated**\",\n          \"facts\": [\n            {\n              \"name\": \"Deployment Name\",\n              \"value\": \"Cancellation Service\"\n            }\n          ],\n          \"markdown\": true\n        },\n        {\n          \"text\": \"\U0001F680 Cancellation Service has been successfully updated in TEST-1. Please check the logs for any potential issues.\",\n          \"markdown\": true\n        }\n      ],\n    }' \"https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41\"\
+                  \n"
+                command:
+                - /bin/sh
+                - -c
+                image: curlimages/curl:latest
+                name: notifier
+              restartPolicy: Never
+      name: trigger-teams-cancellation-1-pod
+  - template:
+      conditions: salesoffices-1-update
+      k8s:
+        operation: create
+        source:
+          resource:
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              generateName: teams-notify-salesoffices-
+              namespace: default
+            spec:
+              containers:
+              - args:
+                - "curl -X POST -H \"Content-Type: application/json\" -d '{\n      \"@type\": \"MessageCard\",\n      \"@context\": \"http://schema.org/extensions\",\n      \"themeColor\": \"0078D4\",\n      \"summary\": \"Deployment Notification\",\n      \"sections\": [\n        {\n          \"activityTitle\": \"**Deployment Updated**\",\n          \"facts\": [\n            {\n              \"name\": \"Deployment Name\",\n              \"value\": \"Salesoffice Service\"\n            }\n          ],\n          \"markdown\": true\n        },\n        {\n          \"text\": \"\U0001F680 Salesoffice Service has been successfully updated in TEST-1. Please check the logs for any potential issues.\",\n          \"markdown\": true\n        }\n      ],\n    }' \"https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41\"\
+                  \n"
+                command:
+                - /bin/sh
+                - -c
+                image: curlimages/curl:latest
+                name: notifier
+              restartPolicy: Never
+      name: trigger-teams-salesoffices-1-pod
+  - template:
+      conditions: sap-mock-1-update
+      k8s:
+        operation: create
+        source:
+          resource:
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              generateName: teams-notify-sap-mock-
+              namespace: default
+            spec:
+              containers:
+              - args:
+                - "curl -X POST -H \"Content-Type: application/json\" -d '{\n      \"@type\": \"MessageCard\",\n      \"@context\": \"http://schema.org/extensions\",\n      \"themeColor\": \"0078D4\",\n      \"summary\": \"Deployment Notification\",\n      \"sections\": [\n        {\n          \"activityTitle\": \"**Deployment Updated**\",\n          \"facts\": [\n            {\n              \"name\": \"Deployment Name\",\n              \"value\": \"SAP Mock Service\"\n            }\n          ],\n          \"markdown\": true\n        },\n        {\n          \"text\": \"\U0001F680 SAP Mock Service has been successfully updated in TEST-1. Please check the logs for any potential issues.\",\n          \"markdown\": true\n        }\n      ],\n    }' \"https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41\"\
+                  \n"
+                command:
+                - /bin/sh
+                - -c
+                image: curlimages/curl:latest
+                name: notifier
+              restartPolicy: Never
+      name: trigger-teams-sap-mock-1-pod
+  - template:
+      conditions: vusiongroup-1-update
+      k8s:
+        operation: create
+        source:
+          resource:
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              generateName: teams-notify-vusiongroup-
+              namespace: default
+            spec:
+              containers:
+              - args:
+                - "curl -X POST -H \"Content-Type: application/json\" -d '{\n      \"@type\": \"MessageCard\",\n      \"@context\": \"http://schema.org/extensions\",\n      \"themeColor\": \"0078D4\",\n      \"summary\": \"Deployment Notification\",\n      \"sections\": [\n        {\n          \"activityTitle\": \"**Deployment Updated**\",\n          \"facts\": [\n            {\n              \"name\": \"Deployment Name\",\n              \"value\": \"Vusiongroup Service\"\n            }\n          ],\n          \"markdown\": true\n        },\n        {\n          \"text\": \"\U0001F680 Vusiongroup Service has been successfully updated in TEST-1. Please check the logs for any potential issues.\",\n          \"markdown\": true\n        }\n      ],\n    }' \"https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41\"\
+                  \n"
+                command:
+                - /bin/sh
+                - -c
+                image: curlimages/curl:latest
+                name: notifier
+              restartPolicy: Never
+      name: trigger-teams-vusiongroup-1-pod
+  - template:
+      conditions: sap-update
+      k8s:
+        operation: create
+        source:
+          resource:
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              generateName: teams-notify-sap-
+              namespace: default
+            spec:
+              containers:
+              - args:
+                - "curl -X POST -H \"Content-Type: application/json\" -d '{\n      \"@type\": \"MessageCard\",\n      \"@context\": \"http://schema.org/extensions\",\n      \"themeColor\": \"0078D4\",\n      \"summary\": \"Deployment Notification\",\n      \"sections\": [\n        {\n          \"activityTitle\": \"**Deployment Updated**\",\n          \"facts\": [\n            {\n              \"name\": \"Deployment Name\",\n              \"value\": \"SAP Service\"\n            }\n          ],\n          \"markdown\": true\n        },\n        {\n          \"text\": \"SAP Service has been successfully updated in TEST. Please check the logs for any potential issues.\",\n          \"markdown\": true\n        }\n      ],\n    }' \"https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41\"\n"
+                command:
+                - /bin/sh
+                - -c
+                image: curlimages/curl:latest
+                name: notifier
+              restartPolicy: Never
+      name: trigger-teams-sap-pod
+  - template:
+      conditions: sap-1-update
+      k8s:
+        operation: create
+        source:
+          resource:
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              generateName: teams-notify-sap-
+              namespace: default
+            spec:
+              containers:
+              - args:
+                - "curl -X POST -H \"Content-Type: application/json\" -d '{\n      \"@type\": \"MessageCard\",\n      \"@context\": \"http://schema.org/extensions\",\n      \"themeColor\": \"0078D4\",\n      \"summary\": \"Deployment Notification\",\n      \"sections\": [\n        {\n          \"activityTitle\": \"**Deployment Updated**\",\n          \"facts\": [\n            {\n              \"name\": \"Deployment Name\",\n              \"value\": \"SAP Service\"\n            }\n          ],\n          \"markdown\": true\n        },\n        {\n          \"text\": \"SAP Service has been successfully updated in TEST-1. Please check the logs for any potential issues.\",\n          \"markdown\": true\n        }\n      ],\n    }' \"https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41\"\n"
+                command:
+                - /bin/sh
+                - -c
+                image: curlimages/curl:latest
+                name: notifier
+              restartPolicy: Never
+      name: trigger-teams-sap-1-pod
+  - template:
+      conditions: sap-2-update
+      k8s:
+        operation: create
+        source:
+          resource:
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              generateName: teams-notify-sap-
+              namespace: default
+            spec:
+              containers:
+              - args:
+                - "curl -X POST -H \"Content-Type: application/json\" -d '{\n      \"@type\": \"MessageCard\",\n      \"@context\": \"http://schema.org/extensions\",\n      \"themeColor\": \"0078D4\",\n      \"summary\": \"Deployment Notification\",\n      \"sections\": [\n        {\n          \"activityTitle\": \"**Deployment Updated**\",\n          \"facts\": [\n            {\n              \"name\": \"Deployment Name\",\n              \"value\": \"SAP Service\"\n            }\n          ],\n          \"markdown\": true\n        },\n        {\n          \"text\": \"SAP Service has been successfully updated in TEST-2. Please check the logs for any potential issues.\",\n          \"markdown\": true\n        }\n      ],\n    }' \"https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41\"\n"
+                command:
+                - /bin/sh
+                - -c
+                image: curlimages/curl:latest
+                name: notifier
+              restartPolicy: Never
+      name: trigger-teams-sap-2-pod
+  - template:
+      conditions: sap-3-update
+      k8s:
+        operation: create
+        source:
+          resource:
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              generateName: teams-notify-sap-
+              namespace: default
+            spec:
+              containers:
+              - args:
+                - "curl -X POST -H \"Content-Type: application/json\" -d '{\n      \"@type\": \"MessageCard\",\n      \"@context\": \"http://schema.org/extensions\",\n      \"themeColor\": \"0078D4\",\n      \"summary\": \"Deployment Notification\",\n      \"sections\": [\n        {\n          \"activityTitle\": \"**Deployment Updated**\",\n          \"facts\": [\n            {\n              \"name\": \"Deployment Name\",\n              \"value\": \"SAP Service\"\n            }\n          ],\n          \"markdown\": true\n        },\n        {\n          \"text\": \"SAP Service has been successfully updated in TEST-3. Please check the logs for any potential issues.\",\n          \"markdown\": true\n        }\n      ],\n    }' \"https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41\"\n"
+                command:
+                - /bin/sh
+                - -c
+                image: curlimages/curl:latest
+                name: notifier
+              restartPolicy: Never
+      name: trigger-teams-sap-3-pod
+  - template:
+      conditions: sap-4-update
+      k8s:
+        operation: create
+        source:
+          resource:
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              generateName: teams-notify-sap-
+              namespace: default
+            spec:
+              containers:
+              - args:
+                - "curl -X POST -H \"Content-Type: application/json\" -d '{\n      \"@type\": \"MessageCard\",\n      \"@context\": \"http://schema.org/extensions\",\n      \"themeColor\": \"0078D4\",\n      \"summary\": \"Deployment Notification\",\n      \"sections\": [\n        {\n          \"activityTitle\": \"**Deployment Updated**\",\n          \"facts\": [\n            {\n              \"name\": \"Deployment Name\",\n              \"value\": \"SAP Service\"\n            }\n          ],\n          \"markdown\": true\n        },\n        {\n          \"text\": \"SAP Service has been successfully updated in TEST-4. Please check the logs for any potential issues.\",\n          \"markdown\": true\n        }\n      ],\n    }' \"https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41\"\n"
+                command:
+                - /bin/sh
+                - -c
+                image: curlimages/curl:latest
+                name: notifier
+              restartPolicy: Never
+      name: trigger-teams-sap-4-pod
+  - template:
+      conditions: sap-5-update
+      k8s:
+        operation: create
+        source:
+          resource:
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              generateName: teams-notify-sap-
+              namespace: default
+            spec:
+              containers:
+              - args:
+                - "curl -X POST -H \"Content-Type: application/json\" -d '{\n      \"@type\": \"MessageCard\",\n      \"@context\": \"http://schema.org/extensions\",\n      \"themeColor\": \"0078D4\",\n      \"summary\": \"Deployment Notification\",\n      \"sections\": [\n        {\n          \"activityTitle\": \"**Deployment Updated**\",\n          \"facts\": [\n            {\n              \"name\": \"Deployment Name\",\n              \"value\": \"SAP Service\"\n            }\n          ],\n          \"markdown\": true\n        },\n        {\n          \"text\": \"SAP Service has been successfully updated in TEST-5. Please check the logs for any potential issues.\",\n          \"markdown\": true\n        }\n      ],\n    }' \"https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41\"\n"
+                command:
+                - /bin/sh
+                - -c
+                image: curlimages/curl:latest
+                name: notifier
+              restartPolicy: Never
+      name: trigger-teams-sap-5-pod
+  - template:
+      conditions: cancellation-2-update
+      k8s:
+        operation: create
+        source:
+          resource:
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              generateName: teams-notify-cancellation-
+              namespace: default
+            spec:
+              containers:
+              - args:
+                - "curl -X POST -H \"Content-Type: application/json\" -d '{\n      \"@type\": \"MessageCard\",\n      \"@context\": \"http://schema.org/extensions\",\n      \"themeColor\": \"0078D4\",\n      \"summary\": \"Deployment Notification\",\n      \"sections\": [\n        {\n          \"activityTitle\": \"**Deployment Updated**\",\n          \"facts\": [\n            {\n              \"name\": \"Deployment Name\",\n              \"value\": \"Cancellation Service\"\n            }\n          ],\n          \"markdown\": true\n        },\n        {\n          \"text\": \"Cancellation Service has been successfully updated in TEST-2. Please check the logs for any potential issues.\",\n          \"markdown\": true\n        }\n      ],\n    }' \"https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41\"\
+                  \n"
+                command:
+                - /bin/sh
+                - -c
+                image: curlimages/curl:latest
+                name: notifier
+              restartPolicy: Never
+      name: trigger-teams-cancellation-2-pod
+  - template:
+      conditions: cancellation-3-update
+      k8s:
+        operation: create
+        source:
+          resource:
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              generateName: teams-notify-cancellation-
+              namespace: default
+            spec:
+              containers:
+              - args:
+                - "curl -X POST -H \"Content-Type: application/json\" -d '{\n      \"@type\": \"MessageCard\",\n      \"@context\": \"http://schema.org/extensions\",\n      \"themeColor\": \"0078D4\",\n      \"summary\": \"Deployment Notification\",\n      \"sections\": [\n        {\n          \"activityTitle\": \"**Deployment Updated**\",\n          \"facts\": [\n            {\n              \"name\": \"Deployment Name\",\n              \"value\": \"Cancellation Service\"\n            }\n          ],\n          \"markdown\": true\n        },\n        {\n          \"text\": \"Cancellation Service has been successfully updated in TEST-3. Please check the logs for any potential issues.\",\n          \"markdown\": true\n        }\n      ],\n    }' \"https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41\"\
+                  \n"
+                command:
+                - /bin/sh
+                - -c
+                image: curlimages/curl:latest
+                name: notifier
+              restartPolicy: Never
+      name: trigger-teams-cancellation-3-pod
+  - template:
+      conditions: cancellation-4-update
+      k8s:
+        operation: create
+        source:
+          resource:
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              generateName: teams-notify-cancellation-
+              namespace: default
+            spec:
+              containers:
+              - args:
+                - "curl -X POST -H \"Content-Type: application/json\" -d '{\n      \"@type\": \"MessageCard\",\n      \"@context\": \"http://schema.org/extensions\",\n      \"themeColor\": \"0078D4\",\n      \"summary\": \"Deployment Notification\",\n      \"sections\": [\n        {\n          \"activityTitle\": \"**Deployment Updated**\",\n          \"facts\": [\n            {\n              \"name\": \"Deployment Name\",\n              \"value\": \"Cancellation Service\"\n            }\n          ],\n          \"markdown\": true\n        },\n        {\n          \"text\": \"Cancellation Service has been successfully updated in TEST-4. Please check the logs for any potential issues.\",\n          \"markdown\": true\n        }\n      ],\n    }' \"https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41\"\
+                  \n"
+                command:
+                - /bin/sh
+                - -c
+                image: curlimages/curl:latest
+                name: notifier
+              restartPolicy: Never
+      name: trigger-teams-cancellation-4-pod
+  - template:
+      conditions: cancellation-5-update
+      k8s:
+        operation: create
+        source:
+          resource:
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              generateName: teams-notify-cancellation-
+              namespace: default
+            spec:
+              containers:
+              - args:
+                - "curl -X POST -H \"Content-Type: application/json\" -d '{\n      \"@type\": \"MessageCard\",\n      \"@context\": \"http://schema.org/extensions\",\n      \"themeColor\": \"0078D4\",\n      \"summary\": \"Deployment Notification\",\n      \"sections\": [\n        {\n          \"activityTitle\": \"**Deployment Updated**\",\n          \"facts\": [\n            {\n              \"name\": \"Deployment Name\",\n              \"value\": \"Cancellation Service\"\n            }\n          ],\n          \"markdown\": true\n        },\n        {\n          \"text\": \"Cancellation Service has been successfully updated in TEST-5. Please check the logs for any potential issues.\",\n          \"markdown\": true\n        }\n      ],\n    }' \"https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41\"\
+                  \n"
+                command:
+                - /bin/sh
+                - -c
+                image: curlimages/curl:latest
+                name: notifier
+              restartPolicy: Never
+      name: trigger-teams-cancellation-5-pod
+  - template:
+      conditions: mailing-2-update
+      k8s:
+        operation: create
+        source:
+          resource:
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              generateName: teams-notify-mailing-
+              namespace: default
+            spec:
+              containers:
+              - args:
+                - "curl -X POST -H \"Content-Type: application/json\" -d '{\n      \"@type\": \"MessageCard\",\n      \"@context\": \"http://schema.org/extensions\",\n      \"themeColor\": \"0078D4\",\n      \"summary\": \"Deployment Notification\",\n      \"sections\": [\n        {\n          \"activityTitle\": \"**Deployment Updated**\",\n          \"facts\": [\n            {\n              \"name\": \"Deployment Name\",\n              \"value\": \"Mailing Service\"\n            }\n          ],\n          \"markdown\": true\n        },\n        {\n          \"text\": \"Mailing Service has been successfully updated in TEST-2. Please check the logs for any potential issues.\",\n          \"markdown\": true\n        }\n      ],\n    }' \"https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41\"\n"
+                command:
+                - /bin/sh
+                - -c
+                image: curlimages/curl:latest
+                name: notifier
+              restartPolicy: Never
+      name: trigger-teams-mailing-2-pod
+  - template:
+      conditions: mailing-3-update
+      k8s:
+        operation: create
+        source:
+          resource:
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              generateName: teams-notify-mailing-
+              namespace: default
+            spec:
+              containers:
+              - args:
+                - "curl -X POST -H \"Content-Type: application/json\" -d '{\n      \"@type\": \"MessageCard\",\n      \"@context\": \"http://schema.org/extensions\",\n      \"themeColor\": \"0078D4\",\n      \"summary\": \"Deployment Notification\",\n      \"sections\": [\n        {\n          \"activityTitle\": \"**Deployment Updated**\",\n          \"facts\": [\n            {\n              \"name\": \"Deployment Name\",\n              \"value\": \"Mailing Service\"\n            }\n          ],\n          \"markdown\": true\n        },\n        {\n          \"text\": \"Mailing Service has been successfully updated in TEST-3. Please check the logs for any potential issues.\",\n          \"markdown\": true\n        }\n      ],\n    }' \"https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41\"\n"
+                command:
+                - /bin/sh
+                - -c
+                image: curlimages/curl:latest
+                name: notifier
+              restartPolicy: Never
+      name: trigger-teams-mailing-3-pod
+  - template:
+      conditions: mailing-4-update
+      k8s:
+        operation: create
+        source:
+          resource:
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              generateName: teams-notify-mailing-
+              namespace: default
+            spec:
+              containers:
+              - args:
+                - "curl -X POST -H \"Content-Type: application/json\" -d '{\n      \"@type\": \"MessageCard\",\n      \"@context\": \"http://schema.org/extensions\",\n      \"themeColor\": \"0078D4\",\n      \"summary\": \"Deployment Notification\",\n      \"sections\": [\n        {\n          \"activityTitle\": \"**Deployment Updated**\",\n          \"facts\": [\n            {\n              \"name\": \"Deployment Name\",\n              \"value\": \"Mailing Service\"\n            }\n          ],\n          \"markdown\": true\n        },\n        {\n          \"text\": \"Mailing Service has been successfully updated in TEST-4. Please check the logs for any potential issues.\",\n          \"markdown\": true\n        }\n      ],\n    }' \"https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41\"\n"
+                command:
+                - /bin/sh
+                - -c
+                image: curlimages/curl:latest
+                name: notifier
+              restartPolicy: Never
+      name: trigger-teams-mailing-4-pod
+  - template:
+      conditions: mailing-5-update
+      k8s:
+        operation: create
+        source:
+          resource:
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              generateName: teams-notify-mailing-
+              namespace: default
+            spec:
+              containers:
+              - args:
+                - "curl -X POST -H \"Content-Type: application/json\" -d '{\n      \"@type\": \"MessageCard\",\n      \"@context\": \"http://schema.org/extensions\",\n      \"themeColor\": \"0078D4\",\n      \"summary\": \"Deployment Notification\",\n      \"sections\": [\n        {\n          \"activityTitle\": \"**Deployment Updated**\",\n          \"facts\": [\n            {\n              \"name\": \"Deployment Name\",\n              \"value\": \"Mailing Service\"\n            }\n          ],\n          \"markdown\": true\n        },\n        {\n          \"text\": \"Mailing Service has been successfully updated in TEST-5. Please check the logs for any potential issues.\",\n          \"markdown\": true\n        }\n      ],\n    }' \"https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41\"\n"
+                command:
+                - /bin/sh
+                - -c
+                image: curlimages/curl:latest
+                name: notifier
+              restartPolicy: Never
+      name: trigger-teams-mailing-5-pod
+  - template:
+      conditions: salesoffices-2-update
+      k8s:
+        operation: create
+        source:
+          resource:
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              generateName: teams-notify-salesoffices-
+              namespace: default
+            spec:
+              containers:
+              - args:
+                - "curl -X POST -H \"Content-Type: application/json\" -d '{\n      \"@type\": \"MessageCard\",\n      \"@context\": \"http://schema.org/extensions\",\n      \"themeColor\": \"0078D4\",\n      \"summary\": \"Deployment Notification\",\n      \"sections\": [\n        {\n          \"activityTitle\": \"**Deployment Updated**\",\n          \"facts\": [\n            {\n              \"name\": \"Deployment Name\",\n              \"value\": \"Sales Offices Service\"\n            }\n          ],\n          \"markdown\": true\n        },\n        {\n          \"text\": \"Sales Offices Service has been successfully updated in TEST-2. Please check the logs for any potential issues.\",\n          \"markdown\": true\n        }\n      ],\n    }' \"https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41\"\
+                  \n"
+                command:
+                - /bin/sh
+                - -c
+                image: curlimages/curl:latest
+                name: notifier
+              restartPolicy: Never
+      name: trigger-teams-salesoffices-2-pod
+  - template:
+      conditions: salesoffices-3-update
+      k8s:
+        operation: create
+        source:
+          resource:
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              generateName: teams-notify-salesoffices-
+              namespace: default
+            spec:
+              containers:
+              - args:
+                - "curl -X POST -H \"Content-Type: application/json\" -d '{\n      \"@type\": \"MessageCard\",\n      \"@context\": \"http://schema.org/extensions\",\n      \"themeColor\": \"0078D4\",\n      \"summary\": \"Deployment Notification\",\n      \"sections\": [\n        {\n          \"activityTitle\": \"**Deployment Updated**\",\n          \"facts\": [\n            {\n              \"name\": \"Deployment Name\",\n              \"value\": \"Sales Offices Service\"\n            }\n          ],\n          \"markdown\": true\n        },\n        {\n          \"text\": \"Sales Offices Service has been successfully updated in TEST-3. Please check the logs for any potential issues.\",\n          \"markdown\": true\n        }\n      ],\n    }' \"https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41\"\
+                  \n"
+                command:
+                - /bin/sh
+                - -c
+                image: curlimages/curl:latest
+                name: notifier
+              restartPolicy: Never
+      name: trigger-teams-salesoffices-3-pod
+  - template:
+      conditions: salesoffices-4-update
+      k8s:
+        operation: create
+        source:
+          resource:
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              generateName: teams-notify-salesoffices-
+              namespace: default
+            spec:
+              containers:
+              - args:
+                - "curl -X POST -H \"Content-Type: application/json\" -d '{\n      \"@type\": \"MessageCard\",\n      \"@context\": \"http://schema.org/extensions\",\n      \"themeColor\": \"0078D4\",\n      \"summary\": \"Deployment Notification\",\n      \"sections\": [\n        {\n          \"activityTitle\": \"**Deployment Updated**\",\n          \"facts\": [\n            {\n              \"name\": \"Deployment Name\",\n              \"value\": \"Sales Offices Service\"\n            }\n          ],\n          \"markdown\": true\n        },\n        {\n          \"text\": \"Sales Offices Service has been successfully updated in TEST-4. Please check the logs for any potential issues.\",\n          \"markdown\": true\n        }\n      ],\n    }' \"https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41\"\
+                  \n"
+                command:
+                - /bin/sh
+                - -c
+                image: curlimages/curl:latest
+                name: notifier
+              restartPolicy: Never
+      name: trigger-teams-salesoffices-4-pod
+  - template:
+      conditions: salesoffices-5-update
+      k8s:
+        operation: create
+        source:
+          resource:
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              generateName: teams-notify-salesoffices-
+              namespace: default
+            spec:
+              containers:
+              - args:
+                - "curl -X POST -H \"Content-Type: application/json\" -d '{\n      \"@type\": \"MessageCard\",\n      \"@context\": \"http://schema.org/extensions\",\n      \"themeColor\": \"0078D4\",\n      \"summary\": \"Deployment Notification\",\n      \"sections\": [\n        {\n          \"activityTitle\": \"**Deployment Updated**\",\n          \"facts\": [\n            {\n              \"name\": \"Deployment Name\",\n              \"value\": \"Sales Offices Service\"\n            }\n          ],\n          \"markdown\": true\n        },\n        {\n          \"text\": \"Sales Offices Service has been successfully updated in TEST-5. Please check the logs for any potential issues.\",\n          \"markdown\": true\n        }\n      ],\n    }' \"https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41\"\
+                  \n"
+                command:
+                - /bin/sh
+                - -c
+                image: curlimages/curl:latest
+                name: notifier
+              restartPolicy: Never
+      name: trigger-teams-salesoffices-5-pod
+  - template:
+      conditions: vusiongroup-2-update
+      k8s:
+        operation: create
+        source:
+          resource:
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              generateName: teams-notify-vusiongroup-
+              namespace: default
+            spec:
+              containers:
+              - args:
+                - "curl -X POST -H \"Content-Type: application/json\" -d '{\n      \"@type\": \"MessageCard\",\n      \"@context\": \"http://schema.org/extensions\",\n      \"themeColor\": \"0078D4\",\n      \"summary\": \"Deployment Notification\",\n      \"sections\": [\n        {\n          \"activityTitle\": \"**Deployment Updated**\",\n          \"facts\": [\n            {\n              \"name\": \"Deployment Name\",\n              \"value\": \"Vusiongroup Service\"\n            }\n          ],\n          \"markdown\": true\n        },\n        {\n          \"text\": \"Vusiongroup Service has been successfully updated in TEST-2. Please check the logs for any potential issues.\",\n          \"markdown\": true\n        }\n      ],\n    }' \"https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41\"\
+                  \n"
+                command:
+                - /bin/sh
+                - -c
+                image: curlimages/curl:latest
+                name: notifier
+              restartPolicy: Never
+      name: trigger-teams-vusiongroup-2-pod
+  - template:
+      conditions: vusiongroup-3-update
+      k8s:
+        operation: create
+        source:
+          resource:
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              generateName: teams-notify-vusiongroup-
+              namespace: default
+            spec:
+              containers:
+              - args:
+                - "curl -X POST -H \"Content-Type: application/json\" -d '{\n      \"@type\": \"MessageCard\",\n      \"@context\": \"http://schema.org/extensions\",\n      \"themeColor\": \"0078D4\",\n      \"summary\": \"Deployment Notification\",\n      \"sections\": [\n        {\n          \"activityTitle\": \"**Deployment Updated**\",\n          \"facts\": [\n            {\n              \"name\": \"Deployment Name\",\n              \"value\": \"Vusiongroup Service\"\n            }\n          ],\n          \"markdown\": true\n        },\n        {\n          \"text\": \"Vusiongroup Service has been successfully updated in TEST-3. Please check the logs for any potential issues.\",\n          \"markdown\": true\n        }\n      ],\n    }' \"https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41\"\
+                  \n"
+                command:
+                - /bin/sh
+                - -c
+                image: curlimages/curl:latest
+                name: notifier
+              restartPolicy: Never
+      name: trigger-teams-vusiongroup-3-pod
+  - template:
+      conditions: vusiongroup-4-update
+      k8s:
+        operation: create
+        source:
+          resource:
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              generateName: teams-notify-vusiongroup-
+              namespace: default
+            spec:
+              containers:
+              - args:
+                - "curl -X POST -H \"Content-Type: application/json\" -d '{\n      \"@type\": \"MessageCard\",\n      \"@context\": \"http://schema.org/extensions\",\n      \"themeColor\": \"0078D4\",\n      \"summary\": \"Deployment Notification\",\n      \"sections\": [\n        {\n          \"activityTitle\": \"**Deployment Updated**\",\n          \"facts\": [\n            {\n              \"name\": \"Deployment Name\",\n              \"value\": \"Vusiongroup Service\"\n            }\n          ],\n          \"markdown\": true\n        },\n        {\n          \"text\": \"Vusiongroup Service has been successfully updated in TEST-4. Please check the logs for any potential issues.\",\n          \"markdown\": true\n        }\n      ],\n    }' \"https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41\"\
+                  \n"
+                command:
+                - /bin/sh
+                - -c
+                image: curlimages/curl:latest
+                name: notifier
+              restartPolicy: Never
+      name: trigger-teams-vusiongroup-4-pod
+  - template:
+      conditions: vusiongroup-5-update
+      k8s:
+        operation: create
+        source:
+          resource:
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              generateName: teams-notify-vusiongroup-
+              namespace: default
+            spec:
+              containers:
+              - args:
+                - "curl -X POST -H \"Content-Type: application/json\" -d '{\n      \"@type\": \"MessageCard\",\n      \"@context\": \"http://schema.org/extensions\",\n      \"themeColor\": \"0078D4\",\n      \"summary\": \"Deployment Notification\",\n      \"sections\": [\n        {\n          \"activityTitle\": \"**Deployment Updated**\",\n          \"facts\": [\n            {\n              \"name\": \"Deployment Name\",\n              \"value\": \"Vusiongroup Service\"\n            }\n          ],\n          \"markdown\": true\n        },\n        {\n          \"text\": \"Vusiongroup Service has been successfully updated in TEST-5. Please check the logs for any potential issues.\",\n          \"markdown\": true\n        }\n      ],\n    }' \"https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41\"\
+                  \n"
+                command:
+                - /bin/sh
+                - -c
+                image: curlimages/curl:latest
+                name: notifier
+              restartPolicy: Never
+      name: trigger-teams-vusiongroup-5-pod
+  - template:
+      conditions: sap-mock-2-update
+      k8s:
+        operation: create
+        source:
+          resource:
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              generateName: teams-notify-sap-mock-
+              namespace: default
+            spec:
+              containers:
+              - args:
+                - "curl -X POST -H \"Content-Type: application/json\" -d '{\n      \"@type\": \"MessageCard\",\n      \"@context\": \"http://schema.org/extensions\",\n      \"themeColor\": \"0078D4\",\n      \"summary\": \"Deployment Notification\",\n      \"sections\": [\n        {\n          \"activityTitle\": \"**Deployment Updated**\",\n          \"facts\": [\n            {\n              \"name\": \"Deployment Name\",\n              \"value\": \"SAP Mock Service\"\n            }\n          ],\n          \"markdown\": true\n        },\n        {\n          \"text\": \"SAP Mock Service has been successfully updated in TEST-2. Please check the logs for any potential issues.\",\n          \"markdown\": true\n        }\n      ],\n    }' \"https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41\"\n"
+                command:
+                - /bin/sh
+                - -c
+                image: curlimages/curl:latest
+                name: notifier
+              restartPolicy: Never
+      name: trigger-teams-sap-mock-2-pod
+  - template:
+      conditions: sap-mock-3-update
+      k8s:
+        operation: create
+        source:
+          resource:
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              generateName: teams-notify-sap-mock-
+              namespace: default
+            spec:
+              containers:
+              - args:
+                - "curl -X POST -H \"Content-Type: application/json\" -d '{\n      \"@type\": \"MessageCard\",\n      \"@context\": \"http://schema.org/extensions\",\n      \"themeColor\": \"0078D4\",\n      \"summary\": \"Deployment Notification\",\n      \"sections\": [\n        {\n          \"activityTitle\": \"**Deployment Updated**\",\n          \"facts\": [\n            {\n              \"name\": \"Deployment Name\",\n              \"value\": \"SAP Mock Service\"\n            }\n          ],\n          \"markdown\": true\n        },\n        {\n          \"text\": \"SAP Mock Service has been successfully updated in TEST-3. Please check the logs for any potential issues.\",\n          \"markdown\": true\n        }\n      ],\n    }' \"https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41\"\n"
+                command:
+                - /bin/sh
+                - -c
+                image: curlimages/curl:latest
+                name: notifier
+              restartPolicy: Never
+      name: trigger-teams-sap-mock-3-pod
+  - template:
+      conditions: sap-mock-4-update
+      k8s:
+        operation: create
+        source:
+          resource:
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              generateName: teams-notify-sap-mock-
+              namespace: default
+            spec:
+              containers:
+              - args:
+                - "curl -X POST -H \"Content-Type: application/json\" -d '{\n      \"@type\": \"MessageCard\",\n      \"@context\": \"http://schema.org/extensions\",\n      \"themeColor\": \"0078D4\",\n      \"summary\": \"Deployment Notification\",\n      \"sections\": [\n        {\n          \"activityTitle\": \"**Deployment Updated**\",\n          \"facts\": [\n            {\n              \"name\": \"Deployment Name\",\n              \"value\": \"SAP Mock Service\"\n            }\n          ],\n          \"markdown\": true\n        },\n        {\n"
+                command:
+                - /bin/sh
+                - -c
+                image: curlimages/curl:latest
+                name: notifier
+              restartPolicy: Never
+      name: trigger-teams-sap-mock-4-pod
+  - template:
+      conditions: sap-mock-5-update
+      k8s:
+        operation: create
+        source:
+          resource:
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              generateName: teams-notify-sap-mock-
+              namespace: default
+            spec:
+              containers:
+              - args:
+                - "curl -X POST -H \"Content-Type: application/json\" -d '{\n      \"@type\": \"MessageCard\",\n      \"@context\": \"http://schema.org/extensions\",\n      \"themeColor\": \"0078D4\",\n      \"summary\": \"Deployment Notification\",\n      \"sections\": [\n        {\n          \"activityTitle\": \"**Deployment Updated**\",\n          \"facts\": [\n            {\n              \"name\": \"Deployment Name\",\n              \"value\": \"SAP Mock Service\"\n            }\n          ],\n          \"markdown\": true\n        },\n        {\n          \"text\": \"SAP Mock Service has been successfully updated in TEST-5. Please check the logs for any potential issues.\",\n          \"markdown\": true\n        }\n      ],\n    }' \"https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41\"\n"
+                command:
+                - /bin/sh
+                - -c
+                image: curlimages/curl:latest
+                name: notifier
+              restartPolicy: Never
+      name: trigger-teams-sap-mock-5-pod
