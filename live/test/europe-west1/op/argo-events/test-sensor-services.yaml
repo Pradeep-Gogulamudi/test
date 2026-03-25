@@ -1,0 +1,775 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Sensor
+metadata:
+  name: deployment-notification-sensor-services
+  namespace: argo-events
+spec:
+  dependencies:
+  - eventName: gln
+    eventSourceName: test-event-source
+    name: gln-update
+  - eventName: invoice
+    eventSourceName: test-event-source
+    name: invoice-update
+  - eventName: gln-1
+    eventSourceName: test-event-source
+    name: gln-1-update
+  - eventName: invoice-1
+    eventSourceName: test-event-source
+    name: invoice-1-update
+  - eventName: gln-2
+    eventSourceName: test-event-source
+    name: gln-2-update
+  - eventName: invoice-2
+    eventSourceName: test-event-source
+    name: invoice-2-update
+  - eventName: gln-3
+    eventSourceName: test-event-source
+    name: gln-3-update
+  - eventName: invoice-3
+    eventSourceName: test-event-source
+    name: invoice-3-update
+  - eventName: gln-4
+    eventSourceName: test-event-source
+    name: gln-4-update
+  - eventName: invoice-4
+    eventSourceName: test-event-source
+    name: invoice-4-update
+  - eventName: gln-5
+    eventSourceName: test-event-source
+    name: gln-5-update
+  - eventName: invoice-5
+    eventSourceName: test-event-source
+    name: invoice-5-update
+  - eventName: order-service
+    eventSourceName: test-event-source
+    name: order-service-update
+  - eventName: postalcode-lookup
+    eventSourceName: test-event-source
+    name: postalcode-lookup-update
+  - eventName: process-management
+    eventSourceName: test-event-source
+    name: process-management-update
+  - eventName: order-service-1
+    eventSourceName: test-event-source
+    name: order-service-1-update
+  - eventName: postalcode-lookup-1
+    eventSourceName: test-event-source
+    name: postalcode-lookup-1-update
+  - eventName: process-management-1
+    eventSourceName: test-event-source
+    name: process-management-1-update
+  - eventName: order-service-2
+    eventSourceName: test-event-source
+    name: order-service-2-update
+  - eventName: postalcode-lookup-2
+    eventSourceName: test-event-source
+    name: postalcode-lookup-2-update
+  - eventName: process-management-2
+    eventSourceName: test-event-source
+    name: process-management-2-update
+  - eventName: order-service-3
+    eventSourceName: test-event-source
+    name: order-service-3-update
+  - eventName: postalcode-lookup-3
+    eventSourceName: test-event-source
+    name: postalcode-lookup-3-update
+  - eventName: process-management-3
+    eventSourceName: test-event-source
+    name: process-management-3-update
+  - eventName: order-service-4
+    eventSourceName: test-event-source
+    name: order-service-4-update
+  - eventName: postalcode-lookup-4
+    eventSourceName: test-event-source
+    name: postalcode-lookup-4-update
+  - eventName: process-management-4
+    eventSourceName: test-event-source
+    name: process-management-4-update
+  - eventName: order-service-5
+    eventSourceName: test-event-source
+    name: order-service-5-update
+  - eventName: postalcode-lookup-5
+    eventSourceName: test-event-source
+    name: postalcode-lookup-5-update
+  - eventName: process-management-5
+    eventSourceName: test-event-source
+    name: process-management-5-update
+  template:
+    serviceAccountName: argo-events-sa
+  triggers:
+  - template:
+      conditions: gln-update
+      k8s:
+        operation: create
+        source:
+          resource:
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              generateName: teams-notify-gln-
+              namespace: default
+            spec:
+              containers:
+              - args:
+                - "curl -X POST -H \"Content-Type: application/json\" -d '{\n      \"@type\": \"MessageCard\",\n      \"@context\": \"http://schema.org/extensions\",\n      \"themeColor\": \"0078D4\",\n      \"summary\": \"Deployment Notification\",\n      \"sections\": [\n        {\n          \"activityTitle\": \"**Deployment Updated**\",\n          \"facts\": [\n            {\n              \"name\": \"Deployment Name\",\n              \"value\": \"Gln Service\"\n            },\n            {\n              \"name\": \"Updated At\",\n              \"value\": \"`{{ .Input.body.metadata.creationTimestamp }}`\"\n            }\n          ],\n          \"markdown\": true\n        },\n        {\n          \"text\": \"\U0001F680 Gln Service has been successfully updated in TEST. Please check the logs for any potential issues.\",\n          \"markdown\": true\n        }\n      ],\n    }' \"https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41\"\
+                  \n"
+                command:
+                - /bin/sh
+                - -c
+                image: curlimages/curl:latest
+                name: notifier
+              restartPolicy: Never
+      name: trigger-teams-gln-pod
+  - template:
+      conditions: invoice-update
+      k8s:
+        operation: create
+        source:
+          resource:
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              generateName: teams-notify-invoice-
+              namespace: default
+            spec:
+              containers:
+              - args:
+                - "curl -X POST -H \"Content-Type: application/json\" -d '{\n      \"@type\": \"MessageCard\",\n      \"@context\": \"http://schema.org/extensions\",\n      \"themeColor\": \"0078D4\",\n      \"summary\": \"Deployment Notification\",\n      \"sections\": [\n        {\n          \"activityTitle\": \"**Deployment Updated**\",\n          \"facts\": [\n            {\n              \"name\": \"Deployment Name\",\n              \"value\": \"Invoice Service\"\n            },\n            {\n              \"name\": \"Updated At\",\n              \"value\": \"`{{ .Input.body.metadata.creationTimestamp }}`\"\n            }\n          ],\n          \"markdown\": true\n        },\n        {\n          \"text\": \"\U0001F680 Invoice Service has been successfully updated in TEST. Please check the logs for any potential issues.\",\n          \"markdown\": true\n        }\n      ],\n    }' \"https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41\"\
+                  \n"
+                command:
+                - /bin/sh
+                - -c
+                image: curlimages/curl:latest
+                name: notifier
+              restartPolicy: Never
+      name: trigger-teams-invoice-pod
+  - template:
+      conditions: gln-1-update
+      k8s:
+        operation: create
+        source:
+          resource:
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              generateName: teams-notify-gln-
+              namespace: default
+            spec:
+              containers:
+              - args:
+                - "curl -X POST -H \"Content-Type: application/json\" -d '{\n      \"@type\": \"MessageCard\",\n      \"@context\": \"http://schema.org/extensions\",\n      \"themeColor\": \"0078D4\",\n      \"summary\": \"Deployment Notification\",\n      \"sections\": [\n        {\n          \"activityTitle\": \"**Deployment Updated**\",\n          \"facts\": [\n            {\n              \"name\": \"Deployment Name\",\n              \"value\": \"GLN Service\"\n            }\n          ],\n          \"markdown\": true\n        },\n        {\n          \"text\": \"\U0001F680 GLN Service has been successfully updated in TEST-1. Please check the logs for any potential issues.\",\n          \"markdown\": true\n        }\n      ],\n    }' \"https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41\"\n"
+                command:
+                - /bin/sh
+                - -c
+                image: curlimages/curl:latest
+                name: notifier
+              restartPolicy: Never
+      name: trigger-teams-gln-1-pod
+  - template:
+      conditions: invoice-1-update
+      k8s:
+        operation: create
+        source:
+          resource:
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              generateName: teams-notify-invoice-
+              namespace: default
+            spec:
+              containers:
+              - args:
+                - "curl -X POST -H \"Content-Type: application/json\" -d '{\n      \"@type\": \"MessageCard\",\n      \"@context\": \"http://schema.org/extensions\",\n      \"themeColor\": \"0078D4\",\n      \"summary\": \"Deployment Notification\",\n      \"sections\": [\n        {\n          \"activityTitle\": \"**Deployment Updated**\",\n          \"facts\": [\n            {\n              \"name\": \"Deployment Name\",\n              \"value\": \"Invoice Service\"\n            }\n          ],\n          \"markdown\": true\n        },\n        {\n          \"text\": \"\U0001F680 Invoice Service has been successfully updated in TEST-1. Please check the logs for any potential issues.\",\n          \"markdown\": true\n        }\n      ],\n    }' \"https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41\"\
+                  \n"
+                command:
+                - /bin/sh
+                - -c
+                image: curlimages/curl:latest
+                name: notifier
+              restartPolicy: Never
+      name: trigger-teams-invoice-1-pod
+  - template:
+      conditions: order-service-update
+      k8s:
+        operation: create
+        source:
+          resource:
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              generateName: teams-notify-order-service-
+              namespace: default
+            spec:
+              containers:
+              - args:
+                - "curl -X POST -H \"Content-Type: application/json\" -d '{\n      \"@type\": \"MessageCard\",\n      \"@context\": \"http://schema.org/extensions\",\n      \"themeColor\": \"0078D4\",\n      \"summary\": \"Deployment Notification\",\n      \"sections\": [\n        {\n          \"activityTitle\": \"**Deployment Updated**\",\n          \"facts\": [\n            {\n              \"name\": \"Deployment Name\",\n              \"value\": \"Order Service\"\n            }\n          ],\n          \"markdown\": true\n        },\n        {\n          \"text\": \"Order Service has been successfully updated in TEST. Please check the logs for any potential issues.\",\n          \"markdown\": true\n        }\n      ],\n    }' \"https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41\"\n"
+                command:
+                - /bin/sh
+                - -c
+                image: curlimages/curl:latest
+                name: notifier
+              restartPolicy: Never
+      name: trigger-teams-order-service-pod
+  - template:
+      conditions: order-service-1-update
+      k8s:
+        operation: create
+        source:
+          resource:
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              generateName: teams-notify-order-service-
+              namespace: default
+            spec:
+              containers:
+              - args:
+                - "curl -X POST -H \"Content-Type: application/json\" -d '{\n      \"@type\": \"MessageCard\",\n      \"@context\": \"http://schema.org/extensions\",\n      \"themeColor\": \"0078D4\",\n      \"summary\": \"Deployment Notification\",\n      \"sections\": [\n        {\n          \"activityTitle\": \"**Deployment Updated**\",\n          \"facts\": [\n            {\n              \"name\": \"Deployment Name\",\n              \"value\": \"Order Service\"\n            }\n          ],\n          \"markdown\": true\n        },\n        {\n          \"text\": \"Order Service has been successfully updated in TEST-1. Please check the logs for any potential issues.\",\n          \"markdown\": true\n        }\n      ],\n    }' \"https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41\"\n"
+                command:
+                - /bin/sh
+                - -c
+                image: curlimages/curl:latest
+                name: notifier
+              restartPolicy: Never
+      name: trigger-teams-order-service-1-pod
+  - template:
+      conditions: order-service-2-update
+      k8s:
+        operation: create
+        source:
+          resource:
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              generateName: teams-notify-order-service-
+              namespace: default
+            spec:
+              containers:
+              - args:
+                - "curl -X POST -H \"Content-Type: application/json\" -d '{\n      \"@type\": \"MessageCard\",\n      \"@context\": \"http://schema.org/extensions\",\n      \"themeColor\": \"0078D4\",\n      \"summary\": \"Deployment Notification\",\n      \"sections\": [\n        {\n          \"activityTitle\": \"**Deployment Updated**\",\n          \"facts\": [\n            {\n              \"name\": \"Deployment Name\",\n              \"value\": \"Order Service\"\n            }\n          ],\n          \"markdown\": true\n        },\n        {\n          \"text\": \"Order Service has been successfully updated in TEST-2. Please check the logs for any potential issues.\",\n          \"markdown\": true\n        }\n      ],\n    }' \"https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41\"\n"
+                command:
+                - /bin/sh
+                - -c
+                image: curlimages/curl:latest
+                name: notifier
+              restartPolicy: Never
+      name: trigger-teams-order-service-2-pod
+  - template:
+      conditions: order-service-3-update
+      k8s:
+        operation: create
+        source:
+          resource:
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              generateName: teams-notify-order-service-
+              namespace: default
+            spec:
+              containers:
+              - args:
+                - "curl -X POST -H \"Content-Type: application/json\" -d '{\n      \"@type\": \"MessageCard\",\n      \"@context\": \"http://schema.org/extensions\",\n      \"themeColor\": \"0078D4\",\n      \"summary\": \"Deployment Notification\",\n      \"sections\": [\n        {\n          \"activityTitle\": \"**Deployment Updated**\",\n          \"facts\": [\n            {\n              \"name\": \"Deployment Name\",\n              \"value\": \"Order Service\"\n            }\n          ],\n          \"markdown\": true\n        },\n        {\n          \"text\": \"Order Service has been successfully updated in TEST-3. Please check the logs for any potential issues.\",\n          \"markdown\": true\n        }\n      ],\n    }' \"https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41\"\n"
+                command:
+                - /bin/sh
+                - -c
+                image: curlimages/curl:latest
+                name: notifier
+              restartPolicy: Never
+      name: trigger-teams-order-service-3-pod
+  - template:
+      conditions: order-service-4-update
+      k8s:
+        operation: create
+        source:
+          resource:
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              generateName: teams-notify-order-service-
+              namespace: default
+            spec:
+              containers:
+              - args:
+                - "curl -X POST -H \"Content-Type: application/json\" -d '{\n      \"@type\": \"MessageCard\",\n      \"@context\": \"http://schema.org/extensions\",\n      \"themeColor\": \"0078D4\",\n      \"summary\": \"Deployment Notification\",\n      \"sections\": [\n        {\n          \"activityTitle\": \"**Deployment Updated**\",\n          \"facts\": [\n            {\n              \"name\": \"Deployment Name\",\n              \"value\": \"Order Service\"\n            }\n          ],\n          \"markdown\": true\n        },\n        {\n          \"text\": \"Order Service has been successfully updated in TEST-4. Please check the logs for any potential issues.\",\n          \"markdown\": true\n        }\n      ],\n    }' \"https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41\"\n"
+                command:
+                - /bin/sh
+                - -c
+                image: curlimages/curl:latest
+                name: notifier
+              restartPolicy: Never
+      name: trigger-teams-order-service-4-pod
+  - template:
+      conditions: order-service-5-update
+      k8s:
+        operation: create
+        source:
+          resource:
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              generateName: teams-notify-order-service-
+              namespace: default
+            spec:
+              containers:
+              - args:
+                - "curl -X POST -H \"Content-Type: application/json\" -d '{\n      \"@type\": \"MessageCard\",\n      \"@context\": \"http://schema.org/extensions\",\n      \"themeColor\": \"0078D4\",\n      \"summary\": \"Deployment Notification\",\n      \"sections\": [\n        {\n          \"activityTitle\": \"**Deployment Updated**\",\n          \"facts\": [\n            {\n              \"name\": \"Deployment Name\",\n              \"value\": \"Order Service\"\n            }\n          ],\n          \"markdown\": true\n        },\n        {\n          \"text\": \"Order Service has been successfully updated in TEST-5. Please check the logs for any potential issues.\",\n          \"markdown\": true\n        }\n      ],\n    }' \"https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41\"\n"
+                command:
+                - /bin/sh
+                - -c
+                image: curlimages/curl:latest
+                name: notifier
+              restartPolicy: Never
+      name: trigger-teams-order-service-5-pod
+  - template:
+      conditions: postalcode-lookup-update
+      k8s:
+        operation: create
+        source:
+          resource:
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              generateName: teams-notify-postalcode-
+              namespace: default
+            spec:
+              containers:
+              - args:
+                - "curl -X POST -H \"Content-Type: application/json\" -d '{\n      \"@type\": \"MessageCard\",\n      \"@context\": \"http://schema.org/extensions\",\n      \"themeColor\": \"0078D4\",\n      \"summary\": \"Deployment Notification\",\n      \"sections\": [\n        {\n          \"activityTitle\": \"**Deployment Updated**\",\n          \"facts\": [\n            {\n              \"name\": \"Deployment Name\",\n              \"value\": \"Postalcode Lookup Service\"\n            }\n          ],\n          \"markdown\": true\n        },\n        {\n          \"text\": \"Postalcode Lookup Service has been successfully updated in TEST. Please check the logs for any potential issues.\",\n          \"markdown\": true\n        }\n      ],\n    }' \"https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41\"\
+                  \n"
+                command:
+                - /bin/sh
+                - -c
+                image: curlimages/curl:latest
+                name: notifier
+              restartPolicy: Never
+      name: trigger-teams-postalcode-lookup-pod
+  - template:
+      conditions: postalcode-lookup-1-update
+      k8s:
+        operation: create
+        source:
+          resource:
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              generateName: teams-notify-postalcode-
+              namespace: default
+            spec:
+              containers:
+              - args:
+                - "curl -X POST -H \"Content-Type: application/json\" -d '{\n      \"@type\": \"MessageCard\",\n      \"@context\": \"http://schema.org/extensions\",\n      \"themeColor\": \"0078D4\",\n      \"summary\": \"Deployment Notification\",\n      \"sections\": [\n        {\n          \"activityTitle\": \"**Deployment Updated**\",\n          \"facts\": [\n            {\n              \"name\": \"Deployment Name\",\n              \"value\": \"Postalcode Lookup Service\"\n            }\n          ],\n          \"markdown\": true\n        },\n        {\n          \"text\": \"Postalcode Lookup Service has been successfully updated in TEST-1. Please check the logs for any potential issues.\",\n          \"markdown\": true\n        }\n      ],\n    }' \"https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41\"\
+                  \n"
+                command:
+                - /bin/sh
+                - -c
+                image: curlimages/curl:latest
+                name: notifier
+              restartPolicy: Never
+      name: trigger-teams-postalcode-lookup-1-pod
+  - template:
+      conditions: postalcode-lookup-2-update
+      k8s:
+        operation: create
+        source:
+          resource:
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              generateName: teams-notify-postalcode-
+              namespace: default
+            spec:
+              containers:
+              - args:
+                - "curl -X POST -H \"Content-Type: application/json\" -d '{\n      \"@type\": \"MessageCard\",\n      \"@context\": \"http://schema.org/extensions\",\n      \"themeColor\": \"0078D4\",\n      \"summary\": \"Deployment Notification\",\n      \"sections\": [\n        {\n          \"activityTitle\": \"**Deployment Updated**\",\n          \"facts\": [\n            {\n              \"name\": \"Deployment Name\",\n              \"value\": \"Postalcode Lookup Service\"\n            }\n          ],\n          \"markdown\": true\n        },\n        {\n          \"text\": \"Postalcode Lookup Service has been successfully updated in TEST-2. Please check the logs for any potential issues.\",\n          \"markdown\": true\n        }\n      ],\n    }' \"https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41\"\
+                  \n"
+                command:
+                - /bin/sh
+                - -c
+                image: curlimages/curl:latest
+                name: notifier
+              restartPolicy: Never
+      name: trigger-teams-postalcode-lookup-2-pod
+  - template:
+      conditions: postalcode-lookup-3-update
+      k8s:
+        operation: create
+        source:
+          resource:
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              generateName: teams-notify-postalcode-
+              namespace: default
+            spec:
+              containers:
+              - args:
+                - "curl -X POST -H \"Content-Type: application/json\" -d '{\n      \"@type\": \"MessageCard\",\n      \"@context\": \"http://schema.org/extensions\",\n      \"themeColor\": \"0078D4\",\n      \"summary\": \"Deployment Notification\",\n      \"sections\": [\n        {\n          \"activityTitle\": \"**Deployment Updated**\",\n          \"facts\": [\n            {\n              \"name\": \"Deployment Name\",\n              \"value\": \"Postalcode Lookup Service\"\n            }\n          ],\n          \"markdown\": true\n        },\n        {\n          \"text\": \"Postalcode Lookup Service has been successfully updated in TEST-3. Please check the logs for any potential issues.\",\n          \"markdown\": true\n        }\n      ],\n    }' \"https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41\"\
+                  \n"
+                command:
+                - /bin/sh
+                - -c
+                image: curlimages/curl:latest
+                name: notifier
+              restartPolicy: Never
+      name: trigger-teams-postalcode-lookup-3-pod
+  - template:
+      conditions: postalcode-lookup-4-update
+      k8s:
+        operation: create
+        source:
+          resource:
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              generateName: teams-notify-postalcode-
+              namespace: default
+            spec:
+              containers:
+              - args:
+                - "curl -X POST -H \"Content-Type: application/json\" -d '{\n      \"@type\": \"MessageCard\",\n      \"@context\": \"http://schema.org/extensions\",\n      \"themeColor\": \"0078D4\",\n      \"summary\": \"Deployment Notification\",\n      \"sections\": [\n        {\n          \"activityTitle\": \"**Deployment Updated**\",\n          \"facts\": [\n            {\n              \"name\": \"Deployment Name\",\n              \"value\": \"Postalcode Lookup Service\"\n            }\n          ],\n          \"markdown\": true\n        },\n        {\n          \"text\": \"Postalcode Lookup Service has been successfully updated in TEST-4. Please check the logs for any potential issues.\",\n          \"markdown\": true\n        }\n      ],\n    }' \"https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41\"\
+                  \n"
+                command:
+                - /bin/sh
+                - -c
+                image: curlimages/curl:latest
+                name: notifier
+              restartPolicy: Never
+      name: trigger-teams-postalcode-lookup-4-pod
+  - template:
+      conditions: postalcode-lookup-5-update
+      k8s:
+        operation: create
+        source:
+          resource:
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              generateName: teams-notify-postalcode-
+              namespace: default
+            spec:
+              containers:
+              - args:
+                - "curl -X POST -H \"Content-Type: application/json\" -d '{\n      \"@type\": \"MessageCard\",\n      \"@context\": \"http://schema.org/extensions\",\n      \"themeColor\": \"0078D4\",\n      \"summary\": \"Deployment Notification\",\n      \"sections\": [\n        {\n          \"activityTitle\": \"**Deployment Updated**\",\n          \"facts\": [\n            {\n              \"name\": \"Deployment Name\",\n              \"value\": \"Postalcode Lookup Service\"\n            }\n          ],\n          \"markdown\": true\n        },\n        {\n          \"text\": \"Postalcode Lookup Service has been successfully updated in TEST-5. Please check the logs for any potential issues.\",\n          \"markdown\": true\n        }\n      ],\n    }' \"https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41\"\
+                  \n"
+                command:
+                - /bin/sh
+                - -c
+                image: curlimages/curl:latest
+                name: notifier
+              restartPolicy: Never
+      name: trigger-teams-postalcode-lookup-5-pod
+  - template:
+      conditions: process-management-update
+      k8s:
+        operation: create
+        source:
+          resource:
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              generateName: teams-notify-process-mgmt-
+              namespace: default
+            spec:
+              containers:
+              - args:
+                - "curl -X POST -H \"Content-Type: application/json\" -d '{\n      \"@type\": \"MessageCard\",\n      \"@context\": \"http://schema.org/extensions\",\n      \"themeColor\": \"0078D4\",\n      \"summary\": \"Deployment Notification\",\n      \"sections\": [\n        {\n          \"activityTitle\": \"**Deployment Updated**\",\n          \"facts\": [\n            {\n              \"name\": \"Deployment Name\",\n              \"value\": \"Process Management Service\"\n            }\n          ],\n          \"markdown\": true\n        },\n        {\n          \"text\": \"Process Management Service has been successfully updated in TEST. Please check the logs for any potential issues.\",\n          \"markdown\": true\n        }\n      ],\n    }' \"https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41\"\
+                  \n"
+                command:
+                - /bin/sh
+                - -c
+                image: curlimages/curl:latest
+                name: notifier
+              restartPolicy: Never
+      name: trigger-teams-process-management-pod
+  - template:
+      conditions: process-management-1-update
+      k8s:
+        operation: create
+        source:
+          resource:
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              generateName: teams-notify-process-mgmt-
+              namespace: default
+            spec:
+              containers:
+              - args:
+                - "curl -X POST -H \"Content-Type: application/json\" -d '{\n      \"@type\": \"MessageCard\",\n      \"@context\": \"http://schema.org/extensions\",\n      \"themeColor\": \"0078D4\",\n      \"summary\": \"Deployment Notification\",\n      \"sections\": [\n        {\n          \"activityTitle\": \"**Deployment Updated**\",\n          \"facts\": [\n            {\n              \"name\": \"Deployment Name\",\n              \"value\": \"Process Management Service\"\n            }\n          ],\n          \"markdown\": true\n        },\n        {\n          \"text\": \"Process Management Service has been successfully updated in TEST-1. Please check the logs for any potential issues.\",\n          \"markdown\": true\n        }\n      ],\n    }' \"https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41\"\
+                  \n"
+                command:
+                - /bin/sh
+                - -c
+                image: curlimages/curl:latest
+                name: notifier
+              restartPolicy: Never
+      name: trigger-teams-process-management-1-pod
+  - template:
+      conditions: process-management-2-update
+      k8s:
+        operation: create
+        source:
+          resource:
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              generateName: teams-notify-process-mgmt-
+              namespace: default
+            spec:
+              containers:
+              - args:
+                - "curl -X POST -H \"Content-Type: application/json\" -d '{\n      \"@type\": \"MessageCard\",\n      \"@context\": \"http://schema.org/extensions\",\n      \"themeColor\": \"0078D4\",\n      \"summary\": \"Deployment Notification\",\n      \"sections\": [\n        {\n          \"activityTitle\": \"**Deployment Updated**\",\n          \"facts\": [\n            {\n              \"name\": \"Deployment Name\",\n              \"value\": \"Process Management Service\"\n            }\n          ],\n          \"markdown\": true\n        },\n        {\n          \"text\": \"Process Management Service has been successfully updated in TEST-2. Please check the logs for any potential issues.\",\n          \"markdown\": true\n        }\n      ],\n    }' \"https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41\"\
+                  \n"
+                command:
+                - /bin/sh
+                - -c
+                image: curlimages/curl:latest
+                name: notifier
+              restartPolicy: Never
+      name: trigger-teams-process-management-2-pod
+  - template:
+      conditions: process-management-3-update
+      k8s:
+        operation: create
+        source:
+          resource:
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              generateName: teams-notify-process-mgmt-
+              namespace: default
+            spec:
+              containers:
+              - args:
+                - "curl -X POST -H \"Content-Type: application/json\" -d '{\n      \"@type\": \"MessageCard\",\n      \"@context\": \"http://schema.org/extensions\",\n      \"themeColor\": \"0078D4\",\n      \"summary\": \"Deployment Notification\",\n      \"sections\": [\n        {\n          \"activityTitle\": \"**Deployment Updated**\",\n          \"facts\": [\n            {\n              \"name\": \"Deployment Name\",\n              \"value\": \"Process Management Service\"\n            }\n          ],\n          \"markdown\": true\n        },\n        {\n          \"text\": \"Process Management Service has been successfully updated in TEST-3. Please check the logs for any potential issues.\",\n          \"markdown\": true\n        }\n      ],\n    }' \"https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41\"\
+                  \n"
+                command:
+                - /bin/sh
+                - -c
+                image: curlimages/curl:latest
+                name: notifier
+              restartPolicy: Never
+      name: trigger-teams-process-management-3-pod
+  - template:
+      conditions: process-management-4-update
+      k8s:
+        operation: create
+        source:
+          resource:
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              generateName: teams-notify-process-mgmt-
+              namespace: default
+            spec:
+              containers:
+              - args:
+                - "curl -X POST -H \"Content-Type: application/json\" -d '{\n      \"@type\": \"MessageCard\",\n      \"@context\": \"http://schema.org/extensions\",\n      \"themeColor\": \"0078D4\",\n      \"summary\": \"Deployment Notification\",\n      \"sections\": [\n        {\n          \"activityTitle\": \"**Deployment Updated**\",\n          \"facts\": [\n            {\n              \"name\": \"Deployment Name\",\n              \"value\": \"Process Management Service\"\n            }\n          ],\n          \"markdown\": true\n        },\n        {\n          \"text\": \"Process Management Service has been successfully updated in TEST-4. Please check the logs for any potential issues.\",\n          \"markdown\": true\n        }\n      ],\n    }' \"https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41\"\
+                  \n"
+                command:
+                - /bin/sh
+                - -c
+                image: curlimages/curl:latest
+                name: notifier
+              restartPolicy: Never
+      name: trigger-teams-process-management-4-pod
+  - template:
+      conditions: process-management-5-update
+      k8s:
+        operation: create
+        source:
+          resource:
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              generateName: teams-notify-process-mgmt-
+              namespace: default
+            spec:
+              containers:
+              - args:
+                - "curl -X POST -H \"Content-Type: application/json\" -d '{\n      \"@type\": \"MessageCard\",\n      \"@context\": \"http://schema.org/extensions\",\n      \"themeColor\": \"0078D4\",\n      \"summary\": \"Deployment Notification\",\n      \"sections\": [\n        {\n          \"activityTitle\": \"**Deployment Updated**\",\n          \"facts\": [\n            {\n              \"name\": \"Deployment Name\",\n              \"value\": \"Process Management Service\"\n            }\n          ],\n          \"markdown\": true\n        },\n        {\n          \"text\": \"Process Management Service has been successfully updated in TEST-5. Please check the logs for any potential issues.\",\n          \"markdown\": true\n        }\n      ],\n    }' \"https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41\"\
+                  \n"
+                command:
+                - /bin/sh
+                - -c
+                image: curlimages/curl:latest
+                name: notifier
+              restartPolicy: Never
+      name: trigger-teams-process-management-5-pod
+  - template:
+      conditions: gln-2-update
+      k8s:
+        operation: create
+        source:
+          resource:
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              generateName: teams-notify-gln-
+              namespace: default
+            spec:
+              containers:
+              - args:
+                - "curl -X POST -H \"Content-Type: application/json\" -d '{\n      \"@type\": \"MessageCard\",\n      \"@context\": \"http://schema.org/extensions\",\n      \"themeColor\": \"0078D4\",\n      \"summary\": \"Deployment Notification\",\n      \"sections\": [\n        {\n          \"activityTitle\": \"**Deployment Updated**\",\n          \"facts\": [\n            {\n              \"name\": \"Deployment Name\",\n              \"value\": \"GLN Service\"\n            }\n          ],\n          \"markdown\": true\n        },\n        {\n          \"text\": \"GLN Service has been successfully updated in TEST-2. Please check the logs for any potential issues.\",\n          \"markdown\": true\n        }\n      ],\n    }' \"https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41\"\n"
+                command:
+                - /bin/sh
+                - -c
+                image: curlimages/curl:latest
+                name: notifier
+              restartPolicy: Never
+      name: trigger-teams-gln-2-pod
+  - template:
+      conditions: gln-3-update
+      k8s:
+        operation: create
+        source:
+          resource:
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              generateName: teams-notify-gln-
+              namespace: default
+            spec:
+              containers:
+              - args:
+                - "curl -X POST -H \"Content-Type: application/json\" -d '{\n      \"@type\": \"MessageCard\",\n      \"@context\": \"http://schema.org/extensions\",\n      \"themeColor\": \"0078D4\",\n      \"summary\": \"Deployment Notification\",\n      \"sections\": [\n        {\n          \"activityTitle\": \"**Deployment Updated**\",\n          \"facts\": [\n            {\n              \"name\": \"Deployment Name\",\n              \"value\": \"GLN Service\"\n            }\n          ],\n          \"markdown\": true\n        },\n        {\n          \"text\": \"GLN Service has been successfully updated in TEST-3. Please check the logs for any potential issues.\",\n          \"markdown\": true\n        }\n      ],\n    }' \"https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41\"\n"
+                command:
+                - /bin/sh
+                - -c
+                image: curlimages/curl:latest
+                name: notifier
+              restartPolicy: Never
+      name: trigger-teams-gln-3-pod
+  - template:
+      conditions: gln-4-update
+      k8s:
+        operation: create
+        source:
+          resource:
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              generateName: teams-notify-gln-
+              namespace: default
+            spec:
+              containers:
+              - args:
+                - "curl -X POST -H \"Content-Type: application/json\" -d '{\n      \"@type\": \"MessageCard\",\n      \"@context\": \"http://schema.org/extensions\",\n      \"themeColor\": \"0078D4\",\n      \"summary\": \"Deployment Notification\",\n      \"sections\": [\n        {\n          \"activityTitle\": \"**Deployment Updated**\",\n          \"facts\": [\n            {\n              \"name\": \"Deployment Name\",\n              \"value\": \"GLN Service\"\n            }\n          ],\n          \"markdown\": true\n        },\n        {\n          \"text\": \"GLN Service has been successfully updated in TEST-4. Please check the logs for any potential issues.\",\n          \"markdown\": true\n        }\n      ],\n    }' \"https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41\"\n"
+                command:
+                - /bin/sh
+                - -c
+                image: curlimages/curl:latest
+                name: notifier
+              restartPolicy: Never
+      name: trigger-teams-gln-4-pod
+  - template:
+      conditions: gln-5-update
+      k8s:
+        operation: create
+        source:
+          resource:
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              generateName: teams-notify-gln-
+              namespace: default
+            spec:
+              containers:
+              - args:
+                - "curl -X POST -H \"Content-Type: application/json\" -d '{\n      \"@type\": \"MessageCard\",\n      \"@context\": \"http://schema.org/extensions\",\n      \"themeColor\": \"0078D4\",\n      \"summary\": \"Deployment Notification\",\n      \"sections\": [\n        {\n          \"activityTitle\": \"**Deployment Updated**\",\n          \"facts\": [\n            {\n              \"name\": \"Deployment Name\",\n              \"value\": \"GLN Service\"\n            }\n          ],\n          \"markdown\": true\n        },\n        {\n          \"text\": \"GLN Service has been successfully updated in TEST-5. Please check the logs for any potential issues.\",\n          \"markdown\": true\n        }\n      ],\n    }' \"https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41\"\n"
+                command:
+                - /bin/sh
+                - -c
+                image: curlimages/curl:latest
+                name: notifier
+              restartPolicy: Never
+      name: trigger-teams-gln-5-pod
+  - template:
+      conditions: invoice-2-update
+      k8s:
+        operation: create
+        source:
+          resource:
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              generateName: teams-notify-invoice-
+              namespace: default
+            spec:
+              containers:
+              - args:
+                - "curl -X POST -H \"Content-Type: application/json\" -d '{\n      \"@type\": \"MessageCard\",\n      \"@context\": \"http://schema.org/extensions\",\n      \"themeColor\": \"0078D4\",\n      \"summary\": \"Deployment Notification\",\n      \"sections\": [\n        {\n          \"activityTitle\": \"**Deployment Updated**\",\n          \"facts\": [\n            {\n              \"name\": \"Deployment Name\",\n              \"value\": \"Invoice Service\"\n            }\n          ],\n          \"markdown\": true\n        },\n        {\n          \"text\": \"Invoice Service has been successfully updated in TEST-2. Please check the logs for any potential issues.\",\n          \"markdown\": true\n        }\n      ],\n    }' \"https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41\"\n"
+                command:
+                - /bin/sh
+                - -c
+                image: curlimages/curl:latest
+                name: notifier
+              restartPolicy: Never
+      name: trigger-teams-invoice-2-pod
+  - template:
+      conditions: invoice-3-update
+      k8s:
+        operation: create
+        source:
+          resource:
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              generateName: teams-notify-invoice-
+              namespace: default
+            spec:
+              containers:
+              - args:
+                - "curl -X POST -H \"Content-Type: application/json\" -d '{\n      \"@type\": \"MessageCard\",\n      \"@context\": \"http://schema.org/extensions\",\n      \"themeColor\": \"0078D4\",\n      \"summary\": \"Deployment Notification\",\n      \"sections\": [\n        {\n          \"activityTitle\": \"**Deployment Updated**\",\n          \"facts\": [\n            {\n              \"name\": \"Deployment Name\",\n              \"value\": \"Invoice Service\"\n            }\n          ],\n          \"markdown\": true\n        },\n        {\n          \"text\": \"Invoice Service has been successfully updated in TEST-3. Please check the logs for any potential issues.\",\n          \"markdown\": true\n        }\n      ],\n    }' \"https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41\"\n"
+                command:
+                - /bin/sh
+                - -c
+                image: curlimages/curl:latest
+                name: notifier
+              restartPolicy: Never
+      name: trigger-teams-invoice-3-pod
+  - template:
+      conditions: invoice-4-update
+      k8s:
+        operation: create
+        source:
+          resource:
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              generateName: teams-notify-invoice-
+              namespace: default
+            spec:
+              containers:
+              - args:
+                - "curl -X POST -H \"Content-Type: application/json\" -d '{\n      \"@type\": \"MessageCard\",\n      \"@context\": \"http://schema.org/extensions\",\n      \"themeColor\": \"0078D4\",\n      \"summary\": \"Deployment Notification\",\n      \"sections\": [\n        {\n          \"activityTitle\": \"**Deployment Updated**\",\n          \"facts\": [\n            {\n              \"name\": \"Deployment Name\",\n              \"value\": \"Invoice Service\"\n            }\n          ],\n          \"markdown\": true\n        },\n        {\n          \"text\": \"Invoice Service has been successfully updated in TEST-4. Please check the logs for any potential issues.\",\n          \"markdown\": true\n        }\n      ],\n    }' \"https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41\"\n"
+                command:
+                - /bin/sh
+                - -c
+                image: curlimages/curl:latest
+                name: notifier
+              restartPolicy: Never
+      name: trigger-teams-invoice-4-pod
+  - template:
+      conditions: invoice-5-update
+      k8s:
+        operation: create
+        source:
+          resource:
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              generateName: teams-notify-invoice-
+              namespace: default
+            spec:
+              containers:
+              - args:
+                - "curl -X POST -H \"Content-Type: application/json\" -d '{\n      \"@type\": \"MessageCard\",\n      \"@context\": \"http://schema.org/extensions\",\n      \"themeColor\": \"0078D4\",\n      \"summary\": \"Deployment Notification\",\n      \"sections\": [\n        {\n          \"activityTitle\": \"**Deployment Updated**\",\n          \"facts\": [\n            {\n              \"name\": \"Deployment Name\",\n              \"value\": \"Invoice Service\"\n            }\n          ],\n          \"markdown\": true\n        },\n        {\n          \"text\": \"Invoice Service has been successfully updated in TEST-5. Please check the logs for any potential issues.\",\n          \"markdown\": true\n        }\n      ],\n    }' \"https://levi9.webhook.office.com/webhookb2/308501a4-ce49-49ef-9e4d-bea3a3b9cb7c@40758481-7365-442c-ae94-563ed1606218/IncomingWebhook/8ac9d0a5469f4f658e1ef027e0506daf/7b069c3c-db25-4a1d-aa51-896308c4685c/V2YKvzECCYKmHFGLru_5d-D0bMTiRfW8x0L4Yt8O79Yo41\"\n"
+                command:
+                - /bin/sh
+                - -c
+                image: curlimages/curl:latest
+                name: notifier
+              restartPolicy: Never
+      name: trigger-teams-invoice-5-pod

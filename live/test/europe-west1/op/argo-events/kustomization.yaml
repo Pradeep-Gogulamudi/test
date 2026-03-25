@@ -10,7 +10,10 @@ resources:
 # - error-sensor.yaml
 # - canc-sensor.yaml
 - test-event-source.yaml
-- test-sensor.yaml
+- test-sensor-core.yaml
+- test-sensor-integration.yaml
+- test-sensor-operations.yaml
+- test-sensor-services.yaml
 
 namespace: argo-events
 
