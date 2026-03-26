@@ -142,9 +142,9 @@ kind: Deployment
 metadata:
   labels: &labels
     domain: order-processing
-    app: esb_queue
-    tags.datadoghq.com/service: "esb_queue"
-  name: esb_queue
+    app: esb-queue
+    tags.datadoghq.com/service: "esb-queue"
+  name: esb-queue
   namespace: order-processing-test-3
 spec:
   replicas: 1
@@ -157,12 +157,12 @@ spec:
       serviceAccountName: order-processing-test-3
       containers:
         - image: sap-service-cron
-          name: esb_queue
+          name: esb-queue
           command:
             - php
             - artisan
             - queue:work
-            - --queue=esb_queue
+            - --queue=esb-queue
           env:
             - name: LOGFORMAT
               value: "json"
