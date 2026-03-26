@@ -82,12 +82,11 @@ spec:
       initContainers:
         - image: sap-service-fpm
           name: sap-service-migrations
-          command: 
-            - php
-            - artisan
-            - migrate
-            - --force
-            - --seed
+          command:
+            - sh
+            - -c
+            - |
+              php artisan migrate --force --seed
           env:
             - name: LOGFORMAT
               value: "json"
@@ -111,7 +110,7 @@ spec:
             - name: client-key
               mountPath: /certs/client-key.pem
               subPath: client-key.pem
-      
+
       volumes:
         - name: config
           secret:
