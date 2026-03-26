@@ -145,10 +145,10 @@ images:
   newTag: 20251017.1-9853114bab99f62f1d67e6d98cbec05d243cb12b
 - name: salesoffice-service-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/salesoffice-service-fpm
-  newTag: OP-6726-remove-validation-for-salesoffice-id-4-digits-22866
+  newTag: test-25492
 - name: salesoffice-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/salesoffice-service-web
-  newTag: OP-6726-remove-validation-for-salesoffice-id-4-digits-22866
+  newTag: test-25492
 - name: sap-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/sap-service-cron
   newTag: OP-6761-25489
