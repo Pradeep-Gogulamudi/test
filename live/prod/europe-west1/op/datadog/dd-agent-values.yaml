@@ -815,70 +815,71 @@ datadog:
 
   ## ref: https://docs.datadoghq.com/agent/kubernetes/prometheus/
   prometheusScrape:
-    enabled: true
-    serviceEndpoints: true
+    enabled: false
+    serviceEndpoints: false
     additionalConfigs:
-      - configurations:
-          - openmetrics_endpoint: "http://mailing-service.mailing-service.svc.cluster.local:80/metrics"
-            namespace: "mailing"
-            metrics:
-              - "mailing_service_.*"
-              - "php_.*"
-            timeout: 30
-            tags:
-              - "service:mailing"
-              - "env:prod"
-              - "domain:order-processing"
-      - configurations:
-          - openmetrics_endpoint: "http://auth-service.order-processing.svc.cluster.local:80/metrics"
-            namespace: "order-processing"
-            metrics:
-              - ".*"
-            timeout: 30
-            tags:
-              - "service:auth"
-              - "env:prod"
-              - "domain:order-processing"
-      - configurations:
-          - openmetrics_endpoint: "http://cancellation-service.cancellation-service.svc.cluster.local:80/metrics"
-            namespace: "cancellation-service"
-            metrics:
-              - ".*"
-            timeout: 30
-            tags:
-              - "service:cancellation"
-              - "env:prod"
-              - "domain:order-processing"
-      - configurations:
-          - openmetrics_endpoint: "http://salesoffice-service.order-processing.svc.cluster.local:80/metrics"
-            namespace: "order-processing"
-            metrics:
-              - ".*"
-            timeout: 30
-            tags:
-              - "service:salesoffice"
-              - "env:prod"
-              - "domain:order-processing"
-      - configurations:
-          - openmetrics_endpoint: "http://cod-aftership-service.order-processing.svc.cluster.local:80/metrics"
-            namespace: "order-processing"
-            metrics:
-              - ".*"
-            timeout: 30
-            tags:
-              - "service:aftership"
-              - "env:prod"
-              - "domain:order-processing"
-      - configurations:
-          - openmetrics_endpoint: "http://error-service.order-processing.svc.cluster.local:80/metrics"
-            namespace: "order-processing"
-            metrics:
-              - ".*"
-            timeout: 30
-            tags:
-              - "service:error"
-              - "env:prod"
-              - "domain:order-processing"
+      []
+      # - configurations:
+      #     - openmetrics_endpoint: "http://mailing-service.mailing-service.svc.cluster.local:80/metrics"
+      #       namespace: "mailing"
+      #       metrics:
+      #         - "mailing_service_.*"
+      #         - "php_.*"
+      #       timeout: 30
+      #       tags:
+      #         - "service:mailing"
+      #         - "env:prod"
+      #         - "domain:order-processing"
+      # - configurations:
+      #     - openmetrics_endpoint: "http://auth-service.order-processing.svc.cluster.local:80/metrics"
+      #       namespace: "order-processing"
+      #       metrics:
+      #         - ".*"
+      #       timeout: 30
+      #       tags:
+      #         - "service:auth"
+      #         - "env:prod"
+      #         - "domain:order-processing"
+      # - configurations:
+      #     - openmetrics_endpoint: "http://cancellation-service.cancellation-service.svc.cluster.local:80/metrics"
+      #       namespace: "cancellation-service"
+      #       metrics:
+      #         - ".*"
+      #       timeout: 30
+      #       tags:
+      #         - "service:cancellation"
+      #         - "env:prod"
+      #         - "domain:order-processing"
+      # - configurations:
+      #     - openmetrics_endpoint: "http://salesoffice-service.order-processing.svc.cluster.local:80/metrics"
+      #       namespace: "order-processing"
+      #       metrics:
+      #         - ".*"
+      #       timeout: 30
+      #       tags:
+      #         - "service:salesoffice"
+      #         - "env:prod"
+      #         - "domain:order-processing"
+      # - configurations:
+      #     - openmetrics_endpoint: "http://cod-aftership-service.order-processing.svc.cluster.local:80/metrics"
+      #       namespace: "order-processing"
+      #       metrics:
+      #         - ".*"
+      #       timeout: 30
+      #       tags:
+      #         - "service:aftership"
+      #         - "env:prod"
+      #         - "domain:order-processing"
+      # - configurations:
+      #     - openmetrics_endpoint: "http://error-service.order-processing.svc.cluster.local:80/metrics"
+      #       namespace: "order-processing"
+      #       metrics:
+      #         - ".*"
+      #       timeout: 30
+      #       tags:
+      #         - "service:error"
+      #         - "env:prod"
+      #         - "domain:order-processing"
         # - send_distribution_buckets: true
         #   timeout: 5
     # datadog.prometheusScrape.version -- Version of the openmetrics check to schedule by default.
