@@ -45,6 +45,9 @@ spec:
               value: json
             - name: TEST
               value: "yes"
+          envFrom:
+            - secretRef:
+                name: postalcode-lookup-service
           resources:
             limits:
               cpu: 0.5
@@ -68,41 +71,6 @@ spec:
             initialDelaySeconds: 15
             periodSeconds: 30
             timeoutSeconds: 5
-          volumeMounts:
-            - name: config
-              mountPath: "/opt/apps/postalcode-lookup-service/.env"
-              subPath: config
-            - name: server-ca
-              mountPath: /certs/server-ca.pem
-              subPath: server-ca.pem
-            - name: client-cert
-              mountPath: /certs/client-cert.pem
-              subPath: client-cert.pem
-            - name: client-key
-              mountPath: /certs/client-key.pem
-              subPath: client-key.pem
-      volumes:
-        - name: config
-          secret:
-            secretName: postalcode-lookup-service
-        - name: server-ca
-          secret:
-            secretName: cancellation-service
-            items:
-              - key: server-ca.pem
-                path: server-ca.pem
-        - name: client-cert
-          secret:
-            secretName: cancellation-service
-            items:
-              - key: client-cert.pem
-                path: client-cert.pem
-        - name: client-key
-          secret:
-            secretName: cancellation-service
-            items:
-              - key: client-key.pem
-                path: client-key.pem
       nodeSelector:
         node_pool: esb
 ---
@@ -120,9 +88,8 @@ spec:
   target:
     name: postalcode-lookup-service
     creationPolicy: Owner
-  data:
-    - secretKey: config
-      remoteRef:
+  dataFrom:
+    - extract:
         key: postalcode-lookup-service-test-5-config
 ---
 # Source: template-service/templates/ingress.yaml
