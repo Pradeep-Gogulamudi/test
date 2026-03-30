@@ -6,6 +6,7 @@ metadata:
     app: pim-service
   name: pim-service
 spec:
+  replicas: 1
   selector:
     matchLabels: *labels
   template:
