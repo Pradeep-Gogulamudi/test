@@ -267,3 +267,10 @@ spec:
                 secretKeyRef:
                   name: ai-hub
                   key: REDIS_PASSWORD
+
+            # GCS Storage Bucket     
+            - name: GCS_STORAGE_BUCKET_NAME
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: GCS_STORAGE_BUCKET_NAME
