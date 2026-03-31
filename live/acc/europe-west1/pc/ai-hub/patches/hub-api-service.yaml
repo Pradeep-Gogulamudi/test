@@ -260,3 +260,10 @@ spec:
                 secretKeyRef:
                   name: ai-hub
                   key: GOOGLE_AI_PROJECT_ACC_JSON_KEY
+
+            # GCS Storage Bucket     
+            - name: GCS_STORAGE_BUCKET_NAME
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: GCS_STORAGE_BUCKET_NAME
