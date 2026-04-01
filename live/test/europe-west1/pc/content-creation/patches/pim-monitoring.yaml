@@ -131,3 +131,8 @@ spec:
                 secretKeyRef:
                   name: pim-monitoring-eso
                   key: SMTP_PASSWORD
+            - name: SPRING_MAIL_HOST
+              valueFrom:
+                secretKeyRef:
+                  name: pim-monitoring-eso
+                  key: SMTP_HOST
