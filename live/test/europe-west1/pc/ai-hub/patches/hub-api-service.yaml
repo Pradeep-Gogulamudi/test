@@ -278,6 +278,6 @@ spec:
             # Google AI Project     
             - name: GOOGLE_AI_PROJECT_NAME
               valueFrom:
-              secretKeyRef:
-                name: ai-hub
-                key: GOOGLE_AI_PROJECT_NAME
+                secretKeyRef:
+                  name: ai-hub
+                  key: GOOGLE_AI_PROJECT_NAME
