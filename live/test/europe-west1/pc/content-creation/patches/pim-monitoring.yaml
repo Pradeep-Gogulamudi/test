@@ -136,3 +136,9 @@ spec:
                 secretKeyRef:
                   name: pim-monitoring-eso
                   key: SMTP_HOST
+            - name: SPRING_MAIL_PORT
+              value: "587"
+            - name: SPRING_MAIL_PROPERTIES_MAIL_SMTP_AUTH
+              value: "true"
+            - name: SPRING_MAIL_PROPERTIES_MAIL_SMTP_STARTTLS_ENABLE
+              value: "true"
