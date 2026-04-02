@@ -268,16 +268,16 @@ spec:
                   name: ai-hub
                   key: REDIS_PASSWORD
 
-            # GCS Storage Bucket     
+            # GCS Storage Bucket
             - name: GCS_STORAGE_BUCKET_NAME
               valueFrom:
                 secretKeyRef:
                   name: ai-hub
                   key: GCS_STORAGE_BUCKET_NAME
-            
-            # Google AI Project     
+
+            # Google AI Project
             - name: GOOGLE_AI_PROJECT_NAME
               valueFrom:
-              secretKeyRef:
-                name: ai-hub
-                key: GOOGLE_AI_PROJECT_NAME
+                secretKeyRef:
+                  name: ai-hub
+                  key: GOOGLE_AI_PROJECT_NAME

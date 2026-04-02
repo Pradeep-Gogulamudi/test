@@ -4,7 +4,6 @@ kind: Kustomization
 resources:
 - ../../../../../modules/content-generation
 - ingress
-- pvc
 - secrets
 
 commonLabels:
@@ -21,6 +20,30 @@ patches:
   target:
     kind: Deployment
     name: hub-ui
+- patch: |
+    $patch: delete
+    apiVersion: apps/v1
+    kind: StatefulSet
+    metadata:
+      name: kafka
+- patch: |
+    $patch: delete
+    apiVersion: apps/v1
+    kind: Deployment
+    metadata:
+      name: kafka-ui
+- patch: |
+    $patch: delete
+    apiVersion: v1
+    kind: Service
+    metadata:
+      name: kafka
+- patch: |
+    $patch: delete
+    apiVersion: v1
+    kind: Service
+    metadata:
+      name: kafka-ui
 
 images:
 - name: hub-api-service
