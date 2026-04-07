@@ -93,43 +93,6 @@ spec:
                   name: ai-hub
                   key: AZURE_STORAGE_TRANSLATIONS_URL_EXPIRATION_DAYS
 
-            # Kafka
-            - name: KAFKA_HOST
-              valueFrom:
-                secretKeyRef:
-                  name: ai-hub
-                  key: KAFKA_HOST
-            - name: KAFKA_PORT
-              valueFrom:
-                secretKeyRef:
-                  name: ai-hub
-                  key: KAFKA_PORT
-            - name: KAFKA_GROUP
-              valueFrom:
-                secretKeyRef:
-                  name: ai-hub
-                  key: KAFKA_GROUP
-            - name: KAFKA_USERNAME
-              valueFrom:
-                secretKeyRef:
-                  name: ai-hub
-                  key: KAFKA_USERNAME
-            - name: KAFKA_PASSWORD
-              valueFrom:
-                secretKeyRef:
-                  name: ai-hub
-                  key: KAFKA_PASSWORD
-            - name: KAFKA_REDELIVERY_MAX
-              valueFrom:
-                secretKeyRef:
-                  name: ai-hub
-                  key: KAFKA_REDELIVERY_MAX
-            - name: KAFKA_REDELIVERY_DELAY
-              valueFrom:
-                secretKeyRef:
-                  name: ai-hub
-                  key: KAFKA_REDELIVERY_DELAY
-
             # Salsify
             - name: SALSIFY_CLIENT_LOGGING
               valueFrom:
