@@ -16,6 +16,7 @@ resources:
 - transformer-01
 - transformer-02
 - pv.yaml
+- pc-upgrade-sa.yaml
 
 patches:
 - path: patches/sa-patch.yaml
