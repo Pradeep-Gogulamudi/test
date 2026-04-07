@@ -26,6 +26,10 @@ patches:
   target:
     kind: Deployment
     name: esb
+- path: patches/phinx-sa-patch.yaml
+  target:
+    kind: Job
+    name: esb
 
 commonLabels:
   domain: product-content
