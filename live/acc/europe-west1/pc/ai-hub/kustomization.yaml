@@ -4,7 +4,6 @@ kind: Kustomization
 resources:
 - ../../../../../modules/content-generation
 - ingress
-- pvc
 - secrets
 
 commonLabels:
