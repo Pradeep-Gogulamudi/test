@@ -294,3 +294,20 @@ spec:
                 secretKeyRef:
                   name: ai-hub
                   key: GOOGLE_AI_PROJECT_NAME
+
+            # Redis
+            - name: REDIS_HOST
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: REDIS_HOST
+            - name: REDIS_PORT
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: REDIS_PORT
+            - name: REDIS_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: REDIS_PASSWORD
