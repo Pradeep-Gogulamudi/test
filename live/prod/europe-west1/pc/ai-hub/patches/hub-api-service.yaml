@@ -280,26 +280,6 @@ spec:
                 secretKeyRef:
                   name: ai-hub
                   key: GOOGLE_AI_PROJECT_TEST_JSON_KEY
-            - name: GOOGLE_AI_PROJECT_TEST_OLD_NAME
-              valueFrom:
-                secretKeyRef:
-                  name: ai-hub
-                  key: GOOGLE_AI_PROJECT_TEST_OLD_NAME
-            - name: GOOGLE_AI_PROJECT_TEST_OLD_LOCATION
-              valueFrom:
-                secretKeyRef:
-                  name: ai-hub
-                  key: GOOGLE_AI_PROJECT_TEST_OLD_LOCATION
-            - name: GOOGLE_AI_PROJECT_TEST_OLD_ID
-              valueFrom:
-                secretKeyRef:
-                  name: ai-hub
-                  key: GOOGLE_AI_PROJECT_TEST_OLD_ID
-            - name: GOOGLE_AI_PROJECT_TEST_OLD_JSON_KEY
-              valueFrom:
-                secretKeyRef:
-                  name: ai-hub
-                  key: GOOGLE_AI_PROJECT_TEST_OLD_JSON_KEY
 
             # GCS Storage Bucket
             - name: GCS_STORAGE_BUCKET_NAME
