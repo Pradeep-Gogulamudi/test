@@ -244,7 +244,7 @@ images:
   newTag: 20251210.1-c5684887b2af3044e4a0f62bbbae5c2375febea3
 - name: cs-ai
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-ai
-  newTag: 20260407.2-c354dbe1ad794a94d3b2beea035c0fd04401f5cb
+  newTag: 20260408.1-77f05b8922dba6655df045369e156bdaa8222bd0
 - name: cs-ai-analyzer
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-ai-analyzer
   newTag: 20260326.2-8c42b2128ce3ac673916f9b9bcdbe332c739b900
@@ -349,7 +349,7 @@ images:
   newTag: 20260325.1-0541b2c8b7ada6204ecc95f53965935fbd074825
 - name: nexus-portal
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/nexus-portal
-  newTag: test-20260406.4-5ae1ae2dcaef78509c759c480f0e4a75eb1549ef
+  newTag: test-20260407.8-6694cc01c78f40c1ad00c9c488f5aac6853473c1
 - name: nexus-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/nexus-service
   newTag: 20260331.1-ebe12cd42dfbbd171f17f204fa5e4f8c6826abc9

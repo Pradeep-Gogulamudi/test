@@ -16,11 +16,15 @@ patches:
   target:
     kind: Deployment
     name: hub-api-service
+- path: patches/hub-ui.yaml
+  target:
+    kind: Deployment
+    name: hub-ui
 
 images:
 - name: hub-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/hub-api-service
-  newTag: acceptance-25269
+  newTag: acceptance-27103
 - name: hub-ui
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/hub-ui
-  newTag: acceptance-25269
+  newTag: acceptance-27103

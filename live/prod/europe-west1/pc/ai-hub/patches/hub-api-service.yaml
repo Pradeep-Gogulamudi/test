@@ -202,6 +202,23 @@ spec:
                   name: ai-hub
                   key: GOOGLE_AI_VERTEX_API_ACCOUNT_KEY
 
+            # Azure AD
+            - name: AZURE_TENANT_ID
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: AZURE_TENANT_ID
+            - name: AZURE_CLIENT_ID
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: AZURE_CLIENT_ID
+            - name: AZURE_CLIENT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: AZURE_CLIENT_SECRET
+
             # Google AI Projects
             - name: GOOGLE_AI_PROJECT_PROD_NAME
               valueFrom:
