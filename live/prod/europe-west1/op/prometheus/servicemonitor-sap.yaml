@@ -15,4 +15,4 @@ spec:
       - order-processing
   selector:
     matchLabels:
-      application: sap-service
+      app: sap-service
