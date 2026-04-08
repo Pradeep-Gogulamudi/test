@@ -205,7 +205,7 @@ spec:
             secretName: cancellation-service
             items:
               - key: client-key.pem
-                path: client-key.pem      
+                path: client-key.pem
       nodeSelector:
         node_pool: esb
 ---
@@ -656,7 +656,6 @@ spec:
                 - php
                 - artisan
                 - temu:process-orders
-                - '{{ .Values.processOrdersLimit | default 200 }}'
               imagePullPolicy: Always
               env:
                 - name: LOGFORMAT
@@ -727,7 +726,6 @@ spec:
                 - php
                 - artisan
                 - temu:ready
-                - '{{ .Values.readyLimit | default 200 }}'
               imagePullPolicy: Always
               env:
                 - name: LOGFORMAT
