@@ -77,16 +77,22 @@ spec:
             - name: client-key
               mountPath: /certs/client-key.pem
               subPath: client-key.pem
+            - mountPath: /opt/apps/edifact-service/certs/vidaxl-certificate.pem
+              name: as2-certificate
+              subPath: vidaxl-certificate.pem
+            - mountPath: /opt/apps/edifact-service/certs/vidaxl-private.pem
+              name: as2-private-key
+              subPath: vidaxl-private.pem
           ports:
             - containerPort: 9000
       initContainers:
         - image: edifact-service-fpm
           name: edifact-service-migrations
-          command: 
-            - php
-            - artisan
-            - migrate
-            - --force
+          command:
+            - sh
+            - -c
+            - |
+              php artisan migrate --force
           env:
             - name: LOGFORMAT
               value: "json"
@@ -110,7 +116,13 @@ spec:
             - name: client-key
               mountPath: /certs/client-key.pem
               subPath: client-key.pem
-      
+            - mountPath: /opt/apps/edifact-service/certs/vidaxl-certificate.pem
+              name: as2-certificate
+              subPath: vidaxl-certificate.pem
+            - mountPath: /opt/apps/edifact-service/certs/vidaxl-private.pem
+              name: as2-private-key
+              subPath: vidaxl-private.pem
+
       volumes:
         - name: config
           secret:
@@ -133,6 +145,18 @@ spec:
             items:
               - key: client-key.pem
                 path: client-key.pem
+        - name: as2-certificate
+          secret:
+            items:
+            - key: vidaxl-certificate.pem
+              path: vidaxl-certificate.pem
+            secretName: edifact-service
+        - name: as2-private-key
+          secret:
+            items:
+            - key: vidaxl-private.pem
+              path: vidaxl-private.pem
+            secretName: edifact-service
       nodeSelector:
         node_pool: esb
 ---
@@ -183,6 +207,12 @@ spec:
             - name: client-key
               mountPath: /certs/client-key.pem
               subPath: client-key.pem
+            - mountPath: /opt/apps/edifact-service/certs/vidaxl-certificate.pem
+              name: as2-certificate
+              subPath: vidaxl-certificate.pem
+            - mountPath: /opt/apps/edifact-service/certs/vidaxl-private.pem
+              name: as2-private-key
+              subPath: vidaxl-private.pem
       
       volumes:
         - name: config
@@ -205,7 +235,19 @@ spec:
             secretName: cancellation-service
             items:
               - key: client-key.pem
-                path: client-key.pem      
+                path: client-key.pem
+        - name: as2-certificate
+          secret:
+            items:
+            - key: vidaxl-certificate.pem
+              path: vidaxl-certificate.pem
+            secretName: edifact-service
+        - name: as2-private-key
+          secret:
+            items:
+            - key: vidaxl-private.pem
+              path: vidaxl-private.pem
+            secretName: edifact-service
       nodeSelector:
         node_pool: esb
 ---
@@ -256,6 +298,12 @@ spec:
             - name: client-key
               mountPath: /certs/client-key.pem
               subPath: client-key.pem
+            - mountPath: /opt/apps/edifact-service/certs/vidaxl-certificate.pem
+              name: as2-certificate
+              subPath: vidaxl-certificate.pem
+            - mountPath: /opt/apps/edifact-service/certs/vidaxl-private.pem
+              name: as2-private-key
+              subPath: vidaxl-private.pem
       
       volumes:
         - name: config
@@ -278,7 +326,19 @@ spec:
             secretName: cancellation-service
             items:
               - key: client-key.pem
-                path: client-key.pem      
+                path: client-key.pem
+        - name: as2-certificate
+          secret:
+            items:
+            - key: vidaxl-certificate.pem
+              path: vidaxl-certificate.pem
+            secretName: edifact-service
+        - name: as2-private-key
+          secret:
+            items:
+            - key: vidaxl-private.pem
+              path: vidaxl-private.pem
+            secretName: edifact-service
       nodeSelector:
         node_pool: esb
 ---
@@ -329,6 +389,12 @@ spec:
             - name: client-key
               mountPath: /certs/client-key.pem
               subPath: client-key.pem
+            - mountPath: /opt/apps/edifact-service/certs/vidaxl-certificate.pem
+              name: as2-certificate
+              subPath: vidaxl-certificate.pem
+            - mountPath: /opt/apps/edifact-service/certs/vidaxl-private.pem
+              name: as2-private-key
+              subPath: vidaxl-private.pem
       
       volumes:
         - name: config
@@ -351,7 +417,19 @@ spec:
             secretName: cancellation-service
             items:
               - key: client-key.pem
-                path: client-key.pem      
+                path: client-key.pem
+        - name: as2-certificate
+          secret:
+            items:
+            - key: vidaxl-certificate.pem
+              path: vidaxl-certificate.pem
+            secretName: edifact-service
+        - name: as2-private-key
+          secret:
+            items:
+            - key: vidaxl-private.pem
+              path: vidaxl-private.pem
+            secretName: edifact-service
       nodeSelector:
         node_pool: esb
 ---
@@ -402,6 +480,12 @@ spec:
             - name: client-key
               mountPath: /certs/client-key.pem
               subPath: client-key.pem
+            - mountPath: /opt/apps/edifact-service/certs/vidaxl-certificate.pem
+              name: as2-certificate
+              subPath: vidaxl-certificate.pem
+            - mountPath: /opt/apps/edifact-service/certs/vidaxl-private.pem
+              name: as2-private-key
+              subPath: vidaxl-private.pem
       
       volumes:
         - name: config
@@ -424,7 +508,19 @@ spec:
             secretName: cancellation-service
             items:
               - key: client-key.pem
-                path: client-key.pem      
+                path: client-key.pem
+        - name: as2-certificate
+          secret:
+            items:
+            - key: vidaxl-certificate.pem
+              path: vidaxl-certificate.pem
+            secretName: edifact-service
+        - name: as2-private-key
+          secret:
+            items:
+            - key: vidaxl-private.pem
+              path: vidaxl-private.pem
+            secretName: edifact-service
       nodeSelector:
         node_pool: esb
 ---
@@ -475,6 +571,12 @@ spec:
             - name: client-key
               mountPath: /certs/client-key.pem
               subPath: client-key.pem
+            - mountPath: /opt/apps/edifact-service/certs/vidaxl-certificate.pem
+              name: as2-certificate
+              subPath: vidaxl-certificate.pem
+            - mountPath: /opt/apps/edifact-service/certs/vidaxl-private.pem
+              name: as2-private-key
+              subPath: vidaxl-private.pem
       
       volumes:
         - name: config
@@ -497,7 +599,19 @@ spec:
             secretName: cancellation-service
             items:
               - key: client-key.pem
-                path: client-key.pem      
+                path: client-key.pem
+        - name: as2-certificate
+          secret:
+            items:
+            - key: vidaxl-certificate.pem
+              path: vidaxl-certificate.pem
+            secretName: edifact-service
+        - name: as2-private-key
+          secret:
+            items:
+            - key: vidaxl-private.pem
+              path: vidaxl-private.pem
+            secretName: edifact-service
       nodeSelector:
         node_pool: esb
 ---
@@ -547,6 +661,12 @@ spec:
                 - name: client-key
                   mountPath: /certs/client-key.pem
                   subPath: client-key.pem
+                - mountPath: /opt/apps/edifact-service/certs/vidaxl-certificate.pem
+                  name: as2-certificate
+                  subPath: vidaxl-certificate.pem
+                - mountPath: /opt/apps/edifact-service/certs/vidaxl-private.pem
+                  name: as2-private-key
+                  subPath: vidaxl-private.pem
           restartPolicy: OnFailure
           volumes:
             - name: config
@@ -570,6 +690,18 @@ spec:
                 items:
                   - key: client-key.pem
                     path: client-key.pem
+            - name: as2-certificate
+              secret:
+                items:
+                - key: vidaxl-certificate.pem
+                  path: vidaxl-certificate.pem
+                secretName: edifact-service
+            - name: as2-private-key
+              secret:
+                items:
+                - key: vidaxl-private.pem
+                  path: vidaxl-private.pem
+                secretName: edifact-service
 ---
 # Source: template-service/templates/cronjobs.yaml
 apiVersion: batch/v1
@@ -617,6 +749,12 @@ spec:
                 - name: client-key
                   mountPath: /certs/client-key.pem
                   subPath: client-key.pem
+                - mountPath: /opt/apps/edifact-service/certs/vidaxl-certificate.pem
+                  name: as2-certificate
+                  subPath: vidaxl-certificate.pem
+                - mountPath: /opt/apps/edifact-service/certs/vidaxl-private.pem
+                  name: as2-private-key
+                  subPath: vidaxl-private.pem
           restartPolicy: OnFailure
           volumes:
             - name: config
@@ -640,6 +778,18 @@ spec:
                 items:
                   - key: client-key.pem
                     path: client-key.pem
+            - name: as2-certificate
+              secret:
+                items:
+                - key: vidaxl-certificate.pem
+                  path: vidaxl-certificate.pem
+                secretName: edifact-service
+            - name: as2-private-key
+              secret:
+                items:
+                - key: vidaxl-private.pem
+                  path: vidaxl-private.pem
+                secretName: edifact-service
 ---
 # Source: template-service/templates/cronjobs.yaml
 apiVersion: batch/v1
@@ -687,6 +837,12 @@ spec:
                 - name: client-key
                   mountPath: /certs/client-key.pem
                   subPath: client-key.pem
+                - mountPath: /opt/apps/edifact-service/certs/vidaxl-certificate.pem
+                  name: as2-certificate
+                  subPath: vidaxl-certificate.pem
+                - mountPath: /opt/apps/edifact-service/certs/vidaxl-private.pem
+                  name: as2-private-key
+                  subPath: vidaxl-private.pem
           restartPolicy: OnFailure
           volumes:
             - name: config
@@ -710,6 +866,18 @@ spec:
                 items:
                   - key: client-key.pem
                     path: client-key.pem
+            - name: as2-certificate
+              secret:
+                items:
+                - key: vidaxl-certificate.pem
+                  path: vidaxl-certificate.pem
+                secretName: edifact-service
+            - name: as2-private-key
+              secret:
+                items:
+                - key: vidaxl-private.pem
+                  path: vidaxl-private.pem
+                secretName: edifact-service
 ---
 # Source: template-service/templates/cronjobs.yaml
 apiVersion: batch/v1
@@ -757,6 +925,12 @@ spec:
                 - name: client-key
                   mountPath: /certs/client-key.pem
                   subPath: client-key.pem
+                - mountPath: /opt/apps/edifact-service/certs/vidaxl-certificate.pem
+                  name: as2-certificate
+                  subPath: vidaxl-certificate.pem
+                - mountPath: /opt/apps/edifact-service/certs/vidaxl-private.pem
+                  name: as2-private-key
+                  subPath: vidaxl-private.pem
           restartPolicy: OnFailure
           volumes:
             - name: config
@@ -780,6 +954,18 @@ spec:
                 items:
                   - key: client-key.pem
                     path: client-key.pem
+            - name: as2-certificate
+              secret:
+                items:
+                - key: vidaxl-certificate.pem
+                  path: vidaxl-certificate.pem
+                secretName: edifact-service
+            - name: as2-private-key
+              secret:
+                items:
+                - key: vidaxl-private.pem
+                  path: vidaxl-private.pem
+                secretName: edifact-service
 ---
 # Source: template-service/templates/cronjobs.yaml
 apiVersion: batch/v1
@@ -829,6 +1015,12 @@ spec:
                 - name: client-key
                   mountPath: /certs/client-key.pem
                   subPath: client-key.pem
+                - mountPath: /opt/apps/edifact-service/certs/vidaxl-certificate.pem
+                  name: as2-certificate
+                  subPath: vidaxl-certificate.pem
+                - mountPath: /opt/apps/edifact-service/certs/vidaxl-private.pem
+                  name: as2-private-key
+                  subPath: vidaxl-private.pem
           restartPolicy: OnFailure
           volumes:
             - name: config
@@ -852,6 +1044,18 @@ spec:
                 items:
                   - key: client-key.pem
                     path: client-key.pem
+            - name: as2-certificate
+              secret:
+                items:
+                - key: vidaxl-certificate.pem
+                  path: vidaxl-certificate.pem
+                secretName: edifact-service
+            - name: as2-private-key
+              secret:
+                items:
+                - key: vidaxl-private.pem
+                  path: vidaxl-private.pem
+                secretName: edifact-service
 ---
 # Source: template-service/templates/external-secret.yaml
 apiVersion: external-secrets.io/v1beta1
@@ -871,6 +1075,12 @@ spec:
     - secretKey: config
       remoteRef:
         key: edifact-service-test-3-config
+    - secretKey: vidaxl-certificate.pem
+      remoteRef:
+        key: edifact-service-vidaxl-certificate
+    - secretKey: vidaxl-private.pem
+      remoteRef:
+        key: edifact-service-vidaxl-private-key
 ---
 # Source: template-service/templates/ingress.yaml
 apiVersion: traefik.io/v1alpha1
