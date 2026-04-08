@@ -10,4 +10,5 @@ resources:
 - servicemonitor-aftership.yaml
 - servicemonitor-salesoffice.yaml
 - servicemonitor-invoice.yaml
+- servicemonitor-sap.yaml
 - secret.yaml
