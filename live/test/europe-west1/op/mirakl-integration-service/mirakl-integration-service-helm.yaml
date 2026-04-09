@@ -79,37 +79,6 @@ spec:
               subPath: client-key.pem
           ports:
             - containerPort: 9000
-      initContainers:
-        - image: mirakl-integration-service-fpm
-          name: mirakl-integration-service-migrations
-          command:
-            - sh
-            - -c
-            - |
-              php artisan migrate --force --seed
-          env:
-            - name: LOGFORMAT
-              value: "json"
-          resources:
-            requests:
-              cpu: 150m
-              memory: 256Mi
-            limits:
-              cpu: 0.5
-              memory: 1Gi
-          volumeMounts:
-            - name: config
-              mountPath: "/opt/apps/mirakl-integration-service/.env"
-              subPath: config
-            - name: server-ca
-              mountPath: /certs/server-ca.pem
-              subPath: server-ca.pem
-            - name: client-cert
-              mountPath: /certs/client-cert.pem
-              subPath: client-cert.pem
-            - name: client-key
-              mountPath: /certs/client-key.pem
-              subPath: client-key.pem
 
       volumes:
         - name: config
