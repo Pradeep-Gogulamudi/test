@@ -86,7 +86,7 @@ spec:
             - sh
             - -c
             - |
-              php artisan migrate --force --seed
+              php artisan migrate --force
           env:
             - name: LOGFORMAT
               value: "json"
