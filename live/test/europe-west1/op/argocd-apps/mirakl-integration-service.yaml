@@ -1,7 +1,7 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: mirakl-intehration-service
+  name: mirakl-integration-service
   namespace: argocd
   labels:
     domain: order-processing
@@ -10,7 +10,7 @@ spec:
   destination:
     namespace: order-processing
   source:
-    path: live/test/europe-west1/op/mirakl-intehration-service
+    path: live/test/europe-west1/op/mirakl-integration-service
 
   # Sync policy automatic for test environment
   syncPolicy:
