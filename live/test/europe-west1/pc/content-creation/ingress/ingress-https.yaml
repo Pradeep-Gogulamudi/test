@@ -44,7 +44,7 @@ spec:
           passHostHeader: true
           port: 80
     - kind: Rule
-      match: Host(`pim-content-dev.vidxal.org`) && PathPrefix(`/spec`)
+      match: Host(`pim-content-test.vidaxl.org`) && PathPrefix(`/spec`)
       middlewares:
         - name: whitelist
         - name: pim-service-api-cors
