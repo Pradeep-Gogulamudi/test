@@ -15,10 +15,10 @@ images:
   newTag: test-1
 - name: mirakl-integration-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/mirakl-integration-service-cron
-  newTag: test-deploy-27574
+  newTag: test-deploy-27577
 - name: mirakl-integration-service-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/mirakl-integration-service-fpm
-  newTag: test-deploy-27574
+  newTag: test-deploy-27577
 - name: mirakl-integration-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/mirakl-integration-service-web
-  newTag: test-deploy-27574
+  newTag: test-deploy-27577
