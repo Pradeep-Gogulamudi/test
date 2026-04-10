@@ -7,7 +7,7 @@ spec:
   template:
     spec:
       containers:
-        - name: specification-web
+        - name: specification-web-service
           env:
             # MONGODB
             - name: MONGO_DB_URI
