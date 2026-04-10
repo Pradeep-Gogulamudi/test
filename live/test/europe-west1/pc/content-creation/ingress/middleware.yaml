@@ -47,6 +47,6 @@ metadata:
   name: specification-web-strip
   namespace: content-creation
 spec:
-  stripPrefix:
-    prefixes:
-      - /spec
+  stripPrefixRegex:
+    regex:
+      - ^/spec
