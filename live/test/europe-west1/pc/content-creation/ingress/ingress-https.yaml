@@ -46,11 +46,15 @@ spec:
     - kind: Rule
       match: Host(`pim-content-test.vidaxl.org`) && PathPrefix(`/spec`)
       middlewares:
-        - name: whitelist
+        - name: ipwhitelist
+          namespace: default
         - name: pim-service-api-cors
+          namespace: content-creation
         - name: specification-web-strip
+          namespace: content-creation
       services:
         - name: specification-web-service
+          passHostHeader: true
           port: 80
 
   tls:
