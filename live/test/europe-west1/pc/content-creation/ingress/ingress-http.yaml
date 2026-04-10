@@ -44,3 +44,15 @@ spec:
         - name: content-api-gateway-service
           passHostHeader: true
           port: 80
+
+    - kind: Rule
+      match: Host(`pim-content-test.vidaxl.org`) && PathPrefix(`/spec`)
+      middlewares:
+        - name: ipwhitelist
+          namespace: default
+        - name: https-only
+          namespace: default
+      services:
+        - name: specification-web-service
+          passHostHeader: true
+          port: 80
