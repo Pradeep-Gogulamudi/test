@@ -50,7 +50,7 @@ spec:
         - name: pim-service-api-cors
         - name: specification-web-strip
       services:
-        - name: specification-web
+        - name: specification-web-service
           port: 80
 
   tls:
