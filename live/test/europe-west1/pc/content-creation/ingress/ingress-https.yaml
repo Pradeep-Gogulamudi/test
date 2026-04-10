@@ -43,6 +43,15 @@ spec:
         - name: content-api-gateway-service
           passHostHeader: true
           port: 80
+    - kind: Rule
+      match: Host(`pim-content-dev.vidxal.org`) && PathPrefix(`/spec`)
+      middlewares:
+        - name: whitelist
+        - name: pim-service-api-cors
+        - name: specification-web-strip
+      services:
+        - name: specification-web
+          port: 80
 
   tls:
     secretName: pim-service-ingress-cert

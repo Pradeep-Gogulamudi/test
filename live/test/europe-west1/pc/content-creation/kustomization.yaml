@@ -64,6 +64,11 @@ patches:
     kind: Deployment
     name: mongodb-toolbox
 
+- path: patches/specification-web.yaml
+  target:
+    kind: Deployment
+    name: specification-web
+
 commonLabels:
   domain: content-creation
   env: test
@@ -104,3 +109,6 @@ images:
 - name: pim-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/pim-service
   newTag: test-26579
+- name: specification-web
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/specification-web
+  newTag: test-27442
