@@ -6,6 +6,7 @@ metadata:
     app: specification-web-service
   name: specification-web-service
 spec:
+  replicas: 1
   selector:
     matchLabels: *labels
   template:
