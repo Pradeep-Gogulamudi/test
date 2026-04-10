@@ -63,7 +63,7 @@ patches:
   target:
     kind: Deployment
     name: mongodb-toolbox
-- path: patches/specification-web.yaml
+- path: patches/specification-web-service.yaml
   target:
     kind: Deployment
     name: specification-web-service
