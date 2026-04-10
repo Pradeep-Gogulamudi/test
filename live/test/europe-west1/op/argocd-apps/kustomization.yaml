@@ -45,6 +45,7 @@ resources:
 - webshop-integration-service.yaml
 - postalcode-lookup-service.yaml
 - k8s-pms-operator.yaml
+- mirakl-integration-service.yaml
 
 patches:
 - target:
