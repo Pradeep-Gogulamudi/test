@@ -20,3 +20,14 @@ spec:
                 secretKeyRef:
                   name: specification-web-eso
                   key: MONGO_DB_NAME
+            # HCAPTCHA
+            - name: HCAPTCHA_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: specification-web-eso
+                  key: HCAPTCHA_SECRET
+            - name: NEXT_PUBLIC_HCAPTCHA_SITE_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: specification-web-eso
+                  key: NEXT_PUBLIC_HCAPTCHA_SITE_KEY
