@@ -49,9 +49,9 @@ spec:
       match: Host(`pim-content-test.vidaxl.org`) && PathPrefix(`/spec`)
       middlewares:
         - name: ipwhitelist
-          namespace: content-creation
+          namespace: default
         - name: https-only
-          namespace: content-creation
+          namespace: default
       services:
         - name: specification-web-service
           passHostHeader: true
