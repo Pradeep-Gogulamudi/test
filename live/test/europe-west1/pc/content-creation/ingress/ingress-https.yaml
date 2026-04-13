@@ -47,7 +47,7 @@ spec:
       match: Host(`pim-content-test.vidaxl.org`) && PathPrefix(`/spec`)
       middlewares:
         - name: ipwhitelist
-          namespace: content-creation
+          namespace: default
         - name: pim-service-api-cors
           namespace: content-creation
       services:
