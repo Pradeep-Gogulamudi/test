@@ -49,7 +49,7 @@ metadata:
   namespace: content-creation
 spec:
   forwardAuth:
-    address: http://oauth2-proxy.default.svc.cluster.local:4180/oauth2/auth
+    address: http://oauth2-proxy.content-creation.svc.cluster.local:4180/oauth2/auth
     trustForwardHeader: true
     authResponseHeaders:
       - X-Auth-Request-User
