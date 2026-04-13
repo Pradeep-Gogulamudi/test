@@ -8,6 +8,7 @@ resources:
 - ingress
 - pv
 - secrets
+- oauth2-proxy
 
 
 patches:
