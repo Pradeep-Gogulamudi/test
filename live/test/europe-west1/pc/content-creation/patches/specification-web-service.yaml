@@ -31,9 +31,9 @@ spec:
                 secretKeyRef:
                   name: specification-web-eso
                   key: NEXT_PUBLIC_HCAPTCHA_SITE_KEY
-            # PREVIEW-API-URL
-            - name: PREVIEW-API-URL
+            # PREVIEW_API_URL
+            - name: PREVIEW_API_URL
               valueFrom:
                 secretKeyRef:
                   name: specification-web-eso
-                  key: PREVIEW-API-URL
+                  key: PREVIEW_API_URL
