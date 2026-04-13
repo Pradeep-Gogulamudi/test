@@ -50,8 +50,6 @@ spec:
           namespace: content-creation
         - name: pim-service-api-cors
           namespace: content-creation
-        - name: spec-auth
-          namespace: content-creation
       services:
         - name: specification-web-service
           passHostHeader: true
