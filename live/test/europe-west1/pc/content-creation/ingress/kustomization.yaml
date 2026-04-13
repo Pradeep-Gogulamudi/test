@@ -7,3 +7,4 @@ resources:
   - ingress-http.yaml
   - ingress-https.yaml
   - middleware.yaml
+  - oauth2-proxy-ingress.yaml
