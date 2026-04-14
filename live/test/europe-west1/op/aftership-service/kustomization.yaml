@@ -15,10 +15,10 @@ commonLabels:
 images:
 - name: aftership-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/aftership-service-cron
-  newTag: remove-sales-office-from-seeder-25302
+  newTag: OP-6880-27913
 - name: aftership-service-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/aftership-service-fpm
-  newTag: remove-sales-office-from-seeder-25302
+  newTag: OP-6880-27913
 - name: aftership-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/aftership-service-web
-  newTag: remove-sales-office-from-seeder-25302
+  newTag: OP-6880-27913
