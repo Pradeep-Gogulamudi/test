@@ -237,6 +237,9 @@ images:
 - name: cs-ai
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-ai
   newTag: 20260414.1-8a66710eccc662e8d474e3a0d1e58ec71a8bf04d
+- name: cs-ai-analyzer
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-ai-analyzer
+  newTag: 20260414.1-8a66710eccc662e8d474e3a0d1e58ec71a8bf04d
 - name: cs-api-automation
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-api-automation
   newTag: 20260224.2-145d40a3fe559e3d1e7ab5db7b60688053b409c0
