@@ -6,6 +6,25 @@ spec:
   template:
     spec:
       containers:
+        - name: fluentbit
+          image: fluent/fluent-bit:latest
+          env:
+            - name: DD_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: datadog
+                  key: api-key
+          resources:
+            limits:
+              memory: 200Mi
+            requests:
+              cpu: 100m
+              memory: 100Mi
+          volumeMounts:
+            - name: varwwwdatalog
+              mountPath: /var/www/data/log
+            - name: fluentbit-config
+              mountPath: /fluent-bit/etc/
         - name: esb
           resources:
             requests:
@@ -17,7 +36,12 @@ spec:
           envFrom:
             - secretRef:
                 name: esb2
+          env:
+            - name: LOGFORMAT
+              value: json
           volumeMounts:
+            - name: varwwwdatalog
+              mountPath: /var/www/data/log
             - name: server-ca
               mountPath: /certs/server-ca.pem
               subPath: server-ca.pem
@@ -28,6 +52,11 @@ spec:
               mountPath: /certs/client-key.pem
               subPath: client-key.pem
       volumes:
+        - name: varwwwdatalog
+          emptyDir: {}
+        - name: fluentbit-config
+          configMap:
+            name: fluentbit-configmap
         - name: server-ca
           secret:
             secretName: cancellation-service
