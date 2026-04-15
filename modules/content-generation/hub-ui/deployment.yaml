@@ -27,7 +27,7 @@ spec:
               path: /
               port: 80
             initialDelaySeconds: 3
-            periodSeconds: 10
+            periodSeconds: 3
             timeoutSeconds: 2
             failureThreshold: 3
           livenessProbe:
