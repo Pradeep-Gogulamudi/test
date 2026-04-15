@@ -91,6 +91,10 @@ patches:
 - path: patches/order-search-api-service.yaml
   target:
     kind: Deployment
+    name: Aj-copy-memo-api-service
+- path: patches/order-search-api-service.yaml
+  target:
+    kind: Deployment
     name: order-search-api-service
 - path: patches/cs-tracking-api-service.yaml
   target:
