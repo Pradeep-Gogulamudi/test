@@ -252,7 +252,8 @@ datadog:
   # datadog.tags -- List of static tags to attach to every metric, event and service check collected by this Agent.
 
   ## Learn more about tagging: https://docs.datadoghq.com/tagging/
-  tags: []
+  tags:
+    - "domain_name:order-processing"
   #   - "<KEY_1>:<VALUE_1>"
   #   - "<KEY_2>:<VALUE_2>"
 
@@ -302,7 +303,8 @@ datadog:
     # datadog.dogstatsd.tags -- List of static tags to attach to every custom metric, event and service check collected by Dogstatsd.
 
     ## Learn more about tagging: https://docs.datadoghq.com/tagging/
-    tags: []
+    tags:
+      - "domain_name:order-processing"
     #   - "<KEY_1>:<VALUE_1>"
     #   - "<KEY_2>:<VALUE_2>"
 
@@ -561,6 +563,7 @@ datadog:
           tags:
             - environment:op-production
             - app:op-elasticsearch
+            - domain_name:order-processing
 
   # datadog.checksd -- Provide additional custom checks as python code
 

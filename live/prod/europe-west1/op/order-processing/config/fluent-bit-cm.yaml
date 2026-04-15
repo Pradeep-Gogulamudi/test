@@ -38,4 +38,4 @@ data:
         log_level         info
         dd_service        ${SERVICE}
         dd_source         fluentbit
-        dd_tags           env:prod,service:${SERVICE}
+        dd_tags           env:prod,service:${SERVICE},domain_name:order-processing
