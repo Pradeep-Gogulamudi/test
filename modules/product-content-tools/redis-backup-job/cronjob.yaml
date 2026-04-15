@@ -4,6 +4,8 @@ metadata:
   name: redis-backup-job
 spec:
   schedule: "50 23 * * *"
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 1
   jobTemplate:
     spec:
       template:

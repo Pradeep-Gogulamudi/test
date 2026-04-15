@@ -9,6 +9,11 @@ spec:
     targetRevision: master
   destination:
     server: https://34.79.200.158
+  ignoreDifferences:
+    - group: apps
+      kind: Deployment
+      jsonPointers:
+        - /spec/replicas
   syncPolicy:
     automated:
       prune: true

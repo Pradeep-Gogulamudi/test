@@ -5,6 +5,8 @@ metadata:
   name: pc-design-fs-storage-transfer-pause
 spec:
   schedule: "30 01 * * 1-5" # Start of China office working day
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 1
   jobTemplate:
     spec:
       template:
@@ -24,6 +26,8 @@ metadata:
   name: pc-design-fs-storage-transfer-resume
 spec:
   schedule: "00 11 * * *" # End of China office working day
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 1
   jobTemplate:
     spec:
       template:
