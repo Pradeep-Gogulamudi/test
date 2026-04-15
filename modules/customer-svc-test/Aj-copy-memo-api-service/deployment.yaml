@@ -3,8 +3,8 @@ kind: Deployment
 metadata:
   labels: &labels
     domain: customer-svc
-    app: Aj-copy-memo-api-service
-  name: Aj-copy-memo-api-service
+    app: aj-copy-memo-api-service
+  name: aj-copy-memo-api-service
   namespace: customer-svc
 spec:
   replicas: 1
@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - image: Aj-copy-memo-api-service
-          name: Aj-copy-memo-api-service
+          name: aj-copy-memo-api-service
           resources:
             requests:
               cpu: 150m

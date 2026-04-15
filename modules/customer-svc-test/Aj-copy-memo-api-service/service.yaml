@@ -2,9 +2,9 @@ apiVersion: v1
 kind: Service
 metadata:
   labels:
-    app: Aj-copy-memo-api-service
+    app: aj-copy-memo-api-service
     domain: customer-svc
-  name: Aj-copy-memo-api-service
+  name: aj-copy-memo-api-service
   namespace: customer-svc
 spec:
   type: NodePort
@@ -13,4 +13,4 @@ spec:
       targetPort: 3000
   selector:
     domain: customer-svc
-    app: Aj-copy-memo-api-service
+    app: aj-copy-memo-api-service
