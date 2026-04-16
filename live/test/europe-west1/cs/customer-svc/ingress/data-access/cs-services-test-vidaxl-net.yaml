@@ -2461,7 +2461,7 @@ spec:
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:
-  name: Aj-copy-memo-api-service-vidaxl-net-http
+  name: aj-copy-memo-api-service-vidaxl-net-http
   namespace: customer-svc
 spec:
   entryPoints:
@@ -2479,4 +2479,39 @@ spec:
       passHostHeader: true
       port: 80
 ---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: aj-copy-memo-api-service-vidaxl-net-https
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - websecure
+  routes:
+  - kind: Rule
+    match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/aj-copy-memo-api-service`)
+    middlewares:
+    - name: aj-copy-memo-api-service-vidaxl-net-rewrite
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: aj-copy-memo-api-service
+      passHostHeader: true
+      port: 80
+  tls:
+    secretName: customer-services-vidaxl-net-cert
+    options:
+      name: tls13
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: aj-copy-memo-api-service-vidaxl-net-rewrite
+  namespace: customer-svc
+spec:
+  replacePathRegex:
+    regex: ^/aj-copy-memo-api-service/(.*)
+    replacement: /$1
+---
+
 
