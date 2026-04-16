@@ -2458,4 +2458,25 @@ spec:
     regex: ^/jira-service-v2/(.*)
     replacement: /$1
 ---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: Aj-copy-memo-api-service-vidaxl-net-http
+  namespace: customer-svc
+spec:
+  entryPoints:
+  - web
+  routes:
+  - kind: Rule
+    match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/Aj-copy-memo-api-service`)
+    middlewares:
+    - name: https-only
+      namespace: default
+    - name: ipwhitelist
+      namespace: default
+    services:
+    - name: Aj-copy-memo-api-service
+      passHostHeader: true
+      port: 80
+---
 
