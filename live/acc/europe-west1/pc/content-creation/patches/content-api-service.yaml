@@ -1,0 +1,73 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: not-important
+spec:
+  template:
+    spec:
+      containers:
+        - name: content-api-service
+          env:
+            # REDIS
+            - name: REDIS_HOST
+              valueFrom:
+                secretKeyRef:
+                  name: content-api-service-eso
+                  key: REDIS_HOST
+            - name: REDIS_PORT
+              valueFrom:
+                secretKeyRef:
+                  name: content-api-service-eso
+                  key: REDIS_PORT
+            - name: REDIS_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: content-api-service-eso
+                  key: REDIS_USERNAME
+            - name: REDIS_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: content-api-service-eso
+                  key: REDIS_PASSWORD
+
+            # CONTENT DISCOVERY
+            - name: CONTENT_DISCOVERY_SERVICE_HOST
+              valueFrom:
+                secretKeyRef:
+                  name: content-api-service-eso
+                  key: CONTENT_DISCOVERY_SERVICE_HOST
+
+            # AZURE STORAGE (SALSIFY)
+            - name: AZURE_STORAGE_SALSIFY_CONTAINER_NAME
+              valueFrom:
+                secretKeyRef:
+                  name: content-api-service-eso
+                  key: AZURE_STORAGE_SALSIFY_CONTAINER_NAME
+            - name: AZURE_STORAGE_SALSIFY_CONNECTION_URL
+              valueFrom:
+                secretKeyRef:
+                  name: content-api-service-eso
+                  key: AZURE_STORAGE_SALSIFY_CONNECTION_URL
+
+            # CONTENT CONFIG
+            - name: CONTENT_CONFIG_URI
+              valueFrom:
+                secretKeyRef:
+                  name: content-api-service-eso
+                  key: CONTENT_CONFIG_URI
+            - name: CONTENT_CONFIG_PROFILE
+              valueFrom:
+                secretKeyRef:
+                  name: content-api-service-eso
+                  key: CONTENT_CONFIG_PROFILE
+            - name: CONTENT_CONFIG_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: content-api-service-eso
+                  key: CONTENT_CONFIG_USERNAME
+            - name: CONTENT_CONFIG_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: content-api-service-eso
+                  key: CONTENT_CONFIG_PASSWORD

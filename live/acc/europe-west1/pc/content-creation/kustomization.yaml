@@ -1,0 +1,113 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: content-creation
+
+# - ingress
+resources:
+- ../../../../../modules/content-creation
+- ingress
+- pv
+- secrets
+
+
+patches:
+- path: patches/sa-patch.yaml
+  target:
+    kind: ServiceAccount
+    name: content-creation
+- path: patches/pim-couchbase.yaml
+  target:
+    kind: Deployment
+    name: pim-couchbase
+- path: patches/pim-descriptor-service.yaml
+  target:
+    kind: Deployment
+    name: pim-descriptor-service
+- path: patches/pim-embedding.yaml
+  target:
+    kind: Deployment
+    name: pim-embedding-service
+- path: patches/pim-reports.yaml
+  target:
+    kind: Deployment
+    name: pim-reports
+- path: patches/pim-service.yaml
+  target:
+    kind: Deployment
+    name: pim-service
+- path: patches/content-api-cache-service.yaml
+  target:
+    kind: Deployment
+    name: content-api-cache-service
+- path: patches/content-api-gateway-service.yaml
+  target:
+    kind: Deployment
+    name: content-api-gateway-service
+- path: patches/content-api-service.yaml
+  target:
+    kind: Deployment
+    name: content-api-service
+- path: patches/content-config-service.yaml
+  target:
+    kind: Deployment
+    name: content-config-service
+- path: patches/content-discovery-service.yaml
+  target:
+    kind: Deployment
+    name: content-discovery-service
+- path: patches/pim-monitoring.yaml
+  target:
+    kind: Deployment
+    name: pim-monitoring-service
+- path: patches/mongodb-toolbox.yaml
+  target:
+    kind: Deployment
+    name: mongodb-toolbox
+- path: patches/specification-web-service.yaml
+  target:
+    kind: Deployment
+    name: specification-web-service
+
+commonLabels:
+  domain: content-creation
+  env: acc
+  node_env: development
+  region: europe-west1
+
+images:
+- name: content-api-cache-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/content-api-cache-service
+  newTag: acc-27886
+- name: content-api-gateway-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/content-api-gateway-service
+  newTag: acc-27886
+- name: content-api-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/content-api-service
+  newTag: acc-27886
+- name: content-config-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/content-config-service
+  newTag: acc-27886
+- name: content-discovery-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/content-discovery-service
+  newTag: acc-27886
+- name: pim-couchbase
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/pim-couchbase
+  newTag: acc-27886
+- name: pim-descriptor-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/pim-descriptor-service
+  newTag: acc-27886
+- name: pim-embedding-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/pim-embedding-service
+  newTag: acc-27886
+- name: pim-monitoring-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/pim-monitoring-service
+  newTag: acc-27886
+- name: pim-reports
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/pim-reports
+  newTag: acc-27886
+- name: pim-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/pim-service
+  newTag: acc-27886
+- name: specification-web-service
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-product-content/specification-web-service
+  newTag: acc-27909

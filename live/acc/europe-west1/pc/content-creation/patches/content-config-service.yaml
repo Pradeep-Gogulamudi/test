@@ -1,0 +1,22 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: not-important
+spec:
+  template:
+    spec:
+      containers:
+        - name: content-config-service
+          env:
+            # CONTENT CONFIG
+            - name: CONTENT_CONFIG_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: content-config-service-eso
+                  key: CONTENT_CONFIG_USERNAME
+            - name: CONTENT_CONFIG_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: content-config-service-eso
+                  key: CONTENT_CONFIG_PASSWORD

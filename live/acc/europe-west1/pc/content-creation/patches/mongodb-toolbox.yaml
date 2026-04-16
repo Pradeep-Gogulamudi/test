@@ -1,0 +1,31 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: not-important
+spec:
+  template:
+    spec:
+      containers:
+        - name: mongodb-toolbox
+          env:
+            - name: MONGO_DB_ENDPOINT
+              valueFrom:
+                secretKeyRef:
+                  name: mongodb-toolbox-eso
+                  key: MONGO_DB_ENDPOINT
+            - name: MONGO_DB_USER
+              valueFrom:
+                secretKeyRef:
+                  name: mongodb-toolbox-eso
+                  key: MONGO_DB_USER
+            - name: MONGO_DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: mongodb-toolbox-eso
+                  key: MONGO_DB_PASSWORD
+            - name: MONGO_DB_ENDPOINT
+              valueFrom:
+                secretKeyRef:
+                  name: mongodb-toolbox-eso
+                  key: MONGO_DB_ENDPOINT
