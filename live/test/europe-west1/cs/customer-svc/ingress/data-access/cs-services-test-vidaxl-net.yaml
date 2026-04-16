@@ -2468,14 +2468,14 @@ spec:
   - web
   routes:
   - kind: Rule
-    match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/Aj-copy-memo-api-service`)
+    match: Host(`cs-services-test.vidaxl.net`) && PathPrefix(`/aj-copy-memo-api-service`)
     middlewares:
     - name: https-only
       namespace: default
     - name: ipwhitelist
       namespace: default
     services:
-    - name: Aj-copy-memo-api-service
+    - name: aj-copy-memo-api-service
       passHostHeader: true
       port: 80
 ---
