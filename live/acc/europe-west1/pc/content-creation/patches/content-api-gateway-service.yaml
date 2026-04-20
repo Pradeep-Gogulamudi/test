@@ -1,0 +1,21 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: not-important
+spec:
+  template:
+    spec:
+      containers:
+        - name: content-api-gateway-service
+          env:
+            - name: CONTENT_DISCOVERY_SERVICE_HOST
+              valueFrom:
+                secretKeyRef:
+                  name: content-api-gateway
+                  key: CONTENT_DISCOVERY_SERVICE_HOST
+            - name: USER_MANAGEMENT_HOST
+              valueFrom:
+                secretKeyRef:
+                  name: content-api-gateway
+                  key: USER_MANAGEMENT_HOST
