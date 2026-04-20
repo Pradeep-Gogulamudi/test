@@ -40,6 +40,10 @@ spec:
             - name: DD_LOGS_INJECTION
               value: "true"
 
+            # Logging
+            - name: APP_LOGGING_LEVEL
+              value: "INFO"
+
             # MongoDB
             - name: MONGO_DB_URI
               valueFrom:
