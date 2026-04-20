@@ -13,6 +13,10 @@ spec:
               cpu: 150m
               memory: 3Gi
           env:
+            # Logging
+            - name: APP_LOGGING_LEVEL
+              value: "INFO"
+
             # MongoDB
             - name: MONGO_DB_URI
               valueFrom:
