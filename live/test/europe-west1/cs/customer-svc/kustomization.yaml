@@ -224,7 +224,6 @@ patches:
   target:
     kind: Deployment
     name: jira-service-v2
-- path: patches/copy-memo-api-service.yaml
 
 
 commonLabels:
