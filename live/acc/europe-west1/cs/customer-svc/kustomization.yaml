@@ -236,7 +236,7 @@ images:
   newTag: 20251204.1-546cc3256e9113d93a46d21f86f7d7a09cfc2860
 - name: cs-ai
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-ai
-  newTag: 20260415.3-48ba1ddcf774d59bfa3750f693b5c233bae1ffe8
+  newTag: 20260421.5-697874da8e73ddf6e4df28d4c3fbff30e74591c0
 - name: cs-ai-analyzer
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-ai-analyzer
   newTag: 20260414.1-8a66710eccc662e8d474e3a0d1e58ec71a8bf04d
@@ -284,7 +284,7 @@ images:
   newTag: 20251204.3-9aed4b5c6936ec16ae3e2371f43051c654075fca
 - name: cs-order-refund-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-order-refund-api-service
-  newTag: 20251209.3-87c19ed2d10ba001979ed573a85e950b4d90baed
+  newTag: 20260417.1-843094d4b62ecac5d85cea92af100998defea8c7
 - name: cs-order-replacement-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-order-replacement-api-service
   newTag: 20251106.2-facf71cad60fb09822cad9313a20e73c504828da
@@ -302,7 +302,7 @@ images:
   newTag: 20250910.3-ac76fedd913185fbbcad0b2824284c40259333d2
 - name: cs-suggestions-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-suggestions-api-service
-  newTag: 20260224.1-745f9f2a70d01665b7cc062c31a2a47d462adfbb
+  newTag: 20260420.5-acf92aa74149bb235dafbbd85e0de0e806a8fc95
 - name: cs-tracking-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-tracking-api-service
   newTag: 20251001.2-29234038b9cd02a5eaedfbc21a3644fe29402043
@@ -326,7 +326,7 @@ images:
   newTag: 20260227.1-4fbfc304b9c07f1533f8c627a0981aec78ce1741
 - name: gdpr-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/gdpr-service
-  newTag: 20251001.2-3608f4eccf500c082ac8c32d89edbeee62a88c02
+  newTag: 20260417.3-f61f4722919cf010507120f5e201b098b82d2761
 - name: jira-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/jira-service
   newTag: 20250804.3-2291ae2ee5f464eec5f7cd7f44ab743a822f5dd8
@@ -350,7 +350,7 @@ images:
   newTag: 63c0c4b46b164a11bc889a4eee39ad4e8fcc2152
 - name: order-search-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/order-search-api-service
-  newTag: 20260320.3-79ddd402e95455ba24d96aacbb561b7fc9ea1421
+  newTag: 20260420.3-9a1c438b249c0cc29e4cf03357e3245865690fb2
 - name: order-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/order-service
   newTag: 20260409.1-136275fdffaefe221ca2d743bca57e7e706e86f6

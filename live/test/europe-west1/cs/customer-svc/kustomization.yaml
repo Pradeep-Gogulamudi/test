@@ -91,10 +91,6 @@ patches:
 - path: patches/order-search-api-service.yaml
   target:
     kind: Deployment
-    name: Aj-copy-memo-api-service
-- path: patches/order-search-api-service.yaml
-  target:
-    kind: Deployment
     name: order-search-api-service
 - path: patches/cs-tracking-api-service.yaml
   target:
@@ -228,10 +224,6 @@ patches:
   target:
     kind: Deployment
     name: jira-service-v2
-- path: patches/copy-memo-api-service.yaml
-  target:
-    kind: Deployment
-    name: copy-memo-api-service
 
 
 commonLabels:
@@ -240,18 +232,12 @@ commonLabels:
   region: europe-west1
 
 images:
-- name: Aj-copy-memo-api-service
-  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/Aj-copy-memo-api-service
-  newTag: 20260414.3-c67d91a0d341d51685d5238607edef188bd00dcc
 - name: auth-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/auth-api-service
   newTag: 20260323.1-6004657dbf6209b69c458d374aaa9155d590901c
-- name: copy-memo-api-service
-  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/copy-memo-api-service
-  newTag: 20251210.1-c5684887b2af3044e4a0f62bbbae5c2375febea3
 - name: cs-ai
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-ai
-  newTag: 20260415.5-ca7d5798dea9cf218f137b087f950617e63f57e4
+  newTag: 20260421.4-b81b4d381e8d56e7bada8e8478e96a228a3bd218
 - name: cs-ai-analyzer
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-ai-analyzer
   newTag: 20260326.2-8c42b2128ce3ac673916f9b9bcdbe332c739b900
@@ -359,13 +345,13 @@ images:
   newTag: test-20260408.2-3e3701c50a1e1515421688d6273a88d87b723dca
 - name: nexus-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/nexus-service
-  newTag: 20260331.1-ebe12cd42dfbbd171f17f204fa5e4f8c6826abc9
+  newTag: 20260416.1-519fc76d72a9d3a023e46d21cc605d7d0459be30
 - name: oauth-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/oauth-service
   newTag: 73f0b34fdf7b58ac76b1ca22bc112dea80949227
 - name: order-search-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/order-search-api-service
-  newTag: 20260325.1-be8ee5b33b535a5b858f98361b1bb93d083a4467
+  newTag: 20260420.4-ee0b10ff96dc676b4ed3ccb983360a36fe6d6f47
 - name: order-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/order-service
   newTag: 20260325.1-00308371dfcb1f9e139f45ef8df1cdeeffc50d42
