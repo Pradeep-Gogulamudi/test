@@ -41,7 +41,7 @@ spec:
           passHostHeader: true
           port: 80
     - kind: Rule
-      match: Host(`cs-api-acc.vidaxl.net`) && PathPrefix(`/1/6e5e62e0735c927f01356628bbe0dc2d/qualitypicturesservice/customerportal/token/(.*)`)
+      match: Host(`cs-api-acc.vidaxl.net`) && PathPrefix(`/1/6e5e62e0735c927f01356628bbe0dc2d/qualitypicturesservice/customerportal/token`)
       middlewares:
         - name: https-only
           namespace: default
@@ -103,7 +103,7 @@ spec:
           passHostHeader: true
           port: 80
     - kind: Rule
-      match: Host(`cs-api-acc.vidaxl.net`) && PathPrefix(`/1/6e5e62e0735c927f01356628bbe0dc2d/qualitypicturesservice/customerportal/token/(.*)`)
+      match: Host(`cs-api-acc.vidaxl.net`) && PathPrefix(`/1/6e5e62e0735c927f01356628bbe0dc2d/qualitypicturesservice/customerportal/token`)
       middlewares:
         - name: replacepathregex-qps-service
         - name: ipwhitelist
