@@ -31,6 +31,22 @@ spec:
               name: http
             - containerPort: 6000
               name: jmx
+          readinessProbe:
+            httpGet:
+              path: /actuator/health
+              port: 7080
+            initialDelaySeconds: 15
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
+          livenessProbe:
+            httpGet:
+              path: /actuator/health
+              port: 7080
+            initialDelaySeconds: 30
+            periodSeconds: 15
+            timeoutSeconds: 5
+            failureThreshold: 3
           env:
             - name: TZ
               value: "Europe/Amsterdam"
