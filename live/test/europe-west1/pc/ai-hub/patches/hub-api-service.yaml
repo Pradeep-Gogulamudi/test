@@ -13,6 +13,10 @@ spec:
               cpu: 150m
               memory: 3Gi
           env:
+            # Logging
+            - name: APP_LOGGING_LEVEL
+              value: "INFO"
+
             # MongoDB
             - name: MONGO_DB_URI
               valueFrom:
@@ -244,3 +248,34 @@ spec:
                 secretKeyRef:
                   name: ai-hub
                   key: GOOGLE_AI_PROJECT_NAME
+
+            # Airtable
+            - name: AIRTABLE_API_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: AIRTABLE_API_TOKEN
+
+            - name: PRODUCT_CONTENT_AIRTABLE_BASE_ID
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: PRODUCT_CONTENT_AIRTABLE_BASE_ID
+
+            - name: PRODUCT_CONTENT_AIRTABLE_TABLE_ID
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: PRODUCT_CONTENT_AIRTABLE_TABLE_ID
+
+            - name: AIRTABLE_API_LOGGING_ENABLED
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: AIRTABLE_API_LOGGING_ENABLED
+
+            - name: AIRTABLE_API_LOGGING_LEVEL
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: AIRTABLE_API_LOGGING_LEVEL
