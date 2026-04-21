@@ -91,10 +91,6 @@ patches:
 - path: patches/order-search-api-service.yaml
   target:
     kind: Deployment
-    name: Aj-copy-memo-api-service
-- path: patches/order-search-api-service.yaml
-  target:
-    kind: Deployment
     name: order-search-api-service
 - path: patches/cs-tracking-api-service.yaml
   target:
@@ -228,10 +224,6 @@ patches:
   target:
     kind: Deployment
     name: jira-service-v2
-- path: patches/copy-memo-api-service.yaml
-  target:
-    kind: Deployment
-    name: copy-memo-api-service
 
 
 commonLabels:
@@ -240,15 +232,9 @@ commonLabels:
   region: europe-west1
 
 images:
-- name: Aj-copy-memo-api-service
-  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/Aj-copy-memo-api-service
-  newTag: 20260414.3-c67d91a0d341d51685d5238607edef188bd00dcc
 - name: auth-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/auth-api-service
   newTag: 20260323.1-6004657dbf6209b69c458d374aaa9155d590901c
-- name: copy-memo-api-service
-  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/copy-memo-api-service
-  newTag: 20251210.1-c5684887b2af3044e4a0f62bbbae5c2375febea3
 - name: cs-ai
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-ai
   newTag: 20260421.1-327f44ff512be9b67782f3e2f2579f753ca07b5f
