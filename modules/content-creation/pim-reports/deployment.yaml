@@ -6,6 +6,8 @@ metadata:
     app: pim-reports
   name: pim-reports
 spec:
+  strategy:
+    type: Recreate
   selector:
     matchLabels: *labels
   template:
