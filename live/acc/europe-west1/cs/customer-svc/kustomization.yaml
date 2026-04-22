@@ -236,7 +236,7 @@ images:
   newTag: 20251204.1-546cc3256e9113d93a46d21f86f7d7a09cfc2860
 - name: cs-ai
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-ai
-  newTag: 20260416.8-011c010db58652a7ca3cfcc73ff68915a8326640
+  newTag: 20260422.1-3f25e2d5d65f157af4f8e386c05c4a4998c99236
 - name: cs-ai-analyzer
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-ai-analyzer
   newTag: 20260414.1-8a66710eccc662e8d474e3a0d1e58ec71a8bf04d
@@ -350,7 +350,7 @@ images:
   newTag: 63c0c4b46b164a11bc889a4eee39ad4e8fcc2152
 - name: order-search-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/order-search-api-service
-  newTag: 20260420.3-9a1c438b249c0cc29e4cf03357e3245865690fb2
+  newTag: 20260421.8-21ab6c9117a3fb232e5456ea022a58a5a2c08d5a
 - name: order-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/order-service
   newTag: 20260409.1-136275fdffaefe221ca2d743bca57e7e706e86f6

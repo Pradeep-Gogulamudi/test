@@ -23,7 +23,7 @@ spec:
           imagePullPolicy: Always
 
           ports:
-            - containerPort: 8080
+            - containerPort: 4100
 
           resources:
             requests:
@@ -36,32 +36,27 @@ spec:
           env:
             - name: GCS_KEY_FILE_PATH
               value: /secrets/gcs-key.json
-            - name: GCS_BUCKET_NAME
-              value: webshop-crawler
-            - name: MAX_PRODUCT_COUNT
-              value: "10000"
-            - name: MIN_PRODUCT_COUNT
-              value: "1"
-            - name: MAX_BATCH_SIZE
-              value: "500"
-            - name: MIN_BATCH_SIZE
-              value: "20"
-
+            - name: CONFIG_FILE_PATH
+              value: /config/test.json
+              
           volumeMounts:
             - name: gcs-key
               mountPath: /secrets
               readOnly: true
+            - name: config
+              mountPath: /config
+              readOnly: true
 
           livenessProbe:
             httpGet:
-              port: 8080
+              port: 4100
               path: /health
             initialDelaySeconds: 30
             periodSeconds: 30
             timeoutSeconds: 5
           readinessProbe:
             httpGet:
-              port: 8080
+              port: 4100
               path: /health
             initialDelaySeconds: 15
             periodSeconds: 30
@@ -71,6 +66,9 @@ spec:
         - name: gcs-key
           secret:
             secretName: gcs-key
+        - name: config
+          secret:
+            secretName: webshop-crawler
 
       nodeSelector:
         domain: salesforce
