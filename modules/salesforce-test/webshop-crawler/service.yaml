@@ -9,8 +9,8 @@ metadata:
 spec:
   type: NodePort
   ports:
-    - port: 8080
-      targetPort: 8080
+    - port: 4100
+      targetPort: 4100
   selector:
     domain: salesforce
     app: webshop-crawler
