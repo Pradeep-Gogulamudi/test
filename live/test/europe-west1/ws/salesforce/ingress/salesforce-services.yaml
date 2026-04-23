@@ -40,7 +40,7 @@ spec:
       services:
         - name: webshop-crawler
           passHostHeader: true
-          port: 8080       
+          port: 4100       
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
@@ -77,7 +77,7 @@ spec:
       services:
         - name: webshop-crawler
           passHostHeader: true
-          port: 8080
+          port: 4100
       
     - kind: Rule
       match: Host(`shops-services-test.vidaxl.org`) && PathPrefix(`/dropshippers-service`)
