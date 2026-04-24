@@ -5,6 +5,7 @@ resources:
   - ../../../modules/atlantis
   - ingress.yaml
   - atlantis-config-eso.yaml
+  - secrets
 
 configMapGenerator:
   - name: atlantis-cm
