@@ -1,7 +1,6 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
-resources:
 # - order-service-ui-helm.yaml
 
 
@@ -13,7 +12,7 @@ commonLabels:
 images:
 - name: order-service-ui
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/order-service-ui
-  newTag: test-deploy-24308
+  newTag: test-deploy-29360
 - name: order-service-ui-node
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/order-service-ui-node
   newTag: test-deploy-24264
