@@ -66,6 +66,11 @@ spec:
                 secretKeyRef:
                   name: atlantis-azd-webhook-pwd
                   key: ATLANTIS_AZD_WEBHOOK_PWD
+            - name: ATLANTIS_AZUREDEVOPS_BASIC_AUTH_USER
+              valueFrom:
+                secretKeyRef:
+                  name: atlantis-azd-webhook-user
+                  key: ATLANTIS_AZD_WEBHOOK_USER
           envFrom:
             - configMapRef:
                 name: atlantis-cm
