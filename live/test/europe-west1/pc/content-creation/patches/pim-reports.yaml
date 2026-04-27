@@ -168,6 +168,11 @@ spec:
                 secretKeyRef:
                   name: pim-reports-service-eso
                   key: FTP_FEED_DIRECTORY
+            - name: FTP_FEED_DIRECTORY_IMAGES
+              valueFrom:
+                secretKeyRef:
+                  name: pim-reports-service-eso
+                  key: FTP_FEED_DIRECTORY_IMAGES
 
             # CONFIG SERVICE AUTH
             - name: CONFIG_USERNAME
