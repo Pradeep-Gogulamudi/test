@@ -2,19 +2,19 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: not-important
+  labels:
+    tags.datadoghq.com/service: "esb2-connector"
 spec:
-  template:  
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        tags.datadoghq.com/service: "esb2-connector"
     spec:
       containers:
         - name: esb
-          command: ["apachectl", "-DFOREGROUND"]
-          resources:
-            requests:
-              cpu: 50m
-              memory: 256Mi
+          command: ["/start.sh"]
           env:
-            - name: RMQ_HOST
-              value: rabbitmq-instance.rabbitmq-system.svc.cluster.local
             - name: ESB_HOSTNAME
               value: esb2-connector
             - name: STACK_ENV
@@ -35,3 +35,13 @@ spec:
             initialDelaySeconds: 15
             periodSeconds: 30
             timeoutSeconds: 5
+          volumeMounts:
+            - mountPath: /var/www/data/log
+              name: varwwwdatalog
+        - name: fluentbit
+          env:
+            - name: SERVICE
+              value: esb2-connector
+      volumes:
+        - name: varwwwdatalog
+          emptyDir: {}
