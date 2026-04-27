@@ -51,16 +51,21 @@ spec:
                 configMapKeyRef:
                   name: atlantis-repos-cm
                   key: repos.json
-            - name: ATLANTIS_GH_WEBHOOK_SECRET
+            - name: ATLANTIS_AZUREDEVOPS_TOKEN
               valueFrom:
                 secretKeyRef:
-                  name: atlantis-config
-                  key: ATLANTIS_GH_WEBHOOK_SECRET
-            - name: ATLANTIS_GH_APP_KEY
+                  name: atlantis-azd-token
+                  key: ATLANTIS_AZD_TOKEN
+            - name: ATLANTIS_AZUREDEVOPS_USER
               valueFrom:
                 secretKeyRef:
-                  name: atlantis-config
-                  key: ATLANTIS_GH_APP_KEY
+                  name: atlantis-azd-user
+                  key: ATLANTIS_AZD_USER
+            - name: ATLANTIS_AZUREDEVOPS_WEBHOOK_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: atlantis-azd-webhook-pwd
+                  key: ATLANTIS_AZD_WEBHOOK_PWD
           envFrom:
             - configMapRef:
                 name: atlantis-cm
