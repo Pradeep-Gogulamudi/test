@@ -96,6 +96,11 @@ spec:
                 secretKeyRef:
                   name: ai-hub
                   key: SALSIFY_API_ORG_ID
+            - name: SALSIFY_INTEGRATION_TRIGGER_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: SALSIFY_INTEGRATION_TRIGGER_TOKEN
 
             # OpenAI
             - name: OPEN_AI_API_TOKEN
