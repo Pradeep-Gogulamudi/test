@@ -1,4 +1,23 @@
 ---
+# Source: template-service/templates/service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    domain: order-processing
+    app: order-service-ui
+  name: order-service-ui
+  namespace: order-processing
+spec:
+  type: ClusterIP
+  ports:
+    - name: order-service-ui
+      port: 80
+      targetPort: 80
+  selector:
+    domain: order-processing
+    app: order-service-ui
+---
 # Source: template-service/templates/deployment.yaml
 apiVersion: apps/v1
 kind: Deployment
