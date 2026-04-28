@@ -45,9 +45,6 @@ spec:
               value: json
             - name: TEST
               value: "yes"
-          envFrom:
-            - secretRef:
-                name: order-service-ui
           resources:
             limits:
               cpu: 0.5
@@ -71,6 +68,14 @@ spec:
             initialDelaySeconds: 15
             periodSeconds: 30
             timeoutSeconds: 5
+          volumeMounts:
+            - name: config
+              mountPath: "/.env"
+              subPath: config
+      volumes:
+        - name: config
+          secret:
+            secretName: order-service-ui
       nodeSelector:
         node_pool: esb
 ---
@@ -88,8 +93,9 @@ spec:
   target:
     name: order-service-ui
     creationPolicy: Owner
-  dataFrom:
-    - extract:
+  data:
+    - secretKey: config
+      remoteRef:
         key: order-service-ui-config
 ---
 # Source: template-service/templates/ingress.yaml
