@@ -101,6 +101,10 @@ patches:
   target:
     kind: Deployment
     name: image-api
+- path: patches/elasticsearch-service.yaml
+  target:
+    kind: Deployment
+    name: elasticsearch-service
 
 commonLabels:
   domain: product-content
