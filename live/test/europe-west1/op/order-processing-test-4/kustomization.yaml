@@ -128,6 +128,9 @@ images:
 - name: order-service-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/order-service-fpm
   newTag: OP-6568-include-externalorderid-in-error-22299
+- name: order-service-ui
+  newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/order-service-ui
+  newTag: main-deploy-29947
 - name: order-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/order-service-web
   newTag: OP-6568-include-externalorderid-in-error-22299
