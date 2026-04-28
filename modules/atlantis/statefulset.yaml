@@ -51,26 +51,26 @@ spec:
                 configMapKeyRef:
                   name: atlantis-repos-cm
                   key: repos.json
-            - name: ATLANTIS_AZUREDEVOPS_TOKEN
+            - name: ATLANTIS_AZUREDEVOPS_TOKEN # pragma: allowlist secret
               valueFrom:
                 secretKeyRef:
                   name: atlantis-azd-token
-                  key: ATLANTIS_AZD_TOKEN
+                  key: ATLANTIS_AZD_TOKEN # pragma: allowlist secret
             - name: ATLANTIS_AZUREDEVOPS_USER
               valueFrom:
                 secretKeyRef:
                   name: atlantis-azd-user
-                  key: ATLANTIS_AZD_USER
-            - name: ATLANTIS_AZUREDEVOPS_WEBHOOK_PASSWORD
+                  key: ATLANTIS_AZD_USER # pragma: allowlist secret
+            - name: ATLANTIS_AZUREDEVOPS_WEBHOOK_PASSWORD # pragma: allowlist secret
               valueFrom:
                 secretKeyRef:
                   name: atlantis-azd-webhook-pwd
-                  key: ATLANTIS_AZD_WEBHOOK_PWD
+                  key: ATLANTIS_AZD_WEBHOOK_PWD # pragma: allowlist secret
             - name: ATLANTIS_AZUREDEVOPS_BASIC_AUTH_USER
               valueFrom:
                 secretKeyRef:
                   name: atlantis-azd-webhook-user
-                  key: ATLANTIS_AZD_WEBHOOK_USER
+                  key: ATLANTIS_AZD_WEBHOOK_USER # pragma: allowlist secret
           envFrom:
             - configMapRef:
                 name: atlantis-cm
