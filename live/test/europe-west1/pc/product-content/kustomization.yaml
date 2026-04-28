@@ -46,6 +46,66 @@ patches:
   target:
     kind: CronJob
     name: redis-backup-job
+- path: patches/couchbase-service.yaml
+  target:
+    kind: Deployment
+    name: couchbase-service
+- path: patches/elasticsearch-service.yaml
+  target:
+    kind: Deployment
+    name: elasticsearch-service
+- path: patches/image-api.yaml
+  target:
+    kind: Deployment
+    name: image-api
+- path: patches/linked-products-service.yaml
+  target:
+    kind: Deployment
+    name: linked-products-service
+- path: patches/middleman-service.yaml
+  target:
+    kind: Deployment
+    name: middleman-service
+- path: patches/product-attributes-service.yaml
+  target:
+    kind: Deployment
+    name: product-attributes-service
+- path: patches/product-catalog-service.yaml
+  target:
+    kind: Deployment
+    name: product-catalog-service
+- path: patches/product-categories-service.yaml
+  target:
+    kind: Deployment
+    name: product-categories-service
+- path: patches/product-contents-service.yaml
+  target:
+    kind: Deployment
+    name: product-contents-service
+- path: patches/product-documents-service.yaml
+  target:
+    kind: Deployment
+    name: product-documents-service
+- path: patches/product-finder-service.yaml
+  target:
+    kind: Deployment
+    name: product-finder-service
+- path: patches/product-offers-service.yaml
+  target:
+    kind: Deployment
+    name: product-offers-service
+- path: patches/product-parent-service.yaml
+  target:
+    kind: Deployment
+    name: product-parent-service
+- path: patches/productsup-service.yaml
+  target:
+    kind: Deployment
+    name: productsup-service
+- path: patches/stocks-service.yaml
+  target:
+    kind: Deployment
+    name: stocks-service
 
 commonLabels:
   domain: product-content
