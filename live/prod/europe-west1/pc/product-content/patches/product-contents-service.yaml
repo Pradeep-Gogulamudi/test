@@ -6,6 +6,7 @@ metadata:
     tags.datadoghq.com/env: prod
     tags.datadoghq.com/service: product-contents-service
     tags.datadoghq.com/version: 1.0.0
+    tags.datadoghq.com/domain_name: content_creation
 spec:
   template:
     metadata:
@@ -33,3 +34,5 @@ spec:
                   fieldPath: status.hostIP
             - name: DD_LOGS_INJECTION
               value: "true"
+            - name: DD_TAGS
+              value: "domain_name:content_creation"
