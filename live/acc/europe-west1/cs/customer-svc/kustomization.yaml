@@ -236,7 +236,7 @@ images:
   newTag: 20251204.1-546cc3256e9113d93a46d21f86f7d7a09cfc2860
 - name: cs-ai
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-ai
-  newTag: 20260427.10-c6cbe5b9d3d45b292ec62d5ef9f599b5befb1691
+  newTag: 20260428.5-25a80b775d3c8737679a77e22d928f9dbe011c12
 - name: cs-ai-analyzer
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-ai-analyzer
   newTag: 20260414.1-8a66710eccc662e8d474e3a0d1e58ec71a8bf04d
@@ -284,7 +284,7 @@ images:
   newTag: 20251204.3-9aed4b5c6936ec16ae3e2371f43051c654075fca
 - name: cs-order-refund-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-order-refund-api-service
-  newTag: 20260417.1-843094d4b62ecac5d85cea92af100998defea8c7
+  newTag: 20260428.4-89ead7a5f7f7692a37c5192269ab3d24b296e1a1
 - name: cs-order-replacement-api-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-cs/cs-order-replacement-api-service
   newTag: 20251106.2-facf71cad60fb09822cad9313a20e73c504828da

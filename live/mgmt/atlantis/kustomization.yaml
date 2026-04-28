@@ -4,17 +4,14 @@ namespace: atlantis
 resources:
   - ../../../modules/atlantis
   - ingress.yaml
-  - atlantis-config-eso.yaml
+  - secrets
 
 configMapGenerator:
   - name: atlantis-cm
     namespace: atlantis
     literals:
-      - ATLANTIS_REPO_ALLOWLIST="github.com/Cloud-Technology-Solutions/vidaxl-infra-live"
+      - ATLANTIS_REPO_ALLOWLIST="dev.azure.com/vidaxl-org/Google Cloud Platform/infra-live"
       - ATLANTIS_SILENCE_ALLOWLIST_ERRORS="true"
-      - ATLANTIS_GH_ORG="Cloud-Technology-Solutions"
-      - ATLANTIS_GH_APP_ID="887025"
-      - ATLANTIS_GH_APP_SLUG="vidaxl-atlantis"
       - ATLANTIS_LOG_LEVEL="info"
       - ATLANTIS_PORT="4141"
       - ATLANTIS_ATLANTIS_URL="https://atlantis.vidaxl.beer/"
@@ -29,7 +26,6 @@ configMapGenerator:
       - ATLANTIS_FAIL_ON_PRE_WORKFLOW_HOOK_ERROR="true"
       - ATLANTIS_ENABLE_POLICY_CHECKS="false"
       - ATLANTIS_DISABLE_APPLY_ALL="true" # bugged at the moment
-      - ATLANTIS_GH_ALLOW_MERGEABLE_BYPASS_APPLY="true"
       # - ATLANTIS_DEFAULT_TF_VERSION="1.8.5" // not needed unless base image does not have required version in
   - name: atlantis-repos-cm
     namespace: atlantis
