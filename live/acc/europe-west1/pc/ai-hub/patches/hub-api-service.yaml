@@ -7,6 +7,7 @@ metadata:
     tags.datadoghq.com/env: acc
     tags.datadoghq.com/service: hub-api-service
     tags.datadoghq.com/version: 1.0.0
+    tags.datadoghq.com/domain_name: content_creation
 spec:
   template:
     metadata:
@@ -39,6 +40,8 @@ spec:
                   fieldPath: status.hostIP
             - name: DD_LOGS_INJECTION
               value: "true"
+            - name: DD_TAGS
+              value: "domain_name:content_creation"
 
             # Logging
             - name: APP_LOGGING_LEVEL
