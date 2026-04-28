@@ -22,8 +22,6 @@ spec:
           env:
             - name: ESB_HOSTNAME
               value: esb-listener-03
-            - $patch: delete
-              name: LOGFILE
             - name: STACK_ENV
               value: prod
             - name: DD_ENV
@@ -38,15 +36,3 @@ spec:
               valueFrom:
                 fieldRef:
                   fieldPath: metadata.labels['tags.datadoghq.com/version']
-          volumeMounts:
-            - mountPath: /var/www/data/log
-              name: varwwwdatalog
-
-        - name: fluentbit
-          env:
-            - name: SERVICE
-              value: esb-listener-03
-      
-      volumes:
-        - name: varwwwdatalog
-          emptyDir: {}

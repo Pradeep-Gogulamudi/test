@@ -3,8 +3,16 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: not-important
+  labels: &dd-labels
+    tags.datadoghq.com/env: test
+    tags.datadoghq.com/service: hub-api-service
+    tags.datadoghq.com/version: 1.0.0
+    tags.datadoghq.com/domain_name: content_creation
 spec:
   template:
+    metadata:
+      labels:
+        <<: *dd-labels
     spec:
       containers:
         - name: hub-api-service
@@ -13,6 +21,28 @@ spec:
               cpu: 150m
               memory: 3Gi
           env:
+            # Datadog
+            - name: DD_ENV
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.labels['tags.datadoghq.com/env']
+            - name: DD_SERVICE
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.labels['tags.datadoghq.com/service']
+            - name: DD_VERSION
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.labels['tags.datadoghq.com/version']
+            - name: DD_AGENT_HOST
+              valueFrom:
+                fieldRef:
+                  fieldPath: status.hostIP
+            - name: DD_LOGS_INJECTION
+              value: "true"
+            - name: DD_TAGS
+              value: "domain_name:content_creation"
+
             # Logging
             - name: APP_LOGGING_LEVEL
               value: "INFO"
@@ -96,6 +126,11 @@ spec:
                 secretKeyRef:
                   name: ai-hub
                   key: SALSIFY_API_ORG_ID
+            - name: SALSIFY_INTEGRATION_TRIGGER_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: ai-hub
+                  key: SALSIFY_INTEGRATION_TRIGGER_TOKEN
 
             # OpenAI
             - name: OPEN_AI_API_TOKEN
