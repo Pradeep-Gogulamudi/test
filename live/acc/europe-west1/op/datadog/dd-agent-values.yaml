@@ -1,7 +1,7 @@
 ## Default values for Datadog Agent
 datadog:
-  apiKeyExistingSecret: datadog-secret
-  appKeyExistingSecret: datadog-secret
+  apiKeyExistingSecret: datadog
+  appKeyExistingSecret: datadog
   site: datadoghq.eu
   logLevel: INFO
   clusterName: acc-op-europe-west1
