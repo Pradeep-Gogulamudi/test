@@ -3,11 +3,10 @@ kind: Kustomization
 
 resources:
 - order-service-ui-helm.yaml
-#- order-service-ui-helm.yaml
 
 commonLabels:
   domain: order-processing
-  env: test
+  env: acc
   region: europe-west1
 
 images:
