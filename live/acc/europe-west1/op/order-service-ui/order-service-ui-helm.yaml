@@ -109,7 +109,7 @@ spec:
     - websecure
   routes:
     - kind: Rule
-      match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/order-service-ui`)
+      match: Host(`op-services-acc.vidaxl.org`) && PathPrefix(`/order-service-ui`)
       middlewares:
         - name: order-service-ui-rewrite
         - name: ipwhitelist
