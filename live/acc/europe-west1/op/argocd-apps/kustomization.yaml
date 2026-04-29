@@ -36,6 +36,7 @@ resources:
 - grafana-helm.yaml
 - mailing-service-channels.yaml
 - order-service-ui.yaml
+- postalcode-lookup-service.yaml
 
 patches:
 - target:
