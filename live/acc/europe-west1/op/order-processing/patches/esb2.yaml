@@ -37,10 +37,6 @@ spec:
                 secretKeyRef:
                   name: datadog
                   key: api-key
-            - name: SERVICE
-              valueFrom:
-                fieldRef:
-                  fieldPath: metadata.labels['app.kubernetes.io/name']
           volumeMounts:
             - name: varwwwdatalog
               mountPath: /var/www/data/log
