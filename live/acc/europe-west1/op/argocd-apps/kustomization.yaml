@@ -35,7 +35,7 @@ resources:
 - order-service.yaml
 - grafana-helm.yaml
 - mailing-service-channels.yaml
-- oder-service-ui.yaml
+- order-service-ui.yaml
 
 patches:
 - target:
