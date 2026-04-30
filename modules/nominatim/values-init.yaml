@@ -1,0 +1,32 @@
+image:
+  tag: "5.3.1"
+replicaCount: 0  # no serving pods during import
+initJob:
+  enabled: true
+  pbfUrl: "https://download.geofabrik.de/europe/romania-latest.osm.pbf"
+  importStyle: full
+  threads: 8  # tune to node CPU count; e.g. 8 for n2-standard-8
+  resources:
+    requests:
+      memory: "6Gi"
+      cpu: "4"
+    limits:
+      memory: "8Gi"
+      cpu: "8"
+service:
+  type: ClusterIP
+postgresql:
+  primary:
+    persistence:
+      size: 60Gi  # Romania ~15-30GB after import; increase if adding more countries
+      storageClass: "standard-rwo"
+    resources:
+      requests:
+        memory: "4Gi"
+        cpu: "2"
+    extendedConfiguration: |
+      shared_buffers = 2GB
+      maintenance_work_mem = 2GB
+      effective_cache_size = 4GB
+      synchronous_commit = off
+      checkpoint_completion_target = 0.9

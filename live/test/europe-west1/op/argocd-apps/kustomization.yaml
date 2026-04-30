@@ -44,6 +44,7 @@ resources:
 - mailing-service-channels.yaml
 - webshop-integration-service.yaml
 - postalcode-lookup-service.yaml
+- nominatim.yaml
 - k8s-pms-operator.yaml
 - mirakl-integration-service.yaml
 - order-service-ui.yaml

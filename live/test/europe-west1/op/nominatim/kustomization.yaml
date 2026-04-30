@@ -1,0 +1,19 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+- ../../../../../../modules/nominatim
+
+commonLabels:
+  domain: order-processing
+  env: test
+  region: europe-west1
+
+helmCharts:
+  - name: nominatim
+    includeCRDs: true
+    repo: https://robjuz.github.io/helm-charts
+    version: 6.1.0
+    namespace: nominatim
+    releaseName: nominatim
+    valuesFile: values-init.yaml
