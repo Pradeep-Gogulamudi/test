@@ -4,7 +4,6 @@ kind: Kustomization
 resources:
   - ../../../../../modules/nominatim
 
-
 helmCharts:
   - name: nominatim
     includeCRDs: true
