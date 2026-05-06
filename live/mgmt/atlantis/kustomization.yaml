@@ -10,7 +10,7 @@ configMapGenerator:
   - name: atlantis-cm
     namespace: atlantis
     literals:
-      - ATLANTIS_REPO_ALLOWLIST="dev.azure.com/vidaxl-org/Google Cloud Platform/infra-live"
+      - ATLANTIS_REPO_ALLOWLIST="dev.azure.com/vidaxl-org/Google Cloud Platform/_git/infra-live"
       - ATLANTIS_SILENCE_ALLOWLIST_ERRORS="true"
       - ATLANTIS_LOG_LEVEL="info"
       - ATLANTIS_PORT="4141"
