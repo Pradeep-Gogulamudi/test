@@ -1,7 +1,7 @@
 {
     "repos": [
         {
-            "id": "dev.azure.com/vidaxl-org/*",
+            "id": "/dev\\.azure\\.com\\/vidaxl-org\\/.*/",
             "apply_requirements": [
                 "mergeable"
             ],
