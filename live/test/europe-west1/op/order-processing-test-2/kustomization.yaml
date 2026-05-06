@@ -88,7 +88,7 @@ images:
   newTag: test-25451
 - name: esb
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb
-  newTag: OP-6661-29243
+  newTag: sprint-240-30695
 - name: esb-data-scrambler
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-data-scrambler
   newTag: 20260317.1-6d6e8f9a6c1601d7e2a117299894a7d53436adac
@@ -181,13 +181,13 @@ images:
   newTag: test-17988
 - name: temu-integration-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/temu-integration-service-cron
-  newTag: OP-6667-25288
+  newTag: OP-6845-30637
 - name: temu-integration-service-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/temu-integration-service-fpm
-  newTag: OP-6667-25288
+  newTag: OP-6845-30637
 - name: temu-integration-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/temu-integration-service-web
-  newTag: OP-6667-25288
+  newTag: OP-6845-30637
 - name: webshop-integration-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/webshop-integration-service-cron
   newTag: test-deploy-24187
