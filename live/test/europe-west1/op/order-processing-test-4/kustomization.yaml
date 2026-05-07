@@ -20,7 +20,7 @@ resources:
 # - order-service-helm.yaml
 # - edifact-service-helm.yaml
 # - gln-service-helm.yaml
-# - ../../../../../modules/order-processing-test-4
+- ../../../../../modules/order-processing-test-4
 # - ingress
 # - config
 # - cron
