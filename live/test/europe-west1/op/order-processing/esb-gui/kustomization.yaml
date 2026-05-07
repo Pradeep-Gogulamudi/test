@@ -32,4 +32,4 @@ patches:
 images:
 - name: esb-gui
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-gui
-  newTag: OP-6909-30624
+  newTag: main-latest
