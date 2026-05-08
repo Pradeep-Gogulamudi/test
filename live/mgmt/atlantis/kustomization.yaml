@@ -61,15 +61,26 @@ patches:
         template:
           spec:
             volumes:
-              - name: gitconfig
+              - name: gitconfig-source
                 configMap:
                   name: atlantis-gitconfig-cm
+              - name: gitconfig
+                emptyDir: {}
+            initContainers:
+              - name: copy-gitconfig
+                image: busybox
+                command: ["sh", "-c", "cp /gitconfig-source/gitconfig /gitconfig/.gitconfig"]
+                volumeMounts:
+                  - name: gitconfig-source
+                    mountPath: /gitconfig-source
+                  - name: gitconfig
+                    mountPath: /gitconfig
             containers:
               - name: atlantis
                 volumeMounts:
                   - name: gitconfig
                     mountPath: /root/.gitconfig
-                    subPath: gitconfig
+                    subPath: .gitconfig
     target:
       kind: StatefulSet
       name: atlantis
