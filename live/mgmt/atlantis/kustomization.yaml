@@ -31,6 +31,13 @@ configMapGenerator:
     namespace: atlantis
     files:
       - repos.json
+  - name: atlantis-gitconfig-cm
+    namespace: atlantis
+    files:
+      - gitconfig
+
+
+
 
 generatorOptions:
   disableNameSuffixHash: true
@@ -44,4 +51,25 @@ patches:
   - path: serviceaccount-patch.yaml
     target:
       kind: ServiceAccount
+      name: atlantis
+  - patch: |-
+      apiVersion: apps/v1
+      kind: StatefulSet
+      metadata:
+        name: atlantis
+      spec:
+        template:
+          spec:
+            volumes:
+              - name: gitconfig
+                configMap:
+                  name: atlantis-gitconfig-cm
+            containers:
+              - name: atlantis
+                volumeMounts:
+                  - name: gitconfig
+                    mountPath: /root/.gitconfig
+                    subPath: gitconfig
+    target:
+      kind: StatefulSet
       name: atlantis

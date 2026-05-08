@@ -1,0 +1,12 @@
+[user]
+    name = Atlantis Bot
+    email = atlantis-bot@example.com
+
+[url "https://dev.azure.com"]
+    insteadOf = ssh://git@dev.azure.com
+[url "https://dev.azure.com"]
+    insteadOf = ssh://git@dev.azure.com
+[url "https://github.com"]
+    insteadOf = https://github.com
+[url "https://github.com"]
+    insteadOf = ssh://git@github.com
