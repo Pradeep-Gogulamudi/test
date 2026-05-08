@@ -78,10 +78,12 @@ patches:
                     mountPath: /gitconfig
             containers:
               - name: atlantis
+                env:
+                  - name: GIT_CONFIG_GLOBAL
+                    value: /gitconfig/.gitconfig
                 volumeMounts:
                   - name: gitconfig
-                    mountPath: /root/.gitconfig
-                    subPath: .gitconfig
+                    mountPath: /gitconfig
     target:
       kind: StatefulSet
       name: atlantis
