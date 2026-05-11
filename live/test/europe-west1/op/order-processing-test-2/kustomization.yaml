@@ -140,7 +140,7 @@ images:
   newTag: 20251013.1-84d5f9fe2b7150220e8d89db9615b71bcdbbbea4
 - name: postalcode-lookup-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/postalcode-lookup-service
-  newTag: test-deploy-24312
+  newTag: hardcode-for-qa-31298
 - name: postalcode-lookup-service-node
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/postalcode-lookup-service-node
   newTag: test-deploy-24266
