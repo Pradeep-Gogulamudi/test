@@ -125,7 +125,7 @@ images:
   newTag: test-29392
 - name: order-service-ui
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/order-service-ui
-  newTag: main-31348
+  newTag: main-31349
 - name: order-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/order-service-web
   newTag: test-29392
