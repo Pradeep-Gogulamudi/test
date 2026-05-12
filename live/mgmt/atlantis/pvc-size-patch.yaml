@@ -1,0 +1,16 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: atlantis
+  namespace: atlantis
+spec:
+  selector:
+    matchLabels:
+      app: atlantis
+  volumeClaimTemplates:
+    - metadata:
+        name: atlantis-data
+      spec:
+        resources:
+          requests:
+            storage: 5Gi

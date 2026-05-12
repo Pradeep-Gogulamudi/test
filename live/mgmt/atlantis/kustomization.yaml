@@ -87,3 +87,7 @@ patches:
     target:
       kind: StatefulSet
       name: atlantis
+  - path: pvc-size-patch.yaml
+    target:
+      kind: StatefulSet
+      name: atlantis
