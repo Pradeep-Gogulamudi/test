@@ -2,11 +2,13 @@
     name = Atlantis Bot
     email = atlantis-bot@example.com
 
-[url "https://dev.azure.com"]
+[url "https://dev.azure.com/"]
     insteadOf = ssh://git@dev.azure.com
-[url "https://dev.azure.com"]
-    insteadOf = ssh://git@dev.azure.com
-[url "https://github.com"]
-    insteadOf = https://github.com
+[url "https://dev.azure.com/"]
+    insteadOf = ssh://git@ssh.dev.azure.com
 [url "https://github.com"]
     insteadOf = ssh://git@github.com
+
+[credential "https://dev.azure.com"]
+	username = sander_alberink
+	helper = "!f() { test \"$1\" = get && echo \"password=$ATLANTIS_AZD_TOKEN\"; }; f"
