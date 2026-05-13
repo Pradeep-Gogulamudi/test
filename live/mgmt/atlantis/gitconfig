@@ -11,4 +11,4 @@
 
 [credential "https://dev.azure.com"]
 	username = sander_alberink
-	helper = "!f() { test \"$1\" = get && echo \"password=$ATLANTIS_AZD_TOKEN\"; }; f"
+	helper = "!f() { test \"$1\" = get && echo \"password=$ATLANTIS_AZUREDEVOPS_TOKEN\"; }; f"
