@@ -125,7 +125,7 @@ images:
   newTag: OP-6969-31986
 - name: order-service-ui
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/order-service-ui
-  newTag: main-deploy-31708
+  newTag: OP-6969-32008
 - name: order-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/order-service-web
   newTag: OP-6969-31986
