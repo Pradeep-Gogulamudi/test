@@ -12,10 +12,10 @@ commonLabels:
 images:
 - name: temu-integration-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/temu-integration-service-cron
-  newTag: acc-deploy-32375
+  newTag: OP-6667-deploy-32382
 - name: temu-integration-service-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/temu-integration-service-fpm
-  newTag: acc-deploy-32375
+  newTag: OP-6667-deploy-32382
 - name: temu-integration-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/temu-integration-service-web
-  newTag: acc-deploy-32375
+  newTag: OP-6667-deploy-32382
