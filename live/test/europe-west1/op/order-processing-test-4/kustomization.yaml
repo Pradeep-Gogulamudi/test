@@ -21,7 +21,7 @@ kind: Kustomization
 # - gln-service-helm.yaml
 resources:
 # - sap-service-helm.yaml
-# - ../../../../../modules/order-processing-test-4
+- ../../../../../modules/order-processing-test-4
 # - ingress
 # - config
 # - cron
