@@ -359,11 +359,11 @@ spec:
 apiVersion: batch/v1
 kind: CronJob
 metadata:
-  name: temu-integration-service-delete-orders-data-order-requests
+  name: temu-integration-service-delete-order-requests
   namespace: order-processing
   labels:
     domain: order-processing
-    app: temu-integration-service-delete-orders-data-order-requests
+    app: temu-integration-service-delete-order-requests
 spec:
   concurrencyPolicy: Forbid
   schedule: "0 0 * * *"
@@ -374,7 +374,7 @@ spec:
       template:
         spec:
           containers:
-            - name: temu-integration-service-delete-orders-data-order-requests
+            - name: temu-integration-service-delete-order-requests
               image: temu-integration-service-cron
               command:
                 - php
@@ -430,11 +430,11 @@ spec:
 apiVersion: batch/v1
 kind: CronJob
 metadata:
-  name: temu-integration-service-delete-orders-data-order-snapshots
+  name: temu-integration-service-delete-order-snapshots
   namespace: order-processing
   labels:
     domain: order-processing
-    app: temu-integration-service-delete-orders-data-order-snapshots
+    app: temu-integration-service-delete-order-snapshots
 spec:
   concurrencyPolicy: Forbid
   schedule: "0 0 * * *"
@@ -445,7 +445,7 @@ spec:
       template:
         spec:
           containers:
-            - name: temu-integration-service-delete-orders-data-order-snapshots
+            - name: temu-integration-service-delete-order-snapshots
               image: temu-integration-service-cron
               command:
                 - php
