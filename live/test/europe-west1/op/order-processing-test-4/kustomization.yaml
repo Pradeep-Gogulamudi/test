@@ -20,8 +20,8 @@ kind: Kustomization
 # - edifact-service-helm.yaml
 # - gln-service-helm.yaml
 resources:
-- sap-service-helm.yaml
-- ../../../../../modules/order-processing-test-4
+# - sap-service-helm.yaml
+# - ../../../../../modules/order-processing-test-4
 # - ingress
 # - config
 # - cron
