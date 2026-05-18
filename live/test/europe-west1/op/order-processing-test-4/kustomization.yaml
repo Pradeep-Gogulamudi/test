@@ -20,6 +20,7 @@ kind: Kustomization
 # - edifact-service-helm.yaml
 # - gln-service-helm.yaml
 resources:
+- temu-integration-service-helm.yaml
 # - sap-service-helm.yaml
 - ../../../../../modules/order-processing-test-4
 # - ingress
