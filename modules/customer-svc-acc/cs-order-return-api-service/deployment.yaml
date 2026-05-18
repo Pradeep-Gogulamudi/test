@@ -12,10 +12,11 @@ spec:
     matchLabels: *labels
   template:
     metadata:
-      <<: *labels
-      tags.datadoghq.com/env: acc
-      tags.datadoghq.com/service: cs-order-return-api-service
-      tags.datadoghq.com/version: 1.0.0
+      labels:
+        <<: *labels
+        tags.datadoghq.com/env: acc
+        tags.datadoghq.com/service: cs-order-return-api-service
+        tags.datadoghq.com/version: 1.0.0
     spec:
       containers:
         - image: cs-order-return-api-service
