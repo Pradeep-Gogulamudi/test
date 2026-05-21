@@ -21,30 +21,7 @@ spec:
           volumeMounts:
             - mountPath: /var/www/data/log
               name: varwwwdatalog
-        - name: filebeat
-          command: ["filebeat","-e"]
-          image: filebeat
+        - name: fluentbit
           env:
-            - name: HOSTNAME
-              value: test-3
-          resources:
-            requests:
-              cpu: 50m
-              memory: 256Mi
-          volumeMounts:
-            - name: filebeat
-              mountPath: "/usr/share/filebeat/filebeat.yml"
-              subPath: filebeat
-            - mountPath: /var/www/data/log
-              name: varwwwdatalog
-            - name: varlogcontainers
-              mountPath: /var/log/containers
-      volumes:
-        - name: varwwwdatalog
-          emptyDir: {}
-        - name: varlogcontainers
-          hostPath:
-            path: /var/log/containers
-        - name: filebeat
-          secret:
-            secretName: esb-filebeat
+            - name: SERVICE
+              value: esb-cron
