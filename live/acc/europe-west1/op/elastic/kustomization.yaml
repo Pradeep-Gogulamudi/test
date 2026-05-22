@@ -6,7 +6,6 @@ resources:
   - elasticsearch.yaml
   - secrets
   - ingress.yaml
-  - kibana.yaml
   - cronjob-cleanup.yaml
 
 commonLabels:
