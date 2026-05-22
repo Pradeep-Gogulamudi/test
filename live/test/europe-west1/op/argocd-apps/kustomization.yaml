@@ -37,16 +37,17 @@ resources:
 - sap-service.yaml
 - temu-integration-service.yaml
 - phpmyadmin.yaml
-- fluentd.yaml
 - mock-service.yaml
 - aftership-service.yaml
 - grafana-helm.yaml
 - mailing-service-channels.yaml
 - webshop-integration-service.yaml
 - postalcode-lookup-service.yaml
+- nominatim.yaml
 - k8s-pms-operator.yaml
 - mirakl-integration-service.yaml
 - order-service-ui.yaml
+- datadog.yaml
 
 patches:
 - target:
