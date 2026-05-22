@@ -35,6 +35,7 @@ resources:
 - grafana-helm.yaml
 - mailing-service-channels.yaml
 - postalcode-lookup-service.yaml
+- nominatim.yaml
 
 patches:
 - target:
