@@ -34,6 +34,7 @@ resources:
 - aftership-service.yaml
 - grafana-helm.yaml
 - mailing-service-channels.yaml
+- postalcode-lookup-service.yaml
 
 patches:
 - target:
