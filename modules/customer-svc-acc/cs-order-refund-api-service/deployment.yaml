@@ -12,7 +12,11 @@ spec:
     matchLabels: *labels
   template:
     metadata:
-      labels: *labels
+      labels:
+        <<: *labels
+        tags.datadoghq.com/env: acc
+        tags.datadoghq.com/service: cs-order-refund-api-service
+        tags.datadoghq.com/version: 1.0.0
     spec:
       containers:
         - image: cs-order-refund-api-service

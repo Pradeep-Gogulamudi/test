@@ -15,10 +15,10 @@ images:
   newTag: prod-2
 - name: mailing-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/mailing-service-cron
-  newTag: prod-deploy-25843
+  newTag: prod-deploy-30955
 - name: mailing-service-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/mailing-service-fpm
-  newTag: prod-deploy-25843
+  newTag: prod-deploy-30955
 - name: mailing-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/mailing-service-web
-  newTag: prod-deploy-25843
+  newTag: prod-deploy-30955

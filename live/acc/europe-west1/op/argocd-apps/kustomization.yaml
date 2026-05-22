@@ -10,7 +10,7 @@ resources:
 - rabbitmq.yaml
 - elastic-operator.yaml
 - elastic.yaml
-- fluentd.yaml
+#- fluentd.yaml
 - cancellation-service.yaml
 - mailing-service.yaml
 - integration-amazon.yaml
@@ -35,6 +35,7 @@ resources:
 - order-service.yaml
 - grafana-helm.yaml
 - mailing-service-channels.yaml
+- datadog.yaml
 - order-service-ui.yaml
 - postalcode-lookup-service.yaml
 

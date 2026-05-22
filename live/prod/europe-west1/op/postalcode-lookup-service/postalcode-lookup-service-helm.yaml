@@ -103,7 +103,7 @@ spec:
     - websecure
   routes:
     - kind: Rule
-      match: Host(`op-services-test.vidaxl.org`) && PathPrefix(`/postalcode-lookup-service`)
+      match: Host(`op-services.vidaxl.org`) && PathPrefix(`/postalcode-lookup-service`)
       middlewares:
         - name: postalcode-lookup-service-rewrite
         - name: ipwhitelist
