@@ -7,7 +7,7 @@ metadata:
     tags.datadoghq.com/env: prod
     tags.datadoghq.com/service: hub-api-service
     tags.datadoghq.com/version: 1.0.0
-    tags.datadoghq.com/domain_name: content_creation
+    tags.datadoghq.com/domain_name: content_automation_AI
 spec:
   template:
     metadata:
@@ -41,7 +41,7 @@ spec:
             - name: DD_LOGS_INJECTION
               value: "true"
             - name: DD_TAGS
-              value: "domain_name:content_creation"
+              value: "domain_name:content_automation_AI"
 
             # Logging
             - name: APP_LOGGING_LEVEL
