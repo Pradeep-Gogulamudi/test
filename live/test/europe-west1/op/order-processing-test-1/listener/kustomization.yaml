@@ -7,6 +7,7 @@ resources:
 
 commonLabels:
   app: esb-listener
+  tags.datadoghq.com/service: esb-listener
 
 patches:
 - path: patches/esb.yaml

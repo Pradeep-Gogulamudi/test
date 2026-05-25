@@ -1,0 +1,32 @@
+image:
+  tag: "5.3.1"
+replicaCount: 1  # increase for HA; requires ReadWriteMany storage class
+initJob:
+  enabled: false
+resources:
+  requests:
+    memory: "2Gi"  # Per acceptance criteria: serving pod 2Gi memory, 500m CPU
+    cpu: "500m"
+  limits:
+    memory: "4Gi"  # Per acceptance criteria: limits 4Gi / 2 CPU
+    cpu: "2"
+service:
+  type: ClusterIP  # Per acceptance criteria: ClusterIP only, not exposed externally
+  ports:
+    http: 80
+updates:
+  enabled: true
+  replicationUrl: "https://download.geofabrik.de/europe/romania-updates/"
+  schedule: "0 0 * * 0"  # Weekly on Sundays instead of hourly for test
+postgresql:
+  primary:
+    persistence:
+      size: 60Gi  # Per acceptance criteria: PVC size 60Gi
+      storageClass: "standard-rwo"  # Per acceptance criteria: GCP Persistent Disk
+    resources:
+      requests:
+        memory: "2Gi"
+        cpu: "500m"
+      limits:
+        memory: "4Gi"
+        cpu: "2"

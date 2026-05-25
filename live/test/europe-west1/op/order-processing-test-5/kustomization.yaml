@@ -3,6 +3,7 @@ kind: Kustomization
 
 # - postalcode-lookup-service-helm.yaml
 resources:
+- order-service-ui-helm.yaml
 - postalcode-lookup-service-helm.yaml
 - webshop-integration-service-helm.yaml
 - mailing-service-channels-helm.yaml
@@ -85,7 +86,7 @@ images:
   newTag: test-29437
 - name: esb
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb
-  newTag: OP-6875-27456
+  newTag: OP-6924-31470
 - name: esb-data-scrambler
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/esb-data-scrambler
   newTag: 20260317.1-6d6e8f9a6c1601d7e2a117299894a7d53436adac
@@ -115,25 +116,25 @@ images:
   newTag: test-11669
 - name: mailing-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/mailing-service-cron
-  newTag: test-23697
+  newTag: OP-6976-add-sales-channel-name-and-id-30887
 - name: mailing-service-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/mailing-service-fpm
-  newTag: test-23697
+  newTag: OP-6976-add-sales-channel-name-and-id-30887
 - name: mailing-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/mailing-service-web
-  newTag: test-23697
+  newTag: OP-6976-add-sales-channel-name-and-id-30887
 - name: order-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/order-service-cron
-  newTag: test-29393
+  newTag: OP-7001-33159
 - name: order-service-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/order-service-fpm
-  newTag: test-29393
+  newTag: OP-7001-33159
 - name: order-service-ui
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/order-service-ui
-  newTag: main-deploy-29948
+  newTag: OP-7001-33160
 - name: order-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/order-service-web
-  newTag: test-29393
+  newTag: OP-7001-33159
 - name: postalcode-lookup-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/postalcode-lookup-service
   newTag: test-deploy-24315
@@ -160,13 +161,13 @@ images:
   newTag: OP-6685-23734
 - name: sap-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/sap-service-cron
-  newTag: test-20978
+  newTag: OP-7039-32895
 - name: sap-service-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/sap-service-fpm
-  newTag: test-20978
+  newTag: OP-7039-32895
 - name: sap-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/sap-service-web
-  newTag: test-20978
+  newTag: OP-7039-32895
 - name: secret-manager-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/secret-manager-service-cron
   newTag: test-29644
