@@ -125,16 +125,16 @@ images:
   newTag: OP-6976-add-sales-channel-name-and-id-30887
 - name: order-service-cron
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/order-service-cron
-  newTag: OP-7001-33159
+  newTag: OP-7001-33181
 - name: order-service-fpm
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/order-service-fpm
-  newTag: OP-7001-33159
+  newTag: OP-7001-33181
 - name: order-service-ui
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/order-service-ui
   newTag: OP-7001-33160
 - name: order-service-web
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/order-service-web
-  newTag: OP-7001-33159
+  newTag: OP-7001-33181
 - name: postalcode-lookup-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/postalcode-lookup-service
   newTag: test-deploy-24315
