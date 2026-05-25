@@ -142,9 +142,9 @@ kind: Deployment
 metadata:
   labels: &labels
     domain: order-processing
-    app: temu-error
-    tags.datadoghq.com/service: "temu-error"
-  name: temu-error
+    app: temu-integration-service-error
+    tags.datadoghq.com/service: "temu-integration-service-error"
+  name: temu-integration-service-error
   namespace: order-processing-test-2
 spec:
   replicas: 1
@@ -157,7 +157,7 @@ spec:
       serviceAccountName: order-processing-test-2
       containers:
         - image: temu-integration-service-cron
-          name: temu-error
+          name: temu-integration-service-error
           command:
             - php
             - artisan
@@ -215,9 +215,9 @@ kind: Deployment
 metadata:
   labels: &labels
     domain: order-processing
-    app: temu-esb-queue
-    tags.datadoghq.com/service: "temu-esb-queue"
-  name: temu-esb-queue
+    app: temu-integration-service-esb-queue
+    tags.datadoghq.com/service: "temu-integration-service-esb-queue"
+  name: temu-integration-service-esb-queue
   namespace: order-processing-test-2
 spec:
   replicas: 1
@@ -230,7 +230,7 @@ spec:
       serviceAccountName: order-processing-test-2
       containers:
         - image: temu-integration-service-cron
-          name: temu-esb-queue
+          name: temu-integration-service-esb-queue
           command:
             - php
             - artisan
@@ -288,9 +288,9 @@ kind: Deployment
 metadata:
   labels: &labels
     domain: order-processing
-    app: temu-shipment-queue
-    tags.datadoghq.com/service: "temu-shipment-queue"
-  name: temu-shipment-queue
+    app: temu-integration-service-shipment-queue
+    tags.datadoghq.com/service: "temu-integration-service-shipment-queue"
+  name: temu-integration-service-shipment-queue
   namespace: order-processing-test-2
 spec:
   replicas: 1
@@ -303,7 +303,7 @@ spec:
       serviceAccountName: order-processing-test-2
       containers:
         - image: temu-integration-service-cron
-          name: temu-shipment-queue
+          name: temu-integration-service-shipment-queue
           command:
             - php
             - artisan
@@ -359,11 +359,11 @@ spec:
 apiVersion: batch/v1
 kind: CronJob
 metadata:
-  name: temu-delete-orders-data-order-requests
+  name: temu-integration-service-delete-order-requests
   namespace: order-processing-test-2
   labels:
     domain: order-processing
-    app: temu-delete-orders-data-order-requests
+    app: temu-integration-service-delete-order-requests
 spec:
   concurrencyPolicy: Forbid
   schedule: "*/5 * * * *"
@@ -374,7 +374,7 @@ spec:
       template:
         spec:
           containers:
-            - name: temu-delete-orders-data-order-requests
+            - name: temu-integration-service-delete-order-requests
               image: temu-integration-service-cron
               command:
                 - php
@@ -430,11 +430,11 @@ spec:
 apiVersion: batch/v1
 kind: CronJob
 metadata:
-  name: temu-delete-orders-data-order-snapshots
+  name: temu-integration-service-delete-order-snapshots
   namespace: order-processing-test-2
   labels:
     domain: order-processing
-    app: temu-delete-orders-data-order-snapshots
+    app: temu-integration-service-delete-order-snapshots
 spec:
   concurrencyPolicy: Forbid
   schedule: "*/5 * * * *"
@@ -445,7 +445,7 @@ spec:
       template:
         spec:
           containers:
-            - name: temu-delete-orders-data-order-snapshots
+            - name: temu-integration-service-delete-order-snapshots
               image: temu-integration-service-cron
               command:
                 - php
@@ -501,11 +501,11 @@ spec:
 apiVersion: batch/v1
 kind: CronJob
 metadata:
-  name: temu-order-amount
+  name: temu-integration-service-order-amount
   namespace: order-processing-test-2
   labels:
     domain: order-processing
-    app: temu-order-amount
+    app: temu-integration-service-order-amount
 spec:
   concurrencyPolicy: Forbid
   schedule: "*/5 * * * *"
@@ -516,7 +516,7 @@ spec:
       template:
         spec:
           containers:
-            - name: temu-order-amount
+            - name: temu-integration-service-order-amount
               image: temu-integration-service-cron
               command:
                 - php
@@ -571,11 +571,11 @@ spec:
 apiVersion: batch/v1
 kind: CronJob
 metadata:
-  name: temu-order-details
+  name: temu-integration-service-order-details
   namespace: order-processing-test-2
   labels:
     domain: order-processing
-    app: temu-order-details
+    app: temu-integration-service-order-details
 spec:
   concurrencyPolicy: Forbid
   schedule: "*/5 * * * *"
@@ -586,7 +586,7 @@ spec:
       template:
         spec:
           containers:
-            - name: temu-order-details
+            - name: temu-integration-service-order-details
               image: temu-integration-service-cron
               command:
                 - php
@@ -641,11 +641,11 @@ spec:
 apiVersion: batch/v1
 kind: CronJob
 metadata:
-  name: temu-order-shipments
+  name: temu-integration-service-order-shipments
   namespace: order-processing-test-2
   labels:
     domain: order-processing
-    app: temu-order-shipments
+    app: temu-integration-service-order-shipments
 spec:
   concurrencyPolicy: Forbid
   schedule: "*/5 * * * *"
@@ -656,7 +656,7 @@ spec:
       template:
         spec:
           containers:
-            - name: temu-order-shipments
+            - name: temu-integration-service-order-shipments
               image: temu-integration-service-cron
               command:
                 - php
@@ -711,11 +711,11 @@ spec:
 apiVersion: batch/v1
 kind: CronJob
 metadata:
-  name: temu-orders
+  name: temu-integration-service-orders
   namespace: order-processing-test-2
   labels:
     domain: order-processing
-    app: temu-orders
+    app: temu-integration-service-orders
 spec:
   concurrencyPolicy: Forbid
   schedule: "*/5 * * * *"
@@ -726,7 +726,7 @@ spec:
       template:
         spec:
           containers:
-            - name: temu-orders
+            - name: temu-integration-service-orders
               image: temu-integration-service-cron
               command:
                 - php
@@ -781,11 +781,11 @@ spec:
 apiVersion: batch/v1
 kind: CronJob
 metadata:
-  name: temu-process-orders
+  name: temu-integration-service-process-orders
   namespace: order-processing-test-2
   labels:
     domain: order-processing
-    app: temu-process-orders
+    app: temu-integration-service-process-orders
 spec:
   concurrencyPolicy: Forbid
   schedule: "*/5 * * * *"
@@ -796,7 +796,7 @@ spec:
       template:
         spec:
           containers:
-            - name: temu-process-orders
+            - name: temu-integration-service-process-orders
               image: temu-integration-service-cron
               command:
                 - php
@@ -851,11 +851,11 @@ spec:
 apiVersion: batch/v1
 kind: CronJob
 metadata:
-  name: temu-ready
+  name: temu-integration-service-ready
   namespace: order-processing-test-2
   labels:
     domain: order-processing
-    app: temu-ready
+    app: temu-integration-service-ready
 spec:
   concurrencyPolicy: Forbid
   schedule: "*/5 * * * *"
@@ -866,7 +866,7 @@ spec:
       template:
         spec:
           containers:
-            - name: temu-ready
+            - name: temu-integration-service-ready
               image: temu-integration-service-cron
               command:
                 - php
@@ -921,11 +921,11 @@ spec:
 apiVersion: batch/v1
 kind: CronJob
 metadata:
-  name: temu-shipping-details
+  name: temu-integration-service-shipping-details
   namespace: order-processing-test-2
   labels:
     domain: order-processing
-    app: temu-shipping-details
+    app: temu-integration-service-shipping-details
 spec:
   concurrencyPolicy: Forbid
   schedule: "*/5 * * * *"
@@ -936,7 +936,7 @@ spec:
       template:
         spec:
           containers:
-            - name: temu-shipping-details
+            - name: temu-integration-service-shipping-details
               image: temu-integration-service-cron
               command:
                 - php

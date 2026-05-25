@@ -75,7 +75,35 @@ spec:
             - name: client-key
               mountPath: /certs/client-key.pem
               subPath: client-key.pem
+            - name: varwwwdatalog
+              mountPath: /var/www/data/log
+        - name: fluentbit
+          image: fluent/fluent-bit:2.1.8
+          env:
+            - name: DD_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: datadog
+                  key: api-key
+          volumeMounts:
+            - name: varwwwdatalog
+              mountPath: /var/www/data/log
+              readOnly: true
+            - name: fluentbit-config
+              mountPath: /fluent-bit/etc/
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 100m
+              memory: 128Mi
       volumes:
+        - name: varwwwdatalog
+          emptyDir: {}
+        - name: fluentbit-config
+          configMap:
+            name: fluentbit-configmap
         - name: server-ca
           secret:
             secretName: cancellation-service

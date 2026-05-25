@@ -10,7 +10,8 @@ configMapGenerator:
   - name: atlantis-cm
     namespace: atlantis
     literals:
-      - ATLANTIS_REPO_ALLOWLIST="dev.azure.com/vidaxl-org/Google Cloud Platform/infra-live"
+      - ATLANTIS_REPO_ALLOWLIST="dev.azure.com/vidaxl-org/*"
+      - ATLANTIS_DATA_DIR="/atlantis"
       - ATLANTIS_SILENCE_ALLOWLIST_ERRORS="true"
       - ATLANTIS_LOG_LEVEL="info"
       - ATLANTIS_PORT="4141"
@@ -31,6 +32,13 @@ configMapGenerator:
     namespace: atlantis
     files:
       - repos.json
+  - name: atlantis-gitconfig-cm
+    namespace: atlantis
+    files:
+      - gitconfig
+
+
+
 
 generatorOptions:
   disableNameSuffixHash: true
@@ -44,4 +52,57 @@ patches:
   - path: serviceaccount-patch.yaml
     target:
       kind: ServiceAccount
+      name: atlantis
+  - patch: |-
+      apiVersion: apps/v1
+      kind: StatefulSet
+      metadata:
+        name: atlantis
+      spec:
+        template:
+          spec:
+            volumes:
+              - name: gitconfig-source
+                configMap:
+                  name: atlantis-gitconfig-cm
+              - name: gitconfig
+                emptyDir: {}
+            initContainers:
+              - name: copy-gitconfig
+                image: busybox
+                command: ["sh", "-c", "cp /gitconfig-source/gitconfig /gitconfig/.gitconfig && chmod 644 /gitconfig/.gitconfig" ]
+                volumeMounts:
+                  - name: gitconfig-source
+                    mountPath: /gitconfig-source
+                  - name: gitconfig
+                    mountPath: /gitconfig
+            containers:
+              - name: atlantis
+                env:
+                  - name: GIT_CONFIG_GLOBAL
+                    value: /gitconfig/.gitconfig
+                volumeMounts:
+                  - name: gitconfig
+                    mountPath: /gitconfig
+    target:
+      kind: StatefulSet
+      name: atlantis
+  - patch: |-
+      apiVersion: apps/v1
+      kind: StatefulSet
+      metadata:
+        name: atlantis
+      spec:
+        selector:
+          matchLabels:
+            app: atlantis
+        volumeClaimTemplates:
+          - metadata:
+              name: atlantis-data
+            spec:
+              resources:
+                requests:
+                  storage: 25Gi
+    target:
+      kind: StatefulSet
       name: atlantis

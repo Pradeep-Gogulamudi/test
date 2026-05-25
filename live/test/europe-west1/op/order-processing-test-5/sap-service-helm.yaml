@@ -82,12 +82,11 @@ spec:
       initContainers:
         - image: sap-service-fpm
           name: sap-service-migrations
-          command: 
-            - php
-            - artisan
-            - migrate
-            - --force
-            - --seed
+          command:
+            - sh
+            - -c
+            - |
+              php artisan migrate --force --seed
           env:
             - name: LOGFORMAT
               value: "json"
@@ -98,6 +97,152 @@ spec:
             limits:
               cpu: 0.5
               memory: 1Gi
+          volumeMounts:
+            - name: config
+              mountPath: "/opt/apps/sap-service/.env"
+              subPath: config
+            - name: server-ca
+              mountPath: /certs/server-ca.pem
+              subPath: server-ca.pem
+            - name: client-cert
+              mountPath: /certs/client-cert.pem
+              subPath: client-cert.pem
+            - name: client-key
+              mountPath: /certs/client-key.pem
+              subPath: client-key.pem
+
+      volumes:
+        - name: config
+          secret:
+            secretName: sap-service
+        - name: server-ca
+          secret:
+            secretName: cancellation-service
+            items:
+              - key: server-ca.pem
+                path: server-ca.pem
+        - name: client-cert
+          secret:
+            secretName: cancellation-service
+            items:
+              - key: client-cert.pem
+                path: client-cert.pem
+        - name: client-key
+          secret:
+            secretName: cancellation-service
+            items:
+              - key: client-key.pem
+                path: client-key.pem
+      nodeSelector:
+        node_pool: esb
+---
+# Source: template-service/templates/queue-deployments.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels: &labels
+    domain: order-processing
+    app: sap-service-esb-queue
+    tags.datadoghq.com/service: "sap-service-esb-queue"
+  name: sap-service-esb-queue
+  namespace: order-processing-test-5
+spec:
+  replicas: 1
+  selector:
+    matchLabels: *labels
+  template:
+    metadata:
+      labels: *labels
+    spec:
+      serviceAccountName: order-processing-test-5
+      containers:
+        - image: sap-service-cron
+          name: sap-service-esb-queue
+          command:
+            - php
+            - artisan
+            - queue:work
+            - --queue=esb-queue
+          env:
+            - name: LOGFORMAT
+              value: "json"
+          resources:
+            requests:
+              cpu: 50m
+              memory: 256Mi
+          volumeMounts:
+            - name: config
+              mountPath: "/opt/apps/sap-service/.env"
+              subPath: config
+            - name: server-ca
+              mountPath: /certs/server-ca.pem
+              subPath: server-ca.pem
+            - name: client-cert
+              mountPath: /certs/client-cert.pem
+              subPath: client-cert.pem
+            - name: client-key
+              mountPath: /certs/client-key.pem
+              subPath: client-key.pem
+      
+      volumes:
+        - name: config
+          secret:
+            secretName: sap-service
+        - name: server-ca
+          secret:
+            secretName: cancellation-service
+            items:
+              - key: server-ca.pem
+                path: server-ca.pem
+        - name: client-cert
+          secret:
+            secretName: cancellation-service
+            items:
+              - key: client-cert.pem
+                path: client-cert.pem
+        - name: client-key
+          secret:
+            secretName: cancellation-service
+            items:
+              - key: client-key.pem
+                path: client-key.pem
+      nodeSelector:
+        node_pool: esb
+---
+# Source: template-service/templates/queue-deployments.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels: &labels
+    domain: order-processing
+    app: sap-service-sap-error
+    tags.datadoghq.com/service: "sap-service-sap-error"
+  name: sap-service-sap-error
+  namespace: order-processing-test-5
+spec:
+  replicas: 1
+  selector:
+    matchLabels: *labels
+  template:
+    metadata:
+      labels: *labels
+    spec:
+      serviceAccountName: order-processing-test-5
+      containers:
+        - image: sap-service-cron
+          name: sap-service-sap-error
+          command:
+            - php
+            - artisan
+            - queue:work
+            - --queue=error-service-consumer
+          env:
+            - name: LOGFORMAT
+              value: "json"
+          resources:
+            requests:
+              cpu: 50m
+              memory: 256Mi
           volumeMounts:
             - name: config
               mountPath: "/opt/apps/sap-service/.env"

@@ -37,6 +37,8 @@ resources:
 - mailing-service-channels.yaml
 - datadog.yaml
 - order-service-ui.yaml
+- postalcode-lookup-service.yaml
+- nominatim.yaml
 
 patches:
 - target:
