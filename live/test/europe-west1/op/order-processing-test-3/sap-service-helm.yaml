@@ -142,9 +142,9 @@ kind: Deployment
 metadata:
   labels: &labels
     domain: order-processing
-    app: esb-queue
-    tags.datadoghq.com/service: "esb-queue"
-  name: esb-queue
+    app: sap-service-esb-queue
+    tags.datadoghq.com/service: "sap-service-esb-queue"
+  name: sap-service-esb-queue
   namespace: order-processing-test-3
 spec:
   replicas: 1
@@ -157,7 +157,7 @@ spec:
       serviceAccountName: order-processing-test-3
       containers:
         - image: sap-service-cron
-          name: esb-queue
+          name: sap-service-esb-queue
           command:
             - php
             - artisan
@@ -205,7 +205,7 @@ spec:
             secretName: cancellation-service
             items:
               - key: client-key.pem
-                path: client-key.pem      
+                path: client-key.pem
       nodeSelector:
         node_pool: esb
 ---
@@ -215,9 +215,9 @@ kind: Deployment
 metadata:
   labels: &labels
     domain: order-processing
-    app: sap-error
-    tags.datadoghq.com/service: "sap-error"
-  name: sap-error
+    app: sap-service-sap-error
+    tags.datadoghq.com/service: "sap-service-sap-error"
+  name: sap-service-sap-error
   namespace: order-processing-test-3
 spec:
   replicas: 1
@@ -230,7 +230,7 @@ spec:
       serviceAccountName: order-processing-test-3
       containers:
         - image: sap-service-cron
-          name: sap-error
+          name: sap-service-sap-error
           command:
             - php
             - artisan
@@ -278,7 +278,7 @@ spec:
             secretName: cancellation-service
             items:
               - key: client-key.pem
-                path: client-key.pem      
+                path: client-key.pem
       nodeSelector:
         node_pool: esb
 ---

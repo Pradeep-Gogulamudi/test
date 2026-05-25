@@ -13,7 +13,7 @@ commonLabels:
 images:
 - name: postalcode-lookup-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/postalcode-lookup-service
-  newTag: test-30114
+  newTag: test-32285
 - name: postalcode-lookup-service-node
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-comm-op/postalcode-lookup-service-node
   newTag: test-deploy-24264

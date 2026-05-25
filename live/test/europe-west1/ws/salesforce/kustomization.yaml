@@ -45,10 +45,10 @@ patches:
 images:
 - name: auctions-service
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-ws-sf/auctions-service
-  newTag: 123a2fc3b69a550821d063ca0ebeb8b330e55030
+  newTag: e90f19d52629d456bc217e154307c26b5d07a6fc
 - name: gce-proxy
   newName: gcr.io/cloudsql-docker/gce-proxy
   newTag: 1.18.0
 - name: webshop-crawler
   newName: europe-west1-docker.pkg.dev/vdxl-mgmt-01/vdxl-mgmt-01-ws-sf/webshop-crawler
-  newTag: 5ac80bfa71243726a5a168b3ae8c262a20aad259
+  newTag: cec3fac033bf8c8e0b7664cbbad8c7eb1a231d4d

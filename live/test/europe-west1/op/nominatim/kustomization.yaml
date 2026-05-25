@@ -11,7 +11,7 @@ helmCharts:
     version: 6.1.0
     namespace: nominatim
     releaseName: nominatim
-    valuesFile: values-init.yaml
+    valuesFile: values-serve.yaml
 
 commonLabels:
   domain: order-processing
