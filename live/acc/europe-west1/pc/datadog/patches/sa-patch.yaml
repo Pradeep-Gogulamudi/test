@@ -1,7 +1,0 @@
-apiVersion: v1
-kind: ServiceAccount
-metadata:
-  name: datadog
-  namespace: datadog
-  annotations:
-    iam.gke.io/gcp-service-account: datadog-europe-west1@vdxl-acc-product-content-01.iam.gserviceaccount.com

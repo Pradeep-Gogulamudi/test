@@ -1,7 +1,0 @@
-{
-    "extends": [
-      "local>Cloud-Technology-Solutions/renovate-config:renovate-default"
-    ],
-    "dependencyDashboard": true,
-    "baseBranches": ["master"]
-}

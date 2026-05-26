@@ -1,7 +1,0 @@
-apiVersion: v1
-kind: ServiceAccount
-metadata:
-  name: cancellation-service
-  namespace: cancellation-service
-  annotations:
-    iam.gke.io/gcp-service-account: order-processing-europe-west1@vdxl-acc-shared-comm-01.iam.gserviceaccount.com

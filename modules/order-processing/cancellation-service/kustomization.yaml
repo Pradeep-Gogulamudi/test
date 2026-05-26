@@ -1,9 +1,0 @@
-apiVersion: kustomize.config.k8s.io/v1beta1
-kind: Kustomization
-resources:
-  - deployment.yaml
-  - service.yaml
-  - cron.yaml
-#  - queue.yaml
-  - order-cancellation.yaml
-  - error-consumer.yaml

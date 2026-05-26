@@ -1,7 +1,0 @@
-apiVersion: kustomize.config.k8s.io/v1beta1
-kind: Kustomization
-resources:
-  - parse-edi-message.yaml
-  - parse-esb-message.yaml
-  - send-message-edi.yaml
-  - send-order-esb.yaml
